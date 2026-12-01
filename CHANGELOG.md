@@ -1,6 +1,8 @@
-# 2026-12-01 · AI Engineer W10 Harness Engineering
+# 2026-12-01 · AI Engineer W10 Harness Engineering（已部署）
 
-新增第七期 W10「Harness Engineering for Production AI Agents」（L138）52 页 Talk Deck（90 分钟，讲师 Jessie）：开场是足迹地图与 W7 / W8 / W9 三道复习；第 1 部分讲 Agent、Agent SDK、Framework、Harness 的边界（注明 Anthropic 对 harness 的用法），给出 Harness 总图和六条不变量；第 2–8 部分各以一张事故单开场（W7 退款 Agent 的合成订单，教学示例），依次讲受控 loop 与 run 状态机、context assembly / compaction / result injection、tool registry 与七关流水线、hooks 三条规矩、副作用分级 / sandbox / 可持久化审批与参数绑定、四种 budget 与 termination、checkpoint / retry / resume / replay 与崩溃窗口（意图记录 + harness 生成幂等 key + 恢复时对账）、structured trace / metrics / eval hooks / routing 插入点；第 9 部分用六问做 architecture review、面试表达与取舍。全课只用一个类比（客服中心的运营制度），五个聊天框检查点，不布置作业。Claude Agent SDK、Claude API context editing、OpenAI Agents SDK、LangGraph、Temporal、OpenTelemetry GenAI 约定按 2026-12-01 官方文档核对；崩溃窗口与 trace 节选来自讲师备课用参考 runtime 的真实运行（不在本仓库）；W7 demo 代码只引用不修改。附 PRD、RUNSHEET、WORKSHEET、SOURCE_MAP、QA；接入 deploy.yml 并登记 lessons.html（Local，部署后核验再标已部署）（`lessons/ai-engineer-cohort-07-w10-harness-engineering`）
+更新（2026-12-01）：已部署并线上回读：52 页、四套字体与子路径资源正常，PRD / 讲师流程 / 讲义 / 来源表链接可打开，页面与响应头均为 noindex, nofollow；目录卡片改为「已部署」。
+
+新增第七期 W10「Harness Engineering for Production AI Agents」（L138）52 页 Talk Deck（90 分钟，讲师 Jessie）：开场是足迹地图与 W7 / W8 / W9 三道复习；第 1 部分讲 Agent、Agent SDK、Framework、Harness 的边界（注明 Anthropic 对 harness 的用法），给出 Harness 总图和六条不变量；第 2–8 部分各以一张事故单开场（W7 退款 Agent 的合成订单，教学示例），依次讲受控 loop 与 run 状态机、context assembly / compaction / result injection、tool registry 与七关流水线、hooks 三条规矩、副作用分级 / sandbox / 可持久化审批与参数绑定、四种 budget 与 termination、checkpoint / retry / resume / replay 与崩溃窗口（意图记录 + harness 生成幂等 key + 恢复时对账）、structured trace / metrics / eval hooks / routing 插入点；第 9 部分用六问做 architecture review、面试表达与取舍。全课只用一个类比（客服中心的运营制度），五个聊天框检查点，不布置作业。Claude Agent SDK、Claude API context editing、OpenAI Agents SDK、LangGraph、Temporal、OpenTelemetry GenAI 约定按 2026-12-01 官方文档核对；崩溃窗口与 trace 节选来自讲师备课用参考 runtime 的真实运行（不在本仓库）；W7 demo 代码只引用不修改。附 PRD、RUNSHEET、WORKSHEET、SOURCE_MAP、QA；接入 deploy.yml 并登记 lessons.html（`lessons/ai-engineer-cohort-07-w10-harness-engineering`）
 
 # 2026-11-26 · 一场讲懂 FDE 公开课（已部署）
 
