@@ -2,7 +2,7 @@
 
 ## 状态
 
-Local / 未部署（2026-12-01）
+已部署并线上核验（2026-12-01）
 
 ## 检查记录
 
@@ -14,7 +14,7 @@ Local / 未部署（2026-12-01）
 - 内容核对：SDK / 框架说法逐条对回 `SOURCE_MAP.md`（官方文档，2026-12-01）；W7 代码片段对回 `origin/main` 上 W7 `demo/` 原文；第 36、37、43 页终端节选、第 41 页答案对回参考 runtime 的 `runs/crash-window.txt`，并有 19 条测试支撑（反向检查：去掉对账、预算或审批后，对应测试失败）。
 - 抓取与追踪：`index.html` 补了 `robots` / `googlebot` 的 `noindex, nofollow`（模板 `index.html` 没有这两行，W6 也是在课件里自己补的）；课件不含 GA / GTM。
 - 外网阻断与字体、reduced-motion：未执行。
-- 线上回读：未部署。
+- 线上回读（2026-12-01）：PR #115 squash 合并（417ba266），Deploy Curriculum to Server 成功。从线上打开课件：页码 52 页，Bricolage Grotesque / DM Sans / Noto Sans SC / Space Mono 四套字体加载，无失败请求，第 36 页截图核对；PRD / RUNSHEET / SOURCE_MAP / WORKSHEET 均 200 且返回 Markdown 原文；页面带 robots noindex，响应头 X-Robots-Tag: noindex, nofollow；线上 lessons.html 能看到 W10 卡片。
 
 ## 运行时偏离模板
 
