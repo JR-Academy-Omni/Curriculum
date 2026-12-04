@@ -16,11 +16,14 @@ export const classroomConfig = {
   title: `${narration.course} · ${narration.lesson}`,
   sourceVersion: "0.1.0",
   status: "draft",
+  /** The end-of-lesson card: what was learned, the 5-question quiz, and the next lesson. */
   lesson: {
     course: narration.course,
-    lesson: narration.lesson,
+    title: narration.lesson,
     durationMin: narration.durationMin,
-    summary: narration.summary
+    takeaways: narration.summary.takeaways,
+    quiz: narration.summary.quiz,
+    next: narration.summary.next
   },
   slides: (narration.sections as Section[]).map((section, index) => ({
     id: section.id,

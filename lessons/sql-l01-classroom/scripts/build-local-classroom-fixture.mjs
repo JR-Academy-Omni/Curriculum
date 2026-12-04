@@ -25,7 +25,7 @@ const fixture = {
     title: narration.lesson,
     durationMin: narration.durationMin,
     takeaways: narration.summary.takeaways,
-    homework: narration.summary.homework,
+    quiz: narration.summary.quiz,
     next: narration.summary.next
   },
   presentation: {

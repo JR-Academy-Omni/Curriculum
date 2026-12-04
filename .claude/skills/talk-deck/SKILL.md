@@ -1,6 +1,6 @@
 ---
 name: talk-deck
-description: "把一个讲座/课程主题做成网页版 PPT（React 19 + Vite + framer-motion 的 SPA deck，部署到 jracademy.ai/curriculum/lessons/{slug}/）。沿用 1600×900 SlideEngine、一文件一页、真实数据与 JR Craft 课件视觉。Use when user wants to build a web slide deck / 网页版讲座 / 在线 PPT for a talk, lecture, or bootcamp topic; all presentation requests use this HTML-first workflow. Also use it for classroom lessons taught by the AI teacher inside the website classroom (in-class questions, practice the teacher waits on, per-mistake feedback, end-of-lesson summary): see references/classroom-lesson.md."
+description: "把一个讲座/课程主题做成网页版 PPT（React 19 + Vite + framer-motion 的 SPA deck，部署到 jracademy.ai/curriculum/lessons/{slug}/）。沿用 1600×900 SlideEngine、一文件一页、真实数据与 JR Craft 课件视觉。Use when user wants to build a web slide deck / 网页版讲座 / 在线 PPT for a talk, lecture, or bootcamp topic; all presentation requests use this HTML-first workflow. Also use it for AI 课堂 (AI classroom) lessons taught by the AI teacher inside the website classroom (in-class questions, practice the teacher waits on, per-mistake feedback, notes, a 5-question end-of-lesson quiz and summary): see references/classroom-lesson.md."
 ---
 
 # /talk-deck — 网页版讲座 PPT 生成器
@@ -17,7 +17,7 @@ description: "把一个讲座/课程主题做成网页版 PPT（React 19 + Vite 
 - `curriculum/lessons/ai-new-jobs-talk/` — 38 页完整黄金范本，要看"成品长啥样 / 数据驱动页怎么写"时读它。
 - `curriculum/lessons/ai-engineer-cohort-05-final/` — 当前课程视觉黄金范本。优先参考其 `DeckFrame`、网格纸画布、marker underline、圆角主面板、克制描边、品牌色偏移阴影与高密度中文排版；岗位页、系统图、事故诊断和逐周路线均已做多视口 QA。
 - `curriculum/lessons/vibe-coding/` — Slidev (slides.md) 轻量替代范式（见文末「何时用 Slidev」）。
-- **课堂版（AI 老师带着上的一节课）**：要做嵌进网站 AI 课堂、由小花老师讲、带课堂提问和随堂练习的课，读 [`references/classroom-lesson.md`](references/classroom-lesson.md)，参考成品 `curriculum/lessons/sql-l01-classroom/`。
+- **AI 课堂（AI 老师带着上的一节课）**：owner 说“做一节 AI 课堂课”时，做嵌进网站 AI 课堂、由小花老师讲、带课堂提问、随堂练习和下课 5 道小测的课，读 [`references/classroom-lesson.md`](references/classroom-lesson.md)，参考成品 `curriculum/lessons/sql-l01-classroom/`。
 
 ## 使用方法
 

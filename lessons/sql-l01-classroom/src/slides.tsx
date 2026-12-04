@@ -389,7 +389,7 @@ function WrapSlide() {
           ))}
         </div>
         <div className={`next-card ${show(step, 1)}`}>
-          <span className="task-label">课后 · {narration.summary.homework.length} 道作业</span>
+          <span className="task-label">下课前 · {narration.summary.quiz.length} 道小测</span>
           <p className="next-title">下节课：{narration.summary.next}</p>
         </div>
       </div>

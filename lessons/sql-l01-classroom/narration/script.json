@@ -13,9 +13,132 @@
       "SELECT 决定显示哪些列，FROM 说从哪张表取",
       "WHERE 决定留下哪些行，多个条件用 AND 连起来"
     ],
-    "homework": [
-      "Return order_id and channel for every order whose status is 'pending'.",
-      "Return order_id and amount for every paid order with an amount greater than 60."
+    "quiz": [
+      {
+        "id": "q1-row",
+        "slideId": "table",
+        "question": "In the orders table, what does one row represent?",
+        "options": [
+          {
+            "id": "a",
+            "label": "One order"
+          },
+          {
+            "id": "b",
+            "label": "One field, such as channel"
+          },
+          {
+            "id": "c",
+            "label": "One sales channel"
+          },
+          {
+            "id": "d",
+            "label": "All orders from one customer"
+          }
+        ],
+        "answer": "a",
+        "explanation": "横着看是一行，一行就是一条记录，在 orders 表里就是一笔订单。竖着看的一列才是一个字段，比如 channel。"
+      },
+      {
+        "id": "q2-select",
+        "slideId": "select",
+        "question": "Which part of a query decides which columns appear in the result?",
+        "options": [
+          {
+            "id": "a",
+            "label": "FROM"
+          },
+          {
+            "id": "b",
+            "label": "SELECT"
+          },
+          {
+            "id": "c",
+            "label": "WHERE"
+          },
+          {
+            "id": "d",
+            "label": "AND"
+          }
+        ],
+        "answer": "b",
+        "explanation": "SELECT 后面写的列，就是结果里显示的列。FROM 说从哪张表取，WHERE 决定留下哪些行。"
+      },
+      {
+        "id": "q3-web-rows",
+        "slideId": "where",
+        "question": "How many rows does this query return?\n\nSELECT order_id FROM orders WHERE channel = 'Web';",
+        "options": [
+          {
+            "id": "a",
+            "label": "2"
+          },
+          {
+            "id": "b",
+            "label": "3"
+          },
+          {
+            "id": "c",
+            "label": "4"
+          },
+          {
+            "id": "d",
+            "label": "6"
+          }
+        ],
+        "answer": "b",
+        "explanation": "channel 是 Web 的有 101、103、104 三行。103 虽然是 cancelled，但条件只看渠道，所以也留下。"
+      },
+      {
+        "id": "q4-and",
+        "slideId": "practice",
+        "question": "Which WHERE clause keeps only paid orders from the Web channel?",
+        "options": [
+          {
+            "id": "a",
+            "label": "WHERE channel = 'Web' OR status = 'paid'"
+          },
+          {
+            "id": "b",
+            "label": "WHERE status = 'paid'"
+          },
+          {
+            "id": "c",
+            "label": "WHERE channel = 'Web' AND status = 'paid'"
+          },
+          {
+            "id": "d",
+            "label": "WHERE channel = 'Web'"
+          }
+        ],
+        "answer": "c",
+        "explanation": "两个条件都要满足，用 AND。用 OR 只要满足一个就留下，会把 Store 的 paid 订单和已取消的 103 也带进来。"
+      },
+      {
+        "id": "q5-null",
+        "slideId": "table",
+        "question": "Order 106 has NULL in the amount column. What does that mean?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The amount is 0"
+          },
+          {
+            "id": "b",
+            "label": "The amount is not known"
+          },
+          {
+            "id": "c",
+            "label": "The order was cancelled"
+          },
+          {
+            "id": "d",
+            "label": "The row will be removed from every query"
+          }
+        ],
+        "answer": "b",
+        "explanation": "NULL 不是 0，而是“不知道”。106 照样是一笔订单，WHERE 只要没用到 amount，它就照常按别的条件留下或筛掉。"
+      }
     ],
     "next": "第 2 课 · 排序与汇总：ORDER BY、COUNT、SUM、GROUP BY"
   },
@@ -25,8 +148,16 @@
       "title": "开场",
       "phase": "开场",
       "segments": [
-        { "id": "welcome-01", "title": "欢迎", "text": "你好，我是小花老师。这是 SQL 数据分析入门的第一课。接下来十分钟左右，你会亲手写出第一条 SQL 查询。" },
-        { "id": "welcome-02", "title": "这节课的节奏", "text": "这节课的节奏是这样的：我先讲两个关键词，再演示一遍，然后你来写，写完我帮你看。中间有不懂的，随时点右边的举手。" }
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小花老师。这是 SQL 数据分析入门的第一课。接下来十分钟左右，你会亲手写出第一条 SQL 查询。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "这节课的节奏",
+          "text": "这节课的节奏是这样的：我先讲两个关键词，再演示一遍，然后你来写，写完我帮你看。中间有不懂的，随时点右边的举手。"
+        }
       ]
     },
     {
@@ -34,8 +165,16 @@
       "title": "今天要会的三件事",
       "phase": "开场",
       "segments": [
-        { "id": "goals-01", "title": "三个目标", "text": "今天只要会三件事。第一，看懂一张表。第二，用 SELECT 挑出你要的列。第三，用 WHERE 留下你要的行。" },
-        { "id": "goals-02", "title": "用什么数据", "text": "整节课都用同一张小表：一家店的六笔订单。数据少，每一步结果你都能用眼睛核对。" }
+        {
+          "id": "goals-01",
+          "title": "三个目标",
+          "text": "今天只要会三件事。第一，看懂一张表。第二，用 SELECT 挑出你要的列。第三，用 WHERE 留下你要的行。"
+        },
+        {
+          "id": "goals-02",
+          "title": "用什么数据",
+          "text": "整节课都用同一张小表：一家店的六笔订单。数据少，每一步结果你都能用眼睛核对。"
+        }
       ]
     },
     {
@@ -43,9 +182,21 @@
       "title": "先看懂一张表",
       "phase": "讲解",
       "segments": [
-        { "id": "table-01", "title": "表就是行和列", "text": "这就是 orders 表。横着看，一行是一笔订单；竖着看，一列是订单的一个信息，比如渠道、状态、金额。" },
-        { "id": "table-02", "title": "看一行", "text": "比如第一行，订单 101，从网站 Web 下单，状态是 paid，已经付款，金额 80。" },
-        { "id": "table-03", "title": "空值", "text": "注意最后一行，订单 106 的金额是 NULL。NULL 不是零，意思是这个值我们不知道。它还是一行订单，查询的时候照样会被算进来。" }
+        {
+          "id": "table-01",
+          "title": "表就是行和列",
+          "text": "这就是 orders 表。横着看，一行是一笔订单；竖着看，一列是订单的一个信息，比如渠道、状态、金额。"
+        },
+        {
+          "id": "table-02",
+          "title": "看一行",
+          "text": "比如第一行，订单 101，从网站 Web 下单，状态是 paid，已经付款，金额 80。"
+        },
+        {
+          "id": "table-03",
+          "title": "空值",
+          "text": "注意最后一行，订单 106 的金额是 NULL。NULL 不是零，意思是这个值我们不知道。它还是一行订单，查询的时候照样会被算进来。"
+        }
       ]
     },
     {
@@ -53,9 +204,21 @@
       "title": "SELECT：挑出要的列",
       "phase": "讲解",
       "segments": [
-        { "id": "select-01", "title": "SELECT 和 FROM", "text": "第一个关键词是 SELECT。SELECT 后面写你想看的列，FROM 后面写从哪张表取。" },
-        { "id": "select-02", "title": "只看两列", "text": "比如我只关心订单号和金额，就写 SELECT order_id, amount FROM orders。结果还是六行，但只剩两列。" },
-        { "id": "select-03", "title": "逗号和星号", "text": "两个细节。列名之间用逗号隔开，最后一个后面不加逗号。想看全部列可以写星号，但做分析时最好只选需要的列，结果更清楚。" }
+        {
+          "id": "select-01",
+          "title": "SELECT 和 FROM",
+          "text": "第一个关键词是 SELECT。SELECT 后面写你想看的列，FROM 后面写从哪张表取。"
+        },
+        {
+          "id": "select-02",
+          "title": "只看两列",
+          "text": "比如我只关心订单号和金额，就写 SELECT order_id, amount FROM orders。结果还是六行，但只剩两列。"
+        },
+        {
+          "id": "select-03",
+          "title": "逗号和星号",
+          "text": "两个细节。列名之间用逗号隔开，最后一个后面不加逗号。想看全部列可以写星号，但做分析时最好只选需要的列，结果更清楚。"
+        }
       ]
     },
     {
@@ -63,10 +226,26 @@
       "title": "WHERE：留下要的行",
       "phase": "讲解",
       "segments": [
-        { "id": "where-01", "title": "WHERE 像筛子", "text": "第二个关键词是 WHERE。它像一个筛子：每一行都拿去比一比条件，符合的留下，不符合的丢掉。" },
-        { "id": "where-02", "title": "只看已付款", "text": "比如 WHERE status = 'paid'，只留下已付款的订单。六行里，取消的 103 和待付款的 106 被筛掉，剩下四行。" },
-        { "id": "where-03", "title": "文字要加引号", "text": "文字值要用单引号括起来，而且大小写要一模一样。写成小写的 web，一行都匹配不到。" },
-        { "id": "where-04", "title": "两个条件用 AND", "text": "要同时满足两个条件，就用 AND 连起来。AND 是两个都要成立，OR 是满足一个就行，这两个最容易写反。" }
+        {
+          "id": "where-01",
+          "title": "WHERE 像筛子",
+          "text": "第二个关键词是 WHERE。它像一个筛子：每一行都拿去比一比条件，符合的留下，不符合的丢掉。"
+        },
+        {
+          "id": "where-02",
+          "title": "只看已付款",
+          "text": "比如 WHERE status = 'paid'，只留下已付款的订单。六行里，取消的 103 和待付款的 106 被筛掉，剩下四行。"
+        },
+        {
+          "id": "where-03",
+          "title": "文字要加引号",
+          "text": "文字值要用单引号括起来，而且大小写要一模一样。写成小写的 web，一行都匹配不到。"
+        },
+        {
+          "id": "where-04",
+          "title": "两个条件用 AND",
+          "text": "要同时满足两个条件，就用 AND 连起来。AND 是两个都要成立，OR 是满足一个就行，这两个最容易写反。"
+        }
       ]
     },
     {
@@ -74,16 +253,28 @@
       "title": "课堂提问",
       "phase": "提问",
       "segments": [
-        { "id": "check-01", "title": "考考你", "text": "我先考考你。看这条查询：只要 channel 等于 Store 的订单。你觉得结果有几行？先别急，在左边选一个答案。" }
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "我先考考你。看这条查询：只要 channel 等于 Store 的订单。你觉得结果有几行？先别急，在左边选一个答案。"
+        }
       ],
       "practice": {
         "id": "check-store-rows",
         "kind": "choice",
         "feedback": {
-          "correct": { "text": "对，三行：102、105 和 106。106 的金额虽然是 NULL，但它的渠道是 Store，所以照样留下。WHERE 只看你写的条件。" },
-          "wrong:null-dropped": { "text": "差一点。你可能把 106 漏掉了，因为它的金额是 NULL。可我们的条件只看 channel，106 的渠道是 Store，所以它也要留下。再选一次试试。" },
-          "other": { "text": "不对哦。回到表里，把渠道那一列从上往下数一遍，看看有几个 Store。再选一次。" },
-          "revealed": { "text": "答案是三行：102、105 和 106。记住，WHERE 只看你写的条件，金额是不是 NULL 不影响这一条。" }
+          "correct": {
+            "text": "对，三行：102、105 和 106。106 的金额虽然是 NULL，但它的渠道是 Store，所以照样留下。WHERE 只看你写的条件。"
+          },
+          "wrong:null-dropped": {
+            "text": "差一点。你可能把 106 漏掉了，因为它的金额是 NULL。可我们的条件只看 channel，106 的渠道是 Store，所以它也要留下。再选一次试试。"
+          },
+          "other": {
+            "text": "不对哦。回到表里，把渠道那一列从上往下数一遍，看看有几个 Store。再选一次。"
+          },
+          "revealed": {
+            "text": "答案是三行：102、105 和 106。记住，WHERE 只看你写的条件，金额是不是 NULL 不影响这一条。"
+          }
         }
       }
     },
@@ -92,9 +283,21 @@
       "title": "老师演示",
       "phase": "演示",
       "segments": [
-        { "id": "demo-01", "title": "先说要什么", "text": "现在我来完整写一遍。需求是：列出所有已付款订单的订单号和金额。" },
-        { "id": "demo-02", "title": "一行一行写", "text": "先写 SELECT，挑出 order_id 和 amount 两列。再写 FROM orders。最后写 WHERE status 等于单引号 paid。" },
-        { "id": "demo-03", "title": "运行并核对", "text": "运行。四行，101、102、104、105。我们回到原表核对一下：取消的 103 和待付款的 106 都不在，结果是对的。写完查询，一定要回表里核对一遍，这是数据分析师的基本功。" }
+        {
+          "id": "demo-01",
+          "title": "先说要什么",
+          "text": "现在我来完整写一遍。需求是：列出所有已付款订单的订单号和金额。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一行一行写",
+          "text": "先写 SELECT，挑出 order_id 和 amount 两列。再写 FROM orders。最后写 WHERE status 等于单引号 paid。"
+        },
+        {
+          "id": "demo-03",
+          "title": "运行并核对",
+          "text": "运行。四行，101、102、104、105。我们回到原表核对一下：取消的 103 和待付款的 106 都不在，结果是对的。写完查询，一定要回表里核对一遍，这是数据分析师的基本功。"
+        }
       ]
     },
     {
@@ -102,32 +305,66 @@
       "title": "你来写",
       "phase": "你来做",
       "segments": [
-        { "id": "practice-01", "title": "题目", "text": "轮到你了。题目在左边：找出所有从 Web 渠道下单、而且已付款的订单，显示订单号和金额。" },
-        { "id": "practice-02", "title": "提示", "text": "提示一下，这次有两个条件，用 AND 连起来。写好点运行，我就帮你看。我在这儿等你。" }
+        {
+          "id": "practice-01",
+          "title": "题目",
+          "text": "轮到你了。题目在左边：找出所有从 Web 渠道下单、而且已付款的订单，显示订单号和金额。"
+        },
+        {
+          "id": "practice-02",
+          "title": "提示",
+          "text": "提示一下，这次有两个条件，用 AND 连起来。写好点运行，我就帮你看。我在这儿等你。"
+        }
       ],
       "practice": {
         "id": "web-paid-orders",
         "kind": "sql",
         "feedback": {
-          "correct": { "text": "完全正确！两行：101 和 104。你同时用对了 SELECT、WHERE 和 AND，第一条真正的查询，你自己写出来了。" },
-          "wrong:missing-status": { "text": "结果里多了 103。103 是 Web 渠道，但它已经取消了。题目要已付款的，所以还要加上 status 等于 paid 这个条件。改一下再运行。" },
-          "wrong:missing-channel": { "text": "你的结果有四行，Store 的订单也跑进来了。题目只要 Web 渠道的，再加一个 channel 的条件，用 AND 连上。" },
-          "wrong:or": { "text": "结果比预期多。你可能用了 OR，OR 是满足一个条件就留下。这里两个条件都要满足，所以要用 AND。" },
-          "wrong:case": { "text": "结果是空的。检查一下文字值的大小写：表里写的是大写 W 开头的 Web，小写的 web 匹配不到。" },
-          "wrong:columns": { "text": "行是对的，筛选条件没问题。不过列不太对，题目只要订单号和金额两列，把 SELECT 后面改成 order_id, amount。" },
-          "error": { "text": "这次没能运行，SQL 有语法问题。常见原因是少了逗号、多了逗号，或者文字值没加单引号。看看下面的报错提示，改完再试。" },
-          "other": { "text": "结果和题目要求的还不一样。对照原表想一想：哪些订单是 Web 而且已付款？应该留下哪两行？然后检查你的 WHERE 条件。" },
-          "revealed": { "text": "我们一起看答案：SELECT order_id, amount FROM orders WHERE channel = 'Web' AND status = 'paid'。两个条件用 AND 连起来，结果是 101 和 104。" }
+          "correct": {
+            "text": "完全正确！两行：101 和 104。你同时用对了 SELECT、WHERE 和 AND，第一条真正的查询，你自己写出来了。"
+          },
+          "wrong:missing-status": {
+            "text": "结果里多了 103。103 是 Web 渠道，但它已经取消了。题目要已付款的，所以还要加上 status 等于 paid 这个条件。改一下再运行。"
+          },
+          "wrong:missing-channel": {
+            "text": "你的结果有四行，Store 的订单也跑进来了。题目只要 Web 渠道的，再加一个 channel 的条件，用 AND 连上。"
+          },
+          "wrong:or": {
+            "text": "结果比预期多。你可能用了 OR，OR 是满足一个条件就留下。这里两个条件都要满足，所以要用 AND。"
+          },
+          "wrong:case": {
+            "text": "结果是空的。检查一下文字值的大小写：表里写的是大写 W 开头的 Web，小写的 web 匹配不到。"
+          },
+          "wrong:columns": {
+            "text": "行是对的，筛选条件没问题。不过列不太对，题目只要订单号和金额两列，把 SELECT 后面改成 order_id, amount。"
+          },
+          "error": {
+            "text": "这次没能运行，SQL 有语法问题。常见原因是少了逗号、多了逗号，或者文字值没加单引号。看看下面的报错提示，改完再试。"
+          },
+          "other": {
+            "text": "结果和题目要求的还不一样。对照原表想一想：哪些订单是 Web 而且已付款？应该留下哪两行？然后检查你的 WHERE 条件。"
+          },
+          "revealed": {
+            "text": "我们一起看答案：SELECT order_id, amount FROM orders WHERE channel = 'Web' AND status = 'paid'。两个条件用 AND 连起来，结果是 101 和 104。"
+          }
         }
       }
     },
     {
       "id": "wrap",
-      "title": "小结与作业",
+      "title": "小结与小测",
       "phase": "小结",
       "segments": [
-        { "id": "wrap-01", "title": "回顾", "text": "我们回顾一下。表是行和列，SELECT 挑列，FROM 指表，WHERE 挑行，两个条件用 AND。" },
-        { "id": "wrap-02", "title": "作业和下节课", "text": "课后有两道作业，就在下课卡片上。下节课我们学排序和汇总，算出每个渠道一共卖了多少钱。这节课就到这里，下节课见。" }
+        {
+          "id": "wrap-01",
+          "title": "回顾",
+          "text": "我们回顾一下。表是行和列，SELECT 挑列，FROM 指表，WHERE 挑行，两个条件用 AND。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "小测和下节课",
+          "text": "下课前还有五道小题，就考今天这三件事，做完马上知道哪里还没吃透。下节课我们学排序和汇总，算出每个渠道一共卖了多少钱。这节课就到这里，下节课见。"
+        }
       ]
     }
   ]
