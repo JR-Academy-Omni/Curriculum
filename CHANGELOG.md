@@ -1,3 +1,8 @@
+## 2026-12-04 · SQL 数据分析入门第 1 课（AI 课堂版）
+
+- 新增 9 页 Talk Deck 课堂版「第一条 SQL 查询」（约 10 分钟）：讲稿驱动、按环节逐步展开，含课堂提问、老师现场演示、浏览器内 sql.js 判题的随堂练习（按错法分别讲评）和课后作业；封面与 WHERE 页配图由 Codex 生成。登记 lessons.html。Local
+- 新增 Talk Deck 课堂版做法 `.claude/skills/talk-deck/references/classroom-lesson.md`，SKILL.md 加入口；以本课为参考成品。
+
 ## 2026-12-04 · 企业 AI 自动化实战营加讲
 
 - 新增 22 页 3D Talk Deck「多时段 Schedule 接力、多 Agent 分工与内容上网流程」（120 分钟，讲师 Lightman），内容来自 enterprise-ai-automation-bootcamp/TEACHER_NOTES.md 加讲一节，配套 PRD、RUNSHEET、WORKSHEET、SOURCE_MAP、QA，登记 lessons.html。Local · 未部署。(`lessons/enterprise-ai-automation-schedules`)
