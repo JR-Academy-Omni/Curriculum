@@ -1,3 +1,8 @@
+## 2026-12-04
+
+- 讲师备课新增一节：多时段 Schedule 接力、多 Agent 分工、内容上网流程（120 分钟）。
+- 新增 `schedules-repo-template/`：独立的 Schedule 仓库模板，含 7 个定时任务说明、交接文件夹、审稿清单和总开关，用于课堂演示与学员复制。
+
 ## 2026-10-23 · Classroom promotional imagery (Local)
 
 - Add three Image Model classroom concepts covering demonstration, hands-on practice and review; visibly distinguish them from real class photographs.
