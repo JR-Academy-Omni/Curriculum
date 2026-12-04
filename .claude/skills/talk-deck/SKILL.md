@@ -17,7 +17,7 @@ description: "把一个讲座/课程主题做成网页版 PPT（React 19 + Vite 
 - `curriculum/lessons/ai-new-jobs-talk/` — 38 页完整黄金范本，要看"成品长啥样 / 数据驱动页怎么写"时读它。
 - `curriculum/lessons/ai-engineer-cohort-05-final/` — 当前课程视觉黄金范本。优先参考其 `DeckFrame`、网格纸画布、marker underline、圆角主面板、克制描边、品牌色偏移阴影与高密度中文排版；岗位页、系统图、事故诊断和逐周路线均已做多视口 QA。
 - `curriculum/lessons/vibe-coding/` — Slidev (slides.md) 轻量替代范式（见文末「何时用 Slidev」）。
-- **AI 课堂（AI 老师带着上的一节课）**：owner 说“做一节 AI 课堂课”时，做嵌进网站 AI 课堂、由小花老师讲、带课堂提问、随堂练习和下课 5 道小测的课，读 [`references/classroom-lesson.md`](references/classroom-lesson.md)，参考成品 `curriculum/lessons/sql-l01-classroom/`。
+- **AI 课堂（AI 老师带着上的一节课）**：owner 说“做一节 AI 课堂课”时，做嵌进网站 AI 课堂、由小花老师讲、带课堂提问、随堂练习和下课 5 道小测的课，读 [`references/classroom-lesson.md`](references/classroom-lesson.md)，参考成品 `curriculum/lessons/sql-l01-classroom/`。整节课（读课、讲稿风格与自动检查、练习、小测、上一遍课、批量做 30 days）按工作流 skill [`../ai-classroom-course/SKILL.md`](../ai-classroom-course/SKILL.md) 走，课件只是其中一步。
 
 ## 使用方法
 
