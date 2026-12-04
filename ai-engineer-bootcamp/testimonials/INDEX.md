@@ -11,6 +11,9 @@
 | Jack | AI Engineer 05 期 | Nine | AI Engineer | 2026-08-11 | 沟通截图 + 内部统计截图；正式 Offer 待补 | 未确认·不可外用 | [档案](students/2026-jack.md) |
 | Sonia | AI Engineer，期数待补 | SharonAI | Platform Engineer (GPUaaS – AI Neocloud) | 2026-10 | 有脱敏 Offer 截图 | 未确认·不可外用 | [档案](students/2026-sonia.md) |
 
+| Dapeng | AI Engineer 05 期 | MECCA | Forward Deployed Engineer（FDE，内部转岗） | 待补 | 有脱敏截图 | 未确认·不可外用 | [档案](students/2026-dapeng.md) |
+| Emily | AI Engineer 05 期 | 待补（截图已遮挡） | Full Stack Software Engineer | 待补 | 有脱敏截图 | 未确认·不可外用 | [档案](students/2026-emily.md) |
+
 ## 感言
 
 | 学员 | 期数 | 一句话（精简版） | 可对外渠道 | 档案 |
@@ -29,7 +32,8 @@
 
 ## 统计
 
-- 已建档学员：17
-- 有 offer 记录：17
+- 已建档学员：19
+- 有 offer 记录：18
+- 内部转岗记录：1
 - 可上销售页 OFFER WALL（consent 已确认）：0
-- 最近更新：2026-11-24
+- 最近更新：2026-12-04
