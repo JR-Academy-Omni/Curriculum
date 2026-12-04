@@ -1,3 +1,7 @@
+## 2026-12-04 · 企业 AI 自动化实战营加讲
+
+- 新增 22 页 3D Talk Deck「多时段 Schedule 接力、多 Agent 分工与内容上网流程」（120 分钟，讲师 Lightman），内容来自 enterprise-ai-automation-bootcamp/TEACHER_NOTES.md 加讲一节，配套 PRD、RUNSHEET、WORKSHEET、SOURCE_MAP、QA，登记 lessons.html。Local · 未部署。(`lessons/enterprise-ai-automation-schedules`)
+
 # 2026-12-01 · AI Engineer W10 Harness Engineering（已部署）
 
 更新（2026-12-01）：已部署并线上回读：52 页、四套字体与子路径资源正常，PRD / 讲师流程 / 讲义 / 来源表链接可打开，页面与响应头均为 noindex, nofollow；目录卡片改为「已部署」。
