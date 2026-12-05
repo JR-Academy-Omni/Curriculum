@@ -1,4 +1,5 @@
 ## 2026-12-05
+- 新增 CareKind 第七期 W7 Policy RAG 实践课件（Alex Ou，120分钟，26页）：六轮prompt驱动跟做、讲师备注、合成政策、教师参考与学生起步包；词汇检索/模型桥接与真实API范围分开标注。Local，未部署。（lessons/ai-engineer-cohort-07-practice-w7）
 - 更新 AI 课堂：下课小测中英两份、按网站语言显示；30 天入门 Day 1–3 的课堂提问也随网站语言切换；讲稿检查要求小测带中英两份 (`lessons/*-classroom`, `.claude/skills/ai-classroom-course`)
 - 新增 AI 课堂整课工作流 skill `ai-classroom-course`（读课 → 教学设计 → 像人说话、带点幽默的讲稿 → 讲稿自动检查 → 课件 → 练习与按错法讲评 → 5 道小测 → 上一遍课），讲稿检查脚本 `check-narration.mjs`；Talk Deck 的 AI 课堂说明指向它 (`.claude/skills`)
 - 新增 30 天入门 AI Day 2「让 AI 帮你读一条聚餐通知」、Day 3「改一张聚餐邀请图」AI 课堂课；Day 1 讲稿按新风格重写；SQL 第 1 课两处讲稿过检查 (`lessons/thirtydays-ai-d0*-classroom`, `lessons/sql-l01-classroom`)
