@@ -1,4 +1,5 @@
 ## 2026-12-05
+- 更新 AI 课堂：下课小测中英两份、按网站语言显示；30 天入门 Day 1–3 的课堂提问也随网站语言切换；讲稿检查要求小测带中英两份 (`lessons/*-classroom`, `.claude/skills/ai-classroom-course`)
 - 新增 AI 课堂整课工作流 skill `ai-classroom-course`（读课 → 教学设计 → 像人说话、带点幽默的讲稿 → 讲稿自动检查 → 课件 → 练习与按错法讲评 → 5 道小测 → 上一遍课），讲稿检查脚本 `check-narration.mjs`；Talk Deck 的 AI 课堂说明指向它 (`.claude/skills`)
 - 新增 30 天入门 AI Day 2「让 AI 帮你读一条聚餐通知」、Day 3「改一张聚餐邀请图」AI 课堂课；Day 1 讲稿按新风格重写；SQL 第 1 课两处讲稿过检查 (`lessons/thirtydays-ai-d0*-classroom`, `lessons/sql-l01-classroom`)
 - 新增 30 天入门 AI Day 1 的 AI 课堂课「用 AI 帮你安排一顿朋友聚餐」（8 页，约 20 分钟）：小花老师讲 AI 出草稿、你来拍板，课堂提问（按几人准备），老师演示怎么问，学员在自己的 AI 里做并对照 4 条自查（哪条没做到老师就讲怎么改），核对金额与时间，下课 5 道小测；课文依据 jr-ai-learning Day 1（Local，未部署，未进 curriculum 部署清单）

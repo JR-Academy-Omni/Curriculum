@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import narration from "../narration/script.json";
 import { DRAFT_SVG } from "./draftSvg";
-import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, asset, show, usePractice, useTypewriter } from "./kit";
+import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, asset, inLang, show, usePractice, useTypewriter } from "./kit";
 import { useStep } from "./lessonContext";
 
 /* The lesson's own material (jr-ai-learning Day 3). */
@@ -109,11 +109,11 @@ function CheckSlide() {
       <div className="split">
         <ChoiceQuestion
           practiceId="check-request"
-          question="You only want two people instead of four. Which request works best?"
+          question={inLang("你只想把四个人改成两个人，哪句要求最好？", "You only want two people instead of four. Which request works best?")}
           options={[
-            { label: "Make it look better.", outcome: "wrong:vague" },
-            { label: "Change the four people to two. Keep the table, food, colours and the empty left side.", outcome: "correct" },
-            { label: "Redraw the whole picture with two people.", outcome: "other" }
+            { label: inLang("再好看一点。", "Make it look better."), outcome: "wrong:vague" },
+            { label: inLang("把四个人改成两个人，餐桌、食物、颜色和左边留白都不变。", "Change the four people to two. Keep the table, food, colours and the empty left side."), outcome: "correct" },
+            { label: inLang("整张图重画，画两个人。", "Redraw the whole picture with two people."), outcome: "other" }
           ]}
           rightNote="改哪里、留什么，都说清楚了"
           retryNote="想一想：这句话有没有说哪些不许动？"

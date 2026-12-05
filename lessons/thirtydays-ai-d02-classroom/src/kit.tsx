@@ -6,6 +6,11 @@ import narration from "../narration/script.json";
 import type { PracticeOutcome } from "./classroomBridge";
 import { useLesson } from "./lessonContext";
 
+/** The site language the classroom opened this lesson in (`?lang=`); a lesson opened on its own is Chinese. */
+export const LANG: "zh" | "en" = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
+/** Picks the text for the learner's language. */
+export const inLang = (zh: string, en: string) => (LANG === "en" ? en : zh);
+
 export const DAY_LABEL = narration.lesson.split(" · ")[0];
 
 export const asset = (path: string) => new URL(path, window.location.href).href;

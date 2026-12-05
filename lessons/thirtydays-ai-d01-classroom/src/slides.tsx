@@ -4,6 +4,11 @@ import narration from "../narration/script.json";
 import type { PracticeOutcome } from "./classroomBridge";
 import { useLesson, useStep } from "./lessonContext";
 
+/** The site language the classroom opened this lesson in (`?lang=`); a lesson opened on its own is Chinese. */
+const LANG: "zh" | "en" = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "zh";
+/** Picks the text for the learner's language. */
+const inLang = (zh: string, en: string) => (LANG === "en" ? en : zh);
+
 const asset = (path: string) => new URL(path, window.location.href).href;
 
 function Frame({ slideId, eyebrow, title, tone = "canvas", children }: {
@@ -202,14 +207,14 @@ function CheckSlide() {
     <Frame slideId="check" eyebrow="课堂提问" title="考考你">
       <div className="split">
         <div className="stack">
-          <p className="question">You are having 5 friends over for dinner. How many people should the plan cover?</p>
-          <div className="choices" role="group" aria-label="How many people should the plan cover?">
+          <p className="question">{inLang("你请 5 位朋友来家里吃饭，菜要按几个人准备？", "You are having 5 friends over for dinner. How many people should the plan cover?")}</p>
+          <div className="choices" role="group" aria-label={inLang("菜要按几个人准备？", "How many people should the plan cover?")}>
             {options.map((option) => {
               const state = done && option.outcome === "correct" ? "right" : picked === option.people ? (option.outcome === "correct" ? "right" : "wrong") : "";
               return (
                 <button key={option.people} type="button" className={`choice ${state}`} disabled={done}
                   onClick={() => { setPicked(option.people); submit(option.outcome); }}>
-                  {option.people} people
+                  {inLang(`${option.people} 个人`, `${option.people} people`)}
                 </button>
               );
             })}

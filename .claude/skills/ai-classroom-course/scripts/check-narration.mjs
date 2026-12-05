@@ -68,6 +68,9 @@ for (const q of quiz) {
   if (!q.options?.some((o) => o.id === q.answer)) errors.push(`quiz ${q.id}: answer "${q.answer}" is not an option`);
   if (!slideIds.has(q.slideId)) errors.push(`quiz ${q.id}: slide "${q.slideId}" does not exist`);
   if (!q.explanation || !CJK.test(q.explanation)) errors.push(`quiz ${q.id}: explanation must be written in Chinese`);
+  // Both languages ship; the classroom shows the one matching the site language (Owner 2026-12-05).
+  if (!q.questionZh || !CJK.test(q.questionZh) || q.options?.some((o) => !o.labelZh)) errors.push(`quiz ${q.id}: needs questionZh and labelZh on every option`);
+  if (!q.explanationEn || CJK.test(q.explanationEn)) errors.push(`quiz ${q.id}: needs an English explanationEn`);
   if (classQuestions.includes(q.slideId)) warnings.push(`quiz ${q.id} points at the class-question slide; make sure it is not the same question`);
 }
 if ((script.summary?.takeaways ?? []).length < 2) errors.push("summary needs at least 2 takeaways");

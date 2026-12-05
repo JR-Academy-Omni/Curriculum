@@ -1,5 +1,5 @@
 import narration from "../narration/script.json";
-import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, asset, show, usePractice, useTypewriter } from "./kit";
+import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, asset, inLang, show, usePractice, useTypewriter } from "./kit";
 import { useStep } from "./lessonContext";
 
 /* The lesson's own material (jr-ai-learning Day 2). */
@@ -124,11 +124,11 @@ function CheckSlide() {
       <div className="split">
         <ChoiceQuestion
           practiceId="check-headcount"
-          question="What does the notice say about the number of people?"
+          question={inLang("通知里关于人数，到底说了什么？", "What does the notice say about the number of people?")}
           options={[
-            { label: "Exactly 6 people", outcome: "wrong:certain" },
-            { label: "About 6 people, and it may change", outcome: "correct" },
-            { label: "It does not say", outcome: "other" }
+            { label: inLang("确定 6 个人", "Exactly 6 people"), outcome: "wrong:certain" },
+            { label: inLang("大约 6 个人，还可能变", "About 6 people, and it may change"), outcome: "correct" },
+            { label: inLang("通知里没写", "It does not say"), outcome: "other" }
           ]}
           rightNote="预计 6 人：大约六个人，还没定"
           retryNote="再看一眼原文，6 前面还有两个字"

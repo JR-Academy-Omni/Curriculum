@@ -61,7 +61,7 @@ node .claude/skills/ai-classroom-course/scripts/check-narration.mjs lessons/<dec
 
 ### 7 小测
 
-`summary.quiz` 5 道：题干与选项英文、解析中文、`slideId` 指向讲它的那页。
+`summary.quiz` 5 道，中英两份都写：`question`/`options[].label` 英文、`questionZh`/`options[].labelZh` 中文、`explanation` 中文、`explanationEn` 英文；课堂按网站语言显示（Owner 2026-12-05）。`slideId` 指向讲它的那页。
 
 ### 8 上一遍课
 
