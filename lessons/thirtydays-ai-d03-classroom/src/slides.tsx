@@ -52,7 +52,7 @@ function WelcomeSlide() {
           <ul className="meta-chips">
             <li>约 {narration.durationMin} 分钟</li>
             <li>1 次课堂提问</li>
-            <li>在你自己的 AI 里做 1 次</li>
+            <li>动手做 1 次</li>
           </ul>
         </div>
         <div className="outcome-card">
@@ -163,12 +163,12 @@ function PracticeSlide() {
   const { revealed, outcome } = usePractice("cover-edit");
   const showFinished = revealed && outcome !== "correct";
   return (
-    <Frame slideId="practice" eyebrow="你来做 · 在你自己的 AI 里">
+    <Frame slideId="practice" eyebrow="你来做">
       <div className="practice">
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>复制 ① 和 ②，一起发给你的 AI；把它返回的 SVG 贴进 ③ 看图，再对照下面四条。</p>
+            <p>复制 ① 和 ②，一起发给 AI；把它返回的 SVG 贴进 ③ 看图，再对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="cover-edit" checks={CHECKS} />
           {showFinished && <p className="verdict right">右边是做好的两版，对照四条检查</p>}

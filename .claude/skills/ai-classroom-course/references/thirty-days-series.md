@@ -1,0 +1,58 @@
+# 把一整个 30 days 系列做成 AI 课堂课
+
+一个系列 30 天，每天一节课堂课。30 天入门 AI（`general-ai`）是第一个做完的系列，后面的系列照它做。每一天仍按 SKILL.md 的 1–8 步走，这里只写整系列才有的部分。
+
+## 1 拿到课文
+
+课文的唯一来源是 CareerOS（`jr-ai-learning`）。不要从网页或旧文档抄。
+
+```bash
+git -C jr-ai-learning fetch -q origin main
+git -C jr-ai-learning worktree add --detach $TMP/jal origin/main
+# bun 找不到这两个包时：
+mkdir -p $TMP/jal/node_modules/@openwork/types
+echo 'export class LocalError extends Error {}' > $TMP/jal/node_modules/@openwork/types/local-error.ts
+echo '{"name":"@openwork/types"}' > $TMP/jal/node_modules/@openwork/types/package.json
+ln -s "$(find jr-ai-learning -maxdepth 5 -type d -path '*node_modules/zod' | head -1 | xargs realpath)" $TMP/jal/node_modules/zod
+bun run .claude/skills/ai-classroom-course/scripts/export-thirty-days.ts $TMP/jal <series> $TMP/day-sources
+```
+
+每天一个 `dayNN.json`：`zh`/`en` 两份课文，字段有 `why`、`concept`、`ai`、`learner`、`needs`、`source`（练习材料）、`rows`（做好的成品）、`steps`（要求 `prompt`、做对的样子 `good`、怎么检查 `check`、卡住提示 `hint`）、`mistakes`、`checks`、`save`、`transfer`、`tomorrow`、`opening`。导出文件是付费课文，只放临时目录，不提交。用完删掉临时 worktree。
+
+## 2 每天一个目录
+
+- 目录名：`curriculum/lessons/thirtydays-<series 简称>-dNN-classroom`（30 天入门 AI 的简称是 `ai`，如 `thirtydays-ai-d07-classroom`）。
+- `deckId` 与目录名相同；`course` 写系列名（如“30 天入门 AI”）；`lesson` 写 `Day N · <课文标题>`。
+- 从最近做好的一天复制（`thirtydays-ai-d02-classroom` 或 `d03`，带 `src/kit.tsx`），删掉 `node_modules`、`public/images` 里上一天的图，再改。`node_modules` 可以软链到已装好的一天。
+- 每一天的课件独立，不共享运行时代码；`kit.tsx` 复制一份，改动时同步改已做的天。
+
+## 3 整个系列要连起来
+
+- 开场第一页一句话接上一天（“昨天你……今天……”），最后一页小结接 `tomorrow`。
+- 课文里沿用的同一份活动／资料（如 Day 11–20 的“AI 体验聚会”）讲稿里也沿用，不换名字。
+- 课文写明是“练习资料”“练习时钟”的，讲稿用自然的话交代这是本课准备的材料，页面上不写“示例／虚构／演示”。
+- 课文要求连接日历、邮箱、网页、定时任务的天：练习在 CareerOS 里做；课堂只讲和演示，学员在 CareerOS 中间对话框动手。讲稿里说“发给 AI”“在中间对话框里”，不点名 ChatGPT／Claude，也不说“你自己的 AI”。
+
+## 4 配音：刘飞 2.0（30 天入门 AI，Owner 2026-12-05 选定）
+
+正式声音走后端员工语音接口，不走 ElevenLabs：
+
+```bash
+TTS_JWT_FILE=<Owner 给的 600 权限 JWT 文件> \
+TTS_CHAR_CAP=<Owner 批的整系列字数上限> \
+TTS_LEDGER=$TMP/<series>-voice-ledger.json \
+python3 .claude/skills/ai-classroom-course/scripts/record-voice.py lessons/<deck>
+```
+
+- 先对每一天跑 `--dry-run`，把 30 天字数加起来报给 Owner，Owner 批上限后才录。
+- 调用人名下要有员工语音额度（`GET /ai-platform/employee-voice` 看 grants）；没有额度时请 Owner 当场同意开额度，不要先盲调。
+- 录好的文件在 `public/audio/<段落 id>.mp3` 和 `public/audio/manifest.json`（文本哈希、音频哈希），本地课堂数据会优先用它们。改了某一句讲稿，重跑只重录那一句。
+- 多音字：录完听一遍，读错的字改写讲稿（如“差的是”读成 chā，改成“缺的是”）再重录那一句。
+- 不换声音、不换供应商；被限速等一分钟续跑；额度用完就停下报告。
+
+## 5 检查与交付
+
+- 每天：`check-narration.mjs` 通过；`npx tsc -p tsconfig.app.json --noEmit` 0 错；`scripts/review-slides.cjs <端口> <输出前缀>` 每页截图、没有越界；在网页课堂里上一遍（`scripts/walk-lesson.mjs`）。
+- 整系列做完：30 个目录齐全，30 份讲稿都通过，`summary.next` 一天接一天，Day 30 的 `next` 收在系列结束。
+- 付费天（Day 4 起）不登记公开的 `lessons.html`。
+- 推 main 带 `[skip ci]`；没有部署授权不发布。

@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-d22-classroom",
+  "course": "30 天入门 AI",
+  "lesson": "Day 22 · 正常和错误输入都能处理的预算工具",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "speaker": "default",
+    "provider": "elevenlabs-tts",
+    "model": "eleven_v3"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 22,
+    "lessonId": "general-ai",
+    "note": "讲课稿依据 30 天入门 AI Day 22 课文（jr-ai-learning general-ai）；预算规则、测试输入、检查项沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "小工具要处理正常值：6 个人、每人 15 澳元是 90.00 澳元",
+      "空白、负数、小数位不对都要报错，空白不当成 0",
+      "输入一改，旧金额就清掉；测试要记输入、应得和实际"
+    ],
+    "quiz": [
+      {
+        "id": "q1-cost",
+        "slideId": "idea",
+        "question": "6 people at 15 AUD each gives 90 AUD. What is this 90 AUD?",
+        "questionZh": "6 个人、每人 15 澳元，一共 90 澳元。这 90 澳元是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The ticket price",
+            "labelZh": "票价"
+          },
+          {
+            "id": "b",
+            "label": "The income from the event",
+            "labelZh": "活动的收入"
+          },
+          {
+            "id": "c",
+            "label": "The venue fee",
+            "labelZh": "场地费"
+          },
+          {
+            "id": "d",
+            "label": "The practice preparation cost, not a ticket price",
+            "labelZh": "练习用的筹备费用，不是票价"
+          }
+        ],
+        "answer": "d",
+        "explanation": "90 澳元是六人筹备小组的练习费用。活动费用还没定，所以它不是票价。",
+        "explanationEn": "90 AUD is the practice cost for the six-person preparation group. The event fee is not decided, so it is not a ticket price."
+      },
+      {
+        "id": "q2-decimal",
+        "slideId": "normal",
+        "question": "6 people at 15.5 AUD each. What should the tool show?",
+        "questionZh": "6 个人，每人 15.5 澳元，工具该显示多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "90.00 AUD",
+            "labelZh": "90.00 澳元"
+          },
+          {
+            "id": "b",
+            "label": "91.50 AUD",
+            "labelZh": "91.50 澳元"
+          },
+          {
+            "id": "c",
+            "label": "93.00 AUD",
+            "labelZh": "93.00 澳元"
+          },
+          {
+            "id": "d",
+            "label": "15.50 AUD",
+            "labelZh": "15.50 澳元"
+          }
+        ],
+        "answer": "c",
+        "explanation": "6 乘 15.5 等于 93，金额保留两位小数，显示 93.00 澳元。",
+        "explanationEn": "6 × 15.5 = 93, and amounts keep two decimals, so the tool shows 93.00 AUD."
+      },
+      {
+        "id": "q3-three-decimals",
+        "slideId": "bad",
+        "question": "The cost box says 15.555. What should the tool do?",
+        "questionZh": "费用那一格填了 15.555，工具该怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Show an error: more than two decimals",
+            "labelZh": "报错：超过了两位小数"
+          },
+          {
+            "id": "b",
+            "label": "Round it to 15.56 and continue",
+            "labelZh": "四舍五入成 15.56，继续算"
+          },
+          {
+            "id": "c",
+            "label": "Cut it to 15.55 quietly",
+            "labelZh": "悄悄截成 15.55"
+          },
+          {
+            "id": "d",
+            "label": "Treat it as 0",
+            "labelZh": "当成 0"
+          }
+        ],
+        "answer": "a",
+        "explanation": "费用最多两位小数。15.555 超过了，要报错，不悄悄改成别的数。",
+        "explanationEn": "The cost allows at most two decimals. 15.555 is over that, so the tool reports an error instead of quietly changing the number."
+      },
+      {
+        "id": "q4-currency",
+        "slideId": "demo",
+        "question": "You change the currency label from AUD to another currency. What should the tool do?",
+        "questionZh": "把币种标签从澳元改成别的币种，工具该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Convert the amount at an exchange rate",
+            "labelZh": "按汇率换算金额"
+          },
+          {
+            "id": "b",
+            "label": "Add a service fee",
+            "labelZh": "加一笔服务费"
+          },
+          {
+            "id": "c",
+            "label": "Clear the people count",
+            "labelZh": "清掉人数"
+          },
+          {
+            "id": "d",
+            "label": "Change only the label, with no exchange-rate conversion",
+            "labelZh": "只换标签，不做汇率换算"
+          }
+        ],
+        "answer": "d",
+        "explanation": "要求里写明：改币种只换标签，不做汇率换算，也不加别的费用。",
+        "explanationEn": "The request says: changing the currency only changes the label, with no exchange-rate conversion and no extra fees."
+      },
+      {
+        "id": "q5-record",
+        "slideId": "practice",
+        "question": "What should a test record contain?",
+        "questionZh": "测试记录里该写什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only the word “passed”",
+            "labelZh": "只写“通过”"
+          },
+          {
+            "id": "b",
+            "label": "The AI's promise that it works",
+            "labelZh": "AI 保证它能用"
+          },
+          {
+            "id": "c",
+            "label": "The input, the expected result and the actual result",
+            "labelZh": "输入、应得的结果和实际的结果"
+          },
+          {
+            "id": "d",
+            "label": "Nothing, the screen is enough",
+            "labelZh": "什么都不写，看屏幕就行"
+          }
+        ],
+        "answer": "c",
+        "explanation": "每组都记输入、应得和实际，再加一次改回去的恢复。没有真的运行，就不能写测试通过。",
+        "explanationEn": "For each test record the input, the expected result and the actual result, plus one restore. Without actually running it, you cannot write that it passed."
+      }
+    ],
+    "next": "Day 23 · 从活动原文到完整摘要笔记"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "昨天介绍页上，活动费用写的是待确认。今天算另一笔：筹备小组六个人，每人 15 澳元。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一个小计算器：输入对了给总额，输入错了会提醒你。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "一个小计算器",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "它做什么",
+          "text": "先说清楚这个小工具。你输入人数和每人费用，它给出总额。六个人，每人 15 澳元，是 90 澳元。"
+        },
+        {
+          "id": "idea-02",
+          "title": "不是票价",
+          "text": "这 90 澳元是练习用的筹备费用，不是票价。活动费用，还没定。"
+        },
+        {
+          "id": "idea-03",
+          "title": "规则",
+          "text": "规则也要说清，你看右边。人数是不小于 0 的整数，费用不小于 0，最多两位小数。空白要报错，不能当成 0。"
+        }
+      ]
+    },
+    {
+      "id": "normal",
+      "title": "先试正常值",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "normal-01",
+          "title": "第一组",
+          "text": "先试正常的。你看左边，这是做好的小工具。输入 6 和 15，得到 90.00 澳元。"
+        },
+        {
+          "id": "normal-02",
+          "title": "第二组",
+          "text": "再试一组：6 个人，每人 15.5，是 93.00。"
+        },
+        {
+          "id": "normal-03",
+          "title": "零是合法的",
+          "text": "还有 0 个人，每人 15，是 0.00。0 是合法的输入，意思是有这项，只是数是零。留空，才是另一回事。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。人数填了 6，费用那一格留空，工具该怎么办？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-blank",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。空白不是零，是没填。没填就提示，不给总额。"
+          },
+          "wrong:zero": {
+            "text": "当成 0 的话，工具会告诉你：聚餐免费，大家鼓掌。可你只是忘了填。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:default": {
+            "text": "它凭什么知道你想填 15？自动补上的数，你很难发现是它编的。再选一次。"
+          },
+          "other": {
+            "text": "再看一眼题目：费用是空的，工具既不能当 0，也不能替你填。再选一次。"
+          },
+          "revealed": {
+            "text": "第二句才对。空白不当 0，也不自动补数，提示费用没填，不显示总额。"
+          }
+        }
+      }
+    },
+    {
+      "id": "bad",
+      "title": "再试错误输入",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "bad-01",
+          "title": "人数",
+          "text": "再试错的。你看左边这张表，人数是空的、-1、2.5，都要报错。右边的工具会跟着变。"
+        },
+        {
+          "id": "bad-02",
+          "title": "费用",
+          "text": "费用也一样：空的、-1、15.555，都要报错。15.555 有三位小数，超过了两位。"
+        },
+        {
+          "id": "bad-03",
+          "title": "清掉旧金额",
+          "text": "还有一条：输入一改，旧的金额马上清掉。不然屏幕上还留着上一次的 90，错的输入看起来也算出来了。"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：把规则交给 AI",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "想改工具，就把规则和提示一起告诉 AI。你看左边，我把要求写给它。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色这两句：金额保留两位小数；改币种只换标签，不做汇率换算。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边是它给的：一个能打开、能编辑的完整网页，不只是公式的描述。"
+        },
+        {
+          "id": "demo-04",
+          "title": "别加费用",
+          "text": "AI 写预算工具很勤快，有时还顺手加一笔服务费，你根本没说过。要求里就写明，不加别的费用。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先试",
+          "text": "轮到你了。右边就是做好的小工具，照左边四条试一遍：正常的、错的，再改回来。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "想要自己的版本，就把右下角的要求发到 CareerOS 的中间对话框，再回来对照四条打勾。"
+        },
+        {
+          "id": "practice-03",
+          "title": "记下来",
+          "text": "做的时候顺手记下来：输入是什么，该得到什么，实际得到什么。没真的运行，就别写测试通过。"
+        }
+      ],
+      "practice": {
+        "id": "budget-check",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这个工具不光算得对，错的输入也拦得住。"
+          },
+          "wrong:normal": {
+            "text": "先把三组正常值试一遍：90.00、93.00、0.00。哪组不对，就让 AI 照规则改。"
+          },
+          "wrong:invalid": {
+            "text": "把空白、负数、2.5、15.555 一个一个填进去。哪个没报错，就告诉 AI：这种输入也要报错。"
+          },
+          "wrong:clear": {
+            "text": "改一下输入，旧的金额还在吗？让 AI 加一条：输入一变，旧结果立刻清掉。"
+          },
+          "wrong:restore": {
+            "text": "改回 6 和 15，要重新得到 90.00 澳元。别多出别的费用，也别把活动费用算进去。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边的小工具已经做好了，你照四条试一遍，练习记下输入、应得和实际。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：正常值要算对，错误输入要拦住，旧的结果要清掉。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，把筹备小组改成 8 人、每人 20 澳元，再测空白和 0。明天，我们把活动说明整理成一份笔记。"
+        }
+      ]
+    }
+  ]
+}

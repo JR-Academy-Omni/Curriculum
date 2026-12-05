@@ -63,6 +63,12 @@ const quiz = script.summary?.quiz ?? [];
 const slideIds = new Set((script.sections ?? []).map((section) => section.id));
 const classQuestions = (script.sections ?? []).filter((s) => s.practice?.kind === "choice").map((s) => s.id);
 if (quiz.length !== 5) errors.push(`quiz has ${quiz.length} questions (needs exactly 5)`);
+{
+  // Learners must not be able to pass by always picking the same position.
+  const positions = quiz.map((q) => q.options?.findIndex((o) => o.id === q.answer));
+  const most = Math.max(...[0, 1, 2, 3].map((i) => positions.filter((p) => p === i).length));
+  if (quiz.length === 5 && most > 3) errors.push(`quiz answers sit in the same option position ${most} times out of 5; spread them out`);
+}
 for (const q of quiz) {
   if (CJK.test(q.question) || q.options?.some((o) => CJK.test(o.label))) errors.push(`quiz ${q.id}: stem and options must be English`);
   if (!q.options?.some((o) => o.id === q.answer)) errors.push(`quiz ${q.id}: answer "${q.answer}" is not an option`);

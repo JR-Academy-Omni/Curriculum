@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 // Builds public/local-classroom.json: the deck as the classroom shell loads it (steps, speech,
 // in-class exercises with the teacher's reply per outcome, and the end-of-lesson card).
-// Formal narration is not recorded yet (voiceStatus script-only). For local preview only, clips made
-// with the macOS voice in public/audio-local/ are attached when present; without them the shell
-// paces each line by reading time with captions. These clips are never published as lesson audio.
+// Each line's clip: the recorded lesson voice in public/audio/<clip>.mp3 (see narration.voice) when it
+// exists; otherwise a local-preview clip made with the macOS voice in public/audio-local/ (never
+// published); otherwise none, and the shell paces the line by reading time with captions.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const narration = JSON.parse(readFileSync("narration/script.json", "utf8"));
 const deckOrigin = process.env.LOCAL_DECK_ORIGIN || "http://127.0.0.1:4174";
 const localClip = (name) =>
-  existsSync(`public/audio-local/${name}.m4a`) ? `${deckOrigin}/audio-local/${name}.m4a` : undefined;
+  existsSync(`public/audio/${name}.mp3`)
+    ? `${deckOrigin}/audio/${name}.mp3`
+    : existsSync(`public/audio-local/${name}.m4a`)
+      ? `${deckOrigin}/audio-local/${name}.m4a`
+      : undefined;
 const withClips = (practiceId, feedback) =>
   Object.fromEntries(
     Object.entries(feedback).map(([outcome, line]) => [
@@ -19,7 +23,7 @@ const withClips = (practiceId, feedback) =>
     ])
   );
 const fixture = {
-  questGoalId: "local-thirtydays-ai-d03-classroom",
+  questGoalId: `local-${narration.deckId}`,
   lesson: {
     course: narration.course,
     title: narration.lesson,
@@ -31,7 +35,7 @@ const fixture = {
   presentation: {
     renderMode: "react-deck-release",
     deckId: narration.deckId,
-    releaseId: "local-thirtydays-ai-d03-classroom",
+    releaseId: `local-${narration.deckId}`,
     entryUrl: `${deckOrigin}/`,
     manifestUrl: `${deckOrigin}/manifest.json`,
     allowedOrigin: deckOrigin,

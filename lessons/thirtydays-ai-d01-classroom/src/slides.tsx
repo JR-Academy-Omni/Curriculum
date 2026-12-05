@@ -115,7 +115,7 @@ function WelcomeSlide() {
           <ul className="meta-chips">
             <li>约 {narration.durationMin} 分钟</li>
             <li>1 次课堂提问</li>
-            <li>在你自己的 AI 里做 1 次</li>
+            <li>动手做 1 次</li>
           </ul>
         </div>
         <figure className="outcome-card" aria-label="下课时你会有的成果">
@@ -312,12 +312,12 @@ function PracticeSlide() {
   };
 
   return (
-    <Frame slideId="practice" eyebrow="你来做 · 在你自己的 AI 里">
+    <Frame slideId="practice" eyebrow="你来做">
       <div className="practice">
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>打开 ChatGPT、Claude 或你常用的 AI，先发 ①，拿到回复后再发 ②，然后对照下面四条。</p>
+            <p>先发 ①，拿到回复后再发 ②，然后对照下面四条。</p>
           </div>
           <ul className="checklist" aria-label="检查四条">
             {CHECKS.map((item) => {

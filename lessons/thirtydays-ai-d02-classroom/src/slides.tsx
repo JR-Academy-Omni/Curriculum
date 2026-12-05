@@ -56,7 +56,7 @@ function WelcomeSlide() {
           <ul className="meta-chips">
             <li>约 {narration.durationMin} 分钟</li>
             <li>1 次课堂提问</li>
-            <li>在你自己的 AI 里做 1 次</li>
+            <li>动手做 1 次</li>
           </ul>
         </div>
         <figure className="outcome-card" aria-label="下课时你会有的成果">
@@ -176,7 +176,7 @@ const CHECKS = [
 function PracticeSlide() {
   const { revealed, outcome } = usePractice("notice-list");
   return (
-    <Frame slideId="practice" eyebrow="你来做 · 在你自己的 AI 里">
+    <Frame slideId="practice" eyebrow="你来做">
       <div className="practice">
         <div className="stack">
           <div className="task">

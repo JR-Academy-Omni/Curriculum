@@ -8,14 +8,15 @@ description: "把一天课文（30 days 每一天、或任意一节课）做成 
 PRD（唯一说明）：根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md`。
 课件与课堂桥接的技术细节：`../talk-deck/references/classroom-lesson.md`（第 5–7 步用它）。
 讲课风格：[`references/voice-style.md`](references/voice-style.md)，写讲稿前必须读完。
-参考成品：`curriculum/lessons/thirtydays-ai-d01-classroom/`（Day 1，在自己的 AI 里做再自查）、`thirtydays-ai-d02-classroom/`、`thirtydays-ai-d03-classroom/`；`sql-l01-classroom/`（程序判题练习）。
+整个 30 days 系列一次做完：[`references/thirty-days-series.md`](references/thirty-days-series.md)（课文导出、目录命名、整系列衔接、刘飞 2.0 配音）。
+参考成品：30 天入门 AI 全部 30 天 `curriculum/lessons/thirtydays-ai-dNN-classroom/`（Day 1 动手后自查）、`thirtydays-ai-d02-classroom/`、`thirtydays-ai-d03-classroom/`；`sql-l01-classroom/`（程序判题练习）。
 
 ## 边界
 
 - 全程在订阅会话里做，不调用付费模型 API；不跑全量本机 lint/type-check/build。
 - 只用课文里的事实。数字、价格、名字、学员故事不能新编。
 - 页面上不出现“示例／虚构／演示”字样。
-- 正式配音（ElevenLabs）和发布需要 Owner 当次授权；本地预览可用系统声音，放 `public/audio-local/`（已 gitignore），不发布。
+- 正式配音和发布需要 Owner 当次授权（30 天入门 AI 用刘飞 2.0，见系列说明第 4 节；其他课默认 ElevenLabs）；本地预览可用系统声音，放 `public/audio-local/`（已 gitignore），不发布。
 - Day 1–3 以外属于付费课文：课堂课只经鉴权交付，不登记公开的 `lessons.html`。
 
 ## 工作流（每一天一遍，按顺序，不跳步）
@@ -30,7 +31,7 @@ PRD（唯一说明）：根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md`
 - **这节课只讲一件事**（一句话），下课时学员手里有什么（课文的成品）。
 - **8 页左右**：开场 → 讲解（1–2 页）→ 课堂提问 → 老师演示 → 你来做 → 核对 → 小结。
 - **课堂提问**：一道选择题，考最常见的那个错（如“人数忘了算自己”）。
-- **随堂练习类型**：`sql`（程序判题）／`task`（在自己的 AI 里做，对照检查项自查；每条“没做到”对应一个 `wrong:<检查项>` 讲评）／`choice`。
+- **随堂练习类型**：`sql`（程序判题）／`task`（动手发给 AI，对照检查项自查；每条“没做到”对应一个 `wrong:<检查项>` 讲评）／`choice`。
 - **按错法讲评**：从课文“常见错误”挑 2–4 个，每个一句老师讲评。
 - **5 道小测**：只考讲过的，不重复课堂提问。
 - 每 90 秒左右一次互动；全课 ≤ 20 分钟（讲稿约 260 字／分钟）。
@@ -70,11 +71,11 @@ node scripts/build-local-classroom-fixture.mjs      # 生成本地课堂数据
 npx vite --port 4174 --host 127.0.0.1 --strictPort  # 本地课件
 ```
 
-打开 web-zh `/dev/classroom/ccdv-f`（读 `127.0.0.1:4174`），从头上到小结卡：提问答错再答对、练习至少一条“没做到”再完成、做完小测、看小结卡；1440×900 和手机各截图。
+打开 web-zh `/dev/classroom/ccdv-f`（读 `127.0.0.1:4174`），或用 `scripts/walk-lesson.mjs` 自动上一遍；从头上到小结卡：提问答错再答对、练习至少一条“没做到”再完成、做完小测、看小结卡；1440×900 和手机各截图。每页截图并查越界：`node scripts/review-slides.cjs <端口> <输出前缀>`。
 
 ### 9 配音与发布（需授权）
 
-见 PRD 第 6 节。没有授权时停在第 8 步，报告“本地已完成，未配音、未部署”。
+先 `python3 scripts/record-voice.py lessons/<deck> --dry-run` 报字数；Owner 批了声音和字数上限后再录（系列说明第 4 节）。发布见 PRD 第 6 节。没有授权时停在第 8 步，报告“本地已完成，未配音、未部署”。
 
 ## 批量
 
