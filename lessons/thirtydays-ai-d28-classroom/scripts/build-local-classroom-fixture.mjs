@@ -26,6 +26,7 @@ const fixture = {
   questGoalId: `local-${narration.deckId}`,
   lesson: {
     course: narration.course,
+    ...(narration.teacher ? { teacher: narration.teacher } : {}),
     title: narration.lesson,
     durationMin: narration.durationMin,
     takeaways: narration.summary.takeaways,

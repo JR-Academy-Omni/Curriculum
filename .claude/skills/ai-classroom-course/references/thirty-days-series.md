@@ -37,15 +37,19 @@ bun run .claude/skills/ai-classroom-course/scripts/export-thirty-days.ts $TMP/ja
 
 正式声音走后端员工语音接口，不走 ElevenLabs：
 
+**登录不要 Owner 复制 token。** 跑 `node .claude/skills/ai-classroom-course/scripts/voice-login.mjs`：用员工浏览器授权（desktop-sso，client `staff-skills`），自动打开 `https://jracademy.ai/desktop-auth?request_id=…`，Owner 在浏览器点“允许”，脚本换到 token 存 `~/.jr-omni/classroom-voice-jwt`（600）。不得去浏览器、钥匙串或磁盘里找 token。
+
+**老师要和声音对上。** 刘飞 2.0 是男声，讲稿 `script.json` 顶层写 `"teacher": "xiaofei"`（课堂显示小飞老师和他的照片）；讲稿里老师自称也要写“我是小飞老师”。不写 `teacher` 就是小花老师（女声，ElevenLabs `amy`）。可选老师在网页课堂 `ClassroomMode/teachers.ts`，加新老师要同时加照片和中英文名字。
+
 ```bash
-TTS_JWT_FILE=<Owner 给的 600 权限 JWT 文件> \
+TTS_JWT_FILE=~/.jr-omni/classroom-voice-jwt \
 TTS_CHAR_CAP=<Owner 批的整系列字数上限> \
 TTS_LEDGER=$TMP/<series>-voice-ledger.json \
 python3 .claude/skills/ai-classroom-course/scripts/record-voice.py lessons/<deck>
 ```
 
 - 先对每一天跑 `--dry-run`，把 30 天字数加起来报给 Owner，Owner 批上限后才录。
-- 调用人名下要有员工语音额度（`GET /ai-platform/employee-voice` 看 grants）；没有额度时请 Owner 当场同意开额度，不要先盲调。
+- 调用人名下要有员工语音额度（`GET /ai-platform/employee-voice` 看 grants）；没有额度时请 Owner 当场同意开额度，再用 `POST /admin-cms/employee-voice/grants`（`config_id` 取刘飞 2.0 所在的豆包配置，`allowed_voices: ["liufei-2"]`，字数=Owner 批的上限，带 `Idempotency-Key`）开出来，不要先盲调。2026-12-06 30 天入门 AI 开的是 42,000 字、14 天。
 - 录好的文件在 `public/audio/<段落 id>.mp3` 和 `public/audio/manifest.json`（文本哈希、音频哈希），本地课堂数据会优先用它们。改了某一句讲稿，重跑只重录那一句。
 - 多音字：录完听一遍，读错的字改写讲稿（如“差的是”读成 chā，改成“缺的是”）再重录那一句。
 - 不换声音、不换供应商；被限速等一分钟续跑；额度用完就停下报告。

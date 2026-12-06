@@ -16,7 +16,7 @@ PRD（唯一说明）：根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md`
 - 全程在订阅会话里做，不调用付费模型 API；不跑全量本机 lint/type-check/build。
 - 只用课文里的事实。数字、价格、名字、学员故事不能新编。
 - 页面上不出现“示例／虚构／演示”字样。
-- 正式配音和发布需要 Owner 当次授权（30 天入门 AI 用刘飞 2.0，见系列说明第 4 节；其他课默认 ElevenLabs）；本地预览可用系统声音，放 `public/audio-local/`（已 gitignore），不发布。
+- 正式配音和发布需要 Owner 当次授权（30 天入门 AI 用刘飞 2.0，见系列说明第 4 节；其他课默认 ElevenLabs）。老师跟声音走：男声刘飞写 `"teacher": "xiaofei"`（小飞老师），女声默认小花老师，讲稿里的自称一起改；本地预览可用系统声音，放 `public/audio-local/`（已 gitignore），不发布。
 - Day 1–3 以外属于付费课文：课堂课只经鉴权交付，不登记公开的 `lessons.html`。
 
 ## 工作流（每一天一遍，按顺序，不跳步）
