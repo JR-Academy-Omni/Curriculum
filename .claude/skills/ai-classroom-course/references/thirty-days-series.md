@@ -51,6 +51,7 @@ python3 .claude/skills/ai-classroom-course/scripts/record-voice.py lessons/<deck
 - 先对每一天跑 `--dry-run`，把 30 天字数加起来报给 Owner，Owner 批上限后才录。
 - 调用人名下要有员工语音额度（`GET /ai-platform/employee-voice` 看 grants）；没有额度时请 Owner 当场同意开额度，再用 `POST /admin-cms/employee-voice/grants`（`config_id` 取刘飞 2.0 所在的豆包配置，`allowed_voices: ["liufei-2"]`，字数=Owner 批的上限，带 `Idempotency-Key`）开出来，不要先盲调。2026-12-06 30 天入门 AI 开的是 42,000 字、14 天。
 - 录好的文件在 `public/audio/<段落 id>.mp3` 和 `public/audio/manifest.json`（文本哈希、音频哈希），本地课堂数据会优先用它们。改了某一句讲稿，重跑只重录那一句。
+- 讲稿写成念出来的样子（课件照旧显示原文）：文件名拆开念，`event-notes.txt` 写“event notes 点 T X T”，`notes/summary.md` 写“notes 文件夹里的 summary 点 M D”；金额写“96 澳元”，不写 AUD；代码、报错码写中文意思。
 - 多音字：录完听一遍，读错的字改写讲稿（如“差的是”读成 chā，改成“缺的是”）再重录那一句。
 - 不换声音、不换供应商；被限速等一分钟续跑；额度用完就停下报告。
 

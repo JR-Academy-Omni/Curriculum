@@ -37,6 +37,22 @@ class DeploymentBoundaryTests(unittest.TestCase):
         ], self.root)
         self.assertEqual((result.mode, result.decks, result.catalog), ("lessons", ["alpha", "beta"], False))
 
+    def test_paid_thirty_days_lessons_never_reach_the_public_site(self):
+        for slug in ["thirtydays-ai-d03-classroom", "thirtydays-ai-d04-classroom", "thirtydays-devops-d30-classroom"]:
+            directory = self.root / "lessons" / slug
+            directory.mkdir(parents=True)
+            (directory / "index.html").write_text("<!doctype html>")
+        result = scope.classify_changes([
+            "lessons/thirtydays-ai-d03-classroom/src/slides.tsx",
+            "lessons/thirtydays-ai-d04-classroom/public/audio/welcome-01.mp3",
+            "lessons/thirtydays-devops-d30-classroom/narration/script.json",
+        ], self.root)
+        self.assertEqual((result.mode, result.decks), ("lessons", ["thirtydays-ai-d03-classroom"]))
+        paid_only = scope.classify_changes(["lessons/thirtydays-ai-d04-classroom/src/slides.tsx"], self.root)
+        self.assertEqual(paid_only.mode, "none")
+        with self.assertRaises(scope.ScopeError):
+            scope.select_scope("", "HEAD", "thirtydays-devops-d30-classroom", False, self.root)
+
     def test_catalog_only_does_not_build_any_deck(self):
         result = scope.classify_changes(["lessons.html"], self.root)
         self.assertEqual(result.outputs(), "mode=lessons\ndecks=[]\ncatalog=true\n")
