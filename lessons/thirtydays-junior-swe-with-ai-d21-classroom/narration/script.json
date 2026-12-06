@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d21-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 21 · 扩展健康检查",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 21,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 21 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "存活回答“进程在不在”，就绪回答“现在能不能接请求”",
+      "就绪依赖真实状态：监听成功才设为就绪，测试传 isReady: () => false 检查 503",
+      "新增 /health/live 和 /health/ready，原来的 /health 不改"
+    ],
+    "quiz": [
+      {
+        "id": "q1-503",
+        "slideId": "idea",
+        "question": "What does /health/ready return while the service is starting?",
+        "questionZh": "服务还在启动时，/health/ready 返回什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "200 {\"status\":\"ready\"}",
+            "labelZh": "200 {\"status\":\"ready\"}"
+          },
+          {
+            "id": "b",
+            "label": "404",
+            "labelZh": "404"
+          },
+          {
+            "id": "c",
+            "label": "503 {\"status\":\"starting\"}",
+            "labelZh": "503 {\"status\":\"starting\"}"
+          },
+          {
+            "id": "d",
+            "label": "500",
+            "labelZh": "500"
+          }
+        ],
+        "answer": "c",
+        "explanation": "未就绪时返回 503 和 {\"status\":\"starting\"}；503 的意思是“暂时不能服务”。",
+        "explanationEn": "Not ready returns 503 with {\"status\":\"starting\"}; 503 means temporarily unavailable."
+      },
+      {
+        "id": "q2-ready-meaning",
+        "slideId": "idea",
+        "question": "What does 'ready' mean in this project?",
+        "questionZh": "这个项目里“就绪”是什么意思？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The server has started listening on its port",
+            "labelZh": "服务器已经开始监听端口"
+          },
+          {
+            "id": "b",
+            "label": "npm test passes",
+            "labelZh": "npm test 通过"
+          },
+          {
+            "id": "c",
+            "label": "The database is full",
+            "labelZh": "数据库满了"
+          },
+          {
+            "id": "d",
+            "label": "A user has logged in",
+            "labelZh": "有用户登录了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "server.ts 里的 ready 标志开始为 false，监听成功之后才设为 true。",
+        "explanationEn": "The ready flag in server.ts starts false and becomes true after listening succeeds."
+      },
+      {
+        "id": "q3-test-503",
+        "slideId": "detail",
+        "question": "How does the test check the 503 without breaking the service?",
+        "questionZh": "测试怎么在不弄坏服务的情况下检查 503？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Unplug the network",
+            "labelZh": "拔网线"
+          },
+          {
+            "id": "b",
+            "label": "Wait for a real failure",
+            "labelZh": "等真的出故障"
+          },
+          {
+            "id": "c",
+            "label": "Kill the process",
+            "labelZh": "杀掉进程"
+          },
+          {
+            "id": "d",
+            "label": "Pass isReady: () => false to createApp",
+            "labelZh": "给 createApp 传 isReady: () => false"
+          }
+        ],
+        "answer": "d",
+        "explanation": "测试里直接传一个返回 false 的函数，不需要真的让服务出问题。",
+        "explanationEn": "Pass a function that returns false; there is no need to really break the service."
+      },
+      {
+        "id": "q4-old",
+        "slideId": "demo",
+        "question": "May you change the response of the original /health?",
+        "questionZh": "能改原来 /health 的响应吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, to {\"status\":\"ready\"}",
+            "labelZh": "可以，改成 {\"status\":\"ready\"}"
+          },
+          {
+            "id": "b",
+            "label": "No: others may depend on it, so add new paths and keep the old one",
+            "labelZh": "不能：别人可能在用，新增路径，旧的不改"
+          },
+          {
+            "id": "c",
+            "label": "Yes, if the tests are updated",
+            "labelZh": "可以，只要把测试也改了"
+          },
+          {
+            "id": "d",
+            "label": "Delete it",
+            "labelZh": "删掉它"
+          }
+        ],
+        "answer": "b",
+        "explanation": "已有的接口别人可能在用。新增，不改旧的；health.test.ts 不改动也要通过。",
+        "explanationEn": "Existing endpoints may be in use. Add, do not change; health.test.ts must pass unchanged."
+      },
+      {
+        "id": "q5-listen-error",
+        "slideId": "verify",
+        "question": "The port is already taken when the server starts. What should server.ts do?",
+        "questionZh": "启动时端口已被占用，server.ts 应该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Print the reason and exit with code 1, without setting ready",
+            "labelZh": "打印原因并以退出码 1 结束，不设为就绪"
+          },
+          {
+            "id": "b",
+            "label": "Set ready to true anyway",
+            "labelZh": "照样设为就绪"
+          },
+          {
+            "id": "c",
+            "label": "Print listening and continue",
+            "labelZh": "打印 listening 继续"
+          },
+          {
+            "id": "d",
+            "label": "Retry forever",
+            "labelZh": "无限重试"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Express 5 会把监听错误传给 listen 的回调。先检查它，打印原因，以退出码 1 结束。",
+        "explanationEn": "Express 5 passes the listen error to the callback. Check it, print the reason and exit with code 1."
+      }
+    ],
+    "next": "Day 22 · 给每个请求加编号"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。新接口已经合进主线。接下来几天，我们为上线做准备，先从健康检查开始。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "把“进程还活着”和“可以接请求了”分成两个检查，并写好测试。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时就绪检查会诚实地说：我还在启动，请稍等。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "两个不同的问题",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "存活",
+          "text": "你看左边这张表。存活检查问的是：进程还活着吗？要是没了，根本不会有响应。"
+        },
+        {
+          "id": "idea-02",
+          "title": "就绪",
+          "text": "就绪检查问的是：现在能接请求了吗？还没准备好，就回五零三，告诉对方“我还在启动”。"
+        },
+        {
+          "id": "idea-03",
+          "title": "定义",
+          "text": "在这个项目里，就绪的意思很简单：服务器已经开始监听端口了。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "测试里传一个返回 false 的函数",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "第二个参数",
+          "text": "先写测试。让创建应用的函数多接收一个选项，里面放一个判断是否就绪的函数。"
+        },
+        {
+          "id": "detail-02",
+          "title": "传个假的",
+          "text": "测试里不用真的把服务弄坏，传一个永远说“没好”的函数就行。比真的去拔网线体面多了。",
+          "tone": "humor"
+        },
+        {
+          "id": "detail-03",
+          "title": "先失败",
+          "text": "你看右边。先运行它，应该失败：要么提示不接受第二个参数，要么就绪路径是四零四。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。要是就绪检查永远返回两百，会有什么问题？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。部署平台靠它决定要不要把流量给你。永远说准备好了，就会在启动的一瞬间收到请求。"
+          },
+          "wrong:stable": {
+            "text": "一个永远说“我没事”的检查，就像一个永远说“马上到”的朋友，听着安心，其实没用。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:slow": {
+            "text": "和速度无关。问题是它回答不了“现在能不能接请求”。再选一次。"
+          },
+          "other": {
+            "text": "看右边：部署平台拿就绪检查来决定什么？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第二个：它回答不了能不能接请求，平台会在没准备好时就把流量给它。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：先只写测试，不改实现",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在请 AI 帮忙。你看左边，先只要测试。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：只写这个测试文件，覆盖三种情况；不要改实现。"
+        },
+        {
+          "id": "demo-03",
+          "title": "实现",
+          "text": "测试失败以后，再实现。你看右边，准备好就回就绪，没好就回五零三和“启动中”。"
+        },
+        {
+          "id": "demo-04",
+          "title": "旧的不动",
+          "text": "原来的健康检查一个字都不改。别人可能正在用它。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先写笔记",
+          "text": "轮到你了。先在笔记里写三个路径各回答什么问题，再定义就绪。"
+        },
+        {
+          "id": "practice-02",
+          "title": "测试和实现",
+          "text": "然后在 CareerOS 的中间对话框里，把右边这段发给 AI，先看测试失败，再实现。最后启动服务，亲手请求三个路径，把结果写进笔记，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "再对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。部署平台现在能分清：该重启它，还是该等它。"
+          },
+          "wrong:both": {
+            "text": "让就绪依赖一个真实的状态，并且写一个让它未就绪的测试，期望五零三。"
+          },
+          "wrong:old": {
+            "text": "已有的接口别人可能在用。新增，不改旧的。把原来的健康检查改回去。"
+          },
+          "wrong:listen": {
+            "text": "先检查回调里的错误，有错就打印原因，以非零状态退出；没错才设为就绪。"
+          },
+          "wrong:seen": {
+            "text": "启动服务，亲手请求三个路径，把你看到的状态码和响应抄进笔记。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是三个路径的说明，你照着在笔记里填表，再一个一个去请求。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "监听失败时，不能设为就绪",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "看真实响应",
+          "text": "最后亲手请求一次。你看左边，就绪检查回两百，内容是就绪。"
+        },
+        {
+          "id": "verify-02",
+          "title": "监听失败",
+          "text": "还有一个坑：端口被占用时，监听会失败。回调里先检查错误，打印原因，以退出码一结束，别把就绪设成真。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "核对完，提交代码、测试和笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你看右边，今天三件事：存活和就绪分开，就绪依赖真实状态，旧接口一个字不改。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们给每个请求编一个号，出了问题能顺着它找到那一次请求。"
+        }
+      ]
+    }
+  ]
+}

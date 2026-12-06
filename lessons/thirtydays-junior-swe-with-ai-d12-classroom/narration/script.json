@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d12-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 12 · 找到根因并修复",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 12,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 12 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "看代码之前先写一条能解释“u1/u2 没事、u1/u10 有事”的假设",
+      "根因要写机制：按前缀比较用户 id，所以 u10、u11 都被当成 u1 的",
+      "回归测试修复前失败、修复后通过，两份输出都留着"
+    ],
+    "quiz": [
+      {
+        "id": "q1-startswith",
+        "slideId": "detail",
+        "question": "What is \"u10\".startsWith(\"u1\")?",
+        "questionZh": "\"u10\".startsWith(\"u1\") 的结果是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "true",
+            "labelZh": "true"
+          },
+          {
+            "id": "b",
+            "label": "false",
+            "labelZh": "false"
+          },
+          {
+            "id": "c",
+            "label": "undefined",
+            "labelZh": "undefined"
+          },
+          {
+            "id": "d",
+            "label": "It throws an error",
+            "labelZh": "报错"
+          }
+        ],
+        "answer": "a",
+        "explanation": "u10 以 u1 开头，所以是 true；这就是 u10 的待办混进 u1 列表的原因。",
+        "explanationEn": "u10 starts with u1, so it is true; that is why u10's todos appear in u1's list."
+      },
+      {
+        "id": "q2-why-hidden",
+        "slideId": "detail",
+        "question": "Why did the existing tests not catch the problem?",
+        "questionZh": "为什么原来的测试没发现这个问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "They were skipped",
+            "labelZh": "它们被跳过了"
+          },
+          {
+            "id": "b",
+            "label": "They only use u1 and u2, and u2 does not start with u1",
+            "labelZh": "它们只用 u1 和 u2，u2 不以 u1 开头"
+          },
+          {
+            "id": "c",
+            "label": "Jest ignores filters",
+            "labelZh": "Jest 不检查过滤"
+          },
+          {
+            "id": "d",
+            "label": "The patch also changed the tests",
+            "labelZh": "补丁也改了测试"
+          }
+        ],
+        "answer": "b",
+        "explanation": "测试数据里只有 u1 和 u2，u2 不以 u1 开头，所以看不出来。",
+        "explanationEn": "The test data has only u1 and u2, and u2 does not start with u1, so the problem stays hidden."
+      },
+      {
+        "id": "q3-fix",
+        "slideId": "demo",
+        "question": "What is the minimal fix?",
+        "questionZh": "最小的修法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rewrite memory-store.ts",
+            "labelZh": "重写 memory-store.ts"
+          },
+          {
+            "id": "b",
+            "label": "Delete the regression test",
+            "labelZh": "删掉回归测试"
+          },
+          {
+            "id": "c",
+            "label": "Change the filter back to todo.userId === userId and delete prefix",
+            "labelZh": "把过滤改回 todo.userId === userId，并删掉 prefix"
+          },
+          {
+            "id": "d",
+            "label": "Add toLowerCase to both sides",
+            "labelZh": "两边都加 toLowerCase"
+          }
+        ],
+        "answer": "c",
+        "explanation": "只动 listTodos 的两行：改回比较整个 id，删掉不再用的 prefix 变量。",
+        "explanationEn": "Change only two lines in listTodos: compare the whole id and remove the unused prefix variable."
+      },
+      {
+        "id": "q4-proof",
+        "slideId": "verify",
+        "question": "Your regression test passes both before and after the fix. What does it mean?",
+        "questionZh": "回归测试在修复前后都通过，说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The fix is perfect",
+            "labelZh": "修得很完美"
+          },
+          {
+            "id": "b",
+            "label": "The bug was not real",
+            "labelZh": "问题不存在"
+          },
+          {
+            "id": "c",
+            "label": "Nothing, that is normal",
+            "labelZh": "正常现象"
+          },
+          {
+            "id": "d",
+            "label": "It does not test the problem; you must see it fail before the fix",
+            "labelZh": "它没测到问题；必须亲眼看到它在修复前失败"
+          }
+        ],
+        "answer": "d",
+        "explanation": "回归测试必须在修复前失败。可以把修复临时撤掉再运行一次确认。",
+        "explanationEn": "A regression test must fail before the fix. Temporarily undo the fix and run it to confirm."
+      },
+      {
+        "id": "q5-merge",
+        "slideId": "verify",
+        "question": "How do you bring the fix back to swe30?",
+        "questionZh": "怎么把修复合回 swe30？",
+        "options": [
+          {
+            "id": "a",
+            "label": "git push --force",
+            "labelZh": "git push --force"
+          },
+          {
+            "id": "b",
+            "label": "git switch swe30, then git merge --ff-only swe30-bug1",
+            "labelZh": "git switch swe30，再 git merge --ff-only swe30-bug1"
+          },
+          {
+            "id": "c",
+            "label": "Copy the files by hand",
+            "labelZh": "手动复制文件"
+          },
+          {
+            "id": "d",
+            "label": "git reset --hard swe30-bug1",
+            "labelZh": "git reset --hard swe30-bug1"
+          }
+        ],
+        "answer": "b",
+        "explanation": "切回 swe30，用 --ff-only 快进合并；不能快进时请 AI 检查分支关系，不要强行合并或重置。",
+        "explanationEn": "Switch to swe30 and fast-forward with --ff-only; if it cannot, ask the AI to check the branches instead of forcing or resetting."
+      }
+    ],
+    "next": "Day 13 · 复现第二个 bug"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你把问题关进了一个会失败的测试。今天找根因，再修好它。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "重点不是哪一行错了，而是为什么会这样。要能用一句“因为、所以”讲清楚。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，同一条命令，昨天失败，今天通过。两份输出都留着，就是证据。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先写假设，再看代码",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先假设",
+          "text": "看代码之前，先写一条假设。你看右边这张表，u 一和 u 二没事，u 一和 u 十就出事。"
+        },
+        {
+          "id": "idea-02",
+          "title": "解释这一对",
+          "text": "你的假设必须解释这个差别。"
+        },
+        {
+          "id": "idea-03",
+          "title": "字面关系",
+          "text": "提示一下：大声念出来，u 一，u 十。u 一，正好是 u 十的开头。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "拿 \"u10\" 对 \"u1\" 演算一遍",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "那一行",
+          "text": "带着假设，去存储层找按用户挑待办的那一行。你看右边黄色这两行。"
+        },
+        {
+          "id": "detail-02",
+          "title": "前缀",
+          "text": "它不是比较两个编号是否相等，而是看待办的编号，是不是以这个用户的编号开头。u 十，确实以 u 一开头。"
+        },
+        {
+          "id": "detail-03",
+          "title": "为什么没发现",
+          "text": "原来的测试只用 u 一和 u 二，u 二和 u 一八竿子打不着，所以这个问题一直安安静静地躲着。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。下面哪一句，是合格的根因？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。它讲出了机制：按前缀比较，所以凡是以 u 一开头的编号都会被算进来。"
+          },
+          "wrong:vague": {
+            "text": "过滤有问题，这话就像医生说“你身体有点问题”。哪儿？为什么？再选一次。",
+            "tone": "humor"
+          },
+          "wrong:symptom": {
+            "text": "这是现象，报告里就写着。根因要说清楚，为什么会多出来。再选一次。"
+          },
+          "other": {
+            "text": "试着把每一句套到 u 十一身上，哪一句还能解释？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第三句：因为按前缀比较编号，所以以 u 一开头的编号都会被当作 u 一的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 逐步演算一个输入",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "找到那一行，可以请 AI 帮你演算。你看左边，我只给它一个具体输入。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：逐步算出这一行的结果；说明依据是哪一个运算符。结论要靠具体输入来证明。"
+        },
+        {
+          "id": "demo-03",
+          "title": "修法",
+          "text": "右边是最小的修法：改回比较整个编号是否相等，就这一行。"
+        },
+        {
+          "id": "demo-04",
+          "title": "多余的变量",
+          "text": "那个不再用的中间变量也删掉。检查用户的函数已经保证了格式，不需要再转小写。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "假设和演算",
+          "text": "轮到你了。先写假设，再打开那一行，在 CareerOS 的中间对话框里把右边这段发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "修和合",
+          "text": "写一句有机制的根因，用最小改动修好，存下通过的输出，再跑一遍全部测试。提交以后，切回主线，快进合并。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。第一个问题，从现象到根因到修复，一步都没少。"
+          },
+          "wrong:before-after": {
+            "text": "你必须亲眼看到它在修复前失败。把修复临时撤掉再运行一次，确认它变红，再恢复。"
+          },
+          "wrong:mechanism": {
+            "text": "把现象和原因分两行写：多出别人的待办，是现象；用前缀比较，是原因。再合成一句。"
+          },
+          "wrong:minimal": {
+            "text": "修复提交只放修复。想整理代码，另开一个提交。让 AI 撤掉多余的改动。"
+          },
+          "wrong:merged": {
+            "text": "提示不能快进，说明主线上有新提交。把情况告诉 AI，请它检查分支关系，不要强行合并，也不要重置。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是写好的根因和证据，你对照代码，自己演算一遍 u 十和 u 一。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "根因换个 id 也成立",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "套用",
+          "text": "最后检查根因。你看左边，把它套到 u 十一身上，依然成立，说明你讲的是机制。"
+        },
+        {
+          "id": "verify-02",
+          "title": "证据",
+          "text": "证据栏同时写着修复前的失败和修复后的通过。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交和合并",
+          "text": "提交以后，切回主线，用只允许快进的方式合并。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先写假设，用具体输入证明，根因写成“因为、所以”。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，第二个问题来了，这次只有一份报告，你要自己判断出了什么事。"
+        }
+      ]
+    }
+  ]
+}

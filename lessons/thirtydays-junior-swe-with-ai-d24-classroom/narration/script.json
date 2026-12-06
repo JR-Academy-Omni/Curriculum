@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d24-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 24 · 从日志里找第一条有效错误",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 24,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 24 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "从头读到尾给每行归类：提示和 400、404 都不是服务故障",
+      "同样的错误第一次出现的位置才是起点；栈属于它后面那一行 JSON",
+      "日志里看不出来的事要老实写出来，并说明还需要什么信息"
+    ],
+    "quiz": [
+      {
+        "id": "q1-warning",
+        "slideId": "idea",
+        "question": "What is the DeprecationWarning on lines 1–2?",
+        "questionZh": "第 1–2 行的 DeprecationWarning 是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The root cause",
+            "labelZh": "根因"
+          },
+          {
+            "id": "b",
+            "label": "A Node notice about a deprecated module, not an application error",
+            "labelZh": "Node 对被弃用模块的提醒，不是应用出错"
+          },
+          {
+            "id": "c",
+            "label": "A 500 error",
+            "labelZh": "一个 500 错误"
+          },
+          {
+            "id": "d",
+            "label": "A client error",
+            "labelZh": "客户端错误"
+          }
+        ],
+        "answer": "b",
+        "explanation": "它是 Node 的提示，每次启动都可能出现，不是应用出错。",
+        "explanationEn": "It is a Node notice that may appear on every start; it is not an application error."
+      },
+      {
+        "id": "q2-pair",
+        "slideId": "detail",
+        "question": "Which request does the stack on lines 10–14 belong to?",
+        "questionZh": "第 10–14 行的栈属于哪次请求？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Line 15: POST /users/u2/todos, 500",
+            "labelZh": "第 15 行：POST /users/u2/todos，500"
+          },
+          {
+            "id": "b",
+            "label": "Line 9: GET /users/u2/todos, 200",
+            "labelZh": "第 9 行：GET /users/u2/todos，200"
+          },
+          {
+            "id": "c",
+            "label": "Line 7: the 400",
+            "labelZh": "第 7 行：那个 400"
+          },
+          {
+            "id": "d",
+            "label": "None",
+            "labelZh": "哪个都不属于"
+          }
+        ],
+        "answer": "a",
+        "explanation": "栈在响应结束之前打印，请求日志在响应结束时写，所以它属于后面那一行 JSON。",
+        "explanationEn": "The stack prints before the response ends and the log line is written at the end, so it belongs to the next JSON line."
+      },
+      {
+        "id": "q3-location",
+        "slideId": "detail",
+        "question": "Where does the error happen in the code?",
+        "questionZh": "错误发生在代码的哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "health.ts",
+            "labelZh": "health.ts"
+          },
+          {
+            "id": "b",
+            "label": "error-handler.ts line 19",
+            "labelZh": "error-handler.ts 第 19 行"
+          },
+          {
+            "id": "c",
+            "label": "memory-store.ts line 46, title.trim(), called from users.ts line 29",
+            "labelZh": "memory-store.ts 第 46 行 title.trim()，由 users.ts 第 29 行调用"
+          },
+          {
+            "id": "d",
+            "label": "app.ts",
+            "labelZh": "app.ts"
+          }
+        ],
+        "answer": "c",
+        "explanation": "栈第一行说出了什么错，第二行说在哪：addTodo 在第 46 行对 undefined 调用 trim()。",
+        "explanationEn": "The first stack line says what failed and the next says where: addTodo calls trim() on undefined at line 46."
+      },
+      {
+        "id": "q4-unknown",
+        "slideId": "demo",
+        "question": "Why is title undefined, according to the log?",
+        "questionZh": "按照日志，title 为什么是 undefined？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The client did not send it",
+            "labelZh": "客户端没传"
+          },
+          {
+            "id": "b",
+            "label": "The route forgot to check it",
+            "labelZh": "路由忘了检查"
+          },
+          {
+            "id": "c",
+            "label": "The store deleted it",
+            "labelZh": "存储层删掉了它"
+          },
+          {
+            "id": "d",
+            "label": "The log cannot tell: it has no request body, so you need the route code or the caller's request",
+            "labelZh": "日志看不出来：日志里没有请求体，需要看路由代码或调用方的请求"
+          }
+        ],
+        "answer": "d",
+        "explanation": "日志里没有请求体（有意不记），不能编造原因；写进“日志里看不出来的”。",
+        "explanationEn": "The log has no body (on purpose), so do not invent a cause; list it as something the log cannot tell."
+      },
+      {
+        "id": "q5-improve",
+        "slideId": "verify",
+        "question": "What change would make the next log easier to read?",
+        "questionZh": "加什么能让下次的日志更容易读？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Log every request body",
+            "labelZh": "记下所有请求体"
+          },
+          {
+            "id": "b",
+            "label": "Write res.locals.requestId together with the error when it is printed",
+            "labelZh": "打印错误时把 res.locals.requestId 一起写进去"
+          },
+          {
+            "id": "c",
+            "label": "Remove the request logs",
+            "labelZh": "删掉请求日志"
+          },
+          {
+            "id": "d",
+            "label": "Print fewer errors",
+            "labelZh": "少打印错误"
+          }
+        ],
+        "answer": "b",
+        "explanation": "让每个栈都带上请求编号，就不用靠相邻的行去猜它属于哪次请求。",
+        "explanationEn": "With the request id on every stack, you no longer guess from neighbouring lines."
+      }
+    ],
+    "next": "Day 25 · 写一份运行手册"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你让服务写出了结构化日志。今天，拿到一段别人的日志，从里面找问题。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "三十六行，混着提示、客户端错误、还有反复出现的报错。你要找的是真正的起因。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你能指着一行说：就是这里开始的，属于这一次请求。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "从第 1 行读到第 36 行，不跳",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "不跳",
+          "text": "从第一行读到最后一行，一行都不跳。你看左边，每一行都归个类。"
+        },
+        {
+          "id": "idea-02",
+          "title": "噪音",
+          "text": "第一行那个弃用提醒，看着很吓人，大写的警告。其实它每次启动都会出现，就像每天早上响的闹钟，不是火警。",
+          "tone": "humor"
+        },
+        {
+          "id": "idea-03",
+          "title": "四零零",
+          "text": "还有，四零零和四零四不是故障。那是客户端发来的东西不对，服务按设计拒绝了它。我们要找的是服务自己的错，通常是五零零。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "栈属于它后面那一行 JSON",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "先后",
+          "text": "找到报错以后，要判断它属于哪次请求。关键在先后：错误栈在响应结束之前打印。"
+        },
+        {
+          "id": "detail-02",
+          "title": "后面那行",
+          "text": "而请求日志在响应结束时才写。所以你看右边，这段栈属于它后面那一行，新建 u 二待办的五零零。"
+        },
+        {
+          "id": "detail-03",
+          "title": "位置",
+          "text": "栈的第一行告诉你出了什么错，第二行告诉你在哪：存储层第四十六行，去空格那里。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。同样的栈出现了四次，哪一处是第一条有效错误？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。同样的错误第一次出现的地方，才是起点。后面那几次只是重复。"
+          },
+          "wrong:last": {
+            "text": "最后一条只是最新的重播，不是首映。回到第一次出现的位置。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:warning": {
+            "text": "那是启动时的提示，不是应用出错。要找的是服务自己的错误。再选一次。"
+          },
+          "other": {
+            "text": "看右边：同样的栈，第一次出现在哪几行？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第三个：第十行开始的那段栈，是同样的错误第一次出现的地方。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 只检查你的推理",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "可以请 AI 检查你的推理，但别让它直接给答案。你看左边。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：不要告诉我答案；只指出我推理里哪一步没有依据。"
+        },
+        {
+          "id": "demo-03",
+          "title": "结论",
+          "text": "你看右边，结论只来自日志和代码：到达存储层的标题是未定义的。"
+        },
+        {
+          "id": "demo-04",
+          "title": "看不出来的",
+          "text": "最重要的是最后一栏：为什么标题是未定义的？日志里没有请求体，我们是故意不记的。所以要老实写：日志里看不出来。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "归类",
+          "text": "轮到你了。从头读到尾，给每一行归类，再找出第一条有效错误和它属于哪次请求。"
+        },
+        {
+          "id": "practice-02",
+          "title": "检查和结论",
+          "text": "在 CareerOS 的中间对话框里，把右边这段连同你的推理发给 AI。然后去代码里看那两行，写结论、看不出来的事，再写一条改进，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。值班的时候，这就是最值钱的本事。"
+          },
+          "wrong:right-line": {
+            "text": "数一数同样的栈出现了几次，第一次出现的位置才是起点。别选提示，也别选最后一条。"
+          },
+          "wrong:pair": {
+            "text": "栈在响应结束之前打印，所以它属于它后面那一行，别用前面那一行。"
+          },
+          "wrong:unknown": {
+            "text": "问自己：为什么标题是未定义的？日志里有答案吗？没有，就写进看不出来的那一栏，说明还需要什么信息。"
+          },
+          "wrong:client": {
+            "text": "问一句：这一行是服务自己出了问题，还是客户端发来的东西不对？四零零和四零四是后者。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是做好的分类，你对照日志一行一行看，理解每一类为什么这样分。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "下次怎样更容易读",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "改进",
+          "text": "最后写一条改进。你看左边，打印错误时把请求编号一起写进去，每个栈都带编号。"
+        },
+        {
+          "id": "verify-02",
+          "title": "今天的困难",
+          "text": "这条改进来自今天真实的困难：栈里没有编号，只能靠相邻的行去猜。两个请求同时出错，就猜不准了。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你看右边，今天三件事：先排除噪音，栈配后面那行请求，看不出来的就老实写看不出来。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们写一份运行手册，让别人照着就能启动、检查和排查这个服务。"
+        }
+      ]
+    }
+  ]
+}

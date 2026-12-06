@@ -1,0 +1,272 @@
+{
+  "hero": "统一错误响应并加测试",
+  "lead": "给 400、404、500 三种错误响应各写一个测试，检查状态码和响应的字段。",
+  "outcome": {
+    "strong": "`tests/error-shape.test.ts`：3 个测试，每个都检查完整的响应结构，外加一张结构表",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "状态码",
+        "响应体"
+      ],
+      "rows": [
+        [
+          "400",
+          "{ error: \"VALIDATION_ERROR\", message }"
+        ],
+        [
+          "404",
+          "{ error: \"NOT_FOUND\", message }"
+        ],
+        [
+          "500",
+          "{ error: \"INTERNAL_ERROR\" }"
+        ]
+      ],
+      "focus": [
+        3
+      ],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "三种错误，三种结构",
+    "points": [
+      {
+        "head": "花括号里就是响应体",
+        "text": "看 res.status(...).json({...})"
+      },
+      {
+        "head": "字段名一字不差",
+        "text": "VALIDATION_ERROR、NOT_FOUND、INTERNAL_ERROR"
+      },
+      {
+        "head": "500 没有 message",
+        "text": "不把内部细节发给客户端，细节只在服务端日志里"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "状态码",
+        "谁触发的",
+        "响应体里的字段",
+        "前端会怎么用"
+      ],
+      "rows": [
+        [
+          "400",
+          "ValidationError（例如标题只有空格），或路由发现 title 不是字符串",
+          "error: \"VALIDATION_ERROR\"，message",
+          "把 message 显示在表单旁边"
+        ],
+        [
+          "404",
+          "NotFoundError（例如 GET /users/u99/todos）",
+          "error: \"NOT_FOUND\"，message",
+          "显示“找不到”页面"
+        ],
+        [
+          "500",
+          "其他任何没预料到的错误",
+          "只有 error: \"INTERNAL_ERROR\"",
+          "显示自己写的通用提示"
+        ]
+      ],
+      "focus": [
+        3
+      ],
+      "mono": false,
+      "caption": "notes/day10-error-shape.md"
+    },
+    "flip": true
+  },
+  "detail": {
+    "eyebrow": "讲解 · 400 和 404",
+    "title": "用 toEqual 比较整个响应体",
+    "points": [
+      {
+        "head": "400",
+        "text": "POST 一个只有空格的标题"
+      },
+      {
+        "head": "404",
+        "text": "用 GET /users/u99/todos；/users/u99 是 Day 4 记下的 500，今天不修"
+      },
+      {
+        "head": "toEqual，不是 toMatchObject",
+        "text": "有人把 error 字段改名，测试才会变红"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "tests/error-shape.test.ts",
+      "lines": [
+        "it(\"404: NOT_FOUND with a message\", async () => {",
+        "  const res = await request(testApp()).get(\"/users/u99/todos\");",
+        "  expect(res.status).toBe(404);",
+        "  expect(res.body).toEqual({ error: \"NOT_FOUND\", message: \"User u99 does not exist\" });",
+        "});"
+      ],
+      "marks": [
+        4
+      ],
+      "start": 1
+    }
+  },
+  "check": {
+    "question": [
+      "为什么 500 的测试要断言响应体“恰好是” { error: \"INTERNAL_ERROR\" }？",
+      "Why must the 500 test assert the body is exactly { error: \"INTERNAL_ERROR\" }?"
+    ],
+    "options": [
+      {
+        "label": [
+          "为了证明 secret detail 这样的内部细节没有发给客户端",
+          "To prove internal details such as secret detail are not sent to the client"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "因为 500 一定要带 message 才完整",
+          "Because a 500 must carry a message"
+        ],
+        "outcome": "wrong:needs-message"
+      },
+      {
+        "label": [
+          "只要状态码是 500 就够了，内容无所谓",
+          "The status 500 is enough; the body does not matter"
+        ],
+        "outcome": "wrong:status-only"
+      }
+    ],
+    "rightNote": "错误细节只在服务端日志里",
+    "retryNote": "想一想：错误里的细节，该不该让客户端看到？",
+    "visual": {
+      "kind": "code",
+      "file": "src/middleware/error-handler.ts",
+      "lines": [
+        "  console.error(err);",
+        "  res.status(500).json({ error: \"INTERNAL_ERROR\" });"
+      ],
+      "marks": [
+        2
+      ],
+      "start": 18
+    }
+  },
+  "demo": {
+    "title": "500 的测试：直接调用 errorHandler",
+    "ask": "我想直接测试 Express 的错误处理中间件 errorHandler 的 500 分支：传入普通 Error 和假的 req、res。请给我一个用 jest 的写法，并让它在测试里把 console.error 静音，测试结束后恢复。",
+    "marks": [
+      "传入普通 Error 和假的 req、res",
+      "把 console.error 静音，测试结束后恢复"
+    ],
+    "resultLabel": "不用启动服务器，也不用 supertest",
+    "result": {
+      "kind": "code",
+      "file": "tests/error-shape.test.ts",
+      "lines": [
+        "it(\"500: INTERNAL_ERROR without internal details\", () => {",
+        "  const logged = jest.spyOn(console, \"error\").mockImplementation(() => undefined);",
+        "  const json = jest.fn();",
+        "  const status = jest.fn(() => ({ json }));",
+        "  errorHandler(Error(\"secret detail\"), {} as Request, { status } as unknown as Response, jest.fn());",
+        "  expect(status).toHaveBeenCalledWith(500);",
+        "  expect(json).toHaveBeenCalledWith({ error: \"INTERNAL_ERROR\" });",
+        "  expect(logged).toHaveBeenCalledTimes(1);",
+        "  logged.mockRestore();",
+        "});"
+      ],
+      "marks": [
+        2,
+        7,
+        9
+      ],
+      "start": 1
+    },
+    "note": "TypeScript 报类型错误时，用 as unknown as Response 转换。"
+  },
+  "practice": {
+    "how": "先读 error-handler.ts 填结构表。写 400、404 两个测试，用 toEqual 比整个响应体；500 的测试发 ① 给 AI，逐行问它每行做什么。跑完做一次改词小实验，再写两句前端怎么用 error。",
+    "checks": [
+      {
+        "id": "pass",
+        "text": "3 个测试都通过，400 和 404 比较的是整个响应体"
+      },
+      {
+        "id": "no-detail",
+        "text": "500 的测试证明响应里没有 secret detail"
+      },
+      {
+        "id": "quiet",
+        "text": "运行时终端没有被一大段错误栈刷屏"
+      },
+      {
+        "id": "redcheck",
+        "text": "临时改掉 INTERNAL_ERROR 时 500 测试变红，改回后 git status 干净"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 写 500 测试时，发这段",
+        "text": "我想直接测试 Express 的错误处理中间件 errorHandler 的 500 分支：传入普通 Error 和假的 req、res。请给我一个用 jest 的写法，并让它在测试里把 console.error 静音，测试结束后恢复。"
+      }
+    ],
+    "answer": {
+      "kind": "code",
+      "file": "tests/error-shape.test.ts",
+      "lines": [
+        "it(\"500: INTERNAL_ERROR without internal details\", () => {",
+        "  const logged = jest.spyOn(console, \"error\").mockImplementation(() => undefined);",
+        "  const json = jest.fn();",
+        "  const status = jest.fn(() => ({ json }));",
+        "  errorHandler(Error(\"secret detail\"), {} as Request, { status } as unknown as Response, jest.fn());",
+        "  expect(status).toHaveBeenCalledWith(500);",
+        "  expect(json).toHaveBeenCalledWith({ error: \"INTERNAL_ERROR\" });",
+        "  expect(logged).toHaveBeenCalledTimes(1);",
+        "  logged.mockRestore();",
+        "});"
+      ],
+      "marks": [
+        2,
+        7,
+        9
+      ],
+      "start": 1
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "前端靠 error 做判断",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day10-error-shape.md",
+      "lines": [
+        "# 前端怎么使用 error 字段",
+        "- 用 error 这个固定的代码决定怎么处理，例如 VALIDATION_ERROR 就留在表单页；用 message 给用户看具体原因。",
+        "- 500 没有 message，是为了不把内部细节发给客户端，所以前端必须自己准备一句通用的提示。"
+      ],
+      "marks": [
+        3
+      ]
+    },
+    "fixes": [
+      {
+        "head": "改词实验",
+        "text": "把 \"INTERNAL_ERROR\" 临时改掉，500 那条应该失败"
+      },
+      {
+        "head": "改了还是绿",
+        "text": "检查断言是不是只用了 toHaveBeenCalled，没比较内容"
+      }
+    ],
+    "save": "`git add tests/error-shape.test.ts notes/day10-error-shape.md`，再 `git commit -m \"Day 10: tests for the 400, 404 and 500 responses\"`。"
+  },
+  "wrap": {
+    "transfer": "前端、移动端和其他服务都靠错误响应的结构来决定怎么做。只测状态码，字段悄悄变了也没人知道。"
+  }
+}

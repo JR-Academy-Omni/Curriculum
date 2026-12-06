@@ -1,0 +1,335 @@
+{
+  "hero": "核对 AI 的解释",
+  "lead": "让 AI 解释错误处理中间件，再逐句核对：哪些对、哪些错、哪些你证明不了。",
+  "outcome": {
+    "strong": "`notes/day05-ai-check.md`：至少 6 句的核对表，每句标对、错或存疑，并写依据",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "AI 的原话（摘要）",
+        "判断"
+      ],
+      "rows": [
+        [
+          "ValidationError 会得到 400",
+          "对"
+        ],
+        [
+          "参数 _next 没用到，可以删掉",
+          "错"
+        ],
+        [
+          "所有路由里出的错都会到这个中间件",
+          "存疑"
+        ]
+      ],
+      "focus": [
+        2,
+        3
+      ],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "说得流畅，不等于对",
+    "points": [
+      {
+        "head": "要它每句带行号",
+        "text": "没有行号的，让它补上或删掉"
+      },
+      {
+        "head": "你来判断",
+        "text": "打开文件，找到那一行，自己判断对不对"
+      },
+      {
+        "head": "三种标记",
+        "text": "对、错、存疑；依据写行号或 Day 4 的第几行"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "src/middleware/error-handler.ts",
+      "lines": [
+        "export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {",
+        "  if (err instanceof ValidationError) {",
+        "    res.status(400).json({ error: \"VALIDATION_ERROR\", message: err.message });",
+        "    return;",
+        "  }",
+        "  if (err instanceof NotFoundError) {",
+        "    res.status(404).json({ error: \"NOT_FOUND\", message: err.message });",
+        "    return;",
+        "  }",
+        "  console.error(err);",
+        "  res.status(500).json({ error: \"INTERNAL_ERROR\" });",
+        "};"
+      ],
+      "marks": [
+        1,
+        10,
+        11
+      ],
+      "start": 9
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 最容易错的话",
+    "title": "“所有”“总是”最值得怀疑",
+    "points": [
+      {
+        "head": "范围性的说法",
+        "text": "所有、总是、从不：拿 Day 4 的记录去试"
+      },
+      {
+        "head": "真实响应为准",
+        "text": "AI 说的和真实响应不一样时，信真实响应"
+      },
+      {
+        "head": "证明不了就标存疑",
+        "text": "今天只标存疑，不去找原因"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "Day 4 的记录",
+        "实际"
+      ],
+      "rows": [
+        [
+          "GET /users/u99/todos",
+          "404，NOT_FOUND"
+        ],
+        [
+          "GET /users/u99",
+          "500，INTERNAL_ERROR"
+        ]
+      ],
+      "focus": [
+        2
+      ],
+      "mono": false,
+      "caption": "同一个“用户不存在”"
+    }
+  },
+  "check": {
+    "question": [
+      "AI 说：“所有路由里出的错都会到这个中间件。”你该标什么？",
+      "The AI says: 'Every error in every route reaches this middleware.' How do you mark it?"
+    ],
+    "options": [
+      {
+        "label": [
+          "对：它说得很有条理",
+          "Right: it sounds well reasoned"
+        ],
+        "outcome": "wrong:accept"
+      },
+      {
+        "label": [
+          "存疑：Day 4 里 GET /users/u99 实际是 500",
+          "Unsure: in Day 4, GET /users/u99 actually returned 500"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "错：这个中间件从来不会被调用",
+          "Wrong: this middleware is never called"
+        ],
+        "outcome": "wrong:too-far"
+      }
+    ],
+    "rightNote": "有例外，但今天不下结论",
+    "retryNote": "翻翻 Day 4 的第 4 行，再看这句话",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "#",
+        "请求",
+        "预期",
+        "实际"
+      ],
+      "rows": [
+        [
+          "4",
+          "GET /users/u99",
+          "404",
+          "500"
+        ]
+      ],
+      "focus": [
+        1
+      ],
+      "mono": false,
+      "caption": "Day 4 的记录"
+    }
+  },
+  "demo": {
+    "title": "要它逐句解释，带行号",
+    "ask": "请逐句解释我发给你的 error-handler.ts。每个结论后面写出对应的行号；不确定的地方直接说不确定，不要猜。",
+    "marks": [
+      "每个结论后面写出对应的行号",
+      "不确定的地方直接说不确定，不要猜"
+    ],
+    "resultLabel": "核对之后的表",
+    "result": {
+      "kind": "table",
+      "head": [
+        "#",
+        "AI 的原话（摘要）",
+        "判断"
+      ],
+      "rows": [
+        [
+          "1",
+          "ValidationError 会得到 400 和 VALIDATION_ERROR",
+          "对"
+        ],
+        [
+          "2",
+          "NotFoundError 会得到 404 和 NOT_FOUND",
+          "对"
+        ],
+        [
+          "3",
+          "其他错误返回 500，并把错误信息发给客户端",
+          "错"
+        ],
+        [
+          "4",
+          "参数 _next 没用到，可以删掉",
+          "错"
+        ],
+        [
+          "5",
+          "所有路由里出的错都会到这个中间件",
+          "存疑"
+        ],
+        [
+          "6",
+          "错误类型靠 instanceof 判断，类定义在 errors.ts",
+          "对"
+        ]
+      ],
+      "focus": [
+        3,
+        4,
+        5
+      ],
+      "mono": false
+    },
+    "note": "第 4 句最危险：删掉 _next，它就变成普通中间件了。"
+  },
+  "practice": {
+    "how": "把 ① 连同 error-handler.ts 发给 AI。挑至少 6 句填进核对表，每句自己打开文件判断；再拿 Day 4 的一次真实请求验证一句。",
+    "checks": [
+      {
+        "id": "lines",
+        "text": "AI 的每句解释都带行号，没有的让它补上或删掉"
+      },
+      {
+        "id": "evidence",
+        "text": "每条判断都写着代码行号或 Day 4 的第几行"
+      },
+      {
+        "id": "scope",
+        "text": "至少一句是“哪些错误会走到这里”这类范围性的话"
+      },
+      {
+        "id": "summary",
+        "text": "表后一句总结来自你的表：几个错、几个存疑"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 连同 error-handler.ts 发这段",
+        "text": "请逐句解释我发给你的 error-handler.ts。每个结论后面写出对应的行号；不确定的地方直接说不确定，不要猜。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "#",
+        "AI 的原话（摘要）",
+        "判断",
+        "依据"
+      ],
+      "rows": [
+        [
+          "1",
+          "ValidationError 会得到 400 和 VALIDATION_ERROR",
+          "对",
+          "error-handler.ts 第 10–13 行"
+        ],
+        [
+          "2",
+          "NotFoundError 会得到 404 和 NOT_FOUND",
+          "对",
+          "第 14–17 行；GET /users/u99/todos 实测 404"
+        ],
+        [
+          "3",
+          "其他错误返回 500，并把错误信息发给客户端",
+          "错",
+          "第 19 行只返回 {\"error\":\"INTERNAL_ERROR\"}，没有 message"
+        ],
+        [
+          "4",
+          "参数 _next 没用到，可以删掉",
+          "错",
+          "第 9 行：Express 靠 4 个参数识别错误处理中间件"
+        ],
+        [
+          "5",
+          "所有路由里出的错都会到这个中间件",
+          "存疑",
+          "Day 4 第 4 行：GET /users/u99 实际是 500"
+        ],
+        [
+          "6",
+          "错误类型靠 instanceof 判断，类定义在 errors.ts",
+          "对",
+          "第 10、14 行；errors.ts 两个 class 都 extends Error"
+        ]
+      ],
+      "focus": [
+        3,
+        4,
+        5
+      ],
+      "mono": false,
+      "caption": "notes/day05-ai-check.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "用一次真实请求作证",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day05-ai-check.md",
+      "lines": [
+        "# 我用来验证的一次请求",
+        "GET /users/u99/todos 返回 404，响应体里有 NOT_FOUND，支持第 2 条。",
+        "对同一个“用户不存在”，GET /users/u99 返回 500，所以第 5 条我标“存疑”。"
+      ],
+      "marks": [
+        3
+      ]
+    },
+    "fixes": [
+      {
+        "head": "“看起来对”不算",
+        "text": "换成一个行号或 Day 4 的某一行"
+      },
+      {
+        "head": "总结写具体",
+        "text": "数一数标了几个错、几个存疑，这些数字就是材料"
+      }
+    ],
+    "save": "`git add notes/day05-ai-check.md`，再 `git commit -m \"Day 5: check an AI explanation of the error handler\"`。"
+  },
+  "wrap": {
+    "transfer": "以后你用 AI 读陌生代码时，都要问它“这句话在哪一行”，这个习惯就是从今天开始的。"
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "hero": "给每个请求加编号",
+  "lead": "给每个请求一个编号，放进响应头，出问题时能用它找到那一次请求。",
+  "outcome": {
+    "strong": "每个响应都带 X-Request-Id 的中间件和测试，加上 `notes/day22-request-id.md`",
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ curl -i http://localhost:3000/health/ready",
+        "HTTP/1.1 200 OK",
+        "X-Request-Id: 70ff1c29-a624-4d30-b73b-6baa926f1dde"
+      ],
+      "marks": [
+        3
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "先写测试：两次请求，两个编号",
+    "points": [
+      {
+        "head": "同一个应用",
+        "text": "const app = testApp()，连续请求两次 /health"
+      },
+      {
+        "head": "断言两件事",
+        "text": "都有 x-request-id，并且两个值不同"
+      },
+      {
+        "head": "先看它失败",
+        "text": "收到的 x-request-id 是 undefined"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "tests/request-id.test.ts",
+      "lines": [
+        "it(\"gives every response its own X-Request-Id\", async () => {",
+        "  const app = testApp();",
+        "  const first = await request(app).get(\"/health\");",
+        "  const second = await request(app).get(\"/health\");",
+        "  expect(first.headers[\"x-request-id\"]).toBeDefined();",
+        "  expect(first.headers[\"x-request-id\"]).not.toBe(second.headers[\"x-request-id\"]);",
+        "});"
+      ],
+      "marks": [
+        2,
+        6
+      ],
+      "start": 1
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 中间件",
+    "title": "每个请求生成一次，挂在最前面",
+    "points": [
+      {
+        "head": "randomUUID()",
+        "text": "Node 自带的 node:crypto，不用安装任何东西"
+      },
+      {
+        "head": "两处都放",
+        "text": "响应头 X-Request-Id，和 res.locals.requestId（明天的日志要读）"
+      },
+      {
+        "head": "挂在最前面",
+        "text": "所有路由和 express.json() 之前，404 和错误响应也有"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "src/middleware/request-id.ts",
+      "lines": [
+        "import { randomUUID } from \"node:crypto\";",
+        "import type { RequestHandler } from \"express\";",
+        "",
+        "export const requestId: RequestHandler = (_req, res, next) => {",
+        "  const id = randomUUID();",
+        "  res.locals.requestId = id;",
+        "  res.setHeader(\"X-Request-Id\", id);",
+        "  next();",
+        "};"
+      ],
+      "marks": [
+        5,
+        6,
+        7
+      ],
+      "start": 1
+    }
+  },
+  "check": {
+    "question": [
+      "测试发现两次请求的编号一模一样。最可能是哪里写错了？",
+      "The test finds both requests have the same id. What is most likely wrong?"
+    ],
+    "options": [
+      {
+        "label": [
+          "randomUUID 坏了",
+          "randomUUID is broken"
+        ],
+        "outcome": "wrong:lib"
+      },
+      {
+        "label": [
+          "编号在文件顶部生成了一次，而不是在每次请求里生成",
+          "The id is generated once at the top of the file, not per request"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "中间件挂得太靠前了",
+          "The middleware is mounted too early"
+        ],
+        "outcome": "wrong:position"
+      }
+    ],
+    "rightNote": "在中间件函数里面生成",
+    "retryNote": "想一想：哪一行代码每个请求都会再跑一次？",
+    "visual": {
+      "kind": "code",
+      "file": "src/middleware/request-id.ts（写错的样子）",
+      "lines": [
+        "const id = randomUUID();",
+        "",
+        "export const requestId: RequestHandler = (_req, res, next) => {",
+        "  res.setHeader(\"X-Request-Id\", id);",
+        "  next();",
+        "};"
+      ],
+      "marks": [
+        1
+      ],
+      "start": 1
+    }
+  },
+  "demo": {
+    "title": "让 AI 写中间件，不引入新依赖",
+    "ask": "请给 Express 应用写一个中间件：为每个请求生成一个编号，放进响应头 X-Request-Id，并保存到 res.locals.requestId。要求用 node:crypto 的 randomUUID，不引入新依赖；说明它应该挂在 app.ts 的哪个位置。",
+    "marks": [
+      "用 node:crypto 的 randomUUID，不引入新依赖",
+      "说明它应该挂在 app.ts 的哪个位置"
+    ],
+    "resultLabel": "再去真实服务上看",
+    "result": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ curl -i http://localhost:3000/health",
+        "X-Request-Id: <first id>",
+        "$ curl -i http://localhost:3000/health",
+        "X-Request-Id: <second id, a different one>"
+      ],
+      "marks": [
+        2,
+        4
+      ]
+    },
+    "note": "也请求一个不存在的路径：404 响应里也该有它。"
+  },
+  "practice": {
+    "how": "先写 tests/request-id.test.ts 看它失败。再发 ① 给 AI 写中间件并挂到最前面。跑 npm test，npm run dev 后 curl -i 两次 /health 和一个不存在的路径。写笔记的 3 步和“没做的”，提交。",
+    "checks": [
+      {
+        "id": "different",
+        "text": "两个连续请求的编号不同，测试验证了响应头存在"
+      },
+      {
+        "id": "curl",
+        "text": "用 curl -i 在真实服务上看到了这个响应头"
+      },
+      {
+        "id": "everywhere",
+        "text": "404 和错误响应里也有编号"
+      },
+      {
+        "id": "locals",
+        "text": "编号同时存进了 res.locals.requestId"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 测试失败以后，发这段",
+        "text": "请给 Express 应用写一个中间件：为每个请求生成一个编号，放进响应头 X-Request-Id，并保存到 res.locals.requestId。要求用 node:crypto 的 randomUUID，不引入新依赖；说明它应该挂在 app.ts 的哪个位置。"
+      }
+    ],
+    "answer": {
+      "kind": "code",
+      "file": "src/middleware/request-id.ts",
+      "lines": [
+        "import { randomUUID } from \"node:crypto\";",
+        "import type { RequestHandler } from \"express\";",
+        "",
+        "export const requestId: RequestHandler = (_req, res, next) => {",
+        "  const id = randomUUID();",
+        "  res.locals.requestId = id;",
+        "  res.setHeader(\"X-Request-Id\", id);",
+        "  next();",
+        "};"
+      ],
+      "marks": [
+        5,
+        6,
+        7
+      ],
+      "start": 1
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "出问题时，三步找到那一次请求",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day22-request-id.md",
+      "lines": [
+        "# 出问题时怎么用它",
+        "- 1. 请用户（或前端）把出问题那次响应的 X-Request-Id 发给你。",
+        "- 2. 在日志里搜这个编号，找到同一个请求的那一行。",
+        "- 3. 根据那一行的路径、状态码和耗时，缩小要排查的范围。",
+        "# 我没做的",
+        "- 没有接受调用方传来的 X-Request-Id，每次都由服务自己生成：编号不会被伪造，但没法和上游服务串起来。"
+      ],
+      "marks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "fixes": [
+      {
+        "head": "写具体的 3 步",
+        "text": "不是“用它排查问题”这种话"
+      },
+      {
+        "head": "日志明天才加",
+        "text": "第 2 步可以先写“到时在日志里搜这个编号”"
+      }
+    ],
+    "save": "`git add src tests notes/day22-request-id.md`，再 `git commit -m \"Day 22: add an X-Request-Id to every response\"`。"
+  },
+  "wrap": {
+    "transfer": "用户说“刚才那个请求失败了”，你只有一个编号就能在日志里找到它。没有编号，只能靠猜时间。"
+  }
+}

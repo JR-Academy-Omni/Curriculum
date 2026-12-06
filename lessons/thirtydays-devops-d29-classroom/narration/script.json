@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d29-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 29 · 交叉审阅三条发布路径",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 29,
+    "lessonId": "status-desk-cross-review",
+    "note": "讲课稿依据 30 天入门 DevOps Day 29 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "用两个问题区分路径：切过流没有？恢复验证了没有？",
+      "门禁拒绝＝未切流；正常发布＝全量窗通过；故障发布＝部分流量受影响且已验证恢复",
+      "横向核对版本、权重、分母（20 / 100 / 200）；缺证据标缺项与重放动作"
+    ],
+    "quiz": [
+      {
+        "id": "q1-questions",
+        "slideId": "idea",
+        "question": "Which two questions separate the paths?",
+        "questionZh": "区分三条路径靠哪两个问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Who was on call? What time was it?",
+            "labelZh": "谁值班？几点？"
+          },
+          {
+            "id": "b",
+            "label": "Was it Friday? Was it urgent?",
+            "labelZh": "是不是周五？急不急？"
+          },
+          {
+            "id": "c",
+            "label": "Was traffic routed? Was recovery verified?",
+            "labelZh": "切过流没有？恢复验证了没有？"
+          },
+          {
+            "id": "d",
+            "label": "How long did it take? Who approved?",
+            "labelZh": "花了多久？谁批的？"
+          }
+        ],
+        "answer": "c",
+        "explanation": "按是否切流和是否恢复拆开。",
+        "explanationEn": "Split them by whether traffic was routed and whether recovery was verified."
+      },
+      {
+        "id": "q2-blocked",
+        "slideId": "rows",
+        "question": "What is the status of the blocked path?",
+        "questionZh": "门禁拒绝那条路径的状态是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rolled back",
+            "labelZh": "已回滚"
+          },
+          {
+            "id": "b",
+            "label": "Released",
+            "labelZh": "已上线"
+          },
+          {
+            "id": "c",
+            "label": "Partially routed",
+            "labelZh": "部分切流"
+          },
+          {
+            "id": "d",
+            "label": "Not routed; fix the config and run a new gate",
+            "labelZh": "未切流，修正配置后跑新门禁"
+          }
+        ],
+        "answer": "d",
+        "explanation": "未切流。修正配置并跑新门禁。",
+        "explanationEn": "Not routed. Fix the configuration and run a new gate."
+      },
+      {
+        "id": "q3-rollback",
+        "slideId": "rows",
+        "question": "What is the status of the rollback path?",
+        "questionZh": "回滚那条路径的状态是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "No traffic was ever affected",
+            "labelZh": "从未影响流量"
+          },
+          {
+            "id": "b",
+            "label": "Some traffic was affected; old-release recovery is independently verified",
+            "labelZh": "部分流量曾受影响，已独立验证旧版恢复"
+          },
+          {
+            "id": "c",
+            "label": "Fully released",
+            "labelZh": "已全量上线"
+          },
+          {
+            "id": "d",
+            "label": "Recovery unknown",
+            "labelZh": "恢复情况未知"
+          }
+        ],
+        "answer": "b",
+        "explanation": "部分流量曾受影响，已独立验证旧版业务恢复。",
+        "explanationEn": "Part of the traffic was affected, and recovery on the old release was independently verified."
+      },
+      {
+        "id": "q4-missing",
+        "slideId": "rows",
+        "question": "50% passed and 100% has no sample yet. What is the status?",
+        "questionZh": "50% 通过、100% 还没采样，状态是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Weight changed, release not yet accepted",
+            "labelZh": "权重已改，发布尚未验收"
+          },
+          {
+            "id": "b",
+            "label": "Released and accepted",
+            "labelZh": "已上线已验收"
+          },
+          {
+            "id": "c",
+            "label": "Rolled back",
+            "labelZh": "已回滚"
+          },
+          {
+            "id": "d",
+            "label": "Gate rejected",
+            "labelZh": "门禁拒绝"
+          }
+        ],
+        "answer": "a",
+        "explanation": "权重已改，发布尚未验收。采新窗再判断。",
+        "explanationEn": "The weight has changed but the release is not accepted; sample a new window before deciding."
+      },
+      {
+        "id": "q5-gap",
+        "slideId": "verify",
+        "question": "A cell is missing evidence. What do you write?",
+        "questionZh": "某一格缺证据，写什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The most likely result",
+            "labelZh": "最可能的结果"
+          },
+          {
+            "id": "b",
+            "label": "The gap and the action to replay",
+            "labelZh": "缺项和需要重放的动作"
+          },
+          {
+            "id": "c",
+            "label": "“Passed”",
+            "labelZh": "“通过”"
+          },
+          {
+            "id": "d",
+            "label": "Leave it blank with no note",
+            "labelZh": "空着什么都不写"
+          }
+        ],
+        "answer": "b",
+        "explanation": "证据缺项用猜测补是常见错误；留下缺项和需要重放的动作。",
+        "explanationEn": "Filling gaps with guesses is a common mistake; record the gap and the action to replay."
+      }
+    ],
+    "next": "Day 30 · 交付 Status Desk 发布控制台"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。最近三天你留下了三份记录：门禁拒绝、正常发布、故障回滚。今天把它们摆在一起看。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张评审矩阵：每条路径走到了哪里，靠哪条事件和指标说话。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "三条路，三种结局",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "两个问题",
+          "text": "你看左边，区分三条路径，只要问两个问题：切过流没有？恢复验证了没有？"
+        },
+        {
+          "id": "idea-02",
+          "title": "三种结局",
+          "text": "门禁拒绝，没切流；正常发布，全量窗通过；故障发布，有过部分流量，已验证恢复。"
+        },
+        {
+          "id": "idea-03",
+          "title": "对一对",
+          "text": "然后横着对：相邻记录里，版本、权重和分母是不是一致。每窗的候选请求，应该是二十、一百、两百。"
+        },
+        {
+          "id": "idea-04",
+          "title": "缺了就标缺",
+          "text": "看下面这一句：证据缺了，就标出缺项和要重放的动作，不补写不存在的结果。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "评审矩阵四行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "门禁拒绝",
+          "text": "你看今天的四行。门禁拒绝：缺状态来源，没有切流动作。未切流，修正配置后跑新门禁。"
+        },
+        {
+          "id": "rows-02",
+          "title": "正常全量",
+          "text": "正常全量：百分之百，候选两百次，零错误，八十六毫秒。全量窗通过，继续观察，保留回退目标。"
+        },
+        {
+          "id": "rows-03",
+          "title": "回滚恢复",
+          "text": "回滚恢复：百分之十时八除以二十，回切一点零点零，状态查询两百。部分流量受过影响，已独立验证旧版恢复。"
+        },
+        {
+          "id": "rows-04",
+          "title": "缺少全量观测",
+          "text": "缺少全量观测：五十通过以后切到一百，还没采样。权重已经改了，发布还没验收，采新窗再判断。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。门禁拒绝和故障回滚，能不能都写成发布失败？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。门禁拒绝从没切过流；故障回滚有过一成流量受影响，又验证了恢复。接手的人要做的事完全不同。"
+          },
+          "wrong:same": {
+            "text": "写成同一个状态，接手的人就不知道该补配置，还是该查恢复。再选一次。"
+          },
+          "wrong:guess": {
+            "text": "按常理补上的结果，不是记录里真有的。缺了就标缺，写要重放什么。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：这两条路径，切过流吗？恢复验证过吗？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。门禁拒绝是未切流；故障回滚是有部分流量、已验证恢复。按两个问题拆开写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对缺少全量观测",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一行",
+          "text": "看我请 AI 核对缺少全量观测这一行。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：权重已改，发布尚未验收，采新窗再判断。"
+        },
+        {
+          "id": "demo-04",
+          "title": "别替记录补作业",
+          "text": "看到一格空着，就想按常理补个通过，这就像替同学写作业，字迹还一模一样，老师一眼就能认出来。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开第二十六、二十七、二十八天的三份记录，给每条路径写状态、可观察证据和下一步。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "交叉检查相邻记录的版本、权重和分母，缺证据的格子标出需要重放的动作。拿不准的一行，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这张矩阵，谁拿去都能看出每次发布走到了哪。"
+          },
+          "wrong:distinguish": {
+            "text": "状态那一列分清三种：门禁失败、发布失败、服务已恢复。"
+          },
+          "wrong:traceable": {
+            "text": "每个状态旁边写上对应的事件或指标；找不到的，写明缺项。"
+          },
+          "wrong:consistent": {
+            "text": "横着对一遍：每窗候选二十、一百、两百，版本和权重前后一致。"
+          },
+          "wrong:replay": {
+            "text": "缺证据的那一格，写要重放的动作，比如在百分之百采一个新窗，不要补写结果。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的评审矩阵四行，你对照着看每一行怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，把所有失败写成同一个状态。按有没有切流、有没有恢复拆开。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，证据缺项用猜测补上。留下缺项，和需要重放的动作。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，忽略权重和分母对不上。对照每一窗实际的二十、一百、两百次候选请求。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：这四条记录，每一条都能单独读回状态、关键证据和下一步，不用翻别的课。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：按切没切流、恢没恢复区分状态，横向核对版本权重和分母，缺证据就标缺。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，先别看第四行，自己写出候选在百分之五十通过、百分之百还没采样时的状态。明天是最后一天，我们交付整个发布控制台。"
+        }
+      ]
+    }
+  ]
+}

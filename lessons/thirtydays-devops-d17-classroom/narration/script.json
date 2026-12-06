@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d17-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 17 · 用分版本错误率定位问题",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 17,
+    "lessonId": "status-desk-release-errors",
+    "note": "讲课稿依据 30 天入门 DevOps Day 17 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "分版本算：v1.0.0 0/180 = 0%，v1.1.0 8/20 = 40%",
+      "合并 8/200 = 4% 会冲淡候选故障，不用于候选门禁",
+      "每个百分比都带自己的分母；总率 = 总错误 ÷ 总请求"
+    ],
+    "quiz": [
+      {
+        "id": "q1-stable",
+        "slideId": "idea",
+        "question": "What is v1.0.0's error rate in the regression window?",
+        "questionZh": "回归窗口里 v1.0.0 的错误率是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "8/180",
+            "labelZh": "8/180"
+          },
+          {
+            "id": "b",
+            "label": "4%",
+            "labelZh": "4%"
+          },
+          {
+            "id": "c",
+            "label": "0/180 = 0%",
+            "labelZh": "0/180 = 0%"
+          },
+          {
+            "id": "d",
+            "label": "40%",
+            "labelZh": "40%"
+          }
+        ],
+        "answer": "c",
+        "explanation": "v1.0.0 收到 180 次请求、0 次错误，0/180 = 0%。",
+        "explanationEn": "v1.0.0 got 180 requests and 0 errors: 0/180 = 0%."
+      },
+      {
+        "id": "q2-combined",
+        "slideId": "rows",
+        "question": "What is the combined error rate?",
+        "questionZh": "合并错误率是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "(0% + 40%) / 2 = 20%",
+            "labelZh": "(0% + 40%) / 2 = 20%"
+          },
+          {
+            "id": "b",
+            "label": "8/20 = 40%",
+            "labelZh": "8/20 = 40%"
+          },
+          {
+            "id": "c",
+            "label": "0%",
+            "labelZh": "0%"
+          },
+          {
+            "id": "d",
+            "label": "8/200 = 4%",
+            "labelZh": "8/200 = 4%"
+          }
+        ],
+        "answer": "d",
+        "explanation": "合并：200 次请求、8 次错误，8/200 = 4%。",
+        "explanationEn": "Combined: 200 requests, 8 errors, 8/200 = 4%."
+      },
+      {
+        "id": "q3-gate",
+        "slideId": "rows",
+        "question": "Which number does the candidate gate use?",
+        "questionZh": "候选门禁用哪个数？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The combined 4%",
+            "labelZh": "合并的 4%"
+          },
+          {
+            "id": "b",
+            "label": "v1.1.0's 8/20 = 40%",
+            "labelZh": "v1.1.0 的 8/20 = 40%"
+          },
+          {
+            "id": "c",
+            "label": "The average 20%",
+            "labelZh": "平均的 20%"
+          },
+          {
+            "id": "d",
+            "label": "Stable's 0%",
+            "labelZh": "稳定版的 0%"
+          }
+        ],
+        "answer": "b",
+        "explanation": "候选 40% 超限，停止并回滚。总错误率 4% 不用于候选门禁。",
+        "explanationEn": "The candidate's 40% exceeds the limit, so stop and roll back. The total 4% is not used for the candidate gate."
+      },
+      {
+        "id": "q4-why",
+        "slideId": "verify",
+        "question": "Why does the combined rate hide the candidate's problem?",
+        "questionZh": "为什么合并错误率会掩盖候选的问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The denominators differ, so stable's larger traffic dilutes it",
+            "labelZh": "两版分母不等，稳定版的大流量把它冲淡了"
+          },
+          {
+            "id": "b",
+            "label": "Because stable also failed",
+            "labelZh": "因为稳定版也失败了"
+          },
+          {
+            "id": "c",
+            "label": "Because 5xx are not counted",
+            "labelZh": "因为 5xx 不算"
+          },
+          {
+            "id": "d",
+            "label": "It does not hide anything",
+            "labelZh": "不会掩盖"
+          }
+        ],
+        "answer": "a",
+        "explanation": "两个版本分母不等，合并百分比是按请求量加权后的值。",
+        "explanationEn": "The two releases have different denominators, so the combined percentage is weighted by request volume."
+      },
+      {
+        "id": "q5-average",
+        "slideId": "verify",
+        "question": "How do you compute an overall error rate correctly?",
+        "questionZh": "总错误率怎样算才对？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Average the two percentages",
+            "labelZh": "把两个百分比平均"
+          },
+          {
+            "id": "b",
+            "label": "Total errors divided by total requests",
+            "labelZh": "总错误数除以总请求数"
+          },
+          {
+            "id": "c",
+            "label": "Take the larger percentage",
+            "labelZh": "取较大的百分比"
+          },
+          {
+            "id": "d",
+            "label": "Use only stable",
+            "labelZh": "只用稳定版"
+          }
+        ],
+        "answer": "b",
+        "explanation": "平均两个版本百分比是常见错误；总率使用总错误 / 总请求。",
+        "explanationEn": "Averaging the two percentages is a common mistake; use total errors / total requests."
+      }
+    ],
+    "next": "Day 18 · 用 p95 发现慢请求"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天的事件记录里，候选二十次请求出了八次错。今天把这个数和稳定版放在一起比一比。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张对照表：两个版本各自的错误率，加一个合并的，再写清楚该用哪一个做决定。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "拆开算，别混着算",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "回归窗口",
+          "text": "你看左边这份回归窗口的数据。稳定版一百八十次，零错误；候选二十次，八次错误。"
+        },
+        {
+          "id": "idea-02",
+          "title": "分开算",
+          "text": "分开算：稳定版零除以一百八十，百分之零；候选八除以二十，百分之四十。"
+        },
+        {
+          "id": "idea-03",
+          "title": "合并算",
+          "text": "合并算：八除以两百，百分之四。看起来低于百分之五的门槛，可候选其实已经坏了。"
+        },
+        {
+          "id": "idea-04",
+          "title": "为什么",
+          "text": "看下面这一句：两个版本的分母不一样大，合并以后，候选那一小撮请求被稳定版的大流量冲淡了。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "对照表四行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "稳定版",
+          "text": "你看今天的四行。稳定版：一百八十次，零错误，百分之零。"
+        },
+        {
+          "id": "rows-02",
+          "title": "候选版",
+          "text": "候选版：二十次，八次错误，百分之四十。"
+        },
+        {
+          "id": "rows-03",
+          "title": "合并",
+          "text": "合并：两百次，八次错误，百分之四。"
+        },
+        {
+          "id": "rows-04",
+          "title": "决定",
+          "text": "决定：候选百分之四十，超过百分之五，停止并回滚。合并的百分之四，不拿来做候选的门禁。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。合并错误率百分之四，低于百分之五的门槛。能继续放量吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。门禁看的是候选自己：八除以二十，百分之四十，远超百分之五。合并的百分之四不算数。"
+          },
+          "wrong:combined": {
+            "text": "百分之四是被稳定版一百八十次冲淡以后的数。候选那二十次里，错了八次。再选一次。"
+          },
+          "wrong:average": {
+            "text": "两个百分比直接平均，分母大小就被抹掉了。候选门禁只读候选的八除以二十。再选一次。"
+          },
+          "other": {
+            "text": "再看右边这张表：候选这一行，错误率是多少？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。候选八除以二十，百分之四十，超过门槛，停止并回滚。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对决定",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一行",
+          "text": "看我请 AI 核对决定这一行。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：候选百分之四十超限，停止并回滚；总错误率百分之四不用于候选门禁。"
+        },
+        {
+          "id": "demo-04",
+          "title": "平均分的陷阱",
+          "text": "全班平均分不错，不代表新来的那位同学没挂科。门禁看的是候选自己的成绩单。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开回归窗口的数据，分别算出两个版本的错误率。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "再算合并错误率，写一句它为什么会掩盖候选的问题，最后到控制台的分版本表里核对，注明维持还是回滚。拿不准的一行，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。以后再看到一个好看的总错误率，你会先把它拆开。"
+          },
+          "wrong:denominator": {
+            "text": "每个百分比后面都写上分母：零除以一百八十，八除以二十，八除以两百。"
+          },
+          "wrong:candidate": {
+            "text": "决定那一行改成看候选：百分之四十超过百分之五，停止并回滚。别因为总率百分之四就继续。"
+          },
+          "wrong:merge": {
+            "text": "合并率用总错误除以总请求：八除以两百，百分之四。不要把两个百分比平均。"
+          },
+          "wrong:console": {
+            "text": "最后到控制台的分版本表里对一遍，写上维持还是回滚。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的对照表四行，你对照着看每一行怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，只读总错误率。把两个版本拆开，各算各的。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，把两个版本的百分比平均一下当总率。总率要用总错误除以总请求。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，把门槛套在合并数据上。候选的门禁，读的是一点一点零的八除以二十。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：两个版本分母不等，合并的百分比是按请求量加权以后的值。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：每个百分比带自己的分母，候选门禁看候选自己，合并的数会冲淡问题。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，稳定版三除以一百八十，候选三除以二十，各算一遍，再说说下一步。明天，我们用九十五分位找慢请求。"
+        }
+      ]
+    }
+  ]
+}

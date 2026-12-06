@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d23-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 23 · 输出结构化日志",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 23,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 23 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "每个请求一行 JSON：requestId、method、path、status、durationMs",
+      "进入中间件时先存 req.path，响应结束（finish）时再写日志",
+      "不记请求体、查询字符串和请求头；样例每行都要能被 JSON 解析"
+    ],
+    "quiz": [
+      {
+        "id": "q1-finish",
+        "slideId": "idea",
+        "question": "When is the log line written?",
+        "questionZh": "日志在什么时候写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "When the request arrives",
+            "labelZh": "请求刚进来时"
+          },
+          {
+            "id": "b",
+            "label": "On the response's finish event, when the status code is final",
+            "labelZh": "响应的 finish 事件，那时状态码已经确定"
+          },
+          {
+            "id": "c",
+            "label": "When the server starts",
+            "labelZh": "服务启动时"
+          },
+          {
+            "id": "d",
+            "label": "Every second",
+            "labelZh": "每秒一次"
+          }
+        ],
+        "answer": "b",
+        "explanation": "finish 事件在响应发送完之后触发，这时状态码已经确定。",
+        "explanationEn": "finish fires after the response is sent, when the status code is final."
+      },
+      {
+        "id": "q2-not-logged",
+        "slideId": "detail",
+        "question": "Which of these is deliberately not logged?",
+        "questionZh": "下面哪一项是故意不记的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The request body, such as the todo title",
+            "labelZh": "请求体，例如待办的标题"
+          },
+          {
+            "id": "b",
+            "label": "The status code",
+            "labelZh": "状态码"
+          },
+          {
+            "id": "c",
+            "label": "The request id",
+            "labelZh": "请求编号"
+          },
+          {
+            "id": "d",
+            "label": "The duration",
+            "labelZh": "耗时"
+          }
+        ],
+        "answer": "a",
+        "explanation": "请求体里可能有用户写的私人内容；查询字符串和请求头也不记。",
+        "explanationEn": "The body may contain private text; query strings and headers are not logged either."
+      },
+      {
+        "id": "q3-duration",
+        "slideId": "idea",
+        "question": "How is durationMs measured?",
+        "questionZh": "durationMs 怎么量？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask the client",
+            "labelZh": "问客户端"
+          },
+          {
+            "id": "b",
+            "label": "Date.now() once",
+            "labelZh": "调用一次 Date.now()"
+          },
+          {
+            "id": "c",
+            "label": "process.hrtime.bigint() at the start and at the end",
+            "labelZh": "process.hrtime.bigint() 在开始和结束各取一次"
+          },
+          {
+            "id": "d",
+            "label": "Guess",
+            "labelZh": "估一个"
+          }
+        ],
+        "answer": "c",
+        "explanation": "耗时用 process.hrtime.bigint() 在开始和结束各取一次，从进入中间件到响应结束。",
+        "explanationEn": "Take process.hrtime.bigint() at the start and the end, from entering the middleware to finish."
+      },
+      {
+        "id": "q4-500",
+        "slideId": "demo",
+        "question": "In the sample, the GET /users/u99 line has status 500. Where is its stack trace?",
+        "questionZh": "样例里 GET /users/u99 那一行是 500，它的错误栈在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In the JSON line",
+            "labelZh": "在 JSON 那一行里"
+          },
+          {
+            "id": "b",
+            "label": "Nowhere",
+            "labelZh": "哪里都没有"
+          },
+          {
+            "id": "c",
+            "label": "In the response body",
+            "labelZh": "在响应体里"
+          },
+          {
+            "id": "d",
+            "label": "Printed to the terminal by console.error between two JSON lines, without the request id",
+            "labelZh": "由 console.error 打到终端，夹在两行 JSON 之间，没有请求编号"
+          }
+        ],
+        "answer": "d",
+        "explanation": "错误栈由 console.error 打到了终端，夹在两行 JSON 之间，栈里没有请求编号。",
+        "explanationEn": "console.error printed it to the terminal between two JSON lines, without the request id."
+      },
+      {
+        "id": "q5-check",
+        "slideId": "verify",
+        "question": "How do you prove every line of the sample is valid JSON?",
+        "questionZh": "怎么证明样例的每一行都是合法 JSON？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Look at it",
+            "labelZh": "用眼睛看"
+          },
+          {
+            "id": "b",
+            "label": "Run node -e that JSON.parse's every line; no error means valid",
+            "labelZh": "用 node -e 对每一行 JSON.parse，没有报错就合法"
+          },
+          {
+            "id": "c",
+            "label": "Open it in a browser",
+            "labelZh": "用浏览器打开"
+          },
+          {
+            "id": "d",
+            "label": "Count the braces",
+            "labelZh": "数花括号"
+          }
+        ],
+        "answer": "b",
+        "explanation": "用一条 node -e 命令对每一行 JSON.parse，没有输出、没有报错就说明都合法。",
+        "explanationEn": "A node -e command that JSON.parses every line; no output and no error means all are valid."
+      }
+    ],
+    "next": "Day 24 · 从日志里找第一条有效错误"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天每个请求有了编号。今天，每个请求再留下一行日志。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "一行 JSON，写编号、方法、路径、状态码和耗时。而且，不泄露请求里的内容。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有几行真实的日志，最后一行，是第四天那个老朋友五零零。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "五个字段，每个都有理由",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "五个字段",
+          "text": "你看左边这张表，五个字段，每个都写着来自哪里、为什么要记。"
+        },
+        {
+          "id": "idea-02",
+          "title": "编号",
+          "text": "第一个字段就是昨天的编号。用户报来一个编号，你搜日志就能找到这一行。"
+        },
+        {
+          "id": "idea-03",
+          "title": "耗时",
+          "text": "耗时在开始和结束各取一次时间，相减就是。变慢了，一眼就能看出来。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "日志里写什么，本身是安全决定",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "安全决定",
+          "text": "日志里写什么，本身就是一个安全决定。写进去的东西，可能被很多人看到。"
+        },
+        {
+          "id": "detail-02",
+          "title": "不记的",
+          "text": "你看右边。请求体不记，里面可能有私人内容；查询字符串不记；请求头也不记，可能带着登录凭证。"
+        },
+        {
+          "id": "detail-03",
+          "title": "截图",
+          "text": "有个简单的检查：这个字段要是出现在一张公开的截图里，你会不会冒冷汗？会，就别记。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。日志里的路径少了前面的用户那一段。为什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。等响应结束再读，路由已经把前缀剥掉了。进入中间件时就把路径存下来。"
+          },
+          "wrong:json": {
+            "text": "转成 JSON 可不会偷你的斜杠，它很老实。问题在于你是什么时候读的路径。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:client": {
+            "text": "客户端发的是完整路径。是我们读得太晚了。再选一次。"
+          },
+          "other": {
+            "text": "看右边这张图：在哪一步读，路径才是完整的？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第一个：响应结束时读路径，前缀已经被剥掉。进入中间件时就存下来。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：先让 AI 写测试：恰好一行，不泄露",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "还是先写测试。你看左边，日志函数从外面传进去，测试里把每一行收集起来检查。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：每个请求恰好一行；整行里不能出现请求体内容和查询字符串。"
+        },
+        {
+          "id": "demo-03",
+          "title": "真实日志",
+          "text": "实现以后，启动服务请求几次。你看右边，每一行都是 JSON，编号各不相同。"
+        },
+        {
+          "id": "demo-04",
+          "title": "五零零",
+          "text": "最后一行就是第四天的五零零。它的错误栈打在终端里，夹在两行之间，栈里可没有编号。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "测试和实现",
+          "text": "轮到你了。在 CareerOS 的中间对话框里，把右边这段发给 AI，先写测试，看它失败。再实现，记得进入时先存路径。"
+        },
+        {
+          "id": "practice-02",
+          "title": "样例",
+          "text": "然后启动服务，请求五次，里面要有一次四零四和一次四零零。把 JSON 行存进样例，用命令检查，填好字段表，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这些日志，明天就要派上用场。"
+          },
+          "wrong:json": {
+            "text": "样例只放 JSON 行，再用检查命令验证，每一行都要能解析。"
+          },
+          "wrong:no-leak": {
+            "text": "测试里检查整行字符串，里面不能出现那段标题，也不能出现查询字符串。"
+          },
+          "wrong:path": {
+            "text": "把读取路径放在中间件的第一行，响应结束时用这个变量。"
+          },
+          "wrong:sample": {
+            "text": "启动提示和错误栈都删掉，只留以花括号开头的行。请求里补上一次四零零和一次四零四。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是字段表，你照着它看自己的日志，每个字段都对一遍。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "一条命令检查每一行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "检查",
+          "text": "最后用一条命令检查样例。你看左边，没有输出、没有报错，就说明每一行都是合法的 JSON。"
+        },
+        {
+          "id": "verify-02",
+          "title": "混进来的",
+          "text": "要是报错，多半是混进了启动提示或者错误栈，删掉就好。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "然后提交代码、测试、样例和笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你看右边，今天三件事：一行一个请求，进入时先存路径，不记请求体、查询字符串和请求头。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们拿着一份日志，从里面找出第一条真正有用的错误。"
+        }
+      ]
+    }
+  ]
+}

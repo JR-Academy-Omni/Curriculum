@@ -1,0 +1,256 @@
+{
+  "hero": "写 PR 说明",
+  "lead": "写一份别人只读它就能评审的 PR 说明：背景、改动、怎么测试的、AI 做了什么、你做了什么。",
+  "outcome": {
+    "strong": "`notes/day20-pr.md`：背景、改动、测试方法、AI 使用说明，每一句都和 diff 一致",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "段落",
+        "写什么"
+      ],
+      "rows": [
+        [
+          "背景",
+          "没有这个改动，用户做不到什么"
+        ],
+        [
+          "改动",
+          "按提交，每个一条"
+        ],
+        [
+          "怎么测试的",
+          "运行过的命令和结果，没测的部分"
+        ],
+        [
+          "AI 使用说明",
+          "AI 做了什么、我改了什么、没采纳什么"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "先收集事实，再动笔",
+    "points": [
+      {
+        "head": "三条命令",
+        "text": "git log --oneline swe30..swe30-pr、git diff --stat swe30 swe30-pr、npm test"
+      },
+      {
+        "head": "刚刚运行的",
+        "text": "数字从输出里抄，不凭记忆"
+      },
+      {
+        "head": "先写“怎么测试的”",
+        "text": "它最容易写准，也最能暴露你有没有真的验证"
+      }
+    ],
+    "visual": {
+      "kind": "note",
+      "file": "notes/day20-pr.md",
+      "lines": [
+        "# 背景",
+        "- 待办只能创建和读取，没有办法把一条待办标为完成。",
+        "# 改动（按提交写）",
+        "- 1. Add setTodoDone to the store：按用户和待办 id 查找，找不到抛 NotFoundError",
+        "- 2. Add PATCH /users/:id/todos/:todoId：检查 todoId 是整数、done 是布尔值",
+        "- 3. Document the PATCH endpoint：README 的接口表增加一行",
+        "# 怎么测试的",
+        "- npm test：failed 为 0；3 个提交也分别单独运行过",
+        "- 没有测试的部分：并发修改同一条待办（数据在内存里，没有并发场景）"
+      ],
+      "marks": [
+        9
+      ]
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · AI 使用说明",
+    "title": "写清楚分工，带着数字",
+    "points": [
+      {
+        "head": "AI 做了什么",
+        "text": "第一版实现和测试"
+      },
+      {
+        "head": "你做了什么",
+        "text": "需求、评审、拆分"
+      },
+      {
+        "head": "数字从哪来",
+        "text": "Day 18 的回应表：几条意见、改了几条、没改几条"
+      }
+    ],
+    "visual": {
+      "kind": "note",
+      "file": "notes/day20-pr.md",
+      "lines": [
+        "# AI 使用说明",
+        "- AI 根据我写的验收标准写了第一版接口和测试。",
+        "- 我评审后提出 5 条意见：4 条要求修改，都先补了会失败的测试再改实现；1 条我决定不改，理由是它不改变任何响应，会扩大本次改动。",
+        "- 拆成 3 个提交是我自己做的。"
+      ],
+      "marks": [
+        3
+      ]
+    }
+  },
+  "check": {
+    "question": [
+      "“怎么测试的”这一段，下面哪种写法合格？",
+      "Which is an acceptable 'how it was tested' line?"
+    ],
+    "options": [
+      {
+        "label": [
+          "已全面测试，确保万无一失",
+          "Fully tested, nothing can go wrong"
+        ],
+        "outcome": "wrong:overclaim"
+      },
+      {
+        "label": [
+          "npm test：failed 为 0；curl PATCH /users/u1/todos/4 得到 404",
+          "npm test: 0 failed; curl PATCH /users/u1/todos/4 returns 404"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "跑了压力测试，性能良好",
+          "Load tested, performance is good"
+        ],
+        "outcome": "wrong:not-run"
+      }
+    ],
+    "rightNote": "只写运行过的命令和看到的结果",
+    "retryNote": "想一想：别人照着这一句，能重复你的测试吗？",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "别人想知道",
+        "要写的"
+      ],
+      "rows": [
+        [
+          "你运行了什么",
+          "具体命令"
+        ],
+        [
+          "看到了什么",
+          "具体结果"
+        ],
+        [
+          "哪里没测",
+          "明说，并给理由"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "demo": {
+    "title": "让 AI 逐句核对，只列没依据的",
+    "ask": "下面是我的 PR 说明、git log 和 git diff --stat。请逐句检查：哪一句说到的改动、测试或数字，在这些材料里找不到依据？只列出来，不要改写。",
+    "marks": [
+      "哪一句说到的改动、测试或数字，在这些材料里找不到依据",
+      "只列出来，不要改写"
+    ],
+    "resultLabel": "AI 列出 0 到 3 句，你自己再回 diff 里找",
+    "result": {
+      "kind": "cards",
+      "items": [
+        {
+          "title": "说明里的数字",
+          "text": "评审意见 5 条、改了 4 条，和 Day 18 的回应表一致吗"
+        },
+        {
+          "title": "说明里的测试",
+          "text": "每一个都是你运行过的吗"
+        },
+        {
+          "title": "说明里的改动",
+          "text": "在 git log 和 git diff --stat 里找得到吗"
+        }
+      ]
+    },
+    "note": "AI 的核对也可能错：每一条，都回到 diff 里自己找一遍。"
+  },
+  "practice": {
+    "how": "先运行三条命令收集事实。写背景、改动（按提交各一条）、怎么测试的、AI 使用说明。把 ① 连同说明、git log 和 git diff --stat 发给 AI，只让它列没依据的句子。核实后修改，提交，再把 swe30-pr 快进合回 swe30。",
+    "checks": [
+      {
+        "id": "match",
+        "text": "说明里的每个改动和测试，在 diff 或 git log 里都能找到"
+      },
+      {
+        "id": "ai",
+        "text": "AI 使用说明写了 AI 做了什么、你改了什么、你没采纳什么"
+      },
+      {
+        "id": "numbers",
+        "text": "数字和 Day 18 的回应表一致"
+      },
+      {
+        "id": "merged",
+        "text": "swe30-pr 已用 git merge --ff-only 合回 swe30"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 连同说明、git log 和 diff --stat 发这段",
+        "text": "下面是我的 PR 说明、git log 和 git diff --stat。请逐句检查：哪一句说到的改动、测试或数字，在这些材料里找不到依据？只列出来，不要改写。"
+      }
+    ],
+    "answer": {
+      "kind": "note",
+      "file": "notes/day20-pr.md",
+      "lines": [
+        "# 背景",
+        "- 待办只能创建和读取，没有办法把一条待办标为完成。",
+        "# 改动（按提交写）",
+        "- 1. Add setTodoDone to the store：按用户和待办 id 查找，找不到抛 NotFoundError",
+        "- 2. Add PATCH /users/:id/todos/:todoId：检查 todoId 是整数、done 是布尔值",
+        "- 3. Document the PATCH endpoint：README 的接口表增加一行",
+        "# 怎么测试的",
+        "- npm test：failed 为 0；3 个提交也分别单独运行过",
+        "- 没有测试的部分：并发修改同一条待办（数据在内存里，没有并发场景）"
+      ],
+      "marks": [
+        9
+      ]
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "给评审者指一条路",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day20-pr.md",
+      "lines": [
+        "# 评审者可以重点看",
+        "- 存储层按用户和待办 id 同时查找的那一行，以及路由里对 done 和 todoId 的检查。"
+      ],
+      "marks": [
+        2
+      ]
+    },
+    "fixes": [
+      {
+        "head": "夸大一次",
+        "text": "之后的说明都会被打折"
+      },
+      {
+        "head": "合回主线",
+        "text": "git switch swe30，再 git merge --ff-only swe30-pr"
+      }
+    ],
+    "save": "`git add notes/day20-pr.md`，再 `git commit -m \"Day 20: PR description for the PATCH endpoint\"`。"
+  },
+  "wrap": {
+    "transfer": "PR 说明是评审者的入口。写得准，评审快；夸大或写没做过的测试，会直接伤害别人对你的信任。"
+  }
+}

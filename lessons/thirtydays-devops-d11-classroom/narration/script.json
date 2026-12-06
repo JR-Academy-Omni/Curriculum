@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d11-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 11 · 把 10% 流量切给候选版",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 11,
+    "lessonId": "status-desk-first-canary",
+    "note": "讲课稿依据 30 天入门 DevOps Day 11 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "门禁通过后切 10%：v1.0.0 90%、v1.1.0 10%，合计 100%",
+      "新窗 200 次里稳定 180、候选 20；分母从观察表抄，不从权重推",
+      "流量已切换和候选健康已验证，分开记录"
+    ],
+    "quiz": [
+      {
+        "id": "q1-sum",
+        "slideId": "idea",
+        "question": "After routing 10%, what are the two weights?",
+        "questionZh": "切到 10% 以后，两版比例是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Stable 100%, candidate 10%",
+            "labelZh": "稳定 100%，候选 10%"
+          },
+          {
+            "id": "b",
+            "label": "Stable 10%, candidate 90%",
+            "labelZh": "稳定 10%，候选 90%"
+          },
+          {
+            "id": "c",
+            "label": "Stable 90%, candidate 10%",
+            "labelZh": "稳定 90%，候选 10%"
+          },
+          {
+            "id": "d",
+            "label": "Stable 50%, candidate 10%",
+            "labelZh": "稳定 50%，候选 10%"
+          }
+        ],
+        "answer": "c",
+        "explanation": "两版权重合计 100%，候选只接 10%。",
+        "explanationEn": "The two weights add up to 100%; the candidate takes only 10%."
+      },
+      {
+        "id": "q2-why",
+        "slideId": "idea",
+        "question": "Why route only 10% first?",
+        "questionZh": "为什么第一次只切 10%？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because 10% needs no gate",
+            "labelZh": "因为 10% 不需要门禁"
+          },
+          {
+            "id": "b",
+            "label": "To delete stable faster",
+            "labelZh": "为了更快删掉稳定版"
+          },
+          {
+            "id": "c",
+            "label": "Because the candidate is already proven",
+            "labelZh": "因为候选已经证明没问题"
+          },
+          {
+            "id": "d",
+            "label": "To limit impact and keep stable as a comparison group",
+            "labelZh": "限制影响，并留下稳定版作对照组"
+          }
+        ],
+        "answer": "d",
+        "explanation": "目标是限制首次发布影响，并留下稳定版对照组。",
+        "explanationEn": "The goal is to limit the first release's impact and keep stable as a comparison group."
+      },
+      {
+        "id": "q3-window",
+        "slideId": "rows",
+        "question": "In the new 200-request window, how many requests did each release get?",
+        "questionZh": "新窗口 200 次请求里，两版各收到多少次？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Stable 200, candidate 20",
+            "labelZh": "稳定 200，候选 20"
+          },
+          {
+            "id": "b",
+            "label": "Stable 180, candidate 20",
+            "labelZh": "稳定 180，候选 20"
+          },
+          {
+            "id": "c",
+            "label": "Stable 100, candidate 100",
+            "labelZh": "各 100"
+          },
+          {
+            "id": "d",
+            "label": "Stable 20, candidate 180",
+            "labelZh": "稳定 20，候选 180"
+          }
+        ],
+        "answer": "b",
+        "explanation": "稳定版 180 次，候选 20 次，吻合 90:10。",
+        "explanationEn": "Stable got 180 and the candidate 20, matching 90:10."
+      },
+      {
+        "id": "q4-health",
+        "slideId": "rows",
+        "question": "Candidate: 0 errors in 20 requests, p95 86 ms. What follows?",
+        "questionZh": "候选 20 次 0 错误、p95 86 ms，接下来？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The sample and both signals pass; the next step is allowed",
+            "labelZh": "样本和两项指标都达标，允许下一档"
+          },
+          {
+            "id": "b",
+            "label": "Roll back",
+            "labelZh": "回滚"
+          },
+          {
+            "id": "c",
+            "label": "Collect more samples first",
+            "labelZh": "先补样"
+          },
+          {
+            "id": "d",
+            "label": "Delete the stable release",
+            "labelZh": "删除稳定版"
+          }
+        ],
+        "answer": "a",
+        "explanation": "样本和两项指标均达标，允许下一档。",
+        "explanationEn": "The sample and both signals pass, so the next step is allowed."
+      },
+      {
+        "id": "q5-skip",
+        "slideId": "verify",
+        "question": "What is wrong with routing 10% before running the gate?",
+        "questionZh": "没跑门禁就切 10%，错在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing",
+            "labelZh": "没错"
+          },
+          {
+            "id": "b",
+            "label": "The gate must run first while the candidate is at 0%",
+            "labelZh": "门禁要先在候选 0% 时运行"
+          },
+          {
+            "id": "c",
+            "label": "10% is too small",
+            "labelZh": "10% 太少"
+          },
+          {
+            "id": "d",
+            "label": "The gate should run at 50%",
+            "labelZh": "门禁应该在 50% 时跑"
+          }
+        ],
+        "answer": "b",
+        "explanation": "跳过门禁切流是常见错误；先从候选 0% 运行门禁。",
+        "explanationEn": "Routing without the gate is a common mistake. Run the gate first from 0%."
+      }
+    ],
+    "next": "Day 12 · 写出放量判定式"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你把检查串成了门禁，门禁通过只打开下一步。今天，我们真正迈出这一步。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有第一次切流的回执：九十比十，再加一个新窗口的观察结果。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "切一成，留九成作对照",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "九十比十",
+          "text": "你看这两张版本卡。切流以后，稳定版接百分之九十，候选版接百分之十，加起来正好一百。"
+        },
+        {
+          "id": "idea-02",
+          "title": "对照组",
+          "text": "为什么只切一成？影响小，而且留下九成的稳定版，正好当对照组。"
+        },
+        {
+          "id": "idea-03",
+          "title": "新窗口",
+          "text": "然后观察两百次请求。右边这张表，稳定版收到一百八十次，候选版二十次，和九十比十对得上。"
+        },
+        {
+          "id": "idea-04",
+          "title": "切流不等于健康",
+          "text": "看下面这一句：流量切过去了，和候选健康，是两件事，要分开记。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "第一次切流四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "前置门禁",
+          "text": "你看今天的四格。前置门禁：候选在零的时候通过了门禁。"
+        },
+        {
+          "id": "rows-02",
+          "title": "切流回执",
+          "text": "切流回执：两版合计百分之百，候选只接百分之十。"
+        },
+        {
+          "id": "rows-03",
+          "title": "新窗",
+          "text": "新窗：一共两百次，稳定版一百八十，候选二十，吻合九十比十。"
+        },
+        {
+          "id": "rows-04",
+          "title": "健康判断",
+          "text": "健康判断：候选二十次里零次错误，九十五分位八十六毫秒。样本和两项指标都达标，允许下一档。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。刚切到百分之十，还没观察新窗口。回执上能写候选健康吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。切流成功只说明路改了。候选到底健不健康，要看新窗口里的数据。"
+          },
+          "wrong:switched": {
+            "text": "切流成功，是路由做到了；候选好不好，还一个请求都没看。两件事分开记。再选一次。"
+          },
+          "wrong:infer": {
+            "text": "百分之十是比例，不是观察结果。错误率要等观察完，用候选实际收到的请求数来算。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：新窗口里有数据吗？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。切流和健康分开记，先观察一个新窗口，再写判断。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对新窗",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对新窗这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：稳定版一百八十次，候选二十次，吻合九十比十。"
+        },
+        {
+          "id": "demo-04",
+          "title": "别把权重当请求数",
+          "text": "权重是百分之十，不代表刚好来了二十个请求。餐厅说留一成座位，不等于已经坐了二十位客人。分母要从观察表里抄。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，选正常候选，先通过门禁，记下切流前的比例和门禁结果。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "点切入百分之十，读回两版比例；再观察两百次请求，核对一百八十和二十。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。第一次切流，影响只有一成，证据一样不少。"
+          },
+          "wrong:sum": {
+            "text": "读回两版比例，加起来要是百分之百：稳定九十，候选十。"
+          },
+          "wrong:separate": {
+            "text": "回执写成两行：一行是流量已切换，一行是新窗观察后候选健康已验证。"
+          },
+          "wrong:gatefirst": {
+            "text": "切流前补上门禁记录：候选零的时候门禁通过了。"
+          },
+          "wrong:counts": {
+            "text": "观察完从表里抄实际次数：稳定一百八十，候选二十。别拿比例去推。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的第一次切流四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，跳过门禁直接切流。先在候选还是零的时候跑门禁。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，把权重当成请求数。观察以后，再从表格里抄实际的分母。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，切完流就判健康。先观察一个新窗口。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：先看两张版本卡，再读新窗口，别用百分之十去推算错误率。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先过门禁再切百分之十，两版合计一百，切流和健康分开记。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，把首批改成百分之五，算一算两百次请求里候选有多少次，再和最小样本比一比。明天，我们写出放量的判定式。"
+        }
+      ]
+    }
+  ]
+}

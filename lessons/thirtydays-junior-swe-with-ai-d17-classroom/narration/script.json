@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d17-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 17 · 像审同事的代码一样审 AI 的改动",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 17,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 17 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "先用 git diff swe30 把改动读一遍，再按行为、边界、测试、一致、范围五类去问",
+      "每条意见写“文件:行 — 问题 — 怎样验证”，至少 2 条是实质问题",
+      "挑 2 条亲手验证，证伪的意见删掉"
+    ],
+    "quiz": [
+      {
+        "id": "q1-false",
+        "slideId": "detail",
+        "question": "In JavaScript, what is Boolean(\"false\")?",
+        "questionZh": "JavaScript 里 Boolean(\"false\") 是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "false",
+            "labelZh": "false"
+          },
+          {
+            "id": "b",
+            "label": "true",
+            "labelZh": "true"
+          },
+          {
+            "id": "c",
+            "label": "undefined",
+            "labelZh": "undefined"
+          },
+          {
+            "id": "d",
+            "label": "It throws",
+            "labelZh": "报错"
+          }
+        ],
+        "answer": "b",
+        "explanation": "非空字符串都是真值，所以 \"false\" 会被当成 true。",
+        "explanationEn": "Any non-empty string is truthy, so \"false\" becomes true."
+      },
+      {
+        "id": "q2-order",
+        "slideId": "idea",
+        "question": "The diff is long. What do you read first?",
+        "questionZh": "diff 太长，先读什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The tests, then the implementation, then the rest",
+            "labelZh": "先看测试，再看实现，最后看别的"
+          },
+          {
+            "id": "b",
+            "label": "README first",
+            "labelZh": "先看 README"
+          },
+          {
+            "id": "c",
+            "label": "Only the last file",
+            "labelZh": "只看最后一个文件"
+          },
+          {
+            "id": "d",
+            "label": "Nothing, ask the AI to summarise",
+            "labelZh": "不读，让 AI 总结"
+          }
+        ],
+        "answer": "a",
+        "explanation": "先看测试，知道它声称测了什么，再看实现。",
+        "explanationEn": "Read the tests first to see what is claimed, then the implementation."
+      },
+      {
+        "id": "q3-1e3",
+        "slideId": "detail",
+        "question": "The route uses Number(todoId) and isNaN. Which input slips through?",
+        "questionZh": "路由用 Number(todoId) 再检查 isNaN，哪个输入会混过去？",
+        "options": [
+          {
+            "id": "a",
+            "label": "abc",
+            "labelZh": "abc"
+          },
+          {
+            "id": "b",
+            "label": "An empty id",
+            "labelZh": "空的 id"
+          },
+          {
+            "id": "c",
+            "label": "1e3",
+            "labelZh": "1e3"
+          },
+          {
+            "id": "d",
+            "label": "u1",
+            "labelZh": "u1"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Number(\"1e3\") 是 1000，Number(\"1.5\") 是 1.5，都不是 NaN，能通过检查。",
+        "explanationEn": "Number(\"1e3\") is 1000 and Number(\"1.5\") is 1.5; neither is NaN, so both pass."
+      },
+      {
+        "id": "q4-test-gap",
+        "slideId": "detail",
+        "question": "How do you prove a test does not cover the 'missing todo' side?",
+        "questionZh": "怎么证明测试没有覆盖“待办不存在”这一面？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Read the test names only",
+            "labelZh": "只看测试名"
+          },
+          {
+            "id": "b",
+            "label": "Ask the AI",
+            "labelZh": "问 AI"
+          },
+          {
+            "id": "c",
+            "label": "Run the tests twice",
+            "labelZh": "把测试跑两遍"
+          },
+          {
+            "id": "d",
+            "label": "Delete the store's 404 branch; if all tests still pass, it is not covered",
+            "labelZh": "删掉存储层的 404 分支，测试仍全过就说明没测到"
+          }
+        ],
+        "answer": "d",
+        "explanation": "对每个新测试问：把实现里的那个判断删掉，它还会通过吗？",
+        "explanationEn": "Ask of each test: if I delete that check in the implementation, does it still pass?"
+      },
+      {
+        "id": "q5-disproved",
+        "slideId": "demo",
+        "question": "You verified a comment and it turned out wrong. What do you do?",
+        "questionZh": "你验证了一条意见，结果它不成立。怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep it, just in case",
+            "labelZh": "留着，以防万一"
+          },
+          {
+            "id": "b",
+            "label": "Delete it; a review keeps only supported comments",
+            "labelZh": "删掉，评审里不留没有依据的意见"
+          },
+          {
+            "id": "c",
+            "label": "Mark it as style",
+            "labelZh": "改成风格类"
+          },
+          {
+            "id": "d",
+            "label": "Ask the AI to rewrite it",
+            "labelZh": "让 AI 改写"
+          }
+        ],
+        "answer": "b",
+        "explanation": "证伪的意见要删掉。评审里只留有依据的意见。",
+        "explanationEn": "Remove disproved comments. A review keeps only comments with evidence."
+      }
+    ],
+    "next": "Day 18 · 按评审意见修改"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天 AI 写了一个新接口，你提交了一个半成品。今天，你来当评审。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "写至少五条评审意见。每一条都要指向文件和行，还要说清楚怎么证明。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你的评审里，至少有两条是真问题，不是挑格式。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先只读，不写评论",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先只读",
+          "text": "第一遍只读，不写评论。把整个改动从头到尾读一遍，看不懂的地方做个记号。"
+        },
+        {
+          "id": "idea-02",
+          "title": "顺序",
+          "text": "改动太长，就先看测试，再看实现，最后看别的。"
+        },
+        {
+          "id": "idea-03",
+          "title": "五类",
+          "text": "读完拿右边这五类问题，一类一类去问：行为，边界，测试，一致，范围。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "每条意见：位置、问题、证明",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "三件事",
+          "text": "优先问三件事：别人的待办，完成状态不是真假值，编号不是整数。"
+        },
+        {
+          "id": "detail-02",
+          "title": "常见问题",
+          "text": "你看右边，这是 AI 写这类接口时常见的五类问题。你的改动里不一定有，只写你真看到的。"
+        },
+        {
+          "id": "detail-03",
+          "title": "实质",
+          "text": "至少两条要是实质问题。全是“变量名不好听”的评审，就像体检报告只写了“发型有点乱”。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。下面哪一条，是合格的评审意见？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。它有位置，有问题，还有一个能证明它的请求。别人拿着它，就能直接去验证。"
+          },
+          "wrong:feeling": {
+            "text": "感觉不对，别人没法验证。写出位置和证明方法。再选一次。"
+          },
+          "wrong:style": {
+            "text": "命名是风格问题，可以留给工具。人要看的是行为、边界和测试缺口。再选一次。"
+          },
+          "other": {
+            "text": "看右边这张表，字符串“false”变成真假值以后是什么？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第三条：指出位置，说清问题，给出一个能证明它的请求。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 只检查一条意见是否成立",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "意见写好了，可以请 AI 帮你验证某一条。你看左边。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：只给出证明或推翻它的方法；不要给别的意见，也别改代码。"
+        },
+        {
+          "id": "demo-03",
+          "title": "亲手验证",
+          "text": "然后亲手跑一次。你看右边，u 一去改 u 二的第四条待办，应该得到四零四。"
+        },
+        {
+          "id": "demo-04",
+          "title": "证伪",
+          "text": "要是证明你错了，就把那条删掉。评审里不留没有依据的意见。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "读和问",
+          "text": "轮到你了。先把改动从头读一遍，再拿五类问题逐类问，写五条以上带位置的意见。"
+        },
+        {
+          "id": "practice-02",
+          "title": "验证",
+          "text": "挑两条真的去验证。需要的话，在 CareerOS 的中间对话框里，把右边这段连同那条意见发给 AI。然后标类别，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这份评审，明天就是你改代码的清单。"
+          },
+          "wrong:substance": {
+            "text": "全是命名和格式的话，想想：如果这段代码上线了，哪个输入会出错？从别人的待办开始问。"
+          },
+          "wrong:location": {
+            "text": "写出文件和行号。别人拿着你的意见，要能直接找到那一行。"
+          },
+          "wrong:verify": {
+            "text": "至少挑两条真的跑一遍。没验证的意见，可能是你读错了。"
+          },
+          "wrong:removed": {
+            "text": "证伪了的意见，从表里删掉。评审里不留没有依据的意见。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是常见的五类问题，你逐条去自己的改动里找，有就写，没有就跳过。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "删掉风格，评审还成立吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "删风格",
+          "text": "最后做个检查：把风格类的意见都删掉，剩下的评审还站得住吗？"
+        },
+        {
+          "id": "verify-02",
+          "title": "总体意见",
+          "text": "再写一句总体意见。你看左边，哪里符合需求，哪里合并之前必须先改。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交评审笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先读再评，每条意见带位置和证明，至少两条是实质问题。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们按这份评审去改代码。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d19-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 19 · 把放量阈值与服务目标分开",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 19,
+    "lessonId": "status-desk-slo",
+    "note": "讲课稿依据 30 天入门 DevOps Day 19 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "SLI = 成功 /status ÷ 有效 /status；SLO：滚动 30 天 ≥ 99.9%",
+      "10 万次有效查询的错误预算 = 100 次；用 80 剩 20，写次数不写百分比",
+      "短窗 5% 是放量门禁，不是月度服务目标；未知路径 404 不算有效查询"
+    ],
+    "quiz": [
+      {
+        "id": "q1-sli",
+        "slideId": "idea",
+        "question": "How is the SLI defined?",
+        "questionZh": "SLI 怎么定义？",
+        "options": [
+          {
+            "id": "a",
+            "label": "All requests ÷ 200",
+            "labelZh": "全部请求 ÷ 200"
+          },
+          {
+            "id": "b",
+            "label": "Average latency",
+            "labelZh": "平均延迟"
+          },
+          {
+            "id": "c",
+            "label": "Successful /status requests ÷ eligible /status requests",
+            "labelZh": "成功的 /status 请求 ÷ 有效的 /status 请求"
+          },
+          {
+            "id": "d",
+            "label": "The candidate 5xx rate",
+            "labelZh": "候选 5xx 比例"
+          }
+        ],
+        "answer": "c",
+        "explanation": "SLI = 成功 /status 请求 ÷ 有效 /status 请求。",
+        "explanationEn": "SLI = successful /status requests ÷ eligible /status requests."
+      },
+      {
+        "id": "q2-budget",
+        "slideId": "idea",
+        "question": "With 100,000 eligible requests and a 99.9% target, what is the error budget?",
+        "questionZh": "10 万次有效请求、目标 99.9%，错误预算是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "100 failures",
+            "labelZh": "100 次"
+          },
+          {
+            "id": "b",
+            "label": "10 failures",
+            "labelZh": "10 次"
+          },
+          {
+            "id": "c",
+            "label": "1,000 failures",
+            "labelZh": "1,000 次"
+          },
+          {
+            "id": "d",
+            "label": "5,000 failures",
+            "labelZh": "5,000 次"
+          }
+        ],
+        "answer": "a",
+        "explanation": "错误预算 = 100,000 × (1 − 99.9%) = 100 次。",
+        "explanationEn": "100,000 × (1 − 99.9%) = 100."
+      },
+      {
+        "id": "q3-sli",
+        "slideId": "rows",
+        "question": "What is this month's SLI?",
+        "questionZh": "这个月的 SLI 是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "99,920 / 100,020",
+            "labelZh": "99,920 / 100,020"
+          },
+          {
+            "id": "b",
+            "label": "80 / 100,000",
+            "labelZh": "80 / 100,000"
+          },
+          {
+            "id": "c",
+            "label": "95%",
+            "labelZh": "95%"
+          },
+          {
+            "id": "d",
+            "label": "99,920 / 100,000 = 99.92%",
+            "labelZh": "99,920 / 100,000 = 99.92%"
+          }
+        ],
+        "answer": "d",
+        "explanation": "SLI = 99,920 / 100,000 = 99.92%，达到 SLO ≥ 99.9%。",
+        "explanationEn": "SLI = 99,920 / 100,000 = 99.92%, meeting SLO ≥ 99.9%."
+      },
+      {
+        "id": "q4-remaining",
+        "slideId": "rows",
+        "question": "How much error budget is left?",
+        "questionZh": "还剩多少错误预算？",
+        "options": [
+          {
+            "id": "a",
+            "label": "80 failures",
+            "labelZh": "80 次"
+          },
+          {
+            "id": "b",
+            "label": "20 failures (100 allowed, 80 used)",
+            "labelZh": "20 次（允许 100，已用 80）"
+          },
+          {
+            "id": "c",
+            "label": "0.02%",
+            "labelZh": "0.02%"
+          },
+          {
+            "id": "d",
+            "label": "100 failures",
+            "labelZh": "100 次"
+          }
+        ],
+        "answer": "b",
+        "explanation": "写 100 次允许、80 次已用、20 次剩余。",
+        "explanationEn": "Write 100 allowed, 80 used, 20 remaining."
+      },
+      {
+        "id": "q5-gate",
+        "slideId": "verify",
+        "question": "How does the 5% candidate threshold relate to the monthly SLO?",
+        "questionZh": "候选 5% 门槛和月度 SLO 是什么关系？",
+        "options": [
+          {
+            "id": "a",
+            "label": "They are separate: 5% is a short-window rollout gate",
+            "labelZh": "两回事：5% 是短窗放量门禁"
+          },
+          {
+            "id": "b",
+            "label": "5% is the monthly SLO",
+            "labelZh": "5% 就是月度 SLO"
+          },
+          {
+            "id": "c",
+            "label": "They are the same number",
+            "labelZh": "是同一个数"
+          },
+          {
+            "id": "d",
+            "label": "The SLO replaces the gate",
+            "labelZh": "SLO 取代门禁"
+          }
+        ],
+        "answer": "a",
+        "explanation": "把 5% 写成月度目标是常见错误；月度 SLO 写 99.9% 成功，短窗门禁独立。",
+        "explanationEn": "Writing 5% as the monthly objective is a common mistake; the SLO is 99.9% success and the short-window gate is separate."
+      }
+    ],
+    "next": "Day 20 · 写一条能采取行动的告警"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。这几天我们一直在用短窗门槛：五百开头的错误不超过百分之五，九十五分位不超过两百毫秒。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "今天换一把尺子，看整整三十天。你看右边，下课时你会有一张服务目标卡，还有一笔算清楚的错误预算。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "短窗门槛和月度目标",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "服务指标",
+          "text": "你看这条公式。服务指标是成功的状态查询，除以有效的状态查询。分子分母都能数出来。"
+        },
+        {
+          "id": "idea-02",
+          "title": "服务目标",
+          "text": "服务目标是滚动三十天，这个比例不低于百分之九十九点九。"
+        },
+        {
+          "id": "idea-03",
+          "title": "错误预算",
+          "text": "十万次有效查询，乘以零点一个百分点，就是一百次。这一百次，就是这个月允许出错的额度。"
+        },
+        {
+          "id": "idea-04",
+          "title": "两把尺子",
+          "text": "看下面这两张卡：短窗百分之五管放量，三十天百分之九十九点九管服务。一次短窗通过，证明不了整个月。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "SLO 卡四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "成功",
+          "text": "你看今天的四格，资料是一张三十天请求表。成功：九万九千九百二十次有效的状态查询成功。"
+        },
+        {
+          "id": "rows-02",
+          "title": "失败与排除",
+          "text": "失败与排除：八十次有效失败要算；二十次未知路径的四零四，不算有效查询。"
+        },
+        {
+          "id": "rows-03",
+          "title": "目标",
+          "text": "目标：九万九千九百二十除以十万，是百分之九十九点九二，达到不低于九十九点九的目标。"
+        },
+        {
+          "id": "rows-04",
+          "title": "剩余预算",
+          "text": "剩余预算：一共一百次，用掉八十，还剩二十。短窗的百分之五，是另一条放量门禁。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。这个月有二十次未知路径的四零四。它们要不要算进服务失败？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。未知路径不是我们承诺的状态查询，按约定排除，不进十万次有效查询。"
+          },
+          "wrong:allfail": {
+            "text": "四零四是请求本身走错了路，不是状态查询坏了。按约定，它不算有效查询。再选一次。"
+          },
+          "wrong:success": {
+            "text": "也不能算成功。它根本不在有效查询里，分子分母都不进。再选一次。"
+          },
+          "other": {
+            "text": "再看右边这张表：eligible 那一列，四零四写的是什么？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不算。二十次未知路径的四零四不纳入有效查询，分母还是十万。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对剩余预算",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对剩余预算这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：剩二十次；短窗候选百分之五是另一条放量门禁。"
+        },
+        {
+          "id": "demo-04",
+          "title": "写次数，不写百分比",
+          "text": "只写还剩零点零二个百分点，没人知道这是多少；写还剩二十次，大家都知道还能犯几次错，跟月底看话费余额一个道理。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开这张三十天请求表，先定义哪些路径算有效查询，写清未知路径为什么不算。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "算出十万乘零点一个百分点的预算和统计周期，再另列短窗放量门槛。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这张卡上，每个数都能重算出来。"
+          },
+          "wrong:formula": {
+            "text": "把服务指标写成能算的样子：成功的状态查询，除以有效的状态查询，滚动三十天。"
+          },
+          "wrong:budget": {
+            "text": "预算按给定的十万次算：十万乘零点一个百分点，等于一百次。"
+          },
+          "wrong:exclude": {
+            "text": "写一句排除理由：未知路径的四零四不是有效的状态查询，所以不进分母。"
+          },
+          "wrong:separate": {
+            "text": "另起一行写短窗放量门槛：候选五百开头的错误不超过百分之五。它不是月度目标。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的服务目标卡四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，把四零四算成服务失败。先按约定，只留有效的状态查询。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，把百分之五写成月度目标。月度目标写百分之九十九点九成功，短窗门禁另外写。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，剩余预算只抄百分比。要写允许一百次，用了八十次，还剩二十次。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：这张三十天的表和控制台的短窗是两回事，别把两百次练习请求写成月度数据。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：服务指标有分子分母和周期，错误预算写成次数，短窗门槛和月度目标分开。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，把目标改成百分之九十九点九五，重算预算，再说说只剩二十次时怎么决定发布。明天，我们写一条能采取行动的告警。"
+        }
+      ]
+    }
+  ]
+}

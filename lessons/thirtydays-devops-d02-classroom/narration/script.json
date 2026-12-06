@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d02-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 2 · 写下 HTTP 响应约定",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 2,
+    "lessonId": "status-desk-http-contract",
+    "note": "讲课稿依据 30 天入门 DevOps Day 2 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "接口表四列：路径、预期状态码、业务字段、响应版本",
+      "404 是路径不存在，503 是业务数据源不可用，排查方向不同",
+      "200 但版本错误，验收失败；证据要来自候选版本身"
+    ],
+    "quiz": [
+      {
+        "id": "q1-accept",
+        "slideId": "idea",
+        "question": "Which response passes the candidate's acceptance?",
+        "questionZh": "哪个响应能通过候选版验收？",
+        "options": [
+          {
+            "id": "a",
+            "label": "200 from v1.0.0",
+            "labelZh": "来自 v1.0.0 的 200"
+          },
+          {
+            "id": "b",
+            "label": "404 not_found from v1.1.0",
+            "labelZh": "v1.1.0 返回 404 not_found"
+          },
+          {
+            "id": "c",
+            "label": "503 feed_unavailable from v1.1.0",
+            "labelZh": "v1.1.0 返回 503 feed_unavailable"
+          },
+          {
+            "id": "d",
+            "label": "200 · v1.1.0 · state operational, feed current",
+            "labelZh": "200 · v1.1.0 · state operational、feed current"
+          }
+        ],
+        "answer": "d",
+        "explanation": "接受的条件是 200、版本是候选 v1.1.0，state 与 feed 都符合约定。",
+        "explanationEn": "Accept only a 200 from the expected candidate v1.1.0 with state and feed matching the contract."
+      },
+      {
+        "id": "q2-order",
+        "slideId": "idea",
+        "question": "In what order does the handover note check a response?",
+        "questionZh": "交接说明里，验收按什么次序检查？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Business fields → path → release → status code",
+            "labelZh": "业务字段 → 路径 → 版本 → 状态码"
+          },
+          {
+            "id": "b",
+            "label": "Path → status code → release → business fields",
+            "labelZh": "路径 → 状态码 → 版本 → 业务字段"
+          },
+          {
+            "id": "c",
+            "label": "Only the status code",
+            "labelZh": "只看状态码"
+          },
+          {
+            "id": "d",
+            "label": "Release → business fields, skipping the path",
+            "labelZh": "版本 → 业务字段，不看路径"
+          }
+        ],
+        "answer": "b",
+        "explanation": "验收次序：路径 → 状态码 → 版本 → 业务字段，任何一项不符都暂停候选验收。",
+        "explanationEn": "Check path → status → release → business fields, and stop candidate acceptance if any item fails."
+      },
+      {
+        "id": "q3-404",
+        "slideId": "rows",
+        "question": "GET /missing returns 404. What do you do?",
+        "questionZh": "GET /missing 返回 404，该怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Treat it as a feed outage",
+            "labelZh": "当成数据来源故障"
+          },
+          {
+            "id": "b",
+            "label": "Count it as a pass",
+            "labelZh": "算作通过"
+          },
+          {
+            "id": "c",
+            "label": "Reject the unknown route, keep the 404, and check the requested path",
+            "labelZh": "拒绝未知路径，保留 404，检查请求的路径"
+          },
+          {
+            "id": "d",
+            "label": "Restart every instance",
+            "labelZh": "重启所有实例"
+          }
+        ],
+        "answer": "c",
+        "explanation": "404 是路径不存在，拒绝未知路径，保留 404 并检查请求路由。",
+        "explanationEn": "A 404 means the route does not exist. Reject it, keep the 404, and check the requested path."
+      },
+      {
+        "id": "q4-503",
+        "slideId": "rows",
+        "question": "/status returns 503 feed_unavailable. What do you inspect?",
+        "questionZh": "/status 返回 503 feed_unavailable，该查什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The data feed and the release that returned it",
+            "labelZh": "数据来源和出错的版本"
+          },
+          {
+            "id": "b",
+            "label": "The spelling of the path",
+            "labelZh": "路径有没有拼错"
+          },
+          {
+            "id": "c",
+            "label": "Nothing; 503 means success",
+            "labelZh": "不用查，503 表示成功"
+          },
+          {
+            "id": "d",
+            "label": "Only the visitor's browser",
+            "labelZh": "只查访问者的浏览器"
+          }
+        ],
+        "answer": "a",
+        "explanation": "503 表示业务暂不可用，保留 503，检查数据来源和出错版本。",
+        "explanationEn": "A 503 means the business route is unavailable. Keep it and inspect the feed and the affected release."
+      },
+      {
+        "id": "q5-only200",
+        "slideId": "verify",
+        "question": "Why is asserting only HTTP 200 not enough?",
+        "questionZh": "为什么只断言 HTTP 200 不够？",
+        "options": [
+          {
+            "id": "a",
+            "label": "200 is always an error",
+            "labelZh": "200 一定是错误"
+          },
+          {
+            "id": "b",
+            "label": "200 only appears for unknown routes",
+            "labelZh": "只有未知路径才返回 200"
+          },
+          {
+            "id": "c",
+            "label": "A 200 from the wrong release or with wrong fields would still pass",
+            "labelZh": "错版本或字段不对的 200 也会被放过"
+          },
+          {
+            "id": "d",
+            "label": "It is enough; nothing else matters",
+            "labelZh": "够了，别的不重要"
+          }
+        ],
+        "answer": "c",
+        "explanation": "只断言 200 是常见错误，要增加版本、state 和 feed 的检查。",
+        "explanationEn": "Checking only 200 is a common mistake. Also check the release, state, and feed."
+      }
+    ],
+    "next": "Day 3 · 区分存活、就绪与业务成功"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你画了服务地图，知道成功要看三样：状态码、服务状态、响应版本。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "今天把这三样写成一张接口表。你看右边，下课时你手里有三条验收，还能拦住一个版本不对的两百。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "一张接口表",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "四列",
+          "text": "你看这张表，一共四列：请求路径、预期状态码、业务字段、响应版本。"
+        },
+        {
+          "id": "idea-02",
+          "title": "正常和错路径",
+          "text": "第一行，正常查询，两百，正常运行。第二行，找一个不存在的路径，应该返回四零四。"
+        },
+        {
+          "id": "idea-03",
+          "title": "业务故障",
+          "text": "第三行，数据来源读不到，状态查询返回五零三。注意，四零四和五零三不是一回事。"
+        },
+        {
+          "id": "idea-04",
+          "title": "验收次序",
+          "text": "看下面这一行顺序：先路径，再状态码，再版本，最后业务字段。哪一项不符，候选版的验收就先停下。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "四行验收",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "接受",
+          "text": "你看，这是今天的四行资料。第一行，候选版返回两百，版本对，字段也对，接受。"
+        },
+        {
+          "id": "rows-02",
+          "title": "四零四",
+          "text": "第二行，未知路径返回四零四。拒绝，保留这个四零四，回头查请求的路径写对没有。"
+        },
+        {
+          "id": "rows-03",
+          "title": "五零三",
+          "text": "第三行，状态查询返回五零三，原因是数据来源不可用。保留它，去查数据来源和出错的版本。"
+        },
+        {
+          "id": "rows-04",
+          "title": "错版本",
+          "text": "第四行最狡猾：期望候选版，收到的却是稳定版的两百。验收失败，先确认请求真的送到了候选版。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。候选版验收时拿到两百，字段也对，可响应版本是稳定版的。这一行能通过吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。两百、字段都对也不行，版本不是候选版，这一行就不能算候选版的证据。"
+          },
+          "wrong:only200": {
+            "text": "两百只说明有人回了话，没说是谁回的。版本对不上，验收就失败。再选一次。"
+          },
+          "wrong:fields": {
+            "text": "字段对了，可回话的是稳定版。验的是候选版，证据也得来自候选版。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：期望和实际，两个版本号一样吗？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能通过。期望候选版，收到稳定版的两百，验收失败，要直连候选版再验。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 审一行",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一行",
+          "text": "看我怎么请 AI 帮忙。我只把第四行资料发过去，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。一次只核一项，不容易漏。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：验收失败，先确认请求是直接送到候选版的。"
+        },
+        {
+          "id": "demo-04",
+          "title": "保留两个版本",
+          "text": "再补一句：回执里把期望的版本和实际的版本都留着。两百这个数字很会讨人喜欢，可它不告诉你是谁回的。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，读发布清单，把接口表的四列和三条验收填好。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "最后审一个版本不对的两百，写下拒绝的理由。拿不准的那一行，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这张接口表就是以后每次验收的尺子。"
+          },
+          "wrong:version": {
+            "text": "版本不对的那一行，结论要写验收失败。再补一句：确认请求直接送到了候选版。"
+          },
+          "wrong:split": {
+            "text": "四零四写路径不存在，查请求路径；五零三写上游不可用，查数据来源和出错版本。分开写。"
+          },
+          "wrong:columns": {
+            "text": "每一行都补齐四列：路径、预期状态码、业务字段、响应版本。缺了版本，最容易漏掉错版本。"
+          },
+          "wrong:fields": {
+            "text": "成功那一行别只写两百，把服务状态和数据来源也写进检查。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的四行验收，你对照着看每一行的结论。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，只断言两百。要加上版本、服务状态和数据来源的检查。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，把四零四和五零三都写成失败。一个是路径不存在，一个是上游不可用，要分开写。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，把错版本的两百当成候选版的证据。回到直连候选的地址再验一次。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：路径、状态码、版本、业务字段，按这个次序查，任何一项不符就暂停。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：接口表写四列，四零四和五零三分开，版本不对的两百不能过。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，给库存查询加一条：库存为零，仍然应该返回两百。明天，我们分清存活、就绪和业务成功。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d26-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 26 · 写设计取舍说明",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 26,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 26 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "选一个真的做过的决定，标题是一个具体问题",
+      "两个方案都写做法、好处、代价，先写没选的那个，避免稻草人",
+      "理由落到具体代价；写清改选条件和没有验证的地方"
+    ],
+    "quiz": [
+      {
+        "id": "q1-strawman",
+        "slideId": "detail",
+        "question": "What is a strawman option?",
+        "questionZh": "什么叫“稻草人”方案？",
+        "options": [
+          {
+            "id": "a",
+            "label": "An option nobody serious would pick, written only to lose",
+            "labelZh": "一个没有正经工程师会选、只为被打倒而写的方案"
+          },
+          {
+            "id": "b",
+            "label": "The option you chose",
+            "labelZh": "你选的那个方案"
+          },
+          {
+            "id": "c",
+            "label": "An option with code",
+            "labelZh": "带代码的方案"
+          },
+          {
+            "id": "d",
+            "label": "The cheapest option",
+            "labelZh": "最便宜的方案"
+          }
+        ],
+        "answer": "a",
+        "explanation": "两个方案都要是真实有人会用的。先写没选的那个，它最容易被写成稻草人。",
+        "explanationEn": "Both options must be ones real engineers use. Write the rejected one first; it is the easiest to weaken."
+      },
+      {
+        "id": "q2-b-cost",
+        "slideId": "detail",
+        "question": "What is a cost of accepting the caller's X-Request-Id?",
+        "questionZh": "接受调用方传来的 X-Request-Id，代价是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It needs more servers",
+            "labelZh": "需要更多服务器"
+          },
+          {
+            "id": "b",
+            "label": "The caller can send anything: huge strings, broken formats, someone else's id",
+            "labelZh": "调用方可以传任何东西：很长的字符串、破坏格式的字符、别人的编号"
+          },
+          {
+            "id": "c",
+            "label": "It is slower than randomUUID",
+            "labelZh": "比 randomUUID 慢"
+          },
+          {
+            "id": "d",
+            "label": "It cannot be tested",
+            "labelZh": "没法测试"
+          }
+        ],
+        "answer": "b",
+        "explanation": "要用 B 就得加长度和字符的校验，否则会撑大日志、破坏格式或被冒用。",
+        "explanationEn": "Option B needs length and character checks, or logs grow, break, or get confused by borrowed ids."
+      },
+      {
+        "id": "q3-why-a",
+        "slideId": "demo",
+        "question": "Why was A chosen for todo-api?",
+        "questionZh": "todo-api 为什么选 A？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A is always better",
+            "labelZh": "A 永远更好"
+          },
+          {
+            "id": "b",
+            "label": "B is illegal",
+            "labelZh": "B 违规"
+          },
+          {
+            "id": "c",
+            "label": "todo-api has no upstream service, so B's benefit is unused while its cost is paid today",
+            "labelZh": "todo-api 没有上游服务，B 的好处用不上，代价却今天就要付"
+          },
+          {
+            "id": "d",
+            "label": "The AI said so",
+            "labelZh": "AI 说的"
+          }
+        ],
+        "answer": "c",
+        "explanation": "A 的代价只有等前面出现别的服务才会发生；B 的代价今天就要付。",
+        "explanationEn": "A's cost only appears once a service sits in front; B's cost is paid now."
+      },
+      {
+        "id": "q4-condition",
+        "slideId": "demo",
+        "question": "Which is a good condition for switching to B?",
+        "questionZh": "下面哪个是合格的“改选条件”？",
+        "options": [
+          {
+            "id": "a",
+            "label": "If requirements change",
+            "labelZh": "如果需求变了"
+          },
+          {
+            "id": "b",
+            "label": "If I feel like it",
+            "labelZh": "如果我想换"
+          },
+          {
+            "id": "c",
+            "label": "Never",
+            "labelZh": "永远不改"
+          },
+          {
+            "id": "d",
+            "label": "A gateway or internal service in front already sends X-Request-Id",
+            "labelZh": "前面出现了网关或内部服务，并且已经带 X-Request-Id"
+          }
+        ],
+        "answer": "d",
+        "explanation": "条件要是一个可以观察到的情况，不是“需求变了”这种空话。",
+        "explanationEn": "The condition must be something observable, not 'if requirements change'."
+      },
+      {
+        "id": "q5-unverified",
+        "slideId": "verify",
+        "question": "Why list what you did not verify?",
+        "questionZh": "为什么要写“我没有验证的地方”？",
+        "options": [
+          {
+            "id": "a",
+            "label": "To look humble",
+            "labelZh": "显得谦虚"
+          },
+          {
+            "id": "b",
+            "label": "Being open about guesses is honest; hidden guesses get exposed in review",
+            "labelZh": "写出推测是诚实；藏起来会被评审问出来"
+          },
+          {
+            "id": "c",
+            "label": "It is required by Git",
+            "labelZh": "Git 要求的"
+          },
+          {
+            "id": "d",
+            "label": "To make the note longer",
+            "labelZh": "让说明更长"
+          }
+        ],
+        "answer": "b",
+        "explanation": "写出来不丢人，藏起来会被评审问出来。",
+        "explanationEn": "Stating it costs nothing; hiding it gets you caught in review."
+      }
+    ],
+    "next": "Day 27 · 写一份英文讲稿"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你写了运行手册。今天写一页设计取舍：回头看你做过的一个决定。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "两个都说得过去的方案，你选了哪个，为什么，放弃了什么，什么时候会改主意。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你的说明里，两个方案都站得住，理由都有具体代价。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "只选一个你真的做过的决定",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "三个备选",
+          "text": "你看右边，有三个备选。最推荐第一个：请求编号，是接受调用方传来的，还是永远自己生成。"
+        },
+        {
+          "id": "idea-02",
+          "title": "具体问题",
+          "text": "只选一个，标题写成一个具体的问题。写“日志设计”，就太大了。"
+        },
+        {
+          "id": "idea-03",
+          "title": "选不出",
+          "text": "实在选不出，就翻翻提交历史，找一次你犹豫过的改动。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "先写你没选的那个",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "三项",
+          "text": "每个方案都写三项：做法、好处、代价。你看右边。"
+        },
+        {
+          "id": "detail-02",
+          "title": "公平",
+          "text": "要写得公平，让喜欢方案 B 的人读了，也觉得你没欺负它。"
+        },
+        {
+          "id": "detail-03",
+          "title": "稻草人",
+          "text": "所以先写你没选的那个。它最容易被写成稻草人：一个专门用来被打倒的方案，站都站不稳。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。下面哪一条，是合格的理由？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。它说清了代价由谁付、什么时候付：B 的好处今天用不上，代价今天就要付。"
+          },
+          "wrong:vague": {
+            "text": "把“更简单”和“更合理”删掉，这句话就只剩一个字母 A 了。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:strawman": {
+            "text": "B 是真实有人在用的，跨服务排查时它很好用。说它没人用，就成了稻草人。再选一次。"
+          },
+          "other": {
+            "text": "看右边：空话和具体代价，差在哪里？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第二个：没有上游，B 的好处用不上，而它的代价今天就要付。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 检查方案 B 是不是陪衬",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "写完两个方案，请 AI 当一次方案 B 的辩护律师。你看左边。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：不要替我写，只检查；指出哪一句让方案 B 显得弱。"
+        },
+        {
+          "id": "demo-03",
+          "title": "选择",
+          "text": "你看右边，选 A，理由落在具体代价上。改选的条件，是前面出现带编号的网关。"
+        },
+        {
+          "id": "demo-04",
+          "title": "没验证的",
+          "text": "最后一栏最老实：网关通常会带这个头，只是我的印象，没有在这个项目里确认过。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "选和写",
+          "text": "轮到你了。选一个决定写进标题，先写没选的方案，再写选的。"
+        },
+        {
+          "id": "practice-02",
+          "title": "检查和收尾",
+          "text": "写完在 CareerOS 的中间对话框里，把右边这段连同两个方案发给 AI。然后写选择、放弃了什么、改选条件和没验证的地方，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这一页，面试时被问到“为什么这样设计”就能直接讲。"
+          },
+          "wrong:real": {
+            "text": "写完让别人看，问他：另一个你会选吗？想不出谁会选，就换一个方案。"
+          },
+          "wrong:cost": {
+            "text": "每条理由落到具体的代价或事实上，说明代价由谁来付、什么时候付。"
+          },
+          "wrong:condition": {
+            "text": "写一个能观察到的情况，比如前面出现了会带编号的网关。"
+          },
+          "wrong:unverified": {
+            "text": "问自己：哪一句话我是凭印象写的？把它单独列出来。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是两个方案的对照，你照着这个格式，写自己选的那个决定。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "换一个人，他可能选另一边",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "看整页",
+          "text": "最后读一遍整页。你看左边，选择、放弃、改选条件、没验证的，四样都在。"
+        },
+        {
+          "id": "verify-02",
+          "title": "另一边",
+          "text": "一个好取舍的标志：换一个人来做，他有可能选另一边。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你看右边，今天三件事：两个方案都要站得住，理由写具体代价，老实写出没验证的地方。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们用英文写一份讲稿，把这个项目讲给别人听。"
+        }
+      ]
+    }
+  ]
+}

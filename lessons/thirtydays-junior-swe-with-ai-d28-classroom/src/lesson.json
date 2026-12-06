@@ -1,0 +1,286 @@
+{
+  "hero": "一次限时练习",
+  "lead": "30 分钟、不用 AI，做完一道新题，并如实记录用时、思路和复杂度。",
+  "outcome": {
+    "strong": "`src/parse-todo.ts` 里的两个函数、jest 的真实结果，以及 `notes/day28-timed.md`：用时、思路、复杂度、哪里没做完",
+    "visual": {
+      "kind": "code",
+      "file": "src/parse-todo.ts",
+      "lines": [
+        "/** Parses one line such as \"[x] 2026-03-01 Write tests #work #Urgent\". */",
+        "export function parseTodoLine(line: string): ParsedTodo {",
+        "  throw new Error(\"not implemented\");",
+        "}",
+        "",
+        "/** Parses a whole file: one todo per line, blank lines skipped. */",
+        "export function parseTodoFile(text: string): ParsedTodo[] {",
+        "  throw new Error(\"not implemented\");",
+        "}"
+      ],
+      "marks": [
+        2,
+        7
+      ],
+      "start": 11
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "读测试，它们就是需求",
+    "points": [
+      {
+        "head": "先准备",
+        "text": "存好两个文件，先跑一次：11 条全部失败，not implemented"
+      },
+      {
+        "head": "关掉 AI 对话窗口",
+        "text": "这一步没做到，后面的“限时”就不成立"
+      },
+      {
+        "head": "每条测试名字",
+        "text": "说明一个规则，从最简单的那条开始"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "测试名字",
+        "说明的规则"
+      ],
+      "rows": [
+        [
+          "reads done, date, title and tags",
+          "[x] 完成、日期、标题、标签"
+        ],
+        [
+          "treats [ ] as not done…",
+          "[ ] 没完成，日期可以没有"
+        ],
+        [
+          "accepts a capital X and extra spaces",
+          "大写 X 和多余空格也行"
+        ],
+        [
+          "lower-cases tags, keeps each once…",
+          "标签小写、去重、从标题里拿掉"
+        ],
+        [
+          "leaves a # inside a word in the title",
+          "C# 里的 # 不是标签"
+        ],
+        [
+          "rejects a date that does not exist",
+          "2 月 30 日抛 RangeError"
+        ],
+        [
+          "accepts 29 February only in a leap year",
+          "2028 行，2027 不行"
+        ],
+        [
+          "parses 30 000 lines in under one second",
+          "三万行一秒内"
+        ]
+      ],
+      "focus": [],
+      "mono": [
+        0
+      ],
+      "caption": "tests/parse-todo.test.ts：11 条测试里的 8 条"
+    },
+    "flip": true
+  },
+  "detail": {
+    "eyebrow": "讲解 · 规则",
+    "title": "30 分钟到了就停下",
+    "points": [
+      {
+        "head": "先写思路",
+        "text": "开始计时，5 句话以内，写完再动手"
+      },
+      {
+        "head": "允许查的",
+        "text": "语言本身的用法；不问 AI，不搜这道题的答案"
+      },
+      {
+        "head": "到点就停",
+        "text": "跑 jest，贴结果，先提交这个状态，再继续就写“超时后”"
+      }
+    ],
+    "visual": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "label": "开始计时",
+          "sub": "写下开始时间和思路",
+          "tone": "sky"
+        },
+        {
+          "label": "动手",
+          "sub": "先让最简单的测试通过，再一条条加",
+          "tone": "sky"
+        },
+        {
+          "label": "第 30 分钟",
+          "sub": "停下，贴 jest 结果，提交",
+          "tone": "coral"
+        },
+        {
+          "label": "超时后",
+          "sub": "想继续可以，单独记录、单独提交",
+          "tone": "mint"
+        }
+      ]
+    }
+  },
+  "check": {
+    "question": [
+      "第 30 分钟时还有 1 条失败，你超时 9 分钟修好了。笔记怎么写？",
+      "At minute 30 one test still fails; you fix it 9 minutes later. What goes in the note?"
+    ],
+    "options": [
+      {
+        "label": [
+          "写“全部通过，按时完成”",
+          "Write 'all passed, on time'"
+        ],
+        "outcome": "wrong:fake"
+      },
+      {
+        "label": [
+          "分开写：第 30 分钟 10 过 1 败；超时后修好，单独提交",
+          "Separately: at minute 30, 10 passed and 1 failed; fixed after time, committed separately"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "干脆不写 jest 结果",
+          "Leave out the jest result"
+        ],
+        "outcome": "wrong:omit"
+      }
+    ],
+    "rightNote": "诚实记录“差一点”比假装完成更有用",
+    "retryNote": "想一想：第 30 分钟时，真实的结果是什么？",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day28-timed.md",
+      "lines": [
+        "# 限时练习",
+        "- 开始 14:02，结束 14:41，用时 39 分钟（超时 9 分钟）。",
+        "- 没有用 AI。查了一次 JavaScript 正则里 \\s 的含义。",
+        "# jest 的结果",
+        "- 第 30 分钟时：Tests: 1 failed, 10 passed；超时后修好了“# 在词里面”那一条。",
+        "# 超时之后我做了什么",
+        "- 改成“只有以 # 开头的词才是标签”，测试全部通过；这次改动单独提交，写明是超时后完成的。"
+      ],
+      "marks": [
+        2,
+        5,
+        7
+      ]
+    }
+  },
+  "demo": {
+    "title": "先写思路，再动手",
+    "askBar": "notes/day28-timed.md · 我的思路",
+    "askDone": "写完再动手",
+    "ask": "每一行：先去掉首尾空格，用一个正则匹配开头的 [ ] 或 [x]，再看接着的 10 个字符是不是日期，剩下的按空格拆开，以 # 开头的词是标签，其余合并成标题。日期要自己检查是不是真实存在的：按月份给最大天数，2 月看是不是闰年。",
+    "marks": [
+      "以 # 开头的词是标签",
+      "2 月看是不是闰年"
+    ],
+    "resultLabel": "复杂度要写理由",
+    "result": {
+      "kind": "note",
+      "file": "notes/day28-timed.md",
+      "lines": [
+        "# 复杂度",
+        "- parseTodoFile 对每一行做常数次扫描，总时间是 O(n)，n 是文本的总字符数。",
+        "- 没有在循环里反复拼接大字符串。",
+        "# 没做完 / 没做对的地方",
+        "- 第 30 分钟时，“C# book”这一条失败：我把任何含 # 的词都当成了标签。"
+      ],
+      "marks": [
+        2,
+        5
+      ]
+    },
+    "note": "不会算复杂度：数一数每个字符被看了几次。"
+  },
+  "practice": {
+    "howLabel": "做法 · 先关掉 AI 对话窗口",
+    "how": "存好 src/parse-todo.ts 和 tests/parse-todo.test.ts，先跑一次看 11 条都失败。关掉 AI 对话窗口，开始计时 30 分钟：先写思路，再写代码。到点停下，跑 npx jest tests/parse-todo.test.ts 贴结果，写复杂度和反思，提交。",
+    "checks": [
+      {
+        "id": "honest-time",
+        "text": "笔记里的用时是真实的；超时就写实际用时，超时后的改动单独提交"
+      },
+      {
+        "id": "jest",
+        "text": "第 30 分钟时 jest 的结果被如实记录，即使没有全部通过"
+      },
+      {
+        "id": "plan-first",
+        "text": "思路是在写代码之前写的"
+      },
+      {
+        "id": "big-o",
+        "text": "复杂度写了理由，不只是一个 O(n)"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 运行这条，看第 30 分钟的结果",
+        "text": "npx jest tests/parse-todo.test.ts"
+      }
+    ],
+    "answer": {
+      "kind": "note",
+      "file": "notes/day28-timed.md",
+      "lines": [
+        "# 限时练习",
+        "- 开始 14:02，结束 14:41，用时 39 分钟（超时 9 分钟）。",
+        "- 没有用 AI。查了一次 JavaScript 正则里 \\s 的含义。",
+        "# jest 的结果",
+        "- 第 30 分钟时：Tests: 1 failed, 10 passed；超时后修好了“# 在词里面”那一条。",
+        "# 超时之后我做了什么",
+        "- 改成“只有以 # 开头的词才是标签”，测试全部通过；这次改动单独提交，写明是超时后完成的。"
+      ],
+      "marks": [
+        2,
+        5,
+        7
+      ]
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "第 30 分钟的结果，和超时后的，分开记",
+    "visual": {
+      "kind": "terminal",
+      "title": "第 30 分钟时",
+      "lines": [
+        "$ npx jest tests/parse-todo.test.ts",
+        "Tests: 1 failed, 10 passed"
+      ],
+      "marks": [
+        2
+      ]
+    },
+    "fixes": [
+      {
+        "head": "这是真实的第 30 分钟",
+        "text": "不是超时修好之后的"
+      },
+      {
+        "head": "很想继续",
+        "text": "可以，先提交 30 分钟的状态，再继续"
+      }
+    ],
+    "save": "`git add src/parse-todo.ts tests/parse-todo.test.ts notes/day28-timed.md`，再 `git commit -m \"Day 28: timed practice, parse-todo\"`。"
+  },
+  "wrap": {
+    "transfer": "面试和第一次独立改代码时，没有人帮你。知道自己在没有 AI 时能做到什么，才能决定什么时候该用它。"
+  }
+}

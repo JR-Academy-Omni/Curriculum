@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d22-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 22 · 给每个请求加编号",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 22,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 22 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "测试连续请求两次，断言编号存在且不同",
+      "编号在中间件里每次请求生成，用 node:crypto 的 randomUUID，挂在所有路由之前",
+      "编号同时放进 X-Request-Id 响应头和 res.locals.requestId"
+    ],
+    "quiz": [
+      {
+        "id": "q1-header-case",
+        "slideId": "idea",
+        "question": "In a supertest response, how do you read the header?",
+        "questionZh": "在 supertest 的响应里，怎么读这个响应头？",
+        "options": [
+          {
+            "id": "a",
+            "label": "res.headers[\"X-Request-Id\"]",
+            "labelZh": "res.headers[\"X-Request-Id\"]"
+          },
+          {
+            "id": "b",
+            "label": "res.headers[\"x-request-id\"]",
+            "labelZh": "res.headers[\"x-request-id\"]"
+          },
+          {
+            "id": "c",
+            "label": "res.body.requestId",
+            "labelZh": "res.body.requestId"
+          },
+          {
+            "id": "d",
+            "label": "res.id",
+            "labelZh": "res.id"
+          }
+        ],
+        "answer": "b",
+        "explanation": "supertest 里响应头名字要用小写：res.headers[\"x-request-id\"]。",
+        "explanationEn": "Header names are lowercase in supertest: res.headers[\"x-request-id\"]."
+      },
+      {
+        "id": "q2-uuid",
+        "slideId": "detail",
+        "question": "Where does randomUUID come from?",
+        "questionZh": "randomUUID 从哪里来？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Node's built-in node:crypto, no install needed",
+            "labelZh": "Node 自带的 node:crypto，不用安装"
+          },
+          {
+            "id": "b",
+            "label": "An npm package you must install",
+            "labelZh": "要安装的 npm 包"
+          },
+          {
+            "id": "c",
+            "label": "Express",
+            "labelZh": "Express"
+          },
+          {
+            "id": "d",
+            "label": "The browser",
+            "labelZh": "浏览器"
+          }
+        ],
+        "answer": "a",
+        "explanation": "node:crypto 里的 randomUUID() 不需要安装任何东西。",
+        "explanationEn": "randomUUID() in node:crypto needs nothing installed."
+      },
+      {
+        "id": "q3-position",
+        "slideId": "detail",
+        "question": "Some responses have no id. Why?",
+        "questionZh": "有的响应没有编号，为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "randomUUID failed",
+            "labelZh": "randomUUID 失败了"
+          },
+          {
+            "id": "b",
+            "label": "The client removed it",
+            "labelZh": "客户端删掉了"
+          },
+          {
+            "id": "c",
+            "label": "The middleware is mounted after the routes",
+            "labelZh": "中间件挂在了路由之后"
+          },
+          {
+            "id": "d",
+            "label": "The response was too fast",
+            "labelZh": "响应太快"
+          }
+        ],
+        "answer": "c",
+        "explanation": "放到最前面，保证每个响应都有，包括 404 和错误。",
+        "explanationEn": "Mount it first so every response has one, including 404s and errors."
+      },
+      {
+        "id": "q4-locals",
+        "slideId": "detail",
+        "question": "Why also store the id in res.locals.requestId?",
+        "questionZh": "为什么还要把编号存进 res.locals.requestId？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Express requires it",
+            "labelZh": "Express 规定的"
+          },
+          {
+            "id": "b",
+            "label": "To send it in the body",
+            "labelZh": "为了放进响应体"
+          },
+          {
+            "id": "c",
+            "label": "To make it random",
+            "labelZh": "为了让它更随机"
+          },
+          {
+            "id": "d",
+            "label": "So later middleware, such as tomorrow's log, can read it",
+            "labelZh": "让后面的中间件读取，例如明天的日志"
+          }
+        ],
+        "answer": "d",
+        "explanation": "只在响应头里加，后面的代码拿不到；明天的日志中间件要读 res.locals.requestId。",
+        "explanationEn": "The header alone is not readable by later code; tomorrow's logger reads res.locals.requestId."
+      },
+      {
+        "id": "q5-not-done",
+        "slideId": "verify",
+        "question": "What did you deliberately not do, and what is the trade-off?",
+        "questionZh": "你有意没做什么？取舍是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Accept the caller's X-Request-Id: ids cannot be forged, but they cannot link to upstream",
+            "labelZh": "接受调用方传来的编号：编号不会被伪造，但没法和上游串起来"
+          },
+          {
+            "id": "b",
+            "label": "Add tests: faster, but riskier",
+            "labelZh": "写测试：更快但风险大"
+          },
+          {
+            "id": "c",
+            "label": "Use HTTPS: cheaper",
+            "labelZh": "用 HTTPS：更便宜"
+          },
+          {
+            "id": "d",
+            "label": "Nothing",
+            "labelZh": "没有"
+          }
+        ],
+        "answer": "a",
+        "explanation": "每次都由服务自己生成，编号不会被伪造，但没法和上游服务的编号串起来。Day 26 会写这个取舍。",
+        "explanationEn": "The service always generates its own id, so it cannot be forged but cannot link to upstream ids. Day 26 writes up this trade-off."
+      }
+    ],
+    "next": "Day 23 · 输出结构化日志"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你加了存活和就绪两个检查。今天给每个请求编一个号。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "编号放进响应头。用户说刚才那个请求失败了，你拿着编号，就能找到那一次。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时每个响应都带着一串独一无二的编号。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先写测试：两次请求，两个编号",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先写测试",
+          "text": "还是先写测试。你看右边，用同一个应用，连续请求两次。"
+        },
+        {
+          "id": "idea-02",
+          "title": "两件事",
+          "text": "断言两件事：都有编号，而且两个编号不一样。"
+        },
+        {
+          "id": "idea-03",
+          "title": "失败",
+          "text": "先运行，看它失败：编号是未定义的。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "每个请求生成一次，挂在最前面",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "生成",
+          "text": "编号用 Node 自带的随机编号函数生成，不用装任何东西。你看右边。"
+        },
+        {
+          "id": "detail-02",
+          "title": "两处",
+          "text": "生成以后放两个地方：响应头里一份，给用户看；请求的本地数据里一份，明天的日志要读它。"
+        },
+        {
+          "id": "detail-03",
+          "title": "最前面",
+          "text": "这个中间件要挂在最前面，所有路由之前。这样连四零四和出错的响应，也都带着编号。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。测试发现两次请求的编号一模一样，最可能是哪里写错了？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。在文件顶部生成，只会生成一次，所有请求共用。要放进中间件函数里面，每个请求生成一个。"
+          },
+          "wrong:lib": {
+            "text": "随机函数要是能连着两次给出一样的编号，那该去买彩票了。问题在你的代码。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:position": {
+            "text": "挂得靠前是对的。问题在于编号是在哪里生成的。再选一次。"
+          },
+          "other": {
+            "text": "看右边黄色那一行，它在函数里面，还是外面？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第二个：编号只在文件顶部生成了一次。要在每次请求里生成。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 写中间件，不引入新依赖",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "测试失败以后，请 AI 写中间件。你看左边。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：用 Node 自带的随机编号，不引入新依赖；说清楚挂在哪个位置。"
+        },
+        {
+          "id": "demo-03",
+          "title": "新依赖",
+          "text": "不加第一句，它可能顺手给你装一个专门生成编号的库，项目里就又多了一个要操心的东西。",
+          "tone": "humor"
+        },
+        {
+          "id": "demo-04",
+          "title": "真实服务",
+          "text": "最后去真实服务上看。你看右边，请求两次，两个编号不一样。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "测试和中间件",
+          "text": "轮到你了。先写测试，看它失败。再在 CareerOS 的中间对话框里，把右边这段发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "看和写",
+          "text": "跑完测试，启动服务，亲手请求两次，再请求一个不存在的路径。然后写笔记，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。明天的日志，就靠这个编号把每一行串起来。"
+          },
+          "wrong:different": {
+            "text": "在每次请求里生成，而不是在文件顶部生成一次。测试里连续请求两次就能发现。"
+          },
+          "wrong:curl": {
+            "text": "请求的时候加上显示响应头的参数，就能看到编号那一行。"
+          },
+          "wrong:everywhere": {
+            "text": "中间件挂在了路由之后。把它放到最前面，四零四和错误响应也就有了。"
+          },
+          "wrong:locals": {
+            "text": "同时把编号存进请求的本地数据里，明天的日志要读它。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是写好的中间件，一共几行，你照着建文件，再挂到最前面。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "出问题时，三步找到那一次请求",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三步",
+          "text": "最后写清楚怎么用。你看左边，三步：要编号，搜日志，看那一行。"
+        },
+        {
+          "id": "verify-02",
+          "title": "没做的",
+          "text": "再写一段你有意没做的：没有接受调用方传来的编号。好处是不会被伪造，代价是没法和上游串起来。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你看右边，今天三件事：每个请求生成一次编号，挂在最前面，同时存给后面的代码用。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们给每个请求写一行机器能读的日志。"
+        }
+      ]
+    }
+  ]
+}

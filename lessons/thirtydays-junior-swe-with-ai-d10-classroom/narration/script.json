@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d10-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 10 · 统一错误响应并加测试",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 10,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 10 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "400、404 带 error 和 message；500 只有 error: INTERNAL_ERROR",
+      "用 toEqual 比较整个响应体，字段改名时测试才会变红",
+      "500 的测试直接调用 errorHandler，静音 console.error 并在最后恢复"
+    ],
+    "quiz": [
+      {
+        "id": "q1-500-fields",
+        "slideId": "idea",
+        "question": "Which fields does a 500 response body have?",
+        "questionZh": "500 响应体里有哪些字段？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only error: \"INTERNAL_ERROR\"",
+            "labelZh": "只有 error: \"INTERNAL_ERROR\""
+          },
+          {
+            "id": "b",
+            "label": "error and message",
+            "labelZh": "error 和 message"
+          },
+          {
+            "id": "c",
+            "label": "error, message and stack",
+            "labelZh": "error、message 和 stack"
+          },
+          {
+            "id": "d",
+            "label": "No body at all",
+            "labelZh": "没有响应体"
+          }
+        ],
+        "answer": "a",
+        "explanation": "500 只返回 { error: \"INTERNAL_ERROR\" }，没有 message，错误细节只写进服务端日志。",
+        "explanationEn": "A 500 returns only { error: \"INTERNAL_ERROR\" } with no message; details go to the server log."
+      },
+      {
+        "id": "q2-toequal",
+        "slideId": "detail",
+        "question": "Why use toEqual instead of toMatchObject here?",
+        "questionZh": "这里为什么用 toEqual 而不是 toMatchObject？",
+        "options": [
+          {
+            "id": "a",
+            "label": "toEqual is faster",
+            "labelZh": "toEqual 更快"
+          },
+          {
+            "id": "b",
+            "label": "toMatchObject does not exist",
+            "labelZh": "toMatchObject 不存在"
+          },
+          {
+            "id": "c",
+            "label": "toEqual compares the whole object, so a renamed or extra field turns the test red",
+            "labelZh": "toEqual 比较整个对象，字段改名或多出来都会变红"
+          },
+          {
+            "id": "d",
+            "label": "There is no difference",
+            "labelZh": "没区别"
+          }
+        ],
+        "answer": "c",
+        "explanation": "toEqual 比较整个对象，toMatchObject 只比较你列出的字段。",
+        "explanationEn": "toEqual compares the whole object; toMatchObject compares only the fields you list."
+      },
+      {
+        "id": "q3-404-url",
+        "slideId": "detail",
+        "question": "Which request do you use to test the 404 today?",
+        "questionZh": "今天用哪个请求来测 404？",
+        "options": [
+          {
+            "id": "a",
+            "label": "GET /users/u99",
+            "labelZh": "GET /users/u99"
+          },
+          {
+            "id": "b",
+            "label": "GET /users/u99/todos",
+            "labelZh": "GET /users/u99/todos"
+          },
+          {
+            "id": "c",
+            "label": "GET /health",
+            "labelZh": "GET /health"
+          },
+          {
+            "id": "d",
+            "label": "POST /users/u1/todos with {}",
+            "labelZh": "POST /users/u1/todos，请求体 {}"
+          }
+        ],
+        "answer": "b",
+        "explanation": "GET /users/u99 现在返回 500，是 Day 4 记下的现象，今天不修；用 GET /users/u99/todos 测 404。",
+        "explanationEn": "GET /users/u99 returns 500 (the Day 4 finding, not fixed today); test 404 with GET /users/u99/todos."
+      },
+      {
+        "id": "q4-silence",
+        "slideId": "demo",
+        "question": "How do you stop the 500 test from flooding the terminal with a stack trace?",
+        "questionZh": "500 的测试怎么避免终端被错误栈刷屏？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Delete console.error from the code",
+            "labelZh": "删掉代码里的 console.error"
+          },
+          {
+            "id": "b",
+            "label": "Run the test with --silent forever",
+            "labelZh": "永远加 --silent 运行"
+          },
+          {
+            "id": "c",
+            "label": "Throw no error",
+            "labelZh": "不传错误"
+          },
+          {
+            "id": "d",
+            "label": "jest.spyOn(console, \"error\").mockImplementation(...), then mockRestore at the end",
+            "labelZh": "jest.spyOn(console, \"error\").mockImplementation(...)，最后 mockRestore"
+          }
+        ],
+        "answer": "d",
+        "explanation": "用 jest.spyOn 临时静音，并在测试最后 mockRestore 恢复。",
+        "explanationEn": "Silence it temporarily with jest.spyOn and restore it with mockRestore at the end."
+      },
+      {
+        "id": "q5-frontend",
+        "slideId": "verify",
+        "question": "How does a frontend use the error field?",
+        "questionZh": "前端怎么使用 error 字段？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It shows error to the user as is",
+            "labelZh": "直接显示给用户"
+          },
+          {
+            "id": "b",
+            "label": "It uses the fixed error code to decide what to do, and shows message to the user",
+            "labelZh": "用固定的 error 代码决定怎么处理，用 message 给用户看原因"
+          },
+          {
+            "id": "c",
+            "label": "It ignores it",
+            "labelZh": "忽略它"
+          },
+          {
+            "id": "d",
+            "label": "It reads the stack from it",
+            "labelZh": "从里面读错误栈"
+          }
+        ],
+        "answer": "b",
+        "explanation": "error 是固定代码，用来判断类型；message 给用户看。500 没有 message，前端要自己准备通用提示。",
+        "explanationEn": "error is a fixed code for deciding what to do; message is for the user. A 500 has no message, so the frontend needs its own generic text."
+      }
+    ],
+    "next": "Day 11 · 复现第一个 bug"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你找了边界，写了两个测试。今天给出错时的回复，也加上测试。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "四零零，四零四，五零零，三种错误响应，各写一个测试，检查状态码和每个字段。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时三种结构都被测试守住了。注意五零零那一行，只有一个字段。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "三种错误，三种结构",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "响应体",
+          "text": "先读错误处理。每一处返回里，花括号中的内容，就是客户端收到的响应体。"
+        },
+        {
+          "id": "idea-02",
+          "title": "字段名",
+          "text": "你看左边这张表，字段名要和代码一字不差，大写下划线一个都不能错。"
+        },
+        {
+          "id": "idea-03",
+          "title": "没有 message",
+          "text": "五零零那一行只有一个字段，没有说明。这是故意的：内部细节不发给客户端，只留在服务端日志里。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "用 toEqual 比较整个响应体",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "两个请求",
+          "text": "四零零，用一个只有空格的标题；四零四，用不存在的用户的待办列表。"
+        },
+        {
+          "id": "detail-02",
+          "title": "已知现象",
+          "text": "别用直接查用户的那个接口测四零四，它会给你一个五零零，这是第四天就记下的老朋友，今天不招惹它。",
+          "tone": "humor"
+        },
+        {
+          "id": "detail-03",
+          "title": "整个响应体",
+          "text": "你看右边黄色这一行，比较的是整个响应体。有人偷偷给字段改了名，测试马上变红。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。五零零的测试，为什么要断言响应体恰好只有那一个字段？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。恰好只有这个字段，才能证明错误里的秘密细节没有漏给客户端。"
+          },
+          "wrong:needs-message": {
+            "text": "正好相反。五零零故意不带说明，就是不想把内部细节发出去。再选一次。"
+          },
+          "wrong:status-only": {
+            "text": "只看状态码，就像只看信封不拆信，里面装了公司机密你也不知道。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "看右边：五零零返回的内容里有什么，没有什么？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第一个：断言恰好只有这个字段，证明内部细节没有发给客户端。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：500 的测试：直接调用 errorHandler",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "五零零的测试有点特别。你看左边，我请 AI 直接调用错误处理函数。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：传入普通错误和假的请求、响应；测试里把错误日志静音，结束后恢复。"
+        },
+        {
+          "id": "demo-03",
+          "title": "看代码",
+          "text": "右边就是写法。第二行静音，第七行断言内容恰好如此，最后一行恢复。"
+        },
+        {
+          "id": "demo-04",
+          "title": "不用服务器",
+          "text": "这个测试不用启动服务器，也不用发请求。类型报错时，按右下角那句转换一下。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "表和两个测试",
+          "text": "轮到你了。先读错误处理，把结构表填好。再写四零零和四零四两个测试，比较整个响应体。"
+        },
+        {
+          "id": "practice-02",
+          "title": "五零零",
+          "text": "写五零零的时候，在 CareerOS 的中间对话框里把右边这段发给 AI。拿到代码，逐行问它每行做什么。跑通后做一次改词实验。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。三种错误的样子，现在都有测试守着。"
+          },
+          "wrong:pass": {
+            "text": "用比较整个对象的写法，而不是只比较列出的字段。字段悄悄改名时，测试才会告诉你。"
+          },
+          "wrong:no-detail": {
+            "text": "断言响应恰好只有那一个字段。传进去的错误消息写成秘密细节，确认它没出现在响应里。"
+          },
+          "wrong:quiet": {
+            "text": "用监听把错误日志临时静音，并且在测试最后恢复。"
+          },
+          "wrong:redcheck": {
+            "text": "改词以后测试还是绿的，检查断言是不是只看了“被调用过”，没有比较内容。改完记得改回去。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是五零零的测试，你照着抄，再一行一行想它在做什么。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "前端靠 error 做判断",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "前端怎么用",
+          "text": "最后用两句话写前端怎么用。你看左边，错误代码用来做判断，说明给用户看。"
+        },
+        {
+          "id": "verify-02",
+          "title": "为什么没有",
+          "text": "第二句最要紧：五零零没有说明，所以前端得自己准备一句通用提示。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交测试和笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：三种错误各有结构，比较整个响应体，五零零证明没有漏出内部细节。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天开始捉虫：我们先把一个问题稳定地复现出来。"
+        }
+      ]
+    }
+  ]
+}

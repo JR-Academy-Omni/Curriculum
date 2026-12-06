@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d02-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 2 · 画出一次请求的路径",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 2,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 2 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "app.ts 里 app.use 从上到下，就是请求经过的顺序，errorHandler 在最后",
+      "图上的每个节点，都要是文件里真的存在、能搜到的名字",
+      "async 里抛出的错误会变成被拒绝的 Promise，Express 5 把它交给 errorHandler"
+    ],
+    "quiz": [
+      {
+        "id": "q1-order",
+        "slideId": "idea",
+        "question": "In app.ts, how do you know the order a request passes through the middleware?",
+        "questionZh": "在 app.ts 里，怎么知道请求经过中间件的顺序？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Alphabetical order of the file names",
+            "labelZh": "按文件名的字母顺序"
+          },
+          {
+            "id": "b",
+            "label": "The order of the app.use lines from top to bottom",
+            "labelZh": "看 app.use 从上到下的顺序"
+          },
+          {
+            "id": "c",
+            "label": "The order of the imports does not matter, Express decides",
+            "labelZh": "Express 自己决定，和写法无关"
+          },
+          {
+            "id": "d",
+            "label": "The longest route goes first",
+            "labelZh": "路径最长的先走"
+          }
+        ],
+        "answer": "b",
+        "explanation": "中间件按 app.use 从上到下的顺序匹配，errorHandler 排在最后。",
+        "explanationEn": "Middleware runs in the order of the app.use lines, top to bottom; errorHandler is last."
+      },
+      {
+        "id": "q2-last",
+        "slideId": "idea",
+        "question": "Why must errorHandler be the last app.use?",
+        "questionZh": "为什么 errorHandler 要排在最后？",
+        "options": [
+          {
+            "id": "a",
+            "label": "So it can receive the errors thrown by everything before it",
+            "labelZh": "这样才收得到前面抛出的错误"
+          },
+          {
+            "id": "b",
+            "label": "Because it is the shortest file",
+            "labelZh": "因为它的文件最短"
+          },
+          {
+            "id": "c",
+            "label": "So that /health runs faster",
+            "labelZh": "让 /health 更快"
+          },
+          {
+            "id": "d",
+            "label": "It does not matter where it goes",
+            "labelZh": "放在哪里都一样"
+          }
+        ],
+        "answer": "a",
+        "explanation": "errorHandler 排在最后，才收得到前面路由和存储层抛出的错误。",
+        "explanationEn": "It is last so it receives the errors thrown by the routes and the store before it."
+      },
+      {
+        "id": "q3-list",
+        "slideId": "detail",
+        "question": "What does listTodos in memory-store.ts do first?",
+        "questionZh": "memory-store.ts 里的 listTodos 先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Sorts the todos by title",
+            "labelZh": "按标题排序"
+          },
+          {
+            "id": "b",
+            "label": "Writes a log line",
+            "labelZh": "写一行日志"
+          },
+          {
+            "id": "c",
+            "label": "Returns all todos",
+            "labelZh": "返回全部待办"
+          },
+          {
+            "id": "d",
+            "label": "Calls requireUser to check the user",
+            "labelZh": "调用 requireUser 检查用户"
+          }
+        ],
+        "answer": "d",
+        "explanation": "listTodos 先 requireUser 检查用户，再按 userId 过滤，并返回复制出来的对象。",
+        "explanationEn": "listTodos first calls requireUser, then filters by userId and returns copies."
+      },
+      {
+        "id": "q4-two-errors",
+        "slideId": "detail",
+        "question": "Which two errors can requireUser throw?",
+        "questionZh": "requireUser 可能抛出哪两种错误？",
+        "options": [
+          {
+            "id": "a",
+            "label": "TypeError and SyntaxError",
+            "labelZh": "TypeError 和 SyntaxError"
+          },
+          {
+            "id": "b",
+            "label": "ValidationError (malformed id) and NotFoundError (user does not exist)",
+            "labelZh": "ValidationError（id 格式错）和 NotFoundError（用户不存在）"
+          },
+          {
+            "id": "c",
+            "label": "RangeError and NotFoundError",
+            "labelZh": "RangeError 和 NotFoundError"
+          },
+          {
+            "id": "d",
+            "label": "Only Error",
+            "labelZh": "只有 Error"
+          }
+        ],
+        "answer": "b",
+        "explanation": "id 不是 u 加数字时抛 ValidationError，用户不存在时抛 NotFoundError，类定义在 errors.ts。",
+        "explanationEn": "A malformed id throws ValidationError and a missing user throws NotFoundError; both are defined in errors.ts."
+      },
+      {
+        "id": "q5-check-names",
+        "slideId": "demo",
+        "question": "The AI drew the path for you. What should you do next?",
+        "questionZh": "AI 帮你画了路径图，下一步做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Commit it straight away",
+            "labelZh": "直接提交"
+          },
+          {
+            "id": "b",
+            "label": "Ask it to draw a nicer picture",
+            "labelZh": "让它画得更好看"
+          },
+          {
+            "id": "c",
+            "label": "Search each node name in its file and spot-check at least three",
+            "labelZh": "把节点名字在对应文件里搜一遍，至少抽查 3 个"
+          },
+          {
+            "id": "d",
+            "label": "Delete the error path to keep it simple",
+            "labelZh": "删掉错误那条路，保持简单"
+          }
+        ],
+        "answer": "c",
+        "explanation": "让 AI 标上文件名和行号，再自己抽查；搜不到的名字就删掉或改成真实的名字。",
+        "explanationEn": "Have the AI add file names and line numbers, then spot-check; remove or fix any name you cannot find."
+      }
+    ],
+    "next": "Day 3 · 写一页结构说明"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你让项目跑了起来，测试结果也存好了。今天开始读代码，但不是从第一行读到最后一行。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "今天只跟着一个请求走：读 u一 这个用户的待办。它从哪进来，经过谁，出错时又去了哪里。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张文字画的地图。每个节点都是真实的文件名和函数名。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先看 app.ts：顺序就是路线",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "顺序",
+          "text": "先打开组装应用的那个文件。你看右边黄色这四行，从上到下，就是请求经过的顺序。"
+        },
+        {
+          "id": "idea-02",
+          "title": "四项",
+          "text": "先解析请求体，再是健康检查，再是用户相关的路由，最后是错误处理。"
+        },
+        {
+          "id": "idea-03",
+          "title": "为什么最后",
+          "text": "错误处理排在最后，不是随便放的。只有排在后面，它才接得住前面抛出来的错误。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "顺着函数一层层往下",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "路由",
+          "text": "接着往下走。路由里有三个处理函数，找路径带待办的那个读取，它只做一件事：叫存储层列出待办。"
+        },
+        {
+          "id": "detail-02",
+          "title": "存储层",
+          "text": "再看右边，存储层先检查用户，再按用户编号把待办挑出来，每一条都复制一份交回去。"
+        },
+        {
+          "id": "detail-03",
+          "title": "出错",
+          "text": "出错那条路，就从检查用户的这两行开始：编号格式不对，抛格式错误；用户不存在，抛找不到。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。这个路由处理函数自己没有接住错误。存储层抛出找不到的错误时，会怎样？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。异步函数里抛出的错，会变成一个被拒绝的承诺，Express 5 把它交给错误处理，返回四零四。"
+          },
+          "wrong:hang": {
+            "text": "不会卡住。Express 5 会接住异步函数里被拒绝的承诺，交给后面的错误处理。再选一次。"
+          },
+          "wrong:crash": {
+            "text": "没那么脆弱。要是一个找不到的用户就能让服务关门，那它每天要倒闭好几次。错误会被交给错误处理。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "回想一下右边那张顺序表，最后一项是谁？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第三个：错误变成被拒绝的承诺，Express 5 交给错误处理，返回四零四。想验证，看测试里四零四那一条。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 列节点，每项带行号",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在看我怎么让 AI 帮忙。你看左边，我把四个文件发给它，让它列出请求经过的每个函数。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色这两句。每一项都要写文件名和行号；文件里没有的，一个字也别写。"
+        },
+        {
+          "id": "demo-03",
+          "title": "看结果",
+          "text": "右边是做对的样子：每个节点后面都有出处，在文件里一搜就能找到。"
+        },
+        {
+          "id": "demo-04",
+          "title": "抽查",
+          "text": "AI 画图很流畅，偶尔还会顺手发明一个听起来很合理的函数名。所以别全信，自己抽查三个。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "发第一段",
+          "text": "轮到你了。在 CareerOS 的中间对话框里，把右边第一段连同四个文件发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "画错误那条路",
+          "text": "拿到列表，自己打开文件对一遍，再把图写进笔记，记得画上出错那条路。然后发第二段，让它对照检查。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这张图以后每次查问题都用得上。"
+          },
+          "wrong:order": {
+            "text": "顺序就是组装应用那个文件里，从上到下的顺序。错误处理排在最后，才收得到前面抛出的错误。"
+          },
+          "wrong:names": {
+            "text": "把每个节点的名字，在对应文件里搜一遍。搜不到的，删掉或者改成真实的名字。"
+          },
+          "wrong:error": {
+            "text": "只画了顺利的那条路可不够。加一条从检查用户的函数到错误处理的线，写上两种错误的名字。"
+          },
+          "wrong:commit": {
+            "text": "这次提交只放今天的笔记。要是 git 说不知道你是谁，让 AI 只在这个项目里设好姓名和邮箱。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是做好的地图，你打开四个文件，照着它一层一层对一遍。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "这张图就是以后查问题的地图",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "看整张图",
+          "text": "你看左边，这就是完整的路：进来，解析，路由，存储层，出错时转到错误处理。"
+        },
+        {
+          "id": "verify-02",
+          "title": "为什么收得到",
+          "text": "最后要能用一句话说出来。没有自己接住错误，错误处理也收得到，因为异步函数抛的错，Express 5 会转过去。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "想验证这句话，就去看测试里四零四那一条。核对完，把笔记提交。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：看挂载顺序，顺着函数往下走，再画出错误那条路。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们写一页结构说明，还要诚实写下你看不懂的一处。"
+        }
+      ]
+    }
+  ]
+}

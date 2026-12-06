@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d12-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 12 · 写出放量判定式",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 12,
+    "lessonId": "status-desk-promotion-rule",
+    "note": "讲课稿依据 30 天入门 DevOps Day 12 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "判定式：n ≥ 20 且 errors/n ≤ 0.05 且 p95 ≤ 200 ms，三项同时满足",
+      "错误比例的分母是候选收到的请求数，不是整个窗口",
+      "等于阈值可通过；样本不足先补样，0 次错误也不放行"
+    ],
+    "quiz": [
+      {
+        "id": "q1-rule",
+        "slideId": "idea",
+        "question": "Which rule decides promotion?",
+        "questionZh": "哪条规则决定能不能放量？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Any one of the three passes",
+            "labelZh": "三项满足任意一项"
+          },
+          {
+            "id": "b",
+            "label": "n ≥ 20 and errors/n ≤ 0.05 and p95 ≤ 200 ms, all together",
+            "labelZh": "n ≥ 20、errors/n ≤ 0.05、p95 ≤ 200 ms 同时满足"
+          },
+          {
+            "id": "c",
+            "label": "Only p95 ≤ 200 ms",
+            "labelZh": "只看 p95 ≤ 200 ms"
+          },
+          {
+            "id": "d",
+            "label": "Only zero errors",
+            "labelZh": "只要零错误"
+          }
+        ],
+        "answer": "b",
+        "explanation": "判定式为 n ≥ 20 且 errors/n ≤ 0.05 且 p95 ≤ 200 ms。",
+        "explanationEn": "The rule is n ≥ 20 and errors/n ≤ 0.05 and p95 ≤ 200 ms."
+      },
+      {
+        "id": "q2-over",
+        "slideId": "rows",
+        "question": "20 requests, 2 errors, p95 180 ms. What is the decision?",
+        "questionZh": "20 次、2 次错误、p95 180 ms，怎么判？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Continue: p95 passes",
+            "labelZh": "继续：p95 达标"
+          },
+          {
+            "id": "b",
+            "label": "Collect more samples",
+            "labelZh": "补样"
+          },
+          {
+            "id": "c",
+            "label": "Continue: 2/200 is 1%",
+            "labelZh": "继续：2/200 只有 1%"
+          },
+          {
+            "id": "d",
+            "label": "Stop: 2/20 = 10% exceeds 5%",
+            "labelZh": "停止：2/20 = 10%，超过 5%"
+          }
+        ],
+        "answer": "d",
+        "explanation": "2/20 = 10%；p95 虽达标也须停止。",
+        "explanationEn": "2/20 = 10%; even with a passing p95, stop."
+      },
+      {
+        "id": "q3-few",
+        "slideId": "rows",
+        "question": "10 requests, 0 errors, p95 80 ms. What is the decision?",
+        "questionZh": "10 次、0 错误、p95 80 ms，怎么判？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Collect more samples before deciding; do not promote this window",
+            "labelZh": "补样后再判，本窗不放量"
+          },
+          {
+            "id": "b",
+            "label": "Promote: no errors",
+            "labelZh": "放量：没有错误"
+          },
+          {
+            "id": "c",
+            "label": "Roll back",
+            "labelZh": "回滚"
+          },
+          {
+            "id": "d",
+            "label": "Promote straight to 100%",
+            "labelZh": "直接到 100%"
+          }
+        ],
+        "answer": "a",
+        "explanation": "只收到 10 次，补样后再判；本窗不放量。",
+        "explanationEn": "Only 10 requests: collect more before deciding, and do not promote from this window."
+      },
+      {
+        "id": "q4-healthy",
+        "slideId": "rows",
+        "question": "The healthy candidate shows 20 requests, 0 errors, p95 86 ms. Where can it go?",
+        "questionZh": "正常候选 20 次、0 错误、p95 86 ms，可以到哪一档？",
+        "options": [
+          {
+            "id": "a",
+            "label": "100% directly",
+            "labelZh": "直接 100%"
+          },
+          {
+            "id": "b",
+            "label": "Stay at 10% forever",
+            "labelZh": "一直停在 10%"
+          },
+          {
+            "id": "c",
+            "label": "50%",
+            "labelZh": "50%"
+          },
+          {
+            "id": "d",
+            "label": "0%",
+            "labelZh": "0%"
+          }
+        ],
+        "answer": "c",
+        "explanation": "20 ≥ 20，0% ≤ 5%，86 ≤ 200；可到 50%。",
+        "explanationEn": "20 ≥ 20, 0% ≤ 5%, 86 ≤ 200: it can go to 50%."
+      },
+      {
+        "id": "q5-denominator",
+        "slideId": "verify",
+        "question": "What is wrong with dividing the candidate's errors by 200?",
+        "questionZh": "用 200 去除候选的错误数，错在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing",
+            "labelZh": "没错"
+          },
+          {
+            "id": "b",
+            "label": "The denominator must be the candidate's own request count",
+            "labelZh": "分母应该是候选自己的请求数"
+          },
+          {
+            "id": "c",
+            "label": "It should be divided by 2,000",
+            "labelZh": "应该除以 2,000"
+          },
+          {
+            "id": "d",
+            "label": "Errors should not be counted",
+            "labelZh": "错误不用算"
+          }
+        ],
+        "answer": "b",
+        "explanation": "用 200 次作候选分母是常见错误；用当前候选请求数计算。",
+        "explanationEn": "Using 200 as the candidate denominator is a common mistake; use the candidate's own request count."
+      }
+    ],
+    "next": "Day 13 · 在 50% 重新采样"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天候选接了百分之十，新窗口里二十次请求，零次错误。今天把能不能继续，写成一条谁算都一样的规则。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张判定表：哪种情况继续，哪种停止，哪种先补样。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "三个条件，同时满足",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "三个条件",
+          "text": "你看这一行判定式。候选请求至少二十次，错误比例不超过百分之五，九十五分位不超过两百毫秒。"
+        },
+        {
+          "id": "idea-02",
+          "title": "同时满足",
+          "text": "三个条件要同时满足，缺一个都不行。"
+        },
+        {
+          "id": "idea-03",
+          "title": "分母",
+          "text": "错误比例的分母，用候选自己收到的请求数，不用整个窗口的两百次。"
+        },
+        {
+          "id": "idea-04",
+          "title": "边界",
+          "text": "看下面这一句：等于门槛算通过，超过任何一个才停止。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "判定表四行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "阈值边界",
+          "text": "你看今天的四行。第一行，二十次、一次错误、两百毫秒。一除以二十，正好百分之五，三项刚好达标，继续。"
+        },
+        {
+          "id": "rows-02",
+          "title": "错误率超限",
+          "text": "第二行，二十次、两次错误、一百八十毫秒。二除以二十是百分之十，延迟虽然达标，也得停。"
+        },
+        {
+          "id": "rows-03",
+          "title": "样本不足",
+          "text": "第三行，只有十次，零错误，八十毫秒。样本不够，补样以后再判，这一窗不放量。"
+        },
+        {
+          "id": "rows-04",
+          "title": "正常候选",
+          "text": "第四行，正常候选：二十次、零错误、八十六毫秒。三项都过，可以到百分之五十。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。候选二十次请求，一次错误，九十五分位正好两百毫秒。能继续吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一除以二十正好百分之五，延迟正好两百，都是小于等于，三项全过，可以继续。"
+          },
+          "wrong:edge": {
+            "text": "规则写的是不超过，等于门槛算通过。超过任何一个，才停止。再选一次。"
+          },
+          "wrong:sample": {
+            "text": "二十次正好够最低样本，规则是至少二十次。再选一次。"
+          },
+          "other": {
+            "text": "再把三个数和三个门槛一一对一遍。再选一次。"
+          },
+          "revealed": {
+            "text": "答案是能继续。二十次够样本，百分之五和两百毫秒都在门槛上，等于算通过。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对边界一行",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一行",
+          "text": "看我请 AI 核对边界那一行。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：一除以二十等于百分之五，三项恰好达标，继续。"
+        },
+        {
+          "id": "demo-04",
+          "title": "零错误也别急",
+          "text": "十次请求零错误，听着很完美，其实只是样本太少，还没来得及出错。先补够二十次。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开判定表，先写出三个条件同时满足的规则。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "用候选请求数做分母，逐行算错误比例，再把正常候选的第一次观察带进去，写出理由。拿不准的一行，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这条规则谁来算，结果都一样。"
+          },
+          "wrong:edge": {
+            "text": "再看规则：等于门槛可以通过，超过任何一个就停止。把边界那一行改成继续。"
+          },
+          "wrong:sample": {
+            "text": "样本不足那一行写补样，别因为零错误就放行。先核对有没有二十次。"
+          },
+          "wrong:denominator": {
+            "text": "分母换成候选自己的请求数：一除以二十，二除以二十，不是除以两百。"
+          },
+          "wrong:reason": {
+            "text": "正常候选那一行，三项各写一句理由：二十大于等于二十，零小于等于百分之五，八十六小于等于两百。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的判定表四行，你对照着看每一行怎么判。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，用两百次当候选的分母。要用候选当前收到的请求数来算。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，刚好百分之五就判失败。规则写的是小于等于，边界可以通过。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，样本少、又没错误，就放行。先核对有没有至少二十次。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：请求数大于等于二十，错误除以请求数小于等于零点零五，九十五分位小于等于两百毫秒。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：三个条件同时满足才继续，分母用候选请求数，样本不够先补样。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，把观察窗口改成一百次，算一算首批百分之十，要累计几个等量窗口才够最低样本。明天，我们在百分之五十重新采样。"
+        }
+      ]
+    }
+  ]
+}

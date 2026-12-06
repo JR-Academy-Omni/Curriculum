@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d24-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 24 · 给数据变更留回退窗口",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 24,
+    "lessonId": "status-desk-data-change-window",
+    "note": "讲课稿依据 30 天入门 DevOps Day 24 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "字段改名拆三步：先加 availability 保留 state → 补齐迁移 → 另发一次删除 state",
+      "分批放量时新旧两版读同一份数据都要成功；验收含旧、双字段、不一致三种样本",
+      "删除 state 后不能直接回切 v1.0.0，删之前先关闭回退窗口"
+    ],
+    "quiz": [
+      {
+        "id": "q1-order",
+        "slideId": "idea",
+        "question": "What is the safe order for renaming a field?",
+        "questionZh": "字段改名的安全顺序是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rename in one release",
+            "labelZh": "一次发布直接改名"
+          },
+          {
+            "id": "b",
+            "label": "Add the new field, migrate, then remove the old field separately",
+            "labelZh": "先加新字段，再迁移，最后单独删旧字段"
+          },
+          {
+            "id": "c",
+            "label": "Delete, then migrate",
+            "labelZh": "先删再迁"
+          },
+          {
+            "id": "d",
+            "label": "Migrate, then add",
+            "labelZh": "先迁再加"
+          }
+        ],
+        "answer": "b",
+        "explanation": "先扩展，再迁移，最后单独删除。",
+        "explanationEn": "Expand first, then migrate, and remove the old field separately last."
+      },
+      {
+        "id": "q2-expanded",
+        "slideId": "rows",
+        "question": "In the expanded shape, what must be checked?",
+        "questionZh": "扩展格式里要校验什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only availability exists",
+            "labelZh": "只有 availability"
+          },
+          {
+            "id": "b",
+            "label": "state is removed",
+            "labelZh": "state 已删除"
+          },
+          {
+            "id": "c",
+            "label": "Nothing",
+            "labelZh": "什么都不用"
+          },
+          {
+            "id": "d",
+            "label": "That state and availability agree, and both releases can read",
+            "labelZh": "两字段一致，新旧版本都读得到"
+          }
+        ],
+        "answer": "d",
+        "explanation": "加 availability 并校验两字段一致；新旧版本均读得到。",
+        "explanationEn": "Add availability, check that both fields agree, and make sure both releases can read."
+      },
+      {
+        "id": "q3-samples",
+        "slideId": "rows",
+        "question": "Which samples must migration acceptance include?",
+        "questionZh": "迁移验收要包含哪些样本？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Old-only, both fields, and conflicting fields",
+            "labelZh": "只有旧字段、双字段、两字段不一致"
+          },
+          {
+            "id": "b",
+            "label": "New records only",
+            "labelZh": "只要新记录"
+          },
+          {
+            "id": "c",
+            "label": "One random record",
+            "labelZh": "随便一条"
+          },
+          {
+            "id": "d",
+            "label": "Only the final shape",
+            "labelZh": "只要最终格式"
+          }
+        ],
+        "answer": "a",
+        "explanation": "验收含旧、双字段和不一致样本。",
+        "explanationEn": "Acceptance includes old, dual-field, and conflicting samples."
+      },
+      {
+        "id": "q4-boundary",
+        "slideId": "rows",
+        "question": "After state is deleted, what can no longer be done?",
+        "questionZh": "删除 state 之后，不能再做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Read availability",
+            "labelZh": "读取 availability"
+          },
+          {
+            "id": "b",
+            "label": "Run the gate",
+            "labelZh": "运行门禁"
+          },
+          {
+            "id": "c",
+            "label": "Roll straight back to v1.0.0",
+            "labelZh": "直接回切 v1.0.0"
+          },
+          {
+            "id": "d",
+            "label": "Observe a window",
+            "labelZh": "观察窗口"
+          }
+        ],
+        "answer": "c",
+        "explanation": "等旧版退出且回退窗口关闭，另发一次删除 state；之后不能直接回切到 v1.0.0。",
+        "explanationEn": "Remove state in a separate release after the old version exits and the rollback window closes; after that you cannot roll straight back to v1.0.0."
+      },
+      {
+        "id": "q5-blind",
+        "slideId": "verify",
+        "question": "After a migration, what should you do before rolling back?",
+        "questionZh": "迁移之后要回切，先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Roll back immediately",
+            "labelZh": "马上回切"
+          },
+          {
+            "id": "b",
+            "label": "Recheck that the old release can read the current data",
+            "labelZh": "用旧版本复查当前数据可读性"
+          },
+          {
+            "id": "c",
+            "label": "Delete the new field",
+            "labelZh": "删掉新字段"
+          },
+          {
+            "id": "d",
+            "label": "Skip the check",
+            "labelZh": "跳过检查"
+          }
+        ],
+        "answer": "b",
+        "explanation": "迁移后盲目回切是常见错误；用旧版本复查当前数据可读性，再决定回退。",
+        "explanationEn": "Rolling back blindly after a migration is a common mistake; recheck that the old release can read current data first."
+      }
+    ],
+    "next": "Day 25 · 按动作划分发布权限"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。前几天的回滚能顺利，有一个前提：这次只改读取，没有数据变更。今天我们设想，下一版要改数据格式。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份兼容发布草案：先加新字段，验证两版都能读，最后单独删旧字段。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先加，再迁，最后删",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "改名的麻烦",
+          "text": "你看这件事：下一版想把状态字段改个名。可是在百分之十和百分之五十的时候，新旧两版要同时运行。"
+        },
+        {
+          "id": "idea-02",
+          "title": "三步",
+          "text": "所以拆成三步：先加新字段，旧字段留着；再补齐历史数据；最后另发一次，删掉旧字段。"
+        },
+        {
+          "id": "idea-03",
+          "title": "两版都能读",
+          "text": "中间每一步，新旧两个版本读同一份数据，都要成功。"
+        },
+        {
+          "id": "idea-04",
+          "title": "回不去的那一步",
+          "text": "看下面这一句：删掉旧字段以后，就不能直接回切旧版了。所以删之前，回退窗口要先关闭。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "兼容发布四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "旧版契约",
+          "text": "你看今天的四格，这是一份格式练习文件。旧版契约：一点零点零还在读旧的状态字段，先保留。"
+        },
+        {
+          "id": "rows-02",
+          "title": "扩展格式",
+          "text": "扩展格式：加上新字段，校验两个字段一致，新旧版本都读得到。"
+        },
+        {
+          "id": "rows-03",
+          "title": "迁移验证",
+          "text": "迁移验证：老记录可能没有新字段。补齐历史数据，候选暂时保留旧字段作回退读取；验收要包含旧记录、双字段和不一致三种样本。"
+        },
+        {
+          "id": "rows-04",
+          "title": "删除边界",
+          "text": "删除边界：等旧版退出、回退窗口关闭，再另发一次删除旧字段。删了以后，不能直接回切一点零点零。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。能不能在同一次发布里，直接把旧字段改名成新字段？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。放量期间两个版本同时在跑，一步改名，旧版就读不到了。先加，再迁，最后单独删。"
+          },
+          "wrong:rename": {
+            "text": "改名看着干净，可百分之九十的流量还在旧版上，它们立刻就读不到状态了。再选一次。"
+          },
+          "wrong:deletefirst": {
+            "text": "先删再迁，中间这段时间谁都读不全。顺序反了。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：放量时，有几个版本在读同一份数据？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。先加新字段并保留旧字段，迁移验证完，回退窗口关闭以后，再单独删除。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对删除边界",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对删除边界这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：等旧版退出、回退窗口关闭，另发一次删除；之后不能直接回切一点零点零。"
+        },
+        {
+          "id": "demo-04",
+          "title": "搬家先别拆旧房",
+          "text": "新房还没住稳，就把旧房拆了，万一新房漏水，你连退路都没有。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开这份格式练习，写出旧版本读哪个字段，新版本读哪个字段。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "列出添加、迁移、停用三个独立步骤，给每一步写回退条件，标出哪一步以后不能直接回切旧版。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这份草案，每一步都还能回头，除了你标出来的最后一步。"
+          },
+          "wrong:bothread": {
+            "text": "在每一步旁边写上：旧版读旧字段成功，新版读新字段成功，两版读同一份数据。"
+          },
+          "wrong:closewindow": {
+            "text": "删除旧字段前，补上两个条件：迁移验证完成，回退窗口已经关闭。"
+          },
+          "wrong:steps": {
+            "text": "三步分开写：添加字段、迁移数据、停用旧字段，每一步单独发布。"
+          },
+          "wrong:samples": {
+            "text": "验收补上三种输入：只有旧字段，两个字段都有，两个字段不一致。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的兼容发布四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，同一次发布里先删再迁移。要先扩展，再迁移，最后单独删除。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，只测新记录。验收要用旧记录、双字段和不一致三种输入。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，迁移以后盲目回切。先用旧版本复查一下当前数据能不能读，再决定回退。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：现在课堂上的路由没有数据库，这是给下一次数据结构变更准备的兼容设计练习。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先加再迁最后删，每一步两版都能读，删旧字段前先关回退窗口。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，把字段改名换成给旧记录加一个必填值，设计默认值和异常记录的处理。明天，我们按动作划分发布权限。"
+        }
+      ]
+    }
+  ]
+}

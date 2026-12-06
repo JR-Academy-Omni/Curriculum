@@ -1,0 +1,282 @@
+{
+  "hero": "修复并写下排查假设",
+  "lead": "按“假设 → 观察 → 排除”的顺序排查，把试过的假设和排除它们的证据都记下来，最后修复。",
+  "outcome": {
+    "strong": "修复提交，加上 `notes/day14-hypotheses.md`：至少 3 条假设，2 条被排除，每条有证据",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "#",
+        "假设",
+        "结果"
+      ],
+      "rows": [
+        [
+          "1",
+          "存储层的检查放过了数字",
+          "排除"
+        ],
+        [
+          "2",
+          "express.json() 把数字转成了字符串",
+          "排除"
+        ],
+        [
+          "3",
+          "路由自己做了转换",
+          "成立"
+        ]
+      ],
+      "focus": [
+        3
+      ],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "先写 3 条假设，再动手",
+    "points": [
+      {
+        "head": "沿着 Day 2 的图",
+        "text": "解析、路由、存储，每一层各写一条"
+      },
+      {
+        "head": "每条写“如果成立，会看到……”",
+        "text": "能被一次观察排除或证实"
+      },
+      {
+        "head": "开头就记",
+        "text": "第一个想法哪怕是错的，也是记录里最有价值的部分"
+      }
+    ],
+    "visual": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "label": "express.json()",
+          "sub": "假设 2：解析时转换了类型？",
+          "tone": "sky"
+        },
+        {
+          "label": "POST 路由",
+          "sub": "假设 3：交给存储层前转换了？",
+          "tone": "sky"
+        },
+        {
+          "label": "store.addTodo",
+          "sub": "假设 1：检查放过了数字？",
+          "tone": "sky"
+        }
+      ]
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 一条一条排除",
+    "title": "排除要靠亲眼看到的输出",
+    "points": [
+      {
+        "head": "假设 1",
+        "text": "数字若到了存储层，title.trim 不是函数，该是 500；实际 201"
+      },
+      {
+        "head": "假设 2",
+        "text": "临时打印 typeof req.body.title，看到 number；用完删掉"
+      },
+      {
+        "head": "还要解释 null",
+        "text": "null 被 ?? 变成空串，被“标题不能为空”挡住，所以仍是 400"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "#",
+        "假设",
+        "观察",
+        "结果"
+      ],
+      "rows": [
+        [
+          "1",
+          "存储层 addTodo 的检查放过了数字",
+          "数字真到这里，title.trim 会抛 TypeError，该是 500；实际是 201",
+          "排除"
+        ],
+        [
+          "2",
+          "express.json() 把数字转成了字符串",
+          "路由里临时打印 typeof req.body.title：number",
+          "排除"
+        ],
+        [
+          "3",
+          "路由交给存储层之前自己做了转换",
+          "users.ts 的 POST：String(req.body?.title ?? \"\")",
+          "成立"
+        ]
+      ],
+      "focus": [
+        3
+      ],
+      "mono": false,
+      "caption": "notes/day14-hypotheses.md"
+    }
+  },
+  "check": {
+    "question": [
+      "要排除“存储层放过了数字”，哪个观察最便宜？",
+      "What is the cheapest observation to rule out 'the store let the number through'?"
+    ],
+    "options": [
+      {
+        "label": [
+          "把存储层整个重写一遍再看",
+          "Rewrite the whole store and see"
+        ],
+        "outcome": "wrong:rewrite"
+      },
+      {
+        "label": [
+          "问问自己：数字真到了 trim()，会是 500 还是 201？实际是 201",
+          "Ask: if a number reached trim(), would it be 500 or 201? It is 201"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "我觉得不是存储层，直接排除",
+          "I feel it is not the store, so rule it out"
+        ],
+        "outcome": "wrong:feeling"
+      }
+    ],
+    "rightNote": "响应是 201 而不是 500，排除了它",
+    "retryNote": "想一想：排除要靠什么？",
+    "visual": {
+      "kind": "code",
+      "file": "src/store/memory-store.ts",
+      "lines": [
+        "    async addTodo(userId, title) {",
+        "      requireUser(userId);",
+        "      const trimmed = title.trim();"
+      ],
+      "marks": [
+        3
+      ],
+      "start": 44
+    }
+  },
+  "demo": {
+    "title": "让 AI 帮你设计观察，不给答案",
+    "ask": "我在排查 POST /users/:id/todos 把数字当成标题存了下来的问题。请不要直接告诉我答案，只帮我设计：要排除“存储层放过了数字”这个假设，我可以做哪一个最便宜的观察？",
+    "marks": [
+      "不要直接告诉我答案",
+      "哪一个最便宜的观察"
+    ],
+    "resultLabel": "找到它：路由自己转换了 title",
+    "result": {
+      "kind": "code",
+      "file": "src/routes/users.ts（Day 13 装上的补丁之后）",
+      "lines": [
+        "  router.post(\"/:id/todos\", async (req, res) => {",
+        "    const title = String(req.body?.title ?? \"\");",
+        "    const todo = await store.addTodo(req.params.id, title);",
+        "    res.status(201).json(todo);",
+        "  });"
+      ],
+      "marks": [
+        2
+      ],
+      "start": 23
+    },
+    "note": "String(123) 是 \"123\"，String({}) 是 \"[object Object]\"。"
+  },
+  "practice": {
+    "how": "先写 3 条假设并排序。用 ① 请 AI 帮你设计观察，一条一条排除或证实，每做完一个立刻填表。写根因和“第一个怀疑”，最小修复，存下输出，跑 npm test，提交，快进合回 swe30。",
+    "checks": [
+      {
+        "id": "ruled-out",
+        "text": "至少 2 条假设被排除，每条写了排除它的观察"
+      },
+      {
+        "id": "first",
+        "text": "“第一个怀疑”和表里第 1 行一致，不是事后补编的"
+      },
+      {
+        "id": "before-after",
+        "text": "修复前 3 failed（Day 13），修复后 4 passed，两份输出都留着"
+      },
+      {
+        "id": "null-kept",
+        "text": "null 仍然是 400，完整 npm test 的 failed 为 0"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 写好 3 条假设后，发这段",
+        "text": "我在排查 POST /users/:id/todos 把数字当成标题存了下来的问题。请不要直接告诉我答案，只帮我设计：要排除“存储层放过了数字”这个假设，我可以做哪一个最便宜的观察？"
+      }
+    ],
+    "answer": {
+      "kind": "code",
+      "file": "src/routes/users.ts",
+      "lines": [
+        "  router.post(\"/:id/todos\", async (req, res) => {",
+        "    const title: unknown = req.body?.title;",
+        "    if (typeof title !== \"string\") {",
+        "      res.status(400).json({ error: \"VALIDATION_ERROR\", message: \"title must be a string\" });",
+        "      return;",
+        "    }",
+        "    const todo = await store.addTodo(req.params.id, title);",
+        "    res.status(201).json(todo);",
+        "  });"
+      ],
+      "marks": [
+        2,
+        3,
+        4
+      ],
+      "start": 23
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "修法：改回显式的类型判断",
+    "visual": {
+      "kind": "code",
+      "file": "src/routes/users.ts",
+      "lines": [
+        "  router.post(\"/:id/todos\", async (req, res) => {",
+        "    const title: unknown = req.body?.title;",
+        "    if (typeof title !== \"string\") {",
+        "      res.status(400).json({ error: \"VALIDATION_ERROR\", message: \"title must be a string\" });",
+        "      return;",
+        "    }",
+        "    const todo = await store.addTodo(req.params.id, title);",
+        "    res.status(201).json(todo);",
+        "  });"
+      ],
+      "marks": [
+        2,
+        3,
+        4
+      ],
+      "start": 23
+    },
+    "fixes": [
+      {
+        "head": "根因一句话",
+        "text": "String() 把 title 强行转成文字，错误检查被绕过"
+      },
+      {
+        "head": "合回主线",
+        "text": "git switch swe30，再 git merge --ff-only swe30-bug2"
+      }
+    ],
+    "save": "`git add src/routes/users.ts notes/day14-hypotheses.md notes/day14-after-output.txt`，再 `git commit -m \"Day 14: reject a title that is not a string again\"`。"
+  },
+  "wrap": {
+    "transfer": "排查不是靠灵感，是靠一个个排除。写下假设和证据，既能避免重复绕路，也方便以后给同事讲清楚。"
+  }
+}

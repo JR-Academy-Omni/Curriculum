@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d11-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 11 · 复现第一个 bug",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 11,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 11 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "先只读报告，写现象、预期和“我还不知道的”，补丁先不读",
+      "装上补丁后 npm test 全绿：现有测试抓不住，要写新的复现测试",
+      "最小复现只有 u1 和 u10 各一条待办，别人 2 分钟内能照做"
+    ],
+    "quiz": [
+      {
+        "id": "q1-patch",
+        "slideId": "idea",
+        "question": "Why should you not read bug-1.patch today?",
+        "questionZh": "今天为什么不要读 bug-1.patch？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is too long",
+            "labelZh": "太长了"
+          },
+          {
+            "id": "b",
+            "label": "Reading it shows you the answer and leaves nothing to investigate",
+            "labelZh": "读了就等于看了答案，没有排查可言"
+          },
+          {
+            "id": "c",
+            "label": "It is in English",
+            "labelZh": "它是英文的"
+          },
+          {
+            "id": "d",
+            "label": "It is broken",
+            "labelZh": "它是坏的"
+          }
+        ],
+        "answer": "b",
+        "explanation": "补丁只用来把问题装进项目。今天只复现，原因明天自己找。",
+        "explanationEn": "The patch only installs the problem. Reproduce today and find the cause yourself tomorrow."
+      },
+      {
+        "id": "q2-branch",
+        "slideId": "detail",
+        "question": "Which branch holds today's work?",
+        "questionZh": "今天的工作放在哪个分支？",
+        "options": [
+          {
+            "id": "a",
+            "label": "main",
+            "labelZh": "main"
+          },
+          {
+            "id": "b",
+            "label": "swe30",
+            "labelZh": "swe30"
+          },
+          {
+            "id": "c",
+            "label": "swe30-bug1, created from swe30",
+            "labelZh": "从 swe30 新建的 swe30-bug1"
+          },
+          {
+            "id": "d",
+            "label": "No branch, just files",
+            "labelZh": "不用分支"
+          }
+        ],
+        "answer": "c",
+        "explanation": "确认 git status 干净，git switch swe30，再 git switch -c swe30-bug1。",
+        "explanationEn": "With a clean git status, git switch swe30 and then git switch -c swe30-bug1."
+      },
+      {
+        "id": "q3-users",
+        "slideId": "demo",
+        "question": "Which users does the minimal reproduction need?",
+        "questionZh": "最小复现需要哪些用户？",
+        "options": [
+          {
+            "id": "a",
+            "label": "u1 and u10, each with one todo",
+            "labelZh": "u1 和 u10，各一条待办"
+          },
+          {
+            "id": "b",
+            "label": "Only u1",
+            "labelZh": "只有 u1"
+          },
+          {
+            "id": "c",
+            "label": "u1 and u2 from seed.ts",
+            "labelZh": "seed.ts 里的 u1 和 u2"
+          },
+          {
+            "id": "d",
+            "label": "Ten users",
+            "labelZh": "十个用户"
+          }
+        ],
+        "answer": "a",
+        "explanation": "问题只在新增 u10 之后出现，所以至少要有 u1 和 u10 两个用户；seed.ts 里只有 u1 和 u2。",
+        "explanationEn": "The problem appears after u10 is added, so you need u1 and u10; seed.ts has only u1 and u2."
+      },
+      {
+        "id": "q4-shrink",
+        "slideId": "verify",
+        "question": "Your reproduction carries lots of data. How do you shrink it?",
+        "questionZh": "复现里数据太多，怎么缩小？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Delete everything at once",
+            "labelZh": "一次全删"
+          },
+          {
+            "id": "b",
+            "label": "Ask the reporter",
+            "labelZh": "问报告人"
+          },
+          {
+            "id": "c",
+            "label": "Add more data",
+            "labelZh": "再加数据"
+          },
+          {
+            "id": "d",
+            "label": "Remove one thing at a time and rerun; put back what stops the failure",
+            "labelZh": "一次删一样再重跑；删了不再失败就加回来"
+          }
+        ],
+        "answer": "d",
+        "explanation": "每删掉一样就重跑：还能失败就继续删，不能失败就加回来。",
+        "explanationEn": "Remove one thing and rerun: keep removing while it fails, put back what stops the failure."
+      },
+      {
+        "id": "q5-unknown",
+        "slideId": "idea",
+        "question": "What goes under 'What I still do not know'?",
+        "questionZh": "“我还不知道的”这一栏写什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A guessed cause",
+            "labelZh": "猜出来的原因"
+          },
+          {
+            "id": "b",
+            "label": "Questions, including ones you would ask the reporter",
+            "labelZh": "问题，包括你想问报告人的问题"
+          },
+          {
+            "id": "c",
+            "label": "The patch content",
+            "labelZh": "补丁内容"
+          },
+          {
+            "id": "d",
+            "label": "Nothing",
+            "labelZh": "什么都不写"
+          }
+        ],
+        "answer": "b",
+        "explanation": "写问题，而不是猜出来的原因。信息少是真实报告的常态。",
+        "explanationEn": "Write questions, not guessed causes. Real reports usually carry little information."
+      }
+    ],
+    "next": "Day 12 · 找到根因并修复"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。前面十天，你读懂了项目，也学会了写测试。今天开始捉虫。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "你会拿到一份问题报告，里面只有现象。今天不修，只把它稳稳地复现出来。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时，别人照你的两步，两分钟内就能看到这条测试变红。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "报告里只有现象",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "报告",
+          "text": "先读报告。你看右边，加了一个新用户 u 十以后，u 一的待办里，多出了别人的。"
+        },
+        {
+          "id": "idea-02",
+          "title": "三栏",
+          "text": "用你自己的话写三句：现象，预期，还有你不知道的。不知道的那一栏，写问题，别写猜测。"
+        },
+        {
+          "id": "idea-03",
+          "title": "补丁别读",
+          "text": "材料里还有一个补丁，它只负责把问题装进项目。千万别先读它，那就像看推理小说先翻最后一页。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "新分支，装上问题，跑一遍",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "新分支",
+          "text": "先开一条新分支，专门放这个问题。确认干净，切回主线，再新建。"
+        },
+        {
+          "id": "detail-02",
+          "title": "装上",
+          "text": "然后让 AI 把补丁存到项目外面，应用进来，删掉临时文件，提交。"
+        },
+        {
+          "id": "detail-03",
+          "title": "全绿",
+          "text": "装完跑一遍测试。你看右边，全部通过。问题明明在，测试却一声不吭。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。装上补丁，所有测试依然通过。这说明什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。现有测试的数据里只有 u 一和 u 二，没有 u 十，自然抓不住它。我们得自己写一个复现。"
+          },
+          "wrong:no-bug": {
+            "text": "补丁装上了，提交记录里看得到。测试没报错，只是因为它们没覆盖到这种情况。再选一次。"
+          },
+          "wrong:close": {
+            "text": "测试全绿就把报告关了？报告人会带着截图回来找你的。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "看右边：现有数据里有哪几个用户？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第二个：现有测试抓不住这个问题，我们要写一个新的复现测试。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 写最小复现，先别说原因",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在看我怎么请 AI 写复现。你看左边，我把报告一起发过去。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两句。自己建数据，不启动服务；先别告诉我原因，也别改源代码。"
+        },
+        {
+          "id": "demo-03",
+          "title": "最小复现",
+          "text": "右边就是结果。只有 u 一和 u 十两个用户，各一条待办，读 u 一的，期望只看到一条。"
+        },
+        {
+          "id": "demo-04",
+          "title": "没变红",
+          "text": "要是这个测试通过了，检查一下数据里有没有 u 十，它有没有自己的待办。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "读和装",
+          "text": "轮到你了。先只读报告，写三栏。然后开新分支，装上补丁，提交，跑一遍测试。"
+        },
+        {
+          "id": "practice-02",
+          "title": "复现",
+          "text": "再在 CareerOS 的中间对话框里，把右边这段连同报告发给 AI。拿到测试，存下失败输出，写两到三步的复现步骤，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。问题被关进了一个测试里，明天我们来审它。"
+          },
+          "wrong:red": {
+            "text": "把步骤念给自己听，假装你从没看过报告。卡住的地方，就是缺了一步。"
+          },
+          "wrong:same": {
+            "text": "失败的样子要和报告一样，是多出了别人的待办，不是别的错误。不一样的话，检查测试的数据。"
+          },
+          "wrong:precondition": {
+            "text": "把每一个让问题出现的前提都写成一步。别人只看你的笔记，就应该能重现。"
+          },
+          "wrong:no-peek": {
+            "text": "补丁只是把问题装进项目。已经看到了的话，诚实记一句；源代码的改动先撤回，今天只复现。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是写好的复现步骤，你照着做一遍，看测试是不是变红。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "让没看过报告的人也能照做",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "照做",
+          "text": "最后核对步骤。你看左边，三步：切分支，跑测试，看到一条失败，多出来的是 u 十的待办。"
+        },
+        {
+          "id": "verify-02",
+          "title": "删到最小",
+          "text": "步骤太长，就一样一样删，删到再少一点就不红为止。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交测试、失败输出和笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：只读现象，不看答案；新分支上装好问题；做一个两分钟能重现的最小复现。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们用二分法和调试，找到它的根因。"
+        }
+      ]
+    }
+  ]
+}

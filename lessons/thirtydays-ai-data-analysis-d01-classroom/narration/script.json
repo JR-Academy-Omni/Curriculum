@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-data-analysis-d01-classroom",
+  "course": "30 天入门数据分析",
+  "lesson": "Day 1 · 画一页数据地图",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Owner 2026-12-05 chose 刘飞 2.0 for the 30 days classroom series"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 1,
+    "lessonId": "ads-data-map",
+    "note": "讲课稿依据 30 天入门数据分析 Day 1 课文（jr-ai-learning ai-data-analysis-sprint）；练习数据、查询、检查项与参考成品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "每张表先写一句“这张表的一行是……”，订单和订单明细不是一层",
+      "找出认出一行的列：order_items 要 order_id 加 product_id 两列一起",
+      "画连线：顾客 → 订单 → 订单明细 → 商品，再标上财务月报和看板导出表从哪来"
+    ],
+    "quiz": [
+      {
+        "id": "q1-row",
+        "slideId": "idea",
+        "question": "What is one row of order_items?",
+        "questionZh": "order_items 的一行是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "One customer",
+            "labelZh": "一位顾客"
+          },
+          {
+            "id": "b",
+            "label": "One product on an order",
+            "labelZh": "一张订单里的一个商品"
+          },
+          {
+            "id": "c",
+            "label": "One whole order",
+            "labelZh": "一整张订单"
+          },
+          {
+            "id": "d",
+            "label": "One month of sales",
+            "labelZh": "一个月的销售"
+          }
+        ],
+        "answer": "b",
+        "explanation": "order_items 是订单明细，一行是一张订单里的一个商品，所以它的行数（337）比订单（190）多。",
+        "explanationEn": "order_items holds order lines: one row is one product on an order, so it has more rows (337) than orders (190)."
+      },
+      {
+        "id": "q2-key",
+        "slideId": "keys",
+        "question": "Which columns together identify one row of order_items?",
+        "questionZh": "order_items 里哪几列合起来才能认出一行？",
+        "options": [
+          {
+            "id": "a",
+            "label": "order_id alone",
+            "labelZh": "只用 order_id"
+          },
+          {
+            "id": "b",
+            "label": "quantity and unit_price",
+            "labelZh": "quantity 加 unit_price"
+          },
+          {
+            "id": "c",
+            "label": "order_id and product_id",
+            "labelZh": "order_id 加 product_id"
+          },
+          {
+            "id": "d",
+            "label": "customer_id",
+            "labelZh": "customer_id"
+          }
+        ],
+        "answer": "c",
+        "explanation": "order_items 没有单独的编号，同一张订单会出现好几行，要 order_id 加 product_id 两列一起才不重复。",
+        "explanationEn": "order_items has no single ID. One order shows up on several rows, so order_id and product_id together are needed to identify a row."
+      },
+      {
+        "id": "q3-link",
+        "slideId": "keys",
+        "question": "Which column links customers to orders?",
+        "questionZh": "顾客表和订单表用哪一列连在一起？",
+        "options": [
+          {
+            "id": "a",
+            "label": "customer_id",
+            "labelZh": "customer_id"
+          },
+          {
+            "id": "b",
+            "label": "product_id",
+            "labelZh": "product_id"
+          },
+          {
+            "id": "c",
+            "label": "month",
+            "labelZh": "month"
+          },
+          {
+            "id": "d",
+            "label": "status",
+            "labelZh": "status"
+          }
+        ],
+        "answer": "a",
+        "explanation": "orders 里有 customer_id，和 customers 的 customer_id 对上，就知道这张订单是谁下的。",
+        "explanationEn": "orders has a customer_id column that matches customers.customer_id, which tells you who placed each order."
+      },
+      {
+        "id": "q4-extra",
+        "slideId": "demo",
+        "question": "You want refund reasons, but no file has that column. What do you do on the map?",
+        "questionZh": "你想要“退款原因”，可是哪个文件都没有这一列。地图上该怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Draw it in anyway",
+            "labelZh": "照样画上去"
+          },
+          {
+            "id": "b",
+            "label": "Ask AI to invent the column",
+            "labelZh": "让 AI 补一列"
+          },
+          {
+            "id": "c",
+            "label": "Rename status to refund reason",
+            "labelZh": "把 status 改名叫退款原因"
+          },
+          {
+            "id": "d",
+            "label": "Leave it off and note it for Day 5 as data we do not have",
+            "labelZh": "不画，记到 Day 5 的“现有数据不够”"
+          }
+        ],
+        "answer": "d",
+        "explanation": "地图上只画文件第一行写着的列。想要的信息不在里面，就记下来，Day 5 写进“现有数据不够”。",
+        "explanationEn": "Only draw the columns written in each file's first row. If what you want is not there, note it for Day 5 as data we do not have."
+      },
+      {
+        "id": "q5-other",
+        "slideId": "verify",
+        "question": "What is dashboard_sales on the map?",
+        "questionZh": "dashboard_sales 在地图上算什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A flattened export of orders and order lines",
+            "labelZh": "订单和明细拍平后的另一份导出"
+          },
+          {
+            "id": "b",
+            "label": "A new kind of business",
+            "labelZh": "一种新的业务"
+          },
+          {
+            "id": "c",
+            "label": "The finance team's monthly report",
+            "labelZh": "财务月报"
+          },
+          {
+            "id": "d",
+            "label": "A list of customers",
+            "labelZh": "顾客名单"
+          }
+        ],
+        "answer": "a",
+        "explanation": "dashboard_sales 不是新业务，是把订单和明细拍平后的导出，一行是一张订单里的一个商品。",
+        "explanationEn": "dashboard_sales is not a new business. It is orders and order lines flattened into one export, one product on an order per row."
+      }
+    ],
+    "next": "Day 2 · 三条体检查询"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师，欢迎来到 30 天入门数据分析的第一天。这三十天，我们拿一家小型线上家居店一年的订单，从头做一次完整的分析。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "最后交什么",
+          "text": "最后你会交出一页给经理的决策备忘。可在那之前，得先认识手里的数据。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "今天的成品",
+          "text": "你看右边，这就是今天下课时你手里的东西：一页数据地图。今天不用写一行代码，打开文件、看、写下来就行。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "一行是什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "六个文件",
+          "text": "练习资料里有六个 CSV 文件。CSV 就是用逗号隔开的表格，记事本和 Excel 都能打开。"
+        },
+        {
+          "id": "idea-02",
+          "title": "一句话",
+          "text": "每张表先写一句话：这张表的一行是什么。顾客表的一行，是一位顾客。"
+        },
+        {
+          "id": "idea-03",
+          "title": "最容易混的两张",
+          "text": "你看左边，订单表一行是一张订单，订单明细一行是订单里的一个商品。最早那张订单，在订单表里一行，在明细里有三行，它买了三件东西。"
+        },
+        {
+          "id": "idea-04",
+          "title": "后果",
+          "text": "这两层搞混了，数订单的时候就会把每个商品都数一遍，订单数凭空变多。"
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "title": "认出一行的列，和怎么连",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "keys-01",
+          "title": "主键",
+          "text": "再看每张表里哪一列能唯一认出一行，这一列叫主键。顾客表用顾客编号，订单表用订单编号。"
+        },
+        {
+          "id": "keys-02",
+          "title": "两列一起",
+          "text": "订单明细没有自己的编号。同一张订单有好几行，要订单编号加商品编号，两列一起才不重复。"
+        },
+        {
+          "id": "keys-03",
+          "title": "连线",
+          "text": "然后画连线：顾客连订单，订单连明细，明细连商品。你看右边，每条线旁边写上用哪一列连。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。想知道这一年有多少张订单，该数哪个？在左边选一个。"
+        }
+      ],
+      "practice": {
+        "id": "check-class",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。数订单表里订单编号的不重复个数，190 张。明细的行数是商品，不是订单。"
+          },
+          "wrong:items": {
+            "text": "差一点。337 是明细的行数，一张订单买三件东西就数成三张了，店长听了会以为生意突然变好。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:dashboard": {
+            "text": "看板导出表一行也是一个商品，还多出了几行，后面几天要查原因。数订单不看它。再选一次。"
+          },
+          "other": {
+            "text": "再看一眼右边：订单表一行是一张订单。要数订单，就数这张表的订单编号。再选一次。"
+          },
+          "revealed": {
+            "text": "答案是数订单表里订单编号的不重复个数，190 张。明细的 337 行是商品。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 把列名列出来",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "看我怎么用 AI。我不让它画地图，只请它把每个文件的列名列给我。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色这两句：只列第一行写着的列，不要加别的。地图还是我自己画。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边是它列出来的列名，六个文件，一个不少。我拿它去对照文件，确认没有多出来的列。"
+        },
+        {
+          "id": "demo-04",
+          "title": "别加戏",
+          "text": "AI 很热心，你要地图，它可能顺手给你加一列退款原因，看着特别专业，可文件里根本没有。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你",
+          "text": "轮到你了。在 CareerOS 中间对话框里，把右边这段发给 AI，拿到列名以后自己画地图。"
+        },
+        {
+          "id": "practice-02",
+          "title": "对照四条",
+          "text": "画完对照左边四条，做到了就打勾。哪条没做到，点它旁边的“没做到”，我告诉你怎么改。"
+        }
+      ],
+      "practice": {
+        "id": "task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这一页地图，后面二十九天你会反复回来翻。"
+          },
+          "wrong:rows": {
+            "text": "订单和明细的说法要不一样。订单一行是一张订单，明细一行是订单里的一个商品。数订单时，数订单编号的不重复个数。"
+          },
+          "wrong:keys": {
+            "text": "在明细里找最早那张订单的所有行，看看哪两列合起来才不重复。答案是订单编号加商品编号。"
+          },
+          "wrong:lines": {
+            "text": "每条线两端的列名，要在两张表里都找得到。图上只画文件第一行写着的列，想要的列不在，就记到 Day 5。"
+          },
+          "wrong:extra": {
+            "text": "财务月报和看板导出表不能漏。写清楚：一个是财务单独记的月报，一个是订单和明细拍平后的导出，后面对账要用。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是做好的数据地图，你对照四条看一遍：一行是什么、主键、连线、另外两张表。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：另外两张表从哪来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "还有两张",
+          "text": "最后看剩下两张表，它们不是新的业务。你看左边，财务月报一行是一个月，只有月份和净销售额。"
+        },
+        {
+          "id": "verify-02",
+          "title": "导出表",
+          "text": "看板导出表，是把订单和明细拍平后的导出，一行是一张订单里的一个商品。它有 351 行，比明细多，这事 Day 2 再说。"
+        },
+        {
+          "id": "verify-03",
+          "title": "存下来",
+          "text": "把这页地图存好，写上日期。后面每一个数字，都要能追回到这页纸上的“一行是什么”。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：每张表的一行是什么，用哪一列认出一行，表和表怎么连。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，换成一家咖啡店：顾客、订单、饮品，照样画一页。明天，我们写三条体检查询，第一次让数据回答问题。"
+        }
+      ]
+    }
+  ]
+}

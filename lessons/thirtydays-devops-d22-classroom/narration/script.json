@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d22-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 22 · 核对回滚后服务恢复",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 22,
+    "lessonId": "status-desk-verify-recovery",
+    "note": "讲课稿依据 30 天入门 DevOps Day 22 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "关单三样同时成立：候选 0%、GET /status 200、响应版本 v1.0.0",
+      "200 但版本仍是 v1.1.0：拒绝关单，查权重、缓存和查询目标",
+      "失败窗口和恢复事件分开留，恢复不能覆盖失败"
+    ],
+    "quiz": [
+      {
+        "id": "q1-three",
+        "slideId": "idea",
+        "question": "Which three facts are needed to close?",
+        "questionZh": "关单需要哪三样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Candidate 0% only",
+            "labelZh": "只要候选 0%"
+          },
+          {
+            "id": "b",
+            "label": "Candidate 0%, /status 200, response release v1.0.0",
+            "labelZh": "候选 0%、/status 200、响应版本 v1.0.0"
+          },
+          {
+            "id": "c",
+            "label": "/status 200 only",
+            "labelZh": "只要 /status 200"
+          },
+          {
+            "id": "d",
+            "label": "The alert stopped",
+            "labelZh": "告警不响了"
+          }
+        ],
+        "answer": "b",
+        "explanation": "关单同时要求候选权重 0%、业务 200 和稳定版 v1.0.0。",
+        "explanationEn": "Closing needs candidate weight 0%, business 200, and stable v1.0.0 together."
+      },
+      {
+        "id": "q2-window",
+        "slideId": "rows",
+        "question": "What happens to the failure window after recovery?",
+        "questionZh": "恢复后，故障窗口怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep it; recovery must not overwrite it",
+            "labelZh": "留档，不能被恢复状态覆盖"
+          },
+          {
+            "id": "b",
+            "label": "Delete it",
+            "labelZh": "删掉"
+          },
+          {
+            "id": "c",
+            "label": "Replace it with the recovery result",
+            "labelZh": "用恢复结果替换"
+          },
+          {
+            "id": "d",
+            "label": "Merge it into recovery",
+            "labelZh": "并进恢复记录"
+          }
+        ],
+        "answer": "a",
+        "explanation": "失败窗留档，不能被恢复状态覆盖。",
+        "explanationEn": "Keep the failure window; it must not be overwritten by the recovery state."
+      },
+      {
+        "id": "q3-business",
+        "slideId": "rows",
+        "question": "Why read /status after the route shows 0%?",
+        "questionZh": "路由已显示 0%，为什么还要读 /status？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is not needed",
+            "labelZh": "不需要"
+          },
+          {
+            "id": "b",
+            "label": "To raise the error rate",
+            "labelZh": "为了提高错误率"
+          },
+          {
+            "id": "c",
+            "label": "To prove the old release actually answers the user query",
+            "labelZh": "用用户查询验证旧版真正响应"
+          },
+          {
+            "id": "d",
+            "label": "To promote the candidate",
+            "labelZh": "为了放量候选"
+          }
+        ],
+        "answer": "c",
+        "explanation": "用用户查询验证旧版真正响应。",
+        "explanationEn": "Use the user query to verify that the old release really responds."
+      },
+      {
+        "id": "q4-refuse",
+        "slideId": "rows",
+        "question": "/status returns 200 with release v1.1.0. What do you do?",
+        "questionZh": "/status 返回 200，版本是 v1.1.0，怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Close the ticket",
+            "labelZh": "关单"
+          },
+          {
+            "id": "b",
+            "label": "Promote to 100%",
+            "labelZh": "放到 100%"
+          },
+          {
+            "id": "c",
+            "label": "Ignore the version",
+            "labelZh": "忽略版本"
+          },
+          {
+            "id": "d",
+            "label": "Do not close; check weights, cache, and query target",
+            "labelZh": "不关单，检查权重、缓存和查询目标"
+          }
+        ],
+        "answer": "d",
+        "explanation": "HTTP 成功但版本错误，不关单。检查权重、缓存和查询目标。",
+        "explanationEn": "HTTP succeeded but the release is wrong: do not close; check weights, cache, and the query target."
+      },
+      {
+        "id": "q5-two",
+        "slideId": "verify",
+        "question": "How are rollback and recovery recorded?",
+        "questionZh": "回滚和恢复怎么记录？",
+        "options": [
+          {
+            "id": "a",
+            "label": "As two separate events",
+            "labelZh": "分开写两条事件"
+          },
+          {
+            "id": "b",
+            "label": "As one event",
+            "labelZh": "写成一条"
+          },
+          {
+            "id": "c",
+            "label": "Only rollback is recorded",
+            "labelZh": "只记回滚"
+          },
+          {
+            "id": "d",
+            "label": "Only recovery is recorded",
+            "labelZh": "只记恢复"
+          }
+        ],
+        "answer": "a",
+        "explanation": "覆盖失败观测是常见错误；回滚和恢复另写两条事件。",
+        "explanationEn": "Overwriting the failure is a common mistake; record rollback and recovery as two events."
+      }
+    ],
+    "next": "Day 23 · 用证据写故障复盘"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天回切到了一点零点零，可记录上写的是恢复待核对。今天就来核对。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份恢复回执：候选零，状态查询两百，响应版本一点零点零，失败窗口还留着。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "关单要三样同时成立",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "路由读回",
+          "text": "你看第一样：读回路由，一点零点零百分之百，候选零。"
+        },
+        {
+          "id": "idea-02",
+          "title": "业务读回",
+          "text": "第二样：点核对恢复，读状态查询，两百。第三样：响应版本是一点零点零。"
+        },
+        {
+          "id": "idea-03",
+          "title": "三样一起",
+          "text": "三样同时成立，才能关单。少一样都不行。"
+        },
+        {
+          "id": "idea-04",
+          "title": "失败窗留着",
+          "text": "看下面这一句：失败窗口和恢复事件分开留，不能让恢复把失败盖掉。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "恢复回执四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "故障窗",
+          "text": "你看今天的四格。故障窗：一点一点零，百分之十，八除以二十。留档，不能被恢复状态覆盖。"
+        },
+        {
+          "id": "rows-02",
+          "title": "路由读回",
+          "text": "路由读回：一点零点零百分之百，候选零，流量回来了，候选退出了。"
+        },
+        {
+          "id": "rows-03",
+          "title": "业务读回",
+          "text": "业务读回：状态查询两百，响应版本一点零点零，用用户的查询证明旧版真的在答。"
+        },
+        {
+          "id": "rows-04",
+          "title": "拒绝关单",
+          "text": "拒绝关单：要是读到两百，版本却还是一点一点零，就不关单，去查权重、缓存和查询目标。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。状态查询返回两百，响应版本却是一点一点零。能关单吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。两百说明有人在答，版本说明是谁在答。答话的还是候选，就不算恢复。"
+          },
+          "wrong:200": {
+            "text": "两百只证明请求成功了。版本还是一点一点零，说明流量可能没回去。再选一次。"
+          },
+          "wrong:route": {
+            "text": "路由表写着零，不代表请求真的到了旧版本。响应版本才是实际证据。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：关单需要哪三样？这次少了哪一样？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。两百但版本错，拒绝关单，去查权重、缓存和查询目标。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对拒绝关单",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对拒绝关单这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：成功但版本错，不关单，检查权重、缓存和查询目标。"
+        },
+        {
+          "id": "demo-04",
+          "title": "两百也会骗人",
+          "text": "两百看着很让人放心，可要是答话的还是那个出过错的版本，等于病人说我没事，体温计还没拿出来。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，选业务接口回归，先观察失败，再回滚到一点零点零。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "查看两版路由比例，点核对恢复，读出路径、状态码和版本，把恢复事件和失败观测一起留在交接记录里。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这张回执能证明，用户现在真的在用旧版本。"
+          },
+          "wrong:actual": {
+            "text": "回执里补上业务读回：状态查询两百，响应版本一点零点零。"
+          },
+          "wrong:trace": {
+            "text": "补上候选零的读回，再把触发回滚的失败窗口链接进来。"
+          },
+          "wrong:version": {
+            "text": "把目标版本写进验证条件：响应版本必须是一点零点零。"
+          },
+          "wrong:twoevents": {
+            "text": "回滚和恢复拆成两条事件，失败观测原样留着，不要改写。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的恢复回执四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，只查候选是零。还要补上状态查询的实际响应。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，响应正确但不核对版本。把目标一点零点零写进验证条件。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，覆盖了失败观测。回滚和恢复，分开写两条事件。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：关单要同时满足候选零、业务两百、稳定版一点零点零。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：关单要候选零、两百、一点零点零三样一起，版本不对就不关，失败窗和恢复事件分开留。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设读到两百但版本还是一点一点零，写出拒绝关单的理由和下一项排查。明天，我们用证据写一份故障复盘。"
+        }
+      ]
+    }
+  ]
+}

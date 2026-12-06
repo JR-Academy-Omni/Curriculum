@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-claude-code-at-work-d25-classroom",
+  "course": "30 天入门 Claude Code",
+  "lesson": "Day 25 · 加一份自动记录：每次改了哪个文件",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 25,
+    "lessonId": "cw-hook-log",
+    "note": "讲课稿依据 30 天入门 Claude Code Day 25 课文（jr-ai-learning claude-code-at-work）；练习材料、要求、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "改完文件后自动记一行，比靠它自己汇报可靠",
+      "只记时间、动作、文件路径，不记文件内容",
+      "改完之后的记录只能事后查，挡不住已经发生的事"
+    ],
+    "quiz": [
+      {
+        "id": "q1-after-cannot-block",
+        "slideId": "idea",
+        "question": "Why can a hook that runs after the edit not block it?",
+        "questionZh": "改完之后运行的钩子，为什么拦不住这次改动？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It has no permission to read",
+            "labelZh": "它没有读取权限"
+          },
+          {
+            "id": "b",
+            "label": "It is too slow",
+            "labelZh": "它太慢"
+          },
+          {
+            "id": "c",
+            "label": "It only works on data",
+            "labelZh": "它只管 data 文件夹"
+          },
+          {
+            "id": "d",
+            "label": "The edit has already happened; it can only record it",
+            "labelZh": "改动已经发生了，它只能记录"
+          }
+        ],
+        "answer": "d",
+        "explanation": "改完之后才运行，事情已经发生，只能记下来事后查。想挡住，要用改之前的拦截。",
+        "explanationEn": "It runs after the edit, so the change has already happened; it can only be recorded and checked later. To stop it, use a check before the edit."
+      },
+      {
+        "id": "q2-three-fields",
+        "slideId": "demo",
+        "question": "Which three fields does each log line hold?",
+        "questionZh": "日志每一行记哪三栏？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Time, action, file path",
+            "labelZh": "时间、动作、文件路径"
+          },
+          {
+            "id": "b",
+            "label": "Time, user name, content",
+            "labelZh": "时间、用户姓名、内容"
+          },
+          {
+            "id": "c",
+            "label": "File path, old text, new text",
+            "labelZh": "文件路径、原文、新文"
+          },
+          {
+            "id": "d",
+            "label": "Date, rating, comment",
+            "labelZh": "日期、评分、留言"
+          }
+        ],
+        "answer": "a",
+        "explanation": "每行三栏：时间、动作（修改/新建）、文件路径。不记内容，不记姓名。",
+        "explanationEn": "Three fields: time, action (edit or create) and file path. No content and no names."
+      },
+      {
+        "id": "q3-why-no-content",
+        "slideId": "idea",
+        "question": "Why is file content kept out of the log?",
+        "questionZh": "为什么日志里不记文件内容？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It makes the log too short",
+            "labelZh": "那样日志太短"
+          },
+          {
+            "id": "b",
+            "label": "The log may be seen by others or passed on by mistake",
+            "labelZh": "日志也会被别人看到，也可能被误传"
+          },
+          {
+            "id": "c",
+            "label": "Claude cannot read content",
+            "labelZh": "Claude 读不到内容"
+          },
+          {
+            "id": "d",
+            "label": "Content is always wrong",
+            "labelZh": "内容总是错的"
+          }
+        ],
+        "answer": "b",
+        "explanation": "日志也会被别人看到，也可能被误传。只记时间和文件名，就不会把内容带出去。",
+        "explanationEn": "The log can be seen by others or passed on by mistake. Keeping only time and file name means no content leaks through it."
+      },
+      {
+        "id": "q4-line-count",
+        "slideId": "verify",
+        "question": "Claude edited 2 files. How many new lines should the log have?",
+        "questionZh": "Claude 改了 2 个文件，日志应该新增几行？",
+        "options": [
+          {
+            "id": "a",
+            "label": "1",
+            "labelZh": "1 行"
+          },
+          {
+            "id": "b",
+            "label": "4",
+            "labelZh": "4 行"
+          },
+          {
+            "id": "c",
+            "label": "2",
+            "labelZh": "2 行"
+          },
+          {
+            "id": "d",
+            "label": "It depends on the file size",
+            "labelZh": "看文件大小"
+          }
+        ],
+        "answer": "c",
+        "explanation": "一次改动一行。改了 2 个文件，就新增 2 行；对不上就去查漏记或多记。",
+        "explanationEn": "One line per change. Two edited files means two new lines; if not, look for a missed or extra entry."
+      },
+      {
+        "id": "q5-no-config",
+        "slideId": "steps",
+        "question": "The hook cannot be placed in the config. How do you still keep a log?",
+        "questionZh": "钩子放不进配置，怎么照样留下记录？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask Claude to reply with one line after each edit and copy it into the log",
+            "labelZh": "让 Claude 每改完回复一行，自己抄进日志"
+          },
+          {
+            "id": "b",
+            "label": "Give up on the log",
+            "labelZh": "不记了"
+          },
+          {
+            "id": "c",
+            "label": "Ask it to paste the whole file each time",
+            "labelZh": "让它每次贴出整个文件"
+          },
+          {
+            "id": "d",
+            "label": "Write down what you remember at the end of the week",
+            "labelZh": "周末凭记忆补写"
+          }
+        ],
+        "answer": "a",
+        "explanation": "放不进配置，就用对话里的自查加手写记录：它每改完回一行，你抄进日志，同样检查行数和内容。",
+        "explanationEn": "Without the config, use a self-check and a hand-kept log: it replies with one line per edit, you copy it in, and you check count and content the same way."
+      }
+    ],
+    "next": "Day 26 · 用你的工具完成一份真实文档"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "昨天你加了一道拦截",
+          "text": "昨天你加了一道拦截，改数据文件夹之前先被拦下。今天换个时间点：改完之后，自动记一行。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，下课时你会有一份记录规格。日志每次只记一行：时间、动作、文件路径，内容一个字都不记。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "改之前拦，改之后记",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "出了问题要查",
+          "text": "出了问题要查，你得知道 Claude 动过哪些文件。让系统在每次改完之后自动记一行，比靠它自己汇报可靠。"
+        },
+        {
+          "id": "idea-02",
+          "title": "你看左边",
+          "text": "你看左边，昨天那个钩子在改之前运行，它能把这一步挡住。"
+        },
+        {
+          "id": "idea-03",
+          "title": "右边",
+          "text": "右边，今天这个在改完之后运行。事情已经发生了，它只能记下来，挡不住。"
+        },
+        {
+          "id": "idea-04",
+          "title": "日志也会被别人看到",
+          "text": "日志也会被别人看到，还可能被转来转去。所以别把它写成日记，只记时间和文件名。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "五步写好自动记录",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "steps-01",
+          "title": "看这五步",
+          "text": "看这五步。第一步，写规格：什么时候记，记什么，不记什么。不记什么这一项最容易忘。"
+        },
+        {
+          "id": "steps-02",
+          "title": "第二步",
+          "text": "第二步，让 Claude 用大白话讲，改完之后的记录需要读到什么，为什么这时候不能再拦。"
+        },
+        {
+          "id": "steps-03",
+          "title": "第三步",
+          "text": "第三步，能放配置就放进去。放不进的，让它每改完一个文件回复一行，你自己抄进改动记录。"
+        },
+        {
+          "id": "steps-04",
+          "title": "第四步",
+          "text": "第四步，让它改两个文件，看日志是不是正好多了两行。"
+        },
+        {
+          "id": "steps-05",
+          "title": "第五步",
+          "text": "第五步，读一遍日志，确认里面没有任何文件内容。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考你一道",
+          "text": "考你一道。写记录规格时，下面哪一项不该记进日志？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-log-content",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。日志只记时间、动作、路径。文件里的话一句都不进日志，因为日志也会被别人看到。"
+          },
+          "wrong:time": {
+            "text": "时间要记，出了问题才知道是什么时候改的。不该记的，是文件里的内容。"
+          },
+          "other": {
+            "text": "路径要记，不然不知道改了哪个文件。不该记的，是文件里的内容。"
+          },
+          "revealed": {
+            "text": "答案是文件里改了的那句话，不记。日志只有三栏：时间、动作、路径。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：放不进配置，就让它回一行",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "看我怎么做",
+          "text": "看我怎么做。放不进配置，就让它每改完一个文件，回复一行时间、动作和文件路径。"
+        },
+        {
+          "id": "demo-02",
+          "title": "你看黄色这句",
+          "text": "你看黄色这句，不要写文件内容。它一高兴就想把改了什么也写进去，这句先堵上。"
+        },
+        {
+          "id": "demo-03",
+          "title": "右边是日志的样子",
+          "text": "右边是日志的样子。一次改动一行，三栏：几点几分，修改还是新建，哪个文件。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。先写好规格。在 CareerOS 的中间对话框里发右边第一段，让它每改完一个文件回一行。"
+        },
+        {
+          "id": "practice-02",
+          "title": "再发第二段改两个文件",
+          "text": "再发第二段改两个文件，把回的两行抄进改动记录，最后发第三段查日志。对照左边四条打勾。"
+        }
+      ],
+      "practice": {
+        "id": "change-log",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。以后翻改动记录，你就知道它动过哪些文件，而且日志本身不会泄露任何内容。"
+          },
+          "wrong:nocontent": {
+            "text": "日志里写进了文件内容。改规格：只记时间、动作、路径，然后重做一次测试。"
+          },
+          "wrong:count": {
+            "text": "改了几个文件，就该多几行。数一数，对不上就找原因：漏记了还是多记了，写进记录。"
+          },
+          "wrong:after": {
+            "text": "改完之后的记录只能事后查，挡不住已经发生的事。想挡，要用昨天那种改之前的拦截。"
+          },
+          "wrong:read": {
+            "text": "别只听它说没问题。你自己读一遍日志，每行只该有三栏。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。拿不准的，就点那条的“没做到”。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是写好的记录规格和测试结果，你对照看。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "数一数，读一读",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "最后",
+          "text": "最后，你看这里，做两件事：数一数，读一读。"
+        },
+        {
+          "id": "verify-02",
+          "title": "数一数",
+          "text": "数一数，改了两个文件，日志就该新增两行，不多也不少。"
+        },
+        {
+          "id": "verify-03",
+          "title": "读一读",
+          "text": "读一读，每行只有时间、动作、路径，没有一个字的内容。"
+        },
+        {
+          "id": "verify-04",
+          "title": "发现有内容",
+          "text": "发现有内容，就改规格，再测一次。"
+        },
+        {
+          "id": "verify-05",
+          "title": "一个月后再翻一遍日志",
+          "text": "一个月后再翻一遍日志，看看有没有出现你不认识的文件。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天三件事",
+          "text": "今天三件事：改完自动记一行，只记时间动作路径不记内容，记录只能事后查，挡不住。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前有五道小题",
+          "text": "下课前有五道小题。明天进入最后一章，用你自己做的工具，完成一份真实文档。"
+        }
+      ]
+    }
+  ]
+}

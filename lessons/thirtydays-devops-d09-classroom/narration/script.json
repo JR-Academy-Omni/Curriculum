@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d09-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 9 · 跑候选版冒烟检查",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 9,
+    "lessonId": "status-desk-smoke-test",
+    "note": "讲课稿依据 30 天入门 DevOps Day 9 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "冒烟在候选 0% 时跑：/readyz 200、/status 200，版本都是候选版",
+      "每条通过结论绑定路径、状态码和候选版本",
+      "冒烟只是一次直连；持续请求和尾部延迟要到 10% 后另行验证"
+    ],
+    "quiz": [
+      {
+        "id": "q1-when",
+        "slideId": "idea",
+        "question": "When does the smoke test run?",
+        "questionZh": "冒烟检查在什么时候跑？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Before routing, while the candidate is at 0%",
+            "labelZh": "切流之前，候选还是 0% 时"
+          },
+          {
+            "id": "b",
+            "label": "After 100% rollout",
+            "labelZh": "放量到 100% 以后"
+          },
+          {
+            "id": "c",
+            "label": "At 10% with user traffic",
+            "labelZh": "已经有 10% 用户流量时"
+          },
+          {
+            "id": "d",
+            "label": "After rollback",
+            "labelZh": "回滚以后"
+          }
+        ],
+        "answer": "a",
+        "explanation": "冒烟验证发生在切流前，稳定版继续服务。",
+        "explanationEn": "The smoke test runs before routing changes, while stable keeps serving."
+      },
+      {
+        "id": "q2-status",
+        "slideId": "rows",
+        "question": "What does the passing /status receipt show?",
+        "questionZh": "通过的 /status 回执显示什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "200 from v1.0.0",
+            "labelZh": "来自 v1.0.0 的 200"
+          },
+          {
+            "id": "b",
+            "label": "503 feed_unavailable",
+            "labelZh": "503 feed_unavailable"
+          },
+          {
+            "id": "c",
+            "label": "200 from the candidate build, with its expected feed",
+            "labelZh": "200，来自本次构建的候选版，feed 符合预期"
+          },
+          {
+            "id": "d",
+            "label": "404 not_found",
+            "labelZh": "404 not_found"
+          }
+        ],
+        "answer": "c",
+        "explanation": "通过业务冒烟：状态来源为 north，版本是本次构建。",
+        "explanationEn": "The business smoke passes: feed north, from the release you built."
+      },
+      {
+        "id": "q3-gap",
+        "slideId": "rows",
+        "question": "What does the smoke test not cover yet?",
+        "questionZh": "冒烟检查还没有覆盖什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whether /readyz responds",
+            "labelZh": "/readyz 能不能应答"
+          },
+          {
+            "id": "b",
+            "label": "Sustained requests and tail latency",
+            "labelZh": "持续请求和尾部延迟"
+          },
+          {
+            "id": "c",
+            "label": "The response release",
+            "labelZh": "响应版本"
+          },
+          {
+            "id": "d",
+            "label": "The status code",
+            "labelZh": "状态码"
+          }
+        ],
+        "answer": "b",
+        "explanation": "尚未覆盖持续请求和尾部延迟，10% 后另行验证。",
+        "explanationEn": "Sustained requests and tail latency are not covered yet; verify them after 10%."
+      },
+      {
+        "id": "q4-supplied",
+        "slideId": "verify",
+        "question": "You use the supplied candidate instead of your own build. What changes?",
+        "questionZh": "用预置候选代替自己构建的版本，要改什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing",
+            "labelZh": "什么都不用改"
+          },
+          {
+            "id": "b",
+            "label": "Skip the gate",
+            "labelZh": "跳过门禁"
+          },
+          {
+            "id": "c",
+            "label": "Route 10% first",
+            "labelZh": "先切 10%"
+          },
+          {
+            "id": "d",
+            "label": "Change the target to v1.1.0/current",
+            "labelZh": "把目标改成 v1.1.0/current"
+          }
+        ],
+        "answer": "d",
+        "explanation": "使用预置候选时将目标改为 v1.1.0/current。",
+        "explanationEn": "With the supplied candidate, change the target to v1.1.0/current."
+      },
+      {
+        "id": "q5-one",
+        "slideId": "verify",
+        "question": "One healthy endpoint passed. Is the smoke test done?",
+        "questionZh": "一个健康接口通过了，冒烟就算完成了吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes",
+            "labelZh": "是的"
+          },
+          {
+            "id": "b",
+            "label": "Yes, if it was /livez",
+            "labelZh": "是的，只要是 /livez"
+          },
+          {
+            "id": "c",
+            "label": "Yes, if traffic is at 10%",
+            "labelZh": "是的，只要流量在 10%"
+          },
+          {
+            "id": "d",
+            "label": "No; also confirm the /status users actually call",
+            "labelZh": "没有，还要确认用户实际调用的 /status"
+          }
+        ],
+        "answer": "d",
+        "explanation": "通过一个健康接口就算完成是常见错误；再确认用户实际调用的 /status。",
+        "explanationEn": "Stopping after one healthy endpoint is a common mistake. Also confirm the /status that users call."
+      }
+    ],
+    "next": "Day 10 · 把检查串成发布门禁"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你把运行包收拾干净了。今天把候选版跑起来，用几个关键请求快速看一眼。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份冒烟回执：两条门禁请求都是两百，版本是候选版，还写清楚它没覆盖什么。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "切流之前，先敲两下门",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "零流量时跑",
+          "text": "你看这条线。冒烟检查在流量还是零的时候跑，稳定版继续服务所有人。"
+        },
+        {
+          "id": "idea-02",
+          "title": "两条请求",
+          "text": "门禁直连候选版，先敲就绪检查，再敲状态查询。两条都要两百，版本是候选版。"
+        },
+        {
+          "id": "idea-03",
+          "title": "对照约定",
+          "text": "每条通过的结论，都要绑上路径、状态码和候选版，就像第二天那张接口表要求的那样。"
+        },
+        {
+          "id": "idea-04",
+          "title": "没覆盖的",
+          "text": "看下面这一句：冒烟只是一次直连，持续请求和慢请求都还没看到，要等切到百分之十以后另外验。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "冒烟回执四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "就绪",
+          "text": "你看今天的四格。资料用的是你构建的一点二点零。第一格，就绪检查两百，可以进下一项业务检查。"
+        },
+        {
+          "id": "rows-02",
+          "title": "业务",
+          "text": "第二格，状态查询两百，状态来源是 north，版本就是这次构建的。"
+        },
+        {
+          "id": "rows-03",
+          "title": "流量边界",
+          "text": "第三格，流量边界：冒烟发生在切流之前，稳定版百分之百，候选版零。"
+        },
+        {
+          "id": "rows-04",
+          "title": "覆盖缺口",
+          "text": "第四格，覆盖缺口：只有一次直连的状态查询，没有请求窗口。要是你用的是预置候选，目标换成一点一点零。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。门禁的两条请求都是两百。能不能说，候选版在真实流量下也没问题？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。冒烟只是一次直连。持续请求、慢请求，要等切到百分之十，在新窗口里另外看。"
+          },
+          "wrong:overclaim": {
+            "text": "冒烟过了，是个好开头，可它没见过真实的请求量。结论别写得比证据大。再选一次。"
+          },
+          "wrong:readyonly": {
+            "text": "就绪检查两百，只说明能接流量。用户真正调用的是状态查询，那一条也得两百、版本对。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：冒烟这一次，到底发了几个请求？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。冒烟只覆盖两条门禁请求，持续请求和尾部延迟要在百分之十以后另外验。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对覆盖缺口",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对覆盖缺口这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：还没覆盖持续请求和尾部延迟，百分之十以后另行验证。"
+        },
+        {
+          "id": "demo-04",
+          "title": "别过度解读",
+          "text": "冒烟过了，只说明它能开机、能答一句话，就像面试时自我介绍讲得好，还不知道干活怎么样。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，选正常候选版，在流量还是零的时候运行门禁。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "对照第二天的接口约定，标出每条门禁请求覆盖了什么，再另列还没覆盖的。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这份回执说清了它证明了什么，也说清了它没证明什么。"
+          },
+          "wrong:bind": {
+            "text": "每条通过的结论补上三样：哪个路径、什么状态码、是不是候选版。"
+          },
+          "wrong:separate": {
+            "text": "回执里把两件事分开写：冒烟覆盖了两条门禁请求；流量观测是以后的事。"
+          },
+          "wrong:zero": {
+            "text": "冒烟要在候选还是零的时候跑。先读一眼比例，确认稳定版百分之百。"
+          },
+          "wrong:status": {
+            "text": "别只看就绪检查。用户实际调用的状态查询，也要两百、状态来源对、版本对。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的冒烟回执四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，一个健康接口通过就算完成。还要确认用户实际调用的状态查询。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，冒烟的时候已经有百分之十的用户流量。门禁之前，候选要保持零。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，说冒烟覆盖了流量回归。要注明只是一次直连，再安排实际的窗口观测。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：门禁跑完，展开回执，就能直接读出状态来源和版本。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：冒烟在零流量时跑，每条结论绑路径、状态码和版本，写清楚还没覆盖什么。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，给预约读取接口写一条正常请求，一条缺少必填参数的检查。明天，我们把这些检查串成发布门禁。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d23-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 23 · 用证据写故障复盘",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 23,
+    "lessonId": "status-desk-incident-review",
+    "note": "讲课稿依据 30 天入门 DevOps Day 23 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "复盘三段时间线：发现（event 03）→ 止损（回切）→ 恢复（独立核对）",
+      "影响写 8/20 候选与 8/200 合并，只限本观测窗，不外推",
+      "防复发写清角色、≥ 20 次业务请求覆盖和必须失败的条件；根因待验证"
+    ],
+    "quiz": [
+      {
+        "id": "q1-timeline",
+        "slideId": "idea",
+        "question": "Which three parts does the timeline have?",
+        "questionZh": "时间线分哪三段？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Blame, apology, promise",
+            "labelZh": "追责、道歉、承诺"
+          },
+          {
+            "id": "b",
+            "label": "Plan, build, deploy",
+            "labelZh": "计划、构建、部署"
+          },
+          {
+            "id": "c",
+            "label": "Detection, containment, recovery",
+            "labelZh": "发现、止损、恢复"
+          },
+          {
+            "id": "d",
+            "label": "Cause, fix, close",
+            "labelZh": "原因、修复、关单"
+          }
+        ],
+        "answer": "c",
+        "explanation": "按发布记录写发现、止损和恢复三段时间线。",
+        "explanationEn": "Write a three-part timeline from the release record: detection, containment, and recovery."
+      },
+      {
+        "id": "q2-impact",
+        "slideId": "rows",
+        "question": "How do you state the impact?",
+        "questionZh": "影响怎么写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "4% of all users long term",
+            "labelZh": "全站长期 4% 用户"
+          },
+          {
+            "id": "b",
+            "label": "8 errors",
+            "labelZh": "8 个错误"
+          },
+          {
+            "id": "c",
+            "label": "40% of production",
+            "labelZh": "生产 40%"
+          },
+          {
+            "id": "d",
+            "label": "8/200 in the window, 8/20 for the candidate, not extrapolated",
+            "labelZh": "本窗 8/200，候选 8/20，不外推"
+          }
+        ],
+        "answer": "d",
+        "explanation": "观测窗整体失败 8/200，候选失败 8/20，不能外推为全站长期比例。",
+        "explanationEn": "The window failed 8/200 overall and the candidate 8/20; do not extrapolate to a site-wide long-term rate."
+      },
+      {
+        "id": "q3-gap",
+        "slideId": "rows",
+        "question": "What did the single smoke probe miss?",
+        "questionZh": "单次冒烟漏掉了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The release number",
+            "labelZh": "版本号"
+          },
+          {
+            "id": "b",
+            "label": "Intermittent errors",
+            "labelZh": "间歇性错误"
+          },
+          {
+            "id": "c",
+            "label": "Missing configuration",
+            "labelZh": "缺少配置"
+          },
+          {
+            "id": "d",
+            "label": "The /readyz endpoint",
+            "labelZh": "/readyz 接口"
+          }
+        ],
+        "answer": "b",
+        "explanation": "一次冒烟探测漏掉了间歇性错误，下次发布前新增至少 20 次业务请求的回归检查。",
+        "explanationEn": "One smoke probe missed intermittent errors; add a regression check of at least 20 business requests before the next release."
+      },
+      {
+        "id": "q4-cause",
+        "slideId": "verify",
+        "question": "You suspect a cause but have no independent evidence. What do you write?",
+        "questionZh": "怀疑某个原因，但没有独立证据，写什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Mark it as unverified and list the evidence still to collect",
+            "labelZh": "标待验证，并列出还要收集的证据"
+          },
+          {
+            "id": "b",
+            "label": "Write it as the confirmed root cause",
+            "labelZh": "写成已确认根因"
+          },
+          {
+            "id": "c",
+            "label": "Leave the cause out entirely",
+            "labelZh": "完全不提"
+          },
+          {
+            "id": "d",
+            "label": "Blame the operator",
+            "labelZh": "归咎发布人"
+          }
+        ],
+        "answer": "a",
+        "explanation": "将怀疑写成确认根因是常见错误；写待验证并保留需收集的来源证据。",
+        "explanationEn": "Writing a suspicion as the confirmed root cause is a common mistake; mark it unverified and keep the evidence still to collect."
+      },
+      {
+        "id": "q5-action",
+        "slideId": "verify",
+        "question": "What makes the prevention item actionable?",
+        "questionZh": "怎样的改进项才能执行？",
+        "options": [
+          {
+            "id": "a",
+            "label": "“Add more monitoring”",
+            "labelZh": "“加强监控”"
+          },
+          {
+            "id": "b",
+            "label": "An owner role, the check's coverage, and an observable failure condition",
+            "labelZh": "负责角色、检查覆盖和可观察的失败条件"
+          },
+          {
+            "id": "c",
+            "label": "“Be more careful”",
+            "labelZh": "“下次小心”"
+          },
+          {
+            "id": "d",
+            "label": "“Fix the root cause”",
+            "labelZh": "“修好根因”"
+          }
+        ],
+        "answer": "b",
+        "explanation": "改进项只说增加监控是常见错误；指定责任角色、检查覆盖和可观察失败条件。",
+        "explanationEn": "Saying only “add monitoring” is a common mistake; name the owner role, coverage, and an observable failure condition."
+      }
+    ],
+    "next": "Day 24 · 给数据变更留回退窗口"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你核对了恢复，事情算是收住了。今天写复盘，让下一次门禁能挡住这次漏掉的东西。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一页复盘：发生了什么，怎么止损，怎么恢复，下次怎么防。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "三段时间线，一项改进",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "三段时间线",
+          "text": "你看这条时间线，分三段：发现、止损、恢复。每一段都引用发布记录里的事件。"
+        },
+        {
+          "id": "idea-02",
+          "title": "影响带分母",
+          "text": "影响要带分母，而且只说这个观测窗口里的事，不往外推。"
+        },
+        {
+          "id": "idea-03",
+          "title": "一项改进",
+          "text": "然后写一项改进：谁来做，覆盖多少请求，什么情况下必须失败。"
+        },
+        {
+          "id": "idea-04",
+          "title": "根因待验证",
+          "text": "看下面这一句：根因还没有独立证据，就写等待核实，不写成结论。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "复盘四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "发现",
+          "text": "你看今天的四格。发现：直连门禁通过以后，第一个流量窗口里识别出八次失败。"
+        },
+        {
+          "id": "rows-02",
+          "title": "影响",
+          "text": "影响：整个观测窗八除以两百，候选八除以二十，不能外推成全站长期的比例。"
+        },
+        {
+          "id": "rows-03",
+          "title": "止损与恢复",
+          "text": "止损与恢复：回切旧版，候选零，状态查询两百，一点零点零，做完了独立的业务核对。"
+        },
+        {
+          "id": "rows-04",
+          "title": "防复发",
+          "text": "防复发：一次冒烟没抓住间歇性的错误。下次发布前，发布人加一个至少二十次业务请求的回归检查，故障条件必须让它失败。根因另行核实。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。复盘里写这次故障的影响，下面哪一种写法对？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。两个分母都写，只说这个观测窗口。资料里没有生产影响，就不往外推。"
+          },
+          "wrong:extrapolate": {
+            "text": "这只是一个两百次的观测窗，推成全站长期比例就超出证据了。再选一次。"
+          },
+          "wrong:nodenom": {
+            "text": "只说八个错误，读的人不知道是八个里的八个，还是一万个里的八个。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：这个窗口一共多少请求，候选又是多少？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是候选八除以二十，合并八除以两百，只限这个观测窗口。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对防复发",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对防复发这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：加至少二十次业务请求的回归检查，故障条件必须触发失败，根因另行核实。"
+        },
+        {
+          "id": "demo-04",
+          "title": "加强监控四个字",
+          "text": "改进项只写加强监控，跟新年愿望写好好学习差不多。写清楚谁做、查多少次、什么情况下要报失败。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开业务接口回归那次发布记录，按发现、止损、恢复写三段时间线。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "影响只限这个观测窗口，留下实际分母；再写一项预防措施、一个验证方式、一个待核实的根因问题。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。下次门禁，就能挡住这次漏掉的间歇性错误。"
+          },
+          "wrong:fact": {
+            "text": "把观察到的响应和对原因的判断分开：响应写数字，原因写待验证。"
+          },
+          "wrong:prevent": {
+            "text": "预防措施要能挡住这次漏掉的错：至少二十次业务请求，故障条件下必须失败。"
+          },
+          "wrong:timeline": {
+            "text": "时间线按事件顺序分三段：发现是零三，止损是回切，恢复是独立核对。"
+          },
+          "wrong:denominator": {
+            "text": "影响那一格补上分母：候选八除以二十，合并八除以两百，只限本窗。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的复盘四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，把怀疑写成确认的根因。写待验证，留下还要收集哪些来源证据。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，只报八个错误，没有分母。分开写候选八除以二十，合并八除以两百。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，改进项只说增加监控。要指定负责角色、检查覆盖，和能观察到的失败条件。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：复盘按事件顺序陈述事实。资料里没有生产影响、没有时间戳，也没有独立的根因证据。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：时间线按事件顺序写，影响带分母只说本窗，改进项写谁做、查多少、何时失败。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，换成慢请求，写一个能抓住尾部延迟的回归检查和它的验收条件。明天，我们给数据变更留出回退窗口。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-data-analysis-d15-classroom",
+  "course": "30 天入门数据分析",
+  "lesson": "Day 15 · 客单价与复购率口径页",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Owner 2026-12-05 chose 刘飞 2.0 for the 30 days classroom series"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 15,
+    "lessonId": "ads-repeat-rate",
+    "note": "讲课稿依据 30 天入门数据分析 Day 15 课文（jr-ai-learning ai-data-analysis-sprint）；练习数据、查询、检查项与参考成品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "复购率按顾客算：先数每人几张已完成订单，再用 CASE WHEN 数出 2 张及以上的人",
+      "换个口径（退款也算买过），各渠道的顾客数和比例都会变，口径页写明你选哪个、为什么",
+      "每个比例旁边写顾客数；referral 只有 6 位顾客，一个人就能让比例明显移动"
+    ],
+    "quiz": [
+      {
+        "id": "q1-case",
+        "slideId": "idea",
+        "question": "What does CASE WHEN do here?",
+        "questionZh": "CASE WHEN 在这里做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Deletes customers",
+            "labelZh": "删除顾客"
+          },
+          {
+            "id": "b",
+            "label": "Sorts the rows",
+            "labelZh": "排序"
+          },
+          {
+            "id": "c",
+            "label": "Labels each customer 1 or 0 so you can add up repeat customers",
+            "labelZh": "给每位顾客贴 1 或 0，加起来就是复购人数"
+          },
+          {
+            "id": "d",
+            "label": "Joins two tables",
+            "labelZh": "连接两张表"
+          }
+        ],
+        "answer": "c",
+        "explanation": "按条件给每一行贴标签，订单数大于等于 2 就记 1，加起来就数出了复购顾客。",
+        "explanationEn": "It labels each row by a condition, 1 for two or more orders, so the sum counts repeat customers."
+      },
+      {
+        "id": "q2-denom",
+        "slideId": "idea",
+        "question": "What is the denominator of the repeat rate?",
+        "questionZh": "复购率的分母是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Number of orders",
+            "labelZh": "订单数"
+          },
+          {
+            "id": "b",
+            "label": "Customers with at least one completed order",
+            "labelZh": "至少有 1 张已完成订单的顾客数"
+          },
+          {
+            "id": "c",
+            "label": "All customers in the table",
+            "labelZh": "顾客表里的所有人"
+          },
+          {
+            "id": "d",
+            "label": "Number of channels",
+            "labelZh": "渠道数"
+          }
+        ],
+        "answer": "b",
+        "explanation": "按顾客算，同一位顾客只数一次，分母不是订单数。",
+        "explanationEn": "It is per customer, counted once each, not per order."
+      },
+      {
+        "id": "q3-email",
+        "slideId": "blanks",
+        "question": "Counting refunded orders as purchases, what happens to email?",
+        "questionZh": "把退款订单也算“买过”，email 渠道怎样变？",
+        "options": [
+          {
+            "id": "a",
+            "label": "90% becomes 100%",
+            "labelZh": "90% 变成 100%"
+          },
+          {
+            "id": "b",
+            "label": "It stays at 90%",
+            "labelZh": "还是 90%"
+          },
+          {
+            "id": "c",
+            "label": "It drops to 57.1%",
+            "labelZh": "降到 57.1%"
+          },
+          {
+            "id": "d",
+            "label": "It disappears",
+            "labelZh": "不见了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "口径二里 email 从 90% 变成 100%；organic_search 从 81.8% 降到 75%。",
+        "explanationEn": "Under the second rule email goes from 90% to 100%; organic_search falls from 81.8% to 75%."
+      },
+      {
+        "id": "q4-small",
+        "slideId": "verify",
+        "question": "Why add the customer count next to each rate?",
+        "questionZh": "为什么每个比例旁边要写顾客数？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It looks fuller",
+            "labelZh": "看着更满"
+          },
+          {
+            "id": "b",
+            "label": "The boss likes numbers",
+            "labelZh": "老板喜欢数字"
+          },
+          {
+            "id": "c",
+            "label": "It is required by SQL",
+            "labelZh": "SQL 要求"
+          },
+          {
+            "id": "d",
+            "label": "With few customers, one person can move the rate a lot",
+            "labelZh": "顾客少时，一个人就能让比例明显移动"
+          }
+        ],
+        "answer": "d",
+        "explanation": "referral 只有 6 位顾客，换一位顾客比例就会明显变化。",
+        "explanationEn": "Referral has only 6 customers, so one person changes the rate noticeably."
+      },
+      {
+        "id": "q5-choice",
+        "slideId": "demo",
+        "question": "Which rule does the definition page choose, and why?",
+        "questionZh": "口径页选了哪个口径，理由是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rule two, because the numbers are higher",
+            "labelZh": "口径二，因为数字更高"
+          },
+          {
+            "id": "b",
+            "label": "Rule one, because a refunded order is not a real completed purchase",
+            "labelZh": "口径一，因为退款订单不是真正完成的购买"
+          },
+          {
+            "id": "c",
+            "label": "Neither",
+            "labelZh": "都不选"
+          },
+          {
+            "id": "d",
+            "label": "Whichever AI suggests",
+            "labelZh": "AI 建议哪个就哪个"
+          }
+        ],
+        "answer": "b",
+        "explanation": "理由要和业务有关：退款订单不算真正的购买。",
+        "explanationEn": "The reason must be about the business: a refunded order is not a real purchase."
+      }
+    ],
+    "next": "Day 16 · 品类毛利对比"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "前两天在对账。今天回到 Day 11 那张定义表，挑最容易出事的一个：复购率。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成品",
+          "text": "你看右边，下课时你会有每个渠道的复购率，还有一页口径说明，里面有一个换口径就让数字变化的例子。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "按顾客算，用 CASE WHEN 数人",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "按顾客",
+          "text": "复购率按顾客算。同一位顾客只数一次，分母是顾客数，不是订单数。"
+        },
+        {
+          "id": "idea-02",
+          "title": "CASE WHEN",
+          "text": "你看左边这个新词，CASE WHEN，就是给每一行按条件贴标签。订单数大于等于二，记一，否则记零。"
+        },
+        {
+          "id": "idea-03",
+          "title": "加起来",
+          "text": "把这些一加起来，就数出了有多少位复购顾客。"
+        }
+      ]
+    },
+    {
+      "id": "blanks",
+      "title": "补空，再换个口径",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "blanks-01",
+          "title": "两个空",
+          "text": "你看右边起始文件。第一个空填二，第二个空填复购顾客数的那个 SUM。"
+        },
+        {
+          "id": "blanks-02",
+          "title": "换口径",
+          "text": "跑完以后，只改 WHERE，把已退款的也算作买过，再跑一次。"
+        },
+        {
+          "id": "blanks-03",
+          "title": "比一比",
+          "text": "你会发现，数字自己会搬家。email 从 90 涨到 100，organic search 从 81.8 掉到 75。什么都没发生，只是你换了一把尺子。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。复购率的分母，应该数什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-class",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。下过至少一张已完成订单的顾客，每人只数一次。"
+          },
+          "wrong:orders": {
+            "text": "分母用订单数，一个老顾客下了五张就被数五次。复购率按顾客算。再选一次。"
+          },
+          "wrong:all": {
+            "text": "顾客表里有人一张已完成订单都没有，他们还没买过，谈不上复购。再选一次。"
+          },
+          "other": {
+            "text": "再想想：复购率问的是“买过的人里，有多少回来了”。再选一次。"
+          },
+          "revealed": {
+            "text": "答案是至少有一张已完成订单的顾客数。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：两个口径并排",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "看我做。补好空，请 AI 用两个口径各跑一次，并排贴回来。"
+        },
+        {
+          "id": "demo-02",
+          "title": "关键",
+          "text": "看黄色这句：把 WHERE 改成已完成或已退款，再跑一次。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边两张表。上面是口径一，referral 100，email 90。下面是口径二，顾客数和比例都变了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你",
+          "text": "轮到你了。先用自己的话写定义，再补空、跑两次，把右边这段发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "对照四条",
+          "text": "最后写口径页：定义、两组数字、你选哪个和理由。对照左边四条，哪条没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。下次有人说复购率变了，你先问一句：口径变了吗？"
+          },
+          "wrong:per-customer": {
+            "text": "复购率要按顾客去重：先算每人有几张已完成订单，再汇总。分母别用订单数。"
+          },
+          "wrong:define": {
+            "text": "口径页第一句就写定义：下过至少一张已完成订单的顾客里，有两张及以上已完成订单的比例。"
+          },
+          "wrong:compare": {
+            "text": "只改 WHERE 里的状态条件再跑一次，把两组数字并排放，再写你选哪个、理由和业务有关。"
+          },
+          "wrong:sample": {
+            "text": "每个比例旁边写顾客数。referral 只有 6 位，换一位顾客，比例就会明显变化。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是两个口径的结果，你对照看哪些渠道变了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：选一个口径，写清理由",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "选择",
+          "text": "我选口径一，理由是退款订单不是真正完成的购买。"
+        },
+        {
+          "id": "verify-02",
+          "title": "样本",
+          "text": "你看每个比例旁边的顾客数。referral 只有 6 位，paid social 只有 7 位。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提醒",
+          "text": "几位顾客的比例，一个人的变化就会让它明显移动。口径页最后写上这句提醒。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：复购率按顾客算，CASE WHEN 数人；换口径数字会变；比例旁边写顾客数。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，把复购改成九十天内第二次下单，说说数字会怎么变。明天，我们看品类毛利，看哪个品类真的赚钱。"
+        }
+      ]
+    }
+  ]
+}

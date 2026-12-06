@@ -1,0 +1,282 @@
+{
+  "hero": "输出结构化日志",
+  "lead": "每个请求输出一行 JSON 日志，包含编号、方法、路径、状态码和耗时，并且不泄露请求内容。",
+  "outcome": {
+    "strong": "日志中间件和测试，加上 `notes/day23-log-sample.jsonl`：真实运行得到的日志，每行都是合法 JSON",
+    "visual": {
+      "kind": "terminal",
+      "title": "notes/day23-log-sample.jsonl",
+      "lines": [
+        "{\"requestId\":\"70ff1c29-…\",\"method\":\"GET\",\"path\":\"/health/ready\",\"status\":200,\"durationMs\":1.97}",
+        "{\"requestId\":\"06a23836-…\",\"method\":\"GET\",\"path\":\"/users/u1/todos\",\"status\":200,\"durationMs\":1.03}",
+        "{\"requestId\":\"610bc238-…\",\"method\":\"GET\",\"path\":\"/users/u99\",\"status\":500,\"durationMs\":2.96}"
+      ],
+      "marks": [
+        3
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "五个字段，每个都有理由",
+    "points": [
+      {
+        "head": "一行一个请求",
+        "text": "一行 JSON，机器才能搜索、统计和告警"
+      },
+      {
+        "head": "requestId 对上昨天",
+        "text": "和响应头里的 X-Request-Id 是同一个"
+      },
+      {
+        "head": "耗时",
+        "text": "process.hrtime.bigint() 在开始和结束各取一次"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "字段",
+        "来自哪里",
+        "为什么要记"
+      ],
+      "rows": [
+        [
+          "requestId",
+          "res.locals.requestId",
+          "和响应头里的编号对上"
+        ],
+        [
+          "method",
+          "req.method",
+          "区分读和写"
+        ],
+        [
+          "path",
+          "进入中间件时的 req.path",
+          "知道是哪个接口"
+        ],
+        [
+          "status",
+          "res.statusCode，响应结束时读",
+          "知道结果"
+        ],
+        [
+          "durationMs",
+          "进入到响应结束的时间",
+          "发现变慢"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "notes/day23-logging.md"
+    },
+    "flip": true
+  },
+  "detail": {
+    "eyebrow": "讲解 · 故意不记",
+    "title": "日志里写什么，本身是安全决定",
+    "points": [
+      {
+        "head": "请求体",
+        "text": "待办的标题里可能有用户写的私人内容"
+      },
+      {
+        "head": "查询字符串",
+        "text": "以后可能带令牌或个人信息，所以只记路径"
+      },
+      {
+        "head": "请求头",
+        "text": "可能带登录凭证"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "没记的东西",
+        "为什么"
+      ],
+      "rows": [
+        [
+          "请求体（待办的标题）",
+          "可能有私人内容"
+        ],
+        [
+          "查询字符串",
+          "可能带令牌或个人信息"
+        ],
+        [
+          "请求头",
+          "可能带登录凭证"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "check": {
+    "question": [
+      "日志里的 path 变成了 /u1/todos，少了 /users。为什么？",
+      "The logged path is /u1/todos without /users. Why?"
+    ],
+    "options": [
+      {
+        "label": [
+          "响应结束时才读 req.path，Express 已经把路由前缀剥掉了",
+          "req.path is read at the end, after Express stripped the route prefix"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "JSON.stringify 会删掉斜杠",
+          "JSON.stringify drops slashes"
+        ],
+        "outcome": "wrong:json"
+      },
+      {
+        "label": [
+          "客户端发错了路径",
+          "The client sent the wrong path"
+        ],
+        "outcome": "wrong:client"
+      }
+    ],
+    "rightNote": "进入中间件时就把 req.path 存下来",
+    "retryNote": "想一想：你是在什么时候读的 req.path？",
+    "visual": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "label": "进入日志中间件",
+          "sub": "req.path = /users/u1/todos：在这里存下来",
+          "tone": "mint"
+        },
+        {
+          "label": "进入 usersRouter",
+          "sub": "前缀 /users 被剥掉",
+          "tone": "sky"
+        },
+        {
+          "label": "响应结束（finish）",
+          "sub": "再读 req.path 只剩 /u1/todos",
+          "tone": "coral"
+        }
+      ]
+    }
+  },
+  "demo": {
+    "title": "先让 AI 写测试：恰好一行，不泄露",
+    "ask": "请为 Express 应用写一个请求日志中间件的测试：createApp(store, { log }) 里的 log 是一个接收字符串的函数。要检查：每个请求恰好写一行 JSON，包含 requestId、method、path、status、durationMs；整行里没有请求体内容和查询字符串。只写测试。",
+    "marks": [
+      "每个请求恰好写一行 JSON",
+      "整行里没有请求体内容和查询字符串"
+    ],
+    "resultLabel": "真实运行得到的日志",
+    "result": {
+      "kind": "terminal",
+      "title": "notes/day23-log-sample.jsonl",
+      "lines": [
+        "{\"requestId\":\"70ff1c29-…\",\"method\":\"GET\",\"path\":\"/health/ready\",\"status\":200,\"durationMs\":1.97}",
+        "{\"requestId\":\"06a23836-…\",\"method\":\"GET\",\"path\":\"/users/u1/todos\",\"status\":200,\"durationMs\":1.03}",
+        "{\"requestId\":\"610bc238-…\",\"method\":\"GET\",\"path\":\"/users/u99\",\"status\":500,\"durationMs\":2.96}"
+      ],
+      "marks": [
+        3
+      ]
+    },
+    "note": "最后一行是 Day 4 记下的 500；它的错误栈夹在两行 JSON 之间，栈里没有编号。"
+  },
+  "practice": {
+    "how": "发 ① 给 AI 先写测试，看它失败。实现中间件：finish 时写一行，进入时先存 req.path。server.ts 写到 console.log，启动服务请求 5 次（含 404 和 400），把 { 开头的行存进样例，用 node -e 检查每行能解析，填字段表，提交。",
+    "checks": [
+      {
+        "id": "json",
+        "text": "日志样例的每一行都能被 JSON 解析，字段齐全"
+      },
+      {
+        "id": "no-leak",
+        "text": "测试证明日志里没有请求体内容，也没有查询字符串"
+      },
+      {
+        "id": "path",
+        "text": "日志里的 path 是 /users/u1/todos，不是 /u1/todos"
+      },
+      {
+        "id": "sample",
+        "text": "样例只放 JSON 行，里面有 200、400 和 404"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 先发这段，只写测试",
+        "text": "请为 Express 应用写一个请求日志中间件的测试：createApp(store, { log }) 里的 log 是一个接收字符串的函数。要检查：每个请求恰好写一行 JSON，包含 requestId、method、path、status、durationMs；整行里没有请求体内容和查询字符串。只写测试。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "字段",
+        "来自哪里",
+        "为什么要记"
+      ],
+      "rows": [
+        [
+          "requestId",
+          "res.locals.requestId",
+          "和响应头里的编号对上"
+        ],
+        [
+          "method",
+          "req.method",
+          "区分读和写"
+        ],
+        [
+          "path",
+          "进入中间件时的 req.path",
+          "知道是哪个接口"
+        ],
+        [
+          "status",
+          "res.statusCode，响应结束时读",
+          "知道结果"
+        ],
+        [
+          "durationMs",
+          "进入到响应结束的时间",
+          "发现变慢"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "notes/day23-logging.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "一条命令检查每一行",
+    "visual": {
+      "kind": "terminal",
+      "title": "没有输出、没有报错：每一行都是合法 JSON",
+      "lines": [
+        "$ node -e \"require('fs').readFileSync('notes/day23-log-sample.jsonl','utf8').trim().split('\\n').forEach(l => JSON.parse(l))\"",
+        "$"
+      ],
+      "marks": []
+    },
+    "fixes": [
+      {
+        "head": "混进了启动提示或错误栈",
+        "text": "样例只保留以 { 开头的行"
+      },
+      {
+        "head": "Windows 引号出问题",
+        "text": "让 AI 把检查命令换成适合你的终端的写法"
+      }
+    ],
+    "save": "`git add src tests notes/day23-log-sample.jsonl notes/day23-logging.md`，再 `git commit -m \"Day 23: one JSON log line per request\"`。"
+  },
+  "wrap": {
+    "transfer": "机器能读的日志，才能搜索、统计和告警。同时，日志里写什么，本身就是一个安全决定：写进去的东西可能被很多人看到。"
+  }
+}

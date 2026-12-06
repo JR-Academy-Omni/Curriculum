@@ -1,0 +1,418 @@
+{
+  "hero": "手动请求每个接口",
+  "lead": "把 4 个接口各请求一次成功、一次失败，记下真实的状态码和响应，而不是靠猜。",
+  "outcome": {
+    "strong": "`notes/day04-requests.md`：8 行请求记录，外加“实际和预期不一样的地方”",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "#",
+        "请求",
+        "预期",
+        "实际"
+      ],
+      "rows": [
+        [
+          "3",
+          "GET /users/u1",
+          "200",
+          "200"
+        ],
+        [
+          "4",
+          "GET /users/u99",
+          "404",
+          "500"
+        ],
+        [
+          "6",
+          "GET /users/abc/todos",
+          "400",
+          "400"
+        ]
+      ],
+      "focus": [
+        2
+      ],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "先写预期，再请求",
+    "points": [
+      {
+        "head": "先填“我预期的状态码”",
+        "text": "只凭 Day 2、Day 3 读到的代码，请求之前写"
+      },
+      {
+        "head": "写错没关系",
+        "text": "预期和实际的差别，正是今天要找的"
+      },
+      {
+        "head": "读代码得出的只是假设",
+        "text": "亲手请求一次，才是事实"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "#",
+        "接口",
+        "请求",
+        "我预期的"
+      ],
+      "rows": [
+        [
+          "1",
+          "GET /health",
+          "成功",
+          "200"
+        ],
+        [
+          "2",
+          "GET /health",
+          "失败：用 POST 请求",
+          "404"
+        ],
+        [
+          "3",
+          "GET /users/:id",
+          "成功：u1",
+          "200"
+        ],
+        [
+          "4",
+          "GET /users/:id",
+          "失败：u99",
+          "404"
+        ],
+        [
+          "5",
+          "GET /users/:id/todos",
+          "成功：u1",
+          "200"
+        ],
+        [
+          "6",
+          "GET /users/:id/todos",
+          "失败：abc",
+          "400"
+        ],
+        [
+          "7",
+          "POST /users/:id/todos",
+          "成功：{\"title\":\"Write tests\"}",
+          "201"
+        ],
+        [
+          "8",
+          "POST /users/:id/todos",
+          "失败：{}",
+          "400"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "请求之前写下"
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 怎么请求",
+    "title": "服务真的起来了吗",
+    "points": [
+      {
+        "head": "npm run dev",
+        "text": "默认 http://localhost:3000，终端保持打开"
+      },
+      {
+        "head": "别只看 listening",
+        "text": "端口被占用时，它可能打印 listening 然后悄悄退出"
+      },
+      {
+        "head": "先请求 /health",
+        "text": "得到 200 再发别的；状态码从 curl -i 输出的第一行抄"
+      }
+    ],
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ npm run dev",
+        "todo-api listening on http://localhost:3000",
+        "",
+        "$ curl -i http://localhost:3000/health",
+        "HTTP/1.1 200 OK",
+        "",
+        "{\"status\":\"ok\"}"
+      ],
+      "marks": [
+        5
+      ]
+    }
+  },
+  "check": {
+    "question": [
+      "GET /users/u99 你预期 404，实际得到 500。今天该怎么做？",
+      "You expected 404 for GET /users/u99 and got 500. What do you do today?"
+    ],
+    "options": [
+      {
+        "label": [
+          "马上去改代码，让它返回 404",
+          "Change the code right away so it returns 404"
+        ],
+        "outcome": "wrong:fix-now"
+      },
+      {
+        "label": [
+          "把“预期”那一格改成 500，表就对上了",
+          "Change the expected cell to 500 so the table matches"
+        ],
+        "outcome": "wrong:edit-guess"
+      },
+      {
+        "label": [
+          "如实记进“实际和预期不一样的地方”，今天不改",
+          "Record it honestly under the differences and change nothing today"
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "rightNote": "今天只记录现象，不下结论",
+    "retryNote": "想一想：你现在知道它为什么是 500 吗？",
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ curl -i http://localhost:3000/users/u99",
+        "HTTP/1.1 500 Internal Server Error",
+        "{\"error\":\"INTERNAL_ERROR\"}",
+        "",
+        "$ curl -i http://localhost:3000/users/u99/todos",
+        "HTTP/1.1 404 Not Found"
+      ],
+      "marks": [
+        2,
+        6
+      ]
+    }
+  },
+  "demo": {
+    "title": "让 AI 代发请求，原样给输出",
+    "ask": "请在 todo-api 里运行 npm run dev 启动服务（端口被占用就用 PORT=3001 npm run dev），先用 curl -i http://localhost:3000/health 确认服务在运行。然后用 curl -i 逐个发出这 8 个请求，把每个请求的状态行和响应原样给我，不要总结：GET /health；POST /health；GET /users/u1；GET /users/u99；GET /users/u1/todos；GET /users/abc/todos；POST /users/u1/todos，请求体 {\"title\":\"Write tests\"}；POST /users/u1/todos，请求体 {}。POST 都加 -H \"Content-Type: application/json\"。最后再发一个 GET /users/u99/todos 作对比。",
+    "marks": [
+      "把每个请求的状态行和响应原样给我，不要总结",
+      "最后再发一个 GET /users/u99/todos 作对比"
+    ],
+    "resultLabel": "把输出抄进表里",
+    "result": {
+      "kind": "table",
+      "head": [
+        "#",
+        "请求",
+        "预期",
+        "实际",
+        "实际响应（简写）"
+      ],
+      "rows": [
+        [
+          "1",
+          "GET /health",
+          "200",
+          "200",
+          "{\"status\":\"ok\"}"
+        ],
+        [
+          "2",
+          "POST /health",
+          "404",
+          "404",
+          "一页 HTML：Cannot POST /health"
+        ],
+        [
+          "3",
+          "GET /users/u1",
+          "200",
+          "200",
+          "{\"id\":\"u1\",\"name\":\"Mia Chen\"}"
+        ],
+        [
+          "4",
+          "GET /users/u99",
+          "404",
+          "500",
+          "{\"error\":\"INTERNAL_ERROR\"}"
+        ],
+        [
+          "5",
+          "GET /users/u1/todos",
+          "200",
+          "200",
+          "u1 的初始待办共 12 条"
+        ],
+        [
+          "6",
+          "GET /users/abc/todos",
+          "400",
+          "400",
+          "VALIDATION_ERROR"
+        ],
+        [
+          "7",
+          "POST /users/u1/todos {\"title\":\"Write tests\"}",
+          "201",
+          "201",
+          "新待办，done 为 false，id 为 15"
+        ],
+        [
+          "8",
+          "POST /users/u1/todos {}",
+          "400",
+          "400",
+          "title must be a string"
+        ]
+      ],
+      "focus": [
+        4
+      ],
+      "mono": false,
+      "caption": "notes/day04-requests.md"
+    },
+    "note": "POST 返回 400，提示 title must be a string：多半是漏了 Content-Type 请求头。"
+  },
+  "practice": {
+    "how": "先在表里写好 8 个“我预期的状态码”。再把 ① 发给 AI，让它启动服务、逐个请求，把状态码和响应抄进表里；最后发 ② 让它对照检查。",
+    "checks": [
+      {
+        "id": "predict",
+        "text": "8 个预期是在请求之前写下的"
+      },
+      {
+        "id": "real",
+        "text": "8 个实际状态码，都是从 curl -i 第一行抄来的"
+      },
+      {
+        "id": "diff",
+        "text": "至少记下一行预期和实际不一样（GET /users/u99 是 500）"
+      },
+      {
+        "id": "nofix",
+        "text": "只记录了现象，没有去改代码，也没有提前下结论"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 先发这段",
+        "text": "请在 todo-api 里运行 npm run dev 启动服务（端口被占用就用 PORT=3001 npm run dev），先用 curl -i http://localhost:3000/health 确认服务在运行。然后用 curl -i 逐个发出这 8 个请求，把每个请求的状态行和响应原样给我，不要总结：GET /health；POST /health；GET /users/u1；GET /users/u99；GET /users/u1/todos；GET /users/abc/todos；POST /users/u1/todos，请求体 {\"title\":\"Write tests\"}；POST /users/u1/todos，请求体 {}。POST 都加 -H \"Content-Type: application/json\"。最后再发一个 GET /users/u99/todos 作对比。"
+      },
+      {
+        "label": "② 填完表，再发这段",
+        "text": "请对照下面两点，检查我这一步的结果。预期：至少有一行不一致被记录下来（GET /users/u99 会返回 500，和你读代码后的预期不同）。 检查：你只是记录了现象，没有提前下结论说“原因是……”？ 只引用能在我的代码、测试输出或笔记里找到的内容；缺什么，直接说缺什么。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "#",
+        "请求",
+        "预期",
+        "实际",
+        "实际响应（简写）"
+      ],
+      "rows": [
+        [
+          "1",
+          "GET /health",
+          "200",
+          "200",
+          "{\"status\":\"ok\"}"
+        ],
+        [
+          "2",
+          "POST /health",
+          "404",
+          "404",
+          "一页 HTML：Cannot POST /health"
+        ],
+        [
+          "3",
+          "GET /users/u1",
+          "200",
+          "200",
+          "{\"id\":\"u1\",\"name\":\"Mia Chen\"}"
+        ],
+        [
+          "4",
+          "GET /users/u99",
+          "404",
+          "500",
+          "{\"error\":\"INTERNAL_ERROR\"}"
+        ],
+        [
+          "5",
+          "GET /users/u1/todos",
+          "200",
+          "200",
+          "u1 的初始待办共 12 条"
+        ],
+        [
+          "6",
+          "GET /users/abc/todos",
+          "400",
+          "400",
+          "VALIDATION_ERROR"
+        ],
+        [
+          "7",
+          "POST /users/u1/todos {\"title\":\"Write tests\"}",
+          "201",
+          "201",
+          "新待办，done 为 false，id 为 15"
+        ],
+        [
+          "8",
+          "POST /users/u1/todos {}",
+          "400",
+          "400",
+          "title must be a string"
+        ]
+      ],
+      "focus": [
+        4
+      ],
+      "mono": false,
+      "caption": "notes/day04-requests.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "两处和预期不一样",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day04-requests.md",
+      "lines": [
+        "# 实际和预期不一样的地方",
+        "- 第 4 行：按错误处理中间件的规则预期 404，实际是 500。同样是“用户不存在”，GET /users/u99/todos 却是 404。我只记录，今天不改。",
+        "- 第 2 行：返回的是 HTML 页面而不是 JSON，错误响应的格式在不同位置并不统一，Day 8 和 Day 10 会回到这一点。"
+      ],
+      "marks": [
+        2
+      ]
+    },
+    "fixes": [
+      {
+        "head": "第 4 行",
+        "text": "GET /users/u99 是 500；/users/u99/todos 是 404"
+      },
+      {
+        "head": "第 2 行",
+        "text": "POST /health 返回一页 HTML，不是 JSON"
+      }
+    ],
+    "save": "`git add notes/day04-requests.md`，再 `git commit -m \"Day 4: manual requests for every endpoint\"`。"
+  },
+  "wrap": {
+    "transfer": "读代码得出的“应该返回 404”，只是假设。亲手请求一次，才是事实。排查问题时，事实比推理可靠。"
+  }
+}

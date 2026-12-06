@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d15-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 15 · 把放量画成状态机",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 15,
+    "lessonId": "status-desk-rollout-state-machine",
+    "note": "讲课稿依据 30 天入门 DevOps Day 15 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "主线：GATED → OBSERVING → PASSED 或 FAILED",
+      "OBSERVING 只能采样或回滚；PASSED 才进下一档，重复同目标只读回",
+      "FAILED 只允许 rollback → verify-recovery"
+    ],
+    "quiz": [
+      {
+        "id": "q1-observing",
+        "slideId": "idea",
+        "question": "In OBSERVING, which actions are allowed?",
+        "questionZh": "OBSERVING 状态下允许哪些动作？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Sample or roll back",
+            "labelZh": "采样或回滚"
+          },
+          {
+            "id": "b",
+            "label": "Promote to the next step",
+            "labelZh": "放量到下一档"
+          },
+          {
+            "id": "c",
+            "label": "Jump to 100%",
+            "labelZh": "跳到 100%"
+          },
+          {
+            "id": "d",
+            "label": "Delete the stable release",
+            "labelZh": "删除稳定版"
+          }
+        ],
+        "answer": "a",
+        "explanation": "刚切流的观察状态只可观察或回滚，禁止放量。",
+        "explanationEn": "Right after routing, the observing state allows only sampling or rollback, never promotion."
+      },
+      {
+        "id": "q2-gated",
+        "slideId": "rows",
+        "question": "From GATED at weight 0, what does route(10) do?",
+        "questionZh": "在 GATED、权重 0 时执行 route(10)，结果是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rejected",
+            "labelZh": "被拒绝"
+          },
+          {
+            "id": "b",
+            "label": "It enters PASSED(10) directly",
+            "labelZh": "直接进入 PASSED(10)"
+          },
+          {
+            "id": "c",
+            "label": "Legal: it enters OBSERVING(10) and clears the current observations",
+            "labelZh": "合法，进入 OBSERVING(10)，清空当前观测"
+          },
+          {
+            "id": "d",
+            "label": "It jumps to 50%",
+            "labelZh": "跳到 50%"
+          }
+        ],
+        "answer": "c",
+        "explanation": "GATED 时 route(10) 合法，转为 OBSERVING(10)；清空当前观测。",
+        "explanationEn": "From GATED, route(10) is legal and enters OBSERVING(10), clearing the current observations."
+      },
+      {
+        "id": "q3-repeat",
+        "slideId": "rows",
+        "question": "In PASSED(10), the same route(50) request arrives twice. What happens the second time?",
+        "questionZh": "PASSED(10) 时同一个 route(50) 请求来了两次，第二次怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It promotes one more step to 100%",
+            "labelZh": "再放一档到 100%"
+          },
+          {
+            "id": "b",
+            "label": "It only reads back the current result",
+            "labelZh": "只读回当前结果"
+          },
+          {
+            "id": "c",
+            "label": "It rolls back",
+            "labelZh": "触发回滚"
+          },
+          {
+            "id": "d",
+            "label": "It resets to 0%",
+            "labelZh": "重置为 0%"
+          }
+        ],
+        "answer": "b",
+        "explanation": "PASSED(10) 合法进入 OBSERVING(50)，重复同目标只读回结果。",
+        "explanationEn": "PASSED(10) legally enters OBSERVING(50); repeating the same target only reads back the result."
+      },
+      {
+        "id": "q4-failed",
+        "slideId": "rows",
+        "question": "FAILED(10) with 8/20 errors. Which actions are allowed?",
+        "questionZh": "FAILED(10)、8/20 错误，允许什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Route to 50%",
+            "labelZh": "切到 50%"
+          },
+          {
+            "id": "b",
+            "label": "Stay and promote later",
+            "labelZh": "先留着以后再放量"
+          },
+          {
+            "id": "c",
+            "label": "Close without checking",
+            "labelZh": "不核对直接关闭"
+          },
+          {
+            "id": "d",
+            "label": "Roll back to weight 0, then verify recovery separately",
+            "labelZh": "回滚到权重 0，再独立核对恢复"
+          }
+        ],
+        "answer": "d",
+        "explanation": "拒绝 50%；允许回滚到权重 0，并独立核对恢复。",
+        "explanationEn": "Reject 50%; allow rollback to weight 0 and verify recovery independently."
+      },
+      {
+        "id": "q5-guard",
+        "slideId": "verify",
+        "question": "How do you stop a retry from promoting an extra step?",
+        "questionZh": "怎样防止重试变成再放一档？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Click faster",
+            "labelZh": "点快一点"
+          },
+          {
+            "id": "b",
+            "label": "Allow promotion from every state",
+            "labelZh": "所有状态都允许放量"
+          },
+          {
+            "id": "c",
+            "label": "Remove the rollback button",
+            "labelZh": "去掉回滚按钮"
+          },
+          {
+            "id": "d",
+            "label": "Send the target weight with the expected current weight; repeats only read back",
+            "labelZh": "请求带目标权重和预期当前权重，重复只读回"
+          }
+        ],
+        "answer": "d",
+        "explanation": "重试变成再放一档是常见错误；请求带目标权重与预期当前权重，重复只读回。",
+        "explanationEn": "That is a common mistake. Send the target and expected current weight so repeats only read back."
+      }
+    ],
+    "next": "Day 16 · 读发布事件记录"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。前四天你从百分之十走到了全量，每一步都等新窗通过。今天把这些规矩画出来，让流程自己拦住跳步。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张发布状态表：在什么状态，能做什么，不能做什么。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "每个状态，能按哪几个键",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "主线",
+          "text": "你看这条线：已过门禁，然后观察中，再分成已通过和已失败两个出口。"
+        },
+        {
+          "id": "idea-02",
+          "title": "观察中",
+          "text": "在观察中，只能采样或者回滚，不能放量。"
+        },
+        {
+          "id": "idea-03",
+          "title": "已通过",
+          "text": "已通过，才能进下一档。重复点同一个目标比例，只会读回结果，不会再跳一档。"
+        },
+        {
+          "id": "idea-04",
+          "title": "已失败",
+          "text": "看下面这条：已失败，只允许回滚，然后单独核对恢复。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "状态转换四行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "已过门禁",
+          "text": "你看今天的四行。第一行，已过门禁，比例是零，切到百分之十，合法，进入观察中，当前观测清空。"
+        },
+        {
+          "id": "rows-02",
+          "title": "观察中",
+          "text": "第二行，观察中，窗口还没采样，有人要切到百分之五十。拒绝跳步，只能采样或回滚。"
+        },
+        {
+          "id": "rows-03",
+          "title": "已通过",
+          "text": "第三行，已通过，预期当前是百分之十，切到五十，合法。重复同一个目标，只读回结果。"
+        },
+        {
+          "id": "rows-04",
+          "title": "已失败",
+          "text": "第四行，已失败，二十次里八次错误。拒绝百分之五十，允许回滚到零，并单独核对恢复。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。当前状态是观察中，百分之十，窗口还没采样。有人点了放量到百分之五十，怎么办？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。窗口还没采样，就没有证据。观察中只能采样或者回滚，跳步一律拒绝。"
+          },
+          "wrong:allow": {
+            "text": "迟早要放，也得按顺序放。没有新窗证据就放量，前面定的判定式就白写了。再选一次。"
+          },
+          "wrong:retry": {
+            "text": "把它当成重试再放一档，正是要防的那种错。重复请求只读回当前结果。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：观察中这一格，允许哪两个动作？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是拒绝跳步。观察中只允许采样或回滚，等窗口通过，变成已通过，才能进下一档。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对失败状态",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一行",
+          "text": "看我请 AI 核对已失败这一行。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：拒绝百分之五十；允许回滚到零，并独立核对恢复。"
+        },
+        {
+          "id": "demo-04",
+          "title": "重试不是再放一档",
+          "text": "网络一卡，同一个放量请求发了两次，结果连跳两档，这锅谁来背？所以请求里要带上预期的当前比例。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，对照门禁、切流、观察、放量和回滚这几个按钮。选一个状态，写出它能用的操作。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "再分别重放首次切流和窗口失败，确认都跳不到百分之百。拿不准的一行，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。有了这张表，流程自己就会拦住跳步。"
+          },
+          "wrong:noillegal": {
+            "text": "检查一下：未采样和已失败这两个状态，都不能有放量的转换。"
+          },
+          "wrong:idempotent": {
+            "text": "给放量请求加一个条件：带上预期的当前比例。同一个目标重复发，只读回结果。"
+          },
+          "wrong:replay": {
+            "text": "两次重放都要做：首次切流一次，窗口失败一次，确认都跳不到百分之百。"
+          },
+          "wrong:rollback": {
+            "text": "已失败那一行补上撤回：先回滚到零，再单独核对恢复。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的状态转换四行，你对照着看每一行怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，任何状态都能调用放量。只让已通过的状态进入对应的下一档。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，重试变成了再放一档。请求要带上目标比例和预期的当前比例，重复只读回。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，失败分支没有撤回的动作。补上两条转换：回滚，然后核对恢复。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：关键是已过门禁，到观察中，再到已通过或已失败。观察中禁止放量，已失败只允许撤回。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：观察中不能放量，已通过才进下一档，已失败只能回滚再核对恢复。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设两个人同时请求放量，写出拒绝过期指令的版本条件。明天，我们开始读发布事件记录。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d09-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 9 · 列边界情况并补测试",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 9,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 9 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "每个条件判断都是一条边界，两侧各取“刚好够”和“刚好不够”",
+      "预测写在运行之前，至少覆盖两类情况",
+      "格式错（400）和不存在（404）是两种错误，测试要分开检查"
+    ],
+    "quiz": [
+      {
+        "id": "q1-200",
+        "slideId": "idea",
+        "question": "A title of exactly 200 characters is posted. What is the result?",
+        "questionZh": "POST 一个刚好 200 个字符的标题，结果是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "201: the check is > TITLE_MAX, so 200 is not too long",
+            "labelZh": "201：判断是 > TITLE_MAX，200 不算超"
+          },
+          {
+            "id": "b",
+            "label": "400: 200 is too long",
+            "labelZh": "400：200 太长"
+          },
+          {
+            "id": "c",
+            "label": "500",
+            "labelZh": "500"
+          },
+          {
+            "id": "d",
+            "label": "404",
+            "labelZh": "404"
+          }
+        ],
+        "answer": "a",
+        "explanation": "TITLE_MAX 是 200，判断是 > TITLE_MAX（第 48 行），所以 200 个字符得 201，201 个字符得 400。",
+        "explanationEn": "TITLE_MAX is 200 and the check is > TITLE_MAX (line 48), so 200 characters gives 201 and 201 gives 400."
+      },
+      {
+        "id": "q2-spaces",
+        "slideId": "detail",
+        "question": "Two spaces, then 200 characters, then two spaces. What happens?",
+        "questionZh": "前后各两个空格加 200 个字符的标题，结果是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "400, it is 204 characters",
+            "labelZh": "400，它有 204 个字符"
+          },
+          {
+            "id": "b",
+            "label": "500",
+            "labelZh": "500"
+          },
+          {
+            "id": "c",
+            "label": "201, because trim() runs before the length check",
+            "labelZh": "201，因为先 trim() 再比较长度"
+          },
+          {
+            "id": "d",
+            "label": "404",
+            "labelZh": "404"
+          }
+        ],
+        "answer": "c",
+        "explanation": "addTodo 先 trim()（第 46 行）再比较长度，空格不算，所以得 201，标题长度 200。",
+        "explanationEn": "addTodo trims first (line 46) and then checks the length, so it returns 201 with a 200-character title."
+      },
+      {
+        "id": "q3-string",
+        "slideId": "detail",
+        "question": "Where is the 'title must be a string' check?",
+        "questionZh": "“title must be a string” 这个检查在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In memory-store.ts",
+            "labelZh": "memory-store.ts 里"
+          },
+          {
+            "id": "b",
+            "label": "In the route, users.ts line 25",
+            "labelZh": "路由里，users.ts 第 25 行"
+          },
+          {
+            "id": "c",
+            "label": "In error-handler.ts",
+            "labelZh": "error-handler.ts 里"
+          },
+          {
+            "id": "d",
+            "label": "In the test helper",
+            "labelZh": "测试辅助文件里"
+          }
+        ],
+        "answer": "b",
+        "explanation": "{\"title\": 123} 得 400，这个检查在路由里（users.ts 第 25 行），不在存储层。",
+        "explanationEn": "{\"title\": 123} returns 400; this check is in the route (users.ts line 25), not in the store."
+      },
+      {
+        "id": "q4-repeat",
+        "slideId": "demo",
+        "question": "How do you make a 200-character string in a test?",
+        "questionZh": "测试里怎么生成 200 个字符的字符串？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Type it by hand",
+            "labelZh": "手敲"
+          },
+          {
+            "id": "b",
+            "label": "Copy it from the README",
+            "labelZh": "从 README 复制"
+          },
+          {
+            "id": "c",
+            "label": "Ask the user",
+            "labelZh": "问用户"
+          },
+          {
+            "id": "d",
+            "label": "\"a\".repeat(200)",
+            "labelZh": "\"a\".repeat(200)"
+          }
+        ],
+        "answer": "d",
+        "explanation": "用 \"a\".repeat(200) 生成指定长度的字符串，不要手敲。",
+        "explanationEn": "Use \"a\".repeat(200) to build a string of an exact length instead of typing it."
+      },
+      {
+        "id": "q5-still-green",
+        "slideId": "verify",
+        "question": "You set TITLE_MAX to 201 and your test stays green. What does it mean?",
+        "questionZh": "把 TITLE_MAX 临时改成 201，测试仍然是绿的，说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The test is great",
+            "labelZh": "测试写得很好"
+          },
+          {
+            "id": "b",
+            "label": "The test does not really check this boundary; look at the assertions",
+            "labelZh": "这条测试没有真的检查这个边界，回去看断言"
+          },
+          {
+            "id": "c",
+            "label": "Jest is broken",
+            "labelZh": "Jest 坏了"
+          },
+          {
+            "id": "d",
+            "label": "You must keep 201",
+            "labelZh": "应该保留 201"
+          }
+        ],
+        "answer": "b",
+        "explanation": "改了值测试仍是绿的，说明它没有检查这个边界。改回去后确认 git diff 里没有 memory-store.ts。",
+        "explanationEn": "If it stays green it is not checking this boundary. Restore the value and make sure git diff has no memory-store.ts change."
+      }
+    ],
+    "next": "Day 10 · 统一错误响应并加测试"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你用最小的改动让测试变绿。今天去找代码最容易出错的地方：边界。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "列出五个让代码拿不准的输入，先预测，再真实跑一遍，挑两个写成测试。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张表。有两行，你的预测猜错了，那正是你学到东西的地方。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "每个 if，就是一条边界",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "找 if",
+          "text": "边界藏在哪？藏在每一个条件判断里。你看右边，黄色这几行，每一个“如果”，就是一条边界。"
+        },
+        {
+          "id": "idea-02",
+          "title": "五处",
+          "text": "这个项目一共五处：编号格式，用户是否存在，标题是不是字符串，是不是空的，是不是太长。"
+        },
+        {
+          "id": "idea-03",
+          "title": "两侧",
+          "text": "每条边界，两侧各取一个值：刚好够，刚好不够。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "预测写在运行之前",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "两类",
+          "text": "列五个输入，至少来自两类，比如标题长度一类，用户编号一类。"
+        },
+        {
+          "id": "detail-02",
+          "title": "先预测",
+          "text": "预测一定写在运行之前。先运行再预测，就像先看比分再押注，赢是赢了，啥也没学到。",
+          "tone": "humor"
+        },
+        {
+          "id": "detail-03",
+          "title": "意外",
+          "text": "你看右边第三行，前后带空格的两百字标题，我以为会被拒，结果通过了。别急着叫它问题，先去读那一行代码：它先去掉空格，再比长度。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。请求编号是单个字母 u 的用户，和编号是 u 零一的用户，分别得到什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。单个 u 不符合格式，是格式错误，四零零；u 零一格式对，只是不存在，四零四。"
+          },
+          "wrong:same": {
+            "text": "看右边两行，先查格式，再查存不存在。单个 u 在第一关就被拦下了，到不了四零四。再选一次。"
+          },
+          "wrong:both-400": {
+            "text": "u 零一可是正经填了表的，格式完全对，只是查无此人。它该得四零四。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "看右边两行检查的顺序，再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第二个：格式错得四零零，格式对但不存在得四零四，测试要分开检查。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：挑 2 项写成测试",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在看我怎么把两项写成测试。你看左边。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：长字符串用重复生成，别手敲两百个字母；只写测试，不改实现。"
+        },
+        {
+          "id": "demo-03",
+          "title": "两个测试",
+          "text": "第一个测试看两百和两百零一。右边是第二个，把格式错和不存在分开检查。"
+        },
+        {
+          "id": "demo-04",
+          "title": "小实验",
+          "text": "最后做个小实验，把最大长度临时改成两百零一，第一个测试应该变红。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "找边界",
+          "text": "轮到你了。先读那几个函数，找出五个条件判断，列五个输入，先写预测。"
+        },
+        {
+          "id": "practice-02",
+          "title": "跑和写",
+          "text": "真实跑一遍，填上实际结果和原因。挑两项，在 CareerOS 的中间对话框里把右边这段发给 AI，写成测试，再做一次改值实验。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。以后看到一个“如果”，你会下意识想它的两侧。"
+          },
+          "wrong:mix": {
+            "text": "至少覆盖两类：长度类，比如两百、两百零一、空、只有空格；编号类，比如格式错、格式对但不存在。"
+          },
+          "wrong:predict": {
+            "text": "预测要在运行之前写。这次已经看过结果，就诚实标一句，下次先写。"
+          },
+          "wrong:split": {
+            "text": "格式错和不存在走两个不同的错误类型，四零零和四零四，测试要分开检查。"
+          },
+          "wrong:redcheck": {
+            "text": "改了值测试还是绿的，说明它没真的检查这个边界，回去看断言。改完记得改回去。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是做好的五项，你挑两项，照着自己请求一遍，看结果对不对得上。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "改一下值，测试会不会红",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "小实验",
+          "text": "你看左边，最大长度改成两百零一，一条失败；改回两百，两条全过。这说明测试真的守着这条边界。"
+        },
+        {
+          "id": "verify-02",
+          "title": "改回去",
+          "text": "实验做完，确认差异里没有存储层的改动。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "然后提交测试和笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：每个条件判断都是边界，预测写在运行之前，格式错和不存在分开测。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们来写一份能复现的问题报告。"
+        }
+      ]
+    }
+  ]
+}

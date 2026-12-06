@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d13-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 13 · 在 50% 重新采样",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 13,
+    "lessonId": "status-desk-half-rollout",
+    "note": "讲课稿依据 30 天入门 DevOps Day 13 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "切到 50% 后旧观测清空；采样前不能继续放量",
+      "50% 的决定引用新窗：候选 100 次、0% 5xx、p95 86 ms",
+      "10% 和 50% 两窗都留在发布记录里，按顺序复原"
+    ],
+    "quiz": [
+      {
+        "id": "q1-clear",
+        "slideId": "idea",
+        "question": "What happens to the current observations when you route 50%?",
+        "questionZh": "切到 50% 以后，当前观测会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "They carry over from 10%",
+            "labelZh": "沿用 10% 的数据"
+          },
+          {
+            "id": "b",
+            "label": "They double automatically",
+            "labelZh": "自动翻倍"
+          },
+          {
+            "id": "c",
+            "label": "They are cleared; a new window is needed",
+            "labelZh": "清空，需要新窗口"
+          },
+          {
+            "id": "d",
+            "label": "They are copied from stable",
+            "labelZh": "从稳定版复制"
+          }
+        ],
+        "answer": "c",
+        "explanation": "切流后旧观测清空；新窗暂空，继续放量不可用。",
+        "explanationEn": "Routing clears the old observations; the new window is empty and promotion is unavailable."
+      },
+      {
+        "id": "q2-window",
+        "slideId": "rows",
+        "question": "In the 50% window, how many requests did the candidate receive?",
+        "questionZh": "50% 新窗里，候选收到多少次请求？",
+        "options": [
+          {
+            "id": "a",
+            "label": "100",
+            "labelZh": "100"
+          },
+          {
+            "id": "b",
+            "label": "20",
+            "labelZh": "20"
+          },
+          {
+            "id": "c",
+            "label": "200",
+            "labelZh": "200"
+          },
+          {
+            "id": "d",
+            "label": "180",
+            "labelZh": "180"
+          }
+        ],
+        "answer": "a",
+        "explanation": "新窗稳定与候选各 100 次，候选 0% 5xx、p95 86 ms。",
+        "explanationEn": "In the new window stable and candidate each got 100 requests; the candidate had 0% 5xx and p95 86 ms."
+      },
+      {
+        "id": "q3-next",
+        "slideId": "rows",
+        "question": "The 50% window passes. What does the record say next?",
+        "questionZh": "50% 窗口通过，记录写什么下一步？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The release is fully accepted now",
+            "labelZh": "发布已经全部验收"
+          },
+          {
+            "id": "b",
+            "label": "Delete v1.0.0 now",
+            "labelZh": "现在删掉 v1.0.0"
+          },
+          {
+            "id": "c",
+            "label": "Stay at 50% forever",
+            "labelZh": "一直停在 50%"
+          },
+          {
+            "id": "d",
+            "label": "Allow 100%, and sample again once at full rollout",
+            "labelZh": "允许 100%，全量后仍需重新采样"
+          }
+        ],
+        "answer": "d",
+        "explanation": "写允许 100%；到全量后仍需重新采样。",
+        "explanationEn": "Write that 100% is allowed; sample again once at full rollout."
+      },
+      {
+        "id": "q4-keep",
+        "slideId": "verify",
+        "question": "Why keep the 10% window after promoting?",
+        "questionZh": "放量后为什么还要保留 10% 那一窗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "To reuse it as the 50% evidence",
+            "labelZh": "拿来当 50% 的证据"
+          },
+          {
+            "id": "b",
+            "label": "So reviewers can reconstruct the order, not just the last number",
+            "labelZh": "让复核人能复原顺序，不只看最后的数字"
+          },
+          {
+            "id": "c",
+            "label": "It is not needed",
+            "labelZh": "不需要保留"
+          },
+          {
+            "id": "d",
+            "label": "To calculate the stable p95",
+            "labelZh": "用来算稳定版的 p95"
+          }
+        ],
+        "answer": "b",
+        "explanation": "用 10% 和 50% 两条记录复原顺序，避免复核人只看到最后数字。",
+        "explanationEn": "Keep both records to reconstruct the order so reviewers do not see only the final numbers."
+      },
+      {
+        "id": "q5-denom",
+        "slideId": "verify",
+        "question": "The record says 50% but the denominator is still 20. What do you fix?",
+        "questionZh": "记录写着 50%，分母却还是 20，改什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use the new window's denominator of 100",
+            "labelZh": "改用新窗的分母 100"
+          },
+          {
+            "id": "b",
+            "label": "Change 50% to 10%",
+            "labelZh": "把 50% 改成 10%"
+          },
+          {
+            "id": "c",
+            "label": "Nothing",
+            "labelZh": "不用改"
+          },
+          {
+            "id": "d",
+            "label": "Use 200 as the denominator",
+            "labelZh": "用 200 作分母"
+          }
+        ],
+        "answer": "a",
+        "explanation": "写 50% 但分母仍为 20 是常见错误；核对新窗分母是 100。",
+        "explanationEn": "Writing 50% with a denominator of 20 is a common mistake; the new window's denominator is 100."
+      }
+    ],
+    "next": "Day 14 · 完成 100% 放量复核"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天的判定式说，正常候选在百分之十那一窗三项都过，可以到百分之五十。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "今天就切到百分之五十。你看右边，下课时你会有一条放量记录：旧窗留着，新窗重新采。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "换了比例，就换窗口",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "旧窗留着",
+          "text": "你看左边，百分之十那一窗留着：候选二十次，零错误，八十六毫秒。"
+        },
+        {
+          "id": "idea-02",
+          "title": "窗口清空",
+          "text": "切到五十比五十以后，当前观测就清空了。新窗口还空着，继续放量的按钮这时候不能用。"
+        },
+        {
+          "id": "idea-03",
+          "title": "新窗",
+          "text": "重新观察两百次。右边新窗里，稳定版一百次，候选一百次，零错误，八十六毫秒。"
+        },
+        {
+          "id": "idea-04",
+          "title": "两窗都要",
+          "text": "看下面这一句：两窗都留在发布记录里，复核的人才能看出先后顺序。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "50% 放量四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "保留旧窗",
+          "text": "你看今天的四格。保留旧窗：第一窗是百分之十的证据，原样留着。"
+        },
+        {
+          "id": "rows-02",
+          "title": "切到新权重",
+          "text": "切到新权重：五十比五十，窗口暂时是空的，继续放量不可用。"
+        },
+        {
+          "id": "rows-03",
+          "title": "50% 新窗",
+          "text": "百分之五十新窗：候选一百次，零错误，八十六毫秒，用它来做决定。"
+        },
+        {
+          "id": "rows-04",
+          "title": "下一动作",
+          "text": "下一动作：三项都过，写允许百分之百。到了全量，还得重新采样。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。刚切到百分之五十，新窗口还空着。放量到百分之百的按钮，现在能点吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。新比例还没有任何证据。先观察新窗口，三项都过了，按钮才会亮。"
+          },
+          "wrong:oldwindow": {
+            "text": "百分之十那一窗，证明的只是百分之十。现在流量条件变了，要一个新窗来证明百分之五十。再选一次。"
+          },
+          "wrong:olddenom": {
+            "text": "分母不能沿用二十。新窗还没采样，连分母都没有。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：百分之五十这一窗里，现在有几次请求？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。切流后当前观测清空，先在百分之五十观察新窗口，再决定下一档。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对 50% 新窗",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对百分之五十新窗这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：用新窗候选一百次、零错误和八十六毫秒作决定。"
+        },
+        {
+          "id": "demo-04",
+          "title": "分母变了",
+          "text": "注意分母，现在是一百，不是上一窗的二十。拿旧窗批准新的一档，就像拿昨天的天气预报决定今天带不带伞。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，先保存百分之十回执里的版本、请求数和判定。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "放量到百分之五十，看一眼采样前继续放量的按钮能不能用，再观察两百次，更新决策表。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。两窗清清楚楚，谁来复核都能按顺序看懂。"
+          },
+          "wrong:newwindow": {
+            "text": "百分之五十的决定，要引用新窗里候选的一百次请求，不是旧窗的二十次。"
+          },
+          "wrong:trace": {
+            "text": "发布记录里两窗都留着：百分之十一条，百分之五十一条，别把旧窗改写成新窗。"
+          },
+          "wrong:saved": {
+            "text": "放量之前，先把百分之十回执里的版本、请求数和判定存下来。"
+          },
+          "wrong:button": {
+            "text": "记一下：刚切到百分之五十、还没采样时，继续放量的按钮是不能用的。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的百分之五十放量四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，拿旧窗当新证据。要读切流以后生成的那条独立记录。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，写着百分之五十，分母却还是二十。核对新窗的分母是一百。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，把旧窗扔了。发布记录里要留着两个不同比例的窗口。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：用百分之十和百分之五十两条记录复原顺序，别让复核的人只看到最后一个数。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：换了比例就换窗口，新窗分母是一百，旧窗新窗都留着。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设切完路由后流量变少了，写出等待、停止和补样的边界。明天，我们放到百分之百，再复核一次。"
+        }
+      ]
+    }
+  ]
+}

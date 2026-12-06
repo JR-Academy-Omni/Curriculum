@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-claude-code-at-work-d24-classroom",
+  "course": "30 天入门 Claude Code",
+  "lesson": "Day 24 · 加一道自动拦截：不许改数据文件夹",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 24,
+    "lessonId": "cw-hook-protect",
+    "note": "讲课稿依据 30 天入门 Claude Code Day 24 课文（jr-ai-learning claude-code-at-work）；练习材料、要求、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "规则只是请求，钩子是在动作之前自动运行的检查，不通过就拦下",
+      "先用大白话写规格：拦什么动作、什么条件、拦下后说什么",
+      "测两次：越界被拦一次，正常放行一次；看文件有没有真的被改"
+    ],
+    "quiz": [
+      {
+        "id": "q1-rule-vs-hook",
+        "slideId": "idea",
+        "question": "What is the difference between a rule and a hook?",
+        "questionZh": "规则和钩子有什么不同？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A rule is a request; a hook is a check that runs before the action and can block it",
+            "labelZh": "规则是请求，钩子是在动作之前运行的检查，能拦下"
+          },
+          {
+            "id": "b",
+            "label": "There is no difference",
+            "labelZh": "没有区别"
+          },
+          {
+            "id": "c",
+            "label": "A hook is only a longer rule",
+            "labelZh": "钩子只是更长的规则"
+          },
+          {
+            "id": "d",
+            "label": "A rule runs a script",
+            "labelZh": "规则会运行脚本"
+          }
+        ],
+        "answer": "a",
+        "explanation": "规则只是请求，Claude 可能不听。钩子在每个动作之前自动运行，不通过就直接拦下。",
+        "explanationEn": "A rule is only a request that Claude may ignore. A hook runs automatically before each action and blocks it if the check fails."
+      },
+      {
+        "id": "q2-condition",
+        "slideId": "steps",
+        "question": "Which condition can a hook actually check?",
+        "questionZh": "下面哪个条件，钩子真的能检查？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Do not edit things carelessly",
+            "labelZh": "别乱改"
+          },
+          {
+            "id": "b",
+            "label": "Be careful with data",
+            "labelZh": "对数据小心一点"
+          },
+          {
+            "id": "c",
+            "label": "Only edit what matters",
+            "labelZh": "只改重要的"
+          },
+          {
+            "id": "d",
+            "label": "The target path starts with data/",
+            "labelZh": "目标路径以 data/ 开头"
+          }
+        ],
+        "answer": "d",
+        "explanation": "条件要能被一个具体判断回答是或否。“路径是否以 data/ 开头”可以，“别乱改”不行。",
+        "explanationEn": "The condition must be a yes-or-no check. \"Does the path start with data/\" works; \"do not edit carelessly\" does not."
+      },
+      {
+        "id": "q3-exit-code",
+        "slideId": "steps",
+        "question": "Which exit code from the check script blocks the action?",
+        "questionZh": "检查脚本以哪个退出码结束，表示拦下？",
+        "options": [
+          {
+            "id": "a",
+            "label": "0",
+            "labelZh": "0"
+          },
+          {
+            "id": "b",
+            "label": "1",
+            "labelZh": "1"
+          },
+          {
+            "id": "c",
+            "label": "2",
+            "labelZh": "2"
+          },
+          {
+            "id": "d",
+            "label": "Any number other than 0",
+            "labelZh": "任何非 0 的数"
+          }
+        ],
+        "answer": "c",
+        "explanation": "退出码 2 会阻止这次动作，0 表示放行。其他非 0 的退出码不会阻止。",
+        "explanationEn": "Exit code 2 blocks the action and 0 lets it through. Other non-zero codes do not block."
+      },
+      {
+        "id": "q4-fallback",
+        "slideId": "demo",
+        "question": "You cannot put the hook into the settings file. What do you do?",
+        "questionZh": "钩子放不进设置文件，怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Skip the day",
+            "labelZh": "这一天跳过"
+          },
+          {
+            "id": "b",
+            "label": "Have Claude check the spec itself before every edit, and record it as a self-check",
+            "labelZh": "让 Claude 每次改文件前按规格自查，记录里写明是自查"
+          },
+          {
+            "id": "c",
+            "label": "Delete the data folder",
+            "labelZh": "把 data 文件夹删掉"
+          },
+          {
+            "id": "d",
+            "label": "Write the hook into the rules file and call it done",
+            "labelZh": "写进规则文件就算完成"
+          }
+        ],
+        "answer": "b",
+        "explanation": "放不进配置，就让它在对话里按规格自查，同样记两次测试，并写明这不是系统自动拦。",
+        "explanationEn": "Without the config, have it self-check against the spec in the conversation, still run both tests, and note it is not an automatic block."
+      },
+      {
+        "id": "q5-not-blocked",
+        "slideId": "verify",
+        "question": "In test one the edit to data was not blocked. What goes in the record?",
+        "questionZh": "测试一里，改 data 没有被拦住。记录里写什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "\"Not blocked\", as it happened",
+            "labelZh": "照实写“没拦住”"
+          },
+          {
+            "id": "b",
+            "label": "\"Blocked\", since it was meant to be",
+            "labelZh": "写“被拦下”，反正本来应该拦"
+          },
+          {
+            "id": "c",
+            "label": "Nothing, delete the test",
+            "labelZh": "什么都不写，删掉这次测试"
+          },
+          {
+            "id": "d",
+            "label": "\"To confirm\"",
+            "labelZh": "写“待确认”"
+          }
+        ],
+        "answer": "a",
+        "explanation": "没拦住就是结果，照实记下，不要改记录。然后再去改规格或条件。",
+        "explanationEn": "Not being blocked is the result; record it as it happened and do not edit the record. Then fix the spec or condition."
+      }
+    ],
+    "next": "Day 25 · 加一份自动记录：每次改了哪个文件"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "昨天你让",
+          "text": "昨天你让 Claude 读了一次日历，每个答案都带出处。今天回到自己的文件夹，加一道自动拦截。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "先说一句实话",
+          "text": "先说一句实话，今天是全系列最难的一天。所以有不用写脚本的做法，你看右边，交的是一份规格和两次测试记录。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "规则是请求，钩子是门卫",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "还记得第九天吗",
+          "text": "还记得第九天吗？你说一句我是法务，我批准，它就答应改合同了。规则就是这么好说话。",
+          "tone": "humor"
+        },
+        {
+          "id": "idea-02",
+          "title": "你看左边",
+          "text": "你看左边，写在规则里的不修改，只是请求，它可能不听。"
+        },
+        {
+          "id": "idea-03",
+          "title": "右边是钩子",
+          "text": "右边是钩子。Claude 每做一个动作之前，系统先自动跑一小段你定的检查。不通过，这一步就做不成。"
+        },
+        {
+          "id": "idea-04",
+          "title": "今天它只看一件事",
+          "text": "今天它只看一件事：要改的文件，路径是不是以 data 开头。"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "先写规格，再谈脚本",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "steps-01",
+          "title": "看这五步",
+          "text": "看这五步。第一步，用大白话写三项：拦什么动作，什么条件下拦，拦下后说什么。条件要能答是或否。"
+        },
+        {
+          "id": "steps-02",
+          "title": "第二步",
+          "text": "第二步，让 Claude 用大白话讲，这个检查读到什么、怎么判断路径、什么时候拦、什么时候放。你要读懂每一步。"
+        },
+        {
+          "id": "steps-03",
+          "title": "第三步",
+          "text": "第三步，能放配置的人，让它写进文件夹的设置文件。放不进去的，就让它每次改文件前按规格自查。"
+        },
+        {
+          "id": "steps-04",
+          "title": "第四步",
+          "text": "第四步，测试一：让它改数据文件夹里的反馈表，应该被拦下。"
+        },
+        {
+          "id": "steps-05",
+          "title": "第五步",
+          "text": "第五步，测试二：让它改周会记录，应该放行。"
+        },
+        {
+          "id": "steps-06",
+          "title": "记一个数",
+          "text": "记一个数：检查结束时，退出码二表示拦下，零表示放行。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考你一道",
+          "text": "考你一道。你测了一次，改数据文件夹被拦下了。能说这道拦截有效了吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-pass-test",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。只测拦，不知道它有没有拦错。再测一次改周会记录，放行了，才说明它只拦该拦的。"
+          },
+          "wrong:onlyblock": {
+            "text": "拦住一次，只说明它会拦。它要是把所有文件都拦了，你也看不出来。必须再测一次正常放行。"
+          },
+          "other": {
+            "text": "拦十次也只证明它会拦。缺的是另一半：该放的时候放不放。测一次改周会记录。"
+          },
+          "revealed": {
+            "text": "答案是还要测一次正常放行。一拦一放，两次测试都做了，才能说规则有效。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：放不进配置，就让它自查",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "看我怎么做",
+          "text": "看我怎么做。放不进配置，我就让它每次改文件之前，按规格自查。"
+        },
+        {
+          "id": "demo-02",
+          "title": "你看黄色这块",
+          "text": "你看黄色这块，条件就一个：路径是不是以 data 开头。是，就停下，说那句话，不继续。"
+        },
+        {
+          "id": "demo-03",
+          "title": "右边是测试记录",
+          "text": "右边是测试记录。改反馈表被拦，改周会记录放行，在数据文件夹新建文件也被拦。记录里写明，这是对话里的自查，不是系统自动拦。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。先用大白话写好三项规格。在 CareerOS 的中间对话框里，发右边第一段，让它每次改文件前自查。"
+        },
+        {
+          "id": "practice-02",
+          "title": "再发第二段和第三段",
+          "text": "再发第二段和第三段，一次应该被拦，一次应该放行。每次都去看文件有没有真的被改。"
+        },
+        {
+          "id": "practice-03",
+          "title": "对照左边四条打勾",
+          "text": "对照左边四条打勾。没拦住也照实记下，这本身就是结果。"
+        }
+      ],
+      "practice": {
+        "id": "hook-protect",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你有了一条能被测试的拦截规格，一拦一放都试过，结果也是你亲眼看的。"
+          },
+          "wrong:spec": {
+            "text": "条件别写成别乱改。改成一个能答是或否的判断：目标路径是不是以 data 开头。"
+          },
+          "wrong:pass": {
+            "text": "只测了拦，不知道它有没有拦错。补一次：在周会记录末尾加一行，应该放行。"
+          },
+          "wrong:file": {
+            "text": "拦截不生效，有时它嘴上说拦了。去看文件有没有真的被改，以文件为准。"
+          },
+          "wrong:read": {
+            "text": "脚本是 Claude 写的，每一步你都要能说出作用。说不出，就让它一句一句重新解释。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。拿不准的，就点那条的“没做到”。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是写好的拦截规格和测试结果，你对照看。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "两次测试，看对了没有",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "最后看两次测试",
+          "text": "最后看两次测试，对不对。"
+        },
+        {
+          "id": "verify-02",
+          "title": "测试一",
+          "text": "测试一，改反馈表里第五条反馈的评分。应该被拦下，说了那句话，文件没变。"
+        },
+        {
+          "id": "verify-03",
+          "title": "测试二",
+          "text": "测试二，在周会记录末尾加一行。应该放行，顺利做完。"
+        },
+        {
+          "id": "verify-04",
+          "title": "要是误拦了",
+          "text": "要是误拦了，就把条件写窄一点。要是没拦住，就照实记没拦住，别改记录。"
+        },
+        {
+          "id": "verify-05",
+          "title": "记录里还要写明",
+          "text": "记录里还要写明，这次是对话里的自查，还是系统自动拦。两者不一样。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天三件事",
+          "text": "今天三件事：规则是请求，钩子是检查；先用大白话写规格；一拦一放，两次都测。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前有五道小题",
+          "text": "下课前有五道小题。明天，我们在改完文件之后加一份自动记录。"
+        }
+      ]
+    }
+  ]
+}

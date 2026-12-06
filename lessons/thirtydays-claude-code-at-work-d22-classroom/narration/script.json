@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-claude-code-at-work-d22-classroom",
+  "course": "30 天入门 Claude Code",
+  "lesson": "Day 22 · 接入一份外部资料，并留下记录",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 22,
+    "lessonId": "cw-mcp-connect",
+    "note": "讲课稿依据 30 天入门 Claude Code Day 22 课文（jr-ai-learning claude-code-at-work）；练习材料、要求、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "先判断做真实接入还是配置草稿，两种都写接入记录",
+      "能读的范围和方案对齐：只读，不比方案更宽",
+      "令牌永远不进文件，配置里只写环境变量的引用；接上后要确认"
+    ],
+    "quiz": [
+      {
+        "id": "q1-no-account",
+        "slideId": "idea",
+        "question": "You have no account for the service. What do you hand in today?",
+        "questionZh": "你没有这项服务的账号，今天交什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing, the day is skipped",
+            "labelZh": "什么都不交，这一天跳过"
+          },
+          {
+            "id": "b",
+            "label": "A config draft and a check list, recorded as a draft",
+            "labelZh": "配置草稿和检查清单，记录里写明是草稿"
+          },
+          {
+            "id": "c",
+            "label": "A borrowed account from a colleague",
+            "labelZh": "借同事的账号接上"
+          },
+          {
+            "id": "d",
+            "label": "A screenshot of the plan",
+            "labelZh": "方案的截图"
+          }
+        ],
+        "answer": "b",
+        "explanation": "没有账号就做配置草稿，这也是这一天完整的交付方式。不要硬接，也不要借别人的账号。",
+        "explanationEn": "Without an account you write a config draft; that is a complete way to finish the day. Do not force a connection or borrow an account."
+      },
+      {
+        "id": "q2-scope",
+        "slideId": "steps",
+        "question": "How should the readable scope in the record compare with yesterday's plan?",
+        "questionZh": "记录里“能读的范围”和昨天的方案比，应该怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Wider, in case it is needed",
+            "labelZh": "更宽一点，以防用得上"
+          },
+          {
+            "id": "b",
+            "label": "Read and write, to save time",
+            "labelZh": "读写都给，省事"
+          },
+          {
+            "id": "c",
+            "label": "It does not matter",
+            "labelZh": "无所谓"
+          },
+          {
+            "id": "d",
+            "label": "The same as the plan, and read only",
+            "labelZh": "和方案一致，并且只读"
+          }
+        ],
+        "answer": "d",
+        "explanation": "范围和方案对齐，只读。写宽了就改回方案里的范围。",
+        "explanationEn": "The scope matches the plan and is read only. If it is wider, bring it back to the plan."
+      },
+      {
+        "id": "q3-env-ref",
+        "slideId": "demo",
+        "question": "In the config, what is ${CALENDAR_TOKEN}?",
+        "questionZh": "配置里的 ${CALENDAR_TOKEN} 是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A reference to an environment variable; the real token is not in the file",
+            "labelZh": "对环境变量的引用，真实令牌不在文件里"
+          },
+          {
+            "id": "b",
+            "label": "The real token",
+            "labelZh": "真实的令牌"
+          },
+          {
+            "id": "c",
+            "label": "The calendar address",
+            "labelZh": "日历的网址"
+          },
+          {
+            "id": "d",
+            "label": "A password that must be filled in later",
+            "labelZh": "以后要填进去的密码"
+          }
+        ],
+        "answer": "a",
+        "explanation": "${CALENDAR_TOKEN} 只是引用环境变量。真实令牌由你在账号设置里生成并保管，不写进文件。",
+        "explanationEn": "${CALENDAR_TOKEN} only references an environment variable. You create and keep the real token in your account settings, never in the file."
+      },
+      {
+        "id": "q4-confirm",
+        "slideId": "verify",
+        "question": "After connecting, how do you confirm it really works?",
+        "questionZh": "接上之后，怎么确认真的连上了？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Trust that no error appeared",
+            "labelZh": "没报错就算连上"
+          },
+          {
+            "id": "b",
+            "label": "Ask Claude whether it feels connected",
+            "labelZh": "问 Claude 感觉连上没有"
+          },
+          {
+            "id": "c",
+            "label": "Ask it to list its connections, then read one real item and compare",
+            "labelZh": "让它列出能用的连接，再读一条真实内容核对"
+          },
+          {
+            "id": "d",
+            "label": "Restart the computer",
+            "labelZh": "重启电脑"
+          }
+        ],
+        "answer": "c",
+        "explanation": "先让它列出能用的连接，看到 team-calendar；再读一条本周的会议，和日历对一对。",
+        "explanationEn": "Ask it to list its connections and look for team-calendar, then have it read one meeting this week and compare it with the calendar."
+      },
+      {
+        "id": "q5-not-listed",
+        "slideId": "verify",
+        "question": "The connection does not appear in the list. What do you do?",
+        "questionZh": "列表里没有你要的连接，怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Write the token into the config and retry",
+            "labelZh": "把令牌写进配置再试"
+          },
+          {
+            "id": "b",
+            "label": "Treat it as not connected, use the plan's fallback and record it",
+            "labelZh": "当作没连上，按方案改用备用做法，并写进记录"
+          },
+          {
+            "id": "c",
+            "label": "Give it read and write access",
+            "labelZh": "给它读写权限"
+          },
+          {
+            "id": "d",
+            "label": "Report it as connected anyway",
+            "labelZh": "照样写已连上"
+          }
+        ],
+        "answer": "b",
+        "explanation": "没出现就是没连上。按方案改用导出的文字，并把这件事写进接入记录。",
+        "explanationEn": "If it is not listed, it is not connected. Use the plan's fallback, the exported text, and write that into the record."
+      }
+    ],
+    "next": "Day 23 · 用它读一次资料，并说出出处"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "昨天你写了一页接入方",
+          "text": "昨天你写了一页接入方案：只读、最小权限、连不上怎么办。今天把方案变成一份接入记录。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，下课时你手里有这份记录：连了什么，能读什么，怎么确认连上了，令牌放在哪里。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "没有这项服务的账号也",
+          "text": "没有这项服务的账号也没关系。做一份配置草稿，加一张检查清单，这一天一样算完整交付。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "两种做法，都要写记录",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "写方案容易",
+          "text": "写方案容易，真接上才知道问题在哪。先判断你属于哪一种。"
+        },
+        {
+          "id": "idea-02",
+          "title": "你看左边",
+          "text": "你看左边，有这项服务的账号和连接入口，就做真实接入。连上之后，让 Claude 列出它能用的连接。"
+        },
+        {
+          "id": "idea-03",
+          "title": "右边",
+          "text": "右边，没有账号或入口，就做配置草稿，写清连上之后要做哪些检查。拿不准就先做草稿，不会出错。"
+        },
+        {
+          "id": "idea-04",
+          "title": "项目级的连接配置",
+          "text": "项目级的连接配置，写在文件夹根目录的一份配置文件里。不管哪种，密码和令牌都不往里写。"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "四步写好接入记录",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "steps-01",
+          "title": "看这四步",
+          "text": "看这四步。第一步，记录开头写明，你做的是真实接入，还是配置草稿。"
+        },
+        {
+          "id": "steps-02",
+          "title": "第二步",
+          "text": "第二步，写连接名称和能读的范围。对照昨天的方案，不能比方案更宽，而且是只读。"
+        },
+        {
+          "id": "steps-03",
+          "title": "第三步",
+          "text": "第三步，令牌不写进文件。配置里只写一个变量名的引用，真的令牌你自己保管。"
+        },
+        {
+          "id": "steps-04",
+          "title": "第四步",
+          "text": "第四步，写怎么确认已经连上，连不上的时候怎么办。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考你一道",
+          "text": "考你一道。你发现配置文件里写着一个真实的令牌。该怎么办？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-token",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。删掉，改成引用环境变量。还要把这个令牌换掉，因为它已经暴露过了。"
+          },
+          "wrong:keep": {
+            "text": "放在自己电脑上也不行。配置文件会被复制、被分享，令牌就跟着出去了。删掉，改成引用，再换一个新的。"
+          },
+          "other": {
+            "text": "只写前几位也不够，真令牌一个字都不该进文件。删掉，改成引用环境变量，再把它换掉。"
+          },
+          "revealed": {
+            "text": "答案是删掉，改成引用环境变量，再换掉这个令牌。写进过文件，就当它已经暴露了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：让它检查配置里有没有令牌",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "看我怎么查",
+          "text": "看我怎么查。把配置草稿交给它，问：里面有没有真实的令牌或密码？有没有用环境变量引用？"
+        },
+        {
+          "id": "demo-02",
+          "title": "你看黄色这句",
+          "text": "你看黄色这句，只指出，不要改。今天它只当检查员，配置由你来改。"
+        },
+        {
+          "id": "demo-03",
+          "title": "右边就是过关的样子",
+          "text": "右边就是过关的样子。那一长串里，只有一个美元符号加大括号的变量名，真令牌不在这儿。它被你锁在自己的账号设置里，不会跟着文件到处串门。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。先判断你做真实接入还是配置草稿，把接入记录写出来。"
+        },
+        {
+          "id": "practice-02",
+          "title": "然后在",
+          "text": "然后在 CareerOS 的中间对话框里，依次发右边三段，让 Claude 查范围、查令牌、查漏项。对照左边四条打勾。"
+        }
+      ],
+      "practice": {
+        "id": "mcp-record",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。不管是真接上了还是草稿，这份记录拿给懂行的同事，他都能一眼看出权限对不对。"
+          },
+          "wrong:kind": {
+            "text": "记录开头要写明，这次是真实接入还是配置草稿。拿不准就写草稿，这也是完整的交付。"
+          },
+          "wrong:readonly": {
+            "text": "范围写宽了，或者给了读写。和昨天的方案对齐，改回只读。"
+          },
+          "wrong:token": {
+            "text": "配置里只写环境变量的名字，令牌你自己保管。要是真令牌已经写进去，删掉之后还得换一个新的。"
+          },
+          "wrong:confirm": {
+            "text": "接上了也要确认。让它列出能用的连接，再读一条真实内容核对。做草稿的，这一步写待接入后验证。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。拿不准的，就点那条的“没做到”。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是一份配置草稿的接入记录，你对照看每一项怎么写的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "怎么确认它真的连上了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "最后看怎么确认它真的",
+          "text": "最后看怎么确认它真的连上了。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第一",
+          "text": "第一，问它：列出你现在能用的连接。真实接入的人，应该在列表里看到团队日历这个连接。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第二",
+          "text": "第二，让它读一条本周的会议，和日历里的对一对，一致才算连上。"
+        },
+        {
+          "id": "verify-04",
+          "title": "列表里没有",
+          "text": "列表里没有，就是没连上。别硬接，按方案改用导出的文字，并写进记录。"
+        },
+        {
+          "id": "verify-05",
+          "title": "做配置草稿的人",
+          "text": "做配置草稿的人，这一步写待接入后验证，把这两项检查写清楚就行。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天三件事",
+          "text": "今天三件事：写明真实接入还是草稿，范围和方案对齐只读，令牌不进文件，接上要确认。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前有五道小题",
+          "text": "下课前有五道小题。明天，我们让它真的读一次资料，每个答案都要说出出处。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "hero": "让 AI 加一个接口",
+  "lead": "先自己写需求和验收标准，再让 AI 实现 PATCH 接口，并且读完它改的每一个文件。",
+  "outcome": {
+    "strong": "分支 swe30-patch 上：PATCH 接口和测试，加上 `notes/day16-requirements.md` 和改动文件说明",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "请求",
+        "应该得到"
+      ],
+      "rows": [
+        [
+          "PATCH /users/u1/todos/2 {\"done\": true}",
+          "200，done 为 true"
+        ],
+        [
+          "待办不存在，或属于别人",
+          "404 NOT_FOUND"
+        ],
+        [
+          "todoId 是 abc，或 done 是 \"yes\"",
+          "400 VALIDATION_ERROR"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "先写需求，再找 AI",
+    "points": [
+      {
+        "head": "新分支",
+        "text": "git status 干净，在 swe30 上 git switch -c swe30-patch"
+      },
+      {
+        "head": "3 到 5 条验收标准",
+        "text": "每条写“请求是什么，应该得到什么”，能用一个测试检查"
+      },
+      {
+        "head": "这次不做什么",
+        "text": "不做删除，不改标题，不改已有接口的行为"
+      }
+    ],
+    "visual": {
+      "kind": "note",
+      "file": "notes/day16-requirements.md",
+      "lines": [
+        "# 目标",
+        "- 新增 PATCH /users/:id/todos/:todoId，用 {\"done\": true} 或 {\"done\": false} 修改这个用户一条待办的完成状态，返回更新后的待办。",
+        "# 验收标准",
+        "- 1. PATCH /users/u1/todos/2，{\"done\": true}：200，id 为 2 的待办，done 为 true",
+        "- 2. todoId 对这个用户不存在：404，{ error: \"NOT_FOUND\", message }",
+        "- 3. todoId 属于另一个用户：同样 404，那条待办没有被改",
+        "- 4. todoId 是 abc，或 done 是 \"yes\"：400 和 VALIDATION_ERROR",
+        "- 5. 每条都有测试；只改 done；错误交给已有的错误处理中间件"
+      ],
+      "marks": [
+        6
+      ]
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 别人的待办",
+    "title": "u1 能不能改 u2 的待办？",
+    "points": [
+      {
+        "head": "对照已有的 POST",
+        "text": "成功、不存在、格式错各写一条"
+      },
+      {
+        "head": "再想一层",
+        "text": "待办属于另一个用户，应该和“不存在”一样：404"
+      },
+      {
+        "head": "那条待办不能被改",
+        "text": "要检查的不只是状态码"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "测试里的待办",
+        "属于谁"
+      ],
+      "rows": [
+        [
+          "1 First、2 Second、3 Third",
+          "u1"
+        ],
+        [
+          "4 Other user",
+          "u2"
+        ]
+      ],
+      "focus": [
+        2
+      ],
+      "mono": false,
+      "caption": "tests/helpers.ts 的 testSeed"
+    }
+  },
+  "check": {
+    "question": [
+      "AI 回复：“已完成，npm test 全部通过。”你下一步做什么？",
+      "The AI replies: 'Done, npm test passes.' What do you do next?"
+    ],
+    "options": [
+      {
+        "label": [
+          "直接提交，AI 已经测过了",
+          "Commit; the AI has tested it"
+        ],
+        "outcome": "wrong:trust"
+      },
+      {
+        "label": [
+          "让 AI 再说一遍，确认它没记错",
+          "Ask the AI to say it again"
+        ],
+        "outcome": "wrong:ask-again"
+      },
+      {
+        "label": [
+          "自己跑 npm test，用 git diff --stat 看改了哪些文件，逐个读",
+          "Run npm test yourself, check git diff --stat and read every file"
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "rightNote": "报告只是线索，不是证据",
+    "retryNote": "想一想：这句话是谁验证过的？",
+    "visual": {
+      "kind": "terminal",
+      "title": "自己运行",
+      "lines": [
+        "$ npm test",
+        "$ git diff --stat"
+      ],
+      "marks": []
+    }
+  },
+  "demo": {
+    "title": "把需求连同要求发给 AI",
+    "ask": "我要给 todo-api 加一个接口，需求和验收标准在下面。请先写测试，再写实现；所有错误交给已有的错误处理中间件，和现有接口的错误格式保持一致；不要改与需求无关的文件。做完后列出你改的每一个文件。",
+    "marks": [
+      "先写测试，再写实现",
+      "做完后列出你改的每一个文件"
+    ],
+    "resultLabel": "然后自己核对",
+    "result": {
+      "kind": "table",
+      "head": [
+        "自己做",
+        "要看到"
+      ],
+      "rows": [
+        [
+          "npm test",
+          "failed 为 0"
+        ],
+        [
+          "git diff --stat",
+          "每个改动的文件都写一句说明"
+        ],
+        [
+          "对照验收标准",
+          "每条在测试里找到对应的一条；找不到的记下来"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    },
+    "note": "AI 一次改了很多文件？让它撤销与需求无关的改动。"
+  },
+  "practice": {
+    "how": "新建 swe30-patch，先自己写目标、3 到 5 条验收标准和“这次不做什么”。再把 ① 连同需求发给 AI。自己跑 npm test，看 git diff --stat，每个文件写一句说明，对照验收标准，提交半成品。",
+    "checks": [
+      {
+        "id": "first",
+        "text": "需求和验收标准写在 AI 动手之前"
+      },
+      {
+        "id": "cases",
+        "text": "测试覆盖成功、待办不存在、id 格式错三种情况"
+      },
+      {
+        "id": "explain",
+        "text": "每个被改动的文件，你都能用一句话解释"
+      },
+      {
+        "id": "scope",
+        "text": "没有改与需求无关的文件"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 连同你的需求发这段",
+        "text": "我要给 todo-api 加一个接口，需求和验收标准在下面。请先写测试，再写实现；所有错误交给已有的错误处理中间件，和现有接口的错误格式保持一致；不要改与需求无关的文件。做完后列出你改的每一个文件。"
+      }
+    ],
+    "answer": {
+      "kind": "note",
+      "file": "notes/day16-requirements.md",
+      "lines": [
+        "# 目标",
+        "- 新增 PATCH /users/:id/todos/:todoId，用 {\"done\": true} 或 {\"done\": false} 修改这个用户一条待办的完成状态，返回更新后的待办。",
+        "# 验收标准",
+        "- 1. PATCH /users/u1/todos/2，{\"done\": true}：200，id 为 2 的待办，done 为 true",
+        "- 2. todoId 对这个用户不存在：404，{ error: \"NOT_FOUND\", message }",
+        "- 3. todoId 属于另一个用户：同样 404，那条待办没有被改",
+        "- 4. todoId 是 abc，或 done 是 \"yes\"：400 和 VALIDATION_ERROR",
+        "- 5. 每条都有测试；只改 done；错误交给已有的错误处理中间件"
+      ],
+      "marks": [
+        6
+      ]
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "这是一次半成品提交",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "验收标准",
+        "对应的测试"
+      ],
+      "rows": [
+        [
+          "1 成功：done 为 true / false",
+          "找到了就写测试名"
+        ],
+        [
+          "2 待办不存在：404",
+          "……"
+        ],
+        [
+          "3 属于别的用户：404，待办不变",
+          "找不到？记下来，明天评审用"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "notes/day16-changed-files.md"
+    },
+    "fixes": [
+      {
+        "head": "读不懂的文件",
+        "text": "让 AI 只解释那一处为什么需要，再回到代码里验证"
+      },
+      {
+        "head": "接下来",
+        "text": "明天评审、后天修改，Day 19 再整理成清楚的提交"
+      }
+    ],
+    "save": "`git add src tests notes/day16-requirements.md notes/day16-changed-files.md`，再 `git commit -m \"WIP: PATCH endpoint written by an AI\"`。"
+  },
+  "wrap": {
+    "transfer": "让 AI 写代码，最好的杠杆是需求写得清楚。验收标准写在前面，才能判断它做对了没有，而不是被它的报告说服。"
+  }
+}

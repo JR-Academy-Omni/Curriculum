@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d16-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 16 · 让 AI 加一个接口",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 16,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 16 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "找 AI 之前先写目标、3 到 5 条验收标准和“这次不做什么”",
+      "u1 改 u2 的待办应该和“不存在”一样返回 404，那条待办不被改",
+      "AI 说“测试已通过”只是线索：自己跑 npm test、读 git diff --stat 里的每个文件"
+    ],
+    "quiz": [
+      {
+        "id": "q1-criteria",
+        "slideId": "idea",
+        "question": "Which acceptance criterion can be checked by a test?",
+        "questionZh": "哪一条验收标准能用一个测试检查？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The endpoint works properly",
+            "labelZh": "接口工作正常"
+          },
+          {
+            "id": "b",
+            "label": "PATCH /users/u1/todos/2 with {\"done\": true} returns 200 and done is true",
+            "labelZh": "PATCH /users/u1/todos/2，{\"done\": true}，返回 200，done 为 true"
+          },
+          {
+            "id": "c",
+            "label": "The code is clean",
+            "labelZh": "代码很干净"
+          },
+          {
+            "id": "d",
+            "label": "Users are happy",
+            "labelZh": "用户满意"
+          }
+        ],
+        "answer": "b",
+        "explanation": "每条验收标准都写“请求是什么，应该得到什么”，才能用一个测试检查。",
+        "explanationEn": "Each criterion states the request and the expected response, so a test can check it."
+      },
+      {
+        "id": "q2-other-user",
+        "slideId": "detail",
+        "question": "u1 sends PATCH for a todo that belongs to u2. What should happen?",
+        "questionZh": "u1 去 PATCH 一条属于 u2 的待办，应该怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "200, it is just a todo",
+            "labelZh": "200，反正是待办"
+          },
+          {
+            "id": "b",
+            "label": "403 with a custom format",
+            "labelZh": "403，自己定义格式"
+          },
+          {
+            "id": "c",
+            "label": "404 like a missing todo, and the todo is unchanged",
+            "labelZh": "和不存在一样返回 404，并且那条待办没有被改"
+          },
+          {
+            "id": "d",
+            "label": "500",
+            "labelZh": "500"
+          }
+        ],
+        "answer": "c",
+        "explanation": "属于别人的待办同样返回 404，响应格式和其他接口一致，那条待办没有被改。",
+        "explanationEn": "A todo owned by another user also returns 404 in the usual format, and it stays unchanged."
+      },
+      {
+        "id": "q3-done",
+        "slideId": "idea",
+        "question": "The body is {\"done\": \"yes\"}. What is expected?",
+        "questionZh": "请求体是 {\"done\": \"yes\"}，预期是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "400 and VALIDATION_ERROR",
+            "labelZh": "400 和 VALIDATION_ERROR"
+          },
+          {
+            "id": "b",
+            "label": "200, done becomes true",
+            "labelZh": "200，done 变成 true"
+          },
+          {
+            "id": "c",
+            "label": "404",
+            "labelZh": "404"
+          },
+          {
+            "id": "d",
+            "label": "201",
+            "labelZh": "201"
+          }
+        ],
+        "answer": "a",
+        "explanation": "done 不是 true/false（例如 \"yes\"）时返回 400 和 VALIDATION_ERROR。",
+        "explanationEn": "If done is not true or false (for example \"yes\"), return 400 and VALIDATION_ERROR."
+      },
+      {
+        "id": "q4-scope",
+        "slideId": "demo",
+        "question": "The AI changed many unrelated files. What do you do?",
+        "questionZh": "AI 一次改了很多无关的文件，怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep them all",
+            "labelZh": "全部保留"
+          },
+          {
+            "id": "b",
+            "label": "Start over without AI",
+            "labelZh": "不用 AI，从头来"
+          },
+          {
+            "id": "c",
+            "label": "Commit them separately later",
+            "labelZh": "以后再分开提交"
+          },
+          {
+            "id": "d",
+            "label": "Ask it to undo the unrelated changes, keeping only the endpoint, store and tests",
+            "labelZh": "让它撤销无关改动，只保留接口、存储层和测试"
+          }
+        ],
+        "answer": "d",
+        "explanation": "一个提交只做一件事，才好评审、好回滚。",
+        "explanationEn": "One commit should do one thing so it is easy to review and roll back."
+      },
+      {
+        "id": "q5-wip",
+        "slideId": "verify",
+        "question": "Why is today's commit called 'WIP: PATCH endpoint written by an AI'?",
+        "questionZh": "为什么今天的提交叫“WIP: PATCH endpoint written by an AI”？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because it is final",
+            "labelZh": "因为它已经定稿"
+          },
+          {
+            "id": "b",
+            "label": "Because it is a half-finished commit: reviewed tomorrow, changed after, tidied on Day 19",
+            "labelZh": "因为它是半成品：明天评审、后天修改、Day 19 再整理"
+          },
+          {
+            "id": "c",
+            "label": "Because the tests fail",
+            "labelZh": "因为测试失败"
+          },
+          {
+            "id": "d",
+            "label": "Because the AI asked for it",
+            "labelZh": "因为 AI 要求的"
+          }
+        ],
+        "answer": "b",
+        "explanation": "这是一次半成品提交：Day 17 评审，Day 18 修改，Day 19 整理成清楚的提交。",
+        "explanationEn": "It is a work-in-progress commit: reviewed on Day 17, changed on Day 18 and tidied on Day 19."
+      }
+    ],
+    "next": "Day 17 · 像审同事的代码一样审 AI 的改动"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你把两次排查写成了记录。今天换一个角色：你提需求，AI 来写一个新接口。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "新接口是把一条待办标成完成。但在找 AI 之前，你得先把需求和验收标准写清楚。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时，你会知道每种请求应该得到什么，而且 AI 改的每个文件你都读过。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先写需求，再找 AI",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "新分支",
+          "text": "先从主线开一条新分支。"
+        },
+        {
+          "id": "idea-02",
+          "title": "验收标准",
+          "text": "然后写需求。你看右边，目标一句话，验收标准三到五条，每条都是“发什么请求，应该得到什么”。"
+        },
+        {
+          "id": "idea-03",
+          "title": "不做什么",
+          "text": "最后写这次不做什么。不写这一栏，AI 很可能顺手帮你把删除也做了。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "u1 能不能改 u2 的待办？",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "对照",
+          "text": "不知道写什么，就对照已有的新建接口：成功一条，不存在一条，格式错一条。"
+        },
+        {
+          "id": "detail-02",
+          "title": "别人的待办",
+          "text": "再多想一层。你看右边，第四条待办属于 u 二。u 一去改它，应该和不存在一样，得到四零四。"
+        },
+        {
+          "id": "detail-03",
+          "title": "不能被改",
+          "text": "而且光看状态码不够，那条待办本身也不能被改。不然就是嘴上说找不到，手上已经改完了。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。AI 说：做完了，测试全部通过。你下一步做什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。自己跑测试，自己看改了哪些文件，一个一个读。"
+          },
+          "wrong:trust": {
+            "text": "报告只是线索，不是证据。自己跑一遍，自己读差异。再选一次。"
+          },
+          "wrong:ask-again": {
+            "text": "让它再说一遍，它会更自信地再说一遍。自信不是证据。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "想一想：这句“测试通过”，是谁亲眼看到的？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第三个：自己跑测试，看改动的文件，每个都读。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：把需求连同要求发给 AI",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在把需求交给 AI。你看左边，我在需求前面加了几条要求。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：先写测试，再写实现；做完列出改了哪些文件。"
+        },
+        {
+          "id": "demo-03",
+          "title": "自己核对",
+          "text": "然后自己核对。你看右边三件事：跑测试，看改动的文件，对照验收标准逐条找测试。"
+        },
+        {
+          "id": "demo-04",
+          "title": "找不到",
+          "text": "有的验收标准找不到对应的测试，先别补，记下来，明天评审时用。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先写需求",
+          "text": "轮到你了。开新分支，先自己写目标、验收标准和这次不做什么。"
+        },
+        {
+          "id": "practice-02",
+          "title": "交给 AI",
+          "text": "写好以后，在 CareerOS 的中间对话框里，把右边这段连同需求发给 AI。做完自己跑测试，每个改动的文件写一句说明，然后提交这个半成品。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。明天，我们像审同事的代码一样审它。"
+          },
+          "wrong:first": {
+            "text": "没有标准，就没法判断做对了没有。下次先写，这次诚实记一句先后顺序。"
+          },
+          "wrong:cases": {
+            "text": "对照验收标准，看成功、不存在、格式错三种有没有测试。缺的记下来，明天评审时提。"
+          },
+          "wrong:explain": {
+            "text": "解释不出的文件，让 AI 只解释那一处改动为什么需要，再回到代码里验证。"
+          },
+          "wrong:scope": {
+            "text": "让 AI 撤销与需求无关的改动，只保留接口、存储层和测试。一个提交只做一件事。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是写好的需求，你对照它，先把自己的验收标准补全。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "这是一次半成品提交",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "对照",
+          "text": "最后做一张对照表。你看左边，每条验收标准，找对应的测试。"
+        },
+        {
+          "id": "verify-02",
+          "title": "半成品",
+          "text": "今天的提交是一个半成品，名字就写着它。明天评审，后天修改，第十九天再整理。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "提交代码、测试和两份笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先写需求和验收标准，不信报告自己核对，每个改动的文件都要读懂。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们像审同事的代码一样，审 AI 写的这份改动。"
+        }
+      ]
+    }
+  ]
+}

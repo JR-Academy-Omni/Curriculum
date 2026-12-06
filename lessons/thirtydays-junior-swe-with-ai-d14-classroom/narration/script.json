@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d14-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 14 · 修复并写下排查假设",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 14,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 14 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "动手之前写下至少 3 条假设，每条写“如果成立，会看到什么”",
+      "排除要靠亲眼看到的观察：201 而不是 500、typeof 打印出 number",
+      "根因：路由用 String() 把 title 强行转成文字，绕过了检查；修复不改变 null 的 400"
+    ],
+    "quiz": [
+      {
+        "id": "q1-typeof",
+        "slideId": "detail",
+        "question": "You log typeof req.body.title for {\"title\":123}. What do you see?",
+        "questionZh": "发 {\"title\":123}，在路由里打印 typeof req.body.title，看到什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "string",
+            "labelZh": "string"
+          },
+          {
+            "id": "b",
+            "label": "object",
+            "labelZh": "object"
+          },
+          {
+            "id": "c",
+            "label": "number",
+            "labelZh": "number"
+          },
+          {
+            "id": "d",
+            "label": "undefined",
+            "labelZh": "undefined"
+          }
+        ],
+        "answer": "c",
+        "explanation": "打印出 number：JSON 解析保留了数字类型，转换不是在 express.json() 发生的。",
+        "explanationEn": "It prints number: JSON parsing keeps the type, so the conversion is not in express.json()."
+      },
+      {
+        "id": "q2-null",
+        "slideId": "detail",
+        "question": "Why does null still get 400 after the patch?",
+        "questionZh": "装上补丁后，为什么 null 仍然得到 400？",
+        "options": [
+          {
+            "id": "a",
+            "label": "null is turned into an empty string by ??, and the store rejects empty titles",
+            "labelZh": "null 被 ?? 变成空串，交给存储层后被“标题不能为空”拒绝"
+          },
+          {
+            "id": "b",
+            "label": "Express rejects null",
+            "labelZh": "Express 拒绝 null"
+          },
+          {
+            "id": "c",
+            "label": "The test is skipped",
+            "labelZh": "那条测试被跳过了"
+          },
+          {
+            "id": "d",
+            "label": "null is a number",
+            "labelZh": "null 是数字"
+          }
+        ],
+        "answer": "a",
+        "explanation": "String(null ?? \"\") 是空串，addTodo 判断 trimmed 为空，抛 ValidationError，所以是 400。",
+        "explanationEn": "String(null ?? \"\") is an empty string; addTodo throws ValidationError for an empty title, so it is 400."
+      },
+      {
+        "id": "q3-string",
+        "slideId": "demo",
+        "question": "What does String([\"a\", \"b\"]) produce?",
+        "questionZh": "String([\"a\", \"b\"]) 得到什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "[\"a\",\"b\"]",
+            "labelZh": "[\"a\",\"b\"]"
+          },
+          {
+            "id": "b",
+            "label": "a,b",
+            "labelZh": "a,b"
+          },
+          {
+            "id": "c",
+            "label": "[object Array]",
+            "labelZh": "[object Array]"
+          },
+          {
+            "id": "d",
+            "label": "It throws",
+            "labelZh": "报错"
+          }
+        ],
+        "answer": "b",
+        "explanation": "String() 把数组拼成 a,b，于是存成了一个合法的字符串标题。",
+        "explanationEn": "String() joins the array into a,b, which becomes a valid string title."
+      },
+      {
+        "id": "q4-first",
+        "slideId": "practice",
+        "question": "You fixed the code first and then wrote the hypotheses. What should you do?",
+        "questionZh": "你先改了代码，事后才补写假设。该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Invent a neat line of reasoning",
+            "labelZh": "编一条整齐的思路"
+          },
+          {
+            "id": "b",
+            "label": "Leave the table empty",
+            "labelZh": "表格留空"
+          },
+          {
+            "id": "c",
+            "label": "Copy the reference answer",
+            "labelZh": "照抄参考答案"
+          },
+          {
+            "id": "d",
+            "label": "Honestly write the first idea you actually had, even if it is messy",
+            "labelZh": "诚实写下当时真实的第一个想法，哪怕不整齐"
+          }
+        ],
+        "answer": "d",
+        "explanation": "“第一个怀疑”不能是事后编的，它必须是你一开始写下的那一条。",
+        "explanationEn": "The first suspicion must be what you really thought first, not something made up afterwards."
+      },
+      {
+        "id": "q5-fix",
+        "slideId": "verify",
+        "question": "What is the fix in users.ts?",
+        "questionZh": "users.ts 里的修法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Convert with Number() instead",
+            "labelZh": "改用 Number() 转换"
+          },
+          {
+            "id": "b",
+            "label": "Check typeof title !== \"string\" and return 400 VALIDATION_ERROR",
+            "labelZh": "判断 typeof title !== \"string\" 就返回 400 VALIDATION_ERROR"
+          },
+          {
+            "id": "c",
+            "label": "Remove the trim in the store",
+            "labelZh": "删掉存储层的 trim"
+          },
+          {
+            "id": "d",
+            "label": "Change the test to expect 201",
+            "labelZh": "把测试改成期望 201"
+          }
+        ],
+        "answer": "b",
+        "explanation": "改回显式的类型判断：不是字符串就返回 400 和 VALIDATION_ERROR，message 是 title must be a string。",
+        "explanationEn": "Restore the explicit type check: if title is not a string, return 400 VALIDATION_ERROR with title must be a string."
+      }
+    ],
+    "next": "Day 15 · 写两份排查记录"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你复现了第二个问题，一个不报错的问题。今天修好它。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "但今天的重点在过程：先写假设，再一条条用观察去排除，全部记下来。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张表，三条假设，两条被排除，一条成立。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先写 3 条假设，再动手",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "三层",
+          "text": "动手之前，先写三条假设。最简单的办法，是沿着第二天那张图，每一层写一条。你看右边。"
+        },
+        {
+          "id": "idea-02",
+          "title": "能被观察",
+          "text": "每条都写上：如果它成立，我会看到什么。这样一次观察，就能判断它。"
+        },
+        {
+          "id": "idea-03",
+          "title": "开头就记",
+          "text": "一定开头就记。第一个想法哪怕错了，也是这份记录里最有价值的部分。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "排除要靠亲眼看到的输出",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "排除一",
+          "text": "第一条：存储层放过了数字。可要是数字真到了那里，去空格那一步会直接报错，应该是五零零。实际是两百零一，排除。"
+        },
+        {
+          "id": "detail-02",
+          "title": "排除二",
+          "text": "第二条：解析的时候把数字变成了字符串。在路由里临时打印一下类型，看到的是数字。排除，记得删掉打印。"
+        },
+        {
+          "id": "detail-03",
+          "title": "null",
+          "text": "还剩一个谜：空值为什么还是四零零？它被变成了空字符串，然后被“标题不能为空”拦下了。空值是这次唯一守规矩的。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。要排除“存储层放过了数字”，哪个观察最便宜？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。数字真到了去空格那一步，会报错变成五零零。实际是两百零一，所以它根本没到那里。"
+          },
+          "wrong:rewrite": {
+            "text": "为了排除一个假设重写整层，相当于为了确认钥匙在不在口袋，把裤子拆了。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:feeling": {
+            "text": "排除不能靠感觉。每次排除，都要对应一个能重现的观察。再选一次。"
+          },
+          "other": {
+            "text": "想一想：要是数字真到了右边那一行，会发生什么？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第二个：数字到了去空格那一步会是五零零，实际是两百零一，所以排除。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 帮你设计观察，不给答案",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "可以请 AI 帮你设计观察。你看左边，注意我的问法。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：不要直接告诉我答案；只告诉我最便宜的那一个观察。"
+        },
+        {
+          "id": "demo-03",
+          "title": "找到了",
+          "text": "一条条排除下来，你看右边，路由在交给存储层之前，用转成文字的函数把标题硬转了一遍。"
+        },
+        {
+          "id": "demo-04",
+          "title": "转换",
+          "text": "数字变成文字，对象变成方括号 object Object，到了存储层，全是合法的字符串。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "假设",
+          "text": "轮到你了。先写三条假设，排好序。"
+        },
+        {
+          "id": "practice-02",
+          "title": "排除",
+          "text": "在 CareerOS 的中间对话框里，把右边这段发给 AI，让它帮你设计观察。每做完一个，马上填表。然后写根因，最小修复，存输出，提交，快进合并。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这张假设表，比修好问题本身更能说明你是怎么想的。"
+          },
+          "wrong:ruled-out": {
+            "text": "每次排除都对应一个能重现的观察：一次输出、一段读到的代码、一个小测试。补上它们。"
+          },
+          "wrong:first": {
+            "text": "诚实写下你当时实际的第一个想法，哪怕它不整齐。事后补编的一条线，看不出你是怎么想的。"
+          },
+          "wrong:before-after": {
+            "text": "两份输出都要留：昨天的失败输出，和今天修复后的通过输出。"
+          },
+          "wrong:null-kept": {
+            "text": "修复不能改变其他输入原有的行为。空值原本就是四零零，要保持。跑一遍完整测试看看。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是修好的代码，你对照装补丁之前的写法读一遍。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "修法：改回显式的类型判断",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "修法",
+          "text": "你看左边，修法就是改回明确的类型判断：不是字符串，就返回四零零。"
+        },
+        {
+          "id": "verify-02",
+          "title": "根因",
+          "text": "根因一句话：路由把标题硬转成文字，绕过了检查。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交和合并",
+          "text": "提交以后，切回主线，快进合并。现在主线上，两个问题都修好了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：开头就写假设，排除要靠观察，修复不能改变别的输入。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们给两个问题各写一份排查记录，让没参与的人也看得懂。"
+        }
+      ]
+    }
+  ]
+}

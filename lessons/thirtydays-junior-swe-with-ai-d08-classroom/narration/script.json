@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d08-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 8 · 改到测试通过",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 8,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 8 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "动手之前先写下最小改动：哪个文件、改什么、放在哪里",
+      "兜底的 404 必须在所有路由之后、errorHandler 之前",
+      "先跑新测试，再跑 npm test；只改实现，不改测试"
+    ],
+    "quiz": [
+      {
+        "id": "q1-where",
+        "slideId": "detail",
+        "question": "Where does the catch-all 404 middleware go?",
+        "questionZh": "兜底的 404 中间件放在哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Before express.json()",
+            "labelZh": "express.json() 之前"
+          },
+          {
+            "id": "b",
+            "label": "After all routes and before errorHandler",
+            "labelZh": "所有路由之后、errorHandler 之前"
+          },
+          {
+            "id": "c",
+            "label": "After errorHandler",
+            "labelZh": "errorHandler 之后"
+          },
+          {
+            "id": "d",
+            "label": "Inside users.ts",
+            "labelZh": "users.ts 里面"
+          }
+        ],
+        "answer": "b",
+        "explanation": "中间件按顺序匹配：放在路由之后才不会拦住真实路由，放在 errorHandler 之前才能被调用到。",
+        "explanationEn": "Middleware matches in order: after the routes so it does not block them, before errorHandler."
+      },
+      {
+        "id": "q2-count",
+        "slideId": "demo",
+        "question": "After the fix, what does npm test show?",
+        "questionZh": "改完以后 npm test 显示什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tests: 14 skipped, 15 passed, 29 total",
+            "labelZh": "Tests: 14 skipped, 15 passed, 29 total"
+          },
+          {
+            "id": "b",
+            "label": "Tests: 14 skipped, 14 passed, 28 total",
+            "labelZh": "Tests: 14 skipped, 14 passed, 28 total"
+          },
+          {
+            "id": "c",
+            "label": "Tests: 1 failed",
+            "labelZh": "Tests: 1 failed"
+          },
+          {
+            "id": "d",
+            "label": "Tests: 29 passed",
+            "labelZh": "Tests: 29 passed"
+          }
+        ],
+        "answer": "a",
+        "explanation": "原来的 14 条加上新写的 1 条，一共 15 条通过，failed 为 0。",
+        "explanationEn": "The original 14 plus the new one: 15 passed and 0 failed."
+      },
+      {
+        "id": "q3-b",
+        "slideId": "detail",
+        "question": "What is the smallest change for candidate B?",
+        "questionZh": "候选 B 的最小改动是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rewrite the error handler",
+            "labelZh": "重写错误处理"
+          },
+          {
+            "id": "b",
+            "label": "Delete the health route",
+            "labelZh": "删掉健康检查路由"
+          },
+          {
+            "id": "c",
+            "label": "Add one line in createApp: app.disable(\"x-powered-by\")",
+            "labelZh": "在 createApp 里加一行 app.disable(\"x-powered-by\")"
+          },
+          {
+            "id": "d",
+            "label": "Change the test to expect Express",
+            "labelZh": "把测试改成期望 Express"
+          }
+        ],
+        "answer": "c",
+        "explanation": "候选 B 只要在 createApp 里加一行 app.disable(\"x-powered-by\")。",
+        "explanationEn": "Candidate B needs one line in createApp: app.disable(\"x-powered-by\")."
+      },
+      {
+        "id": "q4-change-test",
+        "slideId": "practice",
+        "question": "The test still fails. Should you edit the test so it passes?",
+        "questionZh": "测试还是失败，能改测试让它通过吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, that is the quickest",
+            "labelZh": "可以，最快"
+          },
+          {
+            "id": "b",
+            "label": "Yes, if the AI suggests it",
+            "labelZh": "AI 建议就可以"
+          },
+          {
+            "id": "c",
+            "label": "Yes, delete the failing assertion",
+            "labelZh": "可以，删掉失败的断言"
+          },
+          {
+            "id": "d",
+            "label": "No; today you change only the implementation, unless the test itself is wrong",
+            "labelZh": "不行：今天只改实现，除非测试本身写错了"
+          }
+        ],
+        "answer": "d",
+        "explanation": "为了让测试通过去改测试，测试就失去了意义。今天只改实现。",
+        "explanationEn": "Changing the test to make it pass defeats the test. Today you change only the implementation."
+      },
+      {
+        "id": "q5-refactor",
+        "slideId": "verify",
+        "question": "The AI also tidied up two other files. What do you do?",
+        "questionZh": "AI 顺手把另外两个文件也整理了一下，怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep it, tidier is better",
+            "labelZh": "留着，越整齐越好"
+          },
+          {
+            "id": "b",
+            "label": "Ask it to undo the extra changes and keep only what the test needs",
+            "labelZh": "让它撤销多余部分，只留让测试通过所需的改动"
+          },
+          {
+            "id": "c",
+            "label": "Commit everything with a long message",
+            "labelZh": "全部提交，写一条长信息"
+          },
+          {
+            "id": "d",
+            "label": "Delete the new test",
+            "labelZh": "删掉新测试"
+          }
+        ],
+        "answer": "b",
+        "explanation": "这个提交只做一件事。想改的别处记下来，另开一个提交。",
+        "explanationEn": "This commit does one thing. Note the other changes and make them in a separate commit."
+      }
+    ],
+    "next": "Day 9 · 列边界情况并补测试"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你写了一个故意失败的测试，还提交了。今天让它变绿。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "但有个要求：用最小的改动，而且别弄坏其他测试。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时全部测试通过，这次提交只改了一个文件。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "动手之前，先写下最小改动",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先写下来",
+          "text": "动手之前，先在笔记里写一句：改哪个文件，改什么，放在哪里。"
+        },
+        {
+          "id": "idea-02",
+          "title": "超过两个文件",
+          "text": "要是你的计划涉及两个以上的文件，回头想想，有没有更小的做法。"
+        },
+        {
+          "id": "idea-03",
+          "title": "回忆地图",
+          "text": "再回忆第二天那张地图。你看右边，错误处理在最后，不存在的路径，要在它之前被接住。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "app.ts 里加一个兜底",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "三行",
+          "text": "最小的改动，就是右边黄色这几行：没有任何路由匹配时，返回四零四和 JSON。"
+        },
+        {
+          "id": "detail-02",
+          "title": "候选 B",
+          "text": "要是你昨天选的是候选 B，改动更小，在创建应用的地方加一行，关掉那个响应头就行。"
+        },
+        {
+          "id": "detail-03",
+          "title": "只改实现",
+          "text": "还有一条：今天只改实现。为了让测试通过去改测试，那叫作弊。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。要是把兜底的四零四，放在所有路由前面，会发生什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。中间件按顺序匹配，兜底的放在前面，所有请求都先被它接住，连健康检查也是四零四。"
+          },
+          "wrong:no-effect": {
+            "text": "Express 不会帮你挑，它只按顺序往下走，谁先匹配谁处理。再选一次。"
+          },
+          "wrong:only-unknown": {
+            "text": "它可分不清谁是“不存在的路径”。放在前面，它就像门口一位过分认真的保安，谁都拦。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "回想第二天的地图，请求按什么顺序往下走？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第三个：放在前面，所有请求都变成四零四。兜底的要放在所有路由之后、错误处理之前。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 只改最少的代码",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在看我怎么让 AI 改。你看左边。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色这两句。不要重构，不要碰别的文件和测试；改完告诉我改了哪几行。"
+        },
+        {
+          "id": "demo-03",
+          "title": "先新后全",
+          "text": "改完先只跑新测试，一条通过。再跑全部测试，你看右边，十五条通过，零条失败。"
+        },
+        {
+          "id": "demo-04",
+          "title": "十五",
+          "text": "十五条，就是原来的十四条，加上昨天你亲手写的那一条。它终于转正了。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先写",
+          "text": "轮到你了。先在笔记里写下你认为的最小改动。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "然后在 CareerOS 的中间对话框里，把右边这段发给 AI。改完自己把差异从头读一遍，先跑新测试，再跑全部。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "把结果填进笔记，提交，再对照左边四条打勾。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。一个小而干净的提交，评审的人会谢谢你。"
+          },
+          "wrong:green": {
+            "text": "有别的测试失败了，说明你的改动影响到了别处。把差异和失败输出一起发给 AI，问它为什么，优先缩小改动。"
+          },
+          "wrong:small": {
+            "text": "这个提交只做一件事。想改的别处先记下来，另开一个提交。让 AI 撤销多余的部分。"
+          },
+          "wrong:tests-kept": {
+            "text": "今天只改实现。把测试改回昨天的样子，再想办法让实现满足它。"
+          },
+          "wrong:order": {
+            "text": "兜底的四零四必须放在所有路由之后、错误处理之前。放在前面，所有请求都会变成四零四。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是最小的改动，就这几行，你照着加在错误处理之前，再跑测试。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "写清楚为什么它够小",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "写清楚",
+          "text": "最后在笔记里写清楚。你看左边：改了哪个文件，测试结果，还有它为什么够小。"
+        },
+        {
+          "id": "verify-02",
+          "title": "每一行",
+          "text": "差异里的每一行，你都要能说出它是干什么的。说不出来的，就是多余的。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先写下最小改动，放对位置，先跑新测试再跑全部。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们学着像评审一样，读一份别人写的改动。"
+        }
+      ]
+    }
+  ]
+}

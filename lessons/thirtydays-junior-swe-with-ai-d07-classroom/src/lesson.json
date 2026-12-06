@@ -1,0 +1,258 @@
+{
+  "hero": "先写一个会失败的测试",
+  "lead": "针对一个现在还没有的行为，先写测试，并确认它因为“行为缺失”而失败。",
+  "outcome": {
+    "strong": "tests 里一个新的测试文件，加上 `notes/day07-failing-output.txt`：它失败时的完整输出",
+    "visual": {
+      "kind": "terminal",
+      "title": "notes/day07-failing-output.txt",
+      "lines": [
+        "$ npx jest tests/unknown-route.test.ts",
+        "FAIL tests/unknown-route.test.ts",
+        "    Expected pattern: /application\\/json/",
+        "    Received string:  \"text/html; charset=utf-8\""
+      ],
+      "marks": [
+        2,
+        4
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "两个候选行为，选一个",
+    "points": [
+      {
+        "head": "A：不存在的路径",
+        "text": "GET /no-such-path 应得到 JSON 404，error 为 NOT_FOUND；现在是一页 HTML"
+      },
+      {
+        "head": "B：不再暴露 X-Powered-By",
+        "text": "现在的响应头里有 X-Powered-By: Express"
+      },
+      {
+        "head": "先看真实行为",
+        "text": "用 curl -i 在运行的服务上看一眼，再写期望"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "候选",
+        "期望",
+        "现在"
+      ],
+      "rows": [
+        [
+          "A",
+          "GET /no-such-path → 404，JSON，error 为 NOT_FOUND",
+          "404，一页 HTML（text/html）"
+        ],
+        [
+          "B",
+          "响应头里没有 X-Powered-By",
+          "X-Powered-By: Express"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 写成断言",
+    "title": "断言要检查“新增的那部分”",
+    "points": [
+      {
+        "head": "先写一句期望",
+        "text": "GET /no-such-path 应返回 404，内容是 JSON，error 为 NOT_FOUND"
+      },
+      {
+        "head": "只断言 404 不够",
+        "text": "现在就已经是 404，测试一开始就是绿的"
+      },
+      {
+        "head": "检查新东西",
+        "text": "Content-Type 和 error 字段，才是现在还没有的"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "tests/unknown-route.test.ts",
+      "lines": [
+        "import request from \"supertest\";",
+        "",
+        "import { testApp } from \"./helpers\";",
+        "",
+        "describe(\"unknown routes\", () => {",
+        "  it(\"answers a path that does not exist with a JSON 404\", async () => {",
+        "    const res = await request(testApp()).get(\"/no-such-path\");",
+        "    expect(res.status).toBe(404);",
+        "    expect(res.headers[\"content-type\"]).toMatch(/application\\/json/);",
+        "    expect(res.body.error).toBe(\"NOT_FOUND\");",
+        "  });",
+        "});"
+      ],
+      "marks": [
+        9,
+        10
+      ],
+      "start": 1
+    }
+  },
+  "check": {
+    "question": [
+      "新测试运行后报 Cannot find module。这说明什么？",
+      "The new test fails with Cannot find module. What does that tell you?"
+    ],
+    "options": [
+      {
+        "label": [
+          "项目缺了这个行为，正是我们要的红",
+          "The project lacks the behaviour; this is the red we want"
+        ],
+        "outcome": "wrong:not-behaviour"
+      },
+      {
+        "label": [
+          "测试本身写错了，先修测试再运行",
+          "The test itself is wrong; fix it and run again"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "代码有 bug，马上去改实现",
+          "The code has a bug; change the implementation now"
+        ],
+        "outcome": "wrong:blame-code"
+      }
+    ],
+    "rightNote": "要的红，是 Received 和期望不一样",
+    "retryNote": "想一想：这个错误，是项目缺功能，还是测试跑不起来？",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "失败信息",
+        "说明什么"
+      ],
+      "rows": [
+        [
+          "语法错误、Cannot find module",
+          "测试写错了"
+        ],
+        [
+          "Expected 和 Received 的值不同",
+          "项目缺这个行为"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "demo": {
+    "title": "让 AI 只写测试，不改实现",
+    "ask": "我要给 todo-api 写一个测试，期望是：请求一个不存在的路径，得到 JSON 格式的 404。请照 tests/todos.test.ts 的风格给我一个测试，断言要同时检查 Content-Type 和 error 字段。只写测试，不要改实现。",
+    "marks": [
+      "同时检查 Content-Type 和 error 字段",
+      "只写测试，不要改实现"
+    ],
+    "resultLabel": "运行它，存下失败输出",
+    "result": {
+      "kind": "terminal",
+      "title": "notes/day07-failing-output.txt",
+      "lines": [
+        "$ npx jest tests/unknown-route.test.ts",
+        "FAIL tests/unknown-route.test.ts",
+        "    Expected pattern: /application\\/json/",
+        "    Received string:  \"text/html; charset=utf-8\""
+      ],
+      "marks": [
+        2,
+        4
+      ]
+    },
+    "note": "测试直接通过了？说明没测到新行为，回去加强断言。"
+  },
+  "practice": {
+    "how": "先用 curl -i 看现在的行为，在笔记写一句期望。再把 ① 发给 AI 拿到测试，只运行这一个文件，把完整输出存进 notes/day07-failing-output.txt，提交这个红色的提交。",
+    "checks": [
+      {
+        "id": "red",
+        "text": "只运行这个新测试，它是红的（失败）"
+      },
+      {
+        "id": "reason",
+        "text": "失败输出写着 Received 和期望不一样，不是语法错误或找不到模块"
+      },
+      {
+        "id": "one",
+        "text": "今天只写了一个测试，只检查一个行为"
+      },
+      {
+        "id": "commit",
+        "text": "提交里只有新测试和失败输出两个文件"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 写好期望后，发这段",
+        "text": "我要给 todo-api 写一个测试，期望是：请求一个不存在的路径，得到 JSON 格式的 404。请照 tests/todos.test.ts 的风格给我一个测试，断言要同时检查 Content-Type 和 error 字段。只写测试，不要改实现。"
+      }
+    ],
+    "answer": {
+      "kind": "code",
+      "file": "tests/unknown-route.test.ts",
+      "lines": [
+        "import request from \"supertest\";",
+        "",
+        "import { testApp } from \"./helpers\";",
+        "",
+        "describe(\"unknown routes\", () => {",
+        "  it(\"answers a path that does not exist with a JSON 404\", async () => {",
+        "    const res = await request(testApp()).get(\"/no-such-path\");",
+        "    expect(res.status).toBe(404);",
+        "    expect(res.headers[\"content-type\"]).toMatch(/application\\/json/);",
+        "    expect(res.body.error).toBe(\"NOT_FOUND\");",
+        "  });",
+        "});"
+      ],
+      "marks": [
+        9,
+        10
+      ],
+      "start": 1
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "红得对不对",
+    "visual": {
+      "kind": "terminal",
+      "title": "notes/day07-failing-output.txt",
+      "lines": [
+        "$ npx jest tests/unknown-route.test.ts",
+        "FAIL tests/unknown-route.test.ts",
+        "    Expected pattern: /application\\/json/",
+        "    Received string:  \"text/html; charset=utf-8\""
+      ],
+      "marks": [
+        2,
+        4
+      ]
+    },
+    "fixes": [
+      {
+        "head": "红的理由要对",
+        "text": "Received 是 text/html，期望是 JSON：这是行为缺失"
+      },
+      {
+        "head": "这是一个红色提交",
+        "text": "测试故意还没通过，明天让它变绿"
+      }
+    ],
+    "save": "`git add tests/unknown-route.test.ts notes/day07-failing-output.txt`，再 `git commit -m \"Day 7: failing test for JSON 404 on unknown routes\"`。"
+  },
+  "wrap": {
+    "transfer": "先看到测试失败，才能证明它真的在检查新行为。一开始就通过的测试，可能什么也没测。"
+  }
+}

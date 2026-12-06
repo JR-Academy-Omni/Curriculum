@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d27-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 27 · 走完正常发布并留下三段证据",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 27,
+    "lessonId": "status-desk-healthy-release",
+    "note": "讲课稿依据 30 天入门 DevOps Day 27 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "门禁通过后按 10% → 50% → 100% 切流，每次切流后采一窗",
+      "三窗候选请求 20 / 100 / 200，均 0% 5xx、p95 86 ms，各绑权重与版本",
+      "完成状态建立在 100% 窗上；保留 v1.0.0 回退位，稳定零请求写无数据"
+    ],
+    "quiz": [
+      {
+        "id": "q1-order",
+        "slideId": "idea",
+        "question": "In what order are the weights routed?",
+        "questionZh": "按什么顺序切流？",
+        "options": [
+          {
+            "id": "a",
+            "label": "10% → 50% → 100%, sampling after each",
+            "labelZh": "10% → 50% → 100%，每次切完都采样"
+          },
+          {
+            "id": "b",
+            "label": "100% straight away",
+            "labelZh": "直接 100%"
+          },
+          {
+            "id": "c",
+            "label": "50% → 10% → 100%",
+            "labelZh": "50% → 10% → 100%"
+          },
+          {
+            "id": "d",
+            "label": "10% → 100%",
+            "labelZh": "10% → 100%"
+          }
+        ],
+        "answer": "a",
+        "explanation": "通过候选版门禁后，按顺序切入三个权重，每次切流后采样。",
+        "explanationEn": "After the gate, route the three weights in order and sample after each."
+      },
+      {
+        "id": "q2-ten",
+        "slideId": "rows",
+        "question": "What does the 10% window show?",
+        "questionZh": "10% 窗口是什么数据？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Candidate 200, 0/200",
+            "labelZh": "候选 200，0/200"
+          },
+          {
+            "id": "b",
+            "label": "Candidate 20, 8/20",
+            "labelZh": "候选 20，8/20"
+          },
+          {
+            "id": "c",
+            "label": "Stable 180, candidate 20, 0/20, 86 ms",
+            "labelZh": "稳定 180，候选 20，0/20，86 ms"
+          },
+          {
+            "id": "d",
+            "label": "Candidate 100, 0/100",
+            "labelZh": "候选 100，0/100"
+          }
+        ],
+        "answer": "c",
+        "explanation": "第一次观察通过，允许 50%。",
+        "explanationEn": "The first observation passes, allowing 50%."
+      },
+      {
+        "id": "q3-full",
+        "slideId": "rows",
+        "question": "What does the 100% window record for stable?",
+        "questionZh": "100% 窗口里稳定版记录什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "0% errors",
+            "labelZh": "0% 错误"
+          },
+          {
+            "id": "b",
+            "label": "0 requests, so no data",
+            "labelZh": "0 次请求，写无数据"
+          },
+          {
+            "id": "c",
+            "label": "180 requests",
+            "labelZh": "180 次"
+          },
+          {
+            "id": "d",
+            "label": "p95 72 ms",
+            "labelZh": "p95 72 ms"
+          }
+        ],
+        "answer": "b",
+        "explanation": "稳定无流量时报 0% 是常见错误；该窗无稳定版分母，留无数据。",
+        "explanationEn": "Reporting 0% for stable with no traffic is a common mistake; that window has no stable denominator, so write no data."
+      },
+      {
+        "id": "q4-done",
+        "slideId": "rows",
+        "question": "Which window does the completion status rest on?",
+        "questionZh": "完成状态以哪一窗为准？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The 10% window",
+            "labelZh": "10% 窗口"
+          },
+          {
+            "id": "b",
+            "label": "The gate",
+            "labelZh": "门禁"
+          },
+          {
+            "id": "c",
+            "label": "The 50% window",
+            "labelZh": "50% 窗口"
+          },
+          {
+            "id": "d",
+            "label": "The final 100% sample",
+            "labelZh": "100% 的最后一次采样"
+          }
+        ],
+        "answer": "d",
+        "explanation": "第三次观察通过，v1.1.0 发布已复核，保留 v1.0.0 回退位。",
+        "explanationEn": "The third observation passes; v1.1.0 is reviewed and v1.0.0 stays as the fallback."
+      },
+      {
+        "id": "q5-keep",
+        "slideId": "verify",
+        "question": "What should the handover keep?",
+        "questionZh": "交接要保留什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only the last window",
+            "labelZh": "只留最后一窗"
+          },
+          {
+            "id": "b",
+            "label": "A merged total of 320",
+            "labelZh": "合并成 320 次"
+          },
+          {
+            "id": "c",
+            "label": "Nothing after acceptance",
+            "labelZh": "验收后什么都不留"
+          },
+          {
+            "id": "d",
+            "label": "Three separate observation windows",
+            "labelZh": "三份独立的观测"
+          }
+        ],
+        "answer": "d",
+        "explanation": "只保存最后一窗是常见错误；交接保留三份独立观测。",
+        "explanationEn": "Saving only the last window is a common mistake; keep three separate observations."
+      }
+    ],
+    "next": "Day 28 · 走完故障发布与恢复"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天演练的是被拒绝。今天走一次完整的正常发布，从门禁一直到全量。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份发布交付记录：三个观察窗，各自的请求数，三窗都是零错误、八十六毫秒。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "一道门禁，三个窗口",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "门禁",
+          "text": "你看这条线。先按第十天的顺序过门禁，候选还是零。"
+        },
+        {
+          "id": "idea-02",
+          "title": "三个窗口",
+          "text": "然后按顺序切百分之十、五十、一百，每切一次，就采一窗。候选请求分别是二十、一百、两百。"
+        },
+        {
+          "id": "idea-03",
+          "title": "每窗判定",
+          "text": "每一窗都用第十二天的判定式：请求够二十，错误不超过百分之五，九十五分位不超过两百。"
+        },
+        {
+          "id": "idea-04",
+          "title": "最后一窗定结论",
+          "text": "看下面这一句：完成状态建立在百分之百那一窗上，一点零点零的回退位还留着。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "发布交付四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "门禁",
+          "text": "你看今天的四格。门禁：就绪检查两百，状态查询两百，通过，候选仍是零。"
+        },
+        {
+          "id": "rows-02",
+          "title": "百分之十",
+          "text": "百分之十：稳定一百八十，候选二十，零错误，八十六毫秒。第一次观察通过，允许五十。"
+        },
+        {
+          "id": "rows-03",
+          "title": "百分之五十",
+          "text": "百分之五十：两边各一百，候选零错误，八十六毫秒。第二次观察通过，允许一百。"
+        },
+        {
+          "id": "rows-04",
+          "title": "百分之百",
+          "text": "百分之百：稳定零，候选两百，零错误，八十六毫秒。第三次观察通过，一点一点零发布已复核，保留一点零点零回退位。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。交接记录里只留百分之百那一窗，够不够？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。三窗各自证明一档：百分之十、五十、一百。少一窗，复核的人就看不出你是一步步走上来的。"
+          },
+          "wrong:lastonly": {
+            "text": "只留最后一窗，复核的人不知道前面两档有没有真的观察过。再选一次。"
+          },
+          "wrong:merge": {
+            "text": "合成三百二十次，比例和分母就对不上任何一档了。每窗单独记。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：三窗各有多少候选请求？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不够。三窗都留，各自绑定权重、候选版本和分母。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对全量窗",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对全量那一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：第三次观察通过，一点一点零发布已复核，保留一点零点零回退位。"
+        },
+        {
+          "id": "demo-04",
+          "title": "稳定版那一格",
+          "text": "全量窗里稳定版零次请求，那一格写无数据。别手一快写成零错误，好像稳定版也考了满分，其实它没进考场。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，选正常候选版，过门禁，再按顺序切到三个比例。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "每次切流后采样，记下这一窗的数据和判定；最后给交接人附上原稳定版、回滚触发规则和恢复核对方式。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这份交付记录，交给谁复核都能读回每一步。"
+          },
+          "wrong:bind": {
+            "text": "每一窗写上三样：哪个比例，哪个候选版本，候选请求数。"
+          },
+          "wrong:final": {
+            "text": "完成状态挪到百分之百那一窗之后写：候选两百次，零错误，八十六毫秒。"
+          },
+          "wrong:nodata": {
+            "text": "全量窗的稳定版零次请求，错误和延迟写无数据。"
+          },
+          "wrong:handover": {
+            "text": "给交接人补上三样：原稳定版一点零点零，回滚触发规则，恢复核对方式。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的发布交付四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，只保存最后一窗。交接要留三份独立的观测。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，稳定版没流量时报零错误。那一窗没有稳定版的分母，写无数据。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，验收以后马上删旧版本。保留能复核的回退位，等明确关闭窗口。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：三窗的顺序和分母都要能读回。用自己构建的候选时，换成你实际登记的版本和摘要。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：三窗各绑权重和候选版本，分母是二十、一百、两百，完成状态看百分之百那一窗。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设百分之五十那一窗突然超过错误门槛，标出停止点，重写最终回执。明天，我们走完一次故障发布和恢复。"
+        }
+      ]
+    }
+  ]
+}

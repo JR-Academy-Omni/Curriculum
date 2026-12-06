@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d10-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 10 · 把检查串成发布门禁",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 10,
+    "lessonId": "status-desk-release-gate",
+    "note": "讲课稿依据 30 天入门 DevOps Day 10 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "门禁顺序：核对版本与配置 → 探测就绪 → 验证业务响应 → 允许 10%",
+      "门禁只读：通过只开放下一步，候选仍是 0%",
+      "通过和失败都留回执；失败分支不用回滚，修好从门禁重来"
+    ],
+    "quiz": [
+      {
+        "id": "q1-order",
+        "slideId": "idea",
+        "question": "What is the gate order?",
+        "questionZh": "门禁的顺序是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Route 10% → readiness → config",
+            "labelZh": "切 10% → 就绪 → 配置"
+          },
+          {
+            "id": "b",
+            "label": "Version and config → readiness → business response → allow 10%",
+            "labelZh": "版本与配置 → 就绪 → 业务响应 → 允许 10%"
+          },
+          {
+            "id": "c",
+            "label": "Business response only",
+            "labelZh": "只看业务响应"
+          },
+          {
+            "id": "d",
+            "label": "Readiness → route 100%",
+            "labelZh": "就绪 → 切 100%"
+          }
+        ],
+        "answer": "b",
+        "explanation": "门禁决策表：核对版本与配置 → 探测就绪 → 验证业务响应 → 允许 10%。",
+        "explanationEn": "The gate table: check version and config → probe readiness → verify the business response → allow 10%."
+      },
+      {
+        "id": "q2-input",
+        "slideId": "rows",
+        "question": "A required item is missing. What does the gate do?",
+        "questionZh": "缺少必填项，门禁怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Reject the candidate and keep the original routing",
+            "labelZh": "拒绝候选，保持原路由"
+          },
+          {
+            "id": "b",
+            "label": "Route 10% anyway",
+            "labelZh": "照样切 10%"
+          },
+          {
+            "id": "c",
+            "label": "Roll back",
+            "labelZh": "回滚"
+          },
+          {
+            "id": "d",
+            "label": "Fill in a default secret",
+            "labelZh": "自动填一个默认凭证"
+          }
+        ],
+        "answer": "a",
+        "explanation": "缺必填项或版本不符，拒绝候选且保持原路由。",
+        "explanationEn": "Missing required items or a wrong version: reject the candidate and keep routing unchanged."
+      },
+      {
+        "id": "q3-probe",
+        "slideId": "rows",
+        "question": "Which probe comes first?",
+        "questionZh": "先探测哪一个？",
+        "options": [
+          {
+            "id": "a",
+            "label": "/status, then /readyz",
+            "labelZh": "先 /status，再 /readyz"
+          },
+          {
+            "id": "b",
+            "label": "Only /livez",
+            "labelZh": "只探测 /livez"
+          },
+          {
+            "id": "c",
+            "label": "/readyz, then /status",
+            "labelZh": "先 /readyz，再 /status"
+          },
+          {
+            "id": "d",
+            "label": "None; route first",
+            "labelZh": "不探测，先切流"
+          }
+        ],
+        "answer": "c",
+        "explanation": "先就绪，再校验业务状态、feed 和响应版本。",
+        "explanationEn": "Readiness first, then the business state, feed, and response release."
+      },
+      {
+        "id": "q4-reuse",
+        "slideId": "verify",
+        "question": "You retry after a fix. Which gate result do you use?",
+        "questionZh": "修好后重试，用哪一次门禁结果？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The old passing receipt",
+            "labelZh": "以前那张通过回执"
+          },
+          {
+            "id": "b",
+            "label": "The old failing receipt",
+            "labelZh": "以前那张失败回执"
+          },
+          {
+            "id": "c",
+            "label": "No gate is needed",
+            "labelZh": "不需要门禁"
+          },
+          {
+            "id": "d",
+            "label": "A full new gate run with a new receipt",
+            "labelZh": "用新输入跑完整门禁，记录新回执"
+          }
+        ],
+        "answer": "d",
+        "explanation": "重试时复用旧门禁是常见错误；以新输入运行完整门禁并记录新回执。",
+        "explanationEn": "Reusing an old gate is a common mistake. Run the full gate with new input and record a new receipt."
+      },
+      {
+        "id": "q5-rollback",
+        "slideId": "verify",
+        "question": "Why does the failed gate branch need no rollback?",
+        "questionZh": "为什么门禁失败分支不需要回滚？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The gate has no permission to change routing",
+            "labelZh": "门禁没有切流权限"
+          },
+          {
+            "id": "b",
+            "label": "Rollbacks are never needed",
+            "labelZh": "从来都不需要回滚"
+          },
+          {
+            "id": "c",
+            "label": "The candidate is already at 100%",
+            "labelZh": "候选已经是 100%"
+          },
+          {
+            "id": "d",
+            "label": "The stable release was deleted",
+            "labelZh": "稳定版已经删了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "通过和失败都必须留回执。失败分支无需回滚，因为门禁没有切流权限。",
+        "explanationEn": "Both outcomes need a receipt. The failed branch needs no rollback because the gate cannot change routing."
+      }
+    ],
+    "next": "Day 11 · 把 10% 流量切给候选版"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。第六天你见过门禁拒绝缺配置，昨天又见过候选冒烟通过。今天把这些检查串成一道门。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张门禁决策表：每一步要什么证据，什么时候放行，什么时候原地不动。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "门禁的四步",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "四步",
+          "text": "你看这条线。第一步核对版本和配置，第二步探测就绪，第三步验证业务响应，第四步才允许切到百分之十。"
+        },
+        {
+          "id": "idea-02",
+          "title": "失败分支",
+          "text": "下面这条虚线是失败分支：任何一步不通过，就保持原路由，留一张回执。"
+        },
+        {
+          "id": "idea-03",
+          "title": "门禁不切流",
+          "text": "注意，门禁本身只读，不改流量。通过了也只是打开下一步，候选还是零。"
+        },
+        {
+          "id": "idea-04",
+          "title": "两张回执",
+          "text": "看下面这一句：通过要留回执，失败也要留回执。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "门禁决策四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "输入验证",
+          "text": "你看今天的四格。输入验证：缺必填项，或者版本不符，就拒绝候选，保持原路由。"
+        },
+        {
+          "id": "rows-02",
+          "title": "探测顺序",
+          "text": "探测顺序：先就绪，再校验业务状态、状态来源和响应版本。"
+        },
+        {
+          "id": "rows-03",
+          "title": "通过回执",
+          "text": "通过回执：两个两百，门禁通过只开放下一步，候选仍是零。"
+        },
+        {
+          "id": "rows-04",
+          "title": "失败回执",
+          "text": "失败回执：记下失败原因；修好以后从门禁重新验证，不发送用户流量。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。门禁刚刚通过，候选版现在接多少流量？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。门禁只读，通过了只是打开下一步。真正切到百分之十，是发布人另外点的一步。"
+          },
+          "wrong:auto": {
+            "text": "门禁不带切流的权限。通过了，候选还是零，等发布人单独切。再选一次。"
+          },
+          "wrong:full": {
+            "text": "一步跳到全量，前面那些分批的规矩就白定了。门禁通过，候选还是零。再选一次。"
+          },
+          "other": {
+            "text": "再看右边这张通过回执：候选那一格写的是多少？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是零。门禁通过只开放下一步，切流是单独的操作。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对失败回执",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对失败回执这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：记录失败原因；修复后从门禁重新验证；不发送用户流量。"
+        },
+        {
+          "id": "demo-04",
+          "title": "不用回滚",
+          "text": "失败分支不用回滚，因为门禁根本没有切流的权限。它是保安，不是司机，车开不走。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，先写下门禁顺序和每一步需要的证据。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "用正常候选重放一次通过，用缺配置重放一次失败，再标出哪些动作能安全重试、哪些会改流量。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这道门谁来守都一样：证据够了才放，不够就原地不动。"
+          },
+          "wrong:nosideeffect": {
+            "text": "缺配置那一次，读一下比例：稳定版还是百分之百，没有任何切流动作。"
+          },
+          "wrong:who": {
+            "text": "每一步写清楚：谁看到了哪一条证据，才批准下一步。"
+          },
+          "wrong:order": {
+            "text": "顺序写全：核对版本与配置，探测就绪，验证业务响应，最后才允许百分之十。"
+          },
+          "wrong:retry": {
+            "text": "标出来：重跑门禁是只读的，可以安全重试；切流会改变流量，不能随手重来。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的门禁决策四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，门禁直接改路由。拆成只读的门禁，和单独的切流操作。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，重试的时候拿旧门禁的结果。用新的输入跑完整门禁，记下新回执。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，探测失败了却没写原因。留下失败的检查、版本，还有没变过的比例。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：通过和失败都要留回执。失败分支不用回滚，门禁没有切流权限。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：门禁按顺序查四步，门禁只读不切流，通过失败都留回执。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设业务探测超时，规定一次有上限的重试，和最终的停止条件。明天，我们第一次把百分之十的流量切给候选版。"
+        }
+      ]
+    }
+  ]
+}

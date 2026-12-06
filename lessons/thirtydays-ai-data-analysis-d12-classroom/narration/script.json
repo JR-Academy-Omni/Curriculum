@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-data-analysis-d12-classroom",
+  "course": "30 天入门数据分析",
+  "lesson": "Day 12 · 每月的三个关键数字",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Owner 2026-12-05 chose 刘飞 2.0 for the 30 days classroom series"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 12,
+    "lessonId": "ads-monthly-kpi",
+    "note": "讲课稿依据 30 天入门数据分析 Day 12 课文（jr-ai-learning ai-data-analysis-sprint）；练习数据、查询、检查项与参考成品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "每月三个数：已完成订单数、净销售额、客单价，照 Day 11 的定义表写",
+      "订单数用 COUNT(DISTINCT o.order_id)；客单价分母是当月已完成订单数",
+      "月份用 substr(order_date, 1, 7) 取“年-月”；12 个月加起来 168 张"
+    ],
+    "quiz": [
+      {
+        "id": "q1-three",
+        "slideId": "idea",
+        "question": "Which three numbers does the weekly meeting look at?",
+        "questionZh": "周会每个月都看的三个数是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Customers, products, states",
+            "labelZh": "顾客数、商品数、州数"
+          },
+          {
+            "id": "b",
+            "label": "Completed orders, net sales and average order value",
+            "labelZh": "已完成订单数、净销售额、客单价"
+          },
+          {
+            "id": "c",
+            "label": "Refunds, cancellations, discounts",
+            "labelZh": "退款、取消、折扣"
+          },
+          {
+            "id": "d",
+            "label": "Rows, columns, tables",
+            "labelZh": "行、列、表"
+          }
+        ],
+        "answer": "b",
+        "explanation": "月度订单数、净销售额、客单价，写对一次，以后每月换个日期就能重用。",
+        "explanationEn": "Monthly orders, net sales and average order value; write them right once and reuse them every month."
+      },
+      {
+        "id": "q2-count",
+        "slideId": "blanks",
+        "question": "Why COUNT(DISTINCT o.order_id) instead of COUNT(*)?",
+        "questionZh": "为什么订单数用 COUNT(DISTINCT o.order_id)，不用 COUNT(*)？",
+        "options": [
+          {
+            "id": "a",
+            "label": "After joining order_items there are many rows per order",
+            "labelZh": "连了订单明细，一张订单有好几行"
+          },
+          {
+            "id": "b",
+            "label": "COUNT(*) is slower",
+            "labelZh": "COUNT(*) 更慢"
+          },
+          {
+            "id": "c",
+            "label": "DISTINCT looks nicer",
+            "labelZh": "DISTINCT 好看"
+          },
+          {
+            "id": "d",
+            "label": "There is no difference",
+            "labelZh": "没区别"
+          }
+        ],
+        "answer": "a",
+        "explanation": "连了明细后一张订单有很多行，COUNT(*) 会数成明细行数。",
+        "explanationEn": "After the join, one order has several rows, so COUNT(*) would count order lines."
+      },
+      {
+        "id": "q3-month",
+        "slideId": "blanks",
+        "question": "Why take the month with substr(order_date, 1, 7)?",
+        "questionZh": "为什么月份用 substr(order_date, 1, 7)？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It removes the year",
+            "labelZh": "去掉年份"
+          },
+          {
+            "id": "b",
+            "label": "It is shorter to type",
+            "labelZh": "打字少"
+          },
+          {
+            "id": "c",
+            "label": "It keeps year and month, so July of different years do not mix",
+            "labelZh": "保留年和月，不同年份的同一个月不会混"
+          },
+          {
+            "id": "d",
+            "label": "It sorts by day",
+            "labelZh": "按日排序"
+          }
+        ],
+        "answer": "c",
+        "explanation": "只截月份数字，不同年份的同一个月会混在一起。取“年-月”就不会。",
+        "explanationEn": "Taking only the month number mixes the same month from different years; year-month keeps them apart."
+      },
+      {
+        "id": "q4-high",
+        "slideId": "verify",
+        "question": "Which month has the highest average order value?",
+        "questionZh": "哪个月客单价最高？",
+        "options": [
+          {
+            "id": "a",
+            "label": "2025-11",
+            "labelZh": "2025 年 11 月"
+          },
+          {
+            "id": "b",
+            "label": "2025-07",
+            "labelZh": "2025 年 7 月"
+          },
+          {
+            "id": "c",
+            "label": "2026-06",
+            "labelZh": "2026 年 6 月"
+          },
+          {
+            "id": "d",
+            "label": "2025-09, $200.64 on 11 orders",
+            "labelZh": "2025 年 9 月，$200.64，11 张订单"
+          }
+        ],
+        "answer": "d",
+        "explanation": "2025-09 客单价 $200.64 最高，但只有 11 张订单，要想想是不是订单少造成的。",
+        "explanationEn": "2025-09 is highest at $200.64, but on only 11 orders, so consider whether the small count explains it."
+      },
+      {
+        "id": "q5-total",
+        "slideId": "demo",
+        "question": "What should the 12 monthly order counts add up to?",
+        "questionZh": "12 个月的订单数加起来应该是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "190",
+            "labelZh": "190"
+          },
+          {
+            "id": "b",
+            "label": "168",
+            "labelZh": "168"
+          },
+          {
+            "id": "c",
+            "label": "337",
+            "labelZh": "337"
+          },
+          {
+            "id": "d",
+            "label": "12",
+            "labelZh": "12"
+          }
+        ],
+        "answer": "b",
+        "explanation": "合计 168 张，等于全年已完成订单数 168。",
+        "explanationEn": "They add up to 168, the year's completed orders."
+      }
+    ],
+    "next": "Day 13 · 与财务月报对账"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "昨天你写了指标定义表。今天照着它，算店里每个周会都看的三个数。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成品",
+          "text": "你看右边，下课时你会有一条查询：每个月的已完成订单数、净销售额、客单价。写对一次，以后每个月换个日期就能用。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "三个数，照定义表来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "对表",
+          "text": "先对着 Day 11 的表，你看左边，把三个数的算法写出来。"
+        },
+        {
+          "id": "idea-02",
+          "title": "订单数",
+          "text": "订单数不重复地数订单编号，因为连了明细，一张订单有好几行。"
+        },
+        {
+          "id": "idea-03",
+          "title": "客单价",
+          "text": "客单价是净销售额除以已完成订单数。分子分母，都只算已完成的。"
+        }
+      ]
+    },
+    {
+      "id": "blanks",
+      "title": "补两个空",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "blanks-01",
+          "title": "两个空",
+          "text": "你看右边起始文件，两个空。分母那个空，写法和第二列一样：不重复地数订单编号。"
+        },
+        {
+          "id": "blanks-02",
+          "title": "WHERE",
+          "text": "WHERE 那个空，写订单状态等于已完成。"
+        },
+        {
+          "id": "blanks-03",
+          "title": "月份",
+          "text": "还有月份这一列，取的是年加月。只取月份数字的话，两年的七月会被装进同一个格子，像两个陌生人被安排了同一张床。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。客单价的分母，要是不小心用了全部订单数，包括退款和取消的，客单价会怎样？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-class",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。分母里塞进了没有收入的订单，数字被拉低了。"
+          },
+          "wrong:higher": {
+            "text": "分母变大了，商就变小，不会变大。再选一次。"
+          },
+          "wrong:same": {
+            "text": "退款和取消的订单也会进分母，分母变了，结果就变了。再选一次。"
+          },
+          "other": {
+            "text": "再想想：分子不变，分母变大，结果怎样？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是变小。分母放进了没有收入的订单。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：运行，再加一加",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "看我做。两个空补好，存成文件，请 AI 运行。"
+        },
+        {
+          "id": "demo-02",
+          "title": "关键",
+          "text": "看黄色这句：把订单数那一列加一加。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边是结果，十二个月各一行。订单数加起来 168，等于全年已完成订单数。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你",
+          "text": "轮到你了。补好两个空，把右边这段发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "核对三个月",
+          "text": "再任选三个月，只数订单表里那个月已完成的行，核对订单数。对照左边四条，哪条没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这条查询，以后每个月都能直接拿来用。"
+          },
+          "wrong:twelve": {
+            "text": "应该是十二行，列名是 month、orders、net revenue、avg order value。行数不对，先看 GROUP BY 是不是按月。"
+          },
+          "wrong:denominator": {
+            "text": "客单价分母和分子保持同一个口径，只算已完成订单。不重复地数已完成的订单编号。"
+          },
+          "wrong:crosscheck": {
+            "text": "任选三个月，只数订单表里那个月已完成的行。对不上，就是明细把订单重复数了。"
+          },
+          "wrong:sentence": {
+            "text": "写一句：哪个月客单价最高、哪个月最低，带上月份和金额。再想想，最高的那个月是不是订单很少。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是十二个月的结果，你对照看订单数和客单价。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：最高和最低",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "最高",
+          "text": "你看黄色这行，2025 年 9 月客单价最高，200.64 澳元。"
+        },
+        {
+          "id": "verify-02",
+          "title": "最低",
+          "text": "最低是 2025 年 7 月，98.23 澳元。"
+        },
+        {
+          "id": "verify-03",
+          "title": "想一想",
+          "text": "9 月只有 11 张订单。客单价最高，可能只是订单少，一两张大单就把平均数拉上去了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：照定义表写查询，订单不重复地数，客单价分子分母同一口径。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，加一列：当月已完成订单里，用了折扣码的有几张。明天，我们拿这些数和财务月报逐月对账。"
+        }
+      ]
+    }
+  ]
+}

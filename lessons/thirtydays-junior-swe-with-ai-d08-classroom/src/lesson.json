@@ -1,0 +1,247 @@
+{
+  "hero": "改到测试通过",
+  "lead": "用最小的代码改动让昨天的测试通过，同时不弄坏别的测试。",
+  "outcome": {
+    "strong": "一次只改必要文件的提交，`npm test` 全部通过，`notes/day08-diff.md` 写着它为什么够小",
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ npm test",
+        "Tests: 14 skipped, 15 passed, 29 total"
+      ],
+      "marks": [
+        2
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "动手之前，先写下最小改动",
+    "points": [
+      {
+        "head": "写一句话",
+        "text": "改哪个文件、改什么、放在哪里"
+      },
+      {
+        "head": "超过两个文件？",
+        "text": "回头想想有没有更小的做法"
+      },
+      {
+        "head": "回忆 Day 2 的图",
+        "text": "错误处理在最后，不存在的路径要在它之前被接住"
+      }
+    ],
+    "visual": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "label": "express.json()",
+          "sub": "解析请求体",
+          "tone": "sky"
+        },
+        {
+          "label": "/health 和 /users",
+          "sub": "真实的路由",
+          "tone": "sky"
+        },
+        {
+          "label": "兜底的 404",
+          "sub": "没有任何路由匹配时，返回 JSON 404",
+          "tone": "coral"
+        },
+        {
+          "label": "errorHandler",
+          "sub": "最后",
+          "tone": "sky"
+        }
+      ]
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 最小改动",
+    "title": "app.ts 里加一个兜底",
+    "points": [
+      {
+        "head": "位置最关键",
+        "text": "所有路由之后、errorHandler 之前"
+      },
+      {
+        "head": "候选 B 更小",
+        "text": "createApp 里加一行 app.disable(\"x-powered-by\")"
+      },
+      {
+        "head": "只改实现",
+        "text": "除非测试本身写错了，否则不动它"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "src/app.ts",
+      "lines": [
+        "  app.use(\"/health\", healthRouter());",
+        "  app.use(\"/users\", usersRouter(store));",
+        "  app.use((_req, res) => {",
+        "    res.status(404).json({ error: \"NOT_FOUND\", message: \"No such route\" });",
+        "  });",
+        "  app.use(errorHandler);"
+      ],
+      "marks": [
+        3,
+        4,
+        5
+      ],
+      "start": 12
+    }
+  },
+  "check": {
+    "question": [
+      "把兜底 404 放在所有路由前面，会发生什么？",
+      "What happens if the catch-all 404 is placed before all the routes?"
+    ],
+    "options": [
+      {
+        "label": [
+          "没影响，Express 会自己挑对的那个",
+          "Nothing; Express picks the right one"
+        ],
+        "outcome": "wrong:no-effect"
+      },
+      {
+        "label": [
+          "只有不存在的路径变成 404",
+          "Only unknown paths become 404"
+        ],
+        "outcome": "wrong:only-unknown"
+      },
+      {
+        "label": [
+          "所有请求都变成 404，连 /health 也是",
+          "Every request becomes 404, even /health"
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "rightNote": "中间件按顺序匹配",
+    "retryNote": "想一想 Day 2：请求按 app.use 的顺序往下走",
+    "visual": {
+      "kind": "code",
+      "file": "src/app.ts（放错位置）",
+      "lines": [
+        "  app.use(express.json());",
+        "  app.use((_req, res) => { res.status(404).json(…); });",
+        "  app.use(\"/health\", healthRouter());"
+      ],
+      "marks": [
+        2
+      ],
+      "start": 11
+    }
+  },
+  "demo": {
+    "title": "让 AI 只改最少的代码",
+    "ask": "请只用最少的代码改动，让我刚写的这个失败测试通过。不要重构、不要改别的文件、不要改已有测试。改完告诉我改了哪个文件的哪几行。",
+    "marks": [
+      "不要重构、不要改别的文件、不要改已有测试",
+      "改了哪个文件的哪几行"
+    ],
+    "resultLabel": "先跑新测试，再跑全部",
+    "result": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ npx jest tests/unknown-route.test.ts",
+        "Tests: 1 passed, 1 total",
+        "",
+        "$ npm test",
+        "Tests: 14 skipped, 15 passed, 29 total"
+      ],
+      "marks": [
+        2,
+        5
+      ]
+    },
+    "note": "15 passed = 原来的 14 条加上昨天新写的 1 条；failed 为 0。"
+  },
+  "practice": {
+    "how": "先在笔记写下你认为的最小改动。再把 ① 发给 AI，改完用 git diff 从头读一遍。先跑新测试，再跑 npm test，把结果填进 notes/day08-diff.md，提交。",
+    "checks": [
+      {
+        "id": "green",
+        "text": "npm test 全部通过：failed 为 0，并且包含昨天的测试"
+      },
+      {
+        "id": "small",
+        "text": "git diff --stat 里只有 1 到 2 个文件，没有顺手的重构"
+      },
+      {
+        "id": "tests-kept",
+        "text": "没有为了通过去改测试"
+      },
+      {
+        "id": "order",
+        "text": "兜底的 404 在所有路由之后、errorHandler 之前"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 写好最小改动后，发这段",
+        "text": "请只用最少的代码改动，让我刚写的这个失败测试通过。不要重构、不要改别的文件、不要改已有测试。改完告诉我改了哪个文件的哪几行。"
+      }
+    ],
+    "answer": {
+      "kind": "code",
+      "file": "src/app.ts",
+      "lines": [
+        "  app.use(\"/health\", healthRouter());",
+        "  app.use(\"/users\", usersRouter(store));",
+        "  app.use((_req, res) => {",
+        "    res.status(404).json({ error: \"NOT_FOUND\", message: \"No such route\" });",
+        "  });",
+        "  app.use(errorHandler);"
+      ],
+      "marks": [
+        3,
+        4,
+        5
+      ],
+      "start": 12
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "写清楚为什么它够小",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day08-diff.md",
+      "lines": [
+        "# 实际改了什么",
+        "- 文件：src/app.ts",
+        "- 在 app.use(errorHandler) 之前加了一个兜底中间件，返回 404 和 JSON",
+        "# 验证",
+        "- 新测试：通过",
+        "- npm test：Tests: 14 skipped, 15 passed, 29 total",
+        "# 为什么这个改动够小",
+        "- 只动了 app.ts 一个文件，没改路由、存储或原有测试；放在 errorHandler 之前"
+      ],
+      "marks": [
+        6,
+        8
+      ]
+    },
+    "fixes": [
+      {
+        "head": "diff 里每一行",
+        "text": "你都要能说出它是干什么的"
+      },
+      {
+        "head": "AI 顺手改了别的文件",
+        "text": "让它撤销多余部分，只留必要的改动"
+      }
+    ],
+    "save": "`git add src/app.ts notes/day08-diff.md`，再 `git commit -m \"Day 8: return a JSON 404 for unknown routes\"`。"
+  },
+  "wrap": {
+    "transfer": "小改动容易评审、容易回滚。养成“只改让测试变绿所需的最少代码”的习惯，之后的评审会轻松很多。"
+  }
+}

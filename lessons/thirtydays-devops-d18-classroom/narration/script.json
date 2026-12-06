@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d18-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 18 · 用 p95 发现慢请求",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 18,
+    "lessonId": "status-desk-p95-latency",
+    "note": "讲课稿依据 30 天入门 DevOps Day 18 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "p95：按延迟排序，取 ceil(n × 0.95) 位；20 次取第 19 位",
+      "候选 0/20 5xx 但 p95 320 ms > 200 ms，延迟失败，停止并回滚",
+      "比较两版时用同一窗口、同一路径"
+    ],
+    "quiz": [
+      {
+        "id": "q1-rank",
+        "slideId": "idea",
+        "question": "With 20 candidate requests, which ranked position is p95?",
+        "questionZh": "候选 20 次请求，p95 取第几位？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Position 20",
+            "labelZh": "第 20 位"
+          },
+          {
+            "id": "b",
+            "label": "Position 19 (ceil(20 × 0.95))",
+            "labelZh": "第 19 位（ceil(20 × 0.95)）"
+          },
+          {
+            "id": "c",
+            "label": "The average of all 20",
+            "labelZh": "20 次的平均值"
+          },
+          {
+            "id": "d",
+            "label": "Position 10",
+            "labelZh": "第 10 位"
+          }
+        ],
+        "answer": "b",
+        "explanation": "排位 ceil(20 × 0.95) = 19，第 19 位是 320 ms，所以 p95 = 320 ms。",
+        "explanationEn": "rank ceil(20 × 0.95) = 19, so p95 = 320 ms."
+      },
+      {
+        "id": "q2-stable",
+        "slideId": "rows",
+        "question": "What is v1.0.0's p95 in the same window?",
+        "questionZh": "同一窗口里 v1.0.0 的 p95 是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "320 ms",
+            "labelZh": "320 ms"
+          },
+          {
+            "id": "b",
+            "label": "200 ms",
+            "labelZh": "200 ms"
+          },
+          {
+            "id": "c",
+            "label": "86 ms",
+            "labelZh": "86 ms"
+          },
+          {
+            "id": "d",
+            "label": "72 ms",
+            "labelZh": "72 ms"
+          }
+        ],
+        "answer": "d",
+        "explanation": "v1.0.0 收到 180 次请求，每次 72 ms，所以 p95 = 72 ms。",
+        "explanationEn": "v1.0.0 had 180 requests at 72 ms, so p95 = 72 ms."
+      },
+      {
+        "id": "q3-result",
+        "slideId": "rows",
+        "question": "Candidate: 0/20 5xx, p95 320 ms. What is the result?",
+        "questionZh": "候选 0/20 5xx、p95 320 ms，结果是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Error rate passes, latency fails",
+            "labelZh": "错误率通过，延迟失败"
+          },
+          {
+            "id": "b",
+            "label": "Both pass",
+            "labelZh": "两项都通过"
+          },
+          {
+            "id": "c",
+            "label": "Both fail",
+            "labelZh": "两项都失败"
+          },
+          {
+            "id": "d",
+            "label": "Error rate fails, latency passes",
+            "labelZh": "错误率失败，延迟通过"
+          }
+        ],
+        "answer": "a",
+        "explanation": "错误率通过，延迟失败。",
+        "explanationEn": "The error rate passes and latency fails."
+      },
+      {
+        "id": "q4-action",
+        "slideId": "rows",
+        "question": "What do you do after the latency failure?",
+        "questionZh": "延迟失败后做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Promote to 50% anyway",
+            "labelZh": "照样放到 50%"
+          },
+          {
+            "id": "b",
+            "label": "Ignore it because there are no errors",
+            "labelZh": "没有错误就忽略"
+          },
+          {
+            "id": "c",
+            "label": "Stop promotion, roll back, and recheck the old release with /status",
+            "labelZh": "停止放量并回滚，用 /status 复核旧版本"
+          },
+          {
+            "id": "d",
+            "label": "Delete v1.0.0",
+            "labelZh": "删除 v1.0.0"
+          }
+        ],
+        "answer": "c",
+        "explanation": "320 ms > 200 ms：停止放量并回滚，用 /status 复核旧版本。",
+        "explanationEn": "320 ms > 200 ms: stop, roll back, and recheck the old release with /status."
+      },
+      {
+        "id": "q5-average",
+        "slideId": "verify",
+        "question": "What is wrong with using the average instead of p95?",
+        "questionZh": "用平均值代替 p95，错在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing",
+            "labelZh": "没错"
+          },
+          {
+            "id": "b",
+            "label": "p95 is a ranked position, not an average",
+            "labelZh": "p95 是排序后的位置，不是平均值"
+          },
+          {
+            "id": "c",
+            "label": "The average is always higher",
+            "labelZh": "平均值总是更高"
+          },
+          {
+            "id": "d",
+            "label": "p95 is the maximum",
+            "labelZh": "p95 就是最大值"
+          }
+        ],
+        "answer": "b",
+        "explanation": "用平均值代替 p95 是常见错误；按延迟排序，取上整后的第 95 百分位位置。",
+        "explanationEn": "Using the average is a common mistake. Sort by latency and take the ceiling position at the 95th percentile."
+      }
+    ],
+    "next": "Day 19 · 把放量阈值与服务目标分开"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你把错误率按版本拆开算。今天换一个场景：候选一次错都没有，用户却还是在等。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张延迟判定：候选零错误，九十五分位三百二十毫秒，因为太慢停止放量。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "没报错，也可能很慢",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "什么是九十五分位",
+          "text": "你看这条公式。九十五分位，是把延迟从快到慢排好，取第百分之九十五个位置上的那一次。"
+        },
+        {
+          "id": "idea-02",
+          "title": "怎么数位置",
+          "text": "候选二十次请求，二十乘零点九五，向上取整是十九。排第十九的那一次，就是九十五分位。"
+        },
+        {
+          "id": "idea-03",
+          "title": "两版对照",
+          "text": "右边这张表，稳定版九十五分位七十二毫秒，候选三百二十毫秒，同一个窗口，同一条路径。"
+        },
+        {
+          "id": "idea-04",
+          "title": "两个都要过",
+          "text": "看下面这一句：门禁要求错误率和延迟同时通过，零错误也救不了慢。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "延迟判定四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "稳定延迟",
+          "text": "你看今天的四格。稳定延迟：一点零点零，一百八十次，都是七十二毫秒，九十五分位七十二。"
+        },
+        {
+          "id": "rows-02",
+          "title": "候选延迟",
+          "text": "候选延迟：一点一点零，二十次，排第十九的那次是三百二十毫秒。"
+        },
+        {
+          "id": "rows-03",
+          "title": "错误信号",
+          "text": "错误信号：候选零除以二十，错误率通过，延迟失败。"
+        },
+        {
+          "id": "rows-04",
+          "title": "处置",
+          "text": "处置：三百二十超过两百，停止放量并回滚，再用状态查询复核旧版本。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。候选零错误，九十五分位三百二十毫秒，门槛是两百毫秒。能继续放量吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。错误率过了，延迟没过。三百二十超过两百，停止放量并回滚。"
+          },
+          "wrong:errorsonly": {
+            "text": "零错误只过了一半。门禁要求错误率和延迟同时通过。再选一次。"
+          },
+          "wrong:window": {
+            "text": "换个窗口来比，两边条件就对不上了。要比就比同一窗口、同一路径。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：候选的九十五分位，和门槛比是高还是低？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。候选零错误，但九十五分位三百二十毫秒，超过两百毫秒，停止放量。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对候选延迟",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对候选延迟这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：排位是二十乘零点九五向上取整，第十九位，九十五分位三百二十毫秒。"
+        },
+        {
+          "id": "demo-04",
+          "title": "送对了也不行",
+          "text": "零错误、三百二十毫秒，就像外卖一样没送错，可是晚到了很久。用户照样不开心。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，重新开始，选高延迟，过门禁，切到百分之十，然后采样。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "把错误和延迟分开抄进判定表，写一句九十五分位是什么意思，再写回滚后怎样复测同一条路径。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。以后看到零错误，你会顺手再看一眼延迟。"
+          },
+          "wrong:latency": {
+            "text": "判定那一行写清楚：五百开头的错误是零，可九十五分位没过，所以失败。"
+          },
+          "wrong:same": {
+            "text": "补上比较条件：同一个观察窗，同一条状态查询路径，两个版本各是多少。"
+          },
+          "wrong:split": {
+            "text": "错误和延迟分两列抄：错误零除以二十，延迟三百二十毫秒。"
+          },
+          "wrong:retest": {
+            "text": "加一句回滚后的动作：用状态查询复测同一路径，看旧版本是不是七十二毫秒左右。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的延迟判定四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，用平均值代替九十五分位。要按延迟排序，取向上取整后的那个位置。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，因为零错误就继续。门禁要求延迟和错误率同时通过。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，拿不同窗口来比。两个版本要用同一次窗口、同一条路径。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：这一窗的延迟是课堂服务条件定好的。真实监控里，延迟要从实际请求里测出来。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：九十五分位按排位取，错误和延迟分开记，两个都过才能放量。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设拿不到延迟指标，写出怎样暂停放量、恢复采样。明天，我们把放量门槛和服务目标分开。"
+        }
+      ]
+    }
+  ]
+}

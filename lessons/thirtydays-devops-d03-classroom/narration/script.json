@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d03-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 3 · 区分存活、就绪与业务成功",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 3,
+    "lessonId": "status-desk-probe-separation",
+    "note": "讲课稿依据 30 天入门 DevOps Day 3 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "/livez 看进程能否应答，/readyz 看能否接流量，/status 看用户能否拿到状态",
+      "200、200、503 可以同时成立：进程活着，业务查询失败",
+      "业务失败就不继续放量；候选的证据必须来自候选"
+    ],
+    "quiz": [
+      {
+        "id": "q1-livez",
+        "slideId": "idea",
+        "question": "/livez fails. What do you check first?",
+        "questionZh": "/livez 失败了，先查什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whether the process started",
+            "labelZh": "进程有没有启动"
+          },
+          {
+            "id": "b",
+            "label": "The data feed",
+            "labelZh": "数据来源"
+          },
+          {
+            "id": "c",
+            "label": "The visitor's request path",
+            "labelZh": "访问者的请求路径"
+          },
+          {
+            "id": "d",
+            "label": "The rollout weight",
+            "labelZh": "放量比例"
+          }
+        ],
+        "answer": "a",
+        "explanation": "/livez 只说明进程可应答；失败时先查进程是否启动。",
+        "explanationEn": "/livez only shows the process responds. If it fails, inspect process startup first."
+      },
+      {
+        "id": "q2-readyz",
+        "slideId": "idea",
+        "question": "/readyz fails on an instance. What is the first action?",
+        "questionZh": "某个实例的 /readyz 失败，第一步做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Restart every instance",
+            "labelZh": "重启所有实例"
+          },
+          {
+            "id": "b",
+            "label": "Raise the rollout to 50%",
+            "labelZh": "放量到 50%"
+          },
+          {
+            "id": "c",
+            "label": "Stop routing requests to that instance",
+            "labelZh": "停止把流量送往这个实例"
+          },
+          {
+            "id": "d",
+            "label": "Close the incident",
+            "labelZh": "关闭故障"
+          }
+        ],
+        "answer": "c",
+        "explanation": "/readyz 判断实例能否接流量；失败时先停止把流量送往该实例。",
+        "explanationEn": "/readyz decides whether an instance can take traffic. If it fails, stop routing requests there."
+      },
+      {
+        "id": "q3-status",
+        "slideId": "rows",
+        "question": "/status returns 503 from v1.1.0. Where do you look?",
+        "questionZh": "/status 从 v1.1.0 返回 503，该查哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whether v1.0.0 is installed",
+            "labelZh": "v1.0.0 有没有装好"
+          },
+          {
+            "id": "b",
+            "label": "How v1.1.0 reads its feed",
+            "labelZh": "v1.1.0 读取数据来源的路径"
+          },
+          {
+            "id": "c",
+            "label": "The /livez process",
+            "labelZh": "/livez 的进程"
+          },
+          {
+            "id": "d",
+            "label": "Nowhere; probes are green",
+            "labelZh": "不用查，探针都是绿的"
+          }
+        ],
+        "answer": "b",
+        "explanation": "用户拿不到状态，检查 v1.1.0 的 feed 读取路径。",
+        "explanationEn": "Users cannot get a status result, so inspect the v1.1.0 feed path."
+      },
+      {
+        "id": "q4-repro",
+        "slideId": "verify",
+        "question": "With Business endpoint regression selected, where do the intermittent 503s show up?",
+        "questionZh": "选业务接口回归时，间歇性 503 在哪里才暴露？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In the gate, which fails at once",
+            "labelZh": "门禁里，立刻失败"
+          },
+          {
+            "id": "b",
+            "label": "In /livez",
+            "labelZh": "在 /livez 里"
+          },
+          {
+            "id": "c",
+            "label": "Never; the release is healthy",
+            "labelZh": "不会出现，版本是健康的"
+          },
+          {
+            "id": "d",
+            "label": "In the 10% traffic window, after the gate passes",
+            "labelZh": "门禁通过后，在 10% 流量窗口里"
+          }
+        ],
+        "answer": "d",
+        "explanation": "可复现方式：门禁可以通过，10% 窗口才暴露间歇性 503。",
+        "explanationEn": "The gate can pass, while the 10% window reveals intermittent 503s."
+      },
+      {
+        "id": "q5-sample",
+        "slideId": "verify",
+        "question": "Can a 200 sampled from v1.0.0 prove the candidate is healthy?",
+        "questionZh": "从 v1.0.0 采到的 200，能证明候选版健康吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, any 200 counts",
+            "labelZh": "能，任何 200 都算"
+          },
+          {
+            "id": "b",
+            "label": "Yes, if /livez is also 200",
+            "labelZh": "能，只要 /livez 也是 200"
+          },
+          {
+            "id": "c",
+            "label": "Yes, during the first hour",
+            "labelZh": "能，只在第一个小时内"
+          },
+          {
+            "id": "d",
+            "label": "No; candidate evidence must come from the candidate",
+            "labelZh": "不能，候选的证据必须来自候选"
+          }
+        ],
+        "answer": "d",
+        "explanation": "并排保留版本标识，候选状态必须来自候选。",
+        "explanationEn": "Keep both version labels and require evidence from the candidate itself."
+      }
+    ],
+    "next": "Day 4 · 记录发布前基线"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天的接口表里，状态查询可能返回五零三。今天我们问一句：这时候服务到底算活着，还是坏了？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张探针责任表：每个路径失败了，先去查哪里。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "三个路径，三个问题",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "存活",
+          "text": "你看这三张卡。第一个是存活检查，它只回答一件事：进程能不能应答。失败了，先查进程有没有启动。"
+        },
+        {
+          "id": "idea-02",
+          "title": "就绪",
+          "text": "第二个是就绪检查，回答能不能接流量。失败了，先别再往这个实例送请求。"
+        },
+        {
+          "id": "idea-03",
+          "title": "业务",
+          "text": "第三个是状态查询，回答用户能不能拿到状态。失败了，查业务链路和候选版本。"
+        },
+        {
+          "id": "idea-04",
+          "title": "同时成立",
+          "text": "看下面这一句：两百、两百、五零三，可以同时成立。存活检查两百，就像同事回你一句“在”，不代表活已经干完了。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "一张探针责任表",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "存活",
+          "text": "你看今天的资料。存活检查两百，进程可以应答。"
+        },
+        {
+          "id": "rows-02",
+          "title": "就绪",
+          "text": "就绪检查也是两百，实例可以接流量。"
+        },
+        {
+          "id": "rows-03",
+          "title": "业务",
+          "text": "可状态查询是五零三，版本一点一点零。用户拿不到状态，要查这个版本读数据来源的那条路。"
+        },
+        {
+          "id": "rows-04",
+          "title": "决定",
+          "text": "所以决定是：不继续放量。探针还活着，业务查询却失败了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。存活两百，就绪两百，状态查询五零三。这个故障现在能关吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。进程活着，用户却拿不到状态。业务查询没恢复，就不能关，也不继续放量。"
+          },
+          "wrong:alive": {
+            "text": "进程能应答，只说明它在线。用户那边还是五零三，故障没有结束。再选一次。"
+          },
+          "wrong:restart": {
+            "text": "先别急着全部重启。先确认是哪个实例、哪种故障，把它从路由里隔离出来。再选一次。"
+          },
+          "other": {
+            "text": "再看右边三行：用户真正碰到的是哪一行？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能关。两百、两百、五零三，业务查询失败，先停止放量，查候选版的数据来源。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对决定",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发决定那一行",
+          "text": "看我请 AI 核对最后一格。我只发两百、两百、五零三这一条，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。我们要的是一条能复核的结论。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：不继续放量，探针活着，但业务查询失败。"
+        },
+        {
+          "id": "demo-04",
+          "title": "补一次业务请求",
+          "text": "再补一句：恢复之前，候选版的状态查询要拿到两百和正确的版本。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，读清单里的三个路径，给每个路径写一句它能确认的事。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "再填入两百、两百、五零三，圈出用户真正遇到的错误。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。以后看到存活两百，你不会再急着说没事了。"
+          },
+          "wrong:explain": {
+            "text": "把三个路径各写一句它能确认的事：进程能应答，实例能接流量，用户能拿到状态。三句放一起，两百、两百、五零三就说得通了。"
+          },
+          "wrong:version": {
+            "text": "排查记录里写上出错的是一点一点零。别拿稳定版的两百当候选版的证据。"
+          },
+          "wrong:each": {
+            "text": "每个路径失败了先查哪里，各写一句：存活查进程，就绪停流量，业务查链路和候选版本。"
+          },
+          "wrong:decision": {
+            "text": "决定那一格写清楚：不继续放量。探针还活着，但业务查询失败了。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的探针责任表，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，进程活着就关闭故障。要读状态查询的业务错误，恢复前要求两百和正确版本。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，一失败就重启所有实例。先确认就绪和业务故障的范围，把出问题的实例从路由里隔离出来。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，拿稳定版的结果去证明候选版健康。版本标识并排留着，候选的状态必须来自候选。"
+        },
+        {
+          "id": "verify-04",
+          "title": "怎么复现",
+          "text": "最后看这一句：在控制台选业务接口回归，门禁能通过，切到百分之十以后才会冒出时有时无的五零三。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：存活看进程，就绪看能不能接流量，业务看用户能不能拿到状态。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，换成邮件查询：进程在线，依赖暂时读不了，写一条就绪策略和一条独立的业务检查。明天，我们在发布之前先记下基线。"
+        }
+      ]
+    }
+  ]
+}

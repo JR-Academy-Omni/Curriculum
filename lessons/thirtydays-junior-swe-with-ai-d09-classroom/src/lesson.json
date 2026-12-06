@@ -1,0 +1,323 @@
+{
+  "hero": "列边界情况并补测试",
+  "lead": "列出 5 个会让代码“拿不准”的输入，先预测结果，再用测试证实，并写下其中 2 个。",
+  "outcome": {
+    "strong": "`notes/day09-edge-cases.md`（5 项，各有输入和预期）和 `tests/edge-cases.test.ts`（其中 2 个测试）",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "输入",
+        "我预测的",
+        "实际"
+      ],
+      "rows": [
+        [
+          "标题刚好 200 个字符",
+          "201",
+          "201"
+        ],
+        [
+          "前后各两个空格加 200 个字符",
+          "400？",
+          "201"
+        ],
+        [
+          "/users/u 和 /users/u01",
+          "都是 404？",
+          "400 和 404"
+        ]
+      ],
+      "focus": [
+        2,
+        3
+      ],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "每个 if，就是一条边界",
+    "points": [
+      {
+        "head": "找条件判断",
+        "text": "搜 throw 和 status(400)，上面的 if 就是边界"
+      },
+      {
+        "head": "一共五处",
+        "text": "id 格式、用户是否存在、标题是否字符串、是否为空、是否过长"
+      },
+      {
+        "head": "两侧各取一个值",
+        "text": "刚好够、刚好不够"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "src/store/memory-store.ts",
+      "lines": [
+        "    async addTodo(userId, title) {",
+        "      requireUser(userId);",
+        "      const trimmed = title.trim();",
+        "      if (trimmed.length === 0) throw new ValidationError(\"Title must not be empty\");",
+        "      if (trimmed.length > TITLE_MAX) throw new ValidationError(…);"
+      ],
+      "marks": [
+        3,
+        4,
+        5
+      ],
+      "start": 44
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 先预测",
+    "title": "预测写在运行之前",
+    "points": [
+      {
+        "head": "至少两类",
+        "text": "长度类（200、201、空、只有空格）和 id 类（格式错、不存在）"
+      },
+      {
+        "head": "至少一个拿不准的",
+        "text": "预测错的那几行，才是你学到东西的地方"
+      },
+      {
+        "head": "出乎意料先别叫 bug",
+        "text": "先读那一行代码，看它是不是故意这样写的"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "#",
+        "输入",
+        "预测",
+        "实际"
+      ],
+      "rows": [
+        [
+          "1",
+          "标题刚好 200 个字符",
+          "201",
+          "201"
+        ],
+        [
+          "2",
+          "标题 201 个字符",
+          "400",
+          "400"
+        ],
+        [
+          "3",
+          "前后各两个空格加 200 个字符",
+          "400？",
+          "201"
+        ],
+        [
+          "4",
+          "GET /users/u/todos 和 /users/u01/todos",
+          "都是 404？",
+          "400 和 404"
+        ],
+        [
+          "5",
+          "{\"title\": 123}",
+          "400",
+          "400"
+        ]
+      ],
+      "focus": [
+        3,
+        4
+      ],
+      "mono": false
+    }
+  },
+  "check": {
+    "question": [
+      "GET /users/u/todos 和 GET /users/u01/todos 分别得到什么？",
+      "What do GET /users/u/todos and GET /users/u01/todos return?"
+    ],
+    "options": [
+      {
+        "label": [
+          "都是 404，反正用户都不存在",
+          "Both 404, neither user exists"
+        ],
+        "outcome": "wrong:same"
+      },
+      {
+        "label": [
+          "前者 400，后者 404：格式错和不存在是两种错",
+          "400 and 404: a malformed id and a missing user are different errors"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "都是 400，都不是有效用户",
+          "Both 400, neither is a valid user"
+        ],
+        "outcome": "wrong:both-400"
+      }
+    ],
+    "rightNote": "u 不符合 /^u\\d+$/；u01 格式对但不存在",
+    "retryNote": "看 requireUser 里两行 throw 的顺序",
+    "visual": {
+      "kind": "code",
+      "file": "src/store/memory-store.ts",
+      "lines": [
+        "  function requireUser(id: string): User {",
+        "    if (!USER_ID.test(id)) throw new ValidationError(…);",
+        "    const user = users.get(id);",
+        "    if (!user) throw new NotFoundError(…);"
+      ],
+      "marks": [
+        2,
+        4
+      ],
+      "start": 29
+    }
+  },
+  "demo": {
+    "title": "挑 2 项写成测试",
+    "ask": "请帮我把这两项边界情况写成 tests/edge-cases.test.ts 里的两个测试，照 tests/todos.test.ts 的写法：一、标题刚好 200 个字符得 201，201 个字符得 400；二、GET /users/u/todos 得 400，GET /users/u01/todos 得 404。长字符串用 \"a\".repeat(200) 生成。只写测试，不要改实现。",
+    "marks": [
+      "\"a\".repeat(200) 生成",
+      "只写测试，不要改实现"
+    ],
+    "resultLabel": "第二个测试：格式错和不存在分开",
+    "result": {
+      "kind": "code",
+      "file": "tests/edge-cases.test.ts",
+      "lines": [
+        "it(\"treats a malformed id (400) and a missing user (404) as different errors\", async () => {",
+        "  const malformed = await request(testApp()).get(\"/users/u/todos\");",
+        "  const missing = await request(testApp()).get(\"/users/u01/todos\");",
+        "  expect(malformed.status).toBe(400);",
+        "  expect(missing.status).toBe(404);",
+        "});"
+      ],
+      "marks": [
+        4,
+        5
+      ],
+      "start": 8
+    },
+    "note": "小实验：把 TITLE_MAX 临时改成 201，第一个测试变红；改回去再通过。"
+  },
+  "practice": {
+    "how": "先读 requireUser、addTodo 和 users.ts 的 POST，找出 5 个条件判断。列 5 个边界输入、先写预测，再真实跑一遍填“实际”和“为什么”。挑 2 项发 ① 写成测试，做一次改值小实验。",
+    "checks": [
+      {
+        "id": "mix",
+        "text": "5 项各有输入和预期，来自不止一类情况"
+      },
+      {
+        "id": "predict",
+        "text": "预测是在运行之前写的"
+      },
+      {
+        "id": "split",
+        "text": "“格式错”和“不存在”分开检查：400 和 404"
+      },
+      {
+        "id": "redcheck",
+        "text": "临时改掉被测的值，测试会变红；改回后 git diff 里没有 memory-store.ts"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 挑好两项后，发这段",
+        "text": "请帮我把这两项边界情况写成 tests/edge-cases.test.ts 里的两个测试，照 tests/todos.test.ts 的写法：一、标题刚好 200 个字符得 201，201 个字符得 400；二、GET /users/u/todos 得 400，GET /users/u01/todos 得 404。长字符串用 \"a\".repeat(200) 生成。只写测试，不要改实现。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "#",
+        "输入",
+        "我预测的",
+        "实际",
+        "为什么"
+      ],
+      "rows": [
+        [
+          "1",
+          "标题刚好 200 个字符",
+          "201",
+          "201",
+          "判断是 > TITLE_MAX（第 48 行），200 不算超"
+        ],
+        [
+          "2",
+          "标题 201 个字符",
+          "400",
+          "400",
+          "同一行；Title must be at most 200 characters"
+        ],
+        [
+          "3",
+          "前后各两个空格加 200 个字符",
+          "400？",
+          "201",
+          "先 trim()（第 46 行）再比较长度"
+        ],
+        [
+          "4",
+          "GET /users/u/todos 和 /users/u01/todos",
+          "都是 404？",
+          "400 和 404",
+          "u 格式错；u01 格式对但不存在"
+        ],
+        [
+          "5",
+          "{\"title\": 123}",
+          "400",
+          "400",
+          "检查在路由里（users.ts 第 25 行）"
+        ]
+      ],
+      "focus": [
+        3,
+        4
+      ],
+      "mono": false,
+      "caption": "notes/day09-edge-cases.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "改一下值，测试会不会红",
+    "visual": {
+      "kind": "terminal",
+      "title": "小实验",
+      "lines": [
+        "# memory-store.ts: TITLE_MAX = 201 (temporary)",
+        "$ npx jest tests/edge-cases.test.ts",
+        "Tests: 1 failed, 1 passed, 2 total",
+        "# TITLE_MAX = 200 again",
+        "$ npx jest tests/edge-cases.test.ts",
+        "Tests: 2 passed, 2 total"
+      ],
+      "marks": [
+        3,
+        6
+      ]
+    },
+    "fixes": [
+      {
+        "head": "改了值还是绿的",
+        "text": "说明这条测试没有真的检查这个边界，回去看断言"
+      },
+      {
+        "head": "改回去",
+        "text": "确认 git diff 里没有 memory-store.ts 的改动"
+      }
+    ],
+    "save": "`git add tests/edge-cases.test.ts notes/day09-edge-cases.md`，再 `git commit -m \"Day 9: edge cases for ids and title length\"`。"
+  },
+  "wrap": {
+    "transfer": "大多数线上 bug 出在边界：刚好 200 个字符、空字符串、格式对但不存在。会列边界，就是会预判 bug。"
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d28-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 28 · 走完故障发布与恢复",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 28,
+    "lessonId": "status-desk-failed-rollout",
+    "note": "讲课稿依据 30 天入门 DevOps Day 28 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "业务接口回归：单次门禁通过，10% 窗候选 8/20 = 40% 超限，停止放量",
+      "触发指标是错误率（本窗 p95 86 ms），在发现的那一窗就回切，不跳 50%",
+      "故障链三事件：失败窗口 → 回切 v1.0.0 → /status 200、v1.0.0、候选 0%"
+    ],
+    "quiz": [
+      {
+        "id": "q1-gate",
+        "slideId": "idea",
+        "question": "Why did the gate pass in the regression scenario?",
+        "questionZh": "业务接口回归场景下，门禁为什么能通过？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The candidate was healthy",
+            "labelZh": "候选是健康的"
+          },
+          {
+            "id": "b",
+            "label": "A single direct probe can pass; the 503s appear only under multiple requests",
+            "labelZh": "单次直连能通过，多请求观察才出现 503"
+          },
+          {
+            "id": "c",
+            "label": "The gate was skipped",
+            "labelZh": "跳过了门禁"
+          },
+          {
+            "id": "d",
+            "label": "The feed was missing",
+            "labelZh": "缺少 feed"
+          }
+        ],
+        "answer": "b",
+        "explanation": "单次门禁仍可通过，候选的多请求观察会出现 503。",
+        "explanationEn": "A single gate run can still pass; 503s appear when the candidate is observed over many requests."
+      },
+      {
+        "id": "q2-trigger",
+        "slideId": "rows",
+        "question": "Which metric triggers the rollback?",
+        "questionZh": "哪个指标触发回滚？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The candidate error rate, 8/20 = 40%",
+            "labelZh": "候选错误率 8/20 = 40%"
+          },
+          {
+            "id": "b",
+            "label": "p95 latency",
+            "labelZh": "p95 延迟"
+          },
+          {
+            "id": "c",
+            "label": "Stable 0/180",
+            "labelZh": "稳定 0/180"
+          },
+          {
+            "id": "d",
+            "label": "The gate result",
+            "labelZh": "门禁结果"
+          }
+        ],
+        "answer": "a",
+        "explanation": "候选 40% 超限，停止放量。",
+        "explanationEn": "The candidate's 40% exceeds the limit, so promotion stops."
+      },
+      {
+        "id": "q3-rollback",
+        "slideId": "rows",
+        "question": "What are the weights after rollback?",
+        "questionZh": "回滚后两版权重是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "v1.0.0 90%, v1.1.0 10%",
+            "labelZh": "v1.0.0 90%，v1.1.0 10%"
+          },
+          {
+            "id": "b",
+            "label": "v1.0.0 50%, v1.1.0 50%",
+            "labelZh": "各 50%"
+          },
+          {
+            "id": "c",
+            "label": "v1.0.0 100%, v1.1.0 0%",
+            "labelZh": "v1.0.0 100%，v1.1.0 0%"
+          },
+          {
+            "id": "d",
+            "label": "v1.0.0 0%, v1.1.0 100%",
+            "labelZh": "v1.0.0 0%，v1.1.0 100%"
+          }
+        ],
+        "answer": "c",
+        "explanation": "回切 v1.0.0，保留失败观测。",
+        "explanationEn": "Roll back to v1.0.0 and keep the failed observation."
+      },
+      {
+        "id": "q4-complete",
+        "slideId": "rows",
+        "question": "When is the failure chain complete?",
+        "questionZh": "故障链什么时候算完整？",
+        "options": [
+          {
+            "id": "a",
+            "label": "When the rollback button is clicked",
+            "labelZh": "点了回滚按钮"
+          },
+          {
+            "id": "b",
+            "label": "When the alert stops",
+            "labelZh": "告警停了"
+          },
+          {
+            "id": "c",
+            "label": "When the candidate reaches 50%",
+            "labelZh": "候选到 50%"
+          },
+          {
+            "id": "d",
+            "label": "When /status returns 200 from v1.0.0 and the candidate has no traffic",
+            "labelZh": "/status 200、v1.0.0，且候选无流量"
+          }
+        ],
+        "answer": "d",
+        "explanation": "旧版恢复业务响应且候选无流量，故障链完整。",
+        "explanationEn": "The chain is complete when the old release serves the business response and the candidate has no traffic."
+      },
+      {
+        "id": "q5-latency",
+        "slideId": "verify",
+        "question": "Under the high-latency condition, what changes in the chain?",
+        "questionZh": "换成高延迟条件，故障链里改什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The trigger: 0/20 errors, p95 320 ms; the rollback and recovery chain stays",
+            "labelZh": "触发项改为 0/20 错误、p95 320 ms，回滚恢复链不变"
+          },
+          {
+            "id": "b",
+            "label": "Nothing",
+            "labelZh": "什么都不改"
+          },
+          {
+            "id": "c",
+            "label": "Skip the recovery check",
+            "labelZh": "省掉恢复核对"
+          },
+          {
+            "id": "d",
+            "label": "Promote to 50% first",
+            "labelZh": "先放到 50%"
+          }
+        ],
+        "answer": "a",
+        "explanation": "高延迟迁移条件应写 0/20 次错误、p95 320 ms，并保持同一条回滚与恢复链。",
+        "explanationEn": "For high latency, write 0/20 errors and p95 320 ms, keeping the same rollback and recovery chain."
+      }
+    ],
+    "next": "Day 29 · 交叉审阅三条发布路径"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天走的是一路通过的正常发布。今天走另一条：门禁通过了，流量一来就出事。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份故障交付记录：哪一窗发现，什么指标触发，怎么回切，怎么确认恢复。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "一条完整的故障链",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "门禁也会被骗",
+          "text": "你看这条链。选业务接口回归，单次门禁照样能通过，问题要在多请求观察里才露出来。"
+        },
+        {
+          "id": "idea-02",
+          "title": "发现和触发",
+          "text": "切到百分之十，候选八除以二十，五百开头的错误，四十个百分点，超限。触发回滚的是错误率。"
+        },
+        {
+          "id": "idea-03",
+          "title": "回切和恢复",
+          "text": "然后回切一点零点零，再核对状态查询两百、候选零。"
+        },
+        {
+          "id": "idea-04",
+          "title": "三个事件",
+          "text": "看下面这一句：失败窗口、回滚、恢复，三个事件都留着，一个都不能少。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "故障交付四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "发布开始",
+          "text": "你看今天的四格。发布开始：两条直连探测通过，随后切到百分之十。"
+        },
+        {
+          "id": "rows-02",
+          "title": "发现故障",
+          "text": "发现故障：候选八除以二十，稳定零除以一百八十。候选百分之四十超限，停止放量。"
+        },
+        {
+          "id": "rows-03",
+          "title": "回滚动作",
+          "text": "回滚动作：一点零点零百分之百，候选零。回切，保留失败观测。"
+        },
+        {
+          "id": "rows-04",
+          "title": "恢复验收",
+          "text": "恢复验收：状态查询两百，一点零点零。旧版恢复业务响应，候选没有流量，故障链完整。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。百分之十那一窗，候选八除以二十。能不能先放到百分之五十，再多观察一会儿？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。四十个百分点已经超过门槛，证据也够了。留下失败窗口，回切一点零点零。"
+          },
+          "wrong:observe": {
+            "text": "放到百分之五十，等于让五倍的用户一起踩这个坑。超门槛了，就停。再选一次。"
+          },
+          "wrong:latency": {
+            "text": "这一窗九十五分位八十六毫秒，延迟没问题。触发的是错误率，不用另外找理由。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：候选这一窗的错误率，和门槛比是多少？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。候选四十个百分点超限，留证据后立即回切，不能跳到百分之五十。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对恢复验收",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对恢复验收这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：旧版恢复业务响应，候选无流量，故障链完整。"
+        },
+        {
+          "id": "demo-04",
+          "title": "多看一会儿",
+          "text": "已经四成出错了还想放大看看，就像发现锅里糊了，决定再加一把火确认一下。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，选业务接口回归，跑门禁和首批切流，写下第一次出异常的那个观察窗。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "指出触发回滚的具体指标，再执行回滚，核对恢复，把失败窗口、回滚和恢复三个事件都留下。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这条故障链，接手的人从头读到尾，一环都不缺。"
+          },
+          "wrong:recovery": {
+            "text": "补上恢复业务响应的证据：状态查询两百，响应版本一点零点零。"
+          },
+          "wrong:noskip": {
+            "text": "检查一下，失败以后没有任何放到五十或一百的动作，只有回切。"
+          },
+          "wrong:trigger": {
+            "text": "写清触发指标：候选错误率八除以二十，百分之四十，超过百分之五。"
+          },
+          "wrong:events": {
+            "text": "三个事件分开留：失败窗口，回滚，恢复。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的故障交付四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，放到百分之五十继续观察。四十个百分点已经超了，留下证据就回切。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，漏记恢复的路径和版本。要存下状态查询两百、一点零点零和候选零。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，把所有失败都当成延迟。这一窗九十五分位八十六毫秒，触发的是错误率。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：换成高延迟条件时，写零除以二十次错误、九十五分位三百二十毫秒，回滚和恢复的链条不变。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：在发现的那一窗就停，写清触发指标，失败、回滚、恢复三个事件一个不少。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，换成高延迟条件，保留同样的故障链，把触发指标改对。明天，我们交叉审阅三条发布路径。"
+        }
+      ]
+    }
+  ]
+}

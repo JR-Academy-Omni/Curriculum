@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-data-analysis-d07-classroom",
+  "course": "30 天入门数据分析",
+  "lesson": "Day 7 · 分组统计",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Owner 2026-12-05 chose 刘飞 2.0 for the 30 days classroom series"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 7,
+    "lessonId": "ads-group-by",
+    "note": "讲课稿依据 30 天入门数据分析 Day 7 课文（jr-ai-learning ai-data-analysis-sprint）；练习数据、查询、检查项与参考成品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "GROUP BY 按一列分组，每组一行；SELECT 里的列要么在 GROUP BY 里，要么在 SUM、COUNT 里",
+      "占比的分母是全部品类的净销售额，用一段小查询单独算；分母用错，每组都是 100%",
+      "结果按净销售额从高到低排：Bedding 占 42.2% 最大，Bath 只有 18 张订单，样本小"
+    ],
+    "quiz": [
+      {
+        "id": "q1-group",
+        "slideId": "idea",
+        "question": "What does GROUP BY do?",
+        "questionZh": "GROUP BY 是做什么的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Splits the table by a column, one row per group",
+            "labelZh": "按某一列把表拆开，每组一行"
+          },
+          {
+            "id": "b",
+            "label": "Deletes repeated rows",
+            "labelZh": "删掉重复的行"
+          },
+          {
+            "id": "c",
+            "label": "Joins two tables",
+            "labelZh": "连接两张表"
+          },
+          {
+            "id": "d",
+            "label": "Keeps only completed orders",
+            "labelZh": "只留已完成订单"
+          }
+        ],
+        "answer": "a",
+        "explanation": "GROUP BY 按某一列分组，每组算一行，比如每个品类一行。",
+        "explanationEn": "GROUP BY groups by a column and gives one row per group, such as one row per category."
+      },
+      {
+        "id": "q2-select",
+        "slideId": "denominator",
+        "question": "SELECT has a column that is not in GROUP BY or inside SUM/COUNT. What happens?",
+        "questionZh": "SELECT 里多写了一列，既不在 GROUP BY 里，也不在 SUM、COUNT 里，会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It runs fine",
+            "labelZh": "照常运行"
+          },
+          {
+            "id": "b",
+            "label": "The share becomes 100%",
+            "labelZh": "占比变成 100%"
+          },
+          {
+            "id": "c",
+            "label": "It gives an error; add it to GROUP BY, remove it, or put it inside SUM or COUNT",
+            "labelZh": "运行报错；加进 GROUP BY、去掉，或放进 SUM、COUNT"
+          },
+          {
+            "id": "d",
+            "label": "It sorts the result",
+            "labelZh": "结果被排序"
+          }
+        ],
+        "answer": "c",
+        "explanation": "SELECT 里的每一列，要么在 GROUP BY 里，要么放在汇总里，不然会报错。",
+        "explanationEn": "Every column in SELECT must be in GROUP BY or inside an aggregate, otherwise the query errors."
+      },
+      {
+        "id": "q3-biggest",
+        "slideId": "verify",
+        "question": "Which category has the largest share of net sales?",
+        "questionZh": "哪个品类占净销售额最多？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Kitchen, 27%",
+            "labelZh": "Kitchen，27%"
+          },
+          {
+            "id": "b",
+            "label": "Lighting, 18.5%",
+            "labelZh": "Lighting，18.5%"
+          },
+          {
+            "id": "c",
+            "label": "Bath, 4.1%",
+            "labelZh": "Bath，4.1%"
+          },
+          {
+            "id": "d",
+            "label": "Bedding, 42.2%",
+            "labelZh": "Bedding，42.2%"
+          }
+        ],
+        "answer": "d",
+        "explanation": "Bedding 净销售额 $10,264.90，占 42.2%，最大。",
+        "explanationEn": "Bedding has $10,264.90 of net sales, 42.2%, the largest share."
+      },
+      {
+        "id": "q4-sum",
+        "slideId": "demo",
+        "question": "The five shares add up to 99.9 or 100.1. Is that a mistake?",
+        "questionZh": "五个占比加起来是 99.9 或 100.1，是错了吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, rewrite the query",
+            "labelZh": "是，重写查询"
+          },
+          {
+            "id": "b",
+            "label": "No, it is rounding",
+            "labelZh": "不是，四舍五入造成的"
+          },
+          {
+            "id": "c",
+            "label": "Yes, a category is missing",
+            "labelZh": "是，漏了一个品类"
+          },
+          {
+            "id": "d",
+            "label": "Yes, the status filter is wrong",
+            "labelZh": "是，状态条件错了"
+          }
+        ],
+        "answer": "b",
+        "explanation": "合计在 99.9 到 100.1 之间，是四舍五入造成的，不是错误。",
+        "explanationEn": "A total between 99.9 and 100.1 comes from rounding, not a mistake."
+      },
+      {
+        "id": "q5-bath",
+        "slideId": "verify",
+        "question": "Why be careful about conclusions on Bath?",
+        "questionZh": "为什么说 Bath 的结论要小心？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It has only 18 orders, a small sample",
+            "labelZh": "只有 18 张订单，样本小"
+          },
+          {
+            "id": "b",
+            "label": "It has no products",
+            "labelZh": "它没有商品"
+          },
+          {
+            "id": "c",
+            "label": "It is the largest category",
+            "labelZh": "它是最大的品类"
+          },
+          {
+            "id": "d",
+            "label": "Its prices are secret",
+            "labelZh": "它的价格保密"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Bath 只有 18 张订单、占 4.1%，样本小，下结论要小心。",
+        "explanationEn": "Bath has only 18 orders and 4.1% of sales; with such a small sample, conclusions need care."
+      }
+    ],
+    "next": "Day 8 · 连接两张表"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "昨天你算出了床品卖了多少。可老板很少只问一个品类，他会问：每个品类各卖了多少？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成品",
+          "text": "你看右边，下课时你会有一张表：五个品类，每个的订单数、净销售额、占多少，从高到低排。今天的新词是 GROUP BY。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "把一张大表按一列拆开",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "分组",
+          "text": "分组就是把一张大表按某一列拆开，每组算一行。你看左边，按品类拆，就是五行。"
+        },
+        {
+          "id": "idea-02",
+          "title": "规矩",
+          "text": "有条规矩：SELECT 里写的每一列，要么在 GROUP BY 里，要么放在 SUM、COUNT 这类汇总里。"
+        },
+        {
+          "id": "idea-03",
+          "title": "排序",
+          "text": "最后用 ORDER BY 加 DESC，按净销售额从大到小排，大的在上面。"
+        }
+      ]
+    },
+    {
+      "id": "denominator",
+      "title": "占比的分母",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "denominator-01",
+          "title": "分母",
+          "text": "今天最容易错的，是占比的分母。你看黄色这个空，分母是全部品类加起来的净销售额。"
+        },
+        {
+          "id": "denominator-02",
+          "title": "小查询",
+          "text": "所以它要用一段小查询单独算出来，你看右边这段，算的是所有已完成订单的总额。"
+        },
+        {
+          "id": "denominator-03",
+          "title": "写进注释",
+          "text": "分母是什么，先写进注释，再动手。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。要是分母不写小查询，直接写成 SUM 数量乘单价，占比会变成什么样？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-class",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。分组以后，分母就成了品类自己的总数，每个品类都是 100%。五个品类全是第一名，皆大欢喜，就是没法用。",
+            "tone": "humor"
+          },
+          "wrong:fine": {
+            "text": "看着能运行，可分组以后分母只算本组，自己除以自己。再选一次。"
+          },
+          "wrong:error": {
+            "text": "它不会报错，这才麻烦，错了还看不出来。想想自己除以自己是多少。再选一次。"
+          },
+          "other": {
+            "text": "再想想：分组以后，SUM 算的是哪些行的和？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是每个品类都是 100%。分母要用小查询，单独算全部品类的总额。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：运行，再加一加",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "看我做。三个空补好，存成文件，在对话框里请 AI 运行。"
+        },
+        {
+          "id": "demo-02",
+          "title": "关键",
+          "text": "看黄色这句：顺手把五个占比加一加。最后一句，不要替我改查询。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边是结果，五行。Bedding 最大，占 42.2%。五个加起来一百左右，差一点点是四舍五入。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你",
+          "text": "轮到你了。把右边这段发给 AI 运行你的查询。"
+        },
+        {
+          "id": "practice-02",
+          "title": "试错再改回",
+          "text": "再故意把分母改成不带小查询的写法，看每个品类是不是都变成 100，然后改回来。对照左边四条打勾。"
+        }
+      ],
+      "practice": {
+        "id": "task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。分组加占比，以后老板问“每个什么各多少”，你都能答。"
+          },
+          "wrong:sum": {
+            "text": "五个占比加起来不到一百左右，多半是分母错了。分母要是全部品类的净销售额，用一段小查询单独算。"
+          },
+          "wrong:order": {
+            "text": "排序写净销售额，后面加 DESC，大的在上面。第一行应该是 Bedding。"
+          },
+          "wrong:status": {
+            "text": "检查 WHERE 里有没有只留已完成订单。忘了它，销售额会偏大。"
+          },
+          "wrong:sentence": {
+            "text": "写一句话：哪个品类最大，占多少。比如 Bedding 占 42.2%；再提一句 Bath 只有 18 张订单，样本小。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是五个品类的结果，你对照看排序和占比。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：一大一小",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "最大",
+          "text": "你看右边这张图，Bedding 最长，占 42.2%。"
+        },
+        {
+          "id": "verify-02",
+          "title": "最小",
+          "text": "Bath 最短，只有 18 张订单，占 4.1%。订单这么少，说它卖得不好要小心，样本太小。"
+        },
+        {
+          "id": "verify-03",
+          "title": "一句话",
+          "text": "最后写一句话交上去：哪个品类最大，占多少，哪个样本小。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：GROUP BY 按一列分组，分母要用小查询单独算，结果从高到低排。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，改成按月份分组，算每个月的已完成订单和净销售额。明天，我们正式学连接两张表。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "hero": "写一份运行手册",
+  "lead": "写一份别人在半夜被叫醒时也能照做的手册：怎么启动、怎么检查、怎么回滚、常见故障怎么处理。",
+  "outcome": {
+    "strong": "`notes/day25-runbook.md`：启动、检查、回滚、常见故障四部分，外加在全新克隆里照做一遍的过程",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "部分",
+        "写什么"
+      ],
+      "rows": [
+        [
+          "1. 启动",
+          "npm ci、npm start、换端口"
+        ],
+        [
+          "2. 确认真的起来了",
+          "两个 curl 和预期响应"
+        ],
+        [
+          "3. 回滚",
+          "git revert，一次一个，再验证"
+        ],
+        [
+          "4. 常见故障",
+          "现象、原因、处理、确认"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "只看到 listening 不够",
+    "points": [
+      {
+        "head": "启动",
+        "text": "npm ci（第一次或依赖变了）、npm start，默认端口 3000"
+      },
+      {
+        "head": "用请求确认",
+        "text": "/health/live 期望 200 ok，/health/ready 期望 200 ready"
+      },
+      {
+        "head": "一直 503",
+        "text": "还没就绪，等几秒再试；一直如此就看启动日志"
+      }
+    ],
+    "visual": {
+      "kind": "terminal",
+      "title": "1–2. 启动并确认",
+      "lines": [
+        "$ npm ci",
+        "$ npm start",
+        "$ curl -i http://localhost:3000/health/live",
+        "HTTP/1.1 200 OK",
+        "$ curl -i http://localhost:3000/health/ready",
+        "HTTP/1.1 200 OK"
+      ],
+      "marks": [
+        4,
+        6
+      ]
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 回滚",
+    "title": "用新提交撤销，一次退一个",
+    "points": [
+      {
+        "head": "git revert",
+        "text": "新增一个提交抵消旧的，不改写历史"
+      },
+      {
+        "head": "一次只回滚一个",
+        "text": "回滚后先 npm test，再按第 2 部分确认"
+      },
+      {
+        "head": "数据在内存里",
+        "text": "重启后恢复成初始数据，不需要另外恢复"
+      }
+    ],
+    "visual": {
+      "kind": "terminal",
+      "title": "3. 回滚：BAD 是出问题的提交编号",
+      "lines": [
+        "$ git log --oneline -10",
+        "$ git revert --no-edit BAD",
+        "$ npm test",
+        "$ curl -i http://localhost:3000/health/live",
+        "$ curl -i http://localhost:3000/health/ready"
+      ],
+      "marks": [
+        2,
+        3
+      ]
+    }
+  },
+  "check": {
+    "question": [
+      "回滚部分只写了一句“撤回代码”。缺了什么？",
+      "The rollback section says only 'revert the code'. What is missing?"
+    ],
+    "options": [
+      {
+        "label": [
+          "不缺，大家都懂",
+          "Nothing, everyone knows"
+        ],
+        "outcome": "wrong:enough"
+      },
+      {
+        "label": [
+          "具体命令、一次退一个提交，以及回滚后怎么验证",
+          "The commands, one commit at a time, and how to verify afterwards"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "应该改成 git reset --hard，更快",
+          "It should say git reset --hard, which is faster"
+        ],
+        "outcome": "wrong:reset"
+      }
+    ],
+    "rightNote": "每个“怎么处理”后面跟一个“怎么确认”",
+    "retryNote": "想象读的人不认识你，也没看过代码",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "半夜被叫醒的人需要",
+        "手册里要有"
+      ],
+      "rows": [
+        [
+          "找到出问题的提交",
+          "git log --oneline -10"
+        ],
+        [
+          "撤销它",
+          "git revert --no-edit 编号"
+        ],
+        [
+          "确认真的回去了",
+          "npm test，再两个 curl"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "demo": {
+    "title": "让 AI 只检查能不能照着做",
+    "ask": "我在写 todo-api 的运行手册。请不要替我写，只帮我检查：下面这张常见故障表里，哪一行的“怎么处理”没有具体的命令或检查办法，让别人半夜没法照着做。",
+    "marks": [
+      "请不要替我写，只帮我检查",
+      "哪一行的“怎么处理”没有具体的命令或检查办法"
+    ],
+    "resultLabel": "每一行最后一列，都是能检查的结果",
+    "result": {
+      "kind": "table",
+      "head": [
+        "现象",
+        "怎么处理",
+        "怎么确认"
+      ],
+      "rows": [
+        [
+          "could not listen on port，进程退出",
+          "PORT=3001 npm start",
+          "/health/live 返回 200"
+        ],
+        [
+          "Cannot find module",
+          "npm ci",
+          "npm test 通过"
+        ],
+        [
+          "/health/ready 一直是 503",
+          "看启动日志里的错误；重启",
+          "返回 200"
+        ],
+        [
+          "日志里出现 500",
+          "按 requestId 查，用 Day 24 的方法找第一条有效错误",
+          "同样的请求不再 500"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    },
+    "note": "想试“端口被占用”：开两个终端，都运行 npm start。"
+  },
+  "practice": {
+    "how": "写启动、确认、回滚、常见故障四部分，命令都在项目里跑过。发 ① 让 AI 检查故障表。再 git clone 到 ../todo-api-check，只按手册做一遍（含一次回滚演练），把缺了什么写进第 5 部分，提交。",
+    "checks": [
+      {
+        "id": "clone",
+        "text": "在全新的克隆里，只按手册就能启动并通过就绪检查"
+      },
+      {
+        "id": "rollback",
+        "text": "回滚部分有具体命令和验证步骤，一次退一个提交"
+      },
+      {
+        "id": "faults",
+        "text": "常见故障至少 4 行，每行最后一列都能检查"
+      },
+      {
+        "id": "fixed",
+        "text": "照做时发现并补上了手册里至少一处缺漏"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 连同故障表发这段",
+        "text": "我在写 todo-api 的运行手册。请不要替我写，只帮我检查：下面这张常见故障表里，哪一行的“怎么处理”没有具体的命令或检查办法，让别人半夜没法照着做。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "现象",
+        "可能原因",
+        "怎么处理",
+        "怎么确认"
+      ],
+      "rows": [
+        [
+          "could not listen on port，进程退出",
+          "端口已被占用",
+          "PORT=3001 npm start",
+          "/health/live 返回 200"
+        ],
+        [
+          "Cannot find module",
+          "依赖没装",
+          "npm ci",
+          "npm test 通过"
+        ],
+        [
+          "/health/ready 一直是 503",
+          "没有真的开始监听",
+          "看启动日志里的错误；重启",
+          "返回 200"
+        ],
+        [
+          "日志里出现 500",
+          "代码里的错误",
+          "按 requestId 查，用 Day 24 的方法找第一条有效错误",
+          "同样的请求不再 500"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "4. 常见故障"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "在全新的克隆里，只照手册做",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day25-runbook.md",
+      "lines": [
+        "# 5. 我在全新克隆里照着做的过程",
+        "- git clone 到 ../todo-api-check，只按手册：npm ci → npm start → 两个 curl，都返回 200。",
+        "- 回滚演练：git revert --no-edit 最近的提交，npm test 通过，git log 里多了一个 Revert 开头的提交。",
+        "- 需要改的地方：原来没有写“只看到 listening 不够”，现在补上了。"
+      ],
+      "marks": [
+        4
+      ]
+    },
+    "fixes": [
+      {
+        "head": "克隆里 npm start 失败",
+        "text": "是不是漏了 npm ci？克隆不带 node_modules"
+      },
+      {
+        "head": "第一遍就完全正确的手册",
+        "text": "很少；找到缺的那一处，就是这一步的价值"
+      }
+    ],
+    "save": "`git add notes/day25-runbook.md`，再 `git commit -m \"Day 25: runbook for todo-api\"`。"
+  },
+  "wrap": {
+    "transfer": "手册是写给“没参与开发的人”看的。能让别人照着做的手册，才算真的交付；否则知识只在你一个人脑子里。"
+  }
+}

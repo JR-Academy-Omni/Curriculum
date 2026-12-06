@@ -1,0 +1,294 @@
+{
+  "hero": "读懂一个测试",
+  "lead": "把一个测试拆成准备、动作、断言三段，并说清楚每条断言在保护什么。",
+  "outcome": {
+    "strong": "`notes/day06-test-reading.md`：一个测试的逐行注释，加一张“删掉它会放过什么 bug”的表",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "断言",
+        "删掉它会放过什么 bug"
+      ],
+      "rows": [
+        [
+          "status 是 201",
+          "成功状态码被改成 200"
+        ],
+        [
+          "title 是 \"Book a mentor call\"",
+          "trim() 被去掉，存进带空格的标题"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "一个测试，三段",
+    "points": [
+      {
+        "head": "准备",
+        "text": "testApp() 用 testSeed 建一个全新的应用：u1、u2，4 条待办，时间固定"
+      },
+      {
+        "head": "动作",
+        "text": "向 /users/u2/todos 发 POST，标题前后各两个空格"
+      },
+      {
+        "head": "断言",
+        "text": "expect 开头的行：201，空格去掉，done 为 false"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "tests/todos.test.ts",
+      "lines": [
+        "  it(\"creates a todo with a trimmed title\", async () => {",
+        "    const res = await request(testApp()).post(\"/users/u2/todos\").send({ title: \"  Book a mentor call  \" });",
+        "    expect(res.status).toBe(201);",
+        "    expect(res.body).toMatchObject({ userId: \"u2\", title: \"Book a mentor call\", done: false });",
+        "  });"
+      ],
+      "marks": [
+        3,
+        4
+      ],
+      "start": 26
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 准备",
+    "title": "每个测试都用一个全新的应用",
+    "points": [
+      {
+        "head": "testApp() 每次都重建存储",
+        "text": "测试之间互不影响"
+      },
+      {
+        "head": "如果共用一个应用",
+        "text": "第一个测试新建的待办，会混进第二个测试"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "tests/helpers.ts",
+      "lines": [
+        "export const testSeed: SeedData = {",
+        "  users: [",
+        "    { id: \"u1\", name: \"Mia Chen\", email: \"mia@example.com\" },",
+        "    { id: \"u2\", name: \"Leo Park\", email: \"leo@example.com\" },",
+        "  ],",
+        "  …",
+        "@17 const fixedNow = () => new Date(\"2026-01-05T09:00:00.000Z\");",
+        "",
+        "export function testStore() {",
+        "  return createMemoryStore(testSeed, fixedNow);",
+        "}",
+        "",
+        "export function testApp() {",
+        "  return createApp(testStore());",
+        "}"
+      ],
+      "marks": [
+        7,
+        14
+      ],
+      "start": 4
+    }
+  },
+  "check": {
+    "question": [
+      "删掉“title 是 Book a mentor call”这条断言，会放过什么 bug？",
+      "If you delete the assertion that title is \"Book a mentor call\", which bug slips through?"
+    ],
+    "options": [
+      {
+        "label": [
+          "什么也不会放过，还有别的断言",
+          "Nothing, the other assertions cover it"
+        ],
+        "outcome": "wrong:nothing"
+      },
+      {
+        "label": [
+          "把 title.trim() 改成 title，带空格的标题被存进去",
+          "Changing title.trim() to title, so titles are stored with spaces"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "测试会变慢",
+          "The test becomes slower"
+        ],
+        "outcome": "wrong:speed"
+      }
+    ],
+    "rightNote": "说出一个具体的 bug，才算读懂",
+    "retryNote": "想一想：哪一行代码负责去掉空格？",
+    "visual": {
+      "kind": "code",
+      "file": "src/store/memory-store.ts",
+      "lines": [
+        "    async addTodo(userId, title) {",
+        "      requireUser(userId);",
+        "      const trimmed = title.trim();"
+      ],
+      "marks": [
+        3
+      ],
+      "start": 44
+    }
+  },
+  "demo": {
+    "title": "小实验：改坏一个词",
+    "ask": "我在读 todos.test.ts 里 creates a todo with a trimmed title 这条测试。请不要解释代码，只告诉我：如果把 memory-store.ts 里某一行改坏，这条测试里哪条断言会先失败，为什么。",
+    "marks": [
+      "不要解释代码",
+      "哪条断言会先失败，为什么"
+    ],
+    "resultLabel": "实验记录",
+    "result": {
+      "kind": "table",
+      "head": [
+        "做了什么",
+        "看到什么"
+      ],
+      "rows": [
+        [
+          "memory-store.ts 第 46 行临时改成 `const trimmed = title;`",
+          "—"
+        ],
+        [
+          "`npx jest tests/todos.test.ts`",
+          "Tests: 2 failed, 5 passed, 7 total"
+        ],
+        [
+          "失败的是哪两条",
+          "creates a todo with a trimmed title；returns 400 when title is only spaces"
+        ],
+        [
+          "改回去，再运行一次",
+          "7 条全部通过，git diff 为空"
+        ]
+      ],
+      "focus": [
+        2
+      ],
+      "mono": false
+    },
+    "note": "改坏一行，常常不止一个测试受影响：数一数失败的有几条。"
+  },
+  "practice": {
+    "how": "选 creates a todo with a trimmed title，把三段标出来，填“删掉它会放过什么 bug”的表。想不出 bug 就发 ①。最后做小实验：改坏一个词，运行，再改回去。",
+    "checks": [
+      {
+        "id": "parts",
+        "text": "准备、动作、断言三段都标出来了"
+      },
+      {
+        "id": "guards",
+        "text": "至少 3 条断言，最后一列都是具体的 bug"
+      },
+      {
+        "id": "experiment",
+        "text": "做了小实验：改坏后 2 failed，改回后 7 条全过"
+      },
+      {
+        "id": "restored",
+        "text": "git diff 是空的，改坏的代码已经还原"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 想不出 bug 时，发这段",
+        "text": "我在读 todos.test.ts 里 creates a todo with a trimmed title 这条测试。请不要解释代码，只告诉我：如果把 memory-store.ts 里某一行改坏，这条测试里哪条断言会先失败，为什么。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "断言",
+        "它保护什么",
+        "删掉它会放过什么 bug"
+      ],
+      "rows": [
+        [
+          "status 是 201",
+          "创建成功要返回“已创建”",
+          "有人把成功状态码改成 200"
+        ],
+        [
+          "title 是 \"Book a mentor call\"",
+          "标题前后的空格会被去掉",
+          "把 title.trim() 改成 title，存进带空格的标题"
+        ],
+        [
+          "done 是 false",
+          "新建的待办默认未完成",
+          "有人把默认值改成 true"
+        ],
+        [
+          "userId 是 u2",
+          "待办挂在路径里的那个用户名下",
+          "待办被挂到别的用户名下"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "notes/day06-test-reading.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "每条断言，都对上一个 bug",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "断言",
+        "它保护什么",
+        "删掉它会放过什么 bug"
+      ],
+      "rows": [
+        [
+          "status 是 201",
+          "创建成功要返回“已创建”",
+          "有人把成功状态码改成 200"
+        ],
+        [
+          "title 是 \"Book a mentor call\"",
+          "标题前后的空格会被去掉",
+          "把 title.trim() 改成 title，存进带空格的标题"
+        ],
+        [
+          "done 是 false",
+          "新建的待办默认未完成",
+          "有人把默认值改成 true"
+        ],
+        [
+          "userId 是 u2",
+          "待办挂在路径里的那个用户名下",
+          "待办被挂到别的用户名下"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "notes/day06-test-reading.md"
+    },
+    "fixes": [
+      {
+        "head": "不只是翻译成中文",
+        "text": "每条都回答：删掉它，哪个 bug 会溜过去"
+      },
+      {
+        "head": "实验做完马上还原",
+        "text": "运行 git diff，确认是空的再提交；不要用 reset"
+      }
+    ],
+    "save": "`git add notes/day06-test-reading.md`，再 `git commit -m \"Day 6: notes on reading a test\"`。"
+  },
+  "wrap": {
+    "transfer": "会读测试，才看得出一次改动有没有被保护。评审别人（或 AI）的代码时，先看测试，再看实现。"
+  }
+}

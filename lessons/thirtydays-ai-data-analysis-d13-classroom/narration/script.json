@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-data-analysis-d13-classroom",
+  "course": "30 天入门数据分析",
+  "lesson": "Day 13 · 与财务月报对账",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Owner 2026-12-05 chose 刘飞 2.0 for the 30 days classroom series"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 13,
+    "lessonId": "ads-reconcile",
+    "note": "讲课稿依据 30 天入门数据分析 Day 13 课文（jr-ai-learning ai-data-analysis-sprint）；练习数据、查询、检查项与参考成品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "对账先写怀疑：看板把所有行直接相加，5 月又被重新导出过一次",
+      "整行去重（DISTINCT 订单、日期、状态、商品、数量、单价），再只留 completed，按月相加",
+      "12 个月逐月比，差异全是 0 才算完成，只对上 5 月不够"
+    ],
+    "quiz": [
+      {
+        "id": "q1-gap",
+        "slideId": "idea",
+        "question": "The dashboard says May sales were $3,274.00. What does the finance report say?",
+        "questionZh": "看板说 5 月销售额 $3,274.00，财务月报写的是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "$3,274.00",
+            "labelZh": "$3,274.00"
+          },
+          {
+            "id": "b",
+            "label": "$1,494.00",
+            "labelZh": "$1,494.00"
+          },
+          {
+            "id": "c",
+            "label": "$1,780.00",
+            "labelZh": "$1,780.00"
+          },
+          {
+            "id": "d",
+            "label": "$2,004.40",
+            "labelZh": "$2,004.40"
+          }
+        ],
+        "answer": "c",
+        "explanation": "财务月报写 5 月净销售额 $1,780.00，看板比它多。",
+        "explanationEn": "The finance report says May net sales were $1,780.00, lower than the dashboard."
+      },
+      {
+        "id": "q2-dupes",
+        "slideId": "dupes",
+        "question": "How many orders were exported twice?",
+        "questionZh": "被导出了两次的订单有几张？",
+        "options": [
+          {
+            "id": "a",
+            "label": "8",
+            "labelZh": "8 张"
+          },
+          {
+            "id": "b",
+            "label": "14",
+            "labelZh": "14 张"
+          },
+          {
+            "id": "c",
+            "label": "16",
+            "labelZh": "16 张"
+          },
+          {
+            "id": "d",
+            "label": "1",
+            "labelZh": "1 张"
+          }
+        ],
+        "answer": "a",
+        "explanation": "共 8 张订单在导出表里出现了两遍，都是 5 月重新导出的。",
+        "explanationEn": "Eight orders appear twice in the export, all from the May re-export."
+      },
+      {
+        "id": "q3-distinct",
+        "slideId": "dupes",
+        "question": "Why not de-duplicate with DISTINCT order_id?",
+        "questionZh": "为什么不能用 DISTINCT order_id 去重？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is too slow",
+            "labelZh": "太慢"
+          },
+          {
+            "id": "b",
+            "label": "It drops the other products on the same order",
+            "labelZh": "会把同一张订单的其他商品丢掉"
+          },
+          {
+            "id": "c",
+            "label": "It keeps cancelled orders",
+            "labelZh": "会保留取消的订单"
+          },
+          {
+            "id": "d",
+            "label": "It changes the dates",
+            "labelZh": "会改日期"
+          }
+        ],
+        "answer": "b",
+        "explanation": "要整行去重：订单、日期、状态、商品、数量、单价都相同才算重复。",
+        "explanationEn": "De-duplicate whole rows: order, date, status, product, quantity and price must all match."
+      },
+      {
+        "id": "q4-done",
+        "slideId": "verify",
+        "question": "When is the reconciliation done?",
+        "questionZh": "对账什么时候算完成？",
+        "options": [
+          {
+            "id": "a",
+            "label": "When May matches",
+            "labelZh": "5 月对上了"
+          },
+          {
+            "id": "b",
+            "label": "When most months match",
+            "labelZh": "大部分月份对上了"
+          },
+          {
+            "id": "c",
+            "label": "When AI says it is fine",
+            "labelZh": "AI 说没问题"
+          },
+          {
+            "id": "d",
+            "label": "When all 12 months show a difference of 0",
+            "labelZh": "12 个月的差异都是 0"
+          }
+        ],
+        "answer": "d",
+        "explanation": "只对上一个月不算完成；12 个月逐月比，差异全是 0 才算。",
+        "explanationEn": "Matching one month is not enough; all 12 months must show a difference of 0."
+      },
+      {
+        "id": "q5-status",
+        "slideId": "demo",
+        "question": "After de-duplicating you are still above finance. What did you likely miss?",
+        "questionZh": "去重以后还是比财务多，多半漏了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keeping completed orders only",
+            "labelZh": "只留已完成订单"
+          },
+          {
+            "id": "b",
+            "label": "Sorting by month",
+            "labelZh": "按月排序"
+          },
+          {
+            "id": "c",
+            "label": "Rounding",
+            "labelZh": "四舍五入"
+          },
+          {
+            "id": "d",
+            "label": "Joining customers",
+            "labelZh": "连接顾客表"
+          }
+        ],
+        "answer": "a",
+        "explanation": "财务口径只算已完成订单，WHERE 里要加状态条件。",
+        "explanationEn": "Finance counts completed orders only, so add the status condition in WHERE."
+      }
+    ],
+    "next": "Day 14 · 写差异原因说明"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "昨天你算出了每个月的净销售额。今天有人找上门了。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "消息",
+          "text": "你看右边，运营经理发来一条消息：周会看板说 5 月卖了 3274 澳元，财务月报只有 1780 澳元。周五前，要给老板一个说法。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "今天的成品",
+          "text": "下课时你会有两条查询：一条找出被导出两次的订单，一条和财务逐月对上。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先别写，先怀疑",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先怀疑",
+          "text": "先别急着写查询。读完消息，写下两三个你怀疑的原因。"
+        },
+        {
+          "id": "idea-02",
+          "title": "线索",
+          "text": "你看左边两条线索。看板原来的算法，是把导出表的所有行直接相加。上周，数据组又重新导出过一次 5 月的订单。"
+        },
+        {
+          "id": "idea-03",
+          "title": "想一想",
+          "text": "哪些行本来不该加？退款的、取消的，还有被导出了两遍的。看板这是把客人退回来的钱，也开开心心算成了营业额。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "dupes",
+      "title": "找重复，再整行去重",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "dupes-01",
+          "title": "第一条",
+          "text": "第一条查询，找被导出两次的订单。你看左边，同一订单同一商品出现多于一次，就是重复。结果是 8 张订单。"
+        },
+        {
+          "id": "dupes-02",
+          "title": "去重",
+          "text": "第二条，先去重。注意黄色这句：要整行去重，订单、日期、状态、商品、数量、单价都相同才算。"
+        },
+        {
+          "id": "dupes-03",
+          "title": "再筛再加",
+          "text": "去完重，只留已完成，再按月相加。只用看板导出表，不用别的表。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。去重的时候，有人写 DISTINCT 订单编号。会出什么问题？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-class",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一张订单买了三件，按订单编号去重就只剩一行，另外两件商品被丢了。"
+          },
+          "wrong:fine": {
+            "text": "看着干净，可同一张订单的其他商品也被当成重复删了，销售额会偏少。再选一次。"
+          },
+          "wrong:more": {
+            "text": "按订单编号去重只会删多，不会留多。问题是删多了。再选一次。"
+          },
+          "other": {
+            "text": "想想 Day 1：一张订单在明细里有几行？按订单编号去重会剩几行？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是会把同一张订单的其他商品丢掉。要整行去重。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：运行，再逐月比",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "看我做。两条查询写好，请 AI 运行，再把结果和财务月报逐月放在一起。"
+        },
+        {
+          "id": "demo-02",
+          "title": "关键",
+          "text": "看黄色这句：逐月放在一起，算出每个月的差。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边是结果。十二个月，差异全是 0。5 月这一行，1780，和财务一样。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你",
+          "text": "轮到你了。先写下你的怀疑，再写两条查询，把右边这段发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "对照四条",
+          "text": "最后用一句话告诉运营经理，看板为什么多算。对照左边四条，哪条没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。周五之前，你已经有了一个能拿给老板看的说法。"
+          },
+          "wrong:suspect": {
+            "text": "先写下至少两个能检查的怀疑，其中一个来自重新导出。看板的算法是所有行直接相加，想想哪些行本不该加。"
+          },
+          "wrong:twelve": {
+            "text": "十二个月逐月比，任何一个月不是 0，都要继续找原因。只对上 5 月不算完成。"
+          },
+          "wrong:distinct": {
+            "text": "去重要整行：DISTINCT 加上订单、日期、状态、商品、数量、单价。只按订单编号去重，会把同一张订单的其他商品丢掉。"
+          },
+          "wrong:status": {
+            "text": "去重后还比财务多，就是忘了只留已完成订单。财务的口径只算已完成，WHERE 里加上状态条件。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是逐月对账的结果，十二个月的差都是 0，你对照着看。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：十二个月，全是 0",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "全是 0",
+          "text": "你看这张表，财务一列，重算一列，差异一列，十二个月全是 0。"
+        },
+        {
+          "id": "verify-02",
+          "title": "给经理",
+          "text": "给运营经理的一句话：看板把退款、取消的订单也加进去了，5 月还有 8 张订单被导出了两遍。"
+        },
+        {
+          "id": "verify-03",
+          "title": "明天",
+          "text": "每个月多算了多少、各是哪个原因，明天写成一页说明。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先写怀疑；整行去重，只留已完成，按月相加；十二个月逐月对上才算完。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，找出 6 月折扣码订单的净销售额，和财务比一比。明天，我们把差异拆成原因，写给不看 SQL 的人。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d16-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 16 · 读发布事件记录",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 16,
+    "lessonId": "status-desk-release-events",
+    "note": "讲课稿依据 30 天入门 DevOps Day 16 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "四个事件按顺序记：gate → route 10% → observe 8/20 → hold",
+      "每条事件带版本，错误写 8/20，保留可重算的分母",
+      "控制台实际动作和原因假设分开写；没证实的根因标待验证"
+    ],
+    "quiz": [
+      {
+        "id": "q1-route",
+        "slideId": "idea",
+        "question": "What does event 02 (route) prove?",
+        "questionZh": "事件 02（切流）证明了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The candidate is healthy",
+            "labelZh": "候选是健康的"
+          },
+          {
+            "id": "b",
+            "label": "Routing reached 10%; health is not verified yet",
+            "labelZh": "切流到 10%，健康还没验证"
+          },
+          {
+            "id": "c",
+            "label": "The root cause",
+            "labelZh": "根因"
+          },
+          {
+            "id": "d",
+            "label": "The release is accepted",
+            "labelZh": "发布已验收"
+          }
+        ],
+        "answer": "b",
+        "explanation": "发布人完成首档切流，未验证健康。",
+        "explanationEn": "The operator completed the first routing step; health is not verified."
+      },
+      {
+        "id": "q2-rate",
+        "slideId": "rows",
+        "question": "Event 03 shows 8 errors in 20 candidate requests. What is the rate?",
+        "questionZh": "事件 03 候选 20 次里 8 次错误，错误率是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "40%",
+            "labelZh": "40%"
+          },
+          {
+            "id": "b",
+            "label": "8%",
+            "labelZh": "8%"
+          },
+          {
+            "id": "c",
+            "label": "4%",
+            "labelZh": "4%"
+          },
+          {
+            "id": "d",
+            "label": "20%",
+            "labelZh": "20%"
+          }
+        ],
+        "answer": "a",
+        "explanation": "候选错误率 8/20 = 40%，超过放量阈值。",
+        "explanationEn": "The candidate error rate is 8/20 = 40%, above the promotion threshold."
+      },
+      {
+        "id": "q3-cause",
+        "slideId": "rows",
+        "question": "Can the response evidence confirm the underlying root cause?",
+        "questionZh": "光凭响应证据，能确认底层根因吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, the order of events proves it",
+            "labelZh": "能，事件顺序就是证明"
+          },
+          {
+            "id": "b",
+            "label": "Yes, the 503s prove it",
+            "labelZh": "能，503 就是证明"
+          },
+          {
+            "id": "c",
+            "label": "No; record it as a hypothesis to verify",
+            "labelZh": "不能，写成待验证的假设"
+          },
+          {
+            "id": "d",
+            "label": "Yes, if p95 is 86 ms",
+            "labelZh": "能，只要 p95 是 86 ms"
+          }
+        ],
+        "answer": "c",
+        "explanation": "暂停放量。只凭响应证据不能确认底层根因。",
+        "explanationEn": "Hold the rollout. Response evidence alone cannot confirm the root cause."
+      },
+      {
+        "id": "q4-version",
+        "slideId": "verify",
+        "question": "What should every event in the log carry?",
+        "questionZh": "日志里每条事件都要带什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A guess at the cause",
+            "labelZh": "对原因的猜测"
+          },
+          {
+            "id": "b",
+            "label": "Only a time",
+            "labelZh": "只要时间"
+          },
+          {
+            "id": "c",
+            "label": "Nothing extra",
+            "labelZh": "不用带别的"
+          },
+          {
+            "id": "d",
+            "label": "The release, such as v1.1.0 or v1.0.0",
+            "labelZh": "版本，比如 v1.1.0 或 v1.0.0"
+          }
+        ],
+        "answer": "d",
+        "explanation": "日志不写版本是常见错误；每条事件附 v1.1.0 或 v1.0.0。",
+        "explanationEn": "Omitting the release is a common mistake; tag each event with v1.1.0 or v1.0.0."
+      },
+      {
+        "id": "q5-time",
+        "slideId": "verify",
+        "question": "The materials give only event numbers. Which times do you add?",
+        "questionZh": "资料只给事件序号，加时间用哪个？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The times from your actual run",
+            "labelZh": "这次实际操作记录的时间"
+          },
+          {
+            "id": "b",
+            "label": "Invented times that look right",
+            "labelZh": "编一组看起来合理的时间"
+          },
+          {
+            "id": "c",
+            "label": "Today at midnight for all",
+            "labelZh": "全部写今天零点"
+          },
+          {
+            "id": "d",
+            "label": "No times are ever allowed",
+            "labelZh": "永远不能写时间"
+          }
+        ],
+        "answer": "a",
+        "explanation": "要给每条记录加时间，请用这次实际操作记录的时间，材料只提供事件序号。",
+        "explanationEn": "If you add times, use the times recorded in your own run; the materials provide only sequence numbers."
+      }
+    ],
+    "next": "Day 17 · 用分版本错误率定位问题"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天的状态机里有一个出口叫已失败。今天我们真的走一次：选业务接口回归，看看事件记录怎么写。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一段事件记录：从门禁通过，一直到暂停放量，每一步都带着版本。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "四个事件，一条时间线",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "时间线",
+          "text": "你看这条时间线，一共四个事件：门禁、切流、观察、暂停。"
+        },
+        {
+          "id": "idea-02",
+          "title": "前两步",
+          "text": "门禁直连候选，两条探测通过；发布人切到百分之十，这时候还没验证健康。"
+        },
+        {
+          "id": "idea-03",
+          "title": "后两步",
+          "text": "观察两百次，候选二十次里八次错误；放量按钮变灰，暂停放量。"
+        },
+        {
+          "id": "idea-04",
+          "title": "事实和猜测",
+          "text": "看下面两张卡：左边是控制台真的做了的事，右边是你猜的原因。两样分开写，猜的要标待验证。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "事件记录四条",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "01 门禁",
+          "text": "你看今天的四条。零一，门禁：直连候选的两条探测都通过了。"
+        },
+        {
+          "id": "rows-02",
+          "title": "02 切流",
+          "text": "零二，切流：九十比十，发布人完成首档切流，还没验证健康。"
+        },
+        {
+          "id": "rows-03",
+          "title": "03 观察",
+          "text": "零三，观察：候选二十次请求，八次错误，错误率百分之四十，超过放量门槛。"
+        },
+        {
+          "id": "rows-04",
+          "title": "04 暂停",
+          "text": "零四，暂停：放量被禁用。光凭响应这些证据，还不能确认底层的根因。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。门禁通过，切到百分之十以后，出现了八次错误。日志里能写，根因就是切流引起的吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。看到的是：切流以后，候选八除以二十出错。为什么出错，现在还只是猜测，要标待验证。"
+          },
+          "wrong:sequence": {
+            "text": "时间上挨着，不等于因果。日志里写看到的事实，原因留给后面去查。再选一次。"
+          },
+          "wrong:confident": {
+            "text": "写得越肯定，接手的人越容易被带偏。没证实的原因，要标成待验证。再选一次。"
+          },
+          "other": {
+            "text": "再看右边两张卡：哪些是控制台真的做了的，哪些是你猜的？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不能。日志记可见的事件和八除以二十，根因标待验证。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对暂停那一条",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一条",
+          "text": "看我请 AI 核对暂停那一条。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：暂停放量；只凭响应证据，不能确认底层根因。"
+        },
+        {
+          "id": "demo-04",
+          "title": "别当侦探",
+          "text": "先切流，后出错，所以切流就是凶手，这推理连侦探小说都不敢这么写。可见的事件和猜测，分开记。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，选业务接口回归，运行门禁，切到百分之十，观察两百次请求。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "按发生顺序抄下四个事件，标上版本，再设计交接日志的字段。拿不准的一条，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。接手的人顺着这段记录，就能找到出问题的那一窗。"
+          },
+          "wrong:trace": {
+            "text": "失败判定那一条，写上它来自哪个观察窗：百分之十，候选二十次，八次错误。"
+          },
+          "wrong:nocause": {
+            "text": "把根因那句改成待验证。日志里只写看到的响应和数字。"
+          },
+          "wrong:version": {
+            "text": "四条事件每条都标上版本：门禁、切流、观察，都是一点一点零。"
+          },
+          "wrong:fields": {
+            "text": "交接日志的字段补齐：时间、事件、版本、权重、结果、原因。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的事件记录四条，你对照着看每一条怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，用时间先后去推断根因。可见的事件和待验证的假设，分开记。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，日志不写版本。每条事件都附上一点一点零，或者一点零点零。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，省掉错误的分母。写八除以二十，留着别人能重算比例。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：要给记录加时间，就用你这次实际操作的时间。资料里只给了事件序号。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：事件按顺序带版本，错误带分母，根因没证实就标待验证。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设同一时间段有两次发布，给事件加上发布编号，别把证据串错。明天，我们分版本算错误率。"
+        }
+      ]
+    }
+  ]
+}

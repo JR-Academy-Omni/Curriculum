@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-knowledge-base-d22-classroom",
+  "course": "30 天入门 AI 知识库",
+  "lesson": "Day 22 · 运行校验并按错误类型记录",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 22,
+    "lessonId": "check-retrieval",
+    "note": "讲课稿依据 30 天入门 AI 知识库 Day 22 课文（jr-ai-learning ai-knowledge-base）；验收问法与预期、三段原文、基线校验结果、步骤检查与常见错误沿用原课文；英文问法在讲解里用中文描述。"
+  },
+  "summary": {
+    "takeaways": [
+      "内置校验和自定义校验分开记，通过数不混算",
+      "比的是编号集合：少了是漏出处，多了是多出处，旧版出现是错版本",
+      "第三条多出开放时间那段，是多出处，不是错版本；先记下，修法另存版本"
+    ],
+    "quiz": [
+      {
+        "id": "q1-types",
+        "slideId": "idea",
+        "question": "The expected source is missing from the results. What is this called?",
+        "questionZh": "预期的那段没有出现在结果里，这叫什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Extra source",
+            "labelZh": "多出处"
+          },
+          {
+            "id": "b",
+            "label": "Missing source",
+            "labelZh": "漏出处"
+          },
+          {
+            "id": "c",
+            "label": "Wrong version",
+            "labelZh": "错版本"
+          },
+          {
+            "id": "d",
+            "label": "Pass",
+            "labelZh": "通过"
+          }
+        ],
+        "answer": "b",
+        "explanation": "失败分为漏出处、多出处、错版本和应拒未拒，预期段落缺失是漏出处。",
+        "explanationEn": "Failures are missing source, extra source, wrong version and unrefused; a missing expected paragraph is a missing source."
+      },
+      {
+        "id": "q2-third",
+        "slideId": "demo",
+        "question": "Query 3 returns BOOK-02 and VISIT-01 when only BOOK-02 is expected. What type?",
+        "questionZh": "第三条预期 BOOK-02，实际返回 BOOK-02 和 VISIT-01，属于哪类？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Pass",
+            "labelZh": "通过"
+          },
+          {
+            "id": "b",
+            "label": "Wrong version",
+            "labelZh": "错版本"
+          },
+          {
+            "id": "c",
+            "label": "Missing source",
+            "labelZh": "漏出处"
+          },
+          {
+            "id": "d",
+            "label": "Extra source",
+            "labelZh": "多出处"
+          }
+        ],
+        "answer": "d",
+        "explanation": "BOOK-02 本身正确，但多返 VISIT-01，记为多出处；BOOK-OLD-02 未出现，不记错版本。",
+        "explanationEn": "BOOK-02 is correct but VISIT-01 is extra, so it is an extra source; no archived ID appeared."
+      },
+      {
+        "id": "q3-separate",
+        "slideId": "method",
+        "question": "How should built-in and custom check results be recorded?",
+        "questionZh": "内置校验和自定义校验的结果怎么记？",
+        "options": [
+          {
+            "id": "a",
+            "label": "As separate rows with separate pass counts",
+            "labelZh": "分开写，通过数各记各的"
+          },
+          {
+            "id": "b",
+            "label": "Added together",
+            "labelZh": "加在一起"
+          },
+          {
+            "id": "c",
+            "label": "Only the custom one",
+            "labelZh": "只记自定义"
+          },
+          {
+            "id": "d",
+            "label": "Only the built-in one",
+            "labelZh": "只记内置"
+          }
+        ],
+        "answer": "a",
+        "explanation": "混合两组通过率是常见错误，将两组运行写成独立行。",
+        "explanationEn": "Mixing the two pass rates is a common mistake; record each run separately."
+      },
+      {
+        "id": "q4-score",
+        "slideId": "verify",
+        "question": "What is the custom check score on the baseline?",
+        "questionZh": "基线上，自定义校验通过几条？",
+        "options": [
+          {
+            "id": "a",
+            "label": "5/5",
+            "labelZh": "5/5"
+          },
+          {
+            "id": "b",
+            "label": "3/5",
+            "labelZh": "3/5"
+          },
+          {
+            "id": "c",
+            "label": "4/5",
+            "labelZh": "4/5"
+          },
+          {
+            "id": "d",
+            "label": "0/5",
+            "labelZh": "0/5"
+          }
+        ],
+        "answer": "c",
+        "explanation": "自定义 4/5 通过，第三条因 hours 同时触发开放时间规则而多出 VISIT-01。",
+        "explanationEn": "Custom 4/5 pass; query 3 also triggers the opening-hours rule through 'hours' and returns VISIT-01."
+      },
+      {
+        "id": "q5-refuse",
+        "slideId": "verify",
+        "question": "When does an \"insufficient evidence\" result count as a pass?",
+        "questionZh": "资料不足的结果，什么时候算通过？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only when no source was expected",
+            "labelZh": "只在预期就是无出处时"
+          },
+          {
+            "id": "b",
+            "label": "Always",
+            "labelZh": "永远算"
+          },
+          {
+            "id": "c",
+            "label": "Never",
+            "labelZh": "永远不算"
+          },
+          {
+            "id": "d",
+            "label": "When the AI is unsure",
+            "labelZh": "AI 不确定时"
+          }
+        ],
+        "answer": "a",
+        "explanation": "资料不足的结果只在预期无出处时计通过。",
+        "explanationEn": "An insufficient-evidence result passes only when no source was expected."
+      }
+    ],
+    "next": "Day 23 · 修一次漏检并保护相邻规则"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "昨天你写好了五条验收题",
+          "text": "昨天你写好了五条验收题，预期都定了，一条都没跑。今天就跑。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，下课时你会有一份校验表：预期、实际，失败的还要写清是哪种错。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "四种错，分开叫名字",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "左边是昨天那张表",
+          "text": "左边是昨天那张表。跑完以后，失败分四种：该有的没出来，叫漏出处；不该有的出来了，叫多出处。"
+        },
+        {
+          "id": "idea-02",
+          "title": "旧版那段出来了",
+          "text": "旧版那段出来了，叫错版本；资料里没有却给了答案，叫应拒未拒。右边三段，是今天会碰到的原文。"
+        },
+        {
+          "id": "idea-03",
+          "title": "只看第一条引用对不对",
+          "text": "只看第一条引用对不对，就像查快递只看第一个箱子到了。可单子上明明多出一个你没买的。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "校验报告怎么写",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "你看左边的空白报告",
+          "text": "你看左边的空白报告：运行版本，问法、预期、实际、失败类型、下一步，最下面是两组通过数。"
+        },
+        {
+          "id": "method-02",
+          "title": "右边四步",
+          "text": "右边四步。先点运行校验，把内置结果单独抄下来。再把五条问法加进查询校验，停车那条勾部分有依据，价格那条留空。"
+        },
+        {
+          "id": "method-03",
+          "title": "然后运行自定义校验",
+          "text": "然后运行自定义校验，逐条打开实际编号，两边对比。最后给失败分类，写清是哪段多了、为什么。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考你一道",
+          "text": "考你一道。第三条问剩三小时能不能取消，预期取消那段，实际返回取消那段，外加开放时间那段。算什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-type",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。取消那段本身是对的，可多返回了开放时间那段，就是多出处。"
+          },
+          "wrong:pass": {
+            "text": "差一点。看到对的那段就判通过，会漏掉多出来的那段。编号集合要两边都对上。"
+          },
+          "wrong:version": {
+            "text": "旧版那段没有出现，不算错版本。多出来的是开放时间那段，它跟取消无关。"
+          },
+          "other": {
+            "text": "先比编号集合：预期有几段，实际有几段？"
+          },
+          "revealed": {
+            "text": "答案是多出处。多返回了开放时间那段。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：逐条比编号集合",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "看我怎么做",
+          "text": "看我怎么做。自定义校验跑完，我把预期和实际一起发给 AI，请它逐条核对。"
+        },
+        {
+          "id": "demo-02",
+          "title": "你看黄色这句",
+          "text": "你看黄色这句：不能只看第一条引用是否正确。第三条就栽在这儿。"
+        },
+        {
+          "id": "demo-03",
+          "title": "右边是结果",
+          "text": "右边是结果。五条过了四条；第三条因为问句里那个表示小时的英文词，碰到了开放时间的规则，多返一段。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。在纸港知识库里先跑内置校验，再加五条问法，跑自定义校验。"
+        },
+        {
+          "id": "practice-02",
+          "title": "照右边的空白报告记下预期",
+          "text": "照右边的空白报告记下预期、实际和失败类型。把报告发到 CareerOS 的中间对话框，用第二段请 AI 核对。"
+        },
+        {
+          "id": "practice-03",
+          "title": "对照左边四条打勾",
+          "text": "对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "check-report",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这份报告，明天就是修规则的起点。"
+          },
+          "wrong:split": {
+            "text": "内置和自定义别混在一起算。两组运行各写一行，通过数分开记。"
+          },
+          "wrong:extra": {
+            "text": "第三条别看到取消那段就判通过，同时检查多返回的开放时间那段。"
+          },
+          "wrong:partial": {
+            "text": "停车合问不是完全拒答。保留它引用的入场手册第一段，再保留部分有依据的标志。"
+          },
+          "wrong:keep": {
+            "text": "失败先保留，写清是多出处，旧版没出现就不记错版本。要试修法，先另存版本。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是做好的校验表，你对照四条看看差在哪。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "做好的校验表",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "对一下做好的样子",
+          "text": "对一下做好的样子。你看五行，第三行实际多了一段，判定写多出处，其他四行通过。"
+        },
+        {
+          "id": "verify-02",
+          "title": "下面的说明把原因和下一步",
+          "text": "下面的说明把原因和下一步都写了：取消那段本身对，旧版没出现。要修，先另存版本，再给第三条的完整问法关联取消那段。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天三件事",
+          "text": "今天三件事：两组通过数分开记，比编号集合，失败按类型叫名字。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前有五道小题",
+          "text": "下课前有五道小题。想再练一次，用两种语言各测一条同义查询，看出处是不是一致。明天，我们修一次漏检，还要护住旁边的规则。"
+        }
+      ]
+    }
+  ]
+}

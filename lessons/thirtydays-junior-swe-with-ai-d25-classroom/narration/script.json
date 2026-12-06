@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d25-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 25 · 写一份运行手册",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 25,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 25 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "确认启动要靠请求 /health/live 和 /health/ready，不能只看 listening",
+      "回滚用 git revert --no-edit，一次一个提交，再 npm test 和两个 curl 验证",
+      "在全新的克隆里只照手册做一遍，补上缺的那一处"
+    ],
+    "quiz": [
+      {
+        "id": "q1-ci",
+        "slideId": "idea",
+        "question": "When do you run npm ci?",
+        "questionZh": "什么时候运行 npm ci？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Every request",
+            "labelZh": "每次请求"
+          },
+          {
+            "id": "b",
+            "label": "The first time, or after dependencies change",
+            "labelZh": "第一次，或依赖变了之后"
+          },
+          {
+            "id": "c",
+            "label": "Never",
+            "labelZh": "从不"
+          },
+          {
+            "id": "d",
+            "label": "Only on Fridays",
+            "labelZh": "只在周五"
+          }
+        ],
+        "answer": "b",
+        "explanation": "npm ci 在第一次或依赖变了之后运行；克隆不带 node_modules，所以克隆后要先运行。",
+        "explanationEn": "Run npm ci the first time or after dependencies change; a fresh clone has no node_modules."
+      },
+      {
+        "id": "q2-revert",
+        "slideId": "detail",
+        "question": "What does git revert do?",
+        "questionZh": "git revert 做了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Deletes the commit from history",
+            "labelZh": "从历史里删掉那个提交"
+          },
+          {
+            "id": "b",
+            "label": "Resets the branch to an old commit",
+            "labelZh": "把分支重置到旧提交"
+          },
+          {
+            "id": "c",
+            "label": "Adds a new commit that undoes the old one, without rewriting history",
+            "labelZh": "新增一个提交来抵消旧的，不改写历史"
+          },
+          {
+            "id": "d",
+            "label": "Stops the server",
+            "labelZh": "停掉服务"
+          }
+        ],
+        "answer": "c",
+        "explanation": "git revert 不会删除历史，而是新增一个提交来抵消旧的。",
+        "explanationEn": "git revert does not delete history; it adds a new commit that cancels the old one."
+      },
+      {
+        "id": "q3-data",
+        "slideId": "detail",
+        "question": "After a rollback, do you need to restore data?",
+        "questionZh": "回滚之后要不要另外恢复数据？",
+        "options": [
+          {
+            "id": "a",
+            "label": "No: data is in memory and returns to the seed on restart",
+            "labelZh": "不用：数据在内存里，重启后恢复成初始数据"
+          },
+          {
+            "id": "b",
+            "label": "Yes, from a backup",
+            "labelZh": "要，从备份恢复"
+          },
+          {
+            "id": "c",
+            "label": "Yes, by hand",
+            "labelZh": "要，手动录入"
+          },
+          {
+            "id": "d",
+            "label": "Delete all data",
+            "labelZh": "删掉所有数据"
+          }
+        ],
+        "answer": "a",
+        "explanation": "这个项目的数据只在内存里，每次启动都恢复成初始数据。",
+        "explanationEn": "This project keeps data in memory, so every start resets it to the seed."
+      },
+      {
+        "id": "q4-port",
+        "slideId": "demo",
+        "question": "The terminal says could not listen on port and exits. What do you do?",
+        "questionZh": "终端显示 could not listen on port 然后退出，怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Reinstall Node",
+            "labelZh": "重装 Node"
+          },
+          {
+            "id": "b",
+            "label": "Run git revert",
+            "labelZh": "运行 git revert"
+          },
+          {
+            "id": "c",
+            "label": "Ignore it",
+            "labelZh": "忽略"
+          },
+          {
+            "id": "d",
+            "label": "Use another port, for example PORT=3001 npm start, then check /health/live",
+            "labelZh": "换端口，例如 PORT=3001 npm start，再检查 /health/live"
+          }
+        ],
+        "answer": "d",
+        "explanation": "端口已被占用：换端口或结束占用端口的进程；确认 /health/live 返回 200。",
+        "explanationEn": "The port is taken: use another port or stop the other process, then confirm /health/live returns 200."
+      },
+      {
+        "id": "q5-clone",
+        "slideId": "verify",
+        "question": "Why try the runbook in a fresh clone?",
+        "questionZh": "为什么要在全新的克隆里试手册？",
+        "options": [
+          {
+            "id": "a",
+            "label": "To make the repo bigger",
+            "labelZh": "让仓库更大"
+          },
+          {
+            "id": "b",
+            "label": "Whatever your machine has that the runbook omits shows up there",
+            "labelZh": "你机器上有、手册里漏写的东西，会在克隆里暴露"
+          },
+          {
+            "id": "c",
+            "label": "Clones are faster",
+            "labelZh": "克隆更快"
+          },
+          {
+            "id": "d",
+            "label": "Git requires it",
+            "labelZh": "Git 要求的"
+          }
+        ],
+        "answer": "b",
+        "explanation": "在全新的克隆里只照着手册做一遍，你的机器上缺了什么，克隆里就会暴露。",
+        "explanationEn": "Following only the runbook in a fresh clone exposes whatever your own machine was quietly providing."
+      }
+    ],
+    "next": "Day 26 · 写设计取舍说明"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你从一段日志里找到了第一条有效错误。今天把这些经验写成一份运行手册。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "读的人可能是半夜被叫醒的同事。他不认识你，也没看过代码，只能照着手册做。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有四部分：启动，确认，回滚，常见故障。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "只看到 listening 不够",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "启动",
+          "text": "先写启动。你看右边，第一次装依赖，然后启动，默认三千端口。"
+        },
+        {
+          "id": "idea-02",
+          "title": "确认",
+          "text": "再写怎么确认它真的起来了。还记得第四天吗？端口被占用时，它也会说自己在听。所以要请求两个健康检查。"
+        },
+        {
+          "id": "idea-03",
+          "title": "五零三",
+          "text": "就绪检查一直回五零三，就是还没准备好，等几秒再试；一直这样，就去看启动日志。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "用新提交撤销，一次退一个",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "回滚",
+          "text": "回滚这一部分最容易写空。你看右边，先找到出问题的提交，再用一个新提交把它撤销。"
+        },
+        {
+          "id": "detail-02",
+          "title": "一次一个",
+          "text": "一次只回滚一个。回滚完先跑测试，再请求两个健康检查。"
+        },
+        {
+          "id": "detail-03",
+          "title": "数据",
+          "text": "这个项目的数据在内存里，重启就恢复成初始数据，不需要另外恢复。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。回滚部分只写了一句“撤回代码”，缺了什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。半夜的人需要具体命令、一次一个，还要知道回滚之后怎么确认真的回去了。"
+          },
+          "wrong:enough": {
+            "text": "凌晨三点被叫醒的人，脑子里大概只剩一句“我是谁”。手册得把命令写全。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:reset": {
+            "text": "硬重置会改写历史，还会丢掉没提交的工作。用新提交撤销，不改写历史。再选一次。"
+          },
+          "other": {
+            "text": "看右边：半夜被叫醒的人需要哪三样？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第二个：写出命令、一次退一个提交，以及回滚后怎么验证。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 只检查能不能照着做",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "写完故障表，请 AI 检查。你看左边，注意不让它替你写。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：不要替我写，只检查；哪一行的处理办法没有具体命令或检查办法。"
+        },
+        {
+          "id": "demo-03",
+          "title": "故障表",
+          "text": "你看右边，四行故障，每一行最后一列都是一个能检查的结果。"
+        },
+        {
+          "id": "demo-04",
+          "title": "亲手触发",
+          "text": "想试端口被占用，开两个终端，都启动一次。第二个应该打印错误，然后退出。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "写",
+          "text": "轮到你了。写四部分，每条命令你都在项目里跑过。写完在 CareerOS 的中间对话框里，把右边这段连同故障表发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "照做",
+          "text": "然后把项目克隆到一个全新的位置，只看手册，从头做一遍，包括一次回滚演练。把发现缺的东西写进最后一部分，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这份手册交出去，别人照着就能用。"
+          },
+          "wrong:clone": {
+            "text": "克隆里启动失败，先看是不是漏了安装依赖。克隆不带依赖文件夹。补进手册再试一遍。"
+          },
+          "wrong:rollback": {
+            "text": "写出命令、一次退一个提交，以及回滚之后怎么验证。"
+          },
+          "wrong:faults": {
+            "text": "想想半夜的人会遇到什么：端口被占用、没装依赖、一直五零三、日志里出现五零零。每行最后写一个能检查的结果。"
+          },
+          "wrong:fixed": {
+            "text": "第一遍就完全正确的手册很少。回想照做时哪里停顿了一下，那里就缺一句。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是故障表，你对照自己的那张，看每一行有没有具体命令和确认办法。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "在全新的克隆里，只照手册做",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "照做",
+          "text": "最后看照做的记录。你看左边，在全新的克隆里，只按手册，启动、确认、回滚，都走通了。"
+        },
+        {
+          "id": "verify-02",
+          "title": "补上",
+          "text": "最后一行最有价值：照做时发现手册缺了一句“只看到在听不够”，现在补上了。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交手册。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你看右边，今天三件事：用请求确认启动，回滚写命令和验证，在全新克隆里照做一遍。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们写一份设计取舍说明。"
+        }
+      ]
+    }
+  ]
+}

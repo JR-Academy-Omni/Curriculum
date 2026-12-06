@@ -1,0 +1,270 @@
+{
+  "hero": "写两份排查记录",
+  "lead": "给两个 bug 各写一份“症状、根因、修法、证据”的记录，让没参与排查的人也能看懂。",
+  "outcome": {
+    "strong": "`notes/day15-debug-notes.md`：两份排查记录，每份三段，并附提交和测试作为证据",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "",
+        "问题 1",
+        "问题 2"
+      ],
+      "rows": [
+        [
+          "症状",
+          "u1 的列表混进 u10 的待办",
+          "非文字的 title 也返回 201"
+        ],
+        [
+          "根因",
+          "startsWith 按前缀比较",
+          "String() 强行转换"
+        ],
+        [
+          "证据",
+          "Day 12 的修复提交",
+          "Day 14 的修复提交"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "症状和根因，不能是同一句话",
+    "points": [
+      {
+        "head": "症状",
+        "text": "只写用户看得见的词：列表、状态码、标题"
+      },
+      {
+        "head": "根因",
+        "text": "写机制：因为 X，所以 Y；不写“代码有 bug”"
+      },
+      {
+        "head": "修法",
+        "text": "改了什么，改在哪里"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "",
+        "写成这样不行",
+        "要写成这样"
+      ],
+      "rows": [
+        [
+          "症状",
+          "因为 String() 转换了 title",
+          "数字标题也返回 201，存成 123"
+        ],
+        [
+          "根因",
+          "代码有 bug",
+          "String() 把 title 转成文字，检查被绕过"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 证据",
+    "title": "让别人能自己去核对",
+    "points": [
+      {
+        "head": "提交编号",
+        "text": "git log --oneline 找到两个修复提交，用 git show 编号 能打开"
+      },
+      {
+        "head": "测试名称",
+        "text": "写出名字，不是“测试通过了”"
+      },
+      {
+        "head": "两份输出",
+        "text": "修复前失败、修复后通过的文件名"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "",
+        "修复前",
+        "修复后"
+      ],
+      "rows": [
+        [
+          "问题 1",
+          "day11-failing-output.txt：1 failed",
+          "day12-after-output.txt：1 passed"
+        ],
+        [
+          "问题 2",
+          "day13-failing-output.txt：3 failed, 1 passed",
+          "day14-after-output.txt：4 passed"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "notes 里的四份输出"
+    }
+  },
+  "check": {
+    "question": [
+      "问题 2 的“症状”，下面哪一句写得对？",
+      "Which sentence is a correct symptom for problem 2?"
+    ],
+    "options": [
+      {
+        "label": [
+          "因为 String() 把 title 强行转成了文字",
+          "Because String() forced title into text"
+        ],
+        "outcome": "wrong:cause"
+      },
+      {
+        "label": [
+          "title 是数字、数组或对象时也返回 201，存下 123、a,b 这样的标题",
+          "A number, array or object title also gets 201 and is stored as 123 or a,b"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "代码有 bug",
+          "The code has a bug"
+        ],
+        "outcome": "wrong:vague"
+      }
+    ],
+    "rightNote": "症状只写用户看得见的东西",
+    "retryNote": "问自己：用户屏幕上看到了什么？",
+    "visual": {
+      "kind": "note",
+      "file": "bug-2-report.md",
+      "lines": [
+        "# 问题报告 2（前端同事）",
+        "- 发送 {\"title\": 123}，列表里多了标题为 123 的待办；",
+        "- 发送 {\"title\": [\"a\", \"b\"]}，标题变成 a,b；",
+        "- 发送 {\"title\": {}}，标题变成 [object Object]。"
+      ],
+      "marks": []
+    }
+  },
+  "demo": {
+    "title": "让 AI 只找没有依据的句子",
+    "ask": "下面是我写的两份排查记录和我的原始笔记。请只指出记录里哪一句话在笔记或测试输出里找不到依据，逐句列出；不要润色，不要补充你自己的推测。",
+    "marks": [
+      "哪一句话在笔记或测试输出里找不到依据",
+      "不要润色，不要补充你自己的推测"
+    ],
+    "resultLabel": "两份记录，各三段加证据",
+    "result": {
+      "kind": "table",
+      "head": [
+        "",
+        "问题 1",
+        "问题 2"
+      ],
+      "rows": [
+        [
+          "症状",
+          "u1 的列表混进 u10 的待办",
+          "数字、数组、对象标题也返回 201"
+        ],
+        [
+          "根因",
+          "startsWith 按前缀比较用户 id",
+          "String() 强行转换，检查被绕过"
+        ],
+        [
+          "修法",
+          "改回 todo.userId === userId",
+          "不是字符串就返回 400"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    },
+    "note": "AI 指出的每一句，都回到笔记或代码核对。"
+  },
+  "practice": {
+    "how": "先 git log --oneline 找两个修复提交。凭记忆写问题 1，再对照 Day 12 的笔记；同样写问题 2。写“共同点”，最后把 ① 连同记录和原始笔记发给 AI，只让它挑出没依据的句子。",
+    "checks": [
+      {
+        "id": "three",
+        "text": "每份记录三段齐全，根因不是症状的重复"
+      },
+      {
+        "id": "evidence",
+        "text": "每份都指向一个真实的提交和一个测试名称"
+      },
+      {
+        "id": "symptom",
+        "text": "症状里没有原因的词（比如“因为 String()”）"
+      },
+      {
+        "id": "checked",
+        "text": "AI 指出的每一句，你都回到笔记或代码核对过"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 连同两份记录和原始笔记发这段",
+        "text": "下面是我写的两份排查记录和我的原始笔记。请只指出记录里哪一句话在笔记或测试输出里找不到依据，逐句列出；不要润色，不要补充你自己的推测。"
+      }
+    ],
+    "answer": {
+      "kind": "note",
+      "file": "notes/day15-debug-notes.md",
+      "lines": [
+        "# 问题 1",
+        "- 症状：有 u1 和 u10 两个用户时，u1 的待办列表里混进了 u10 的待办。",
+        "- 根因：读取待办时用 startsWith 按前缀比较用户 id，u10 以 u1 开头，就被当成 u1 的。",
+        "- 修法：改回 todo.userId === userId；证据：测试 does not mix the todos of u1 and u10",
+        "# 问题 2",
+        "- 症状：title 是数字、数组或对象也返回 201，存下 123、a,b、[object Object]。",
+        "- 根因：POST 路由用 String() 把 title 强行转成文字，类型检查被绕过。",
+        "- 修法：不是字符串就返回 400；证据：day13 和 day14 两份输出"
+      ],
+      "marks": [
+        3,
+        7
+      ]
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "两个问题有什么共同点",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day15-debug-notes.md",
+      "lines": [
+        "# 这两个问题有什么共同点",
+        "- 现有的测试都没有发现：测试里的数据（u1、u2）和输入（正常的字符串）太规矩。",
+        "- 数据都是在到达“应该检查它的地方”之前，被一个看起来无害的写法改变了含义（startsWith、String()）。"
+      ],
+      "marks": [
+        2,
+        3
+      ]
+    },
+    "fixes": [
+      {
+        "head": "从“测试为什么没发现”入手",
+        "text": "共同点要具体，不写“都是 bug”"
+      },
+      {
+        "head": "AI 想改写",
+        "text": "重申：只指出没有依据的句子，不改写"
+      }
+    ],
+    "save": "`git add notes/day15-debug-notes.md`，再 `git commit -m \"Day 15: write up the two investigations\"`。"
+  },
+  "wrap": {
+    "transfer": "好的排查记录是团队的资产：下次同类问题出现，别人 5 分钟就能找到线索，面试里也是你讲故事的原材料。"
+  }
+}

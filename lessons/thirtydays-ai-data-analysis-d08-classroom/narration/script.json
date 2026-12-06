@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-data-analysis-d08-classroom",
+  "course": "30 天入门数据分析",
+  "lesson": "Day 8 · 连接两张表",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Owner 2026-12-05 chose 刘飞 2.0 for the 30 days classroom series"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 8,
+    "lessonId": "ads-join",
+    "note": "讲课稿依据 30 天入门数据分析 Day 8 课文（jr-ai-learning ai-data-analysis-sprint）；练习数据、查询、检查项与参考成品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "JOIN 按一个共同的列把两张表的行配起来：顾客编号对顾客编号",
+      "数订单就别连订单明细，一对多会让订单被一个商品数一次",
+      "每次 JOIN 之后核对合计：四个渠道加起来 168，等于全年已完成订单"
+    ],
+    "quiz": [
+      {
+        "id": "q1-join",
+        "slideId": "idea",
+        "question": "What does JOIN do?",
+        "questionZh": "JOIN 是做什么的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Filters rows",
+            "labelZh": "筛选行"
+          },
+          {
+            "id": "b",
+            "label": "Pairs rows of two tables on a shared column",
+            "labelZh": "按一个共同的列把两张表的行配起来"
+          },
+          {
+            "id": "c",
+            "label": "Sorts a table",
+            "labelZh": "给表排序"
+          },
+          {
+            "id": "d",
+            "label": "Counts rows",
+            "labelZh": "数行数"
+          }
+        ],
+        "answer": "b",
+        "explanation": "JOIN 表名 ON 两边的列相等，就把两张表的行配成一对。",
+        "explanationEn": "JOIN table ON matching columns pairs the rows of two tables."
+      },
+      {
+        "id": "q2-on",
+        "slideId": "on",
+        "question": "Which ON condition is right for orders and customers?",
+        "questionZh": "连接 orders 和 customers，ON 后面写哪个？",
+        "options": [
+          {
+            "id": "a",
+            "label": "o.order_id = c.customer_id",
+            "labelZh": "o.order_id = c.customer_id"
+          },
+          {
+            "id": "b",
+            "label": "o.status = c.channel",
+            "labelZh": "o.status = c.channel"
+          },
+          {
+            "id": "c",
+            "label": "o.customer_id = c.customer_id",
+            "labelZh": "o.customer_id = c.customer_id"
+          },
+          {
+            "id": "d",
+            "label": "c.state = o.order_date",
+            "labelZh": "c.state = o.order_date"
+          }
+        ],
+        "answer": "c",
+        "explanation": "两边要是同一种东西：顾客编号对顾客编号。写反成订单编号对顾客编号，结果是空的。",
+        "explanationEn": "Both sides must be the same thing: customer ID to customer ID. Mixing order and customer IDs gives nothing."
+      },
+      {
+        "id": "q3-email",
+        "slideId": "demo",
+        "question": "Which channel has the most completed orders?",
+        "questionZh": "哪个渠道的已完成订单最多？",
+        "options": [
+          {
+            "id": "a",
+            "label": "organic_search, 37",
+            "labelZh": "organic_search，37 张"
+          },
+          {
+            "id": "b",
+            "label": "referral, 34",
+            "labelZh": "referral，34 张"
+          },
+          {
+            "id": "c",
+            "label": "paid_social, 13",
+            "labelZh": "paid_social，13 张"
+          },
+          {
+            "id": "d",
+            "label": "email, 84",
+            "labelZh": "email，84 张"
+          }
+        ],
+        "answer": "d",
+        "explanation": "email 最多，84 张。",
+        "explanationEn": "email has the most, 84 orders."
+      },
+      {
+        "id": "q4-total",
+        "slideId": "verify",
+        "question": "What should the four channel counts add up to?",
+        "questionZh": "四个渠道的订单数加起来应该等于多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "168, the completed orders for the year",
+            "labelZh": "168，全年已完成订单数"
+          },
+          {
+            "id": "b",
+            "label": "190, all orders",
+            "labelZh": "190，全部订单"
+          },
+          {
+            "id": "c",
+            "label": "337, the order lines",
+            "labelZh": "337，订单明细行数"
+          },
+          {
+            "id": "d",
+            "label": "48, the customers",
+            "labelZh": "48，顾客数"
+          }
+        ],
+        "answer": "a",
+        "explanation": "合计 168 张，等于全年已完成订单数 168，说明 JOIN 没让行数变。",
+        "explanationEn": "They add up to 168, the year's completed orders, which shows the join did not change the row count."
+      },
+      {
+        "id": "q5-share",
+        "slideId": "verify",
+        "question": "How do you work out a channel's share of orders?",
+        "questionZh": "一个渠道的订单占比怎么算？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Its orders ÷ all orders including cancelled",
+            "labelZh": "它的订单数 ÷ 包括取消在内的全部订单"
+          },
+          {
+            "id": "b",
+            "label": "Its orders ÷ all completed orders",
+            "labelZh": "它的订单数 ÷ 全部已完成订单数"
+          },
+          {
+            "id": "c",
+            "label": "Its orders ÷ the number of channels",
+            "labelZh": "它的订单数 ÷ 渠道数"
+          },
+          {
+            "id": "d",
+            "label": "Its orders ÷ customers",
+            "labelZh": "它的订单数 ÷ 顾客数"
+          }
+        ],
+        "answer": "b",
+        "explanation": "占比 = 这个渠道的已完成订单数 ÷ 全部已完成订单数。",
+        "explanationEn": "Share = the channel's completed orders ÷ all completed orders."
+      }
+    ],
+    "next": "Day 9 · 把嵌套查询改写成 WITH 版"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "昨天你按品类分了组。今天换个问题：哪个获客渠道带来的订单多？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "难在哪",
+          "text": "难在两件事分在两张表里。顾客从哪来，写在顾客表；订单完没完成，写在订单表。你看右边，今天把它们连起来。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "把两张表配起来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "JOIN",
+          "text": "JOIN 就是按一个共同的列，把两张表的行配成对。你看左边，订单表和顾客表都有顾客编号。"
+        },
+        {
+          "id": "idea-02",
+          "title": "配对",
+          "text": "一张订单，按顾客编号找到那位顾客，就知道他从哪个渠道来。"
+        },
+        {
+          "id": "idea-03",
+          "title": "数行数",
+          "text": "每次 JOIN 之后，都要数一数行数对不对。配对配错了，行数会悄悄变多。"
+        }
+      ]
+    },
+    {
+      "id": "on",
+      "title": "ON 后面写什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "on-01",
+          "title": "补空",
+          "text": "你看右边起始文件，ON 后面两个空，填订单的顾客编号等于顾客的顾客编号。"
+        },
+        {
+          "id": "on-02",
+          "title": "同一种东西",
+          "text": "两边要是同一种东西。写成订单编号等于顾客编号，结果是空的，因为它们永远对不上。"
+        },
+        {
+          "id": "on-03",
+          "title": "分组",
+          "text": "GROUP BY 那个空填渠道。跑出来应该是四行，每个渠道一行。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。要是多连一张订单明细表，四个渠道的订单数加起来会怎样？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-class",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一张订单有几个商品，就被数几次，合计比 168 大。"
+          },
+          "wrong:same": {
+            "text": "要是不变就好了。可明细是一对多，一张订单买三件，就被热情地数了三遍。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:smaller": {
+            "text": "连上明细不会让订单变少，只会让一张订单变成好几行。再选一次。"
+          },
+          "other": {
+            "text": "想想 Day 1 的地图：一张订单在明细表里有几行？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是比 168 大。连了明细，订单会被一个商品数一次。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：运行，再核对合计",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "看我做。连接条件补好，存成文件。这次我请 AI 跑两条：我的查询，加一条核对。"
+        },
+        {
+          "id": "demo-02",
+          "title": "关键",
+          "text": "看黄色这句：核对的那条，数订单表里已完成的订单有多少张。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边是结果。四个渠道：84、37、34、13。核对那条是 168。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你",
+          "text": "轮到你了。补好连接条件，把右边这段发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "试错再改回",
+          "text": "再试一次错误的连法，多连一张订单明细，看合计怎么变，然后改回来。对照左边四条打勾。"
+        }
+      ],
+      "practice": {
+        "id": "task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。连接两张表，再用一个已知的总数核对，这个习惯你会用一辈子。"
+          },
+          "wrong:four": {
+            "text": "应该得到四行，每个渠道一行。不是四行的话，检查 GROUP BY 那个空是不是填了渠道。"
+          },
+          "wrong:total": {
+            "text": "把四个订单数加起来，和核对那条的 168 比。不相等，就是 JOIN 之后行数变了，回头看连接条件。"
+          },
+          "wrong:no-items": {
+            "text": "要数订单，就只连顾客表和订单表，别连明细。连了明细，一张订单会按商品数被数好几次。"
+          },
+          "wrong:sentence": {
+            "text": "写一句话：哪个渠道订单最多、多少张、占多少。占比是这个渠道的订单数除以全部已完成订单数。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是四个渠道的结果，你加一加，看是不是 168。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：加起来是 168",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "加一加",
+          "text": "你看左边，84 加 37 加 34 加 13，是 168。"
+        },
+        {
+          "id": "verify-02",
+          "title": "对上了",
+          "text": "右边核对那条也是 168，两个数相等，说明这次连接没让行数变。"
+        },
+        {
+          "id": "verify-03",
+          "title": "一句话",
+          "text": "最后写一句：email 渠道最多，84 张。占比就是 84 除以 168。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：JOIN 按共同的列配对，数订单别连明细，连完拿已知总数核对。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，改成各州的已完成订单数，想想没填州的顾客怎么办。明天，我们把嵌套的查询改写得更好读。"
+        }
+      ]
+    }
+  ]
+}

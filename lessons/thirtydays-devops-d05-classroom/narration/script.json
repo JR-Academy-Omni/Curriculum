@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d05-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 5 · 给发布设定边界",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 5,
+    "lessonId": "status-desk-release-scope",
+    "note": "讲课稿依据 30 天入门 DevOps Day 5 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "发布卡写清范围：只发布 GET /status 读接口，不含数据库写入和通知",
+      "停止条件 n ≥ 20 · 5xx ≤ 5% · p95 ≤ 200 ms，每条后面跟一个动作",
+      "切流前固定回退目标 v1.0.0，回切后复核 200 和版本"
+    ],
+    "quiz": [
+      {
+        "id": "q1-scope",
+        "slideId": "idea",
+        "question": "What is in scope for this release?",
+        "questionZh": "这次发布的范围包括什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Database writes",
+            "labelZh": "数据库写入"
+          },
+          {
+            "id": "b",
+            "label": "External notifications",
+            "labelZh": "外部通知"
+          },
+          {
+            "id": "c",
+            "label": "Only the read-only GET /status endpoint",
+            "labelZh": "只有只读的 GET /status 接口"
+          },
+          {
+            "id": "d",
+            "label": "Every endpoint plus the database",
+            "labelZh": "所有接口加数据库"
+          }
+        ],
+        "answer": "c",
+        "explanation": "只发布 Status Desk 的读取接口；不变更数据库和通知。",
+        "explanationEn": "Release the Status Desk read endpoint only. Keep database and notification changes out of scope."
+      },
+      {
+        "id": "q2-first",
+        "slideId": "rows",
+        "question": "What is the first change after the gate passes?",
+        "questionZh": "门禁通过后，第一次变更是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The candidate goes straight to 100%",
+            "labelZh": "候选直接到 100%"
+          },
+          {
+            "id": "b",
+            "label": "The candidate goes to 50%",
+            "labelZh": "候选到 50%"
+          },
+          {
+            "id": "c",
+            "label": "v1.0.0 is deleted",
+            "labelZh": "删除 v1.0.0"
+          },
+          {
+            "id": "d",
+            "label": "The candidate goes from 0% to 10%",
+            "labelZh": "候选从 0% 切到 10%"
+          }
+        ],
+        "answer": "d",
+        "explanation": "发布人门禁通过后将候选从 0% 切到 10%，并记录权重。",
+        "explanationEn": "After a passed gate, the operator routes 0 → 10% to the candidate and records the change."
+      },
+      {
+        "id": "q3-stop",
+        "slideId": "rows",
+        "question": "The candidate breaches a threshold while stable is healthy. What happens?",
+        "questionZh": "候选超过一个门槛，稳定版正常，该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Promote to 50% and watch",
+            "labelZh": "放到 50% 再看看"
+          },
+          {
+            "id": "b",
+            "label": "Roll back to v1.0.0",
+            "labelZh": "回切到 v1.0.0"
+          },
+          {
+            "id": "c",
+            "label": "Ignore it if p95 is fine",
+            "labelZh": "p95 没问题就忽略"
+          },
+          {
+            "id": "d",
+            "label": "Delete the stable release",
+            "labelZh": "删除稳定版"
+          }
+        ],
+        "answer": "b",
+        "explanation": "样本不足先补证据；候选超任一阈值且稳定版正常时回切。",
+        "explanationEn": "Collect more evidence if undersampled. If the candidate breaches a gate and stable is healthy, roll back."
+      },
+      {
+        "id": "q4-recover",
+        "slideId": "rows",
+        "question": "How does the on-call person verify recovery?",
+        "questionZh": "值班人怎样确认恢复了？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Read back candidate 0%, then check /status 200 and v1.0.0",
+            "labelZh": "读回候选 0%，再验证 /status 200 和 v1.0.0"
+          },
+          {
+            "id": "b",
+            "label": "Check that the page opens",
+            "labelZh": "看页面能不能打开"
+          },
+          {
+            "id": "c",
+            "label": "Read the weights only",
+            "labelZh": "只看比例"
+          },
+          {
+            "id": "d",
+            "label": "Ask the candidate's /livez",
+            "labelZh": "看候选版的 /livez"
+          }
+        ],
+        "answer": "a",
+        "explanation": "值班人读回候选 0%，再验证 /status 200 和版本 v1.0.0。",
+        "explanationEn": "The on-call person reads back 0% candidate traffic, then verifies /status 200 and release v1.0.0."
+      },
+      {
+        "id": "q5-vague",
+        "slideId": "verify",
+        "question": "The card only says “handle it if the release fails”. What is missing?",
+        "questionZh": "发布卡只写了“发布失败就处理”，缺什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A nicer title",
+            "labelZh": "一个更好的标题"
+          },
+          {
+            "id": "b",
+            "label": "Thresholds, stop criteria, who acts, and recovery evidence",
+            "labelZh": "门槛、停止条件、执行角色和恢复证据"
+          },
+          {
+            "id": "c",
+            "label": "Nothing",
+            "labelZh": "什么都不缺"
+          },
+          {
+            "id": "d",
+            "label": "A database migration",
+            "labelZh": "一次数据库迁移"
+          }
+        ],
+        "answer": "b",
+        "explanation": "只写发布失败就处理是常见错误；要写阈值、停止条件、执行角色和恢复证据。",
+        "explanationEn": "That is a common mistake. Write thresholds, stop criteria, the acting role, and recovery evidence."
+      }
+    ],
+    "next": "Day 6 · 验证启动配置"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。前四天你画了服务图，写了接口表，分清了三种探针，也记下了基线。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "今天在部署之前，先把话说清楚：影响到哪儿，什么时候停，怎么撤回。你看右边，下课时你会有一张发布卡。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "一张发布卡",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "范围",
+          "text": "你看这四张卡。第一张，范围：这次只发布状态查询这个读接口，不碰数据库，也不发通知。"
+        },
+        {
+          "id": "idea-02",
+          "title": "首次放量",
+          "text": "第二张，首次放量：门禁通过以后，候选版从零切到百分之十。"
+        },
+        {
+          "id": "idea-03",
+          "title": "停止条件",
+          "text": "第三张，停止条件，看下面这一行：候选至少二十次请求，错误比例不超过百分之五，九十五分位不超过两百毫秒。"
+        },
+        {
+          "id": "idea-04",
+          "title": "回切",
+          "text": "第四张，回切：回到稳定版一点零点零以后，再核对版本和状态码。回退目标要在切流之前就定好，别等出了事再去翻抽屉。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "发布卡四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "用户范围",
+          "text": "你看今天的四格。用户范围：只发布读取接口，不变更数据库和通知。"
+        },
+        {
+          "id": "rows-02",
+          "title": "首次变更",
+          "text": "首次变更：发布人在门禁通过后，把候选从零切到百分之十，并记下比例。"
+        },
+        {
+          "id": "rows-03",
+          "title": "停止条件",
+          "text": "停止条件：样本不够，先补证据；候选超过任何一个门槛，而稳定版正常，就回切。"
+        },
+        {
+          "id": "rows-04",
+          "title": "恢复条件",
+          "text": "恢复条件：值班人先读回候选是零，再验证状态查询返回两百，版本是一点零点零。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。这张发布卡上，回退版本应该什么时候定下来？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。切流之前就把稳定版一点零点零固定下来，出事时直接回去，不用临时挑。"
+          },
+          "wrong:late": {
+            "text": "出了事再挑，手忙脚乱，还可能挑错。回退目标要在切流前就定好。再选一次。"
+          },
+          "wrong:none": {
+            "text": "修好再发听着省事，可修的这段时间，用户一直在碰错误。先回切，再慢慢修。再选一次。"
+          },
+          "other": {
+            "text": "再看右边这张卡：回切写在哪一步之前？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是切流之前就固定 v1.0.0。失败以后直接回切，再核对版本和状态码。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对停止条件",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对停止条件这一格。我只把门槛这一条发过去，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：样本不足先补证据；候选超过任一门槛、稳定版正常时回切。"
+        },
+        {
+          "id": "demo-04",
+          "title": "条件后面跟动作",
+          "text": "注意，每个停止条件后面，都跟着一个明确的动作。光写一句发布失败就处理，等于没写。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，抄下初始放量和门槛，把读路径和两个版本写进发布范围。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "再写清谁执行放量，列出这次不包含的数据库写入和外部通知。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。有了这张卡，谁来接手都知道何时停、怎么撤。"
+          },
+          "wrong:action": {
+            "text": "每个停止条件后面补一个动作：样本不够就补证据，超过门槛而稳定版正常就回切。"
+          },
+          "wrong:verify": {
+            "text": "恢复的复核要同时看两样：状态查询返回两百，版本是一点零点零。"
+          },
+          "wrong:scope": {
+            "text": "范围里写明只发布读接口。数据库写入和外部通知不在这次里，要改得另开范围。"
+          },
+          "wrong:roles": {
+            "text": "写清谁做什么：发布人在门禁通过后切流，值班人读回比例并验证恢复。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的发布卡四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，顺手把数据库写入也算进来。要另开范围，定义迁移和回退的条件。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，失败以后才挑回退版本。切流之前，就把稳定版一点零点零固定下来。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，只写一句发布失败就处理。要写门槛、停止条件、谁来执行、拿什么证明恢复了。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：批准之前，接手的人光看这张卡，就能答出影响范围、谁切流、何时停、怎么验收。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：范围写清楚，停止条件后面跟动作，回退版本切流前就定好。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设以后要删一个数据库字段，另列兼容窗口和恢复条件。明天，我们在切流之前先查启动配置。"
+        }
+      ]
+    }
+  ]
+}

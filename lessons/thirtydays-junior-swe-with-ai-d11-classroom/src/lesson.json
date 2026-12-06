@@ -1,0 +1,259 @@
+{
+  "hero": "复现第一个 bug",
+  "lead": "拿到一份只有现象的问题报告，把它变成一个别人 2 分钟内就能重现的最小复现。",
+  "outcome": {
+    "strong": "分支 swe30-bug1 上：一个会失败的复现测试，加上 `notes/day11-repro.md` 的复现步骤",
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ git switch swe30-bug1",
+        "$ npx jest tests/user-prefix.test.ts",
+        "Tests: 1 failed"
+      ],
+      "marks": [
+        3
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "报告里只有现象",
+    "points": [
+      {
+        "head": "先用自己的话写",
+        "text": "现象、预期、我还不知道的，各一句"
+      },
+      {
+        "head": "“不知道的”写问题",
+        "text": "不是猜出来的原因；想问报告人的问题也写进去"
+      },
+      {
+        "head": "补丁先别读",
+        "text": "它只把问题装进项目；读了就等于看了答案"
+      }
+    ],
+    "visual": {
+      "kind": "note",
+      "file": "bug-1-report.md",
+      "lines": [
+        "# 问题报告",
+        "- 我们给系统新加了一个用户 u10。之后，u1 的待办列表里出现了不属于 u1 的待办，看起来是 u10 的。",
+        "- u1 自己建的待办都还在，顺序也正常，只是多出了别人的。",
+        "- 预期：每个用户只看到自己的待办。",
+        "- 我们只在测试环境里见过，没有更多信息。"
+      ],
+      "marks": [
+        2
+      ]
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 装进项目",
+    "title": "新分支，装上问题，跑一遍",
+    "points": [
+      {
+        "head": "新分支",
+        "text": "git status 干净 → git switch swe30 → git switch -c swe30-bug1"
+      },
+      {
+        "head": "装上补丁",
+        "text": "让 AI 把补丁存到项目外，git apply，删掉临时文件，提交"
+      },
+      {
+        "head": "npm test 全绿",
+        "text": "现有测试抓不住这个问题"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "运行",
+        "看到什么"
+      ],
+      "rows": [
+        [
+          "git log --oneline -1",
+          "Apply problem 1 patch"
+        ],
+        [
+          "git show --stat",
+          "只有 src/store/memory-store.ts 一个文件"
+        ],
+        [
+          "npm test",
+          "failed 为 0：全部通过"
+        ]
+      ],
+      "focus": [
+        3
+      ],
+      "mono": false
+    }
+  },
+  "check": {
+    "question": [
+      "装上补丁后，npm test 依然全部通过。这说明什么？",
+      "After applying the patch, npm test still passes. What does that mean?"
+    ],
+    "options": [
+      {
+        "label": [
+          "补丁没装上，问题不存在",
+          "The patch did not apply; there is no problem"
+        ],
+        "outcome": "wrong:no-bug"
+      },
+      {
+        "label": [
+          "现有测试抓不住这个问题，需要一个新的复现测试",
+          "The existing tests cannot catch it; we need a new reproduction test"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "报告写错了，可以关掉",
+          "The report is wrong and can be closed"
+        ],
+        "outcome": "wrong:close"
+      }
+    ],
+    "rightNote": "现有测试里没有 u10 这样的用户",
+    "retryNote": "想一想：现有测试的数据里，有没有 u10？",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "数据从哪来",
+        "里面的用户"
+      ],
+      "rows": [
+        [
+          "tests/helpers.ts 的 testSeed",
+          "u1、u2"
+        ],
+        [
+          "src/store/seed.ts",
+          "u1、u2"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "demo": {
+    "title": "让 AI 写最小复现，先别说原因",
+    "ask": "根据下面的问题报告，请写一个最小的 jest 测试复现它，要用 createMemoryStore 自己建数据，不要启动服务。先不要告诉我原因，也不要改源代码。",
+    "marks": [
+      "要用 createMemoryStore 自己建数据，不要启动服务",
+      "先不要告诉我原因，也不要改源代码"
+    ],
+    "resultLabel": "只有 u1 和 u10，各一条待办",
+    "result": {
+      "kind": "code",
+      "file": "tests/user-prefix.test.ts",
+      "lines": [
+        "  todos: [",
+        "    { userId: \"u1\", title: \"Mia's todo\", done: false },",
+        "    { userId: \"u10\", title: \"Ravi's todo\", done: false },",
+        "  ],",
+        "};",
+        "…",
+        "@15 it(\"does not mix the todos of u1 and u10\", async () => {",
+        "  const store = createMemoryStore(seed);",
+        "  const titles = (await store.listTodos(\"u1\")).map((todo) => todo.title);",
+        "  expect(titles).toEqual([\"Mia's todo\"]);",
+        "});"
+      ],
+      "marks": [
+        3,
+        10
+      ],
+      "start": 8
+    },
+    "note": "测试通过了？检查 seed 里有没有 u10，它有没有自己的待办。"
+  },
+  "practice": {
+    "how": "只读报告，写三栏。新建 swe30-bug1 分支，装上补丁并提交，跑 npm test。把 ① 连同报告发给 AI，拿到复现测试，存下失败输出，写好 2 到 3 步的复现步骤，提交。",
+    "checks": [
+      {
+        "id": "red",
+        "text": "照着你的步骤，别人 2 分钟内能让测试变红"
+      },
+      {
+        "id": "same",
+        "text": "失败的现象和报告一样：多出了 u10 的待办"
+      },
+      {
+        "id": "precondition",
+        "text": "步骤写了预期和实际，没有依赖没写出来的前置状态"
+      },
+      {
+        "id": "no-peek",
+        "text": "没有读补丁，也没有提前改源代码"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 连同 bug-1-report.md 发这段",
+        "text": "根据下面的问题报告，请写一个最小的 jest 测试复现它，要用 createMemoryStore 自己建数据，不要启动服务。先不要告诉我原因，也不要改源代码。"
+      }
+    ],
+    "answer": {
+      "kind": "note",
+      "file": "notes/day11-repro.md",
+      "lines": [
+        "# 预期",
+        "- GET /users/u1/todos 只返回 u1 的待办。",
+        "# 实际",
+        "- 返回的数组里多了一条 u10 的待办。",
+        "# 复现步骤（别人 2 分钟内能照做）",
+        "- 1. 运行 git switch swe30-bug1",
+        "- 2. 运行 npx jest tests/user-prefix.test.ts",
+        "- 3. 看到 Tests: 1 failed：期望只有 \"Mia's todo\"，实际多了 \"Ravi's todo\""
+      ],
+      "marks": [
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "让没看过报告的人也能照做",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day11-repro.md",
+      "lines": [
+        "# 预期",
+        "- GET /users/u1/todos 只返回 u1 的待办。",
+        "# 实际",
+        "- 返回的数组里多了一条 u10 的待办。",
+        "# 复现步骤（别人 2 分钟内能照做）",
+        "- 1. 运行 git switch swe30-bug1",
+        "- 2. 运行 npx jest tests/user-prefix.test.ts",
+        "- 3. 看到 Tests: 1 failed：期望只有 \"Mia's todo\"，实际多了 \"Ravi's todo\""
+      ],
+      "marks": [
+        6,
+        7,
+        8
+      ]
+    },
+    "fixes": [
+      {
+        "head": "步骤太长",
+        "text": "删掉一样东西就重跑：还红就继续删，不红就加回来"
+      },
+      {
+        "head": "不依赖 seed.ts",
+        "text": "seed.ts 里只有 u1 和 u2，运行中的服务看不到这个问题"
+      }
+    ],
+    "save": "`git add tests/user-prefix.test.ts notes/day11-failing-output.txt notes/day11-repro.md`，再 `git commit -m \"Day 11: failing test that reproduces problem 1\"`。"
+  },
+  "wrap": {
+    "transfer": "“能稳定复现”是修好 bug 的一半。复现越小，排查越快，也越容易把它变成一条回归测试。"
+  }
+}

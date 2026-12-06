@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d26-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 26 · 完成一次门禁拒绝演练",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 26,
+    "lessonId": "status-desk-blocked-drill",
+    "note": "讲课稿依据 30 天入门 DevOps Day 26 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "拒绝回执：缺 STATUS_FEED，v1.1.0 未接流量，v1.0.0 继续服务",
+      "拒绝后读权重：stable 100% · candidate 0%，没有需要回滚的切流",
+      "补齐配置后从新门禁开始，重跑 /readyz、/status 和版本检查"
+    ],
+    "quiz": [
+      {
+        "id": "q1-baseline",
+        "slideId": "idea",
+        "question": "What do you record before running the gate?",
+        "questionZh": "跑门禁之前先记什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The root cause",
+            "labelZh": "根因"
+          },
+          {
+            "id": "b",
+            "label": "The p95 of the candidate",
+            "labelZh": "候选的 p95"
+          },
+          {
+            "id": "c",
+            "label": "Nothing",
+            "labelZh": "什么都不记"
+          },
+          {
+            "id": "d",
+            "label": "The routing baseline: v1.0.0 100%, v1.1.0 0%",
+            "labelZh": "路由基线：v1.0.0 100%，v1.1.0 0%"
+          }
+        ],
+        "answer": "d",
+        "explanation": "使用独立初始状态，记录路由基线。",
+        "explanationEn": "Start from an independent initial state and record the routing baseline."
+      },
+      {
+        "id": "q2-reason",
+        "slideId": "rows",
+        "question": "Why did the gate reject?",
+        "questionZh": "门禁为什么拒绝？",
+        "options": [
+          {
+            "id": "a",
+            "label": "p95 was too high",
+            "labelZh": "p95 太高"
+          },
+          {
+            "id": "b",
+            "label": "STATUS_FEED was absent",
+            "labelZh": "缺少 STATUS_FEED"
+          },
+          {
+            "id": "c",
+            "label": "8/20 errors",
+            "labelZh": "8/20 错误"
+          },
+          {
+            "id": "d",
+            "label": "The stable release failed",
+            "labelZh": "稳定版失败"
+          }
+        ],
+        "answer": "b",
+        "explanation": "门禁拒绝，指出所缺字段 STATUS_FEED。",
+        "explanationEn": "The gate rejects and names the missing field, STATUS_FEED."
+      },
+      {
+        "id": "q3-effect",
+        "slideId": "rows",
+        "question": "After the rejection, what are the weights?",
+        "questionZh": "拒绝之后两版权重是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Stable 90%, candidate 10%",
+            "labelZh": "稳定 90%，候选 10%"
+          },
+          {
+            "id": "b",
+            "label": "Stable 0%, candidate 100%",
+            "labelZh": "稳定 0%，候选 100%"
+          },
+          {
+            "id": "c",
+            "label": "Stable 100%, candidate 0%",
+            "labelZh": "稳定 100%，候选 0%"
+          },
+          {
+            "id": "d",
+            "label": "Both 50%",
+            "labelZh": "各 50%"
+          }
+        ],
+        "answer": "c",
+        "explanation": "权重未变，没有需要回滚的切流。",
+        "explanationEn": "The weights did not change, so there is no routing change to roll back."
+      },
+      {
+        "id": "q4-next",
+        "slideId": "rows",
+        "question": "What is the next action?",
+        "questionZh": "下一动作是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Restore the feed, then run fresh /readyz and /status checks",
+            "labelZh": "补上 feed，重新跑 /readyz 和 /status"
+          },
+          {
+            "id": "b",
+            "label": "Roll back",
+            "labelZh": "回滚"
+          },
+          {
+            "id": "c",
+            "label": "Retry with the old passing receipt",
+            "labelZh": "拿旧通过回执重试"
+          },
+          {
+            "id": "d",
+            "label": "Route 10% anyway",
+            "labelZh": "照样切 10%"
+          }
+        ],
+        "answer": "a",
+        "explanation": "修正来源配置，重新运行两条探测与版本检查。",
+        "explanationEn": "Fix the source configuration and rerun both probes and the version check."
+      },
+      {
+        "id": "q5-status",
+        "slideId": "verify",
+        "question": "How should the receipt record the outcome?",
+        "questionZh": "回执的状态怎么写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Released",
+            "labelZh": "已上线"
+          },
+          {
+            "id": "b",
+            "label": "Rolled back",
+            "labelZh": "已回滚"
+          },
+          {
+            "id": "c",
+            "label": "Gate rejected, with evidence that nothing was routed",
+            "labelZh": "门禁拒绝，并保留未切流的证据"
+          },
+          {
+            "id": "d",
+            "label": "Pending promotion",
+            "labelZh": "等待放量"
+          }
+        ],
+        "answer": "c",
+        "explanation": "把拒绝记为上线是常见错误；状态写门禁拒绝，保留未切流的证据。",
+        "explanationEn": "Recording a rejection as a release is a common mistake; write gate rejected and keep the evidence that nothing was routed."
+      }
+    ],
+    "next": "Day 27 · 走完正常发布并留下三段证据"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你分好了权限。从今天起，我们做几次完整演练，第一次是被拒绝的那种。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张拒绝回执：缺了状态来源这一项，候选没接流量，稳定版继续服务。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "被拒绝，也是一种完成",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "基线",
+          "text": "你看这条线。先记路由基线：一点零点零百分之百，一点一点零零。"
+        },
+        {
+          "id": "idea-02",
+          "title": "拒绝",
+          "text": "然后跑门禁。缺状态来源这一项，门禁拒绝，指出缺的是哪个字段。"
+        },
+        {
+          "id": "idea-03",
+          "title": "没有副作用",
+          "text": "拒绝以后再读一次比例：稳定还是百分之百，候选还是零。没有切过流，就没有要回滚的东西。"
+        },
+        {
+          "id": "idea-04",
+          "title": "新门禁",
+          "text": "看下面这一句：补齐配置以后，从一次新的门禁开始，不拿以前的通过回执。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "拒绝回执四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "检查起点",
+          "text": "你看今天的四格。检查起点：用独立的初始状态，记下路由基线。"
+        },
+        {
+          "id": "rows-02",
+          "title": "失败原因",
+          "text": "失败原因：状态来源这一项缺失，门禁拒绝，指出所缺字段。"
+        },
+        {
+          "id": "rows-03",
+          "title": "路由副作用",
+          "text": "路由副作用：拒绝以后稳定百分之百，候选零，权重没变，没有需要回滚的切流。"
+        },
+        {
+          "id": "rows-04",
+          "title": "下一动作",
+          "text": "下一动作：补上状态来源，重新跑就绪检查和状态查询，再核对版本。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。门禁拒绝了缺配置的候选。接下来要不要回滚？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。门禁拒绝时候选一直是零，稳定版一直在服务。读一眼权重确认就行，没有东西要回滚。"
+          },
+          "wrong:rollback": {
+            "text": "回滚是撤回一次切流。这次根本没切过，读一下权重就知道。再选一次。"
+          },
+          "wrong:oldpass": {
+            "text": "旧回执证明的是旧的输入。补完配置，要从一次新的门禁开始。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：拒绝以后，两版的比例是多少？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不用回滚。读权重确认没有副作用，补齐状态来源后重新跑门禁。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对路由副作用",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对路由副作用这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：权重未变，没有需要回滚的切流。"
+        },
+        {
+          "id": "demo-04",
+          "title": "没出门就别喊回家",
+          "text": "人都还没出门，就开始规划怎么回家，那是想多了。先读一眼权重。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，选缺少必填配置，检查清单，执行门禁。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "核对候选还是零，确认没有一次需要回滚的切流，再写出重试前要补的配置项和两条业务检查。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。接手的人看这张回执，就知道缺什么、怎么补、从哪儿重来。"
+          },
+          "wrong:honest": {
+            "text": "状态那一格写门禁拒绝，写清缺的是状态来源这一项，别写成已发布。"
+          },
+          "wrong:fresh": {
+            "text": "重试那一行写清楚：从新的门禁开始，不引用之前的通过回执。"
+          },
+          "wrong:zero": {
+            "text": "拒绝以后读一次比例：稳定百分之百，候选零，写进回执。"
+          },
+          "wrong:next": {
+            "text": "补上下一动作：先补状态来源，再跑就绪检查和状态查询两条业务检查。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的拒绝回执四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，把拒绝记成上线。状态写门禁拒绝，保留没有切流的证据。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，没修正就反复重试。先补上状态来源，再跑门禁。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，以为需要回滚。读一下权重，确认没有副作用。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：交给接手的人之前，确认他光看字段名，就能自己重现、自己修好。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先记基线，拒绝要写清缺什么，读权重确认没有副作用，重试从新门禁开始。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设镜像摘要对不上，设计一张同样没有切流的拒绝回执。明天，我们走完一次正常发布，留下三段证据。"
+        }
+      ]
+    }
+  ]
+}

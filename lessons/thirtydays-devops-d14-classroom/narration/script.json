@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d14-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 14 · 完成 100% 放量复核",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 14,
+    "lessonId": "status-desk-full-rollout",
+    "note": "讲课稿依据 30 天入门 DevOps Day 14 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "50% 通过只允许进入全量；100% 切换后要在新窗口重新采样",
+      "全量窗候选 200 次、0/200、p95 86 ms 通过后，才确认发布验收",
+      "稳定版零请求写无数据，v1.0.0 继续留作回退目标"
+    ],
+    "quiz": [
+      {
+        "id": "q1-prev",
+        "slideId": "idea",
+        "question": "What does the passing 50% window prove?",
+        "questionZh": "50% 窗口通过，证明了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "That 100% is healthy",
+            "labelZh": "全量是健康的"
+          },
+          {
+            "id": "b",
+            "label": "That v1.0.0 can be deleted",
+            "labelZh": "可以删掉 v1.0.0"
+          },
+          {
+            "id": "c",
+            "label": "Nothing at all",
+            "labelZh": "什么都没证明"
+          },
+          {
+            "id": "d",
+            "label": "Only that the rollout may enter 100%",
+            "labelZh": "只证明可以进入全量"
+          }
+        ],
+        "answer": "d",
+        "explanation": "50% 窗口只允许进入全量，未证明全量健康。",
+        "explanationEn": "The 50% window only allows entering full rollout; it does not prove full rollout is healthy."
+      },
+      {
+        "id": "q2-switch",
+        "slideId": "rows",
+        "question": "You just switched to 100%. Is the release accepted?",
+        "questionZh": "刚切到 100%，发布算验收了吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, the switch completed",
+            "labelZh": "算，切换完成了"
+          },
+          {
+            "id": "b",
+            "label": "No; acceptance waits for the new window",
+            "labelZh": "没有，验收要等新窗口"
+          },
+          {
+            "id": "c",
+            "label": "Yes, if /livez is 200",
+            "labelZh": "算，只要 /livez 是 200"
+          },
+          {
+            "id": "d",
+            "label": "Yes, the 50% window covers it",
+            "labelZh": "算，50% 窗口已经覆盖"
+          }
+        ],
+        "answer": "b",
+        "explanation": "全量已切换，验收仍待新窗。",
+        "explanationEn": "Full rollout is switched, but acceptance waits for a new window."
+      },
+      {
+        "id": "q3-full",
+        "slideId": "rows",
+        "question": "What does the passing full-rollout window show for the candidate?",
+        "questionZh": "通过的全量窗口里，候选是什么数据？",
+        "options": [
+          {
+            "id": "a",
+            "label": "20 requests, 0 errors",
+            "labelZh": "20 次，0 错误"
+          },
+          {
+            "id": "b",
+            "label": "100 requests, 1 error",
+            "labelZh": "100 次，1 次错误"
+          },
+          {
+            "id": "c",
+            "label": "200 requests, 0/200 errors, p95 86 ms",
+            "labelZh": "200 次请求，0/200 错误，p95 86 ms"
+          },
+          {
+            "id": "d",
+            "label": "0 requests",
+            "labelZh": "0 次请求"
+          }
+        ],
+        "answer": "c",
+        "explanation": "全量窗候选 200 次、0/200、p95 86 ms，确认 v1.1.0 发布验收。",
+        "explanationEn": "The full window has 200 candidate requests, 0/200 errors, and p95 86 ms, confirming acceptance."
+      },
+      {
+        "id": "q4-cleanup",
+        "slideId": "verify",
+        "question": "When can the old release's rollback slot be removed?",
+        "questionZh": "旧版本的回退位什么时候可以撤？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only after the rollback window is explicitly closed",
+            "labelZh": "回退窗口明确关闭以后"
+          },
+          {
+            "id": "b",
+            "label": "Right after clicking 100%",
+            "labelZh": "点下 100% 后马上"
+          },
+          {
+            "id": "c",
+            "label": "Right after the 50% window",
+            "labelZh": "50% 窗口通过后"
+          },
+          {
+            "id": "d",
+            "label": "Never think about it",
+            "labelZh": "不用考虑"
+          }
+        ],
+        "answer": "a",
+        "explanation": "立即清理旧版是常见错误；保留回退位直至明确关闭回退窗口。",
+        "explanationEn": "Cleaning up immediately is a common mistake. Keep the fallback until the rollback window is explicitly closed."
+      },
+      {
+        "id": "q5-receipt",
+        "slideId": "verify",
+        "question": "What goes on the final receipt?",
+        "questionZh": "最终回执上要附什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only “done”",
+            "labelZh": "只写“完成”"
+          },
+          {
+            "id": "b",
+            "label": "Only the 10% window",
+            "labelZh": "只附 10% 窗口"
+          },
+          {
+            "id": "c",
+            "label": "Full weight, response release, and the new window's denominator, plus the fallback recorded separately",
+            "labelZh": "全量权重、响应版本、新窗分母，回退目标另记"
+          },
+          {
+            "id": "d",
+            "label": "A screenshot of the button",
+            "labelZh": "按钮截图"
+          }
+        ],
+        "answer": "c",
+        "explanation": "最终回执同时附全量权重、响应版本和新窗分母，单独记录回退目标。",
+        "explanationEn": "The final receipt has the full weight, response release, and new window denominator, with the fallback recorded separately."
+      }
+    ],
+    "next": "Day 15 · 把放量画成状态机"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天百分之五十的新窗通过了，记录上写着允许百分之百，也写着到了全量还要重新采样。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "今天就切到全量。你看右边，下课时你会有一份全量回执，旧版本的回退位也还留着。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "切到全量，还差一窗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "上一档只放行",
+          "text": "你看这条线。百分之五十那一窗，只允许进入全量，并没有证明全量是健康的。"
+        },
+        {
+          "id": "idea-02",
+          "title": "切换和通过",
+          "text": "点下全量，只是切换完成。验收要等全量的新窗口出来。"
+        },
+        {
+          "id": "idea-03",
+          "title": "全量新窗",
+          "text": "右边是全量新窗：候选两百次，零错误，九十五分位八十六毫秒，这时候才能确认发布验收。"
+        },
+        {
+          "id": "idea-04",
+          "title": "稳定版无数据",
+          "text": "看下面这一行：稳定版这一窗一次请求都没有，比例和延迟都写无数据，它仍然留作回退目标。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "全量复核四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "上一档",
+          "text": "你看今天的四格。上一档：百分之五十，候选一百次，通过，只允许进入全量。"
+        },
+        {
+          "id": "rows-02",
+          "title": "全量刚切换",
+          "text": "全量刚切换：候选百分之百，新窗口还空着，验收还在等。"
+        },
+        {
+          "id": "rows-03",
+          "title": "全量观测",
+          "text": "全量观测：候选两百次，零错误，八十六毫秒。全量窗通过，确认这次发布验收。"
+        },
+        {
+          "id": "rows-04",
+          "title": "稳定回退位",
+          "text": "稳定回退位：稳定版零次请求，错误和延迟写横线，一点零点零继续留作回退目标。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。全量窗口里，稳定版一次请求都没有。它的错误比例这一格，该填什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一次请求都没有，就没有分母。比例写无数据，延迟也写无数据。"
+          },
+          "wrong:zero": {
+            "text": "零错误是测出来的结果。这一窗稳定版一个请求都没接，没测就没有结果。再选一次。"
+          },
+          "wrong:drop": {
+            "text": "这一行不能删，稳定版还是回退目标。数据写无数据，行留着。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：稳定版这一窗收到了几次请求？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是无数据。稳定版这一窗零请求，比例和延迟都写无数据，回退位照样保留。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对稳定回退位",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对稳定回退位这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：稳定版本窗无数据，仍保留一点零点零作为能核验的回退目标。"
+        },
+        {
+          "id": "demo-04",
+          "title": "别急着收拾",
+          "text": "全量一通过，就很想把旧版删干净，像搬完家马上扔掉旧钥匙。先别扔，回退窗口明确关闭以后再说。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，放量到百分之百，分开写切流完成和发布通过。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "重新观察，记下候选的指标，稳定版没有分母的写无数据，再记下还能回切的版本。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这次发布从门禁到全量，每一步都有一窗新证据。"
+          },
+          "wrong:after": {
+            "text": "把发布通过的结论，挪到全量新窗通过之后。只是切换完成，还不能写通过。"
+          },
+          "wrong:nodata": {
+            "text": "稳定版零次请求，错误比例和延迟都改成无数据，别写零。"
+          },
+          "wrong:split": {
+            "text": "回执分两行写：一行是切到百分之百，一行是全量窗通过、发布验收。"
+          },
+          "wrong:fallback": {
+            "text": "补一行回退位：一点零点零还留着，可以回切，回执里单独写它。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的全量复核四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，全量按钮一点下就结案。要在百分之百重新采样，等它通过。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，零次请求写成零错误。比例和延迟都填无数据。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，马上清理旧版本。回退位要留着，直到明确关闭回退窗口。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：最终回执附上全量比例、响应版本和新窗分母，回退目标另外单独记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：切到全量不等于通过，全量新窗通过才验收，稳定版无请求写无数据并留作回退。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设全量窗口在候选收到十八次时就停了，写出当前状态和下一步。明天，我们把整个放量过程画成状态机。"
+        }
+      ]
+    }
+  ]
+}

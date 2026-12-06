@@ -1,0 +1,297 @@
+{
+  "hero": "画出一次请求的路径",
+  "lead": "沿着 `GET /users/u1/todos` 从路由走到存储层，再走到出错时的处理，画成一张图。",
+  "outcome": {
+    "strong": "`notes/day02-request-path.md`：一张文本图，每个节点都是真实的文件名和函数名",
+    "visual": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "label": "express.json → usersRouter",
+          "sub": "路由处理函数",
+          "tone": "sky"
+        },
+        {
+          "label": "store.listTodos → requireUser",
+          "sub": "存储层",
+          "tone": "sky"
+        },
+        {
+          "label": "errorHandler",
+          "sub": "出错时：400 / 404 JSON",
+          "tone": "coral"
+        }
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "先看 app.ts：顺序就是路线",
+    "points": [
+      {
+        "head": "app.use 从上到下",
+        "text": "就是请求经过的顺序"
+      },
+      {
+        "head": "一共四项",
+        "text": "express.json → /health → /users → errorHandler"
+      },
+      {
+        "head": "errorHandler 排在最后",
+        "text": "这样才收得到前面抛出的错误"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "src/app.ts",
+      "lines": [
+        "export function createApp(store: TodoStore) {",
+        "  const app = express();",
+        "  app.use(express.json());",
+        "  app.use(\"/health\", healthRouter());",
+        "  app.use(\"/users\", usersRouter(store));",
+        "  app.use(errorHandler);",
+        "  return app;",
+        "}"
+      ],
+      "marks": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "start": 9
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 往下走",
+    "title": "顺着函数一层层往下",
+    "points": [
+      {
+        "head": "路由",
+        "text": "users.ts 里带 /todos 的 get，调用 store.listTodos"
+      },
+      {
+        "head": "存储层",
+        "text": "listTodos 先 requireUser，再按 userId 过滤，返回复制出来的对象"
+      },
+      {
+        "head": "出错那条路",
+        "text": "requireUser 里两行 throw：ValidationError、NotFoundError"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "src/store/memory-store.ts",
+      "lines": [
+        "  function requireUser(id: string): User {",
+        "    if (!USER_ID.test(id)) throw new ValidationError(…);",
+        "    const user = users.get(id);",
+        "    if (!user) throw new NotFoundError(…);",
+        "    return user;",
+        "  }",
+        "  …",
+        "@40     async listTodos(userId) {",
+        "      requireUser(userId);",
+        "      return todos.filter((todo) => todo.userId === userId).map((todo) => ({ ...todo }));"
+      ],
+      "marks": [
+        2,
+        4,
+        9
+      ],
+      "start": 29
+    }
+  },
+  "check": {
+    "question": [
+      "GET /:id/todos 的处理函数里没有 try/catch。requireUser 抛出 NotFoundError 时会怎样？",
+      "The GET /:id/todos handler has no try/catch. What happens when requireUser throws NotFoundError?"
+    ],
+    "options": [
+      {
+        "label": [
+          "请求卡住，一直没有响应",
+          "The request hangs with no response"
+        ],
+        "outcome": "wrong:hang"
+      },
+      {
+        "label": [
+          "服务直接崩溃退出",
+          "The server crashes and exits"
+        ],
+        "outcome": "wrong:crash"
+      },
+      {
+        "label": [
+          "Express 5 把被拒绝的 Promise 交给 errorHandler，返回 404",
+          "Express 5 passes the rejected Promise to errorHandler, which returns 404"
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "rightNote": "async 里抛出的错 = 被拒绝的 Promise",
+    "retryNote": "想一想：async 函数里抛出的错误，会变成什么？",
+    "visual": {
+      "kind": "code",
+      "file": "src/routes/users.ts",
+      "lines": [
+        "  router.get(\"/:id/todos\", async (req, res) => {",
+        "    const todos = await store.listTodos(req.params.id);",
+        "    res.json(todos);",
+        "  });"
+      ],
+      "marks": [
+        2
+      ],
+      "start": 18
+    }
+  },
+  "demo": {
+    "title": "让 AI 列节点，每项带行号",
+    "ask": "我在画 GET /users/u1/todos 的请求路径。请只根据我提供的四个文件，列出请求经过的每个函数，并在每一项后面写文件名和行号；文件里没有的东西不要写。",
+    "marks": [
+      "每一项后面写文件名和行号",
+      "文件里没有的东西不要写"
+    ],
+    "resultLabel": "做对的样子：每一项都能在文件里搜到",
+    "result": {
+      "kind": "table",
+      "head": [
+        "节点",
+        "在哪"
+      ],
+      "rows": [
+        [
+          "express.json → /health → /users → errorHandler",
+          "app.ts 第 11–14 行"
+        ],
+        [
+          "router.get(\"/:id/todos\") → store.listTodos",
+          "users.ts 第 18–19 行"
+        ],
+        [
+          "listTodos → requireUser",
+          "memory-store.ts 第 40–42 行"
+        ],
+        [
+          "ValidationError / NotFoundError",
+          "memory-store.ts 第 30、32 行"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    },
+    "note": "AI 给的名字，自己抽查 3 个：在对应文件里搜一下。"
+  },
+  "practice": {
+    "how": "把 ① 连同 app.ts、users.ts、memory-store.ts、error-handler.ts 发给 AI。自己打开文件抽查它给的名字，把图写进笔记，再发 ② 让它对照检查错误那条路。",
+    "checks": [
+      {
+        "id": "order",
+        "text": "中间件顺序和 app.ts 一致，errorHandler 在最后"
+      },
+      {
+        "id": "names",
+        "text": "图上每个节点的名字，在对应文件里都能搜到"
+      },
+      {
+        "id": "error",
+        "text": "有一条从 requireUser 到 errorHandler 的线，写着两种错误"
+      },
+      {
+        "id": "commit",
+        "text": "提交里只有今天的笔记 day02-request-path.md"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 连同四个文件发这段",
+        "text": "我在画 GET /users/u1/todos 的请求路径。请只根据我提供的四个文件，列出请求经过的每个函数，并在每一项后面写文件名和行号；文件里没有的东西不要写。"
+      },
+      {
+        "label": "② 画完错误那条路，再发这段",
+        "text": "请对照下面两点，检查我这一步的结果。预期：图里有从 requireUser 到 errorHandler 的一条线，旁边写着 ValidationError 和 NotFoundError。 检查：你能用一句话说出：为什么没有 try/catch，errorHandler 也收得到错误？ 只引用能在我的代码、测试输出或笔记里找到的内容；缺什么，直接说缺什么。"
+      }
+    ],
+    "answer": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "label": "请求进来",
+          "sub": "GET /users/u1/todos",
+          "tone": "sky"
+        },
+        {
+          "label": "express.json()",
+          "sub": "app.ts 第 11 行，按顺序先经过它",
+          "tone": "sky"
+        },
+        {
+          "label": "usersRouter · router.get(\"/:id/todos\")",
+          "sub": "users.ts 第 18–19 行，调用 store.listTodos",
+          "tone": "sky"
+        },
+        {
+          "label": "listTodos → requireUser",
+          "sub": "memory-store.ts 第 40–42 行：先查用户，再按 userId 过滤并复制",
+          "tone": "sky"
+        },
+        {
+          "label": "出错时：errorHandler",
+          "sub": "抛 ValidationError / NotFoundError → 400 / 404 JSON",
+          "tone": "coral"
+        }
+      ]
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "这张图就是以后查问题的地图",
+    "visual": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "label": "请求进来",
+          "sub": "GET /users/u1/todos",
+          "tone": "sky"
+        },
+        {
+          "label": "express.json()",
+          "sub": "app.ts 第 11 行，按顺序先经过它",
+          "tone": "sky"
+        },
+        {
+          "label": "usersRouter · router.get(\"/:id/todos\")",
+          "sub": "users.ts 第 18–19 行，调用 store.listTodos",
+          "tone": "sky"
+        },
+        {
+          "label": "listTodos → requireUser",
+          "sub": "memory-store.ts 第 40–42 行：先查用户，再按 userId 过滤并复制",
+          "tone": "sky"
+        },
+        {
+          "label": "出错时：errorHandler",
+          "sub": "抛 ValidationError / NotFoundError → 400 / 404 JSON",
+          "tone": "coral"
+        }
+      ]
+    },
+    "fixes": [
+      {
+        "head": "为什么没有 try/catch 也行",
+        "text": "listTodos 是 async，抛错等于返回被拒绝的 Promise，Express 5 交给 errorHandler"
+      },
+      {
+        "head": "想验证",
+        "text": "看 tests/todos.test.ts 里 404 那条测试"
+      }
+    ],
+    "save": "`git add notes/day02-request-path.md`，再 `git commit -m \"Day 2: request path of GET /users/:id/todos\"`。"
+  },
+  "wrap": {
+    "transfer": "排查任何问题之前，先要知道一个请求经过哪些层。这张图就是以后每次查问题的地图。"
+  }
+}

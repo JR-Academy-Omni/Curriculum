@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d01-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 1 · 画出状态查询的服务地图",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 1,
+    "lessonId": "status-desk-service-map",
+    "note": "讲课稿依据 30 天入门 DevOps Day 1 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "一次状态查询：访问者 → 版本路由 → 接流量的 v1.0.0",
+      "成功要同时看 HTTP 200、服务状态和响应版本",
+      "候选 v1.1.0 是 0% 的旁路，发布人直连检查，不改访问者的路"
+    ],
+    "quiz": [
+      {
+        "id": "q1-entry",
+        "slideId": "idea",
+        "question": "In the service map, what is the visitor's entry?",
+        "questionZh": "服务图里，访问者的入口是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "/readyz",
+            "labelZh": "/readyz"
+          },
+          {
+            "id": "b",
+            "label": "The candidate v1.1.0",
+            "labelZh": "候选版 v1.1.0"
+          },
+          {
+            "id": "c",
+            "label": "GET /status",
+            "labelZh": "GET /status"
+          },
+          {
+            "id": "d",
+            "label": "The release console",
+            "labelZh": "发布控制台"
+          }
+        ],
+        "answer": "c",
+        "explanation": "访问者发出 GET /status，想拿到当前服务状态。/readyz 是发布人直连检查候选版的旁路。",
+        "explanationEn": "The visitor sends GET /status to learn the current service state. /readyz is the operator's direct path to the candidate."
+      },
+      {
+        "id": "q2-success",
+        "slideId": "idea",
+        "question": "Which evidence shows a status lookup succeeded?",
+        "questionZh": "哪一项能证明一次状态查询成功了？",
+        "options": [
+          {
+            "id": "a",
+            "label": "HTTP 200, state operational, and response release v1.0.0",
+            "labelZh": "HTTP 200、state 为 operational、响应版本 v1.0.0"
+          },
+          {
+            "id": "b",
+            "label": "The page opens",
+            "labelZh": "页面能打开"
+          },
+          {
+            "id": "c",
+            "label": "HTTP 200 alone",
+            "labelZh": "只有 HTTP 200"
+          },
+          {
+            "id": "d",
+            "label": "The candidate's /readyz returns 200",
+            "labelZh": "候选版的 /readyz 返回 200"
+          }
+        ],
+        "answer": "a",
+        "explanation": "成功依据要同时覆盖业务响应和版本：状态码、服务状态、响应版本三项。",
+        "explanationEn": "Success evidence covers both the business response and the release: status code, service state, and response release."
+      },
+      {
+        "id": "q3-weights",
+        "slideId": "rows",
+        "question": "The router weights are stable 100% / candidate 0%. What does that mean?",
+        "questionZh": "路由比例是稳定版 100%、候选版 0%，意思是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Half the requests go to v1.1.0",
+            "labelZh": "一半请求交给 v1.1.0"
+          },
+          {
+            "id": "b",
+            "label": "v1.1.0 receives every request",
+            "labelZh": "v1.1.0 收到全部请求"
+          },
+          {
+            "id": "c",
+            "label": "The weights are not decided yet",
+            "labelZh": "比例还没定"
+          },
+          {
+            "id": "d",
+            "label": "Every visitor request goes to v1.0.0",
+            "labelZh": "访问者的请求全部交给 v1.0.0"
+          }
+        ],
+        "answer": "d",
+        "explanation": "路由按 100:0 转发，只把请求交给 v1.0.0；候选版收不到访问者的请求。",
+        "explanationEn": "The router uses 100:0 weights and sends every request to v1.0.0. The candidate receives no visitor requests."
+      },
+      {
+        "id": "q4-side",
+        "slideId": "rows",
+        "question": "The operator probes the candidate's /readyz directly. Does that change visitor routing?",
+        "questionZh": "发布人直连检查候选版的 /readyz，会改变访问者的路由吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, 10% of traffic moves to v1.1.0",
+            "labelZh": "会，10% 流量转到 v1.1.0"
+          },
+          {
+            "id": "b",
+            "label": "No, it is a separate operator path",
+            "labelZh": "不会，那是发布人的独立旁路"
+          },
+          {
+            "id": "c",
+            "label": "Yes, all traffic moves to v1.1.0",
+            "labelZh": "会，全部流量转到 v1.1.0"
+          },
+          {
+            "id": "d",
+            "label": "Yes, v1.0.0 stops serving",
+            "labelZh": "会，v1.0.0 停止服务"
+          }
+        ],
+        "answer": "b",
+        "explanation": "候选 v1.1.0 在旁路，发布人可以直接检查 /readyz，这不改变访问者路由。",
+        "explanationEn": "Candidate v1.1.0 is off the visitor path. Probing /readyz directly does not change public routing."
+      },
+      {
+        "id": "q5-fix",
+        "slideId": "verify",
+        "question": "Your map only says “the page opens”. What should you add?",
+        "questionZh": "你的图只写了“页面能打开”，该补什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The status code, business field, and response release",
+            "labelZh": "状态码、业务字段和响应版本"
+          },
+          {
+            "id": "b",
+            "label": "A screenshot of the page",
+            "labelZh": "一张页面截图"
+          },
+          {
+            "id": "c",
+            "label": "Only the candidate's weight",
+            "labelZh": "只补候选版的比例"
+          },
+          {
+            "id": "d",
+            "label": "Nothing; it is enough",
+            "labelZh": "不用补，够了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "只验证页面能打开是常见错误，要补上状态码、业务字段和响应版本三项。",
+        "explanationEn": "Checking only that a page opens is a common mistake. Add the status code, business field, and response release."
+      }
+    ],
+    "next": "Day 2 · 写下 HTTP 响应约定"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师，欢迎来到 30 天入门 DevOps 的第一天。接下来三十天，我们只做一件事：把一个状态查询服务，稳稳地发布给别人用。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "三十天后",
+          "text": "这个服务叫 Status Desk。到第三十天，你会交出一套发布控制台：版本门禁、分批放量、分版本监控、回滚，再加一份交接手册。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "今天先画地图。你看右边，下课时你会有一张三格的服务图，还写清楚怎样才算查询成功。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "一次查询走哪条路",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "访问者要什么",
+          "text": "你看这张图。访问者打开状态页，只想知道一件事：服务现在能不能正常查询。"
+        },
+        {
+          "id": "idea-02",
+          "title": "路由",
+          "text": "请求先到版本路由。现在稳定版一点零点零接全部流量，候选版一点一点零接零，所以箭头只通向稳定版。"
+        },
+        {
+          "id": "idea-03",
+          "title": "旁路",
+          "text": "候选版画在下面这条虚线上。它是旁路，发布人可以直接去查它的就绪检查，可访问者走不到那里。"
+        },
+        {
+          "id": "idea-04",
+          "title": "怎样算成功",
+          "text": "怎样算成功？不是页面能打开就行。要同时看三样：状态码两百，服务状态是正常运行，响应版本是一点零点零。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "四格工作稿",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "入口",
+          "text": "你看，这是今天的练习资料，工作稿一共四格。第一格入口：访问者发出状态查询，目标是拿到当前服务状态。"
+        },
+        {
+          "id": "rows-02",
+          "title": "路由",
+          "text": "第二格路由：按一百比零转发，只把请求交给稳定版。"
+        },
+        {
+          "id": "rows-03",
+          "title": "应答",
+          "text": "第三格应答：两百，正常运行，版本一点零点零。三样都要写上。"
+        },
+        {
+          "id": "rows-04",
+          "title": "旁路",
+          "text": "第四格旁路：候选版在一边，发布人直连查它的就绪检查，这不改变访问者走的路。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。现在路由是一百比零，访问者查一次状态，请求最后到哪里？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一百比零，箭头只会通到稳定版的状态接口。候选版现在一个请求都收不到。"
+          },
+          "wrong:readyz": {
+            "text": "就绪检查是发布人用的旁路，不是访问者的入口。访问者要的是状态查询。再选一次。"
+          },
+          "wrong:both": {
+            "text": "一人一半听着很公平，可路由不讲公平，只看比例。现在是一百比零。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "再看右边两张版本卡：一张百分之百，一张是零。再选一次。"
+          },
+          "revealed": {
+            "text": "答案是稳定版的状态接口。比例一百比零，候选版在旁路上，不接访问者的请求。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对一格",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一条资料",
+          "text": "看我怎么用 AI。我拿第三格应答，只把这一条资料发过去，请它先指出要核对哪一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "先指出一项",
+          "text": "看黄色这句：先指出要核对的一项。这样它不会一口气替你写完，你得自己对一遍。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：两百，正常运行，版本一点零点零，三样都齐了。"
+        },
+        {
+          "id": "demo-04",
+          "title": "别只说能打开",
+          "text": "要是它只回一句页面能打开，就像问路时人家说路是通的，可没说通到哪儿。让它把三样补齐。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，展开发布清单，照着资料把工作稿四格填完，再画出三格的服务图。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "哪一格拿不准，就把右边这段发到中间对话框里的 AI，资料换成你卡住的那一条。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "画完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这张图以后每天都用得上，放量、回滚，都从它开始。"
+          },
+          "wrong:path": {
+            "text": "沿着箭头再走一遍。从访问者出发，只能到当前接流量的稳定版。走到候选版了，就是线画错了。"
+          },
+          "wrong:success": {
+            "text": "只写页面能打开不够。把状态码、业务字段和响应版本三项补上。"
+          },
+          "wrong:entry": {
+            "text": "把入口改成状态查询那个接口，就绪检查放到发布人的直连旁路上。"
+          },
+          "wrong:weights": {
+            "text": "给两条线分别标上百分之百和零，再沿着图追一次请求。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的四格工作稿，你对照着看每一格写了什么。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "最后对一下三个常见的错。第一个，把就绪检查画成用户入口。入口是状态查询，就绪检查是发布人的旁路。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，把候选版画进访问者的路。给两条线标上一百和零，再追一次请求，就看出来了。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，只验证页面能打开。补上状态码、业务字段和响应版本这三项。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "下面是交接说明：访问者经过路由到稳定版，再回到访问者；发布人去候选版，是另一条独立的路。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：沿着一次查询画路，成功要看三样，候选版画在旁路。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，换成图书查询，补画查询接口、当前版本和它的成功响应。明天，我们把成功和失败写成一张 HTTP 响应约定。"
+        }
+      ]
+    }
+  ]
+}

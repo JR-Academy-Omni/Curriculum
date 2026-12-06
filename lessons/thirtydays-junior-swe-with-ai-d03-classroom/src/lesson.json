@@ -1,0 +1,314 @@
+{
+  "hero": "写一页结构说明",
+  "lead": "用自己的话说清楚每个源文件负责什么，并诚实写下你还看不懂的一处。",
+  "outcome": {
+    "strong": "`notes/day03-structure.md`：每个文件一行职责，外加一栏“我还看不懂的地方”",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day03-structure.md",
+      "lines": [
+        "# todo-api 结构说明",
+        "- src/routes/health.ts：GET /health，返回 {\"status\":\"ok\"}",
+        "- src/store/errors.ts：NotFoundError 和 ValidationError 两种错误类型",
+        "- ……共 9 行",
+        "# 我还看不懂的地方",
+        "- users.ts 里 GET /:id 用了 try/catch，另外两个接口没有。为什么？"
+      ],
+      "marks": [
+        6
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "每个文件，一句话",
+    "points": [
+      {
+        "head": "先数文件",
+        "text": "src 下 9 个文件，对照表格一个都不漏"
+      },
+      {
+        "head": "句子里不出现文件名",
+        "text": "写它做什么，不是把名字换个说法"
+      },
+      {
+        "head": "写具体的事",
+        "text": "检查 id、复制数据、转成 404，不写“处理业务逻辑”"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "文件",
+        "它负责什么（一句话）"
+      ],
+      "rows": [
+        [
+          "src/server.ts",
+          "启动入口：读 PORT（默认 3000），用初始数据建好存储，再启动应用"
+        ],
+        [
+          "src/app.ts",
+          "组装应用：JSON 解析、挂两组路由、最后挂错误处理；接收存储对象，测试能传自己的数据"
+        ],
+        [
+          "src/routes/health.ts",
+          "GET /health，返回 {\"status\":\"ok\"}"
+        ],
+        [
+          "src/routes/users.ts",
+          "/users 下三个接口；只依赖存储接口，不关心数据放在哪"
+        ],
+        [
+          "src/middleware/error-handler.ts",
+          "把存储层的错误转成 400、404，其余记日志后返回 500"
+        ],
+        [
+          "src/store/types.ts",
+          "TodoStore 接口和 User、Todo 类型：路由和存储之间的约定"
+        ],
+        [
+          "src/store/memory-store.ts",
+          "内存实现：检查用户 id 和标题，返回数据的副本"
+        ],
+        [
+          "src/store/errors.ts",
+          "NotFoundError 和 ValidationError 两种错误类型"
+        ],
+        [
+          "src/store/seed.ts",
+          "npm run dev 和 npm start 加载的初始用户 u1、u2 和他们的待办"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "9 个文件，每个一行"
+    },
+    "flip": true
+  },
+  "detail": {
+    "eyebrow": "讲解 · 看不懂的一处",
+    "title": "写出你不懂什么",
+    "points": [
+      {
+        "head": "这一栏不能空",
+        "text": "没有人第一次读就全懂"
+      },
+      {
+        "head": "具体到文件和行",
+        "text": "不是“想了解更多”"
+      },
+      {
+        "head": "实在没有",
+        "text": "问自己：把 memory-store.ts 换成数据库，要改哪几处？"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "src/routes/users.ts",
+      "lines": [
+        "  router.get(\"/:id\", async (req, res) => {",
+        "    try {",
+        "      const user = await store.getUser(req.params.id);",
+        "      res.json({ id: user.id, name: user.name });",
+        "    } catch (err) {",
+        "      console.error(err);",
+        "      res.status(500).json({ error: \"INTERNAL_ERROR\" });",
+        "    }",
+        "  });",
+        "",
+        "  router.get(\"/:id/todos\", async (req, res) => {",
+        "    const todos = await store.listTodos(req.params.id);",
+        "    res.json(todos);",
+        "  });"
+      ],
+      "marks": [
+        2,
+        5
+      ],
+      "start": 8
+    }
+  },
+  "check": {
+    "question": [
+      "下面哪一句，最适合写进 memory-store.ts 的职责？",
+      "Which line best describes the job of memory-store.ts?"
+    ],
+    "options": [
+      {
+        "label": [
+          "处理业务逻辑",
+          "Handles the business logic"
+        ],
+        "outcome": "wrong:vague"
+      },
+      {
+        "label": [
+          "memory-store.ts 是内存存储文件",
+          "memory-store.ts is the memory store file"
+        ],
+        "outcome": "wrong:name"
+      },
+      {
+        "label": [
+          "检查用户 id 和标题，返回数据的副本",
+          "Checks the user id and the title, and returns copies of the data"
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "rightNote": "说具体做哪件事",
+    "retryNote": "想一想：这句话换到别的文件上，是不是也成立？",
+    "visual": {
+      "kind": "code",
+      "file": "src/store/memory-store.ts",
+      "lines": [
+        "    async addTodo(userId, title) {",
+        "      requireUser(userId);",
+        "      const trimmed = title.trim();",
+        "      if (trimmed.length === 0) throw new ValidationError(\"Title must not be empty\");",
+        "      if (trimmed.length > TITLE_MAX) throw new ValidationError(…);",
+        "      return { ...push(userId, trimmed, false) };",
+        "    },"
+      ],
+      "marks": [
+        2,
+        4,
+        6
+      ],
+      "start": 44
+    }
+  },
+  "demo": {
+    "title": "让 AI 只挑错，不重写",
+    "ask": "下面是我写的 9 个文件的职责说明。请对照我提供的真实文件，只指出和文件内容不符的句子，并写出文件里的依据；不要重写我的句子，也不要夸奖。",
+    "marks": [
+      "只指出和文件内容不符的句子",
+      "不要重写我的句子，也不要夸奖"
+    ],
+    "resultLabel": "要的回复是这样的",
+    "result": {
+      "kind": "cards",
+      "items": [
+        {
+          "title": "0 到 3 句有出入",
+          "text": "每一句都带着文件里的依据"
+        },
+        {
+          "title": "你自己再打开文件",
+          "text": "AI 指出的每一处，都亲眼确认"
+        },
+        {
+          "title": "说不出哪一行的",
+          "text": "让它回答“对应文件里的哪一行”，答不上就不采纳"
+        }
+      ]
+    },
+    "note": "不要照抄 README：合上它，只看代码，用自己的话写。"
+  },
+  "practice": {
+    "how": "先自己写 9 行职责和看不懂的一处。写完把 ① 连同你的 9 句话和真实文件发给 AI，只让它挑出和文件不符的句子，自己再核对。",
+    "checks": [
+      {
+        "id": "all",
+        "text": "9 个文件都在表里，每一个你都打开过"
+      },
+      {
+        "id": "own",
+        "text": "每句写的是作用，没有照抄 README，也没有只重复文件名"
+      },
+      {
+        "id": "verified",
+        "text": "AI 指出的每一处，你都打开文件确认过"
+      },
+      {
+        "id": "unsure",
+        "text": "“我还看不懂的地方”写了一个具体到文件的问题"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 连同 9 句话和文件发这段",
+        "text": "下面是我写的 9 个文件的职责说明。请对照我提供的真实文件，只指出和文件内容不符的句子，并写出文件里的依据；不要重写我的句子，也不要夸奖。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "文件",
+        "它负责什么（一句话）"
+      ],
+      "rows": [
+        [
+          "src/server.ts",
+          "启动入口：读 PORT（默认 3000），用初始数据建好存储，再启动应用"
+        ],
+        [
+          "src/app.ts",
+          "组装应用：JSON 解析、挂两组路由、最后挂错误处理；接收存储对象，测试能传自己的数据"
+        ],
+        [
+          "src/routes/health.ts",
+          "GET /health，返回 {\"status\":\"ok\"}"
+        ],
+        [
+          "src/routes/users.ts",
+          "/users 下三个接口；只依赖存储接口，不关心数据放在哪"
+        ],
+        [
+          "src/middleware/error-handler.ts",
+          "把存储层的错误转成 400、404，其余记日志后返回 500"
+        ],
+        [
+          "src/store/types.ts",
+          "TodoStore 接口和 User、Todo 类型：路由和存储之间的约定"
+        ],
+        [
+          "src/store/memory-store.ts",
+          "内存实现：检查用户 id 和标题，返回数据的副本"
+        ],
+        [
+          "src/store/errors.ts",
+          "NotFoundError 和 ValidationError 两种错误类型"
+        ],
+        [
+          "src/store/seed.ts",
+          "npm run dev 和 npm start 加载的初始用户 u1、u2 和他们的待办"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "9 个文件，每个一行"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "随机挑 3 个文件对一遍",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day03-structure.md",
+      "lines": [
+        "# 我还看不懂的地方",
+        "- users.ts 里 GET /:id 用了 try/catch，另外两个接口没有。为什么写法不一样？",
+        "- 我先不下结论，等 Day 4 手动请求之后再回来看。"
+      ],
+      "marks": [
+        2
+      ]
+    },
+    "fixes": [
+      {
+        "head": "随机挑 3 个",
+        "text": "打开文件，看说明和实际内容是不是一致"
+      },
+      {
+        "head": "看不懂的地方",
+        "text": "常常在写法不一致的地方：同样的事，两处写得不一样"
+      }
+    ],
+    "save": "`git add notes/day03-structure.md`，再 `git commit -m \"Day 3: structure note of todo-api\"`。"
+  },
+  "wrap": {
+    "transfer": "新人第一周最有价值的产出之一，就是一页别人看得懂的结构说明。能写出“我不懂什么”，说明你真的读过。"
+  }
+}

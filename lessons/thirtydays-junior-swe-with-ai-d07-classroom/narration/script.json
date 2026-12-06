@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d07-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 7 · 先写一个会失败的测试",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 7,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 7 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "先用 curl -i 看现在的真实行为，再写一句期望",
+      "断言要检查新增的那部分；只断言 404 的测试一开始就是绿的",
+      "要的失败是 Received 和期望不一样，语法错误或找不到模块是测试写错了"
+    ],
+    "quiz": [
+      {
+        "id": "q1-only-404",
+        "slideId": "detail",
+        "question": "Why is asserting only status 404 not enough for candidate A?",
+        "questionZh": "候选 A 只断言状态码是 404，为什么不够？",
+        "options": [
+          {
+            "id": "a",
+            "label": "404 is the wrong code",
+            "labelZh": "404 是错的状态码"
+          },
+          {
+            "id": "b",
+            "label": "The route already returns 404 today, so the test passes from the start",
+            "labelZh": "现在就已经是 404，测试一开始就是绿的"
+          },
+          {
+            "id": "c",
+            "label": "Jest cannot check status codes",
+            "labelZh": "Jest 检查不了状态码"
+          },
+          {
+            "id": "d",
+            "label": "It makes the test slow",
+            "labelZh": "会让测试变慢"
+          }
+        ],
+        "answer": "b",
+        "explanation": "现在不存在的路径已经返回 404（只是一页 HTML），只断言 404 什么新行为也测不到。",
+        "explanationEn": "Unknown paths already return 404 (as HTML), so asserting only 404 tests no new behaviour."
+      },
+      {
+        "id": "q2-now",
+        "slideId": "idea",
+        "question": "What does GET /no-such-path return today?",
+        "questionZh": "现在请求 GET /no-such-path 会得到什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A JSON 404 with NOT_FOUND",
+            "labelZh": "JSON 404，error 为 NOT_FOUND"
+          },
+          {
+            "id": "b",
+            "label": "A 500 error",
+            "labelZh": "500 错误"
+          },
+          {
+            "id": "c",
+            "label": "A 404 HTML page (text/html)",
+            "labelZh": "一页 HTML 的 404（text/html）"
+          },
+          {
+            "id": "d",
+            "label": "A 200 with an empty body",
+            "labelZh": "200 和空内容"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Express 默认返回一页 HTML，Content-Type 是 text/html; charset=utf-8。",
+        "explanationEn": "Express returns an HTML page by default, with Content-Type text/html; charset=utf-8."
+      },
+      {
+        "id": "q3-good-red",
+        "slideId": "verify",
+        "question": "Which failure output shows the behaviour is missing?",
+        "questionZh": "哪种失败输出说明“行为缺失”？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Received differs from the expected value",
+            "labelZh": "Received 和期望的值不一样"
+          },
+          {
+            "id": "b",
+            "label": "SyntaxError",
+            "labelZh": "SyntaxError"
+          },
+          {
+            "id": "c",
+            "label": "Cannot find module",
+            "labelZh": "Cannot find module"
+          },
+          {
+            "id": "d",
+            "label": "The test file is empty",
+            "labelZh": "测试文件是空的"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Expected 和 Received 不同才是行为缺失；语法错误或找不到模块说明测试写错了。",
+        "explanationEn": "Expected and Received differing means the behaviour is missing; syntax or module errors mean the test is wrong."
+      },
+      {
+        "id": "q4-one-test",
+        "slideId": "practice",
+        "question": "How many tests do you write today?",
+        "questionZh": "今天写几个测试？",
+        "options": [
+          {
+            "id": "a",
+            "label": "As many as possible",
+            "labelZh": "越多越好"
+          },
+          {
+            "id": "b",
+            "label": "One per endpoint",
+            "labelZh": "每个接口一个"
+          },
+          {
+            "id": "c",
+            "label": "Two, one for A and one for B",
+            "labelZh": "两个，A 和 B 各一个"
+          },
+          {
+            "id": "d",
+            "label": "One test that checks one behaviour",
+            "labelZh": "一个测试，只检查一个行为"
+          }
+        ],
+        "answer": "d",
+        "explanation": "一次写好几个，失败了不知道是谁。今天只写一个测试，只检查一个行为。",
+        "explanationEn": "With several tests you cannot tell which one failed. Write one test for one behaviour."
+      },
+      {
+        "id": "q5-red-commit",
+        "slideId": "verify",
+        "question": "Is it fine to commit while the new test is still failing?",
+        "questionZh": "新测试还是红的，今天可以提交吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "No, never commit a failing test",
+            "labelZh": "不行，红的永远不能提交"
+          },
+          {
+            "id": "b",
+            "label": "Yes: today is a red commit on purpose, and tomorrow makes it pass",
+            "labelZh": "可以：今天是故意的红色提交，明天让它变绿"
+          },
+          {
+            "id": "c",
+            "label": "Only after deleting the test",
+            "labelZh": "删掉测试后才可以"
+          },
+          {
+            "id": "d",
+            "label": "Only with --no-verify",
+            "labelZh": "只能加 --no-verify"
+          }
+        ],
+        "answer": "b",
+        "explanation": "这是一个红色提交：测试故意还没通过，Day 8 用最小改动让它变绿。",
+        "explanationEn": "This is a red commit on purpose; Day 8 makes it pass with the smallest change."
+      }
+    ],
+    "next": "Day 8 · 改到测试通过"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你读懂了一个测试，知道每条断言在守着什么。今天反过来，自己先写一个。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "而且这个测试，一开始就要失败。因为它检查的行为，项目现在还没有。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会存下一段失败输出：期望是 JSON，收到的是一页网页。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "两个候选行为，选一个",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "两个候选",
+          "text": "今天有两个候选行为，选一个就行。你看右边这张表。"
+        },
+        {
+          "id": "idea-02",
+          "title": "A 和 B",
+          "text": "候选 A，请求一个不存在的路径，应该得到 JSON 格式的四零四。候选 B，响应头里不再出现 Express 的名字。"
+        },
+        {
+          "id": "idea-03",
+          "title": "先看真实行为",
+          "text": "动手之前，先在运行的服务上请求一次，亲眼看看现在是什么样。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "断言要检查“新增的那部分”",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "一句期望",
+          "text": "写测试之前，先用一句话写下期望：给什么请求，应该看到什么状态码和内容。"
+        },
+        {
+          "id": "detail-02",
+          "title": "只断言四零四",
+          "text": "注意，只检查四零四是不够的，因为现在就已经是四零四。这样的测试一写就绿，开心是开心，什么也没测到。",
+          "tone": "humor"
+        },
+        {
+          "id": "detail-03",
+          "title": "新东西",
+          "text": "你看右边黄色这两行，检查内容类型和错误字段，这才是现在还没有的部分。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。新测试一运行，报了“找不到模块”。这说明什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。语法错误、找不到模块，都是测试自己跑不起来。先修测试，再看它是不是因为行为缺失而失败。"
+          },
+          "wrong:not-behaviour": {
+            "text": "不是这种红。我们要的红，是收到的值和期望的不一样。找不到模块，说明测试自己就跑不起来。再选一次。"
+          },
+          "wrong:blame-code": {
+            "text": "别急着怪代码，这回是测试自己摔了一跤。先看失败信息，再决定改哪边。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "看右边这张表：哪种失败信息是测试写错了？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第二个：找不到模块说明测试写错了，先修测试，再运行。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 只写测试，不改实现",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在看我怎么让 AI 帮忙写测试。你看左边。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色这两句：同时检查内容类型和错误字段；只写测试，不要改实现。"
+        },
+        {
+          "id": "demo-03",
+          "title": "失败输出",
+          "text": "拿到测试，只运行这一个文件。右边就是失败输出：期望 JSON，收到的是网页。"
+        },
+        {
+          "id": "demo-04",
+          "title": "测试直接绿了",
+          "text": "要是它直接通过了，说明没测到新行为，回去加强断言。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先看再写",
+          "text": "轮到你了。先请求一次，看现在的行为，在笔记里写一句期望。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "然后在 CareerOS 的中间对话框里，把右边这段发给 AI，拿到测试。只运行这一个文件，把完整输出存下来，再提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这个红色提交，就是明天的起点。"
+          },
+          "wrong:red": {
+            "text": "测试一开始就通过了，说明它没测到新行为。把断言改成只有新行为才满足的条件，再运行，直到它失败。"
+          },
+          "wrong:reason": {
+            "text": "先看失败信息：报语法错误、找不到模块，是测试错了；收到的值和期望不同，才是行为缺失。先修测试。"
+          },
+          "wrong:one": {
+            "text": "今天只写一个测试，只检查一个行为。多写的先删掉，不然失败了不知道是谁。"
+          },
+          "wrong:commit": {
+            "text": "提交只放新测试和失败输出。要是 git 说不知道你是谁，让 AI 只在这个项目里设好姓名和邮箱。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是写好的测试，你照着它新建文件，只运行这一个文件，看看它是不是红的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "红得对不对",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "红得对",
+          "text": "最后核对红得对不对。你看左边，期望 JSON，收到网页，这是行为缺失，红得对。"
+        },
+        {
+          "id": "verify-02",
+          "title": "红色提交",
+          "text": "今天的提交是故意红着的。明天，我们让它变绿。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "提交时只放新测试和失败输出两个文件。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先看真实行为，断言检查新增的部分，确认失败的理由是行为缺失。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们用最小的改动，让这个测试通过。"
+        }
+      ]
+    }
+  ]
+}

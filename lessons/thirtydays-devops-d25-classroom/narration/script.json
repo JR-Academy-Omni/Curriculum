@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d25-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 25 · 按动作划分发布权限",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 25,
+    "lessonId": "status-desk-release-permissions",
+    "note": "讲课稿依据 30 天入门 DevOps Day 25 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "动作分两类：读清单、指标、事件是只读；切流、回滚会改路由",
+      "观察者只读；发布人门禁通过后放量；值班人只回切固定稳定版并写恢复回执",
+      "审计留角色、动作、版本、权重、原因、结果，剔除令牌、密码和私密地址"
+    ],
+    "quiz": [
+      {
+        "id": "q1-classify",
+        "slideId": "idea",
+        "question": "Which console actions change routing?",
+        "questionZh": "哪些控制台动作会改变路由？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Reading the manifest",
+            "labelZh": "读清单"
+          },
+          {
+            "id": "b",
+            "label": "Viewing logs",
+            "labelZh": "看日志"
+          },
+          {
+            "id": "c",
+            "label": "Routing and rollback",
+            "labelZh": "切流和回滚"
+          },
+          {
+            "id": "d",
+            "label": "Viewing metrics",
+            "labelZh": "看指标"
+          }
+        ],
+        "answer": "c",
+        "explanation": "读清单、看日志和指标是只读；切流和回滚会改变路由。",
+        "explanationEn": "Reading the manifest, logs, and metrics is read-only; routing and rollback change routing."
+      },
+      {
+        "id": "q2-observer",
+        "slideId": "rows",
+        "question": "What can the observer do?",
+        "questionZh": "观察者能做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Read the manifest, metrics, and events only",
+            "labelZh": "只读清单、指标和事件"
+          },
+          {
+            "id": "b",
+            "label": "Route traffic",
+            "labelZh": "切流"
+          },
+          {
+            "id": "c",
+            "label": "Roll back",
+            "labelZh": "回滚"
+          },
+          {
+            "id": "d",
+            "label": "Deploy any release",
+            "labelZh": "发布任意版本"
+          }
+        ],
+        "answer": "a",
+        "explanation": "只读清单、指标和事件，禁止切流与回滚。",
+        "explanationEn": "Read the manifest, metrics, and events only; no routing or rollback."
+      },
+      {
+        "id": "q3-oncall",
+        "slideId": "rows",
+        "question": "What rollback permission does on-call need?",
+        "questionZh": "值班人需要什么回滚权限？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Full deployment rights",
+            "labelZh": "全部部署权限"
+          },
+          {
+            "id": "b",
+            "label": "Permission to deploy any release",
+            "labelZh": "发布任意版本"
+          },
+          {
+            "id": "c",
+            "label": "None at all",
+            "labelZh": "完全不需要"
+          },
+          {
+            "id": "d",
+            "label": "Roll back to one fixed stable release and record recovery",
+            "labelZh": "回切固定稳定版并写恢复回执"
+          }
+        ],
+        "answer": "d",
+        "explanation": "可回切固定稳定版并写恢复回执，不需开放任意版本发布。",
+        "explanationEn": "Roll back to the fixed stable release and write a recovery receipt; no need to open arbitrary releases."
+      },
+      {
+        "id": "q4-audit",
+        "slideId": "rows",
+        "question": "What must be removed from the audit record?",
+        "questionZh": "审计记录里必须剔除什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The actor role",
+            "labelZh": "操作者角色"
+          },
+          {
+            "id": "b",
+            "label": "Tokens, passwords, and private addresses",
+            "labelZh": "令牌、密码和私密地址"
+          },
+          {
+            "id": "c",
+            "label": "The release",
+            "labelZh": "版本"
+          },
+          {
+            "id": "d",
+            "label": "The outcome",
+            "labelZh": "结果"
+          }
+        ],
+        "answer": "b",
+        "explanation": "为动作留角色和版本证据；剔除令牌、密码和私密地址。",
+        "explanationEn": "Keep role and release evidence for each action; remove tokens, passwords, and private addresses."
+      },
+      {
+        "id": "q5-observer-route",
+        "slideId": "verify",
+        "question": "The observer can route traffic. What do you fix?",
+        "questionZh": "观察者也能切流，怎么改？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Split read and write; default to read-only",
+            "labelZh": "读写拆开，默认只读"
+          },
+          {
+            "id": "b",
+            "label": "Nothing",
+            "labelZh": "不用改"
+          },
+          {
+            "id": "c",
+            "label": "Give everyone routing",
+            "labelZh": "所有人都能切流"
+          },
+          {
+            "id": "d",
+            "label": "Remove the audit log",
+            "labelZh": "删掉审计日志"
+          }
+        ],
+        "answer": "a",
+        "explanation": "观察者也能切流是常见错误；读写拆开，默认只读。",
+        "explanationEn": "An observer who can route is a common mistake; split read and write and default to read-only."
+      }
+    ],
+    "next": "Day 26 · 完成一次门禁拒绝演练"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。这些天你在控制台上读清单、看日志、切流、回滚。今天想一想：这些按钮，该谁来按。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张权限表：观察者、发布人、值班人，各自能做什么。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "只读和改路由，分开给",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "两类动作",
+          "text": "你看左边，控制台的动作分两类：读清单、看指标、看事件，是只读的；切流和回滚，会改路由。"
+        },
+        {
+          "id": "idea-02",
+          "title": "三种角色",
+          "text": "右边三种角色：观察者只读；发布人在门禁通过后放量；值班人回滚，并写恢复回执。"
+        },
+        {
+          "id": "idea-03",
+          "title": "最少权限",
+          "text": "每个角色只拿完成职责需要的最少动作。看指标，不需要切流的权限。"
+        },
+        {
+          "id": "idea-04",
+          "title": "审计不带凭据",
+          "text": "看下面这一句：记录保留操作者和版本，令牌、密码这些凭据，一样都不进交接资料。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "权限表四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "观察者",
+          "text": "你看今天的四格。观察者：只读清单、指标和事件，禁止切流和回滚。"
+        },
+        {
+          "id": "rows-02",
+          "title": "发布人",
+          "text": "发布人：可以跑门禁，当前窗口通过后放量，过期的权重请求要拒绝。"
+        },
+        {
+          "id": "rows-03",
+          "title": "值班人",
+          "text": "值班人：可以回切到固定的稳定版，写恢复回执，不需要开放任意版本的发布。"
+        },
+        {
+          "id": "rows-04",
+          "title": "审计字段",
+          "text": "审计字段：角色、动作、版本、权重、原因、结果，都要留；令牌、密码和私密地址，全部剔除。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。观察者要看错误率和事件，需要给他切流权限吗？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。看指标是只读动作，给只读权限就够了。切流的按钮，留给发布人。"
+          },
+          "wrong:convenient": {
+            "text": "图省事给全权限，哪天手一滑，百分之十就变成百分之百了。再选一次。"
+          },
+          "wrong:shared": {
+            "text": "共用一个账号，审计里就分不清是谁按的了。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：看指标这个动作，是只读还是改路由？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不需要。观察者只读事件和指标，切流和回滚都不给。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对审计字段",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对审计字段这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：为动作留下角色和版本证据，剔除令牌、密码和私密地址。"
+        },
+        {
+          "id": "demo-04",
+          "title": "交接文档不是保险箱",
+          "text": "把能用的令牌贴进交接文档，等于把家门钥匙挂在小区公告栏上，还贴心写了门牌号。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，把每个动作分成只读，或者会改变路由。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "给三个角色分配最少的动作，再检查交接字段，删掉令牌、密码和内部地址，保留可追溯的变更记录。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。出了事，记录能告诉你谁、做了什么、对哪个版本。"
+          },
+          "wrong:readonly": {
+            "text": "观察者那一行，把切流划掉，只留读清单、看指标、看事件。"
+          },
+          "wrong:audit": {
+            "text": "回滚记录补上两样：操作者的角色，和回切的目标版本一点零点零。"
+          },
+          "wrong:classify": {
+            "text": "每个动作标一下：读清单、看日志是只读；切流、回滚是改路由。"
+          },
+          "wrong:secrets": {
+            "text": "交接字段里删掉令牌、密码和内部地址，只留角色、动作、版本、权重、原因、结果。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的权限表四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，观察者也能切流。读写拆开，默认只读。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，回滚需要全部部署权限。只授予回切到单一固定目标的权限。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，审计里带着能用的令牌。只留角色和动作证据，移除凭据。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：这是一份发布权限设计。课堂控制台不模拟真实身份，也不授予外部账号权限。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：只读和改路由分开，每个角色拿最少的动作，审计留角色和版本、不留凭据。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设值班人没有发布权限，设计一条可审计的临时回滚授权路径。明天，我们完成一次门禁拒绝演练。"
+        }
+      ]
+    }
+  ]
+}

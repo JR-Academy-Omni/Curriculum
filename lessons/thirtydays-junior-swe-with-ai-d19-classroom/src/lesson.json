@@ -1,0 +1,267 @@
+{
+  "hero": "拆成清楚的提交",
+  "lead": "把昨天的一堆提交，整理成 3 个各做一件事、且每个都能单独通过测试的提交。",
+  "outcome": {
+    "strong": "新分支 swe30-pr：3 个逻辑清楚的提交，加上 `notes/day19-commit-plan.md` 和每个提交单独通过测试的证据",
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ git log --oneline swe30..swe30-pr",
+        "Document the PATCH endpoint",
+        "Add PATCH /users/:id/todos/:todoId",
+        "Add setTodoDone to the store"
+      ],
+      "marks": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "按“做的是哪件事”分三组",
+    "points": [
+      {
+        "head": "先看改了哪些文件",
+        "text": "git diff --stat swe30 swe30-patch"
+      },
+      {
+        "head": "三组的次序",
+        "text": "先存储，再路由，最后文档"
+      },
+      {
+        "head": "每组自己完整",
+        "text": "只有这一组，npm test 也要能过"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "提交",
+        "提交信息",
+        "包含的文件"
+      ],
+      "rows": [
+        [
+          "1",
+          "Add setTodoDone to the store",
+          "src/store/types.ts、memory-store.ts、存储层的测试"
+        ],
+        [
+          "2",
+          "Add PATCH /users/:id/todos/:todoId",
+          "src/routes/users.ts、接口层的测试"
+        ],
+        [
+          "3",
+          "Document the PATCH endpoint",
+          "README.md、notes 里的需求和评审记录"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "notes/day19-commit-plan.md"
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 怎么搬",
+    "title": "在新分支上，按路径一组一组带过来",
+    "points": [
+      {
+        "head": "从基线出发",
+        "text": "git switch swe30，再 git switch -c swe30-pr"
+      },
+      {
+        "head": "只带这一组",
+        "text": "git restore --source swe30-patch -- 加上具体路径，不写点号"
+      },
+      {
+        "head": "先测试，再提交",
+        "text": "npm test 通过，git add 这组路径，提交"
+      }
+    ],
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ git switch swe30",
+        "$ git switch -c swe30-pr",
+        "$ git restore --source swe30-patch -- src/store tests/<store-test-file>",
+        "$ npm test",
+        "$ git add src/store tests/<store-test-file>",
+        "$ git commit -m \"Add setTodoDone to the store\""
+      ],
+      "marks": [
+        3,
+        4
+      ]
+    }
+  },
+  "check": {
+    "question": [
+      "为什么“整理”时不能用 git restore . 或 git reset --hard？",
+      "Why not tidy up with git restore . or git reset --hard?"
+    ],
+    "options": [
+      {
+        "label": [
+          "它们会丢掉未提交的工作",
+          "They throw away uncommitted work"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "它们太慢了",
+          "They are too slow"
+        ],
+        "outcome": "wrong:slow"
+      },
+      {
+        "label": [
+          "其实可以用，只要动作快",
+          "They are fine if you are quick"
+        ],
+        "outcome": "wrong:fine"
+      }
+    ],
+    "rightNote": "始终写明具体路径，并在新分支上做",
+    "retryNote": "想一想：点号和 --hard 会碰到哪些文件？",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "不要",
+        "要"
+      ],
+      "rows": [
+        [
+          "git restore .",
+          "git restore --source swe30-patch -- src/store"
+        ],
+        [
+          "git reset --hard",
+          "在新分支 swe30-pr 上一组一组带过来"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "demo": {
+    "title": "逐个提交单独验证",
+    "ask": "我在 swe30-pr 上拆好了 3 个提交。请帮我对 git log --oneline swe30..swe30-pr 里的每个编号，依次运行 git switch --detach 编号 和 npm test，把每次的 Tests 行原样给我，最后 git switch swe30-pr 回来。不要修改任何文件。",
+    "marks": [
+      "每个编号，依次运行 git switch --detach 编号 和 npm test",
+      "不要修改任何文件"
+    ],
+    "resultLabel": "最后核对没有丢东西",
+    "result": {
+      "kind": "terminal",
+      "title": "输出为空：代码和昨天完全一样",
+      "lines": [
+        "$ git diff swe30-patch swe30-pr -- src tests",
+        "$"
+      ],
+      "marks": []
+    },
+    "note": "某个提交单独不过？它依赖了后面的提交，把依赖挪到更早的提交。"
+  },
+  "practice": {
+    "how": "先 git diff --stat swe30 swe30-patch，把文件分成存储、路由、文档三组写进计划。新建 swe30-pr，一组一组用 git restore --source 带过来，测试通过再提交。发 ① 让 AI 逐个提交验证，最后 git diff 核对为空，提交计划。",
+    "checks": [
+      {
+        "id": "three",
+        "text": "git log 里是 3 个提交，每个只做一件事，信息说明做了什么"
+      },
+      {
+        "id": "each",
+        "text": "逐个切到每个提交运行 npm test，都通过"
+      },
+      {
+        "id": "same",
+        "text": "git diff swe30-patch swe30-pr -- src tests 输出为空"
+      },
+      {
+        "id": "safe",
+        "text": "全程没有用 git restore . 或 git reset --hard"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 三个提交都做好后，发这段",
+        "text": "我在 swe30-pr 上拆好了 3 个提交。请帮我对 git log --oneline swe30..swe30-pr 里的每个编号，依次运行 git switch --detach 编号 和 npm test，把每次的 Tests 行原样给我，最后 git switch swe30-pr 回来。不要修改任何文件。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "提交",
+        "提交信息",
+        "包含的文件"
+      ],
+      "rows": [
+        [
+          "1",
+          "Add setTodoDone to the store",
+          "src/store/types.ts、memory-store.ts、存储层的测试"
+        ],
+        [
+          "2",
+          "Add PATCH /users/:id/todos/:todoId",
+          "src/routes/users.ts、接口层的测试"
+        ],
+        [
+          "3",
+          "Document the PATCH endpoint",
+          "README.md、notes 里的需求和评审记录"
+        ]
+      ],
+      "focus": [],
+      "mono": false,
+      "caption": "notes/day19-commit-plan.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "提交信息说清做了什么",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "不要",
+        "要"
+      ],
+      "rows": [
+        [
+          "update",
+          "Add setTodoDone to the store"
+        ],
+        [
+          "fix",
+          "Add PATCH /users/:id/todos/:todoId"
+        ],
+        [
+          "wip",
+          "Document the PATCH endpoint"
+        ]
+      ],
+      "focus": [],
+      "mono": true
+    },
+    "fixes": [
+      {
+        "head": "带进了不该有的文件",
+        "text": "git show --stat 检查；已提交就用新提交纠正，不改写历史"
+      },
+      {
+        "head": "README",
+        "text": "接口表里还没有这个接口，就在第 3 个提交里补一行"
+      }
+    ],
+    "save": "`git add notes/day19-commit-plan.md`，再 `git commit -m \"Day 19: plan for splitting the PATCH change\"`。"
+  },
+  "wrap": {
+    "transfer": "清楚的提交让评审者一个一个看，也让你能只回滚其中一个。一个叫 update 的大提交，两个都做不到。"
+  }
+}

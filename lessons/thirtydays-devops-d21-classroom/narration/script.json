@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d21-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 21 · 判断什么时候回滚",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 21,
+    "lessonId": "status-desk-rollback-decision",
+    "note": "讲课稿依据 30 天入门 DevOps Day 21 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "回滚依据三样同时成立：候选 8/20 坏、同窗稳定 0/180 健康、无不兼容数据变更",
+      "回切前保留失败采样和分母；回切后先标恢复待核对",
+      "两版同时失败时先排查共有 feed，不能只凭候选失败就回切"
+    ],
+    "quiz": [
+      {
+        "id": "q1-three",
+        "slideId": "idea",
+        "question": "Which three facts together support this rollback?",
+        "questionZh": "哪三个事实一起支持这次回滚？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Candidate failing, stable healthy, no incompatible data change",
+            "labelZh": "候选坏、稳定健康、无不兼容数据变更"
+          },
+          {
+            "id": "b",
+            "label": "Candidate failing only",
+            "labelZh": "只有候选坏"
+          },
+          {
+            "id": "c",
+            "label": "Alert fired, manager asked, it is Friday",
+            "labelZh": "告警响了、领导问了、今天周五"
+          },
+          {
+            "id": "d",
+            "label": "Stable failing, candidate healthy, schema changed",
+            "labelZh": "稳定坏、候选好、结构改了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "决定依据是候选坏、稳定健康、无不兼容数据变更。三者合在一起才支持这次回滚。",
+        "explanationEn": "The basis is a failing candidate, a healthy stable release, and no incompatible data change; together they support the rollback."
+      },
+      {
+        "id": "q2-stable",
+        "slideId": "rows",
+        "question": "In the same window, what did v1.0.0 show?",
+        "questionZh": "同一窗口里 v1.0.0 是什么情况？",
+        "options": [
+          {
+            "id": "a",
+            "label": "8/20",
+            "labelZh": "8/20"
+          },
+          {
+            "id": "b",
+            "label": "No requests",
+            "labelZh": "没有请求"
+          },
+          {
+            "id": "c",
+            "label": "0/180 at 90%, healthy",
+            "labelZh": "90% 流量，0/180，正常"
+          },
+          {
+            "id": "d",
+            "label": "40% errors",
+            "labelZh": "40% 错误"
+          }
+        ],
+        "answer": "c",
+        "explanation": "稳定版正常；本次读取接口未变更数据结构。",
+        "explanationEn": "Stable is healthy, and this read endpoint did not change the data structure."
+      },
+      {
+        "id": "q3-after",
+        "slideId": "rows",
+        "question": "The candidate is now at 0%. What is the recovery status?",
+        "questionZh": "候选已到 0%，恢复状态写什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Recovered",
+            "labelZh": "已恢复"
+          },
+          {
+            "id": "b",
+            "label": "Recovery still pending verification",
+            "labelZh": "恢复仍待核对"
+          },
+          {
+            "id": "c",
+            "label": "Closed",
+            "labelZh": "已关单"
+          },
+          {
+            "id": "d",
+            "label": "Root cause found",
+            "labelZh": "已找到根因"
+          }
+        ],
+        "answer": "b",
+        "explanation": "执行回切。候选为 0% 时仍标恢复待核对。",
+        "explanationEn": "Roll back; with the candidate at 0%, recovery is still pending verification."
+      },
+      {
+        "id": "q4-both",
+        "slideId": "rows",
+        "question": "Both releases exceed the threshold. What comes first?",
+        "questionZh": "两个版本同时超门槛，先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Roll back immediately",
+            "labelZh": "马上回滚"
+          },
+          {
+            "id": "b",
+            "label": "Promote the candidate",
+            "labelZh": "继续放量候选"
+          },
+          {
+            "id": "c",
+            "label": "Delete both releases",
+            "labelZh": "删掉两个版本"
+          },
+          {
+            "id": "d",
+            "label": "Investigate the shared feed before deciding a rollback is safe",
+            "labelZh": "先排查共有 feed，再判断回切是否安全"
+          }
+        ],
+        "answer": "d",
+        "explanation": "若两版同时失败，先排查共有 feed，不能仅凭候选失败判断回切安全。",
+        "explanationEn": "If both fail, investigate the shared feed first; a failing candidate alone does not make rollback safe."
+      },
+      {
+        "id": "q5-keep",
+        "slideId": "verify",
+        "question": "What must you keep before rolling back?",
+        "questionZh": "回切前必须保留什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing; clear the events",
+            "labelZh": "什么都不用，清掉事件"
+          },
+          {
+            "id": "b",
+            "label": "Only the alert title",
+            "labelZh": "只留告警标题"
+          },
+          {
+            "id": "c",
+            "label": "Only the stable logs",
+            "labelZh": "只留稳定版日志"
+          },
+          {
+            "id": "d",
+            "label": "The failed sample and its denominator",
+            "labelZh": "失败采样及分母"
+          }
+        ],
+        "answer": "d",
+        "explanation": "回切前清掉事件是常见错误；保留失败采样及分母。",
+        "explanationEn": "Clearing events before rollback is a common mistake; keep the failed sample and denominator."
+      }
+    ],
+    "next": "Day 22 · 核对回滚后服务恢复"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天的告警卡写着第一动作：核实后回切一点零点零。今天就来核实，到底能不能回切。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份回滚判定：停止放量，保留证据，切回旧版，再跑恢复检查。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "回滚要三个理由一起成立",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "候选坏了",
+          "text": "你看第一张卡：候选在百分之十，八除以二十，百分之四十，超过百分之五。"
+        },
+        {
+          "id": "idea-02",
+          "title": "稳定健康",
+          "text": "第二张卡：同一个窗口里，稳定版零除以一百八十，正常。"
+        },
+        {
+          "id": "idea-03",
+          "title": "数据兼容",
+          "text": "第三张卡：这次只改了读取，没有数据库变更，旧版本读得懂现在的数据。"
+        },
+        {
+          "id": "idea-04",
+          "title": "三个一起",
+          "text": "看下面这一句：三个理由合在一起，才支持这次回滚。少一个，回滚就不一定安全。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "回滚判定四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "候选证据",
+          "text": "你看今天的四格。候选证据：百分之十，一点一点零，八除以二十，超过百分之五，停止放量，保留失败窗口。"
+        },
+        {
+          "id": "rows-02",
+          "title": "稳定对照",
+          "text": "稳定对照：百分之九十，一点零点零，零除以一百八十，正常。这次读取接口没改数据结构。"
+        },
+        {
+          "id": "rows-03",
+          "title": "回退决定",
+          "text": "回退决定：执行回切，一点零点零到百分之百。候选到零了，恢复仍然标待核对。"
+        },
+        {
+          "id": "rows-04",
+          "title": "补充分支",
+          "text": "补充分支：如果两个版本同时超门槛，先查它们共用的状态来源，不能只凭候选失败就认定回切安全。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。候选八除以二十出错，要不要回滚，还得再看哪一样？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。回切的目标得是好的。同一窗口里稳定版零除以一百八十，加上没有数据变更，回滚才有底气。"
+          },
+          "wrong:candidateonly": {
+            "text": "候选坏了，只说明不能继续往前。往回退之前，还得确认退回去的地方是好的。再选一次。"
+          },
+          "wrong:clear": {
+            "text": "先清事件，等于把证据扔了。失败采样和分母都要留着。再选一次。"
+          },
+          "other": {
+            "text": "再看右边：回滚需要哪三个理由？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是看同一窗口的稳定版，和这次有没有数据变更。三个理由一起成立，才回滚。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对补充分支",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对补充分支这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：两版同时失败，先排查共有的状态来源，不能只凭候选失败判断回切安全。"
+        },
+        {
+          "id": "demo-04",
+          "title": "回滚不是后悔药",
+          "text": "回滚听起来像后悔药，吃了就好。可要是旧版本也坏了，吃下去只是换个地方疼。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开回归窗口，从候选和稳定版的对比里，挑出最有力的那条差异证据。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "核对一点零点零现在还能返回有效的业务结果，然后回滚，记下路由切到稳定版百分之百，先不写已恢复。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这份回滚判定，每一步都有理由。"
+          },
+          "wrong:why": {
+            "text": "写一句为什么回切的是一点零点零：同窗零除以一百八十，读取接口没改数据结构。"
+          },
+          "wrong:separate": {
+            "text": "回滚和恢复验证拆成两个事件：先记回切，再单独记恢复检查。"
+          },
+          "wrong:keep": {
+            "text": "失败窗口留着：百分之十，八除以二十，别在回切前清掉。"
+          },
+          "wrong:notyet": {
+            "text": "回切以后先写恢复待核对，别直接写已恢复。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的回滚判定四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，只看候选就断定能回退。要读同窗的稳定版，还有数据兼容性。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，回切前把事件清掉了。失败的采样和分母都要留着。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，回切就等于已恢复。要另外探测状态查询和响应版本。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：决定的依据是候选坏、稳定健康、没有不兼容的数据变更，三样合在一起。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：回滚要候选坏、稳定好、数据兼容三样同时成立，留着失败证据，回切和恢复是两件事。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设一点零点零也失败，写出先诊断共同依赖、再恢复的流程。明天，我们核对回滚以后服务到底恢复了没有。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d04-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 4 · 手动请求每个接口",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 4,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 4 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "先写下预期，再请求；预期和实际的差别正是要找的东西",
+      "先请求 /health 确认服务真的起来了，状态码从 curl -i 第一行抄",
+      "GET /users/u99 实际是 500：今天只记录现象，不改代码"
+    ],
+    "quiz": [
+      {
+        "id": "q1-when-predict",
+        "slideId": "idea",
+        "question": "When do you write the expected status codes?",
+        "questionZh": "“我预期的状态码”什么时候写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Before sending any request",
+            "labelZh": "发任何请求之前"
+          },
+          {
+            "id": "b",
+            "label": "After seeing the real response",
+            "labelZh": "看到真实响应之后"
+          },
+          {
+            "id": "c",
+            "label": "Only for the failed requests",
+            "labelZh": "只给失败的请求写"
+          },
+          {
+            "id": "d",
+            "label": "Never, the AI fills it in",
+            "labelZh": "不用写，让 AI 填"
+          }
+        ],
+        "answer": "a",
+        "explanation": "预期要在请求之前，只凭读到的代码写下。写错没关系，差别正是今天要找的。",
+        "explanationEn": "Write them before any request, from the code alone. Being wrong is fine; the differences are what you are looking for."
+      },
+      {
+        "id": "q2-listening",
+        "slideId": "detail",
+        "question": "The terminal shows 'listening'. Is the service surely running?",
+        "questionZh": "终端打印了 listening，服务就一定在运行吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, always",
+            "labelZh": "一定在运行"
+          },
+          {
+            "id": "b",
+            "label": "Not necessarily: if the port is taken it may exit quietly, so request /health",
+            "labelZh": "不一定：端口被占用时可能悄悄退出，要请求 /health 确认"
+          },
+          {
+            "id": "c",
+            "label": "Only on Windows",
+            "labelZh": "只有 Windows 上一定"
+          },
+          {
+            "id": "d",
+            "label": "Yes, if npm test passed",
+            "labelZh": "只要 npm test 通过就一定"
+          }
+        ],
+        "answer": "b",
+        "explanation": "端口被占用时，这个项目仍可能打印 listening 然后悄悄退出，所以要用 /health 请求确认。",
+        "explanationEn": "When the port is taken this project may still print listening and then quietly exit, so confirm with a request to /health."
+      },
+      {
+        "id": "q3-u99",
+        "slideId": "verify",
+        "question": "What did GET /users/u99 actually return?",
+        "questionZh": "GET /users/u99 实际返回了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "404 NOT_FOUND",
+            "labelZh": "404 NOT_FOUND"
+          },
+          {
+            "id": "b",
+            "label": "400 VALIDATION_ERROR",
+            "labelZh": "400 VALIDATION_ERROR"
+          },
+          {
+            "id": "c",
+            "label": "200 with an empty user",
+            "labelZh": "200 和一个空用户"
+          },
+          {
+            "id": "d",
+            "label": "500 INTERNAL_ERROR, while GET /users/u99/todos returns 404",
+            "labelZh": "500 INTERNAL_ERROR，而 GET /users/u99/todos 是 404"
+          }
+        ],
+        "answer": "d",
+        "explanation": "按中间件的规则预期 404，实际是 500；同样的“用户不存在”，GET /users/u99/todos 却是 404。",
+        "explanationEn": "The middleware rule suggests 404, but it is 500; for the same missing user, GET /users/u99/todos returns 404."
+      },
+      {
+        "id": "q4-content-type",
+        "slideId": "demo",
+        "question": "A POST returns 400 'title must be a string' though you sent a title. What is the likely cause?",
+        "questionZh": "POST 明明带了 title，却返回 400 title must be a string。最可能的原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The server is down",
+            "labelZh": "服务没启动"
+          },
+          {
+            "id": "b",
+            "label": "The title is too long",
+            "labelZh": "标题太长"
+          },
+          {
+            "id": "c",
+            "label": "The Content-Type: application/json header is missing",
+            "labelZh": "漏了 Content-Type: application/json 请求头"
+          },
+          {
+            "id": "d",
+            "label": "The user does not exist",
+            "labelZh": "用户不存在"
+          }
+        ],
+        "answer": "c",
+        "explanation": "POST 要加 -H \"Content-Type: application/json\"，否则请求体不会被当成 JSON 解析。",
+        "explanationEn": "Add -H \"Content-Type: application/json\"; without it the body is not parsed as JSON."
+      },
+      {
+        "id": "q5-refused",
+        "slideId": "detail",
+        "question": "Every request says Connection refused. What should you do first?",
+        "questionZh": "每个请求都是 Connection refused，先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rewrite the routes",
+            "labelZh": "重写路由"
+          },
+          {
+            "id": "b",
+            "label": "Check that the service is running by requesting /health",
+            "labelZh": "先请求 /health，确认服务在运行"
+          },
+          {
+            "id": "c",
+            "label": "Delete node_modules",
+            "labelZh": "删掉 node_modules"
+          },
+          {
+            "id": "d",
+            "label": "Record them all as 500",
+            "labelZh": "全部记成 500"
+          }
+        ],
+        "answer": "b",
+        "explanation": "服务没起来时所有请求都会被拒绝。先请求 /health 确认服务在运行，再发其他请求。",
+        "explanationEn": "If the service is not running every request is refused. Confirm with /health first, then send the rest."
+      }
+    ],
+    "next": "Day 5 · 核对 AI 的解释"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你写了结构说明，还留了一个问题：为什么读用户的接口写法不一样。今天去找事实。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "四个接口，每个请求一次成功、一次失败，一共八次。记下真实的状态码，不靠猜。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一张八行的表。有一行，实际和你想的不一样。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先写预期，再请求",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先写预期",
+          "text": "今天的顺序很重要。你看右边这张表，请求之前，先把“我预期的状态码”写下来。"
+        },
+        {
+          "id": "idea-02",
+          "title": "写错没关系",
+          "text": "只凭前两天读到的代码去猜。写错了没关系，预期和实际的差别，正是今天要找的。"
+        },
+        {
+          "id": "idea-03",
+          "title": "假设和事实",
+          "text": "读代码得出的“应该返回四零四”，只是假设。亲手请求一次，才是事实。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "服务真的起来了吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "启动",
+          "text": "然后启动服务。你看右边，默认地址是本机的三千端口，终端开着别关。"
+        },
+        {
+          "id": "detail-02",
+          "title": "别只看那一行",
+          "text": "这个项目有个小脾气：端口被占用时，它照样说“我在听”，然后悄悄走了。所以别信这一行。",
+          "tone": "humor"
+        },
+        {
+          "id": "detail-03",
+          "title": "先请求健康检查",
+          "text": "先请求一次健康检查，拿到两百，再发别的。每个状态码，都从输出的第一行抄。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。请求一个不存在的用户，你预期四零四，实际拿到五零零。今天该怎么做？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。今天只记录现象。改动要等你理解了原因，并且有测试保护之后。"
+          },
+          "wrong:fix-now": {
+            "text": "先别动手。你还不知道它为什么是五零零，现在改，改的是你的猜测。今天只记录。再选一次。"
+          },
+          "wrong:edit-guess": {
+            "text": "把预期改成实际，表格是好看了，可你今天唯一的发现也被你亲手擦掉了。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "再想想：今天的任务是找事实，还是修问题？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第三个：如实记下预期和实际的差别，今天不改代码。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：让 AI 代发请求，原样给输出",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在看我怎么让 AI 代我发请求。你看左边，八个请求一个个列清楚。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色这两句。要原样的状态行和响应，不要它的总结；最后多发一个对比请求。"
+        },
+        {
+          "id": "demo-03",
+          "title": "抄进表",
+          "text": "右边是抄好的表。注意第四行，预期四零四，实际五零零；同一个用户，查待办却是四零四。"
+        },
+        {
+          "id": "demo-04",
+          "title": "一个小坑",
+          "text": "还有一个常见的坑：新建待办返回四零零，说标题必须是字符串。多半是请求头里漏了内容类型。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先写预期",
+          "text": "轮到你了。先在表里写好八个预期，别偷看右边的答案。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "然后在 CareerOS 的中间对话框里，把右边第一段发给 AI，让它启动服务、逐个请求。把状态码和响应抄进表，再发第二段让它对照检查。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。这张表里每个数字都是真的，经得起别人重新请求一遍。"
+          },
+          "wrong:predict": {
+            "text": "预期要在请求之前写。已经看过结果的话，就诚实标一句“先看了结果”，下次先写。"
+          },
+          "wrong:real": {
+            "text": "每一格都从输出的第一行抄。评审的人会重新请求一遍，对不上，就是猜的。"
+          },
+          "wrong:diff": {
+            "text": "检查第四行：请求的是不存在的用户本身，不是他的待办。它应该是五零零。"
+          },
+          "wrong:nofix": {
+            "text": "看到五零零就想修，很正常，但今天只记录。先写下现象，原因留到以后。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是做好的记录，你对照它，看看自己的预期哪几行猜错了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "两处和预期不一样",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "两处不一样",
+          "text": "最后把不一样的地方写清楚。你看左边，第四行：同样是用户不存在，一个五零零，一个四零四。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二行",
+          "text": "第二行也值得记：返回的是一页网页，不是 JSON。错误的格式，在不同地方并不统一。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "只写现象，不写“原因是”。写完提交。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先写预期，再亲手请求，把不一样的如实记下来。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们让 AI 解释错误处理，再一句一句核对它说得对不对。"
+        }
+      ]
+    }
+  ]
+}

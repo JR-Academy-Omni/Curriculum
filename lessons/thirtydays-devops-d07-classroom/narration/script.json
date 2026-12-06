@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d07-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 7 · 固定发布身份",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 7,
+    "lessonId": "status-desk-release-identity",
+    "note": "讲课稿依据 30 天入门 DevOps Day 7 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "发布身份 = 版本号 + 用实际内容算出的 SHA-256",
+      "同一版本号出现不同内容，拒绝覆盖，改用新版本号",
+      "回滚用原来的稳定版制品，不重建同名版本；摘要未知就留空并阻断发布"
+    ],
+    "quiz": [
+      {
+        "id": "q1-sha",
+        "slideId": "idea",
+        "question": "What is a SHA-256 digest of an artifact?",
+        "questionZh": "制品的 SHA-256 摘要是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A version label you choose",
+            "labelZh": "你自己选的版本标签"
+          },
+          {
+            "id": "b",
+            "label": "The release date",
+            "labelZh": "发布日期"
+          },
+          {
+            "id": "c",
+            "label": "A fingerprint computed from the artifact's bytes",
+            "labelZh": "用制品内容算出来的指纹"
+          },
+          {
+            "id": "d",
+            "label": "The traffic weight",
+            "labelZh": "流量比例"
+          }
+        ],
+        "answer": "c",
+        "explanation": "版本号用于认出制品，SHA-256 是用文件内容算出的指纹。",
+        "explanationEn": "A version identifies an artifact, and SHA-256 is a fingerprint computed from its bytes."
+      },
+      {
+        "id": "q2-unknown",
+        "slideId": "idea",
+        "question": "The digest is not known yet. What do you write?",
+        "questionZh": "摘要还不知道，该怎么写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Leave it empty and block the formal release",
+            "labelZh": "留空，并阻断正式发布"
+          },
+          {
+            "id": "b",
+            "label": "Copy the stable release's digest",
+            "labelZh": "抄稳定版的摘要"
+          },
+          {
+            "id": "c",
+            "label": "Make up a plausible digest",
+            "labelZh": "编一个像样的摘要"
+          },
+          {
+            "id": "d",
+            "label": "Write 0",
+            "labelZh": "写 0"
+          }
+        ],
+        "answer": "a",
+        "explanation": "摘要未知则保留为空并阻断正式发布；正式发布需要实际计算并核对。",
+        "explanationEn": "If the digest is unknown, leave it empty and block the formal release until it is computed and verified."
+      },
+      {
+        "id": "q3-candidate",
+        "slideId": "rows",
+        "question": "Which feed does the candidate artifact v1.2.0 carry in the materials?",
+        "questionZh": "资料里候选制品 v1.2.0 的状态来源是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "east",
+            "labelZh": "east"
+          },
+          {
+            "id": "b",
+            "label": "current",
+            "labelZh": "current"
+          },
+          {
+            "id": "c",
+            "label": "none",
+            "labelZh": "没有"
+          },
+          {
+            "id": "d",
+            "label": "north",
+            "labelZh": "north"
+          }
+        ],
+        "answer": "d",
+        "explanation": "候选制品 status-desk-v1.2.0.json 的 feed 是 north，门禁回执应来自 v1.2.0 且 feed 为 north。",
+        "explanationEn": "The candidate status-desk-v1.2.0.json carries feed north; the gate receipt should come from v1.2.0 with feed north."
+      },
+      {
+        "id": "q4-rollback",
+        "slideId": "verify",
+        "question": "What should the rollback target be?",
+        "questionZh": "回滚目标应该是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A freshly rebuilt artifact with the same name",
+            "labelZh": "重新构建的同名制品"
+          },
+          {
+            "id": "b",
+            "label": "The original stable artifact bytes",
+            "labelZh": "原来的稳定版制品"
+          },
+          {
+            "id": "c",
+            "label": "The candidate",
+            "labelZh": "候选版"
+          },
+          {
+            "id": "d",
+            "label": "Any build labelled v1.0.0",
+            "labelZh": "任何标着 v1.0.0 的构建"
+          }
+        ],
+        "answer": "b",
+        "explanation": "回滚目标是原制品，不能重新构建一个同名版本来替代。",
+        "explanationEn": "The rollback target is the original artifact; do not rebuild a same-name release to replace it."
+      },
+      {
+        "id": "q5-label",
+        "slideId": "verify",
+        "question": "Why is pinning only the version label not enough?",
+        "questionZh": "为什么只固定版本标签不够？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Different bytes can carry the same label",
+            "labelZh": "不同内容可能用着同一个标签"
+          },
+          {
+            "id": "b",
+            "label": "Labels are always unique",
+            "labelZh": "标签总是唯一的"
+          },
+          {
+            "id": "c",
+            "label": "Labels change every minute",
+            "labelZh": "标签每分钟都会变"
+          },
+          {
+            "id": "d",
+            "label": "It is enough",
+            "labelZh": "够了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "只固定标签是常见错误；保留实际制品和完整 SHA-256，并分别记录当前版和候选版。",
+        "explanationEn": "Pinning only the label is a common mistake. Keep the actual artifact and full SHA-256 for both releases."
+      }
+    ],
+    "next": "Day 8 · 把运行物与构建输入分开"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天门禁拦住了缺配置的候选。今天问另一件事：检查的、回滚的，是不是同一份东西？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份双版本交付清单：两个版本，各自的文件指纹，还有原版本怎么保留。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "版本号加文件指纹",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "制品",
+          "text": "你看左边，这就是一份发布制品，一小段文字：服务名、版本、状态来源、行为。"
+        },
+        {
+          "id": "idea-02",
+          "title": "两样身份",
+          "text": "版本号用来认出这一份制品。旁边这个长长的编号，叫文件指纹，是用文件内容算出来的。"
+        },
+        {
+          "id": "idea-03",
+          "title": "字节变了指纹就变",
+          "text": "内容改一个字，指纹就完全不同。所以光看版本标签不够，要看指纹对不对得上。"
+        },
+        {
+          "id": "idea-04",
+          "title": "不知道就留空",
+          "text": "看下面这一句：指纹还不知道，就留空，正式发布先拦住。不能自己编一个。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "双版本交付清单",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "稳定制品",
+          "text": "你看今天的四格。稳定制品，一点零点零，九十九个字节，它的指纹写在这里。"
+        },
+        {
+          "id": "rows-02",
+          "title": "候选制品",
+          "text": "候选制品，一点二点零，状态来源是 north，九十七个字节，指纹也写全。"
+        },
+        {
+          "id": "rows-03",
+          "title": "同名改版",
+          "text": "同名改版：有人想用 east 再做一个一点二点零，指纹不一样。拒绝覆盖，改用新的版本号。"
+        },
+        {
+          "id": "rows-04",
+          "title": "保留与核验",
+          "text": "保留与核验：稳定版的原件留着做回退；门禁回执要来自一点二点零，状态来源是 north。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。一点二点零已经用 north 登记过了。现在想用 east 再做一个一点二点零，怎么办？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一点二点零已经对应 north 那一份内容了。新内容就用新版本号，各认各的。"
+          },
+          "wrong:overwrite": {
+            "text": "覆盖以后，同一个版本号背后换了内容，之前的检查和回执全都对不上了。再选一次。"
+          },
+          "wrong:invent": {
+            "text": "指纹是从实际内容算出来的，不能先编一个。编的指纹，等于没有身份。再选一次。"
+          },
+          "other": {
+            "text": "再看右边两份：版本号一样，指纹一样吗？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是改用新版本号重新登记。原来的一点二点零保持不动，指纹各管各的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对同名改版",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对同名改版这一格。我只把这一条资料发过去，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：拒绝覆盖 north 对应的一点二点零，改用新版本。"
+        },
+        {
+          "id": "demo-04",
+          "title": "同名不同人",
+          "text": "两份文件叫同一个版本号，就像两个人共用一张工牌，出了事都不知道该找谁。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，抄下当前版和候选版，分别标成回滚目标和验证目标。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "每个版本留一格文件指纹，写明它要等制品产生以后，从实际内容算出来。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。以后谁说回滚到某个版本，都能指着同一份文件。"
+          },
+          "wrong:noinvent": {
+            "text": "指纹那一格，不知道就留空，正式发布先拦住。真正发布前，从实际内容算出来再核对。"
+          },
+          "wrong:original": {
+            "text": "回滚目标写原来那份稳定版制品。重新构建一个同名的，内容可能已经不一样了。"
+          },
+          "wrong:targets": {
+            "text": "当前版标回滚目标，候选版标验证目标，两个分开写。"
+          },
+          "wrong:samelabel": {
+            "text": "补一条：遇到版本相同、指纹不同，拒绝覆盖，改用新版本号重新登记。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的双版本交付清单，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，只固定版本标签。要保留实际制品和完整的指纹，当前版和候选版分开记。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，同一个版本号，覆盖成不同的状态来源。在构建器里改用新版本，重新登记。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，重新构建一个同名的制品来当回退。要保留稳定版原来的内容，回退以后核对响应版本。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：构建器里填一点二点零、north、正常候选版，能生成和资料一字不差的内容和指纹。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：版本号加文件指纹才是身份，同名不同内容要换版本号，回退用原件。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，换成交付一个文档站，写出怎样把内容归档和版本号一起固定。明天，我们把运行的东西和构建的材料分开。"
+        }
+      ]
+    }
+  ]
+}

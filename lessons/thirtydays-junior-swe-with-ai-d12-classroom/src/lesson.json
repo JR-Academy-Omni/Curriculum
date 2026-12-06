@@ -1,0 +1,248 @@
+{
+  "hero": "找到根因并修复",
+  "lead": "说清楚“为什么”会这样，而不只是“哪一行错了”，再用回归测试证明修好了。",
+  "outcome": {
+    "strong": "一个修复提交，加上 `notes/day12-root-cause.md`：一句话讲清机制，修复前后两份输出",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "",
+        "npx jest tests/user-prefix.test.ts"
+      ],
+      "rows": [
+        [
+          "修复前（Day 11）",
+          "Tests: 1 failed"
+        ],
+        [
+          "修复后（今天）",
+          "Tests: 1 passed"
+        ]
+      ],
+      "focus": [
+        2
+      ],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "先写假设，再看代码",
+    "points": [
+      {
+        "head": "带“因为”的假设",
+        "text": "指向 Day 2 图里的某一步"
+      },
+      {
+        "head": "要解释这一对",
+        "text": "u1 和 u2 没事，u1 和 u10 有事"
+      },
+      {
+        "head": "字面上的关系",
+        "text": "u1 是 u10 的开头"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "这一对",
+        "有没有问题"
+      ],
+      "rows": [
+        [
+          "u1 和 u2",
+          "没事"
+        ],
+        [
+          "u1 和 u10",
+          "u1 的列表里多出 u10 的待办"
+        ]
+      ],
+      "focus": [
+        2
+      ],
+      "mono": false
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 用具体输入证明",
+    "title": "拿 \"u10\" 对 \"u1\" 演算一遍",
+    "points": [
+      {
+        "head": "找到那一行",
+        "text": "按用户挑待办的过滤条件"
+      },
+      {
+        "head": "它比较的是前缀",
+        "text": "\"u10\".startsWith(\"u1\") 是 true"
+      },
+      {
+        "head": "对照 u2",
+        "text": "u2 不以 u1 开头，所以原来的测试看不出来"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "src/store/memory-store.ts",
+      "lines": [
+        "    async listTodos(userId) {",
+        "      requireUser(userId);",
+        "      const prefix = userId.toLowerCase();",
+        "      return todos.filter((todo) => todo.userId.startsWith(prefix)).map((todo) => ({ ...todo }));",
+        "    },"
+      ],
+      "marks": [
+        3,
+        4
+      ],
+      "start": 40
+    }
+  },
+  "check": {
+    "question": [
+      "下面哪一句，是合格的根因？",
+      "Which sentence is an acceptable root cause?"
+    ],
+    "options": [
+      {
+        "label": [
+          "过滤有 bug",
+          "The filter has a bug"
+        ],
+        "outcome": "wrong:vague"
+      },
+      {
+        "label": [
+          "u1 的列表里多出了 u10 的待办",
+          "u1's list contains u10's todo"
+        ],
+        "outcome": "wrong:symptom"
+      },
+      {
+        "label": [
+          "因为按前缀比较用户 id，所以 u10、u11 都会被当作 u1 的",
+          "Because user ids are compared as prefixes, u10 and u11 count as u1's"
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "rightNote": "根因要有机制：用什么方式比较、为什么会匹配上",
+    "retryNote": "想一想：哪一句换成 u11 也能解释？",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "表达式",
+        "结果"
+      ],
+      "rows": [
+        [
+          "\"u10\".startsWith(\"u1\")",
+          "true"
+        ],
+        [
+          "\"u10\" === \"u1\"",
+          "false"
+        ]
+      ],
+      "focus": [],
+      "mono": true
+    }
+  },
+  "demo": {
+    "title": "让 AI 逐步演算一个输入",
+    "ask": "我在 memory-store.ts 的 listTodos 里怀疑过滤条件。请对 userId 是 \"u1\"、todo.userId 是 \"u10\" 这一个输入，逐步演算这一行表达式的结果，并说明依据是哪一个运算符。",
+    "marks": [
+      "逐步演算这一行表达式的结果",
+      "依据是哪一个运算符"
+    ],
+    "resultLabel": "最小的修法：改回比较整个 id",
+    "result": {
+      "kind": "code",
+      "file": "src/store/memory-store.ts",
+      "lines": [
+        "    async listTodos(userId) {",
+        "      requireUser(userId);",
+        "      return todos.filter((todo) => todo.userId === userId).map((todo) => ({ ...todo }));",
+        "    },"
+      ],
+      "marks": [
+        3
+      ],
+      "start": 40
+    },
+    "note": "删掉不再用的 prefix；requireUser 已保证 id 格式正确，不用再转小写。"
+  },
+  "practice": {
+    "how": "先写一条假设。打开 listTodos，发 ① 让 AI 演算一个具体输入。写一句有机制的根因，最小改动修复，存下修复后的输出，跑 npm test，提交，再快进合回 swe30。",
+    "checks": [
+      {
+        "id": "before-after",
+        "text": "回归测试修复前失败（Day 11 输出）、修复后通过（今天的输出）"
+      },
+      {
+        "id": "mechanism",
+        "text": "根因写了机制：为什么 u10 会被匹配到 u1"
+      },
+      {
+        "id": "minimal",
+        "text": "修复只动了出问题的一两行，没有顺手重构"
+      },
+      {
+        "id": "merged",
+        "text": "git merge --ff-only 把 swe30-bug1 快进合回了 swe30"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 找到那一行后，发这段",
+        "text": "我在 memory-store.ts 的 listTodos 里怀疑过滤条件。请对 userId 是 \"u1\"、todo.userId 是 \"u10\" 这一个输入，逐步演算这一行表达式的结果，并说明依据是哪一个运算符。"
+      }
+    ],
+    "answer": {
+      "kind": "note",
+      "file": "notes/day12-root-cause.md",
+      "lines": [
+        "# 根因",
+        "- 因为过滤待办时把用户 id 当成“前缀”来比较（startsWith），而不是比较整个 id，所以以 u1 开头的任何 id（u10、u11……）的待办都会被当作 u1 的。",
+        "# 证据",
+        "- 修复前：Tests: 1 failed，数组里多了 \"Ravi's todo\"",
+        "- 修复后：同一条命令 Tests: 1 passed；npm test 的 failed 为 0"
+      ],
+      "marks": [
+        2
+      ]
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "根因换个 id 也成立",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day12-root-cause.md",
+      "lines": [
+        "# 根因",
+        "- 因为过滤待办时把用户 id 当成“前缀”来比较（startsWith），而不是比较整个 id，所以以 u1 开头的任何 id（u10、u11……）的待办都会被当作 u1 的。",
+        "# 证据",
+        "- 修复前：Tests: 1 failed，数组里多了 \"Ravi's todo\"",
+        "- 修复后：同一条命令 Tests: 1 passed；npm test 的 failed 为 0"
+      ],
+      "marks": [
+        2
+      ]
+    },
+    "fixes": [
+      {
+        "head": "套用到 u11",
+        "text": "\"u11\".startsWith(\"u1\") 也是 true，结论依然成立"
+      },
+      {
+        "head": "合回主线",
+        "text": "git switch swe30，再 git merge --ff-only swe30-bug1"
+      }
+    ],
+    "save": "`git add src/store/memory-store.ts tests/user-prefix.test.ts notes/day12-root-cause.md notes/day12-after-output.txt`，再 `git commit -m \"Day 12: compare the whole user id when listing todos\"`。"
+  },
+  "wrap": {
+    "transfer": "只修症状的 bug，换一种输入就回来。写出机制，并留一条会失败的测试，才能确定这个问题不会再出现。"
+  }
+}

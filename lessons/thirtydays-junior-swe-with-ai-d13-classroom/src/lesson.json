@@ -1,0 +1,249 @@
+{
+  "hero": "复现第二个 bug",
+  "lead": "再复现一个 bug。这个 bug 没有报错信息，不能只盯着“出错的那一行”。",
+  "outcome": {
+    "strong": "分支 swe30-bug2 上：一个会失败的复现测试，加上 `notes/day13-repro.md`",
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ npx jest tests/title-type.test.ts",
+        "Tests: 3 failed, 1 passed, 4 total"
+      ],
+      "marks": [
+        2
+      ]
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "这次，请求都“成功”了",
+    "points": [
+      {
+        "head": "没有错误信息",
+        "text": "接口返回 201，列表里多出一条奇怪的待办"
+      },
+      {
+        "head": "预期从哪来",
+        "text": "翻 Day 4 的记录和 Day 10 的测试：以前这种输入是 400"
+      },
+      {
+        "head": "“实际”写观察到的",
+        "text": "返回了 201，不写推测"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "发送",
+        "现在的标题"
+      ],
+      "rows": [
+        [
+          "{\"title\": 123}",
+          "123"
+        ],
+        [
+          "{\"title\": [\"a\", \"b\"]}",
+          "a,b"
+        ],
+        [
+          "{\"title\": {}}",
+          "[object Object]"
+        ]
+      ],
+      "focus": [],
+      "mono": true,
+      "caption": "bug-2-report.md：都返回 201"
+    }
+  },
+  "detail": {
+    "eyebrow": "讲解 · 装进项目",
+    "title": "swe30 先要有 Day 12 的修复",
+    "points": [
+      {
+        "head": "新分支",
+        "text": "确认 swe30 已包含修复，再 git switch -c swe30-bug2"
+      },
+      {
+        "head": "装上补丁",
+        "text": "存到项目外，git apply，删掉临时文件，提交 Apply problem 2 patch"
+      },
+      {
+        "head": "亲眼看到 201",
+        "text": "npm test 全绿；curl 发 {\"title\":123} 得到 201 Created"
+      }
+    ],
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ curl -i -X POST http://localhost:3000/users/u1/todos \\",
+        "    -H \"Content-Type: application/json\" -d '{\"title\":123}'",
+        "HTTP/1.1 201 Created"
+      ],
+      "marks": [
+        3
+      ]
+    }
+  },
+  "check": {
+    "question": [
+      "npm test 全部通过，为什么现有测试没发现这个问题？",
+      "npm test passes. Why did the existing tests miss this problem?"
+    ],
+    "options": [
+      {
+        "label": [
+          "现有关于 title 的测试只发了缺失或只有空格的标题，没发数字、数组、对象",
+          "The title tests only send a missing or blank title, never a number, array or object"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "补丁把测试一起删了",
+          "The patch deleted the tests"
+        ],
+        "outcome": "wrong:deleted"
+      },
+      {
+        "label": [
+          "Jest 不检查 201",
+          "Jest does not check 201"
+        ],
+        "outcome": "wrong:jest"
+      }
+    ],
+    "rightNote": "看 todos.test.ts 里关于 title 的测试发的是什么",
+    "retryNote": "打开 todos.test.ts，看 title 那几条测试发了什么",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "todos.test.ts 里的测试",
+        "发的 title"
+      ],
+      "rows": [
+        [
+          "returns 400 when title is missing",
+          "{}"
+        ],
+        [
+          "returns 400 when title is only spaces",
+          "\"   \""
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "demo": {
+    "title": "一次覆盖四种输入",
+    "ask": "请写一个 jest + supertest 的测试，复现这个问题：POST /users/u1/todos 时 title 是数字、数组、对象时应该返回 400 和 VALIDATION_ERROR。用 it.each 覆盖 123、[\"a\",\"b\"]、{} 和 null 四种输入。只写测试，不改源码。",
+    "marks": [
+      "用 it.each 覆盖 123、[\"a\",\"b\"]、{} 和 null 四种输入",
+      "只写测试，不改源码"
+    ],
+    "resultLabel": "3 条失败，1 条通过",
+    "result": {
+      "kind": "code",
+      "file": "tests/title-type.test.ts",
+      "lines": [
+        "describe(\"POST /users/:id/todos with a title that is not text\", () => {",
+        "  it.each([[123], [[\"a\", \"b\"]], [{}], [null]])(\"rejects %j with 400\", async (title) => {",
+        "    const res = await request(testApp()).post(\"/users/u1/todos\").send({ title });",
+        "    expect(res.status).toBe(400);",
+        "    expect(res.body.error).toBe(\"VALIDATION_ERROR\");",
+        "  });",
+        "});"
+      ],
+      "marks": [
+        2,
+        4
+      ],
+      "start": 5
+    },
+    "note": "null 那条为什么通过？先记进笔记。"
+  },
+  "practice": {
+    "how": "只读报告，写现象、预期、实际。新建 swe30-bug2，装上补丁并提交，跑 npm test，再用 curl 亲眼看到 201。把 ① 发给 AI 拿到复现测试，存下失败输出，写复现笔记，提交。",
+    "checks": [
+      {
+        "id": "two-min",
+        "text": "别人照步骤 2 分钟内能看到测试变红，笔记写着预期与实际"
+      },
+      {
+        "id": "inputs",
+        "text": "复现覆盖了报告里的几种输入，不是只试一种"
+      },
+      {
+        "id": "observed",
+        "text": "“实际”写的是观察到的 201，不是推测"
+      },
+      {
+        "id": "null",
+        "text": "笔记记下了 null 那一条是通过的"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 装好补丁后，发这段",
+        "text": "请写一个 jest + supertest 的测试，复现这个问题：POST /users/u1/todos 时 title 是数字、数组、对象时应该返回 400 和 VALIDATION_ERROR。用 it.each 覆盖 123、[\"a\",\"b\"]、{} 和 null 四种输入。只写测试，不改源码。"
+      }
+    ],
+    "answer": {
+      "kind": "note",
+      "file": "notes/day13-repro.md",
+      "lines": [
+        "# 实际",
+        "- 返回 201。{\"title\":123} 存成 123，数组存成 a,b，空对象存成 [object Object]。",
+        "# 复现步骤",
+        "- 1. 运行 git switch swe30-bug2",
+        "- 2. 运行 npx jest tests/title-type.test.ts",
+        "- 3. 看到 Tests: 3 failed, 1 passed, 4 total；第四种（null）仍然是 400",
+        "# 它和问题 1 有什么不同",
+        "- 问题 1 返回了不该有的数据；这次没有任何报错，请求“成功”了。"
+      ],
+      "marks": [
+        6,
+        8
+      ]
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "写出它和问题 1 的不同",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day13-repro.md",
+      "lines": [
+        "# 实际",
+        "- 返回 201。{\"title\":123} 存成 123，数组存成 a,b，空对象存成 [object Object]。",
+        "# 复现步骤",
+        "- 1. 运行 git switch swe30-bug2",
+        "- 2. 运行 npx jest tests/title-type.test.ts",
+        "- 3. 看到 Tests: 3 failed, 1 passed, 4 total；第四种（null）仍然是 400",
+        "# 它和问题 1 有什么不同",
+        "- 问题 1 返回了不该有的数据；这次没有任何报错，请求“成功”了。"
+      ],
+      "marks": [
+        6,
+        8
+      ]
+    },
+    "fixes": [
+      {
+        "head": "curl 也返回 400？",
+        "text": "可能漏了 Content-Type: application/json 请求头"
+      },
+      {
+        "head": "四条都通过",
+        "text": "检查是否在 swe30-bug2，补丁是否已经提交"
+      }
+    ],
+    "save": "`git add tests/title-type.test.ts notes/day13-failing-output.txt notes/day13-repro.md`，再 `git commit -m \"Day 13: failing test that reproduces problem 2\"`。"
+  },
+  "wrap": {
+    "transfer": "有的 bug 没有错误信息：程序“成功”做了不该做的事。这时候要对照预期，而不是等报错。"
+  }
+}

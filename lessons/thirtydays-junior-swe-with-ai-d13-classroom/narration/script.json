@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-junior-swe-with-ai-d13-classroom",
+  "course": "30 天入门软件工程",
+  "lesson": "Day 13 · 复现第二个 bug",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same teacher voice as 30 天入门 AI (刘飞 2.0, Owner 2026-12-05); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 13,
+    "lessonId": "junior-swe-with-ai",
+    "note": "讲课稿依据 30 天入门软件工程 Day 13 课文（jr-ai-learning junior-swe-with-ai）；练习项目 todo-api、材料、步骤、检查项与做好的成果沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "没有报错的 bug，要对照预期去看，而不是等错误信息",
+      "复现要覆盖报告里的每一种输入：123、数组、对象，再加 null 做对照",
+      "现有测试只发缺失或只有空格的标题，所以抓不住这个问题"
+    ],
+    "quiz": [
+      {
+        "id": "q1-object",
+        "slideId": "idea",
+        "question": "After the patch, what title is stored for {\"title\": {}}?",
+        "questionZh": "装上补丁后，发 {\"title\": {}} 存成什么标题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "An empty title",
+            "labelZh": "空标题"
+          },
+          {
+            "id": "b",
+            "label": "[object Object]",
+            "labelZh": "[object Object]"
+          },
+          {
+            "id": "c",
+            "label": "It returns 400",
+            "labelZh": "返回 400"
+          },
+          {
+            "id": "d",
+            "label": "{}",
+            "labelZh": "{}"
+          }
+        ],
+        "answer": "b",
+        "explanation": "报告写着：空对象的标题变成 [object Object]，并且返回 201。",
+        "explanationEn": "The report says an empty object becomes the title [object Object], with 201."
+      },
+      {
+        "id": "q2-branch",
+        "slideId": "detail",
+        "question": "What must be true before creating swe30-bug2?",
+        "questionZh": "新建 swe30-bug2 之前，什么必须成立？",
+        "options": [
+          {
+            "id": "a",
+            "label": "swe30 already includes the Day 12 fix",
+            "labelZh": "swe30 已经包含 Day 12 的修复"
+          },
+          {
+            "id": "b",
+            "label": "The tests must fail",
+            "labelZh": "测试必须失败"
+          },
+          {
+            "id": "c",
+            "label": "users.ts must be rewritten",
+            "labelZh": "users.ts 要先重写"
+          },
+          {
+            "id": "d",
+            "label": "The server must be stopped",
+            "labelZh": "服务必须停掉"
+          }
+        ],
+        "answer": "a",
+        "explanation": "分支 swe30 要已经包含 Day 12 的修复，再 git switch -c swe30-bug2。",
+        "explanationEn": "swe30 must already contain the Day 12 fix; then git switch -c swe30-bug2."
+      },
+      {
+        "id": "q3-result",
+        "slideId": "demo",
+        "question": "What does npx jest tests/title-type.test.ts show on swe30-bug2?",
+        "questionZh": "在 swe30-bug2 上运行 npx jest tests/title-type.test.ts，显示什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tests: 4 passed",
+            "labelZh": "Tests: 4 passed"
+          },
+          {
+            "id": "b",
+            "label": "Tests: 4 failed",
+            "labelZh": "Tests: 4 failed"
+          },
+          {
+            "id": "c",
+            "label": "Tests: 3 failed, 1 passed, 4 total",
+            "labelZh": "Tests: 3 failed, 1 passed, 4 total"
+          },
+          {
+            "id": "d",
+            "label": "Cannot find module",
+            "labelZh": "Cannot find module"
+          }
+        ],
+        "answer": "c",
+        "explanation": "数字、数组、对象三种得到 201 而失败；null 那一条仍是 400，所以通过。",
+        "explanationEn": "Number, array and object get 201 and fail; null still gets 400 and passes."
+      },
+      {
+        "id": "q4-curl",
+        "slideId": "verify",
+        "question": "Your curl returns 400 for {\"title\":123}. What is a likely reason?",
+        "questionZh": "curl 发 {\"title\":123} 却得到 400，可能的原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The bug is fixed",
+            "labelZh": "问题已经修好了"
+          },
+          {
+            "id": "b",
+            "label": "The server is in a different timezone",
+            "labelZh": "服务器时区不同"
+          },
+          {
+            "id": "c",
+            "label": "You are on main",
+            "labelZh": "你在 main 分支"
+          },
+          {
+            "id": "d",
+            "label": "The Content-Type: application/json header is missing",
+            "labelZh": "漏了 Content-Type: application/json 请求头"
+          }
+        ],
+        "answer": "d",
+        "explanation": "curl 返回 400 也可能是漏了 Content-Type: application/json，加上请求头再试。",
+        "explanationEn": "A 400 can also mean the Content-Type: application/json header is missing; add it and retry."
+      },
+      {
+        "id": "q5-actual",
+        "slideId": "idea",
+        "question": "What belongs in the 'actual' section?",
+        "questionZh": "“实际”这一栏写什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Your guess about the cause",
+            "labelZh": "你对原因的猜测"
+          },
+          {
+            "id": "b",
+            "label": "What you observed: 201 and the strange titles",
+            "labelZh": "观察到的现象：返回 201 和奇怪的标题"
+          },
+          {
+            "id": "c",
+            "label": "The patch",
+            "labelZh": "补丁内容"
+          },
+          {
+            "id": "d",
+            "label": "The fix",
+            "labelZh": "修法"
+          }
+        ],
+        "answer": "b",
+        "explanation": "“实际”写能观察到的现象，不写推测；原因留到 Day 15 再找。",
+        "explanationEn": "Write what you can observe, not guesses; the cause comes later."
+      }
+    ],
+    "next": "Day 14 · 修复并写下排查假设"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你修好了第一个问题，合回了主线。今天，第二个问题来了。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做什么",
+          "text": "这个问题更狡猾，它没有任何报错。所有请求都成功了，只是成功地做了错事。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一个测试：三条失败，一条通过。那条通过的，也有用。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "这次，请求都“成功”了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "报告",
+          "text": "先读报告。你看右边，标题发数字、数组、对象，接口都说两百零一，创建成功。"
+        },
+        {
+          "id": "idea-02",
+          "title": "成功了",
+          "text": "存进去的标题一个比一个离谱，空对象被存成了“方括号 object Object”。程序很努力，就是努力错了方向。",
+          "tone": "humor"
+        },
+        {
+          "id": "idea-03",
+          "title": "预期",
+          "text": "预期从哪来？翻翻第四天的记录和第十天的测试，以前这种输入都是四零零。"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "swe30 先要有 Day 12 的修复",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "detail-01",
+          "title": "先确认",
+          "text": "开新分支之前，确认主线已经包含昨天的修复。然后新建一条分支。"
+        },
+        {
+          "id": "detail-02",
+          "title": "装上",
+          "text": "和上次一样，补丁存到项目外，应用，删掉临时文件，提交。"
+        },
+        {
+          "id": "detail-03",
+          "title": "亲眼看到",
+          "text": "跑一遍测试，全绿。再亲手请求一次，你看右边，两百零一，创建成功。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。测试全部通过，为什么现有测试没发现这个问题？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-question",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。现有测试只发了缺失的标题和只有空格的标题，从来没发过数字、数组、对象。"
+          },
+          "wrong:deleted": {
+            "text": "补丁只改了路由那一个文件，测试一条没动。问题在于它们本来就没测到这种输入。再选一次。"
+          },
+          "wrong:jest": {
+            "text": "Jest 对两百零一可一点不手软，只是没人请它检查这种输入。再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "看右边这两条测试，发的标题是什么？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是第一个：现有测试只发了缺失或只有空格的标题，没覆盖数字、数组和对象。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：一次覆盖四种输入",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写给 AI",
+          "text": "现在请 AI 写复现。你看左边。"
+        },
+        {
+          "id": "demo-02",
+          "title": "两句关键",
+          "text": "看黄色两处：一次覆盖四种输入；只写测试，不改源码。"
+        },
+        {
+          "id": "demo-03",
+          "title": "结果",
+          "text": "右边就是测试。一行写四种输入，每种都期望四零零。跑出来，三条失败，一条通过。"
+        },
+        {
+          "id": "demo-04",
+          "title": "null",
+          "text": "通过的是空值那一条。先别查为什么，记进笔记，后面排查时会用到。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "读和装",
+          "text": "轮到你了。只读报告，写三栏。开新分支，装上补丁，跑测试，再亲手请求一次看到两百零一。"
+        },
+        {
+          "id": "practice-02",
+          "title": "复现",
+          "text": "然后在 CareerOS 的中间对话框里，把右边这段发给 AI。拿到测试，存下失败输出，写复现笔记，提交。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "最后对照左边四条，做到了就打勾，没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "day-task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。没有报错的问题，你也能稳稳地抓住了。"
+          },
+          "wrong:two-min": {
+            "text": "照第十一天复现笔记的结构再写一遍：命令、预期、实际，两三步就够。"
+          },
+          "wrong:inputs": {
+            "text": "报告里有三种输入，复现要都覆盖。再加上空值做对照，一共四种。"
+          },
+          "wrong:observed": {
+            "text": "实际只写看到的：返回两百零一，存成了什么标题。原因留到明天。"
+          },
+          "wrong:null": {
+            "text": "把空值那一条通过的事记下来，这个对照明天排查时用得上。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是写好的复现笔记，你照着做一遍，看是不是三条失败。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "写出它和问题 1 的不同",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "看笔记",
+          "text": "你看左边，实际写着三种奇怪的标题，步骤只有三步。"
+        },
+        {
+          "id": "verify-02",
+          "title": "不同",
+          "text": "最后一栏最重要：上一个问题是多给了数据，这一个是根本没报错，请求成功了。"
+        },
+        {
+          "id": "verify-03",
+          "title": "提交",
+          "text": "写完提交测试、失败输出和笔记。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：没有报错也要对照预期，复现覆盖报告里的每种输入，留一个通过的对照。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们修好它，并且把排查时的每个假设都写下来。"
+        }
+      ]
+    }
+  ]
+}

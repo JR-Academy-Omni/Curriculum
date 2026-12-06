@@ -1,0 +1,323 @@
+{
+  "hero": "从日志里找第一条有效错误",
+  "lead": "在一段混着提示、客户端错误和重复报错的日志里，找出真正的起因，而不是最后一条或最显眼的一条。",
+  "outcome": {
+    "strong": "`notes/day24-log-reading.md`：每一行归类，指出第一条有效错误和它所属的请求，写明日志里看不出来的事",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "第一条有效错误",
+        ""
+      ],
+      "rows": [
+        [
+          "在哪",
+          "第 10–14 行的栈"
+        ],
+        [
+          "属于哪次请求",
+          "第 15 行：POST /users/u2/todos，500"
+        ],
+        [
+          "代码位置",
+          "memory-store.ts 第 46 行，title.trim()"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "从第 1 行读到第 36 行，不跳",
+    "points": [
+      {
+        "head": "先标噪音",
+        "text": "以 { 开头的是请求日志，其他的是别的东西"
+      },
+      {
+        "head": "400、404 不是故障",
+        "text": "客户端发来的不合规，服务按设计拒绝"
+      },
+      {
+        "head": "要找的",
+        "text": "服务自己的错误，通常是 500"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "行号",
+        "类别",
+        "理由"
+      ],
+      "rows": [
+        [
+          "1–2",
+          "提示",
+          "Node 对被弃用模块的提醒，每次启动都可能出现"
+        ],
+        [
+          "3",
+          "普通",
+          "服务启动完成"
+        ],
+        [
+          "4–6、9",
+          "普通请求",
+          "200、200、201、200"
+        ],
+        [
+          "7、8",
+          "客户端错误",
+          "400 和 404：服务按设计拒绝了不合规的请求"
+        ],
+        [
+          "10–14",
+          "服务出错",
+          "TypeError，栈顶 memory-store.ts 第 46 行"
+        ],
+        [
+          "15",
+          "出错的请求",
+          "POST /users/u2/todos，500"
+        ],
+        [
+          "17 起",
+          "重复",
+          "同样的栈和同样的 500，又出现了 3 次"
+        ]
+      ],
+      "focus": [
+        5,
+        6
+      ],
+      "mono": false,
+      "caption": "notes/day24-log-reading.md"
+    },
+    "flip": true
+  },
+  "detail": {
+    "eyebrow": "讲解 · 配对",
+    "title": "栈属于它后面那一行 JSON",
+    "points": [
+      {
+        "head": "栈先打印",
+        "text": "错误栈在响应结束之前打印"
+      },
+      {
+        "head": "日志后写",
+        "text": "请求日志在响应结束时才写"
+      },
+      {
+        "head": "所以",
+        "text": "第 10–14 行的栈，属于第 15 行那次请求"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "server.log",
+      "lines": [
+        "{\"requestId\":\"36f675cc-…\",\"method\":\"POST\",\"path\":\"/users/u1/todos\",\"status\":400,…}",
+        "{\"requestId\":\"6b0d549b-…\",\"method\":\"GET\",\"path\":\"/users/u99/todos\",\"status\":404,…}",
+        "{\"requestId\":\"8d116ece-…\",\"method\":\"GET\",\"path\":\"/users/u2/todos\",\"status\":200,…}",
+        "TypeError: Cannot read properties of undefined (reading 'trim')",
+        "    at Object.addTodo (/srv/todo-api/src/store/memory-store.ts:46:29)",
+        "    at /srv/todo-api/src/routes/users.ts:29:36",
+        "    at Layer.handleRequest (…/router/lib/layer.js:152:17)",
+        "    at next (…/router/lib/route.js:157:13)",
+        "{\"requestId\":\"90c192cf-…\",\"method\":\"POST\",\"path\":\"/users/u2/todos\",\"status\":500,…}"
+      ],
+      "marks": [
+        4,
+        5,
+        6,
+        9
+      ],
+      "start": 7
+    }
+  },
+  "check": {
+    "question": [
+      "同样的栈出现了 4 次。哪一处是第一条有效错误？",
+      "The same stack appears 4 times. Which one is the first real error?"
+    ],
+    "options": [
+      {
+        "label": [
+          "文件最后那一条，最新",
+          "The last one in the file, the newest"
+        ],
+        "outcome": "wrong:last"
+      },
+      {
+        "label": [
+          "第 1 行的 DeprecationWarning，最早",
+          "The DeprecationWarning on line 1, the earliest"
+        ],
+        "outcome": "wrong:warning"
+      },
+      {
+        "label": [
+          "第 10 行开始的那段栈，同样错误第一次出现的地方",
+          "The stack starting on line 10, where it first appears"
+        ],
+        "outcome": "correct"
+      }
+    ],
+    "rightNote": "第一次出现的位置才是起点",
+    "retryNote": "想一想：哪个是服务自己的错误，又是第一次出现？",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "同样的栈",
+        "出现在"
+      ],
+      "rows": [
+        [
+          "第 1 次",
+          "第 10–14 行"
+        ],
+        [
+          "第 2–4 次",
+          "第 17 行之后，各跟着一次 POST /users/u2/todos 500"
+        ]
+      ],
+      "focus": [
+        1
+      ],
+      "mono": false
+    }
+  },
+  "demo": {
+    "title": "让 AI 只检查你的推理",
+    "ask": "我在读一段服务日志。请不要告诉我答案，只帮我检查我的推理：我认为第一条有效错误是第 10 行，它属于第 15 行那次请求，因为栈是在响应结束之前打印的。请只指出我推理里哪一步没有依据。",
+    "marks": [
+      "不要告诉我答案，只帮我检查我的推理",
+      "只指出我推理里哪一步没有依据"
+    ],
+    "resultLabel": "结论只来自日志和代码",
+    "result": {
+      "kind": "note",
+      "file": "notes/day24-log-reading.md",
+      "lines": [
+        "# 结论",
+        "- 每次 POST /users/u2/todos 都在 addTodo 里对 undefined 调用 trim()：到达存储层的 title 是 undefined。",
+        "- 第 6 行 u1 的 POST 成功，问题限于这一类请求。",
+        "# 日志里看不出来的",
+        "- 为什么 title 是 undefined：日志里没有请求体（我们有意不记）。需要看路由代码，或者让调用方给出请求。"
+      ],
+      "marks": [
+        5
+      ]
+    },
+    "note": "日志里的行号和你项目里的对不上很正常：按函数名对照。"
+  },
+  "practice": {
+    "how": "从第 1 行读到第 36 行，给每一行归类。找第一条有效错误和它所属的请求，发 ① 让 AI 检查推理。按栈里的位置去代码里看，写结论、“看不出来的”和一条改进，提交。",
+    "checks": [
+      {
+        "id": "right-line",
+        "text": "标出的是第 10 行那段栈，不是最后一条，也不是启动提示"
+      },
+      {
+        "id": "pair",
+        "text": "栈和第 15 行那次请求配对，不是前一行"
+      },
+      {
+        "id": "unknown",
+        "text": "结论里有“日志里看不出来”的一项，没有编造原因"
+      },
+      {
+        "id": "client",
+        "text": "400 和 404 归为客户端错误，不是服务故障"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 写好推理后，发这段",
+        "text": "我在读一段服务日志。请不要告诉我答案，只帮我检查我的推理：我认为第一条有效错误是第 10 行，它属于第 15 行那次请求，因为栈是在响应结束之前打印的。请只指出我推理里哪一步没有依据。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "行号",
+        "类别",
+        "理由"
+      ],
+      "rows": [
+        [
+          "1–2",
+          "提示",
+          "Node 对被弃用模块的提醒，每次启动都可能出现"
+        ],
+        [
+          "3",
+          "普通",
+          "服务启动完成"
+        ],
+        [
+          "4–6、9",
+          "普通请求",
+          "200、200、201、200"
+        ],
+        [
+          "7、8",
+          "客户端错误",
+          "400 和 404：服务按设计拒绝了不合规的请求"
+        ],
+        [
+          "10–14",
+          "服务出错",
+          "TypeError，栈顶 memory-store.ts 第 46 行"
+        ],
+        [
+          "15",
+          "出错的请求",
+          "POST /users/u2/todos，500"
+        ],
+        [
+          "17 起",
+          "重复",
+          "同样的栈和同样的 500，又出现了 3 次"
+        ]
+      ],
+      "focus": [
+        5,
+        6
+      ],
+      "mono": false,
+      "caption": "notes/day24-log-reading.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "下次怎样更容易读",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day24-log-reading.md",
+      "lines": [
+        "# 我会给日志加什么",
+        "- 在错误处理中间件打印错误时，把 res.locals.requestId 一起写进同一行，每个栈都带编号，不用靠相邻的行去猜。"
+      ],
+      "marks": [
+        2
+      ]
+    },
+    "fixes": [
+      {
+        "head": "今天的困难",
+        "text": "栈里没有编号，只能靠紧跟的那行 JSON 判断"
+      },
+      {
+        "head": "这个办法会失效",
+        "text": "两个请求同时出错时，就配不准了"
+      }
+    ],
+    "save": "`git add notes/day24-log-reading.md`，再 `git commit -m \"Day 24: find the first real error in a log\"`。"
+  },
+  "wrap": {
+    "transfer": "出事故时日志有几千行。会先排除噪音、找到第一个真问题，是值班时最值钱的本事之一。"
+  }
+}

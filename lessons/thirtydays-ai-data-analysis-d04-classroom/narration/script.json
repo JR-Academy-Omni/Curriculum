@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-data-analysis-d04-classroom",
+  "course": "30 天入门数据分析",
+  "lesson": "Day 4 · 找缺失和重复",
+  "teacher": "xiaofei",
+  "durationMin": 20,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Owner 2026-12-05 chose 刘飞 2.0 for the 30 days classroom series"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 4,
+    "lessonId": "ads-missing-dupes",
+    "note": "讲课稿依据 30 天入门数据分析 Day 4 课文（jr-ai-learning ai-data-analysis-sprint）；练习数据、查询、检查项与参考成品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "六张表每张都查一遍，没问题的也写“0 条”，才能说“我查过了”",
+      "折扣码空白表示没用折扣码，不算缺失；先读数据说明再下判断",
+      "每个数量都存成一条 .sql 查询，别人能再算出来"
+    ],
+    "quiz": [
+      {
+        "id": "q1-state",
+        "slideId": "idea",
+        "question": "How many customers have no state?",
+        "questionZh": "有几位顾客没填所在的州？",
+        "options": [
+          {
+            "id": "a",
+            "label": "0",
+            "labelZh": "0 位"
+          },
+          {
+            "id": "b",
+            "label": "3",
+            "labelZh": "3 位"
+          },
+          {
+            "id": "c",
+            "label": "14",
+            "labelZh": "14 位"
+          },
+          {
+            "id": "d",
+            "label": "48",
+            "labelZh": "48 位"
+          }
+        ],
+        "answer": "b",
+        "explanation": "customers 里 state 为空的有 3 位。按州分析时要把“未填写”单独列一行。",
+        "explanationEn": "Three customers have an empty state. In a by-state analysis list them as not filled in."
+      },
+      {
+        "id": "q2-having",
+        "slideId": "dupes",
+        "question": "What does HAVING COUNT(*) > 1 do here?",
+        "questionZh": "这里的 HAVING COUNT(*) > 1 是做什么的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keeps rows with quantity above 1",
+            "labelZh": "只留数量大于 1 的行"
+          },
+          {
+            "id": "b",
+            "label": "Sorts the groups",
+            "labelZh": "给分组排序"
+          },
+          {
+            "id": "c",
+            "label": "Keeps only groups that appear more than once",
+            "labelZh": "分组后只留出现不止一次的组"
+          },
+          {
+            "id": "d",
+            "label": "Deletes duplicate rows",
+            "labelZh": "删掉重复的行"
+          }
+        ],
+        "answer": "c",
+        "explanation": "HAVING 是先分组数一数，再只留满足条件的组。这里留下出现不止一次的“订单加商品”组合。",
+        "explanationEn": "HAVING filters after grouping; here it keeps the order-and-product pairs that appear more than once."
+      },
+      {
+        "id": "q3-dupes",
+        "slideId": "dupes",
+        "question": "How many order-and-product pairs repeat in dashboard_sales?",
+        "questionZh": "dashboard_sales 里重复的“订单加商品”组合有几个？",
+        "options": [
+          {
+            "id": "a",
+            "label": "14",
+            "labelZh": "14 个"
+          },
+          {
+            "id": "b",
+            "label": "0",
+            "labelZh": "0 个"
+          },
+          {
+            "id": "c",
+            "label": "3",
+            "labelZh": "3 个"
+          },
+          {
+            "id": "d",
+            "label": "155",
+            "labelZh": "155 个"
+          }
+        ],
+        "answer": "a",
+        "explanation": "有 14 个组合重复，是重复导出。Day 13 对账时要先去重再算。",
+        "explanationEn": "14 pairs repeat because of a repeated export. Remove them before reconciling on Day 13."
+      },
+      {
+        "id": "q4-zero",
+        "slideId": "verify",
+        "question": "A table shows no problem. What goes on the checklist?",
+        "questionZh": "一张表没查出问题，清单上怎么写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Leave it off",
+            "labelZh": "不写"
+          },
+          {
+            "id": "b",
+            "label": "Write the data is fine",
+            "labelZh": "写“数据没问题”"
+          },
+          {
+            "id": "c",
+            "label": "Ask AI to check it",
+            "labelZh": "让 AI 去查"
+          },
+          {
+            "id": "d",
+            "label": "Write what you checked and 0 rows",
+            "labelZh": "写查了什么，数量 0 条"
+          }
+        ],
+        "answer": "d",
+        "explanation": "没问题也要写：查了什么、0 条。这样别人知道你真的查过。",
+        "explanationEn": "Still list it: what you checked and 0 rows, so others know you checked."
+      },
+      {
+        "id": "q5-save",
+        "slideId": "practice",
+        "question": "Why save every check as a .sql file?",
+        "questionZh": "为什么每条检查都要存成 .sql 文件？",
+        "options": [
+          {
+            "id": "a",
+            "label": "So someone (or you later) can recompute the number",
+            "labelZh": "别人（或几天后的你）能再算出这个数"
+          },
+          {
+            "id": "b",
+            "label": "To make the folder bigger",
+            "labelZh": "让文件夹看起来更满"
+          },
+          {
+            "id": "c",
+            "label": "Because AI needs it",
+            "labelZh": "因为 AI 需要"
+          },
+          {
+            "id": "d",
+            "label": "It makes the query faster",
+            "labelZh": "查询会更快"
+          }
+        ],
+        "answer": "a",
+        "explanation": "写了数量却没存查询，几天后谁也算不出这个数从哪来。文件名写清楚查什么。",
+        "explanationEn": "A number without its saved query cannot be recomputed later. Name the file after what it checks."
+      }
+    ],
+    "next": "Day 5 · 列 5 个能回答的问题"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "昨天体检记录里有个坑，3 位顾客没填州，我说今天查。今天就把六张表挨个查一遍。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成品",
+          "text": "你看右边，下课时你会有一份清单：每张表查了什么、几条有问题、怎么处理。今天只数，不改任何数据。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "没找到，不等于没有",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先列要查什么",
+          "text": "没找到问题，不等于没有问题。你看左边，先给每张表写下要查什么：哪列可能没填，哪列可能重复。"
+        },
+        {
+          "id": "idea-02",
+          "title": "第一条",
+          "text": "先查顾客表的州。条件写“没有值，或者是空文字”，右边这条查询，数出来是 3 位。"
+        },
+        {
+          "id": "idea-03",
+          "title": "空白不一定是缺",
+          "text": "还有个陷阱。订单表的折扣码，空白是“没用折扣码”，不算缺失。先读数据说明，再下判断。"
+        }
+      ]
+    },
+    {
+      "id": "dupes",
+      "title": "查重复",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "dupes-01",
+          "title": "重复",
+          "text": "再查看板导出表。同一张订单里的同一个商品，本来只该出现一次。"
+        },
+        {
+          "id": "dupes-02",
+          "title": "怎么数",
+          "text": "你看右边：先按订单编号和商品编号分组，再用 HAVING，只留出现不止一次的组。"
+        },
+        {
+          "id": "dupes-03",
+          "title": "结果",
+          "text": "数出来是 14 个组合。还记得多出来的 14 行吗？原因找到了，是重复导出。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。订单表里，折扣码这一格是空的，有 155 张。清单上怎么写？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-class",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。数据说明写了，空白就是没用折扣码。分析折扣时，把空白当成“没用码”这一组。"
+          },
+          "wrong:missing": {
+            "text": "差一点。要是当成缺失去补，那 155 位只是没用优惠的顾客，就被你硬塞了一张优惠券。再选一次。",
+            "tone": "humor"
+          },
+          "wrong:delete": {
+            "text": "删掉这 155 张订单，全年订单少了一大半，后面每个数字都不对了。再选一次。"
+          },
+          "other": {
+            "text": "再想想数据说明里那句话：折扣码空白表示什么？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是：写明空白表示没用折扣码，不算缺失，不用处理。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 查漏表，不让它代查",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "看我怎么用 AI。清单我自己做，只请它看有没有哪张表漏了。"
+        },
+        {
+          "id": "demo-02",
+          "title": "关键",
+          "text": "看黄色这句：不要替我写查询。漏了哪张，我自己写一条补上。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边是它的回复：财务月报没查。我自己补一条，数一数是不是正好 12 个月，结果是 12。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你",
+          "text": "轮到你了。照右边清单的样子，六张表各查一项，每条存成一个查询文件，请 AI 运行。"
+        },
+        {
+          "id": "practice-02",
+          "title": "对照四条",
+          "text": "做完把清单发给 AI 查漏表，再对照左边四条打勾。哪条没做到，点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。现在你可以理直气壮地说：六张表，我都查过了。"
+          },
+          "wrong:six": {
+            "text": "清单里要有六张表。缺哪张就补查，哪怕结果是 0 条，也要写上查了什么。"
+          },
+          "wrong:discount": {
+            "text": "折扣码空白不算缺失。先读数据说明：空白代表没用折扣码，清单上写“不用处理”。"
+          },
+          "wrong:saved": {
+            "text": "每条检查都存成 .sql 文件，文件名写清楚查什么。不然几天后，谁也算不出这个数从哪来。"
+          },
+          "wrong:advice": {
+            "text": "处理建议写你要做什么。比如：按州分析时，把未填写单独列一行；导出表对账前先去重。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是做好的清单，七条检查，你对照着看每个数量。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：七条检查，六张表",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "清单",
+          "text": "你看这份清单，六张表都在，每条有表名、字段、问题和数量。"
+        },
+        {
+          "id": "verify-02",
+          "title": "零条也写",
+          "text": "没问题的也写了，比如数量不大于 0 的，0 条。写 0，是告诉别人：我查过。"
+        },
+        {
+          "id": "verify-03",
+          "title": "两件要处理的",
+          "text": "真正要处理的就两件，黄色这两行：3 位顾客没填州，14 个组合重复导出。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：六张表都查，没问题写 0 条；空白先看说明；每个数都存成查询。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，拿你自己的一张 Excel 表，查查哪列有空格、哪列编号重复。明天，我们列五个能被数据回答的问题。"
+        }
+      ]
+    }
+  ]
+}

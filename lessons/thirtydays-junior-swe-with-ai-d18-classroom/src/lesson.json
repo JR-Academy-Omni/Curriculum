@@ -1,0 +1,337 @@
+{
+  "hero": "按评审意见修改",
+  "lead": "对每一条评审意见，要么改，要么写明为什么不改，并用测试证明改对了。",
+  "outcome": {
+    "strong": "swe30-patch 上针对评审的提交，加上 `notes/day18-review-response.md`：每条意见一行回应",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "评审意见",
+        "决定"
+      ],
+      "rows": [
+        [
+          "u1 可以改 u2 的待办",
+          "改：先红后绿"
+        ],
+        [
+          "done 的类型没检查",
+          "改：先红后绿"
+        ],
+        [
+          "去掉新路由里的 try/catch",
+          "不改：写明理由"
+        ]
+      ],
+      "focus": [
+        3
+      ],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "每条意见都要有回应",
+    "points": [
+      {
+        "head": "抄进回应表",
+        "text": "每条写一个决定：改，或不改"
+      },
+      {
+        "head": "拿不准",
+        "text": "问“不改的代价是什么，改的代价是什么”"
+      },
+      {
+        "head": "沉默等于没读",
+        "text": "悄悄忽略的意见，比不改更糟"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "#",
+        "评审意见",
+        "决定"
+      ],
+      "rows": [
+        [
+          "1",
+          "u1 可以改 u2 的待办",
+          "改"
+        ],
+        [
+          "2",
+          "done 的类型没检查",
+          "改"
+        ],
+        [
+          "3",
+          "todoId 用 Number() 放过 1e3",
+          "改"
+        ],
+        [
+          "4",
+          "没有测“待办不存在”",
+          "改"
+        ],
+        [
+          "5",
+          "去掉新路由里的 try/catch",
+          "不改"
+        ]
+      ],
+      "focus": [
+        5
+      ],
+      "mono": false,
+      "caption": "notes/day18-review-response.md"
+    },
+    "flip": true
+  },
+  "detail": {
+    "eyebrow": "讲解 · 改的那几条",
+    "title": "一条一条：先红，再绿",
+    "points": [
+      {
+        "head": "先写会失败的测试",
+        "text": "看它变红，再改代码让它变绿"
+      },
+      {
+        "head": "一条意见一小步",
+        "text": "每条改完就跑一次 npm test，不要攒在一起"
+      },
+      {
+        "head": "测试一开始就绿",
+        "text": "意见不成立，或测试没测到它"
+      }
+    ],
+    "visual": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "label": "意见 1：u1 可以改 u2 的待办",
+          "sub": "测试：PATCH /users/u1/todos/4 期望 404",
+          "tone": "sky"
+        },
+        {
+          "label": "运行：红",
+          "sub": "确认失败原因合理",
+          "tone": "coral"
+        },
+        {
+          "label": "改实现：查找时同时匹配 userId",
+          "sub": "只改这一处",
+          "tone": "sky"
+        },
+        {
+          "label": "运行：绿，再跑 npm test",
+          "sub": "failed 为 0",
+          "tone": "mint"
+        }
+      ]
+    }
+  },
+  "check": {
+    "question": [
+      "你决定“不改”某条意见。下面哪个理由站得住？",
+      "You decide not to act on a comment. Which reason holds up?"
+    ],
+    "options": [
+      {
+        "label": [
+          "我觉得没必要",
+          "I do not think it is needed"
+        ],
+        "outcome": "wrong:feeling"
+      },
+      {
+        "label": [
+          "改写法不改变任何响应，却会让这次提交变大、评审变难；记进以后整理",
+          "It changes no response but makes this commit bigger and harder to review; noted for a later tidy-up"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "AI 写的，应该没问题",
+          "The AI wrote it, so it is probably fine"
+        ],
+        "outcome": "wrong:trust-ai"
+      }
+    ],
+    "rightNote": "有代价、有收益，换成同事也能被说服",
+    "retryNote": "想一想：这个理由能说服同事吗？",
+    "visual": {
+      "kind": "note",
+      "file": "notes/day18-review-response.md",
+      "lines": [
+        "# 我决定不改的那一条，为什么",
+        "- 第 5 条。这次的目标是让新接口行为正确，改写写法不会改变任何响应，却会让这个提交的 diff 变大、评审变难。以后做一次专门的整理提交再处理。"
+      ],
+      "marks": []
+    }
+  },
+  "demo": {
+    "title": "让 AI 先只写失败的测试",
+    "ask": "我要修改这条评审意见指出的问题。请先只写一个会失败的测试，运行并把失败输出给我看；我确认失败原因合理之后，你再改实现。",
+    "marks": [
+      "先只写一个会失败的测试，运行并把失败输出给我看",
+      "我确认失败原因合理之后，你再改实现"
+    ],
+    "resultLabel": "每条意见，都看到一次红、一次绿",
+    "result": {
+      "kind": "table",
+      "head": [
+        "意见",
+        "测试",
+        "红",
+        "绿"
+      ],
+      "rows": [
+        [
+          "1",
+          "does not touch another user's todo",
+          "✓",
+          "✓"
+        ],
+        [
+          "2",
+          "returns 400 when done is not true or false",
+          "✓",
+          "✓"
+        ],
+        [
+          "3",
+          "returns 400 when the todo id is not a number",
+          "✓",
+          "✓"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    },
+    "note": "旧测试失败？说明你的改动改变了原有行为。"
+  },
+  "practice": {
+    "how": "把昨天每条意见抄进回应表，写决定。对要改的行为问题，一条一条发 ① 给 AI：先红，再改，再绿。不改的写两句理由。跑完整 npm test，补齐证据列，提交。",
+    "checks": [
+      {
+        "id": "all",
+        "text": "每条意见都有对应的修改，或写明了不改的理由"
+      },
+      {
+        "id": "red-green",
+        "text": "涉及行为的改动，都有一条先失败、后通过的测试"
+      },
+      {
+        "id": "evidence",
+        "text": "证据列没有空格，每个测试名都能在代码里搜到"
+      },
+      {
+        "id": "full",
+        "text": "完整的 npm test，failed 为 0"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 每改一条意见，发一次这段",
+        "text": "我要修改这条评审意见指出的问题。请先只写一个会失败的测试，运行并把失败输出给我看；我确认失败原因合理之后，你再改实现。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "#",
+        "评审意见",
+        "决定",
+        "做了什么，或为什么不改"
+      ],
+      "rows": [
+        [
+          "1",
+          "u1 可以改 u2 的待办",
+          "改",
+          "先写测试 PATCH /users/u1/todos/4 期望 404，红；查找时同时匹配 userId，绿"
+        ],
+        [
+          "2",
+          "done 的类型没检查",
+          "改",
+          "{\"done\":\"yes\"} 期望 400，红；加 typeof done !== \"boolean\"，绿"
+        ],
+        [
+          "3",
+          "todoId 用 Number() 放过 1e3",
+          "改",
+          "/users/u1/todos/1e3 期望 400，红；用 /^\\d+$/ 检查，绿"
+        ],
+        [
+          "4",
+          "没有测“待办不存在”",
+          "改",
+          "补测试 returns 404 when the todo does not exist"
+        ],
+        [
+          "5",
+          "去掉新路由里的 try/catch",
+          "不改",
+          "只把错误重新抛出去，格式一致；去掉没有行为上的好处，记进“以后整理”"
+        ]
+      ],
+      "focus": [
+        5
+      ],
+      "mono": false,
+      "caption": "notes/day18-review-response.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "证据列不留空格",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "#",
+        "证据"
+      ],
+      "rows": [
+        [
+          "1",
+          "测试 does not touch another user's todo"
+        ],
+        [
+          "2",
+          "测试 returns 400 when done is not true or false"
+        ],
+        [
+          "3",
+          "测试 returns 400 when the todo id is not a number"
+        ],
+        [
+          "4",
+          "测试 returns 404 when the todo does not exist"
+        ],
+        [
+          "5",
+          "（不改，理由见下方）"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    },
+    "fixes": [
+      {
+        "head": "写不出不改的理由",
+        "text": "那就改"
+      },
+      {
+        "head": "从最容易验证的开始",
+        "text": "发一次请求就能看到问题的那条"
+      }
+    ],
+    "save": "`git add src tests notes/day18-review-response.md`，再 `git commit -m \"Address review comments on the PATCH endpoint\"`。"
+  },
+  "wrap": {
+    "transfer": "评审不是照单全收。有理由地不改，和改对，同样是工程判断，也是和团队沟通的方式。"
+  }
+}

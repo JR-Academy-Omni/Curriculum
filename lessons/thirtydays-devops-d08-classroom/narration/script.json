@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d08-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 8 · 把运行物与构建输入分开",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 8,
+    "lessonId": "status-desk-runtime-package",
+    "note": "讲课稿依据 30 天入门 DevOps Day 8 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "构建输入是四个声明字段，运行物只有服务声明 JSON",
+      "摘要和门禁回执单独记录，不装进运行物",
+      "凭证留在运行环境，个人日志和私密配置不进包"
+    ],
+    "quiz": [
+      {
+        "id": "q1-inputs",
+        "slideId": "idea",
+        "question": "Which fields are the build inputs?",
+        "questionZh": "构建输入是哪几个字段？",
+        "options": [
+          {
+            "id": "a",
+            "label": "password, token, address",
+            "labelZh": "密码、令牌、地址"
+          },
+          {
+            "id": "b",
+            "label": "requests, 5xx, p95",
+            "labelZh": "请求数、5xx、p95"
+          },
+          {
+            "id": "c",
+            "label": "Only version",
+            "labelZh": "只有 version"
+          },
+          {
+            "id": "d",
+            "label": "service, version, feed, behavior",
+            "labelZh": "service、version、feed、behavior"
+          }
+        ],
+        "answer": "d",
+        "explanation": "将四个声明字段作为输入，按固定字段顺序输出 JSON。",
+        "explanationEn": "The four declaration fields are the input, written out as JSON in a fixed field order."
+      },
+      {
+        "id": "q2-runtime",
+        "slideId": "rows",
+        "question": "What is in the runtime package?",
+        "questionZh": "运行包里有什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The gate log and handover notes",
+            "labelZh": "门禁日志和交接手册"
+          },
+          {
+            "id": "b",
+            "label": "Only the service declaration JSON",
+            "labelZh": "只有服务声明 JSON"
+          },
+          {
+            "id": "c",
+            "label": "Personal logs",
+            "labelZh": "个人日志"
+          },
+          {
+            "id": "d",
+            "label": "Production credentials",
+            "labelZh": "生产凭证"
+          }
+        ],
+        "answer": "b",
+        "explanation": "运行物只有服务声明 JSON，内置路由器读取 version、feed、behavior。",
+        "explanationEn": "The runtime artifact is only the service declaration JSON; the built-in router reads version, feed, and behavior."
+      },
+      {
+        "id": "q3-evidence",
+        "slideId": "rows",
+        "question": "Where do the digest and gate receipts go?",
+        "questionZh": "摘要和门禁回执放在哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Inside the runtime JSON",
+            "labelZh": "写进运行用的 JSON"
+          },
+          {
+            "id": "b",
+            "label": "Nowhere; they are not needed",
+            "labelZh": "不需要保存"
+          },
+          {
+            "id": "c",
+            "label": "In a separate record, read back against v1.2.0",
+            "labelZh": "单独记录，并读回 v1.2.0 的结果"
+          },
+          {
+            "id": "d",
+            "label": "In the personal log",
+            "labelZh": "写进个人日志"
+          }
+        ],
+        "answer": "c",
+        "explanation": "单独记录摘要和门禁回执，读回 v1.2.0 的两个 200。",
+        "explanationEn": "Record the digest and gate receipt separately and read back the two 200s from v1.2.0."
+      },
+      {
+        "id": "q4-newdigest",
+        "slideId": "verify",
+        "question": "You replaced the artifact. What about the digest?",
+        "questionZh": "换了制品，摘要怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Recompute it from the current build bytes and verify",
+            "labelZh": "从当前构建内容重新计算并读回验证"
+          },
+          {
+            "id": "b",
+            "label": "Reuse the old digest",
+            "labelZh": "沿用旧摘要"
+          },
+          {
+            "id": "c",
+            "label": "Delete the digest field",
+            "labelZh": "删掉摘要字段"
+          },
+          {
+            "id": "d",
+            "label": "Copy the stable digest",
+            "labelZh": "抄稳定版的摘要"
+          }
+        ],
+        "answer": "a",
+        "explanation": "更换制品后复用旧摘要是常见错误；从当前构建字节重新计算摘要并读回验证。",
+        "explanationEn": "Reusing an old digest is a common mistake. Recompute it from the current build bytes and verify."
+      },
+      {
+        "id": "q5-python",
+        "slideId": "verify",
+        "question": "What is the standalone Python attachment for?",
+        "questionZh": "独立的 Python 附件是做什么用的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is the only runtime dependency",
+            "labelZh": "它是唯一的运行依赖"
+          },
+          {
+            "id": "b",
+            "label": "It stores credentials",
+            "labelZh": "用来存凭证"
+          },
+          {
+            "id": "c",
+            "label": "Checking the interface contract, not deploying the browser router",
+            "labelZh": "核对接口约定，不是浏览器路由器的部署依赖"
+          },
+          {
+            "id": "d",
+            "label": "It replaces the gate",
+            "labelZh": "用来代替门禁"
+          }
+        ],
+        "answer": "c",
+        "explanation": "这个包交给课堂内置运行器；独立 Python 附件用于核对接口约定，不是部署依赖。",
+        "explanationEn": "The package goes to the built-in classroom runner; the Python attachment checks the contract and is not a deployment dependency."
+      }
+    ],
+    "next": "Day 9 · 跑候选版冒烟检查"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你给制品固定了身份：版本号加文件指纹。今天看看这份制品旁边，还堆着哪些东西。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份发布目录设计：运行的、验证的、私密的，各放各的地方。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "三堆东西，分开放",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "三组",
+          "text": "你看这三张卡。手里的材料分三组：构建输入、运行物、验收和交接记录。"
+        },
+        {
+          "id": "idea-02",
+          "title": "构建输入",
+          "text": "构建输入是四个声明字段：服务名、版本、状态来源、行为。按固定的顺序，输出那段文字。"
+        },
+        {
+          "id": "idea-03",
+          "title": "运行物",
+          "text": "运行物只有那一份服务声明。内置路由器只读其中的版本、状态来源和行为。"
+        },
+        {
+          "id": "idea-04",
+          "title": "不进包的",
+          "text": "看下面这一句：交接手册放交接目录，凭证留在运行环境，个人日志哪儿都不进。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "发布目录四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "构建输入",
+          "text": "你看今天的四格。构建输入：四个声明字段，按固定顺序输出成一段文字。"
+        },
+        {
+          "id": "rows-02",
+          "title": "运行物",
+          "text": "运行物：只有一点二点零那份服务声明，九十七个字节。"
+        },
+        {
+          "id": "rows-03",
+          "title": "验收与交接",
+          "text": "验收与交接：文件指纹和门禁回执单独记，读回一点二点零的两个两百。"
+        },
+        {
+          "id": "rows-04",
+          "title": "运行边界",
+          "text": "运行边界：手册留在交接目录；凭证和个人日志，都不进包。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。个人日志和凭证，应该放在哪儿？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。手册放交接目录，凭证留在运行环境，个人日志不进包。运行包里只留跑服务要用的东西。"
+          },
+          "wrong:pack": {
+            "text": "方便排查听着有道理，可凭证跟着包到处走，谁拿到包谁就拿到了钥匙。再选一次。"
+          },
+          "wrong:json": {
+            "text": "服务声明里只放服务名、版本、状态来源和行为四个字段。日志和凭证都不属于它。再选一次。"
+          },
+          "other": {
+            "text": "再看右边这张图：哪几样标着不进包？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是都不进运行包。手册留在交接目录，凭证留在运行环境，个人日志删掉。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对运行边界",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对运行边界这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：手册留在交接目录，凭证和个人日志都不进包。"
+        },
+        {
+          "id": "demo-04",
+          "title": "凭证不写死",
+          "text": "再补一句：凭证留在运行环境，记录里只保存一个安全的来源名。把个人凭证写进包，等于把家门钥匙挂在快递盒上。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开今天的材料，把它们分成构建输入、运行依赖、验收记录三组。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "在运行组里标出入口和需要外部提供的配置，再删掉个人日志和私密配置。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。接手的人一看目录，就知道哪个跑服务、哪个讲验证。"
+          },
+          "wrong:point": {
+            "text": "在交接清单里标一句：哪个文件运行服务，哪个文件说明怎么验证。"
+          },
+          "wrong:nocreds": {
+            "text": "把凭证从运行包里拿出来，留在运行环境；构建缓存和开发工具也不进运行依赖。"
+          },
+          "wrong:groups": {
+            "text": "先分三组：构建输入、运行依赖、验收记录。每样东西只放一组。"
+          },
+          "wrong:digest": {
+            "text": "摘要从这次构建出来的内容重新算，再读回一点二点零的两个两百。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的发布目录四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，把验收日志装进运行物。制品和证据，走两条路分别维护。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，写死个人凭证。凭证留在运行环境，只保存安全的来源名。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，换了制品还用旧的指纹。从当前构建出来的内容重新算，再读回核对。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：这个包交给课堂里内置的运行器。另外那个独立附件只用来核对接口约定，不是部署依赖。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：运行物只放服务声明，验收证据另外存，凭证和个人日志不进包。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，假设构建要用编译器，画出编译和运行两个阶段之间，唯一要交付的东西。明天，我们给候选版跑一次冒烟检查。"
+        }
+      ]
+    }
+  ]
+}

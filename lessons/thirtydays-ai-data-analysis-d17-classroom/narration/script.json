@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-data-analysis-d17-classroom",
+  "course": "30 天入门数据分析",
+  "lesson": "Day 17 · 月度退款率",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Owner 2026-12-05 chose 刘飞 2.0 for the 30 days classroom series"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 17,
+    "lessonId": "ads-refund-month",
+    "note": "讲课稿依据 30 天入门数据分析 Day 17 课文（jr-ai-learning ai-data-analysis-sprint）；练习数据、查询、检查项与参考成品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "退款率 = refunded ÷（completed + refunded），WHERE 里只留这两种状态",
+      "核对：12 个月的订单数加起来，等于已完成加已退款的订单总数 184",
+      "一句话观察写出最高的月份和它的订单数，并提醒每月只有十几张订单"
+    ],
+    "quiz": [
+      {
+        "id": "q1-denom",
+        "slideId": "idea",
+        "question": "Which statuses go in the WHERE clause?",
+        "questionZh": "WHERE 里留哪两种状态？",
+        "options": [
+          {
+            "id": "a",
+            "label": "completed and cancelled",
+            "labelZh": "completed 和 cancelled"
+          },
+          {
+            "id": "b",
+            "label": "refunded only",
+            "labelZh": "只有 refunded"
+          },
+          {
+            "id": "c",
+            "label": "completed and refunded",
+            "labelZh": "completed 和 refunded"
+          },
+          {
+            "id": "d",
+            "label": "all three",
+            "labelZh": "三种都要"
+          }
+        ],
+        "answer": "c",
+        "explanation": "分母是已完成加已退款，取消的订单没发货，谈不上退款。",
+        "explanationEn": "The denominator is completed plus refunded; cancelled orders never shipped."
+      },
+      {
+        "id": "q2-num",
+        "slideId": "blanks",
+        "question": "What goes in the numerator blank?",
+        "questionZh": "分子那个空填什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The refunded count, SUM(CASE WHEN status = 'refunded' THEN 1 ELSE 0 END)",
+            "labelZh": "退款订单数那一列：SUM(CASE WHEN status = 'refunded' …)"
+          },
+          {
+            "id": "b",
+            "label": "COUNT(*)",
+            "labelZh": "COUNT(*)"
+          },
+          {
+            "id": "c",
+            "label": "The month",
+            "labelZh": "月份"
+          },
+          {
+            "id": "d",
+            "label": "100",
+            "labelZh": "100"
+          }
+        ],
+        "answer": "a",
+        "explanation": "分子是退款订单数，和 refunded 那一列写法一样。",
+        "explanationEn": "The numerator is the refunded count, written the same way as the refunded column."
+      },
+      {
+        "id": "q3-total",
+        "slideId": "demo",
+        "question": "What should the 12 monthly order counts add up to?",
+        "questionZh": "12 个月的订单数加起来应该是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "168",
+            "labelZh": "168"
+          },
+          {
+            "id": "b",
+            "label": "190",
+            "labelZh": "190"
+          },
+          {
+            "id": "c",
+            "label": "16",
+            "labelZh": "16"
+          },
+          {
+            "id": "d",
+            "label": "184",
+            "labelZh": "184"
+          }
+        ],
+        "answer": "d",
+        "explanation": "已完成 168 加已退款 16，等于 184。不等就是 WHERE 里状态写错了。",
+        "explanationEn": "168 completed plus 16 refunded is 184; any other total means the WHERE is wrong."
+      },
+      {
+        "id": "q4-high",
+        "slideId": "verify",
+        "question": "Which month has the highest refund rate?",
+        "questionZh": "哪个月退款率最高？",
+        "options": [
+          {
+            "id": "a",
+            "label": "2026-06, 17.6%",
+            "labelZh": "2026 年 6 月，17.6%"
+          },
+          {
+            "id": "b",
+            "label": "2026-04, 21.4% (3 of 14 orders)",
+            "labelZh": "2026 年 4 月，21.4%（14 张订单里 3 张）"
+          },
+          {
+            "id": "c",
+            "label": "2025-09, 15.4%",
+            "labelZh": "2025 年 9 月，15.4%"
+          },
+          {
+            "id": "d",
+            "label": "2025-11, 0%",
+            "labelZh": "2025 年 11 月，0%"
+          }
+        ],
+        "answer": "b",
+        "explanation": "2026-04 最高，21.4%，但只是 14 张订单里的 3 张。",
+        "explanationEn": "2026-04 is highest at 21.4%, but that is 3 out of 14 orders."
+      },
+      {
+        "id": "q5-cancel",
+        "slideId": "blanks",
+        "question": "If the denominator also counts cancelled orders, the refund rate…",
+        "questionZh": "如果分母也算上 cancelled，退款率会…",
+        "options": [
+          {
+            "id": "a",
+            "label": "gets smaller or stays the same",
+            "labelZh": "变小或不变"
+          },
+          {
+            "id": "b",
+            "label": "gets bigger",
+            "labelZh": "变大"
+          },
+          {
+            "id": "c",
+            "label": "doubles",
+            "labelZh": "翻倍"
+          },
+          {
+            "id": "d",
+            "label": "becomes 100%",
+            "labelZh": "变成 100%"
+          }
+        ],
+        "answer": "a",
+        "explanation": "分母变大，比例就变小，所以要改回来。",
+        "explanationEn": "A bigger denominator gives a smaller rate, so change it back."
+      }
+    ],
+    "next": "Day 18 · 退款原因假设清单"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "昨天看的是赚多少。今天看店铺最敏感的一个数：退款率。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成品",
+          "text": "你看右边，下课时你会有一条查询，每个月的订单数、退款数、退款率，再加一句话观察。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "分母决定了数字",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "敏感",
+          "text": "退款率最敏感。分母怎么选，决定了它是百分之八，还是百分之十。"
+        },
+        {
+          "id": "idea-02",
+          "title": "口径",
+          "text": "你看左边，照 Day 11 的口径：退款订单数，除以已完成加已退款，不算取消。"
+        },
+        {
+          "id": "idea-03",
+          "title": "写下来",
+          "text": "先把口径写在注释里。特别写清楚，分母不含取消。"
+        }
+      ]
+    },
+    {
+      "id": "blanks",
+      "title": "补三个空",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "blanks-01",
+          "title": "分子",
+          "text": "你看右边。分子那个空，写退款订单数那一列。"
+        },
+        {
+          "id": "blanks-02",
+          "title": "WHERE",
+          "text": "WHERE 里的两个空，写已完成和已退款。"
+        },
+        {
+          "id": "blanks-03",
+          "title": "试一试",
+          "text": "再故意把分母改成含取消的全部订单，看看退款率变成多少。看完记得改回来，别让它将错就错地进了周报。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。分母要是含了取消的订单，退款率会怎样？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-class",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。分母变大，比例变小或不变。退款率被低估了。"
+          },
+          "wrong:higher": {
+            "text": "分子没变，分母变大，比例不会变大。再选一次。"
+          },
+          "wrong:same": {
+            "text": "有取消订单的那几个月，分母会变大，比例就会变。再选一次。"
+          },
+          "other": {
+            "text": "再想想：分母多了几张取消的订单，比例往哪边走？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是变小或不变。分母只用已完成加已退款。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：运行，再加一加",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "写要求",
+          "text": "看我做。补好空，请 AI 运行，再把订单数加一加。"
+        },
+        {
+          "id": "demo-02",
+          "title": "关键",
+          "text": "看黄色这句：把订单数那一列加一加。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它给了什么",
+          "text": "右边是十二个月的结果。订单数加起来 184，等于已完成 168 加已退款 16。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你",
+          "text": "轮到你了。写口径、补空，把右边这段发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "对照四条",
+          "text": "核对合计，试一次错的分母，再写一句观察。对照左边四条，哪条没做到就点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "task",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都过了。下次看到一个吓人的退款率，你会先问：几张订单？"
+          },
+          "wrong:cancelled": {
+            "text": "WHERE 里只留已完成和已退款。分母含了取消，退款率会偏小。"
+          },
+          "wrong:total": {
+            "text": "十二个月的订单数加起来应该是 184。不等，就是 WHERE 里的状态写错了。"
+          },
+          "wrong:note": {
+            "text": "口径页写明：分母是当月已完成加已退款。每个月分母不一样，要说清楚。"
+          },
+          "wrong:small": {
+            "text": "看到一个月退款率高，先看订单数。2026 年 4 月是 14 张里 3 张，几张订单的差别就会让比例明显跳动。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在用不了 AI 也没关系。右边是十二个月的结果和一句观察，你对照着看。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：最高的月份，要看订单数",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "最高",
+          "text": "你看黄色这行，2026 年 4 月退款率最高，21.4%。"
+        },
+        {
+          "id": "verify-02",
+          "title": "订单数",
+          "text": "可它只是 14 张订单里的 3 张。每个月只有 11 到 23 张订单。"
+        },
+        {
+          "id": "verify-03",
+          "title": "一句话",
+          "text": "所以观察要写清楚：多一张少一张，比例就会明显变化。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：退款率分母不含取消；合计核对等于 184；观察写上订单数。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，按获客渠道算退款率，看看哪个渠道最高。明天，我们写退款原因的假设清单。"
+        }
+      ]
+    }
+  ]
+}

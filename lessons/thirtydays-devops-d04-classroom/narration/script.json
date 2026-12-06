@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d04-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 4 · 记录发布前基线",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 4,
+    "lessonId": "status-desk-baseline",
+    "note": "讲课稿依据 30 天入门 DevOps Day 4 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "基线先记两版身份和比例：v1.0.0 是 100%，v1.1.0 是 0%",
+      "没采样写无数据，不写 0% 错误率",
+      "以后在同一路径、同一新窗口里比较，各用本版本的请求数做分母"
+    ],
+    "quiz": [
+      {
+        "id": "q1-rate",
+        "slideId": "idea",
+        "question": "How is a release's 5xx rate calculated?",
+        "questionZh": "一个版本的 5xx 比例怎么算？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Errors divided by all requests to both releases",
+            "labelZh": "失败数除以两个版本的全部请求"
+          },
+          {
+            "id": "b",
+            "label": "Its error count divided by the requests that release received",
+            "labelZh": "本版本的失败请求数除以本版本收到的请求数"
+          },
+          {
+            "id": "c",
+            "label": "The number of errors alone",
+            "labelZh": "只看失败的次数"
+          },
+          {
+            "id": "d",
+            "label": "Average response time divided by 100",
+            "labelZh": "平均响应时间除以 100"
+          }
+        ],
+        "answer": "b",
+        "explanation": "5xx 比例用失败请求数除以本版本收到的请求数。",
+        "explanationEn": "The 5xx rate is the error count divided by the requests for that release."
+      },
+      {
+        "id": "q2-p95",
+        "slideId": "idea",
+        "question": "What does p95 show?",
+        "questionZh": "p95 看的是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The response time around the 95% position when sorted, the slower requests",
+            "labelZh": "按响应时间排序后约 95% 位置的值，看较慢的请求"
+          },
+          {
+            "id": "b",
+            "label": "The average response time",
+            "labelZh": "平均响应时间"
+          },
+          {
+            "id": "c",
+            "label": "The fastest request",
+            "labelZh": "最快的那次请求"
+          },
+          {
+            "id": "d",
+            "label": "95% of requests succeeded",
+            "labelZh": "95% 的请求成功了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "p95 是把响应时间从快到慢排列后取到约 95% 的位置，用来看较慢的请求。",
+        "explanationEn": "Sort response times and look around the 95% position to see how slow the longer requests were."
+      },
+      {
+        "id": "q3-stable",
+        "slideId": "rows",
+        "question": "Why record v1.0.0 at 100% in the baseline?",
+        "questionZh": "基线里为什么要记下 v1.0.0 的 100%？",
+        "options": [
+          {
+            "id": "a",
+            "label": "So it can be deleted later",
+            "labelZh": "以后好删除它"
+          },
+          {
+            "id": "b",
+            "label": "Because the gate changes it",
+            "labelZh": "因为门禁会改它"
+          },
+          {
+            "id": "c",
+            "label": "It is the route to keep as the rollback target",
+            "labelZh": "这条原路由要留作回退目标"
+          },
+          {
+            "id": "d",
+            "label": "It does not matter",
+            "labelZh": "无所谓，可以不记"
+          }
+        ],
+        "answer": "c",
+        "explanation": "v1.0.0 接收 100%，保留原路由作为回退目标。",
+        "explanationEn": "v1.0.0 handles 100%; preserve that route as the rollback target."
+      },
+      {
+        "id": "q4-gate",
+        "slideId": "rows",
+        "question": "Does running the gate change the candidate's 0% weight?",
+        "questionZh": "运行门禁会改变候选版的 0% 吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, it becomes 10%",
+            "labelZh": "会，变成 10%"
+          },
+          {
+            "id": "b",
+            "label": "Yes, it becomes 100%",
+            "labelZh": "会，变成 100%"
+          },
+          {
+            "id": "c",
+            "label": "Yes, it becomes 50%",
+            "labelZh": "会，变成 50%"
+          },
+          {
+            "id": "d",
+            "label": "No, the weight stays 0%",
+            "labelZh": "不会，比例仍是 0%"
+          }
+        ],
+        "answer": "d",
+        "explanation": "v1.1.0 接收 0%，任何门禁都不改变此权重。",
+        "explanationEn": "v1.1.0 receives 0%; running the gate does not change that weight."
+      },
+      {
+        "id": "q5-env",
+        "slideId": "verify",
+        "question": "You compare v1.1.0 in one environment with v1.0.0 in another. What is wrong?",
+        "questionZh": "拿一个环境的 v1.1.0 和另一个环境的 v1.0.0 比，问题在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It compares environments, not releases; fix the path and window",
+            "labelZh": "比的是环境不是版本，要固定路径和窗口"
+          },
+          {
+            "id": "b",
+            "label": "Nothing, any comparison works",
+            "labelZh": "没问题，怎么比都行"
+          },
+          {
+            "id": "c",
+            "label": "You should compare only the candidate",
+            "labelZh": "应该只看候选版"
+          },
+          {
+            "id": "d",
+            "label": "You should fill 0% first",
+            "labelZh": "应该先填 0%"
+          }
+        ],
+        "answer": "a",
+        "explanation": "将环境切换当成版本比较是常见错误；固定路径与窗口，记录流量权重。",
+        "explanationEn": "Comparing different environments is a common mistake. Keep the endpoint and window constant and record weights."
+      }
+    ],
+    "next": "Day 5 · 给发布设定边界"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天你知道了，探针都是两百，业务也可能是五零三。那发布之后变好还是变坏，跟什么比？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "跟发布前的样子比。你看右边，下课时你会有一份基线：两个版本、两个比例，还有一张还没采样的观测表。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "发布前，先拍一张底",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先重新开始",
+          "text": "你看，控制台先点重新开始。发布记录第一条写着：稳定版一点零点零接百分之百的流量，候选版是零。"
+        },
+        {
+          "id": "idea-02",
+          "title": "三个观测值",
+          "text": "下面这张表，是以后要比的三样：请求数、五百开头的错误比例、九十五分位的延迟。"
+        },
+        {
+          "id": "idea-03",
+          "title": "两个算法",
+          "text": "错误比例，是失败请求数除以本版本收到的请求数。九十五分位，是把响应时间从快到慢排好，看大约百分之九十五那个位置，专门看慢的那批。"
+        },
+        {
+          "id": "idea-04",
+          "title": "还没采样",
+          "text": "现在三格都是横线，还没采样。没采样就是无数据，不是零。没考试就给自己填满分，这个分数谁也不信。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "基线四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "稳定版",
+          "text": "你看今天的四格。稳定版一点零点零，百分之百，把这条原路由留着，它就是以后的回退目标。"
+        },
+        {
+          "id": "rows-02",
+          "title": "候选版",
+          "text": "候选版一点一点零，零。跑门禁也不会改这个比例。"
+        },
+        {
+          "id": "rows-03",
+          "title": "观测字段",
+          "text": "观测字段三项都没采样，连分母都没有，所以不能写成零错误率。"
+        },
+        {
+          "id": "rows-04",
+          "title": "对照条件",
+          "text": "对照条件：在同一个新窗口里看两个版本的状态查询，各用本版本的请求数来算比例。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。观测表还没采样，五百开头的错误比例这一格，该填什么？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。没采样就没有分母，写无数据。采样完成，才算比例。"
+          },
+          "wrong:zero": {
+            "text": "零是一个测出来的数。现在一次都没测，写零就是替系统报了喜。再选一次。"
+          },
+          "wrong:threshold": {
+            "text": "百分之五是以后放量用的门槛，不是观测结果。门槛不能拿来填数据。再选一次。"
+          },
+          "other": {
+            "text": "再看右边这张表：三格都是横线，说明什么？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是无数据。没采样不填零，采样完成以后，用本版本的请求数做分母再算。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对观测字段",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对观测字段这一格。我只把这条资料发过去，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：三项都没采样，分母不存在，不能记成零错误率。"
+        },
+        {
+          "id": "demo-04",
+          "title": "采样后再填",
+          "text": "再补一句：先留无数据，采样完成以后，才填比例。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，点重新开始，抄下两个版本的身份和比例。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "再把当前窗口标成未观测，写好对照条件。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。有了这份基线，发布后的每个变化都有地方对照。"
+          },
+          "wrong:nodata": {
+            "text": "观测表三格都改成无数据。等采样完成，再填比例。"
+          },
+          "wrong:denominators": {
+            "text": "以后算比例，候选用候选的请求数，稳定用稳定的请求数，各算各的。"
+          },
+          "wrong:both": {
+            "text": "把稳定版一点零点零和它现在的百分之百路由也记下来，回退的时候才知道回哪儿。"
+          },
+          "wrong:same": {
+            "text": "对照条件写清楚：同一个路径、同一个新窗口。换了环境再比，比的就不是版本了。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的基线四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，没观察就填零。留无数据，采样完成再填比例。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，把换了环境当成换了版本来比较。固定路径和窗口，再把流量比例记下来。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，只记候选版。稳定版和它现在的路由也要记，回退时才找得回来。"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：这份无数据的基线原样保留，到第十一天的新窗口，另外加一条。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先记两个版本和比例，没采样写无数据，以后比的时候各用各的分母。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，想想凌晨只有三次请求的服务，样本不够你会怎么办。明天，我们给这次发布划好边界。"
+        }
+      ]
+    }
+  ]
+}

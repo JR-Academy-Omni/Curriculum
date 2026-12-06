@@ -1,0 +1,288 @@
+{
+  "hero": "扩展健康检查",
+  "lead": "把“进程还活着”和“可以接请求了”分开，给服务加上存活和就绪两个检查，并写好测试。",
+  "outcome": {
+    "strong": "GET /health/live 和 GET /health/ready 及其测试，原来的 GET /health 不变",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "路径",
+        "正常时",
+        "未就绪时"
+      ],
+      "rows": [
+        [
+          "/health/live",
+          "200 ok",
+          "—"
+        ],
+        [
+          "/health/ready",
+          "200 ready",
+          "503 starting"
+        ]
+      ],
+      "focus": [
+        2
+      ],
+      "mono": false
+    }
+  },
+  "idea": {
+    "eyebrow": "讲解",
+    "title": "两个不同的问题",
+    "points": [
+      {
+        "head": "存活",
+        "text": "进程还活着吗？没了就根本没有响应"
+      },
+      {
+        "head": "就绪",
+        "text": "现在可以接请求了吗？没准备好就 503"
+      },
+      {
+        "head": "“就绪”在这个项目里",
+        "text": "服务器已经开始监听端口"
+      }
+    ],
+    "visual": {
+      "kind": "table",
+      "head": [
+        "路径",
+        "回答的问题",
+        "正常时",
+        "异常时"
+      ],
+      "rows": [
+        [
+          "/health",
+          "沿用的旧检查：服务在不在",
+          "200，{\"status\":\"ok\"}",
+          "（没有异常响应）"
+        ],
+        [
+          "/health/live",
+          "进程还活着吗",
+          "200，{\"status\":\"ok\"}",
+          "进程没了就根本没有响应"
+        ],
+        [
+          "/health/ready",
+          "现在可以接请求了吗",
+          "200，{\"status\":\"ready\"}",
+          "503，{\"status\":\"starting\"}"
+        ]
+      ],
+      "focus": [
+        3
+      ],
+      "mono": false,
+      "caption": "notes/day21-health.md"
+    },
+    "flip": true
+  },
+  "detail": {
+    "eyebrow": "讲解 · 先写测试",
+    "title": "测试里传一个返回 false 的函数",
+    "points": [
+      {
+        "head": "createApp 加第二个参数",
+        "text": "{ isReady }：一个返回 true 或 false 的函数"
+      },
+      {
+        "head": "不用真的让服务出问题",
+        "text": "传 isReady: () => false 就能测 503"
+      },
+      {
+        "head": "先看它失败",
+        "text": "createApp 不接受第二个参数，或 /health/ready 是 404"
+      }
+    ],
+    "visual": {
+      "kind": "code",
+      "file": "tests/health-ready.test.ts",
+      "lines": [
+        "it(\"ready answers 503 while starting\", async () => {",
+        "  const res = await request(createApp(testStore(), { isReady: () => false })).get(\"/health/ready\");",
+        "  expect(res.status).toBe(503);",
+        "  expect(res.body).toEqual({ status: \"starting\" });",
+        "});"
+      ],
+      "marks": [
+        2,
+        3
+      ],
+      "start": 1
+    }
+  },
+  "check": {
+    "question": [
+      "“就绪”检查永远返回 200 ok，有什么问题？",
+      "What is wrong with a readiness check that always returns 200 ok?"
+    ],
+    "options": [
+      {
+        "label": [
+          "没问题，越稳定越好",
+          "Nothing, stable is good"
+        ],
+        "outcome": "wrong:stable"
+      },
+      {
+        "label": [
+          "它回答不了“现在能不能接请求”，平台会在没准备好时就把流量给它",
+          "It cannot say whether requests can be served, so traffic arrives before it is ready"
+        ],
+        "outcome": "correct"
+      },
+      {
+        "label": [
+          "会让 /health 变慢",
+          "It makes /health slower"
+        ],
+        "outcome": "wrong:slow"
+      }
+    ],
+    "rightNote": "就绪要依赖一个真实的状态，并测“未就绪”",
+    "retryNote": "想一想：部署平台拿这个检查来决定什么？",
+    "visual": {
+      "kind": "table",
+      "head": [
+        "部署平台靠它决定",
+        "依据"
+      ],
+      "rows": [
+        [
+          "要不要重启它",
+          "存活检查"
+        ],
+        [
+          "要不要把流量给它",
+          "就绪检查"
+        ]
+      ],
+      "focus": [],
+      "mono": false
+    }
+  },
+  "demo": {
+    "title": "先只写测试，不改实现",
+    "ask": "我想给 createApp 加一个可选的第二个参数 { isReady }，并在 health 路由里增加 /health/live 和 /health/ready。请先只写 tests/health-ready.test.ts，覆盖三种情况，不要改实现。",
+    "marks": [
+      "请先只写 tests/health-ready.test.ts，覆盖三种情况",
+      "不要改实现"
+    ],
+    "resultLabel": "再实现：health.ts 里的 /ready",
+    "result": {
+      "kind": "code",
+      "file": "src/routes/health.ts",
+      "lines": [
+        "router.get(\"/ready\", (_req, res) => {",
+        "  if (isReady()) {",
+        "    res.json({ status: \"ready\" });",
+        "    return;",
+        "  }",
+        "  res.status(503).json({ status: \"starting\" });",
+        "});"
+      ],
+      "marks": [
+        2,
+        6
+      ],
+      "start": 1
+    },
+    "note": "原来的 /health 不改；health.test.ts 不动也要通过。"
+  },
+  "practice": {
+    "how": "先在笔记里填三个路径各回答什么问题，定义“就绪”。发 ① 让 AI 先写测试并看它失败；再实现 health.ts、app.ts、server.ts。启动服务，curl -i 三个路径，把结果写进笔记，提交。",
+    "checks": [
+      {
+        "id": "both",
+        "text": "测试覆盖就绪和未就绪两种情况（200 和 503）"
+      },
+      {
+        "id": "old",
+        "text": "原来的 /health 测试不改动，仍然通过"
+      },
+      {
+        "id": "listen",
+        "text": "server.ts 先检查监听错误，监听成功后才设为就绪"
+      },
+      {
+        "id": "seen",
+        "text": "笔记里的响应是 curl -i 亲眼看到的"
+      }
+    ],
+    "copies": [
+      {
+        "label": "① 写好笔记后，发这段",
+        "text": "我想给 createApp 加一个可选的第二个参数 { isReady }，并在 health 路由里增加 /health/live 和 /health/ready。请先只写 tests/health-ready.test.ts，覆盖三种情况，不要改实现。"
+      }
+    ],
+    "answer": {
+      "kind": "table",
+      "head": [
+        "路径",
+        "回答的问题",
+        "正常时",
+        "异常时"
+      ],
+      "rows": [
+        [
+          "/health",
+          "沿用的旧检查：服务在不在",
+          "200，{\"status\":\"ok\"}",
+          "（没有异常响应）"
+        ],
+        [
+          "/health/live",
+          "进程还活着吗",
+          "200，{\"status\":\"ok\"}",
+          "进程没了就根本没有响应"
+        ],
+        [
+          "/health/ready",
+          "现在可以接请求了吗",
+          "200，{\"status\":\"ready\"}",
+          "503，{\"status\":\"starting\"}"
+        ]
+      ],
+      "focus": [
+        3
+      ],
+      "mono": false,
+      "caption": "notes/day21-health.md"
+    }
+  },
+  "verify": {
+    "eyebrow": "讲解 · 核对",
+    "title": "监听失败时，不能设为就绪",
+    "visual": {
+      "kind": "terminal",
+      "title": "终端",
+      "lines": [
+        "$ curl -i http://localhost:3000/health/ready",
+        "HTTP/1.1 200 OK",
+        "{\"status\":\"ready\"}"
+      ],
+      "marks": [
+        2,
+        3
+      ]
+    },
+    "fixes": [
+      {
+        "head": "listen 的回调",
+        "text": "Express 5 会把监听错误传给它：先检查，打印原因，以退出码 1 结束"
+      },
+      {
+        "head": "/health/ready 是 404",
+        "text": "路由没挂上：看看是不是写成了 router.get(\"/\" ...)"
+      }
+    ],
+    "save": "`git add src tests notes/day21-health.md`，再 `git commit -m \"Day 21: liveness and readiness checks\"`。"
+  },
+  "wrap": {
+    "transfer": "部署平台靠这两个检查决定“要不要重启它”和“要不要把流量给它”。分不清，就会在服务还没准备好时收到请求。"
+  }
+}

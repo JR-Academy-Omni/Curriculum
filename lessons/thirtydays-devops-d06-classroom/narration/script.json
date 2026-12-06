@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-devops-d06-classroom",
+  "course": "30 天入门 DevOps",
+  "lesson": "Day 6 · 验证启动配置",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "Same voice as 30 天入门 AI (刘飞 2.0); not recorded yet"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 6,
+    "lessonId": "status-desk-runtime-config",
+    "note": "讲课稿依据 30 天入门 DevOps Day 6 课文（jr-ai-learning devops / devops-course）；练习资料、步骤、检查项、常见错误与完整作品沿用原课文。"
+  },
+  "summary": {
+    "takeaways": [
+      "缺少 STATUS_FEED，门禁拒绝候选，只记键名，不记私密值",
+      "门禁拒绝时流量没动：v1.0.0 仍是 100%，不需要回滚",
+      "修好配置后重跑门禁，读新回执，再切 10%"
+    ],
+    "quiz": [
+      {
+        "id": "q1-diff",
+        "slideId": "idea",
+        "question": "What is the only difference between the two configurations?",
+        "questionZh": "两份配置唯一的差别是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The release version",
+            "labelZh": "版本号"
+          },
+          {
+            "id": "b",
+            "label": "Whether STATUS_FEED is present",
+            "labelZh": "STATUS_FEED 是否存在"
+          },
+          {
+            "id": "c",
+            "label": "The traffic weight",
+            "labelZh": "流量比例"
+          },
+          {
+            "id": "d",
+            "label": "The visitor's path",
+            "labelZh": "访问者的路径"
+          }
+        ],
+        "answer": "b",
+        "explanation": "失败版缺少 STATUS_FEED；正常版绑定 current 状态来源，唯一差异就在这一项。",
+        "explanationEn": "The failing config lacks STATUS_FEED; the healthy one binds the current feed. That is the only difference."
+      },
+      {
+        "id": "q2-record",
+        "slideId": "rows",
+        "question": "What should the rejection record contain?",
+        "questionZh": "门禁拒绝的记录里该写什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The production password",
+            "labelZh": "生产密码"
+          },
+          {
+            "id": "b",
+            "label": "A rollback request",
+            "labelZh": "一次回滚申请"
+          },
+          {
+            "id": "c",
+            "label": "Nothing; a rejection needs no record",
+            "labelZh": "什么都不写"
+          },
+          {
+            "id": "d",
+            "label": "That STATUS_FEED is missing, without any credentials",
+            "labelZh": "缺少 STATUS_FEED，不写任何凭证"
+          }
+        ],
+        "answer": "d",
+        "explanation": "门禁拒绝，原因写缺少 STATUS_FEED，无需记录凭证。",
+        "explanationEn": "The gate rejects the candidate. Record the missing STATUS_FEED; no credentials are needed."
+      },
+      {
+        "id": "q3-weights",
+        "slideId": "rows",
+        "question": "After the rejected gate, what are the weights?",
+        "questionZh": "门禁拒绝以后，比例是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "v1.0.0 100%, v1.1.0 0%",
+            "labelZh": "v1.0.0 100%，v1.1.0 0%"
+          },
+          {
+            "id": "b",
+            "label": "v1.0.0 90%, v1.1.0 10%",
+            "labelZh": "v1.0.0 90%，v1.1.0 10%"
+          },
+          {
+            "id": "c",
+            "label": "v1.0.0 50%, v1.1.0 50%",
+            "labelZh": "各 50%"
+          },
+          {
+            "id": "d",
+            "label": "v1.0.0 0%, v1.1.0 100%",
+            "labelZh": "v1.0.0 0%，v1.1.0 100%"
+          }
+        ],
+        "answer": "a",
+        "explanation": "没有流量变更，稳定版仍为 100%。",
+        "explanationEn": "No traffic changed; stable is still at 100%."
+      },
+      {
+        "id": "q4-retry",
+        "slideId": "verify",
+        "question": "You fixed the configuration. What comes next?",
+        "questionZh": "配置修好了，下一步做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Route 10% right away",
+            "labelZh": "立刻切 10%"
+          },
+          {
+            "id": "b",
+            "label": "Roll back first",
+            "labelZh": "先回滚"
+          },
+          {
+            "id": "c",
+            "label": "Rerun the gate and read the new receipt before routing",
+            "labelZh": "重跑门禁，读新回执后再切流"
+          },
+          {
+            "id": "d",
+            "label": "Reuse the old rejection receipt",
+            "labelZh": "沿用旧的拒绝回执"
+          }
+        ],
+        "answer": "c",
+        "explanation": "修完配置直接切流是常见错误；重跑门禁，读取新回执后再切流。",
+        "explanationEn": "Routing right after the fix is a common mistake. Rerun the gate and read the new receipt first."
+      },
+      {
+        "id": "q5-secret",
+        "slideId": "verify",
+        "question": "How do you fill the missing item in this course?",
+        "questionZh": "课程里怎样补上缺的那一项？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Paste a production credential",
+            "labelZh": "贴一个生产凭证"
+          },
+          {
+            "id": "b",
+            "label": "Use the course status feed and record only the key name",
+            "labelZh": "只填课程状态来源，记录键名即可"
+          },
+          {
+            "id": "c",
+            "label": "Leave it empty and route anyway",
+            "labelZh": "留空，照样切流"
+          },
+          {
+            "id": "d",
+            "label": "Copy a teammate's password",
+            "labelZh": "借用同事的密码"
+          }
+        ],
+        "answer": "b",
+        "explanation": "尝试用生产凭证填缺项是常见错误；只填课程状态来源，记录键名即可。",
+        "explanationEn": "Using production credentials is a common mistake. Fill in the course feed and record only the key name."
+      }
+    ],
+    "next": "Day 7 · 固定发布身份"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。昨天的发布卡写好了何时停、怎么撤。今天往前再挪一步：还没切流，先把配置查一遍。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，下课时你会有一份配置门禁记录：缺了哪一项，候选被拒，稳定版还接着百分之百。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "两份配置，只差一项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "两份配置",
+          "text": "你看左边两份配置。缺配置的那份是空的，正常的那份写着状态来源，值是 current。"
+        },
+        {
+          "id": "idea-02",
+          "title": "门禁拒绝",
+          "text": "把发布条件切到缺少必填配置，再跑门禁。门禁拒绝了候选，原因是缺少状态来源这一项。"
+        },
+        {
+          "id": "idea-03",
+          "title": "流量没动",
+          "text": "看右边两张版本卡：稳定版还是百分之百，候选版还是零。门禁拒绝，流量一点没动。"
+        },
+        {
+          "id": "idea-04",
+          "title": "只记键名",
+          "text": "记录的时候，只写缺的是哪个键名，不写任何私密的值。"
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "配置门禁四格",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rows-01",
+          "title": "配置差异",
+          "text": "你看今天的四格。配置差异：失败的那版缺少状态来源；正常的那版绑定了 current。"
+        },
+        {
+          "id": "rows-02",
+          "title": "门禁结果",
+          "text": "门禁结果：拒绝，原因写缺少状态来源，不需要记任何凭证。"
+        },
+        {
+          "id": "rows-03",
+          "title": "权重读回",
+          "text": "权重读回：没有流量变更，稳定版仍是百分之百。"
+        },
+        {
+          "id": "rows-04",
+          "title": "纠正和重试",
+          "text": "纠正和重试：重新开始，选正常候选，新门禁把两个业务探测都验过了，才允许切到百分之十。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。门禁因为缺少状态来源，把候选拒了。现在要不要回滚？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "check-q",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。门禁没有切过流，稳定版一直是百分之百。修好配置，从门禁重新来就行。"
+          },
+          "wrong:rollback": {
+            "text": "回滚是把流量切回去。可这次一点流量都没切走，先读比例再说。再选一次。"
+          },
+          "wrong:secret": {
+            "text": "别往里填生产凭证。课程里只需要填课程的状态来源，记下缺的键名就够了。再选一次。"
+          },
+          "other": {
+            "text": "再看右边两张版本卡：流量动过吗？再选一次。"
+          },
+          "revealed": {
+            "text": "答案是不用回滚。先读比例，稳定版还是百分之百；修正配置，再跑一次门禁。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：请 AI 核对门禁结果",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "只发一格",
+          "text": "看我请 AI 核对门禁结果这一格。我只发这一条资料，请它先指出要核对的一项。"
+        },
+        {
+          "id": "demo-02",
+          "title": "一项一项来",
+          "text": "看黄色这句：先指出要核对的一项。"
+        },
+        {
+          "id": "demo-03",
+          "title": "它的回复",
+          "text": "右边是它的回复：门禁拒绝，原因写缺少状态来源，无需记录凭证。"
+        },
+        {
+          "id": "demo-04",
+          "title": "修完再跑门禁",
+          "text": "再补一句：修好配置以后，重跑一次门禁，读了新回执再切流。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "动手",
+          "text": "轮到你了。在 CareerOS 打开发布控制台，把发布条件切到缺少必填配置，展开清单，记下缺的键名。"
+        },
+        {
+          "id": "practice-02",
+          "title": "发给 AI",
+          "text": "运行门禁，确认切不进百分之十；再重新开始、选正常候选，比一比两次的结果。拿不准的一格，把右边这段发到中间对话框里的 AI。"
+        },
+        {
+          "id": "practice-03",
+          "title": "打勾",
+          "text": "写完对照左边四条打勾，没做到的点“没做到”。"
+        }
+      ],
+      "practice": {
+        "id": "worksheet",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。缺一项配置，候选就进不了门，用户那边一点感觉都没有。"
+          },
+          "wrong:reason": {
+            "text": "错误记录要点名：缺的是状态来源这一项，再写修复方向，补上它，重跑门禁。"
+          },
+          "wrong:weights": {
+            "text": "门禁失败前后各读一次比例，两次都写稳定版百分之百。"
+          },
+          "wrong:nosecret": {
+            "text": "记录里只留键名。私密的值和凭证，一个字都不要写。"
+          },
+          "wrong:retry": {
+            "text": "修好以后从门禁重新来：重新开始，选正常候选，看两个业务探测都过了，才允许切到百分之十。"
+          },
+          "other": {
+            "text": "没关系，对着左边四条一条一条看。哪条拿不准，就点那条的“没做到”，我们一条一条改。"
+          },
+          "revealed": {
+            "text": "现在没法动手也没关系。右边是做好的配置门禁四格，你对照着看每一格怎么写。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个常见错误",
+      "phase": "检查",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "第一个错",
+          "text": "看这三个常见的错。第一个，想拿生产凭证把缺的那一项填上。只填课程的状态来源，记下键名就够了。"
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个错",
+          "text": "第二个，配置修好就直接切流。要重跑门禁，读了新回执，再切。"
+        },
+        {
+          "id": "verify-03",
+          "title": "第三个错",
+          "text": "第三个，门禁一拒绝就发起回滚。先读比例，没切过流就没东西可回。还没出门就喊着要回家，这个家其实一直没离开过。",
+          "tone": "humor"
+        },
+        {
+          "id": "verify-04",
+          "title": "交接说明",
+          "text": "最后看交接说明：两份配置用同一套门禁比较，唯一的差别，就是状态来源这一项在不在。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：缺配置就拒绝，只记键名不记私密值，拒绝时流量不变，不用回滚。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。想再练一次，把必填项换成只读的索引地址，分别写出缺失和地址不可达时的提示。明天，我们给发布固定身份。"
+        }
+      ]
+    }
+  ]
+}
