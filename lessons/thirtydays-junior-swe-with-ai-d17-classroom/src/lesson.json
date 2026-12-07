@@ -183,13 +183,22 @@
     ],
     "resultLabel": "亲手验证一条",
     "result": {
-      "kind": "terminal",
-      "title": "u1 去改 u2 的第 4 条待办：应得 404",
+      "kind": "code",
+      "file": "tests/todos.test.ts",
       "lines": [
-        "$ curl -i -X PATCH http://localhost:3000/users/u1/todos/4 \\",
-        "    -H \"Content-Type: application/json\" -d '{\"done\":true}'"
+        "it(\"does not touch another user's todo\", async () => {",
+        "  const app = testApp();",
+        "  const res = await request(app).patch(\"/users/u1/todos/4\").send({ done: true });",
+        "  expect(res.status).toBe(404);",
+        "  const u2 = await request(app).get(\"/users/u2/todos\");",
+        "  expect(u2.body[0].done).toBe(false);",
+        "});"
       ],
-      "marks": []
+      "marks": [
+        3,
+        4,
+        6
+      ]
     },
     "note": "证伪的意见要删掉：评审里不留没有依据的意见。"
   },
@@ -222,7 +231,6 @@
     "answer": {
       "kind": "table",
       "head": [
-        "#",
         "文件:行",
         "问题",
         "怎样验证",
@@ -230,38 +238,33 @@
       ],
       "rows": [
         [
-          "1",
           "memory-store.ts（按 id 查找待办）",
           "只用 todoId 查，u1 可以改 u2 的待办",
-          "PATCH /users/u1/todos/4 应得 404，u2 那条 done 不变",
+          "PATCH /users/u1/todos/4 应得 404，那条不变",
           "边界"
         ],
         [
-          "2",
           "users.ts（检查 done）",
           "Boolean(done)：字符串 \"false\" 当成 true",
           "{\"done\":\"false\"} 应得 400",
           "行为"
         ],
         [
-          "3",
           "users.ts（解析 todoId）",
           "Number + isNaN：1.5、1e3 都能通过",
           "PATCH /users/u1/todos/1e3 应得 400",
           "边界"
         ],
         [
-          "4",
           "tests（新测试）",
           "只测了成功，没测“不存在”",
           "删掉 404 分支，测试仍全过",
           "测试"
         ],
         [
-          "5",
           "users.ts（新路由的 catch）",
           "自己 try/catch 返回 500，绕过错误处理中间件",
-          "不存在时应是 { error: \"NOT_FOUND\", message }",
+          "不存在时应得 404 和 NOT_FOUND",
           "一致"
         ]
       ],
