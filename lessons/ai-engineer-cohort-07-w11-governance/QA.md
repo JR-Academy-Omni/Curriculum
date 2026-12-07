@@ -2,7 +2,7 @@
 
 ## 状态
 
-Draft / Local / 未部署
+已部署（2026-12-07）
 
 ## 检查记录（2026-12-07）
 
@@ -15,7 +15,7 @@ Draft / Local / 未部署
 - 逐字稿 PDF：`jr/w11-governance-reference/W11-逐字稿.pdf`，20 页 A4，由同目录 `.md` 经 Chrome headless 打印生成。
 - 控制台：无报错。
 - 未执行：三档视口 `qa:deck` 全量截图、外网阻断与字体、打印视图逐页、reduced-motion。
-- 线上回读：未部署。
+- 线上回读（2026-12-07）：课件与 PRD / RUNSHEET / WORKSHEET / SOURCE_MAP 均 200；响应头和页面均为 noindex, nofollow；第 12 页画板正常显示，控制台无报错。
 
 ## 运行时偏离模板
 
