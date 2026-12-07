@@ -250,34 +250,6 @@ const spec: Spec = {
         "kind": "table",
         "size": "s",
         "mono": true,
-        "caption": "q2 订单状态",
-        "head": [
-          "status",
-          "orders",
-          "share_pct"
-        ],
-        "rows": [
-          [
-            "completed",
-            "168",
-            "88.4"
-          ],
-          [
-            "refunded",
-            "16",
-            "8.4"
-          ],
-          [
-            "cancelled",
-            "6",
-            "3.2"
-          ]
-        ]
-      },
-      {
-        "kind": "table",
-        "size": "s",
-        "mono": true,
         "caption": "q3 每月订单数和下单顾客数（节选）",
         "head": [
           "month",
@@ -313,6 +285,15 @@ const spec: Spec = {
         ],
         "hl": [
           2
+        ]
+      },
+      {
+        "kind": "doc",
+        "label": "三句话",
+        "lines": [
+          "q1：看板导出表 351 行，比订单明细 337 行多 14 行，后面要查原因",
+          "q2：190 张订单里 88.4% 是 completed，不能把所有订单的金额直接加起来",
+          "q3：12 月订单最多（24 张），1 月最少（12 张）"
         ]
       }
     ]

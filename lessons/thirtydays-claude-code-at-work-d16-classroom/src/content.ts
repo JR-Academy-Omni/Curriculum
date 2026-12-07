@@ -146,8 +146,8 @@ export const content: Content = {
     ],
     "done": [
       [
-        "tools",
-        "Read, Glob, Grep"
+        "开头",
+        "说明写用户说“帮我检查一下”时使用；tools: Read, Glob, Grep"
       ],
       [
         "你是谁",

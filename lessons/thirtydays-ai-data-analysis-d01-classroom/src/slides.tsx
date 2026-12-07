@@ -347,12 +347,12 @@ const spec: Spec = {
           ],
           [
             "finance_monthly",
-            "财务月报里的一个月",
+            "财务单独记的月报，一行是一个月",
             "month"
           ],
           [
             "dashboard_sales",
-            "看板导出表的一行",
+            "订单和明细拍平后的导出，一行是订单里的一个商品",
             "order_id + product_id"
           ]
         ]

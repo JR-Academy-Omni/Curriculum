@@ -12,7 +12,7 @@ const spec: Spec = {
         "kind": "table",
         "size": "s",
         "mono": true,
-        "caption": "11_monthly_kpi.sql 的结果",
+        "caption": "11_monthly_kpi.sql 的结果（前 6 个月）",
         "head": [
           "month",
           "orders",
@@ -174,7 +174,7 @@ const spec: Spec = {
         "kind": "table",
         "size": "s",
         "mono": true,
-        "caption": "11_monthly_kpi.sql 的结果",
+        "caption": "11_monthly_kpi.sql 的结果（前 7 个月）",
         "head": [
           "month",
           "orders",

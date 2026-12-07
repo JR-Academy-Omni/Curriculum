@@ -72,10 +72,11 @@ const spec: Spec = {
           "kind": "doc",
           "label": "README：怎么重跑",
           "lines": [
-            "1. 需要 Python 3。把 data 文件夹里的六个 CSV 和 run_sql.py 放在一起。",
+            "1. 需要 Python 3；六个 CSV 和 run_sql.py 都在 data 里。",
             "2. 在 data 文件夹里运行：python3 run_sql.py ../library/11_monthly_kpi.sql",
-            "3. 对照下表检查数字；一致就说明重跑成功。",
-            "4. 用浏览器打开 dashboard.html，看三张图。"
+            "3. 同样运行 12、13 号查询文件。",
+            "4. 对照下表检查数字；一致就说明重跑成功。",
+            "5. 用浏览器打开 dashboard.html，看三张图。"
           ],
           "hl": [
             1
@@ -126,6 +127,11 @@ const spec: Spec = {
     ],
     "options": [
       [
+        "在 data 文件夹里运行：python3 run_sql.py ../library/11_monthly_kpi.sql",
+        "In the data folder, run: python3 run_sql.py ../library/11_monthly_kpi.sql",
+        "correct"
+      ],
+      [
         "运行查询",
         "Run the queries",
         "wrong:vague"
@@ -134,11 +140,6 @@ const spec: Spec = {
         "有问题来问我",
         "Ask me if stuck",
         "wrong:ask"
-      ],
-      [
-        "在 data 文件夹里运行：python3 run_sql.py ../library/11_monthly_kpi.sql",
-        "In the data folder, run: python3 run_sql.py ../library/11_monthly_kpi.sql",
-        "correct"
       ]
     ],
     "rightNote": "在哪、运行什么，写清楚",
@@ -168,10 +169,11 @@ const spec: Spec = {
         "kind": "doc",
         "label": "README：怎么重跑",
         "lines": [
-          "1. 需要 Python 3。把 data 文件夹里的六个 CSV 和 run_sql.py 放在一起。",
+          "1. 需要 Python 3；六个 CSV 和 run_sql.py 都在 data 里。",
           "2. 在 data 文件夹里运行：python3 run_sql.py ../library/11_monthly_kpi.sql",
-          "3. 对照下表检查数字；一致就说明重跑成功。",
-          "4. 用浏览器打开 dashboard.html，看三张图。"
+          "3. 同样运行 12、13 号查询文件。",
+          "4. 对照下表检查数字；一致就说明重跑成功。",
+          "5. 用浏览器打开 dashboard.html，看三张图。"
         ],
         "hl": [
           0
@@ -211,10 +213,11 @@ const spec: Spec = {
         "kind": "doc",
         "label": "README：怎么重跑",
         "lines": [
-          "1. 需要 Python 3。把 data 文件夹里的六个 CSV 和 run_sql.py 放在一起。",
+          "1. 需要 Python 3；六个 CSV 和 run_sql.py 都在 data 里。",
           "2. 在 data 文件夹里运行：python3 run_sql.py ../library/11_monthly_kpi.sql",
-          "3. 对照下表检查数字；一致就说明重跑成功。",
-          "4. 用浏览器打开 dashboard.html，看三张图。"
+          "3. 同样运行 12、13 号查询文件。",
+          "4. 对照下表检查数字；一致就说明重跑成功。",
+          "5. 用浏览器打开 dashboard.html，看三张图。"
         ],
         "hl": [
           1

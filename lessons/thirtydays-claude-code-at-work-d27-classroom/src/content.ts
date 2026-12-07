@@ -68,8 +68,8 @@ export const content: Content = {
   "check": {
     "id": "check-recompute",
     "q": [
-      "它说“导出平均 1.8”，你自己算出来不一样。以谁为准？",
-      "It says export averages 1.8, but your own calculation differs. Whose number wins?"
+      "它说“导出平均 2.2”，你自己算出来是 1.8。以谁为准？",
+      "It says export averages 2.2, but your own calculation gives 1.8. Whose number wins?"
     ],
     "options": [
       [
@@ -145,15 +145,15 @@ export const content: Content = {
     "done": [
       [
         "导出",
-        "2+1+2+1+3=9，9÷5=1.8，对得上"
+        "5 条，2+1+2+1+3=9，9÷5=1.8，对得上"
       ],
       [
         "提醒",
-        "3+2+3+2=10，10÷4=2.5，对得上"
+        "4 条，3+2+3+2=10，10÷4=2.5，对得上"
       ],
       [
-        "总条数",
-        "5+5+4+4=18，和原表 18 行一致"
+        "编号与总数",
+        "F01 到 F18 各出现一次；5+5+4+4=18，和原表一致"
       ],
       [
         "用了的规则",

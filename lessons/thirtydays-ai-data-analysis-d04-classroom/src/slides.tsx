@@ -51,8 +51,7 @@ const spec: Spec = {
           ]
         ],
         "warn": [
-          0,
-          6
+          0
         ]
       }
     ]
@@ -290,6 +289,15 @@ const spec: Spec = {
         "warn": [
           0,
           6
+        ]
+      },
+      {
+        "kind": "doc",
+        "label": "处理建议",
+        "lines": [
+          "customers.state：按州分析时，把“未填写”单独列一行",
+          "dashboard_sales：14 个组合重复导出，Day 13 对账前先去重",
+          "其余五条：0 条或正常，不用处理，清单上照样写查了什么"
         ]
       }
     ]

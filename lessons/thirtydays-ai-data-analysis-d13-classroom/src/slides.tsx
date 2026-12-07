@@ -165,7 +165,7 @@ const spec: Spec = {
         "kind": "table",
         "size": "s",
         "mono": true,
-        "caption": "和财务月报逐月比较",
+        "caption": "和财务月报逐月比较（后 6 个月）",
         "head": [
           "month",
           "finance",

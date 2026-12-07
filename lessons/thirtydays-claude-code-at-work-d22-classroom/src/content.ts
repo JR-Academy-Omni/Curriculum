@@ -154,7 +154,7 @@ export const content: Content = {
       ],
       [
         "怎么确认",
-        "让 Claude 列出能用的连接，应看到 team-calendar；再读一条本周的会核对"
+        "列出连接应看到 team-calendar，再读一条本周的会核对；连不上就改用导出的文字"
       ],
       [
         "令牌",

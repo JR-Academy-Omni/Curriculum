@@ -169,16 +169,25 @@ const spec: Spec = {
               "$792.00"
             ]
           ],
-          "hl": [],
-          "dim": [],
+          "hl": [
+            10
+          ],
+          "dim": [
+            1,
+            4
+          ],
           "at": 1
         }
       ],
       "right": [
         {
-          "kind": "sql",
-          "size": "s",
-          "code": "-- 先只留 completed，就能把差拆成两部分\n状态多算 = 所有行相加 − 只留 completed 的行相加\n重复多算 = 只留 completed 的行相加 − 去重后再只留 completed 相加\n总差     = 状态多算 + 重复多算"
+          "kind": "doc",
+          "label": "先只留 completed，就能把差拆成两部分",
+          "lines": [
+            "状态多算 = 所有行相加 − 只留 completed 的行相加",
+            "重复多算 = 只留 completed 的行相加 − 去重后只留 completed 相加",
+            "总差 = 状态多算 + 重复多算"
+          ]
         },
         {
           "kind": "note",

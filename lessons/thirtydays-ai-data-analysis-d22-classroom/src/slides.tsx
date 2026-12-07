@@ -54,7 +54,7 @@ const spec: Spec = {
           "head": [
             "channel",
             "customers",
-            "repeat",
+            "repeat_customers",
             "repeat_rate_pct"
           ],
           "rows": [
@@ -242,6 +242,7 @@ const spec: Spec = {
         "kind": "doc",
         "lines": [
           "各渠道复购率在 57.1% 到 100% 之间，但每个渠道只有 6 到 11 位顾客",
+          "说明：顾客少于 10 位的渠道标“样本小”",
           "数据来源：已完成订单；查询：12_repeat_rate.sql"
         ]
       },
@@ -308,7 +309,9 @@ const spec: Spec = {
       {
         "kind": "doc",
         "lines": [
-          "各渠道复购率在 57.1% 到 100% 之间，但每个渠道只有 6 到 11 位顾客"
+          "各渠道复购率在 57.1% 到 100% 之间，但每个渠道只有 6 到 11 位顾客",
+          "说明：顾客少于 10 位的渠道标“样本小”",
+          "数据来源：已完成订单；查询：12_repeat_rate.sql"
         ]
       },
       {

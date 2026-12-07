@@ -82,7 +82,7 @@ const DAY: Day = {
       {
         "field": "运行边界",
         "ev": "notes.md · credentials · personal.log",
-        "result": "手册留在交接目录；凭证和个人日志均不进入包。",
+        "result": "手册留在交接目录；凭证和个人日志均不进入包，构建缓存和开发工具也不进运行依赖。",
         "at": 3
       }
     ]

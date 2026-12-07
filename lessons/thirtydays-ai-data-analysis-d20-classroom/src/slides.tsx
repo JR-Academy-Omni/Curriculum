@@ -201,7 +201,7 @@ const spec: Spec = {
           ]
         ],
         "hl": [
-          5
+          3
         ]
       }
     ]

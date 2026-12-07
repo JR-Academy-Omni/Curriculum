@@ -59,33 +59,33 @@
       {
         "id": "q2-select",
         "slideId": "denominator",
-        "question": "SELECT has a column that is not in GROUP BY or inside SUM/COUNT. What happens?",
-        "questionZh": "SELECT 里多写了一列，既不在 GROUP BY 里，也不在 SUM、COUNT 里，会怎样？",
+        "question": "SELECT has a column that is not in GROUP BY or inside SUM/COUNT. What should you do?",
+        "questionZh": "SELECT 里多写了一列，既不在 GROUP BY 里，也不在 SUM、COUNT 里，该怎么处理？",
         "options": [
           {
             "id": "a",
-            "label": "It runs fine",
-            "labelZh": "照常运行"
+            "label": "Leave it; the query still runs, so it is fine",
+            "labelZh": "不用管，能运行就没问题"
           },
           {
             "id": "b",
-            "label": "The share becomes 100%",
-            "labelZh": "占比变成 100%"
+            "label": "Move it into WHERE",
+            "labelZh": "把它挪到 WHERE 里"
           },
           {
             "id": "c",
-            "label": "It gives an error; add it to GROUP BY, remove it, or put it inside SUM or COUNT",
-            "labelZh": "运行报错；加进 GROUP BY、去掉，或放进 SUM、COUNT"
+            "label": "Put it in GROUP BY, or drop it if you do not need it",
+            "labelZh": "写进 GROUP BY；用不上就去掉"
           },
           {
             "id": "d",
-            "label": "It sorts the result",
-            "labelZh": "结果被排序"
+            "label": "Move it into ORDER BY",
+            "labelZh": "把它挪到 ORDER BY 里"
           }
         ],
         "answer": "c",
-        "explanation": "SELECT 里的每一列，要么在 GROUP BY 里，要么放在汇总里，不然会报错。",
-        "explanationEn": "Every column in SELECT must be in GROUP BY or inside an aggregate, otherwise the query errors."
+        "explanation": "SQLite 不报错，会随便取其中一行的值，结果不可靠。没有放进 SUM、COUNT 的每一列都要写进 GROUP BY；用不上就去掉。",
+        "explanationEn": "SQLite does not stop you; it takes the value from an arbitrary row, so the result cannot be trusted. Every column that is not inside SUM or COUNT must be in GROUP BY; drop it if you do not need it."
       },
       {
         "id": "q3-biggest",
@@ -325,7 +325,7 @@
             "text": "漂亮，四条都过了。分组加占比，以后老板问“每个什么各多少”，你都能答。"
           },
           "wrong:sum": {
-            "text": "五个占比加起来不到一百左右，多半是分母错了。分母要是全部品类的净销售额，用一段小查询单独算。"
+            "text": "五个占比加起来不在一百左右，多半是分母错了。分母要是全部品类的净销售额，用一段小查询单独算。"
           },
           "wrong:order": {
             "text": "排序写净销售额，后面加 DESC，大的在上面。第一行应该是 Bedding。"

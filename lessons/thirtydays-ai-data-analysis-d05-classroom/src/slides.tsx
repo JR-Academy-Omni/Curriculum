@@ -236,6 +236,10 @@ const spec: Spec = {
         "warn": [
           4
         ]
+      },
+      {
+        "kind": "note",
+        "text": "AI 说折扣问题缺数据：不改。discount_code 在 orders 里有，加一句“没有活动成本和对照组”"
       }
     ]
   },

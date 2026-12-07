@@ -54,7 +54,7 @@ const DAY: Day = {
             "cells": [
               "v1.0.0",
               "180",
-              "0",
+              "—",
               "72 ms"
             ],
             "mark": "ok"

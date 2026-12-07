@@ -76,7 +76,7 @@ const DAY: Day = {
       {
         "field": "证据",
         "ev": "candidate 8/20 5xx · stable 0/180",
-        "result": "本窗候选 40% 超过 5%，稳定版 0%。",
+        "result": "本窗候选 40% 超过 5%，稳定版 0%。高延迟告警按同样结构写：p95 320 ms > 200 ms，5xx 为 0%。",
         "at": 1
       },
       {
