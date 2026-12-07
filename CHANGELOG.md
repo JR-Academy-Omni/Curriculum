@@ -1,3 +1,7 @@
+## 2026-12-07
+
+- 新增 AI Engineer W11 AI Governance, Evals & Risk Management 40页理论课课件（90分钟，Zoom 线上，Local / 未部署；按讲师要求由53页压缩，页面不放讲师指令、不用备注，讲法与完整答案放讲师本地 PDF 逐字稿）：全课是一道系统设计面试题，开场 5 道改了条件的 W10 面试题，先讲目的、六个词和 ADLC 六道关卡，学员用前几周的控制卡搭第一版方案，再由七张虚构事故单（#8–#14）压测立项、谁负责、数据与供应商、A2A、发布门槛、运行与退出六部分，收尾对比方案并做 60 秒模拟面试；主画板（状态存 localStorage，可存开题版本对比）与四个小画板用 pointer 事件实现拖拽和“先点卡再点栏”，讲师操作，学员用瀑布式聊天和 Zoom 投票交答案；按讲师要求不用任何真实公司事件；附 PRD / RUNSHEET / WORKSHEET / SOURCE_MAP / QA，登记课件并补构建与复制步骤（`curriculum/lessons/ai-engineer-cohort-07-w11-governance` / `lessons.html` / `deploy.yml`）
+
 ## 2026-12-05
 - 新增 CareKind 第七期 W7 Policy RAG 实践课件（Alex Ou，120分钟，26页）：六轮prompt驱动跟做、讲师备注、合成政策、教师参考与学生起步包；词汇检索/模型桥接与真实API范围分开标注。Local，未部署。（lessons/ai-engineer-cohort-07-practice-w7）
 - 更新 AI 课堂：下课小测中英两份、按网站语言显示；30 天入门 Day 1–3 的课堂提问也随网站语言切换；讲稿检查要求小测带中英两份 (`lessons/*-classroom`, `.claude/skills/ai-classroom-course`)
