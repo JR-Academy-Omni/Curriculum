@@ -59,5 +59,15 @@ python3 .claude/skills/ai-classroom-course/scripts/record-voice.py lessons/<deck
 
 - 每天：`check-narration.mjs` 通过；`npx tsc -p tsconfig.app.json --noEmit` 0 错；`scripts/review-slides.cjs <端口> <输出前缀>` 每页截图、没有越界；在网页课堂里上一遍（`scripts/walk-lesson.mjs`）。
 - 整系列做完：30 个目录齐全，30 份讲稿都通过，`summary.next` 一天接一天，Day 30 的 `next` 收在系列结束。
-- 付费天（Day 4 起）不登记公开的 `lessons.html`。
+- 付费天（Day 4 起）不登记公开的 `lessons.html`；课件只经第 6 节的登录检查交付。
 - 推 main 带 `[skip ci]`；没有部署授权不发布。
+
+## 6 上线到网站（Owner 2026-12-07：走 curriculum + 登录检查）
+
+学员从网站 `/careeros/30-days/<系列>/day/<n>` 点「和小飞老师一起上这一课」，进 `/day/<n>/classroom`。课件文件就放在 curriculum：`jracademy.ai/curriculum/lessons/<deck>/`，和网站同源。
+
+- **登录检查**：生产 nginx 对 `/curriculum/lessons/thirtydays-*` 先问本机 API `GET /v1/curriculum-access/check`（拿网站登录后写的 `token` cookie 当 Bearer），没登录就跳到登录页，文件一律不缓存。规则写在 web-zh `scripts/deploy/nginx_seo_guard.py`，每次网站部署自动装上。所以 `thirtydays-` 开头的课都受保护，新系列不用另配。目前只查登录，不查是否购买。
+- **课件构建**：`vite.config.ts` 在生产构建时默认 `origin = https://jracademy.ai`，清单里的页面、缩略图、配音都是绝对地址；课堂只信任和网站同源的课件。
+- **部署课件**：Curriculum 仓库 `Deploy Curriculum to Server` 手动运行，`deck_slug` 填一个或多个课件目录，用英文逗号隔开（最多 40 个），例如 `thirtydays-ai-d01-classroom,thirtydays-ai-d02-classroom`。
+- **登记每一天**：`PUT https://api.jiangren.com.au/admin-cms/thirty-days-classroom/<系列>/days/<n>`，body `{"deckId":"<deck>"}`（超管登录）。网站按这条找到当天的课件，笔记也记在这一天下面。
+- **验收**：未登录打开 `/curriculum/lessons/<deck>/` 应跳登录页；登录后从 Day 页进课堂，课件出来、刘飞声音在播、老师是小飞老师。

@@ -5,9 +5,10 @@ import { classroomConfig } from "./classroom.config";
 function manifestPlugin(base: string): Plugin { return { name: "jr-classroom-manifest", generateBundle(_options, bundle) {
   const releaseId = process.env.CLASSROOM_RELEASE_ID || `source-${classroomConfig.sourceVersion}`;
   const sourceCommit = process.env.CLASSROOM_SOURCE_COMMIT || "0000000";
-  const origin = process.env.CLASSROOM_RELEASE_ORIGIN;
+  // The curriculum build is served by jracademy.ai behind the sign-in check; absolute URLs let the classroom trust it.
+  const origin = process.env.CLASSROOM_RELEASE_ORIGIN || (process.env.NODE_ENV === "production" ? "https://jracademy.ai" : undefined);
   const audioBase = process.env.CLASSROOM_AUDIO_BASE_URL?.replace(/\/$/, "");
-  const audioUrlOf = (audioKey: string) => (audioBase ? `${audioBase}/${audioKey}` : `${base}audio/${audioKey}`);
+  const audioUrlOf = (audioKey: string) => (audioBase ? `${audioBase}/${audioKey}` : `${origin ?? ""}${base}audio/${audioKey}`);
   const entryUrl = origin ? `${origin}${base}index.html` : `${base}index.html`;
   const checksum = createHash("sha256");
   for (const fileName of Object.keys(bundle).sort()) { const output = bundle[fileName]; checksum.update(fileName); checksum.update(output.type === "asset" ? (typeof output.source === "string" ? output.source : Buffer.from(output.source)) : output.code); }

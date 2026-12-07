@@ -24,14 +24,10 @@ NON_PUBLISH_FILES = {
     "scripts/curriculum-deploy-scope.py",
     "scripts/tests/test_curriculum_deploy_scope.py",
 }
-# 30 days classroom lessons from Day 4 on are paid (Day 1-3 are free). They are
-# served only through the entitled classroom release, never as public site pages.
-PAID_THIRTY_DAYS = re.compile(r"thirtydays-[a-z0-9-]+-d(\d{2})-classroom\Z")
-
-
-def is_paid_lesson(slug: str) -> bool:
-    match = PAID_THIRTY_DAYS.fullmatch(slug)
-    return bool(match) and int(match.group(1)) >= 4
+# 30 days classroom lessons (lessons/thirtydays-*) publish like any deck: production nginx serves
+# /curriculum/lessons/thirtydays-* only to signed-in learners (jr-academy-web-zh
+# scripts/deploy/nginx_seo_guard.py, Owner 2026-12-07).
+MAX_MANUAL_DECKS = 40
 
 
 class ScopeError(ValueError):
@@ -98,8 +94,6 @@ def classify_changes(paths: Iterable[str], root: Path = ROOT) -> DeploymentScope
             if not SLUG.fullmatch(slug):
                 needs_full = True
                 continue
-            if is_paid_lesson(slug):
-                continue
             decks.add(slug)
             continue
         # A bootcamp or root static resource may affect the assembled site.
@@ -159,13 +153,14 @@ def select_scope(base: str, head: str, deck: str, full: bool, root: Path = ROOT)
     if full:
         return DeploymentScope("full", [], True)
     if deck:
-        if is_paid_lesson(deck):
-            raise ScopeError(
-                "Deck {!r} is a paid 30 days lesson; it is never published to the public site.".format(deck)
-            )
-        validate_deck(deck, root)
-        # A manually selected lesson and its directory card ship together.
-        return DeploymentScope("lessons", [deck], True)
+        # One lesson, or several separated by commas (queued runs would cancel each other).
+        slugs = deck.split(",")
+        if len(slugs) > MAX_MANUAL_DECKS or len(set(slugs)) != len(slugs):
+            raise ScopeError("Select at most {} distinct lessons.".format(MAX_MANUAL_DECKS))
+        for slug in slugs:
+            validate_deck(slug, root)
+        # Manually selected lessons and their directory cards ship together.
+        return DeploymentScope("lessons", sorted(slugs), True)
     return classify_changes(changed_paths(base, head, root), root)
 
 

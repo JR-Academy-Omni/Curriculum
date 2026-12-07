@@ -37,21 +37,18 @@ class DeploymentBoundaryTests(unittest.TestCase):
         ], self.root)
         self.assertEqual((result.mode, result.decks, result.catalog), ("lessons", ["alpha", "beta"], False))
 
-    def test_paid_thirty_days_lessons_never_reach_the_public_site(self):
-        for slug in ["thirtydays-ai-d03-classroom", "thirtydays-ai-d04-classroom", "thirtydays-devops-d30-classroom"]:
+    def test_thirty_days_lessons_publish_like_any_deck_behind_the_nginx_sign_in_check(self):
+        for slug in ["thirtydays-ai-d03-classroom", "thirtydays-ai-d04-classroom"]:
             directory = self.root / "lessons" / slug
             directory.mkdir(parents=True)
             (directory / "index.html").write_text("<!doctype html>")
         result = scope.classify_changes([
             "lessons/thirtydays-ai-d03-classroom/src/slides.tsx",
             "lessons/thirtydays-ai-d04-classroom/public/audio/welcome-01.mp3",
-            "lessons/thirtydays-devops-d30-classroom/narration/script.json",
         ], self.root)
-        self.assertEqual((result.mode, result.decks), ("lessons", ["thirtydays-ai-d03-classroom"]))
-        paid_only = scope.classify_changes(["lessons/thirtydays-ai-d04-classroom/src/slides.tsx"], self.root)
-        self.assertEqual(paid_only.mode, "none")
-        with self.assertRaises(scope.ScopeError):
-            scope.select_scope("", "HEAD", "thirtydays-devops-d30-classroom", False, self.root)
+        self.assertEqual(
+            (result.mode, result.decks), ("lessons", ["thirtydays-ai-d03-classroom", "thirtydays-ai-d04-classroom"])
+        )
 
     def test_catalog_only_does_not_build_any_deck(self):
         result = scope.classify_changes(["lessons.html"], self.root)
@@ -91,6 +88,14 @@ class DeploymentBoundaryTests(unittest.TestCase):
         with patch.object(scope, "changed_paths", side_effect=AssertionError("must not diff")):
             result = scope.select_scope("", "HEAD", "public-only", False, self.root)
         self.assertEqual((result.mode, result.decks, result.catalog), ("lessons", ["public-only"], True))
+
+    def test_manual_selection_takes_several_lessons_separated_by_commas(self):
+        with patch.object(scope, "changed_paths", side_effect=AssertionError("must not diff")):
+            result = scope.select_scope("", "HEAD", "beta,alpha", False, self.root)
+        self.assertEqual((result.mode, result.decks, result.catalog), ("lessons", ["alpha", "beta"], True))
+        for selection in ["alpha,alpha", "alpha,", ",alpha", "alpha, beta", "alpha,../beta", "alpha,missing"]:
+            with self.subTest(selection=selection), self.assertRaises(scope.ScopeError):
+                scope.select_scope("", "HEAD", selection, False, self.root)
 
     def test_manual_slug_rejects_traversal_and_shell_injection(self):
         for slug in ["../alpha", "alpha/beta", "alpha;true", "alpha\nmode=full", "_template", "Alpha", "-alpha"]:
