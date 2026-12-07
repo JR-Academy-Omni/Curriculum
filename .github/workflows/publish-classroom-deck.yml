@@ -152,7 +152,7 @@ jobs:
           AUDIO_BASE="${{ steps.release.outputs.audio_base }}/"
           mapfile -t AUDIO_RELATIVE_PATHS < <(
             jq -r --arg base "$AUDIO_BASE" \
-              '.slides[].actions[]?.audioUrl // empty | select(startswith($base)) | ltrimstr($base)' \
+              '.slides[].actions[]? | (.audioUrl // empty), (.feedback // {} | .[] | .audioUrl // empty) | select(startswith($base)) | ltrimstr($base)' \
               dist/manifest.json \
               | sort -u
           )
@@ -188,7 +188,7 @@ jobs:
       - name: Verify narration audio supports byte ranges
         working-directory: ${{ matrix.deck }}
         run: |
-          jq -r '.slides[].actions[]?.audioUrl // empty' dist/manifest.json | sort -u | while read -r audio_url; do
+          jq -r '.slides[].actions[]? | (.audioUrl // empty), (.feedback // {} | .[] | .audioUrl // empty)' dist/manifest.json | sort -u | while read -r audio_url; do
             result=''
             for attempt in {1..15}; do
               result=$(curl --silent --show-error --range 0-1023 --output /dev/null --write-out '%{http_code} %{content_type}' "$audio_url" || true)
