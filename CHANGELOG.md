@@ -1,3 +1,7 @@
+## 2026-12-09
+
+- 新增 30 天入门 AI Day 1–3 练习的机器可读检查数据 `practice.spec`（要做什么、动手区第一条消息含材料、四条检查项及做到的样子、做好的样子 Markdown），从课件原有内容抄来，检查项 id 与课件和讲评一致；课堂清单的练习一步带上 `spec`，供网页动手区和 AI 检查使用。讲稿配音不变。Local，未部署（`lessons/thirtydays-ai-d0{1,2,3}-classroom`）
+
 ## 2026-12-07
 
 - AI Engineer W11 Governance 课件已部署并线上回读（40页，PRD / 讲师流程 / 讲义 / 来源表链接可打开，页面与响应头均为 noindex, nofollow），目录卡片改为「已部署」（`lessons/ai-engineer-cohort-07-w11-governance` / `lessons.html`）
