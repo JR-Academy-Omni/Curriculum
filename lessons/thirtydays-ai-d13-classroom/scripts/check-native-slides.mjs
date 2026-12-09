@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Native slides check (schema v1): the slides the AI 匠人 iOS app draws itself, without a web view.
-// Source of truth for the words is src/slides.tsx (with the shared src/kit.tsx it builds on) + narration/script.json; native/slides.json is a
-// faithful transcription of them, so every piece of text must be found in those two files.
+// Source of truth for the words is src/slides.tsx + narration/script.json; native/slides.json is a
+// faithful transcription of them, so every piece of text must be found in them (plus the deck's shared src/kit.tsx).
 // Run alone (`node scripts/check-native-slides.mjs`) or through verify-classroom-manifest.mjs.
 
 import { existsSync, readFileSync } from "node:fs";
@@ -173,11 +173,13 @@ export function checkNativeSlides(doc, { deckId, slideIds, practices, sources })
 
   // Words come from the deck and the script, never made up for the app. Numbers may be written out
   // (the deck builds "约 {durationMin} 分钟" from the script), so each run between numbers must be found;
-  // a run may also be two found pieces joined (the deck writes "明天：{summary.next}").
-  const corpus = sources.replace(/\s+/g, "");
+  // a run may also be two found pieces joined (the deck writes "明天：{summary.next}"). Inline tags are
+  // dropped too (the deck writes "重新打开，<span>读回</span>存下来的内容"), and a multi-line text (a material
+  // the deck joins from a list of lines) is checked line by line.
+  const corpus = (sources + sources.replace(/<\/?[A-Za-z][^<>{}]*>/g, "")).replace(/\s+/g, "");
   const found = (p) => corpus.includes(p) || [...p].some((_, k) => k > 0 && corpus.includes(p.slice(0, k)) && corpus.includes(p.slice(k)));
   for (const { where, value } of texts) {
-    const pieces = value.split(/\d+/).map((p) => p.replace(/\s+/g, "")).filter(Boolean);
+    const pieces = value.split(/\n|\d+/).map((p) => p.replace(/\s+/g, "")).filter(Boolean);
     const missing = pieces.filter((p) => !found(p));
     if (missing.length) fail(where, `text is not in src/slides.tsx or narration/script.json: "${missing.join("…")}"`);
   }
@@ -191,7 +193,7 @@ export function checkLessonNativeSlides(dir = ".") {
   const practices = new Map(
     narration.sections.filter((s) => s.practice).map((s) => [s.practice.id, new Set(Object.keys(s.practice.feedback))])
   );
-  // The deck's shared building blocks (checklist verdicts, copy box) live in src/kit.tsx; their words are the deck's too.
+  // The deck's shared parts (src/kit.tsx: checklist and choice verdicts) are part of the deck's words.
   const kit = existsSync(`${dir}/src/kit.tsx`) ? readFileSync(`${dir}/src/kit.tsx`, "utf8") : "";
   const sources = readFileSync(`${dir}/src/slides.tsx`, "utf8") + kit + readFileSync(`${dir}/narration/script.json`, "utf8");
   return { doc, ...checkNativeSlides(doc, { deckId: narration.deckId, slideIds: narration.sections.map((s) => s.id), practices, sources }) };
