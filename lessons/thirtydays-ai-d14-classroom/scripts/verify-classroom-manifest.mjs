@@ -26,7 +26,7 @@ if (!manifest.releaseId) fail("releaseId is missing");
 // The app draws every slide natively from `native` (native/slides.json); a release without it cannot be taught in the app.
 const native = checkLessonNativeSlides();
 if (native.problems.length) fail(`native/slides.json:\n- ${native.problems.join("\n- ")}`);
-if (manifest.nativeSlidesVersion !== 1) fail("nativeSlidesVersion must be 1 (native slides missing from the manifest)");
+if (manifest.nativeSlidesVersion !== native.doc.schemaVersion) fail(`nativeSlidesVersion must be ${native.doc.schemaVersion} (native/slides.json schemaVersion; native slides missing from the manifest?)`);
 manifest.slides.forEach((slide) => {
   const source = native.doc.slides.find((s) => s.id === slide.id);
   if (!slide.native || !isDeepStrictEqual(slide.native, source)) fail(`${slide.id}: native slide is missing or differs from native/slides.json`);
@@ -104,4 +104,4 @@ manifest.slides.forEach((slide, index) => {
   if (slide.actions.some((action) => !["speech", "practice"].includes(action.type))) fail(`${slide.id}: unexpected action type`);
 });
 
-console.log(`Verified ${manifest.deckId}@${manifest.releaseId}: ${manifest.slideCount} slides (native, ${native.checked} texts traced to the deck) / ${speechCount} speech + ${feedbackCount} feedback clips, 刘飞 2.0 recorded`);
+console.log(`Verified ${manifest.deckId}@${manifest.releaseId}: ${manifest.slideCount} slides (native v${native.doc.schemaVersion}, ${native.checked} texts traced to the deck) / ${speechCount} speech + ${feedbackCount} feedback clips, 刘飞 2.0 recorded`);
