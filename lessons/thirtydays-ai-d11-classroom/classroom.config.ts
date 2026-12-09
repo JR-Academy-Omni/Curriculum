@@ -1,4 +1,3 @@
-import nativeSlides from "./native/slides.json";
 import narration from "./narration/script.json";
 
 type Feedback = Record<string, { text: string; tone?: string }>;
@@ -7,25 +6,12 @@ type Section = (typeof narration.sections)[number] & {
 };
 
 /**
- * The slides the AI 匠人 iOS app draws natively (native/slides.json, schema v1 or v2): a transcription of
- * src/slides.tsx. Each manifest slide carries its own `native` part; a slide without one stops the build.
- */
-const nativeById = new Map(nativeSlides.slides.map((slide) => [slide.id, slide]));
-function nativeOf(slideId: string) {
-  const slide = nativeById.get(slideId);
-  if (!slide || (nativeSlides.schemaVersion !== 1 && nativeSlides.schemaVersion !== 2)) throw new Error(`native/slides.json has no slide ${slideId}`);
-  return slide;
-}
-
-/**
  * One slide per narration section. Speech actions come from the segments; a section with
  * `practice` ends with a practice action: the shell stops there, waits for the learner's
  * result from the deck, and plays the matching feedback line (teacher voice) before going on.
  */
 export const classroomConfig = {
   bridgeVersion: 1,
-  /** Version of the native slide schema in each slide's `native` (native/slides.json schemaVersion). */
-  nativeSlidesVersion: nativeSlides.schemaVersion,
   deckId: "thirtydays-ai-d11-classroom",
   title: `${narration.course} · ${narration.lesson}`,
   sourceVersion: "0.1.0",
@@ -46,8 +32,6 @@ export const classroomConfig = {
     title: section.title,
     phase: section.phase,
     thumbnailPath: `thumbnails/${String(index + 1).padStart(2, "0")}-${section.id}.png`,
-    /** What the app renders for this slide, step by step (see native/README.md). */
-    native: nativeOf(section.id),
     actions: [
       ...section.segments.map((segment) => ({
         id: segment.id,
