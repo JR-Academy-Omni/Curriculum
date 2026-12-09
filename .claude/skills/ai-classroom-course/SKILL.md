@@ -52,11 +52,7 @@ node .claude/skills/ai-classroom-course/scripts/check-narration.mjs lessons/<dec
 
 ### 5 课件（Talk Deck 课堂版）
 
-复制最近一节同类课的目录（`thirtydays-ai-d01-classroom` 等），改 `deckId`、标题、`package.json`、`index.html`，重写 `src/slides.tsx`。规则：
-- 一页一件事，内容随讲稿逐段出现（`useStep`，第 N 段讲到时出现）。
-- 课文的材料、要求、成品用真实内容；可复制的要求放 `CopyBox`（iframe 里会回退为选中复制）。
-- 中文不用等宽字体；数值只用 `--jc-` token。
-- 课件做完运行 `npx tsc -p tsconfig.app.json --noEmit`（只检查这节课）。
+用 `ai-classroom-deck` skill（`../ai-classroom-deck/SKILL.md`）做。一节课只有一份课件，网页课堂和 AI 匠人 App 播同一份。
 
 ### 6 随堂练习与讲评
 
