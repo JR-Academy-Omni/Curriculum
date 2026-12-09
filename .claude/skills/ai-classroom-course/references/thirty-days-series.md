@@ -64,7 +64,7 @@ python3 .claude/skills/ai-classroom-course/scripts/record-voice.py lessons/<deck
 
 ## 6 上线到网站（Owner 2026-12-07：走 curriculum + 登录检查）
 
-学员从网站 `/careeros/30-days/<系列>/day/<n>` 点「和小飞老师一起上这一课」，进 `/day/<n>/classroom`。课件文件就放在 curriculum：`jracademy.ai/curriculum/lessons/<deck>/`，和网站同源。
+学员在学习空间 `/study-center?tab=30days&series=<系列>&day=<n>` 点「和小飞老师一起上这一课」，进 `&classroom=1`（旧地址 `/careeros/30-days/<系列>/day/<n>` 永久跳转到这里；Owner 2026-12-08 付费学习一律在学习空间）。Day 页、地图、首页和发布顺序见 `thirty-days-launch.md`。课件文件就放在 curriculum：`jracademy.ai/curriculum/lessons/<deck>/`，和网站同源。
 
 - **登录检查**：生产 nginx 对 `/curriculum/lessons/thirtydays-*` 先问本机 API `GET /v1/curriculum-access/check`（拿网站登录后写的 `token` cookie 当 Bearer），没登录就跳到登录页，文件一律不缓存。规则写在 web-zh `scripts/deploy/nginx_seo_guard.py`，每次网站部署自动装上。所以 `thirtydays-` 开头的课都受保护，新系列不用另配。目前只查登录，不查是否购买。
 - **课件构建**：`vite.config.ts` 在生产构建时默认 `origin = https://jracademy.ai`，清单里的页面、缩略图、配音都是绝对地址；课堂只信任和网站同源的课件。

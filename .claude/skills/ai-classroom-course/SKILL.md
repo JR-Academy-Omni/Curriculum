@@ -1,6 +1,6 @@
 ---
 name: ai-classroom-course
-description: "把一天课文（30 days 每一天、或任意一节课）做成 AI 课堂整节课的工作流：读课 → 教学设计 → 像真人说话、带点幽默的讲稿 → 自动检查 → 读一遍 → Talk Deck 课堂版课件 → 随堂练习与按错法讲评 → 5 道小测 → 本地上一遍课 → 配音与发布。课件只是其中一步。Use when the owner says 做一节 AI 课堂课 / 把 30 days 第 N 天做成 AI 课堂 / 让 AI 老师讲这一课 / 批量把某个系列做成课堂课, or when narration needs to sound like a real teacher (human, light humor)."
+description: "把一天课文（30 days 每一天、或任意一节课）做成 AI 课堂整节课的工作流：读课 → 教学设计 → 像真人说话、带点幽默的讲稿 → 自动检查 → 读一遍 → Talk Deck 课堂版课件 → 随堂练习与按错法讲评 → 5 道小测 → 本地上一遍课 → 配音与发布。课件只是其中一步。Also covers launching a whole 30 days series end to end (plain-language lesson text, website Day pages, 学习空间 30-day map, homepage, release order) via references/thirty-days-launch.md. Use when the owner says 做一节 AI 课堂课 / 把一个 30 days 系列做完上线 / 把 30 days 第 N 天做成 AI 课堂 / 让 AI 老师讲这一课 / 批量把某个系列做成课堂课, or when narration needs to sound like a real teacher (human, light humor)."
 ---
 
 # AI 课堂整课制作
@@ -9,6 +9,7 @@ PRD（唯一说明）：根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md`
 课件与课堂桥接的技术细节：`../talk-deck/references/classroom-lesson.md`（第 5–7 步用它）。
 讲课风格：[`references/voice-style.md`](references/voice-style.md)，写讲稿前必须读完。
 整个 30 days 系列一次做完：[`references/thirty-days-series.md`](references/thirty-days-series.md)（课文导出、目录命名、整系列衔接、刘飞 2.0 配音）。
+整个系列上线给学员用：[`references/thirty-days-launch.md`](references/thirty-days-launch.md)（课文写成人话、生成网站 Day 页、登记系列、学习空间地图与打卡、首页、AI 动手区、发布顺序、线上验收）。**做一个新系列，先读它的第 0 节和第 1 节。**
 参考成品：30 天入门 AI 全部 30 天 `curriculum/lessons/thirtydays-ai-dNN-classroom/`（Day 1 动手后自查）、`thirtydays-ai-d02-classroom/`、`thirtydays-ai-d03-classroom/`；`sql-l01-classroom/`（程序判题练习）。
 
 ## 边界
@@ -16,6 +17,7 @@ PRD（唯一说明）：根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md`
 - 全程在订阅会话里做，不调用付费模型 API；不跑全量本机 lint/type-check/build。
 - 只用课文里的事实。数字、价格、名字、学员故事不能新编。
 - 页面上不出现“示例／虚构／演示”字样。
+- 学员看到的每句话都要人能看懂：术语第一次出现就解释，不写制作 / 测试备注，不写只有桌面版才有的按钮，不用模板句凑“怎么检查”；没用的字不展示（Owner 2026-12-09，细则见 `thirty-days-launch.md` 第 1 节）。
 - 正式配音和发布需要 Owner 当次授权（30 天入门 AI 用刘飞 2.0，见系列说明第 4 节；其他课默认 ElevenLabs）。老师跟声音走：男声刘飞写 `"teacher": "xiaofei"`（小飞老师），女声默认小花老师，讲稿里的自称一起改；本地预览可用系统声音，放 `public/audio-local/`（已 gitignore），不发布。
 - Day 1–3 以外属于付费课文：课堂课只经鉴权交付，不登记公开的 `lessons.html`。
 
