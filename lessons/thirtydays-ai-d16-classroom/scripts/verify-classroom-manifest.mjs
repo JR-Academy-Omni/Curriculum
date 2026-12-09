@@ -6,6 +6,9 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
+
+import { checkLessonNativeSlides } from "./check-native-slides.mjs";
 
 const fail = (message) => { throw new Error(message); };
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
@@ -19,6 +22,15 @@ const audioBase = process.env.CLASSROOM_AUDIO_BASE_URL?.replace(/\/$/, "");
 if (manifest.schemaVersion !== 1 || manifest.bridgeVersion !== 1) fail("Unsupported Classroom contract");
 if (!configDeckId || manifest.deckId !== configDeckId || narration.deckId !== configDeckId) fail(`deckId mismatch: manifest ${manifest.deckId}, config ${configDeckId}, script ${narration.deckId}`);
 if (!manifest.releaseId) fail("releaseId is missing");
+
+// The app draws every slide natively from `native` (native/slides.json); a release without it cannot be taught in the app.
+const native = checkLessonNativeSlides();
+if (native.problems.length) fail(`native/slides.json:\n- ${native.problems.join("\n- ")}`);
+if (manifest.nativeSlidesVersion !== 1) fail("nativeSlidesVersion must be 1 (native slides missing from the manifest)");
+manifest.slides.forEach((slide) => {
+  const source = native.doc.slides.find((s) => s.id === slide.id);
+  if (!slide.native || !isDeepStrictEqual(slide.native, source)) fail(`${slide.id}: native slide is missing or differs from native/slides.json`);
+});
 if (manifest.slideCount !== narration.sections.length || manifest.slides.length !== narration.sections.length) fail("Slide count does not match narration sections");
 if (!/^[a-f0-9]{7,40}$/i.test(manifest.sourceCommit)) fail("sourceCommit must be a git commit");
 if (!/^[a-f0-9]{64}$/i.test(manifest.checksum)) fail("checksum must be SHA-256");
@@ -92,4 +104,4 @@ manifest.slides.forEach((slide, index) => {
   if (slide.actions.some((action) => !["speech", "practice"].includes(action.type))) fail(`${slide.id}: unexpected action type`);
 });
 
-console.log(`Verified ${manifest.deckId}@${manifest.releaseId}: ${manifest.slideCount} slides / ${speechCount} speech + ${feedbackCount} feedback clips, 刘飞 2.0 recorded`);
+console.log(`Verified ${manifest.deckId}@${manifest.releaseId}: ${manifest.slideCount} slides (native, ${native.checked} texts traced to the deck) / ${speechCount} speech + ${feedbackCount} feedback clips, 刘飞 2.0 recorded`);
