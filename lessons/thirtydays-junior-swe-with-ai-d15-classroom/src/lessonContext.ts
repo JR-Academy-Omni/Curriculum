@@ -5,6 +5,8 @@ import type { PracticeCommand, PracticeOutcome } from "./classroomBridge";
 
 export type LessonRuntime = {
   isClassroom: boolean;
+  /** Shown in the AI 匠人 app's phone layout (`?shell=app`, portrait): one column, no web chrome. */
+  phone: boolean;
   activeActionId: string | null;
   practiceCommand: PracticeCommand | null;
   reportPractice: (practiceId: string, outcome: PracticeOutcome, attempt: number) => void;

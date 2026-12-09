@@ -36,6 +36,7 @@ lessons/{slug}/
   src/App.tsx               ← 1600×900 画布缩放；所有页同时挂载（隐藏），翻页不丢学员草稿
   src/classroomBridge.ts    ← 与课堂外壳的消息通道（照抄参考成品）
   src/lessonContext.ts      ← useLesson / useStep（照抄参考成品）
+  src/appMode.css + src/phoneLayout.ts ← AI 匠人 App 里的手机版面（?shell=app，照抄参考成品）；某页手机上放不下，在 styles.css 末尾补 `.layout-phone …`
   src/slides.tsx           ← 每页一个组件，data-slide = 页 id
   src/styles.css + src/styles/jr-craft-tokens.css + src/fonts/
   public/images/            ← Codex 生成的氛围图（见 §6）

@@ -1,5 +1,6 @@
 ## 2026-12-09
 
+- 新增 AI 课堂的 App 模式（`?mode=classroom&shell=app`，七个 30 天系列 210 节共用一份 `src/classroomBridge.ts` / `App.tsx` / `appMode.css` / `phoneLayout.ts`）：AI 匠人 App 里课件不画网页页眉，改成手机版面（560 宽按手机缩放、单栏、字号放大、表格和流程图适配手机宽度、一页放不下在课件里上下滑、自动滚到老师刚讲到的那一块），用 JR_DECK_LAYOUT 告诉 App 想要 1:1，App 横过来全屏时发 JR_CLASSROOM_LAYOUT wide 换回 16:9；网页课堂（不带 shell=app）一像素不变（Day 1 / Day 20 截图逐像素比对）。Day 9 三步卡补了手机规则。Local，未部署（`lessons/thirtydays-*-classroom`）
 - 删除 30 天入门 AI Day 1–30 的原生课件（各课 `native/`、`scripts/check-native-slides.mjs`、`classroom.config.ts` / `vite.config.ts` 里的 `nativeOf` / `nativeSlidesVersion`、发布校验里要求原生课件的一段）以及 `_template/NATIVE_SLIDES.md` 和模板检查脚本：Owner 2026-12-09 决定 AI 匠人 App 课堂改回在 App 里打开每节课自己的网页课件，课件和 manifest 回到原生工作之前的样子。Local，未部署（`lessons/thirtydays-ai-d*-classroom`、`lessons/_template`）
 - 新增 30 天入门 AI Day 1–3 练习的机器可读检查数据 `practice.spec`（要做什么、动手区第一条消息含材料、四条检查项及做到的样子、做好的样子 Markdown），从课件原有内容抄来，检查项 id 与课件和讲评一致；课堂清单的练习一步带上 `spec`，供网页动手区和 AI 检查使用。讲稿配音不变。Local，未部署（`lessons/thirtydays-ai-d0{1,2,3}-classroom`）
 
