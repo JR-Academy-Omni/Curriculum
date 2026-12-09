@@ -7,13 +7,13 @@ type Section = (typeof narration.sections)[number] & {
 };
 
 /**
- * The slides the AI 匠人 iOS app draws natively (native/slides.json, schema v1): a transcription of
+ * The slides the AI 匠人 iOS app draws natively (native/slides.json, schema v1 or v2): a transcription of
  * src/slides.tsx. Each manifest slide carries its own `native` part; a slide without one stops the build.
  */
 const nativeById = new Map(nativeSlides.slides.map((slide) => [slide.id, slide]));
 function nativeOf(slideId: string) {
   const slide = nativeById.get(slideId);
-  if (!slide || nativeSlides.schemaVersion !== 1) throw new Error(`native/slides.json has no slide ${slideId}`);
+  if (!slide || (nativeSlides.schemaVersion !== 1 && nativeSlides.schemaVersion !== 2)) throw new Error(`native/slides.json has no slide ${slideId}`);
   return slide;
 }
 
@@ -24,8 +24,8 @@ function nativeOf(slideId: string) {
  */
 export const classroomConfig = {
   bridgeVersion: 1,
-  /** Version of the native slide schema in each slide's `native` (native/slides.json). */
-  nativeSlidesVersion: 1,
+  /** Version of the native slide schema in each slide's `native` (native/slides.json schemaVersion). */
+  nativeSlidesVersion: nativeSlides.schemaVersion,
   deckId: "thirtydays-ai-d05-classroom",
   title: `${narration.course} · ${narration.lesson}`,
   sourceVersion: "0.1.0",
