@@ -30,6 +30,10 @@ cd lessons/{slug}
 
 完整规范见 `curriculum/.claude/skills/talk-deck/SKILL.md`。
 
+## AI 课堂课件给 App 原生播放
+
+AI 课堂（30 天等）的课件还要转一份 `native/slides.json`，App 用它原生画每一页、不开网页。做法、块对照和检查：[NATIVE_SLIDES.md](./NATIVE_SLIDES.md)。
+
 ## 配套与验收
 
 使用仓库 `scripts/create-talk-deck.py` 初始化可同步写入 Local 目录登记。先完善 PRD、RUNSHEET、WORKSHEET、SOURCE_MAP、QA 与 `src/data/notes.ts`，再 build。运行仓库 `check:decks` 与 `qa:deck`。`engine-manifest.json` 记录版本和文件哈希；修改引擎后必须更新 manifest。
