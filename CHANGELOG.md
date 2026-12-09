@@ -1,6 +1,7 @@
 ## 2026-12-09
 
 - 新增 30 天入门 AI Day 14、16、17、18 的原生课件 `native/slides.json`（各 8 页，逐字转写自 `src/slides.tsx` / 讲稿，露出步骤和随堂练习照课件），接进 Release manifest 每页的 `native`，发布校验要求每页带 `native`；这几天的 `check-native-slides.mjs` 把共用的 `src/kit.tsx`（清单“没做到”提示）算作课件原文，Day 17/18 还接受由几行原文拼成的发给 AI 的消息。Day 15、19 的演示页要“随讲解切换再恢复”的画面，现有块做不出，暂未转。Local，未部署（`lessons/thirtydays-ai-d{14,16,17,18}-classroom`）
+- 新增 30 天入门 AI Day 26、27、29、30 原生课件 `native/slides.json`（各 8 页，逐字转写自 `src/slides.tsx` / `src/kit.tsx`，露出步骤对齐讲稿），接入 manifest 的 `native` 与发布校验；随老师讲解变化的练习时钟、监测状态和预算计算器暂按不变的部分转写。Local，未部署（`lessons/thirtydays-ai-d{26,27,29,30}-classroom`）
 - 新增 30 天入门 AI Day 23 原生课件 `native/slides.json`（8 页，逐字转写自 `src/slides.tsx`），manifest 每页带 `native`，发布校验要求原生课件；本节 `check-native-slides.mjs` 把共用的 `src/kit.tsx` 算进原文，并能核对带行内标签的句子和多行材料。Local，未部署（`lessons/thirtydays-ai-d23-classroom`）
 - 新增 30 天入门 AI Day 2、4、5、6、7 的 AI 课堂原生课件 `native/slides.json`（各 8 页，逐字转写自 `src/slides.tsx` / `src/kit.tsx`），接进 Release manifest 每页的 `native`，发布校验要求每页带 `native`；这几节课的 `check-native-slides.mjs` 把共用的 `src/kit.tsx` 和去掉行内标签的课件句子也算作原文。Day 3 暂缓（动手页的“贴 SVG 看图”和 SVG 图片目前没有对应的原生块）。Local，未部署（`lessons/thirtydays-ai-d0{2,4,5,6,7}-classroom`）
 - 新增 30 天入门 AI Day 12、Day 13 原生课件 `native/slides.json`（各 8 页，逐字转写自 `src/slides.tsx` / 讲稿），接进 manifest 每页 `native`，发布校验要求带原生课件；本课 `check-native-slides.mjs` 把共用的 `src/kit.tsx` 也算作课件原文（清单的“没做到”提示在那里）。Local，未部署（`lessons/thirtydays-ai-d1{2,3}-classroom`）
