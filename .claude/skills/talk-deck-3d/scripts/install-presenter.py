@@ -18,7 +18,8 @@ def main():
  engine=d/'src/components/SlideEngine.tsx'
  if not engine.exists():raise ValueError('No SlideEngine.tsx found')
  current=sha(engine)
- if current not in [kit['compatible_engine_sha256'],kit['files']['src/components/SlideEngine.tsx']]:
+ prev=kit.get('previous_files',{})
+ if current not in [kit['compatible_engine_sha256'],kit['files']['src/components/SlideEngine.tsx'],*prev.get('src/components/SlideEngine.tsx',[])]:
   raise ValueError('Engine version differs from supported v2.0.0. Review the supplied patch manually; no files changed.')
  manifest_path=d/'engine-manifest.json'
  original=json.loads(manifest_path.read_text()) if manifest_path.exists() else {'files':{}}
@@ -28,7 +29,7 @@ def main():
  for name,digest in kit['files'].items():
   source=K/'assets/presenter'/name;target=d/name
   if sha(source)!=digest:raise ValueError('Kit file checksum mismatch: '+name)
-  if name!='src/components/SlideEngine.tsx' and target.exists() and sha(target)!=digest:
+  if name!='src/components/SlideEngine.tsx' and target.exists() and sha(target)!=digest and sha(target) not in prev.get(name,[]):
    raise ValueError('Conflicting destination file: '+name+'. Review/merge it manually; no files changed.')
  files=dict(original.get('files',{}));files.update(kit['files'])
  manifest={'version':kit['runtime_version'],'files':files,'extension':{'base_version':'2.0.0','scope':'template' if args.scope=='template' else 'lesson-local','reason':'Reusable synchronized presenter and audience windows','changes':list(kit['files'])}}

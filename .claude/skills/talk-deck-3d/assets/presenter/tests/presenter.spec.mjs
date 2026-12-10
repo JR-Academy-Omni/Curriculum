@@ -17,7 +17,7 @@ const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_P
 const results = {}, errors = [];
 const uri = (view, room, page = 1) => { const u = new URL(base); u.searchParams.set('view', view); u.searchParams.set('room', room); u.searchParams.set('page', String(page)); return u.href; };
 const waitPage = (p, n) => p.waitForFunction(n => new URL(location.href).searchParams.get('page') === String(n), n);
-const PRIVATE = '.deck-notes,.deck-toolbar,.deck-print-preview,.presenter-board,video';
+const PRIVATE = '.deck-notes,.deck-toolbar,.deck-menu,.deck-print-preview,.presenter-board,video';
 try {
 	const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
 	const audience = await context.newPage(), presenter = await context.newPage();
@@ -67,10 +67,19 @@ try {
 	assert.equal(await pop.locator(PRIVATE).count(), 0); await pop.close(); results.audience_popup_clean = true;
 	const regular = await context.newPage(); regular.on('pageerror', e => errors.push(e.message));
 	await regular.goto(uri('slides', room + '-normal', 2), { waitUntil: 'networkidle' });
-	await regular.keyboard.press('n'); assert.ok(await regular.locator('.deck-notes').isVisible()); await regular.keyboard.press('n');
+	const menu = regular.getByRole('button', { name: '演示工具', exact: true });
+	await menu.click(); await regular.getByRole('menuitem', { name: /讲师备注/ }).click(); assert.ok(await regular.locator('.deck-notes').isVisible());
+	await regular.screenshot({ path: path.join(out, 'slides-menu-notes.png') });
+	await regular.keyboard.press('n'); assert.equal(await regular.locator('.deck-notes').count(), 0);
+	await menu.click(); assert.equal(await regular.getByRole('menuitem').count(), 4);
+	await regular.screenshot({ path: path.join(out, 'slides-menu-open.png') });
+	await regular.keyboard.press('Escape'); assert.equal(await regular.getByRole('menuitem').count(), 0);
+	assert.equal(new URL(regular.url()).searchParams.get('page'), '2', 'menu keys must not turn pages'); results.top_left_menu = true;
+	const shot = await context.newPage(); await shot.goto(uri('preview', room + '-shot', 2), { waitUntil: 'networkidle' });
+	assert.equal(await shot.locator(PRIVATE).count(), 0); await shot.close(); results.preview_view_clean_for_screenshots = true;
 	await regular.keyboard.press('p'); assert.equal(await regular.locator('.deck-print-page').count(), total);
 	await regular.getByRole('button', { name: '返回课件', exact: true }).click(); results.normal_notes_and_print_preserved = true;
-	const sp = regular.waitForEvent('popup'); await regular.keyboard.press('s'); // 3D decks hide .deck-toolbar, so use the S shortcut
+	const sp = regular.waitForEvent('popup'); await menu.click(); await regular.getByRole('menuitem', { name: /演讲者视图/ }).click();
 	const speaker = await sp; await speaker.waitForLoadState('networkidle');
 	assert.equal(new URL(regular.url()).searchParams.get('view'), 'audience'); assert.equal(new URL(speaker.url()).searchParams.get('view'), 'presenter');
 	assert.equal(await regular.locator(PRIVATE).count(), 0); results.normal_to_presenter_converts_original = true;

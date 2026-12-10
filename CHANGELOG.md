@@ -1,5 +1,6 @@
 ## 2026-12-10 · talk-deck-3d 双屏演讲
 
+- 新增 3D deck 左上角「演示工具」按钮：点开即可进入演讲者视图、开关讲师备注、打印讲义、全屏，不用记快捷键；观众窗口、打印和截图模式（`?view=preview`）不显示。安装脚本支持从上一版双屏运行时升级。公司介绍已升级并通过 17 项双窗口浏览器检查，未部署（`.claude/skills/talk-deck-3d`）
 - 新增 talk-deck-3d 的双屏演讲者视图（讲师窗口看当前页、下一页、逐页讲稿和计时，观众窗口只放幻灯片，两窗口同步翻页）：运行时取自老师的 talk-deck-presenter-kit 1.0.0，放在 `assets/presenter/`，附带按引擎哈希核对的安装脚本 `scripts/install-presenter.py`、接入说明和通用双窗口测试；预览框改为固定 16:9。公司介绍 deck（presentations 仓库）已按此接入并通过 15 项双窗口浏览器检查。不改 `lessons/_template`，未部署（`.claude/skills/talk-deck-3d`）
 
 ## 2026-12-10 · 企业 AI 自动化实战营第四次课

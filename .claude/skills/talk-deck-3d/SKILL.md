@@ -80,13 +80,14 @@ description: "制作 3D 动态版 HTML 演示稿：公司介绍、招生宣讲�
 
 ## 双屏演讲（讲师看讲稿，观众只看幻灯片）
 
-来源：老师给的 talk-deck-presenter-kit 1.0.0（2026-12-10），运行时放在 `assets/presenter/`；与原包的差异只有预览框固定 16:9 和测试脚本改成通用版。基准成品公司介绍已接入。
+来源：老师给的 talk-deck-presenter-kit 1.0.0（2026-12-10），运行时放在 `assets/presenter/`；与原包的差异：预览框固定 16:9；工具栏换成左上角「演示工具」菜单；测试脚本改成通用版。基准成品公司介绍已接入。
 
 1. 引擎必须是 `lessons/_template` 的 v2.0.0 原版（安装脚本按哈希核对，不符就拒绝写入，改为对照差异手动合并）。先预览再写入：
    `python3 scripts/install-presenter.py --deck <deck 目录>`，确认清单后加 `--apply`。脚本只写 `SlideEngine.tsx`（向后兼容，新参数都可选）、`PresentationShell.tsx`、`useSlideSync.ts`、`presenter.css` 和 `engine-manifest.json`，旧文件备份到 deck 下 `.presenter-kit-backups/`；接好、验证后删掉这个备份目录，不提交。
 2. `App.tsx` 外层 `SlideEngine` 换成 `PresentationShell`，传 `title`、`notes`、`titles`、`logoSrc`（用 v2 logo）和每份 deck 自己的 `syncNamespace`。讲稿放 `src/data/notes.ts`，与页数一一对应，每页一条，只复述该页已有的事实与数字，页面改了同步改。`speakerName`、`targetMinutes` 没定就不传。
-3. **3D 版没有工具栏**（`deck.css` 隐藏了 `.deck-toolbar`）：进入方式是按 **S**，或直接打开 `?view=presenter&room=live` 再点「打开观众窗口」。原窗口按 S 后自动变成观众放映。
-4. 验证：构建后用 `vite preview` 起本地服务，跑 `assets/presenter/tests/presenter.spec.mjs --url <地址> --out <tmp 目录>`（`PLAYWRIGHT_MODULE` 指向已有 playwright，`CHROME_PATH` 可用本机 Chrome）。它检查每页都有不同讲稿、观众窗口无讲稿/工具、双向翻页同步、刷新恢复、room 隔离、三种桌面尺寸放得下且预览是 16:9、普通模式 N/P 不变、无 BroadcastChannel 时仍同步。再亲眼看讲师和观众截图。
+3. **入口是左上角「演示工具」按钮**（平时半透明，鼠标移上去变实）：点开有演讲者视图、讲师备注、打印讲义、全屏，旁边标着快捷键 S / N / P / F。选「演讲者视图」后原窗口自动变成观众放映。也可直接打开 `?view=presenter&room=live`。观众窗口、打印和 `?view=preview` 里没有这个按钮。
+   **截图用 `?view=preview`**（`shoot-deck.mjs` 的地址带上它），否则每张图左上角都会有按钮。
+4. 验证：构建后用 `vite preview` 起本地服务，跑 `assets/presenter/tests/presenter.spec.mjs --url <地址> --out <tmp 目录>`（`PLAYWRIGHT_MODULE` 指向已有 playwright，`CHROME_PATH` 可用本机 Chrome）。它检查每页都有不同讲稿、左上角菜单能打开备注和演讲者视图、截图模式没有菜单、观众窗口无讲稿/工具、双向翻页同步、刷新恢复、room 隔离、三种桌面尺寸放得下且预览是 16:9、普通模式 N/P 不变、无 BroadcastChannel 时仍同步。再亲眼看讲师和观众截图。
 5. 开会只共享观众窗口。讲稿仍在 JS 里，观众隐藏不是保密；对外分发的链接或文件要讲稿保密时另行构建不含讲稿的版本。
 
 接入说明、URL 参数和同步原理见 [references/presenter-mode.md](references/presenter-mode.md)。没在真实双显示器、Zoom/Teams、Safari 和低配电脑上测过的，汇报时明说；3D 页面动画多，讲师窗口里两个预览框会各再跑一份 deck，低配电脑先试翻页是否流畅。

@@ -92,7 +92,7 @@ export default function SlideEngine({ children, notes = [], page, onPageChange, 
 
 	useEffect(() => {
 		const handler = (e: KeyboardEvent) => {
-			if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)))) return;
+			if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || ((e.key === ' ' || e.key === 'Enter') && e.target.closest('.deck-menu'))))) return;
 			if (e.key.toLowerCase() === 's' && onOpenPresenter) { e.preventDefault(); onOpenPresenter(); return; }
             if (audience && ['n','p','v'].includes(e.key.toLowerCase())) { e.preventDefault(); return; }
             if (e.key.toLowerCase() === 'n') { e.preventDefault(); setShowNotes(v => !v); return; }
@@ -135,7 +135,12 @@ export default function SlideEngine({ children, notes = [], page, onPageChange, 
 
 	return (
   <>
-  {!audience && <div className="deck-toolbar">{onOpenPresenter && <button onClick={onOpenPresenter}>演讲者视图 · S</button>}<button onClick={() => setShowNotes(v => !v)} aria-pressed={showNotes}>讲师备注 · N</button><button onClick={() => setPrintPreview(true)}>打印讲义 · P</button></div>}
+  {!audience && !printPreview && <DeckMenu items={[
+   ...(onOpenPresenter ? [{ label: '演讲者视图', hint: 'S', detail: '自己看讲稿，另开观众窗口', run: onOpenPresenter }] : []),
+   { label: showNotes ? '收起讲师备注' : '讲师备注', hint: 'N', run: () => setShowNotes(v => !v) },
+   { label: '打印讲义', hint: 'P', run: () => setPrintPreview(true) },
+   { label: '全屏', hint: 'F', run: () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); } },
+  ]} />}
   {!audience && showNotes && !printPreview && <aside className="deck-notes" aria-label="当前页讲师备注">{notes[current] || '本页暂无讲师备注'}</aside>}
   {!audience && printPreview && <div className="deck-print-preview"><div className="deck-print-return"><button onClick={() => setPrintPreview(false)}>返回课件</button><button onClick={() => window.print()}>打印 / 保存 PDF</button></div><div className="deck-print">{children.map((slide, i) => <section className="deck-print-page" key={i} data-print-page={i + 1}>{slide}</section>)}</div></div>}
 		<div className="deck-runtime" data-deck-total={total} style={{ display: !audience && printPreview ? 'none' : undefined, width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}>
@@ -204,6 +209,47 @@ export default function SlideEngine({ children, notes = [], page, onPageChange, 
 			</div>
 		</div>
   </>
+	);
+}
+
+interface DeckMenuItem { label: string; hint: string; detail?: string; run: () => void }
+
+/** One top-left button that opens the presenting tools, so nobody has to remember the shortcuts. */
+function DeckMenu({ items }: { items: DeckMenuItem[] }) {
+	const [open, setOpen] = useState(false);
+	const [hover, setHover] = useState(false);
+	const root = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		if (!open) return;
+		const away = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+		const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+		document.addEventListener('pointerdown', away);
+		window.addEventListener('keydown', esc);
+		return () => { document.removeEventListener('pointerdown', away); window.removeEventListener('keydown', esc); };
+	}, [open]);
+	const font = 'var(--jc-font-body, "DM Sans Variable", "Noto Sans SC Variable", system-ui, sans-serif)';
+	return (
+		<div ref={root} className="deck-menu" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+			style={{ position: 'fixed', top: 14, left: 16, zIndex: 1150, fontFamily: font }}>
+			<button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(v => !v)}
+				style={{ display: 'flex', alignItems: 'center', gap: 8, height: 36, padding: '0 14px 0 12px', borderRadius: 999, border: '1px solid var(--jc-hairline, #e7e2d8)', background: 'rgba(255, 254, 247, 0.94)', color: 'var(--jc-ink, #202136)', fontFamily: font, fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 6px 18px -8px rgba(0, 0, 0, 0.35)', opacity: open || hover ? 1 : 0.5, transition: 'opacity 0.2s' }}>
+				<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.5" /><path d="M8 11v2.5M5 13.5h6" /></svg>
+				演示工具
+			</button>
+			{open && (
+				<div role="menu" style={{ marginTop: 8, width: 260, padding: 6, borderRadius: 16, background: 'var(--jc-canvas-pure, #fff)', border: '1px solid var(--jc-hairline, #e7e2d8)', boxShadow: '0 18px 40px -14px rgba(0, 0, 0, 0.4)' }}>
+					{items.map((item) => (
+						<button key={item.hint} type="button" role="menuitem" onClick={() => { setOpen(false); item.run(); }}
+							style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '10px 12px', border: 'none', borderRadius: 10, background: 'transparent', color: 'var(--jc-ink, #202136)', fontFamily: font, textAlign: 'left', cursor: 'pointer' }}
+							onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--jc-wash-sunshine, #fff5cf)'; }}
+							onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}>
+							<span><span style={{ display: 'block', fontSize: 15, fontWeight: 700 }}>{item.label}</span>{item.detail && <span style={{ display: 'block', marginTop: 2, fontSize: 12, color: 'var(--jc-slate, #676174)' }}>{item.detail}</span>}</span>
+							<kbd style={{ minWidth: 24, padding: '2px 7px', borderRadius: 6, border: '1px solid var(--jc-hairline, #e7e2d8)', fontFamily: '"JetBrains Mono", ui-monospace, monospace', fontSize: 12, textAlign: 'center', color: 'var(--jc-slate, #676174)' }}>{item.hint}</kbd>
+						</button>
+					))}
+				</div>
+			)}
+		</div>
 	);
 }
 
