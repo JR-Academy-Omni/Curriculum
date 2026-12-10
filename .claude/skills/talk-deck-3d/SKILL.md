@@ -12,6 +12,7 @@ description: "制作 3D 动态版 HTML 演示稿：公司介绍、招生宣讲�
 
 - 对外展示、公司介绍、宣讲、路演，或 owner 点名要 3D／酷炫 → 本 Skill。
 - 课程课件、讲座教学页 → `talk-deck`（W12 设计），不套本 Skill。
+- **例外：30 days 系列的 AI 课堂课件用本 Skill 的 3D 效果**（Owner 2026-12-10）。引擎、露出、提问和练习仍按 `ai-classroom-deck`，怎么套见该 skill「3D 视觉」一节。
 
 ## 起步
 

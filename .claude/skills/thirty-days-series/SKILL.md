@@ -20,7 +20,7 @@ description: "30 days 系列的总入口和标准流程：每个系列一份逐�
 
 **改一个系列或某一天：**
 1. 先改 `plans/<系列>.json`（标题、成品、材料、工具、Lab、缺口）。
-2. 照着改课文（`jr-ai-learning`）→ 重新生成网站 Day 课文（`thirty-days-launch.md` 第 2 节）→ 网站系列文件 → 课堂课件（`ai-classroom-course`、`ai-classroom-deck`）。
+2. 照着改课文（`jr-ai-learning`）→ 重新生成网站 Day 课文（`thirty-days-launch.md` 第 2 节）→ 网站系列文件 → 课堂课件（`ai-classroom-course`、`ai-classroom-deck（30 days 课件用 talk-deck-3d 的 3D 效果）`）。
 3. 运行核对，必须通过：
    ```bash
    cd jr-ai-learning
