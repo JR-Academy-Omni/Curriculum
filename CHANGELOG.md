@@ -1,3 +1,7 @@
+## 2026-12-10 · 企业 AI 自动化实战营第四次课
+
+- 新增第四次课 21 页 Talk Deck 3D 课件（120 分钟，讲师 Lightman）：Skills 与 Workflow 的关系、contents/ 与 status 文件头、AI 开发七步与内容网站 PRD、部署到 GitHub Pages（六步跟做、验证三件事、自动更新、四个状态、回滚、常见卡点）。登记 lessons.html，附 PRD 与讲师备注；本地构建与 21 页截图检查通过，未部署。(`lessons/enterprise-ai-automation-content-tools`)
+
 ## 2026-12-09
 
 - 新增 AI 课堂的 App 模式（`?mode=classroom&shell=app`，七个 30 天系列 210 节共用一份 `src/classroomBridge.ts` / `App.tsx` / `appMode.css` / `phoneLayout.ts`）：AI 匠人 App 里课件不画网页页眉，改成手机版面（560 宽按手机缩放、单栏、字号放大、表格和流程图适配手机宽度、一页放不下在课件里上下滑、自动滚到老师刚讲到的那一块），用 JR_DECK_LAYOUT 告诉 App 想要 1:1，App 横过来全屏时发 JR_CLASSROOM_LAYOUT wide 换回 16:9；网页课堂（不带 shell=app）一像素不变（Day 1 / Day 20 截图逐像素比对）。Day 9 三步卡补了手机规则。Local，未部署（`lessons/thirtydays-*-classroom`）
