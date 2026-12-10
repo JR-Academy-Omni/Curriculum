@@ -65,7 +65,8 @@ export function RenderedPage({ html, title, zoom = 1 }: { html: string; title: s
   const size = `${100 / zoom}%`;
   return (
     <div className="rendered-wrap">
-      <iframe className="rendered" sandbox="" srcDoc={html} title={title}
+      {/* key: rebuild the frame when the code changes; fast srcDoc updates can leave the old page up. */}
+      <iframe key={html} className="rendered" sandbox="" srcDoc={html} title={title}
         style={zoom === 1 ? undefined : { width: size, height: size, transform: `scale(${zoom})` }} />
     </div>
   );
