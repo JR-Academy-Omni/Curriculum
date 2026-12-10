@@ -21,7 +21,8 @@ description: "制作 3D 动态版 HTML 演示稿：公司介绍、招生宣讲�
 3. 复制 `assets/core/`：`kit.tsx`、`Globe.tsx`、`CoverScene.tsx` → `src/components/`；`deck.css`、`depth.css` → `src/styles/`。`main.tsx` 依次引入 `jr-craft.css`、`presentation.css`、`deck.css`、`depth.css`。
 4. `index.html` 必须带模板的样式重置（`*{margin:0;padding:0;box-sizing:border-box}`）。
 5. 有地球或地图时跑 `scripts/gen-geo.mjs` 生成 `src/data/land.ts`、`worldmap.ts`。
-6. 从 `assets/pages/` 挑页面改内容。页面里的人名、公司、数字、图片路径都是公司介绍那份的，**逐项替换并重新核实**。各页怎么用、17 种 3D 表现形式清单见 [references/recipes.md](references/recipes.md)。
+6. 要现场讲：装双屏演讲者视图，见下方「双屏演讲」。
+7. 从 `assets/pages/` 挑页面改内容。页面里的人名、公司、数字、图片路径都是公司介绍那份的，**逐项替换并重新核实**。各页怎么用、17 种 3D 表现形式清单见 [references/recipes.md](references/recipes.md)。
 
 ## 流程
 
@@ -76,6 +77,19 @@ description: "制作 3D 动态版 HTML 演示稿：公司介绍、招生宣讲�
 - 每个 JS 动画都要判断 `prefers-reduced-motion`，停在信息完整的静态画面。
 - 信息不能只在轮播高亮时才看得到（要考虑打印和单张截图）。
 - 低配电脑流畅度、手机、打印没测就明说。
+
+## 双屏演讲（讲师看讲稿，观众只看幻灯片）
+
+来源：老师给的 talk-deck-presenter-kit 1.0.0（2026-12-10），运行时放在 `assets/presenter/`；与原包的差异只有预览框固定 16:9 和测试脚本改成通用版。基准成品公司介绍已接入。
+
+1. 引擎必须是 `lessons/_template` 的 v2.0.0 原版（安装脚本按哈希核对，不符就拒绝写入，改为对照差异手动合并）。先预览再写入：
+   `python3 scripts/install-presenter.py --deck <deck 目录>`，确认清单后加 `--apply`。脚本只写 `SlideEngine.tsx`（向后兼容，新参数都可选）、`PresentationShell.tsx`、`useSlideSync.ts`、`presenter.css` 和 `engine-manifest.json`，旧文件备份到 deck 下 `.presenter-kit-backups/`；接好、验证后删掉这个备份目录，不提交。
+2. `App.tsx` 外层 `SlideEngine` 换成 `PresentationShell`，传 `title`、`notes`、`titles`、`logoSrc`（用 v2 logo）和每份 deck 自己的 `syncNamespace`。讲稿放 `src/data/notes.ts`，与页数一一对应，每页一条，只复述该页已有的事实与数字，页面改了同步改。`speakerName`、`targetMinutes` 没定就不传。
+3. **3D 版没有工具栏**（`deck.css` 隐藏了 `.deck-toolbar`）：进入方式是按 **S**，或直接打开 `?view=presenter&room=live` 再点「打开观众窗口」。原窗口按 S 后自动变成观众放映。
+4. 验证：构建后用 `vite preview` 起本地服务，跑 `assets/presenter/tests/presenter.spec.mjs --url <地址> --out <tmp 目录>`（`PLAYWRIGHT_MODULE` 指向已有 playwright，`CHROME_PATH` 可用本机 Chrome）。它检查每页都有不同讲稿、观众窗口无讲稿/工具、双向翻页同步、刷新恢复、room 隔离、三种桌面尺寸放得下且预览是 16:9、普通模式 N/P 不变、无 BroadcastChannel 时仍同步。再亲眼看讲师和观众截图。
+5. 开会只共享观众窗口。讲稿仍在 JS 里，观众隐藏不是保密；对外分发的链接或文件要讲稿保密时另行构建不含讲稿的版本。
+
+接入说明、URL 参数和同步原理见 [references/presenter-mode.md](references/presenter-mode.md)。没在真实双显示器、Zoom/Teams、Safari 和低配电脑上测过的，汇报时明说；3D 页面动画多，讲师窗口里两个预览框会各再跑一份 deck，低配电脑先试翻页是否流畅。
 
 ## 交付与发布
 

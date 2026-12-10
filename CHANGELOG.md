@@ -1,3 +1,7 @@
+## 2026-12-10 · talk-deck-3d 双屏演讲
+
+- 新增 talk-deck-3d 的双屏演讲者视图（讲师窗口看当前页、下一页、逐页讲稿和计时，观众窗口只放幻灯片，两窗口同步翻页）：运行时取自老师的 talk-deck-presenter-kit 1.0.0，放在 `assets/presenter/`，附带按引擎哈希核对的安装脚本 `scripts/install-presenter.py`、接入说明和通用双窗口测试；预览框改为固定 16:9。公司介绍 deck（presentations 仓库）已按此接入并通过 15 项双窗口浏览器检查。不改 `lessons/_template`，未部署（`.claude/skills/talk-deck-3d`）
+
 ## 2026-12-10 · 企业 AI 自动化实战营第四次课
 
 - 新增第四次课 21 页 Talk Deck 3D 课件（120 分钟，讲师 Lightman）：Skills 与 Workflow 的关系、contents/ 与 status 文件头、AI 开发七步与内容网站 PRD、部署到 GitHub Pages（六步跟做、验证三件事、自动更新、四个状态、回滚、常见卡点）。登记 lessons.html，附 PRD 与讲师备注；本地构建与 21 页截图检查通过，未部署。(`lessons/enterprise-ai-automation-content-tools`)
