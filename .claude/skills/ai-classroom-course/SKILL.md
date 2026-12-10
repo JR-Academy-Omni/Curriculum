@@ -5,6 +5,7 @@ description: "把一天课文（30 days 每一天、或任意一节课）做成 
 
 # AI 课堂整课制作
 
+30 days 的课先看总入口 `../thirty-days-series/SKILL.md`（每个系列的逐日安排是唯一来源）。
 PRD（唯一说明）：根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md`。
 课件与课堂桥接的技术细节：`../talk-deck/references/classroom-lesson.md`（第 5–7 步用它）。
 讲课风格：[`references/voice-style.md`](references/voice-style.md)，写讲稿前必须读完。

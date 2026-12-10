@@ -1,0 +1,54 @@
+---
+name: thirty-days-series
+description: "30 days 系列的总入口和标准流程：每个系列一份逐日安排（SoT），写清每一天学什么、做出什么、用哪些材料（网页上怎么拿到）、要什么工具、嵌哪些 Lab、课堂课件和缺口；课文、网站 Day 页、课堂、Lab、首页都按它来，改动先改它，再用脚本核对。Use when the owner says 做 / 改 30 days 某个系列、某一天加 Lab 或材料、新开一个 30 days 系列、检查 30 days 哪里缺东西、30 days 能不能只用网页学, or before any other 30 days skill."
+---
+
+# 30 days 系列：逐日安排是唯一来源（Owner 2026-12-10）
+
+## 0. 谁是 SoT
+
+| 层 | 文件 | 管什么 |
+|---|---|---|
+| **逐日安排（最高）** | `jr-ai-learning/docs/30-days-series/plans/<系列>.json` | 每天：id、标题、成品、时长、材料与网页上怎么拿、工具、Lab、课堂课件、缺口；6 段章节 |
+| 系列大纲（立项用） | `jr-ai-learning/docs/30-days-series/02-<系列>.md` | 新系列立项时的受众、承诺、逐日表草稿；Owner 批了以后生成逐日安排，之后以逐日安排为准 |
+| 课文（每天怎么教） | `jr-ai-learning/apps/app/src/react-app/domains/career/content/thirty-days/<系列>*.ts` | 步骤、材料内容、检查、常见错误；必须和逐日安排的标题、成品、材料一致 |
+| 跟着来的 | 网站系列文件 `CareerOSThirtyDaysPage/series/<系列>.ts`、生成的 Day 课文、curriculum 课堂课件、`docs/labs/LAB_REGISTRY.md` | 照逐日安排做，不各自改标题和安排 |
+
+逐日安排的 `.md` 和 `plans/README.md` 是生成的总览，不手改。
+
+## 1. 标准流程
+
+**改一个系列或某一天：**
+1. 先改 `plans/<系列>.json`（标题、成品、材料、工具、Lab、缺口）。
+2. 照着改课文（`jr-ai-learning`）→ 重新生成网站 Day 课文（`thirty-days-launch.md` 第 2 节）→ 网站系列文件 → 课堂课件（`ai-classroom-course`、`ai-classroom-deck`）。
+3. 运行核对，必须通过：
+   ```bash
+   cd jr-ai-learning
+   node scripts/thirty-days/plan.mjs render
+   node scripts/thirty-days/plan.mjs check --web ../jr-academy-web-zh --curriculum ../curriculum --labs <jr-academy-ai>/docs/labs/labs.json
+   ```
+   核对读各仓库 `origin/main`（先 `git fetch`）；不一致就改，不提交。
+4. 提交推 main 带 `[skip ci]`；发布要 Owner 说“部署 / 发布”（`thirty-days-launch.md` 第 7 节）。
+
+**新开一个系列：** 按 `02-` 模板写大纲 → Owner 批 → 建 `plans/<系列>.json`（30 天、6 段）→ 课文 → 网站 → 课堂 → 上线。
+
+## 2. 每一天必须满足
+
+- **只用网页能学完**：材料 `onWeb` 是“网页可下载”或“写在课文里”；工具只需要浏览器、AI 助手（30 天入门 AI）或 Claude Code（Claude Code 系列）。要靠 CareerOS 或本机环境的，写进 `gaps`，用 Lab 或可下载的整包补上；CareerOS 只是“装了更顺手”，不是前提。
+- **Lab**：动手的地方先查 `docs/labs/LAB_REGISTRY.md`；放进安排时是 `candidate`，有人打开核对内容、写好第几步用（`step`）后改 `confirmed`；表里没有合适的就按登记表第 2 节新做一个 Lab 并登记。每天 1–2 个，只放“可嵌入”的。
+- **课堂**：每天一节课件 `<课件前缀>-dNN-classroom`，配音齐全。
+- **人话**：标题、成品、缺口都写人能看懂的话（`thirty-days-launch.md` 第 1 节）。
+
+## 3. 缺口怎么记、怎么销
+
+`gaps` 写“缺什么、为什么、怎么补”，一句话一条。补完就删掉这条，在同一个提交里改课文 / 网站 / Lab。`plans/README.md` 的“有缺口的天”是待办总数。
+
+## 4. 子 skill
+
+- 整节课堂课：`ai-classroom-course`；课件：`ai-classroom-deck`。
+- 上线、Day 页、学习空间、首页、发布顺序、验收：`ai-classroom-course/references/thirty-days-launch.md`。
+- Lab：根仓库 `docs/labs/LAB_REGISTRY.md`。
+
+## 5. 边界
+
+不调用付费模型 API；不跑全量本机 lint / type-check / build；`jr-ai-learning` 是子模块，在临时 worktree 里改并在每条 git 命令前 `export GIT_WORK_TREE=<worktree>`，只按路径 add 自己的文件；不经 Owner 说“部署 / 发布”不发布。

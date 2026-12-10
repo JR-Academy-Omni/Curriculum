@@ -4,6 +4,8 @@
 
 ## 0 唯一来源
 
+**最高一层是每个系列的逐日安排** `jr-ai-learning/docs/30-days-series/plans/<系列>.json`，流程见 `../../thirty-days-series/SKILL.md`。下表各层都按它来。
+
 | 东西 | 唯一来源 | 谁读它 |
 |---|---|---|
 | 每天的课文（为什么、步骤、检查、常见错误、练习文件、成品） | `jr-ai-learning`：`apps/app/src/react-app/domains/career/content/thirty-days/<series>*.ts`（30 天入门 AI 的 Day 课文在 `domains/session/chat/learning-*-walkthroughs.ts`） | CareerOS 桌面 + 网站 Day 页（生成） |
