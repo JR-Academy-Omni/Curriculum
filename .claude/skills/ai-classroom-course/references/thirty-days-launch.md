@@ -65,6 +65,10 @@ Day 页从上到下：首屏（这一段的小地图、标题、为什么、时�
 - 规则见根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md` §5.3：AI 由后端发起、走匠人网关；对话和检查按学员 AI 额度扣；检查只看结果，输出 `{items:[{id,pass,reason}]}`，交回课堂 `correct` / `wrong:<检查项>`。
 - 每节课要有机器可读的检查项（写在课件 `narration/script.json` 的 practice 和 `classroom.config.ts`，参考 `thirtydays-ai-d01..d03-classroom`）。没有检查项的课，课堂保留“看做好的样子 / 自己勾选”。
 
+## 6.5 嵌入互动 Lab（Owner 2026-12-10）
+
+某一天需要学员动手时，先查根仓库 `docs/labs/LAB_REGISTRY.md`（全部 Lab 的唯一登记表）。Lab 是模板容器：表里没有合适的，就按登记表第 2 节单独做一个新 Lab、登记，再嵌进这一天；不必只从现有 Lab 里挑。课文里只写 Lab 的 id 和第几步用，不写 URL；只嵌“可嵌入”的，每天 1–2 个，嵌入前有人打开核对内容一致。
+
 ## 7 发布顺序（只在 Owner 说“部署 / 发布”时做）
 
 1. **后端**（进度、课堂登记、动手区接口有改动时）：`jr-academy` `Deploy Production`，`confirm=deploy`，从 main。
