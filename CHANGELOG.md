@@ -1,6 +1,6 @@
 ## 2026-12-12 · 企业 AI 自动化实战营第四次课
 
-- 新增第 10 页「Git 管文档」原理图（四站流程、3 份文件 × 5 次提交的版本图、沿用与撤回），课件增至 22 页；同步 lessons.html、PRD 与讲师备注，未部署。(`lessons/enterprise-ai-automation-content-tools`)
+- 新增第 10 页「多人一起改内容」branch 原理图（五步对齐分支图、Pull Request 审核、冲突处理），课件增至 22 页；同步 lessons.html、PRD 与讲师备注，未部署。(`lessons/enterprise-ai-automation-content-tools`)
 
 ## 2026-12-12 · 30 days 全系列课程结构写进 Skill
 

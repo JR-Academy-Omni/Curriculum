@@ -9,7 +9,7 @@ import S06 from './components/slides/S06_ThisWorkflow';
 import S07 from './components/slides/S07_Practice1';
 import S08 from './components/slides/S08_ContentsTree';
 import S09 from './components/slides/S09_Frontmatter';
-import S09b from './components/slides/S09b_GitVersions';
+import S09b from './components/slides/S09b_Branches';
 import S10 from './components/slides/S10_DevFlow';
 import S11 from './components/slides/S11_SitePRD';
 import S12 from './components/slides/S12_HalfTime';
