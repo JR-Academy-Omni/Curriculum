@@ -1132,3 +1132,8 @@ L01 按「方法 + 核心组件」重写为 18 页：System Design 要回答什�
 ## 2026-12-11 — AI Engineer English employer training outline
 
 Added 18-page Talk Deck 3D for training reimbursement review, using the English cohort curriculum. Includes ten phases, project outputs, delivery scope and suggested workplace transfer. Local preview and PDF; no production publication.
+
+
+## 2026-12-11 — AI Engineer employer outline published
+
+Published the 18-page English employer training outline and same-HTML PDF at https://jracademy.ai/curriculum/lessons/ai-engineer-employer-training-en/. Verified live Chrome rendering, navigation and the 18-page PDF. Updated the lesson catalog to Published and added a direct PDF link.
