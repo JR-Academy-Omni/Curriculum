@@ -1127,3 +1127,8 @@ L01 按「方法 + 核心组件」重写为 18 页：System Design 要回答什�
 ## 2026-10-30 · Codex 联名课程资料更新
 
 - 更新混沌澳洲联名页：清理展示标签、采用宽时间段，新增三条工作流动画、图像模型素材及六份同页发票预览。澳洲发票统一AUD、Tax Invoice、ABN格式、GST10%及含税/未税核对；同步可下载输入、任务和台账。保留课程目录与既有URL；本次仅合入main并推送，使用既有skip-ci机制，不部署、不触发CI。
+
+
+## 2026-12-11 — AI Engineer English employer training outline
+
+Added 18-page Talk Deck 3D for training reimbursement review, using the English cohort curriculum. Includes ten phases, project outputs, delivery scope and suggested workplace transfer. Local preview and PDF; no production publication.
