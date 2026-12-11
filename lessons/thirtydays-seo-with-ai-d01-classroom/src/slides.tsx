@@ -6,8 +6,8 @@ import { useStep } from "./lessonContext";
 
 /*
  * 30 天入门 SEO · Day 1 (series seo-with-ai, day seo-connect-gsc).
- * Source: jr-ai-learning docs/30-days-series/02-seo-with-ai.md — Day 1 row (deliverable, checks, common
- * failure), §0 data-delay facts, §1 practice plan for learners without a site, §12.1 tool table.
+ * Source: jr-ai-learning apps/app/src/react-app/domains/career/content/thirty-days/seo-with-ai-days-1.ts
+ * (seo-connect-gsc: steps, the 7-row verification note, mistakes) and docs/30-days-series/plans/seo-with-ai.json (Day 1).
  * Visual: talk-deck-3d (dark cover scene, 3D cards, lifted step nodes); questions and practice stay flat.
  */
 
@@ -37,16 +37,18 @@ function AddressBar({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** The day's result: the verification note. `full` adds the date and tomorrow's data line. */
+/** The day's result: the verification note. `full` shows all 7 rows the lesson asks for. */
 function RecordCard({ full = false }: { full?: boolean }) {
   return (
     <div className="record">
       <span className="record-title">Search Console 验证记录</span>
       <dl>
         <dt>网站地址</dt><dd className="mono" lang="en">{SITE}</dd>
+        {full && (<><dt>资源类型</dt><dd>网址前缀</dd></>)}
         <dt>验证方式</dt><dd>HTML 标签</dd>
+        {full && (<><dt>改了哪里</dt><dd>首页 head 里贴了验证标签</dd></>)}
         <dt>状态</dt><dd><span className="verified">✓ 已验证</span></dd>
-        {full && (<><dt>记录日期</dt><dd>今天的日期</dd><dt>明天读数用</dt><dd>自己网站的，或课程的 3 个月数据表</dd></>)}
+        {full && (<><dt>记录日期</dt><dd>今天的日期</dd><dt>明天读数用</dt><dd>自己网站的，或课程的 pages.csv</dd></>)}
       </dl>
     </div>
   );
@@ -60,7 +62,7 @@ function WelcomeSlide() {
     <Frame slideId="welcome" eyebrow="开场" tone="night" backdrop={<CoverBackdrop />}>
       <div className="cover" {...parallax}>
         <div className="cover-copy">
-          <h1 className="hero-title cover-in"><span className="shine">接上搜索控制台</span><br />验证你的网站</h1>
+          <h1 className="hero-title cover-in"><span className="shine">接上 Google Search Console</span><br />验证你的网站</h1>
           <p className="lead cover-in">SEO 就是搜索引擎优化。第一天只做一件事：把 Google 官方的免费工具 Search Console 接到你的网站上。</p>
           <ul className="meta-chips night cover-in">
             <li>约 {narration.durationMin} 分钟</li>
@@ -174,7 +176,7 @@ function CheckSlide() {
 
 const STEPS = [
   { no: 1, head: "登录", body: "打开 Search Console，用你的 Google 账号登录", out: "进入后台" },
-  { no: 2, head: "添加网站", body: "把地址栏里的网址整段复制，原样贴进去", out: "网址和地址栏一致" },
+  { no: 2, head: "添加网站", body: "选“网址前缀”，把地址栏里的网址整段复制，原样贴进去", out: "网址和地址栏一致" },
   { no: 3, head: "选验证方式", body: "向 Google 证明这个网站归你管：HTML 标签或 DNS", out: "按下面一种做好" },
   { no: 4, head: "点验证", body: "回到 Search Console 点验证", out: "看到“已验证”" }
 ] as const;
@@ -216,13 +218,13 @@ function DemoSlide() {
 /* ───────────── 6 · practice (flat) ───────────── */
 
 const TEMPLATE =
-  "Search Console 验证记录\n网站地址（照地址栏原样）：\n验证方式（HTML 标签 / DNS）：\n状态：\n记录日期：\n明天读数用（自己网站的数据 / 课程的 3 个月数据表）：";
+  "Search Console 验证记录\n网站地址（照地址栏原样）：\n资源类型（网址前缀 / 网域）：\n验证方式（HTML 标签 / DNS）：\n改了哪里：\n状态：\n记录日期：\n明天读数用（自己网站的表现报告 / 课程的 pages.csv）：";
 
 const CHECKS = [
   { id: "address", text: "网站地址和浏览器地址栏一字不差：https 还是 http、有没有 www 都对上" },
-  { id: "method", text: "写明了验证方式：HTML 标签还是 DNS" },
+  { id: "method", text: "写明了资源类型和验证方式：网址前缀还是网域，HTML 标签还是 DNS" },
   { id: "verified", text: "Search Console 显示“已验证”，记录里写了状态和日期" },
-  { id: "source", text: "写明明天读数用哪份数据：自己网站的，还是课程的 3 个月数据表" }
+  { id: "source", text: "写明明天读数用哪份数据：自己网站的表现报告，还是课程的 pages.csv" }
 ] as const;
 
 type PracticeSpec = { prompt: string };

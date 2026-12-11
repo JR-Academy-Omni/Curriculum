@@ -1,3 +1,7 @@
+## 2026-12-12 · 30 天入门 SEO Day 1、Day 24 课堂和课文对齐
+
+- 修正 30 天入门 SEO Day 1 AI 课堂（`lessons/thirtydays-seo-with-ai-d01-classroom`）：标题按逐日安排改成“接上 Google Search Console 并验证网站”（封面、页面标题、讲稿、package 描述）；讲稿来源说明改为依据课文 seo-with-ai-days-1.ts；验证记录按课文补成 7 行（加资源类型、改了哪里，明天读数写 pages.csv），演示第二步加“选网址前缀”，练习检查和完成样例同步。讲稿检查、类型检查通过，缩略图已重拍。Day 24（`thirtydays-seo-with-ai-d24-classroom`）完成样例里的速答段字数按课文的数法（汉字、数字、字母、标点各算 1 个，空格不算）改成 71 / 67 / 78。只有讲稿，未配音，Local，未部署
+
 ## 2026-12-12 · 30 天零基础编程 Day 12–16 AI 课堂
 
 - 新增 30 天零基础编程 Day 12–16 五节 AI 课堂课件（`lessons/thirtydays-coding-from-zero-d12..d16-classroom`，沿用 Day 1 的 3D 版式，小飞老师讲稿，每节 8 页，未配音，五节共用同一份 `src/styles.css` 和 `src/jsLab.tsx`）：Day 12 做一个迷你计算器（学员把 AI 给的 calculator.html 贴回页面，程序按 12 和 3 点四种运算，查 id、type="text"、15 / 9 / 36 / 4，"12"+"3"="123" 单独讲评）、Day 13 用数据自动生成卡片（在页面上给 script.js 写 projects 列表和循环，程序数卡片、查 className 和深色按钮，再加第 4 项；少逗号的真实 SyntaxError、只剩最后一张、没有边框三种错都在沙盒里真跑）、Day 14 输入框为空时给提示（学员加三道检查，程序把 day14-test-cases.txt 的 7 种输入和原来的算式都试一遍；0 / NaN / Infinity、没 trim、少 return 都是现场算出来的）、Day 15 让 AI 解释代码再自己改一处（学员自己改第 73 行并填行号，程序查 3.33 / 0.3、原来的结果和提示、只改了一行、行号对得上，可下载填好“改了哪一行”的 day15-change-note.md）、Day 16 写一页记账工具说明（页面上填字段表、汇总、第一版不做，程序查 3–5 个字段、“长什么样”是真实的值、汇总最多两条、不做至少 3 件，再把整页填进挑毛病的 AI 要求，学员确认改过后下载 tool-spec.md）。计算器、主页和说明模板逐字取自课文 coding-from-zero-code.ts / days-3.ts / days-4.ts。讲稿检查、类型检查、vite 构建、桌面与手机截图、review-slides、交互走查（先错后对）通过，缩略图已生成；`build:classroom` 因没有音频清单按预期停在配音检查。付费日不登记 lessons.html。Local，未部署

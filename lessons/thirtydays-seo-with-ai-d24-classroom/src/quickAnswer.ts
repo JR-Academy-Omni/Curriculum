@@ -32,7 +32,7 @@ export const ANSWERS = [
   { page: "squeaky-disc-brakes.html", question: "碟刹为什么会响？", before: "这个位置没有独立的短答案段", text: "碟刹异响最常见的原因是碟片沾了油：我们 2026 年 9–10 月接的 37 单里有 21 单是。先用异丙醇擦碟片，刹车片表面轻磨；刹车片被油浸透或不足 1.5 毫米就换新的。", from: "workshop-notes.md" }
 ] as const;
 
-/** Characters counted the way the lesson says: Chinese, digits and punctuation all count, spaces do not. */
+/** Characters counted the way the lesson says: every Chinese character, digit, letter and punctuation mark counts as 1, spaces do not. */
 export const countChars = (text: string) => text.replace(/\s/g, "").length;
 
 /** Every number that appears on pricing.html. */
