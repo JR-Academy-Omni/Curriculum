@@ -1,3 +1,7 @@
+## 2026-12-12 · 30 天入门 SEO Day 22–26 AI 课堂
+
+- 新增 30 天入门 SEO Day 22–26 五节 AI 课堂课件（`lessons/thirtydays-seo-with-ai-d22..d26-classroom`，沿用 Day 1 的 3D 版式，小飞老师讲稿，每节 8 页，五节共用一份 `src/styles/day.css`）：Day 22 死链和 404（在页面上改 old-page.html 和首页那行链接，DOMParser 查删掉春季活动链接、0 秒跳转到 pricing.html、内链直指新地址、链接文字不写“点击这里”）、Day 23 规范链接（改首页和价格页的 head，程序查 canonical 是正式 https 地址、价格页指向自己、每页只有一个）、Day 24 速答段（给价格页写 40–80 字速答段，上面的页面实时跟着变，程序查字数、第一句给价格、数字都在价格表里、不靠上下文不写口号）、Day 25 AI 搜索引用（审 4 行观察记录：没出现却写了来源、网址不是复制来的、下一步没法下手）、Day 26 和 Day 2 对比（填“抓取在改动之后吗”、给 3 页选判断、验算 23 ÷ 1510 的点击率）。课堂提问与练习按错法讲评，内容和数字取自 jr-ai-learning 逐日安排、课文和课程资料；第 4 天起是付费内容，不登记 lessons.html。讲稿检查、类型检查、vite 构建、桌面与手机截图、review-slides、交互走查（先错后对、显示答案）通过，缩略图已生成；只有讲稿，未配音（`build:classroom` 因没有音频清单按预期停在配音检查），Local，未部署
+
 ## 2026-12-12 · 30 天零基础编程 Day 22–26 AI 课堂
 
 - 新增 30 天零基础编程 Day 22–26 五节 AI 课堂课件（小飞老师，讲稿未配音，`voiceStatus: script-only`）：Day 22 修好“12.5元”算成 NaN（九行对照表，学员在页面上改 app.js，程序真的跑一遍九行）、Day 23 对比 AI 改动并拒绝一处（三处逐处留或撤回，按选择拼出 app.js 真的打开试）、Day 24 用 git 存下 5 个版本（终端输出是真的跑 git 2.51.0 记下的，贴 git log 逐条检查，点任一版本看那一版的页面）、Day 25 自己加一个想要的功能（9 页：先写 3 条验收标准并检查，再放进导出 CSV，程序记 6 笔、导出、查表头、两位小数和 \uFEFF、删一笔看总计）、Day 26 放到网上（检查网址样子并真的打开学员的 GitHub Pages 网址）。记账小工具代码逐字取自课文 coding-from-zero-code.ts；各课附 5 道中英小测和缩略图。付费天不登记 lessons.html。Local，未部署（`lessons/thirtydays-coding-from-zero-d2{2..6}-classroom`）

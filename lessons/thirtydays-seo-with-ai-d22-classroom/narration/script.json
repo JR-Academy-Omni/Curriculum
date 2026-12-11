@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-seo-with-ai-d22-classroom",
+  "course": "30 天入门 SEO",
+  "lesson": "Day 22 · 找出死链和 404，用跳转修好",
+  "teacher": "xiaofei",
+  "durationMin": 16,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "按 30 days 课堂的刘飞 2.0 写稿（小飞老师）；本系列正式配音的声音和字数上限待 Owner 批准后再录"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 22,
+    "lessonId": "seo-fix-404",
+    "note": "课文 apps/app/src/react-app/domains/career/content/thirty-days/seo-with-ai-days-5.ts（seo-fix-404）；材料 seo-with-ai-materials.ts 的 old-page.html、index.html、not-indexed-urls.csv、pages.csv；逐日安排 docs/30-days-series/plans/seo-with-ai.json Day 22。"
+  },
+  "summary": {
+    "takeaways": [
+      "没有替代内容就删链接，让它保持 404；有同主题的新页面，就永久跳转到那一页，不跳首页",
+      "跳转只是兜底，站内链接要直接改到新地址；GitHub Pages 用 0 秒 meta refresh，0 不能写成 5",
+      "改完按 F12 在 Network 里看状态码，把修法、新目标和验证结果写进修复表"
+    ],
+    "quiz": [
+      {
+        "id": "q1-404",
+        "slideId": "what",
+        "question": "What does a 404 status tell you?",
+        "questionZh": "404 这个状态说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The server could not find the page",
+            "labelZh": "服务器找不到这个页面"
+          },
+          {
+            "id": "b",
+            "label": "The page loads too slowly",
+            "labelZh": "页面打开太慢"
+          },
+          {
+            "id": "c",
+            "label": "The page has moved for good",
+            "labelZh": "页面永久搬家了"
+          },
+          {
+            "id": "d",
+            "label": "Google has stopped ranking the page",
+            "labelZh": "Google 不再给这个页面排名"
+          }
+        ],
+        "answer": "a",
+        "explanation": "404 是网址打不开时服务器返回的状态，意思是找不到页面。永久搬家是 301，和速度、排名都没关系。",
+        "explanationEn": "404 is the status a server returns when it cannot find the page. A permanent move is a 301; neither is about speed or rankings."
+      },
+      {
+        "id": "q2-no-replacement",
+        "slideId": "rule",
+        "question": "An old page is gone and nothing on your site covers the same topic. What do you do?",
+        "questionZh": "一个旧页面没了，站里也没有同主题的内容。你该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Redirect it to the home page",
+            "labelZh": "跳转到首页"
+          },
+          {
+            "id": "b",
+            "label": "Remove the links to it and let it stay a 404",
+            "labelZh": "删掉指向它的链接，让它保持 404"
+          },
+          {
+            "id": "c",
+            "label": "Make a copy of another page at that address",
+            "labelZh": "在这个地址复制一份别的页面"
+          },
+          {
+            "id": "d",
+            "label": "Block it in robots.txt",
+            "labelZh": "在 robots.txt 里拦掉"
+          }
+        ],
+        "answer": "b",
+        "explanation": "没有替代内容，就删掉指向它的链接，让它保持 404，Google 会慢慢不再抓。跳首页内容对不上，可能被当成软 404。",
+        "explanationEn": "With nothing to replace it, remove the links and let it stay a 404; Google gradually stops crawling it. Sending it to the home page does not match the content and may be treated as a soft 404."
+      },
+      {
+        "id": "q3-delay",
+        "slideId": "demo",
+        "question": "Your redirect page says content=\"5; url=pricing.html\". What is wrong?",
+        "questionZh": "你的跳转页写的是 content=\"5; url=pricing.html\"，哪里不对？",
+        "options": [
+          {
+            "id": "a",
+            "label": "pricing.html must be written as a full address",
+            "labelZh": "pricing.html 必须写完整网址"
+          },
+          {
+            "id": "b",
+            "label": "Nothing, 5 seconds is the standard",
+            "labelZh": "没问题，5 秒是标准写法"
+          },
+          {
+            "id": "c",
+            "label": "It waits 5 seconds, so Google treats it as a temporary redirect; it should be 0",
+            "labelZh": "它要等 5 秒，Google 会当成临时跳转，要写 0"
+          },
+          {
+            "id": "d",
+            "label": "meta refresh cannot point to another page",
+            "labelZh": "meta refresh 不能跳到别的页面"
+          }
+        ],
+        "answer": "c",
+        "explanation": "content 里的数字是等几秒再跳。0 秒的 meta refresh，Google 当作永久跳转；有等待时间的，它当临时跳转。",
+        "explanationEn": "The number in content is how many seconds to wait. Google treats a 0-second meta refresh as a permanent redirect and a delayed one as temporary."
+      },
+      {
+        "id": "q4-inner-links",
+        "slideId": "practice",
+        "question": "old-page.html now redirects to pricing.html. Why still change the link on the home page?",
+        "questionZh": "old-page.html 已经跳到 pricing.html 了，为什么首页那个链接还要改？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Otherwise the redirect stops working",
+            "labelZh": "不改的话跳转会失效"
+          },
+          {
+            "id": "b",
+            "label": "Links on your own site should point straight to the new address; the redirect is only a fallback",
+            "labelZh": "站内链接要直接指向新地址，跳转只是兜底"
+          },
+          {
+            "id": "c",
+            "label": "Google cannot read links on home pages",
+            "labelZh": "Google 读不到首页上的链接"
+          },
+          {
+            "id": "d",
+            "label": "It makes the page load faster than any redirect",
+            "labelZh": "这样首页会比任何跳转都快"
+          }
+        ],
+        "answer": "b",
+        "explanation": "跳转是给外面带着旧地址来的人兜底的。你自己站里的链接，要直接指向 pricing.html，不再绕一圈。",
+        "explanationEn": "A redirect catches people who arrive with the old address. Links on your own site should point straight to pricing.html instead of taking the detour."
+      },
+      {
+        "id": "q5-status",
+        "slideId": "verify",
+        "question": "With a meta refresh, Network shows old-page.html 200 and then pricing.html 200. What do you write in the log?",
+        "questionZh": "用 meta refresh 时，Network 里先是 old-page.html 200，再是 pricing.html 200。修复表里怎么写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The redirect failed, because there is no 301",
+            "labelZh": "跳转失败了，因为没有 301"
+          },
+          {
+            "id": "b",
+            "label": "Write 301, since that is what it means",
+            "labelZh": "写 301，反正意思一样"
+          },
+          {
+            "id": "c",
+            "label": "Leave the status column empty",
+            "labelZh": "状态码那一栏空着"
+          },
+          {
+            "id": "d",
+            "label": "Write what you saw: 200, then pricing.html 200",
+            "labelZh": "照实写：先 200，再到 pricing.html 200"
+          }
+        ],
+        "answer": "d",
+        "explanation": "meta refresh 在 Network 里不显示 301，这是正常的。看到什么写什么：先 200，随后 pricing.html 200。",
+        "explanationEn": "A meta refresh never shows as 301 in Network, and that is expected. Write what you saw: 200 first, then pricing.html 200."
+      }
+    ],
+    "next": "Day 23 · 检查规范链接和重复页面"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师，欢迎来到第 22 天。昨天你核对了 robots.txt 和站点地图，今天去找网站里打不开的链接。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看中间这张表，就是下课时你手里的东西：一份 404 与死链修复表。每个失效的网址，写清怎么修、修到哪、验过的状态码。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "练习网站里就有",
+          "text": "练习网站里正好藏着两个：一个早就没了的春季活动页，一个讲过期优惠的旧页面。今天就修这两个。"
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "title": "404 和死链",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "what-01",
+          "title": "404",
+          "text": "先认两个词。你看第一张卡，404 是网址打不开时，服务器回的一个状态，意思是找不到页面。"
+        },
+        {
+          "id": "what-02",
+          "title": "死链",
+          "text": "第二张，死链就是点了打不开的链接。少数 404 本身不伤网站，可页面里留着死链，读的人和 Google 都会撞墙。"
+        },
+        {
+          "id": "what-03",
+          "title": "旧页面还有人来",
+          "text": "第三张更可惜。old-page.html 这个旧页面，三个月里还有 610 次曝光、9 次点击。直接让它 404，这些人就白来了。"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "title": "两种修法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rule-01",
+          "title": "没有替代内容",
+          "text": "修法就两种。你看左边，spring-sale.html 是春季活动，早就结束了，站里也没有替它的页面。"
+        },
+        {
+          "id": "rule-02",
+          "title": "删链接",
+          "text": "这种就删掉指向它的链接，让它保持 404。404 本身没问题，Google 会慢慢不再来抓。"
+        },
+        {
+          "id": "rule-03",
+          "title": "跳到同主题的页面",
+          "text": "中间这张，old-page.html 讲的优惠结束了。可站里有同主题的价格页 pricing.html，那就永久跳转过去，也就是 301。它告诉浏览器和 Google：这个地址搬家了。"
+        },
+        {
+          "id": "rule-04",
+          "title": "别全跳首页",
+          "text": "右边这张别学：所有旧地址一股脑跳首页。读者要找价格，你把他送回了大门口。Google 一看内容对不上，可能当成软 404。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一道。看右边这张卡，old-page.html 该怎么修？在选项里选。"
+        }
+      ],
+      "practice": {
+        "id": "check-old-page",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。它还有人来，站里又有同主题的价格页，就永久跳到 pricing.html。来找优惠的人，至少能看到现在的价格。"
+          },
+          "wrong:home": {
+            "text": "跳是要跳的，可跳错了地方。来找优惠价格的人，到了首页还得自己找，Google 也可能当成软 404。跳到同主题的那一页，再选一次。"
+          },
+          "wrong:delete": {
+            "text": "删链接是给没有替代内容的页面用的。这一页还有 610 次曝光，站里也有价格页，直接让它 404 就白丢了这些人。再选一次。"
+          },
+          "other": {
+            "text": "不管它，搜到它的人点进来就是一面墙。它还有人来，站里也有同主题的页面，再想想该把人送到哪，再选一次。"
+          },
+          "revealed": {
+            "text": "答案是永久跳转到 pricing.html。还有人来、站里有同主题的新页面，就跳过去，不跳首页。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：五步修好死链",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "列死链",
+          "text": "看我操作。第一步列死链，有三个来源：Search Console 里写着“未找到”的网址；你从首页自己点一遍；还有搜索结果里点开是 404 的。"
+        },
+        {
+          "id": "demo-02",
+          "title": "定修法、改链接",
+          "text": "第二步按刚才的规则定修法。第三步先改链接，首页那句“点击这里查看优惠”，直接改成指向价格页。"
+        },
+        {
+          "id": "demo-03",
+          "title": "设跳转",
+          "text": "第四步设跳转。GitHub Pages 设不了服务器的 301，就用下面这段。这叫 0 秒的 meta refresh，Google 把它当永久跳转。"
+        },
+        {
+          "id": "demo-04",
+          "title": "写 0 不写 5",
+          "text": "注意 content 里写 0。写成 5，就是等 5 秒再跳，Google 会当成临时跳转。用 Cloudflare Pages 的，在 _redirects 里加右边这一行。"
+        },
+        {
+          "id": "demo-05",
+          "title": "验状态码",
+          "text": "第五步看状态码，按 F12 打开开发者工具，这一步待会儿细讲。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "改跳转页",
+          "text": "轮到你了。右边上面是 old-page.html 的全部代码。把它改成 0 秒跳到 pricing.html 的页面，指向春季活动的那行别留下。"
+        },
+        {
+          "id": "practice-02",
+          "title": "改首页那一行",
+          "text": "下面是首页那一行，让它直接链到 pricing.html，链接文字写清去哪里。改好点“检查”，左边四条会一条条告诉你结果。"
+        }
+      ],
+      "practice": {
+        "id": "fix-old-page",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。旧地址有了去处，首页也不再绕路。你自己的网站改完，记得在浏览器里亲手打开一次。"
+          },
+          "wrong:spring": {
+            "text": "页面里还有一个指向 spring-sale.html 的链接。那一页已经没了，把这一行删掉，或者干脆把整页换成跳转页。"
+          },
+          "wrong:redirect": {
+            "text": "还没找到跳转的那一行。在 head 里加一个 meta 标签，http-equiv 写 refresh。content 写 0，再加上 url 等于 pricing.html。"
+          },
+          "wrong:delay": {
+            "text": "跳转写对了，可 content 开头那个数字不是 0。有等待时间，Google 会当成临时跳转，改成 0 再检查。"
+          },
+          "wrong:target": {
+            "text": "跳是跳了，可目的地不是 pricing.html。看看 url 等号后面，写的是不是价格页，前面有没有多余的字。"
+          },
+          "wrong:inner": {
+            "text": "首页那一行还没指到 pricing.html。跳转是兜底，你自己站里的链接要直接写新地址，把 href 改成 pricing.html。"
+          },
+          "wrong:text": {
+            "text": "地址对了，可链接文字还是“点击这里”或者“优惠”。优惠已经结束了，写它真正去哪里，比如“查看保养价格”。"
+          },
+          "error": {
+            "text": "这两段看着不像网页代码。上面要是一整页 HTML，下面要是带链接的那一行，可以点“恢复原样”从头改。"
+          },
+          "other": {
+            "text": "没关系，一处一处来。先把上面换成跳转页，再改下面那一行，每改一处点一次检查。"
+          },
+          "revealed": {
+            "text": "现在没法操作也没关系。右边已经换成改好的样子，看看跳转那一行和首页那一行，回头照着改你自己的网站。"
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "把练习网站的 old-page.html 改成 0 秒跳到 pricing.html 的跳转页（不再链向已经 404 的 spring-sale.html），把 index.html 里指向 old-page.html 的链接直接改到 pricing.html、链接文字写清去哪里；发布后在 Network 里验状态码，填好 404 与死链修复表。",
+          "prompt": "请检查这份 404 与死链修复表：每一行有没有旧网址、怎么发现的、修法（删链接 / 改链接 / 跳转）、新目标、验证用的状态码；有没有哪一行写成了“跳首页”。只指出缺什么，不要替我编状态码。\n\n（贴上你的表）",
+          "checks": [
+            {
+              "id": "spring",
+              "text": "old-page.html 里不再有指向 spring-sale.html 的链接",
+              "good": "指向已经 404 的 spring-sale.html 的那一行删掉了，全站源代码里搜不到 spring-sale"
+            },
+            {
+              "id": "redirect",
+              "text": "old-page.html 是 0 秒跳到 pricing.html 的跳转页",
+              "good": "head 里有 meta http-equiv=\"refresh\" content=\"0; url=pricing.html\"，或托管上设好了 301；不跳首页"
+            },
+            {
+              "id": "inner",
+              "text": "首页那一行直接链到 pricing.html，不再经过 old-page.html",
+              "good": "index.html 里指向 old-page.html 的链接改成指向 pricing.html，源代码里搜不到 old-page"
+            },
+            {
+              "id": "text",
+              "text": "链接文字写清它去哪里，不再是“点击这里”或“优惠”",
+              "good": "链接文字说明去向，例如“查看保养价格”"
+            }
+          ],
+          "reference": "# 404 与死链修复表\n\n网站：https://www.example.com/｜日期：2026-11-23\n\n| 旧网址 | 怎么发现的 | 谁链到它 | 修法 | 新目标 | 验证（状态码） |\n|---|---|---|---|---|---|\n| spring-sale.html | 页面索引报告“未找到 (404)”，2026-10-26 被抓取 | old-page.html | 删链接。没有替代内容，页面保持 404 | 无 | 打开仍是 404；全站源代码里搜不到 spring-sale |\n| old-page.html | 手点：首页“点击这里”链到它，内容是已结束的夏季优惠；搜索里还有 610 次曝光、9 次点击 | index.html | 永久跳转到同主题的 pricing.html，不跳首页 | pricing.html | 先 200（0 秒 meta refresh），随后 pricing.html 200 |\n\n## 页面里改过的链接\n| 页面 | 原来 | 现在 |\n|---|---|---|\n| old-page.html | <a href=\"spring-sale.html\">上一期春季活动</a> | 整行删除（之后整页改成跳转） |\n| index.html | <a href=\"old-page.html\">点击这里</a>查看优惠。 | <a href=\"pricing.html\">查看保养价格</a>。 |\n\n跳转写法：GitHub Pages 不能设服务器端 301，用 0 秒 meta refresh（Google 当作永久跳转）；Cloudflare Pages 则在 _redirects 里写 /old-page.html /pricing.html 301。\n\n备注：不把旧页面一律跳首页。内容对不上，Google 可能当成软 404（页面看着正常，实际没有对应内容）。"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "改完看状态码",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "打开 Network",
+          "text": "改完不算完，要亲手验。Chrome 里按 F12，点 Network 这一栏，勾上保留日志，再打开 old-page.html。"
+        },
+        {
+          "id": "verify-02",
+          "title": "meta refresh 是两个 200",
+          "text": "用 meta refresh 的，你看左边。先是 old-page.html 200，再是 pricing.html 200。这里不会显示 301，这是正常的，照实写 200。"
+        },
+        {
+          "id": "verify-03",
+          "title": "301 的样子",
+          "text": "服务器设了 301 的，看右边：先 301，再到 pricing.html 200。再随手点开三个改过的页面，确认没有红色的 404。"
+        },
+        {
+          "id": "verify-04",
+          "title": "填进修复表",
+          "text": "最后把结果填进修复表。spring-sale.html 那一行写删链接，打开仍是 404，这也是合格的结果。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：先定修法再动手，站内链接直接改到新地址，改完亲手看一眼状态码。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天看另一种麻烦，同一份内容有好几个网址，我们去查规范链接和重复页面。"
+        }
+      ]
+    }
+  ]
+}
