@@ -1,6 +1,6 @@
 # Skills 与 Workflow、AI 开发流程、内容部署上网
 
-企业 AI 自动化实战营第四次课 · 120 分钟 · 21 页 · Talk Deck 3D（JR Craft）· 讲师 Lightman
+企业 AI 自动化实战营第四次课 · 120 分钟 · 22 页 · Talk Deck 3D（JR Craft）· 讲师 Lightman
 
 ```sh
 bun install
@@ -25,3 +25,8 @@ bun run build    # 构建到 dist/
 - `talk-deck-3d/scripts/shoot-deck.mjs` 1600×900 逐页截图 21 页：无坏图、无控制台错误；第 1、12 页“出画”提示是封面星空地面，属设计。逐页看过截图，修过留白、折行和截断的网址。
 - 未测：手机竖屏、打印导出 PDF、低配电脑流畅度、低运动模式下逐页画面。
 - Local · 未部署。
+
+## 检查记录（2026-12-12）
+
+- 新增第 10 页 Git 版本与文档管理原理图，原第 10–21 页顺延；共 22 页。
+- `bun run build` 通过；1600×900 逐页截图 22 页检查。

@@ -1,3 +1,7 @@
+## 2026-12-12 · 企业 AI 自动化实战营第四次课
+
+- 新增第 10 页「Git 管文档」原理图（四站流程、3 份文件 × 5 次提交的版本图、沿用与撤回），课件增至 22 页；同步 lessons.html、PRD 与讲师备注，未部署。(`lessons/enterprise-ai-automation-content-tools`)
+
 ## 2026-12-12 · 30 days 全系列课程结构写进 Skill
 
 - 更新 `thirty-days-series` Skill：加上课程结构（系列 → 6 段 → 每天 → 一节课堂 8 页）和动手练习的做法；新增 `references/course-structure.md`，9 个系列 270 天每天学什么、做完手里有什么，由 jr-ai-learning 的逐日安排生成，核对脚本会比对。
