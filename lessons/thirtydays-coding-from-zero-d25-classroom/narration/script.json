@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-coding-from-zero-d25-classroom",
+  "course": "30 天零基础编程（AI 陪你写）",
+  "lesson": "Day 25 · 自己加一个想要的功能",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "小飞老师（刘飞 2.0）。未配音：正式录音需 Owner 当次授权与字数上限"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "series": "coding-from-zero",
+    "day": 25,
+    "lessonId": "cfz-custom-feature",
+    "note": "讲稿依据 docs/30-days-series/plans/coding-from-zero.json 第 25 天与课文 apps/app/src/react-app/domains/career/content/thirty-days/coding-from-zero-days-5.ts（cfz-custom-feature）；代码取自 coding-from-zero-code.ts 的 tracker 第 20、23、25 天；验收标准取自课文第 2 步，提示词取自课文第 3 步。课件里导出的 CSV、总支出和报错，是把这些代码真的跑一遍得出的。"
+  },
+  "summary": {
+    "takeaways": [
+      "先写 3 条验收标准，每条写成“我做什么 → 应该看到什么”，再让 AI 动手",
+      "第 3 条永远写原来的功能还要照常：6 笔测试数据总支出还是 99.50",
+      "导出 CSV 要真用 Excel 或 Numbers 打开看一眼；中文乱码，看开头有没有 \\uFEFF"
+    ],
+    "quiz": [
+      {
+        "id": "q1-csv",
+        "slideId": "read",
+        "question": "What is a CSV file?",
+        "questionZh": "CSV 文件是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A picture of the page",
+            "labelZh": "页面的截图"
+          },
+          {
+            "id": "b",
+            "label": "A program that only runs in the browser",
+            "labelZh": "一种只能在浏览器里跑的程序"
+          },
+          {
+            "id": "c",
+            "label": "A table saved as text, with commas between cells, which Excel can open",
+            "labelZh": "用逗号分隔的表格文件，Excel 能打开"
+          },
+          {
+            "id": "d",
+            "label": "A backup made by git",
+            "labelZh": "git 做的备份"
+          }
+        ],
+        "answer": "c",
+        "explanation": "CSV 就是用逗号把格子分开的纯文本表格，Excel、Numbers 都能直接打开。",
+        "explanationEn": "A CSV is a plain-text table with commas between the cells. Excel and Numbers open it directly."
+      },
+      {
+        "id": "q2-third",
+        "slideId": "idea",
+        "question": "Why should the third acceptance check be about the features you already had?",
+        "questionZh": "为什么第 3 条验收标准要写原来的功能？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because a new feature can quietly break adding, deleting or the total",
+            "labelZh": "新功能可能悄悄弄坏新增、删除或者总计"
+          },
+          {
+            "id": "b",
+            "label": "Because three checks look more professional",
+            "labelZh": "写三条看起来更专业"
+          },
+          {
+            "id": "c",
+            "label": "Because the AI asks for it",
+            "labelZh": "因为 AI 要求这么写"
+          },
+          {
+            "id": "d",
+            "label": "Because old features cannot break",
+            "labelZh": "因为原来的功能不会坏"
+          }
+        ],
+        "answer": "a",
+        "explanation": "只试新功能，最容易漏掉被顺手改坏的老功能。第 3 条就是为这个写的：6 笔测试数据总支出还是 99.50。",
+        "explanationEn": "Trying only the new feature is how a broken old feature slips through. Check 3 exists for that: the 6 test expenses still total 99.50."
+      },
+      {
+        "id": "q3-bom",
+        "slideId": "verify",
+        "question": "Excel opens your expenses.csv and the Chinese text is garbled. What do you look for in app.js?",
+        "questionZh": "Excel 打开 expenses.csv，中文是乱码。去 app.js 里找什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whether the button id is export",
+            "labelZh": "按钮 id 是不是 export"
+          },
+          {
+            "id": "b",
+            "label": "Whether the line that builds the file starts with \\uFEFF",
+            "labelZh": "生成文件那行开头有没有 \\uFEFF"
+          },
+          {
+            "id": "c",
+            "label": "Whether toFixed(2) is there",
+            "labelZh": "有没有 toFixed(2)"
+          },
+          {
+            "id": "d",
+            "label": "Whether STORAGE_KEY is expense-entries",
+            "labelZh": "STORAGE_KEY 是不是 expense-entries"
+          }
+        ],
+        "answer": "b",
+        "explanation": "\\uFEFF 告诉 Excel 这是 UTF-8 编码，少了它中文就乱。",
+        "explanationEn": "\\uFEFF tells Excel the file is UTF-8; without it the Chinese text is garbled."
+      },
+      {
+        "id": "q4-null",
+        "slideId": "demo",
+        "question": "After adding the export code, the Console says:\n\nCannot read properties of null (reading 'addEventListener')\n\nWhat is the most likely reason?",
+        "questionZh": "加了导出代码以后，Console 报：\n\nCannot read properties of null (reading 'addEventListener')\n\n最可能是什么原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The browser is too old",
+            "labelZh": "浏览器太旧"
+          },
+          {
+            "id": "b",
+            "label": "There are no entries yet",
+            "labelZh": "还没有记录"
+          },
+          {
+            "id": "c",
+            "label": "The CSV is too long",
+            "labelZh": "CSV 太长了"
+          },
+          {
+            "id": "d",
+            "label": "The button is missing from index.html, or its id is spelled differently",
+            "labelZh": "按钮没加进 index.html，或者 id 拼得不一样"
+          }
+        ],
+        "answer": "d",
+        "explanation": "代码去找 id 是 export 的按钮，没找到就拿到 null，再给 null 绑点击就报这句。",
+        "explanationEn": "The code looks for the button with id export; when it is not there it gets null, and adding a click to null gives this error."
+      },
+      {
+        "id": "q5-rows",
+        "slideId": "practice-csv",
+        "question": "You export after adding the 6 test expenses. How many rows does the CSV have, counting the header?",
+        "questionZh": "记好 6 笔测试数据后导出，CSV 一共几行（算上表头）？",
+        "options": [
+          {
+            "id": "a",
+            "label": "6",
+            "labelZh": "6"
+          },
+          {
+            "id": "b",
+            "label": "7",
+            "labelZh": "7"
+          },
+          {
+            "id": "c",
+            "label": "3",
+            "labelZh": "3"
+          },
+          {
+            "id": "d",
+            "label": "1",
+            "labelZh": "1"
+          }
+        ],
+        "answer": "b",
+        "explanation": "第一行是表头 日期、金额、分类、备注，下面 6 行记录，一共 7 行，行数是记录数加 1。",
+        "explanationEn": "The first row is the header Date, Amount, Category, Note, then 6 rows of entries: 7 in all, one more than the entries."
+      }
+    ],
+    "next": "Day 26 · 放到网上能打开"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师。第二十五天，你第一次自己决定加什么功能。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边：多了一个导出 CSV 按钮，一点就下载一张表，Excel 能打开，月底发给家人看。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "今天的顺序",
+          "text": "顺序很重要：先写三条验收标准，再和 AI 一起做，最后三条一条条试。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先写怎样才算做完，再动手",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "为什么先写",
+          "text": "为什么先写标准？没有标准就让 AI 开做，来回改十轮，越改越乱，还说不清哪里不对。"
+        },
+        {
+          "id": "idea-02",
+          "title": "格式",
+          "text": "每条写成：我做什么，箭头，应该看到什么。点哪个按钮，文件叫什么，第一行是什么。"
+        },
+        {
+          "id": "idea-03",
+          "title": "第三条",
+          "text": "第三条永远写原来的功能。新增、删除、总计照常，六笔测试数据还是九十九块五。"
+        },
+        {
+          "id": "idea-04",
+          "title": "只加一个",
+          "text": "今天只加一个功能。另一个想法写进 acceptance.md 最下面，留到以后。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "能试的标准，和试不了的标准",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "read-01",
+          "title": "试不了的",
+          "text": "看左边这几句：导出功能正常，好用，好看。怎么试？试不了，谁都能说做完了。",
+          "tone": "humor"
+        },
+        {
+          "id": "read-02",
+          "title": "能试的",
+          "text": "右边这几句就能试：点导出 CSV，下载 expenses.csv；第一行是日期、金额、分类、备注。"
+        },
+        {
+          "id": "read-03",
+          "title": "CSV 是什么",
+          "text": "CSV 就是用逗号把格子分开的纯文本表格。Excel 和 Numbers 都能直接打开。"
+        }
+      ]
+    },
+    {
+      "id": "practice-acceptance",
+      "title": "你来写：3 条验收标准",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-acceptance-01",
+          "title": "写三条",
+          "text": "轮到你了。在左边写三条验收标准，每条一行，中间用箭头隔开。"
+        },
+        {
+          "id": "practice-acceptance-02",
+          "title": "点检查",
+          "text": "写好点检查。我看三件事：有没有箭头，有没有好用正常这种空话，第三条是不是写了原来的功能。"
+        }
+      ],
+      "practice": {
+        "id": "acceptance",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "好，三条都能动手试、能用眼睛判断，第三条也护住了原来的功能。复制进 acceptance.md。"
+          },
+          "wrong:count": {
+            "text": "要正好三条，每条一行。前两条写新功能，第三条写原来的功能。"
+          },
+          "wrong:arrow": {
+            "text": "有一条没写成我做什么、应该看到什么。中间加个箭头，后面写具体能看到的结果。"
+          },
+          "wrong:vague": {
+            "text": "有一条用了正常、好用这种词，没法试。改成具体动作和具体结果，比如文件叫什么、第一行是什么。"
+          },
+          "wrong:old": {
+            "text": "第三条没提原来的功能。写上新增、删除、总计照常，六笔测试数据还是九十九块五。"
+          },
+          "other": {
+            "text": "框里还是空的。先写三条，再点检查。"
+          },
+          "revealed": {
+            "text": "我们一起看参考写法：下载 expenses.csv；打开中文不乱码、第一行是表头、行数是记录数加一；原来的功能照常，还是九十九块五。"
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "在 acceptance.md 里先写 3 条验收标准，每条写成“我做什么 → 应该看到什么”，第 3 条写原来的功能还要照常。",
+          "prompt": "",
+          "checks": [
+            {
+              "id": "count",
+              "text": "正好 3 条",
+              "good": "前两条写新功能，第三条写原来的功能"
+            },
+            {
+              "id": "arrow",
+              "text": "每条写成“我做什么 → 应该看到什么”",
+              "good": "有动作，也有能看到的结果"
+            },
+            {
+              "id": "concrete",
+              "text": "没有“正常”“好用”“好看”这种试不了的话",
+              "good": "写具体的按钮、文件名、第一行"
+            },
+            {
+              "id": "old",
+              "text": "第 3 条写原来的功能照常",
+              "good": "新增、删除、总计、分类照常，6 笔测试数据还是 99.50"
+            }
+          ],
+          "reference": "**文件名**：acceptance.md\n\n功能：导出 CSV 表格\n为什么要它：月底把这个月的账发给家人看\n\n1. 点“导出 CSV” → 下载一个 expenses.csv\n2. 用 Excel 或 Numbers 打开 expenses.csv → 中文不乱码，第一行是 日期、金额、分类、备注，行数是记录数加 1\n3. 新增、删除、总计、分类统计 → 照常，记 6 笔测试数据总支出还是 99.50"
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：带着标准找 AI",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "发给 AI",
+          "text": "看我做。把 acceptance.md、index.html 和 app.js 一起发给 AI。提示词说清楚：只加新的，原来的一行都不改。"
+        },
+        {
+          "id": "demo-02",
+          "title": "第一处",
+          "text": "AI 给了两处改动。第一处在 index.html：按分类列表下面，加一行导出 CSV 按钮。"
+        },
+        {
+          "id": "demo-03",
+          "title": "第二处",
+          "text": "第二处在 app.js 末尾：点按钮时，把记录拼成表格，下载成 expenses.csv。开头那个 \\uFEFF，是给 Excel 看的。"
+        },
+        {
+          "id": "demo-04",
+          "title": "试一下",
+          "text": "放进去，刷新，点导出。右边就是真的导出来的表：表头一行，六笔记录，金额都是两位小数。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。小明只加了 app.js 那段，忘了加按钮。刷新以后，Console 会怎样？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "null-button",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。代码去找 id 是 export 的按钮，找不到就拿到 null，再给它绑点击，就报这句红字。"
+          },
+          "wrong:nothing": {
+            "text": "代码第一次运行就要找这个按钮，找不到会马上报错，不会等你点。再想想。"
+          },
+          "wrong:empty": {
+            "text": "表格空不空是导出以后的事。按钮都不存在，代码在一开始就卡住了。"
+          },
+          "other": {
+            "text": "想一想：代码要给一个不存在的按钮绑点击，会发生什么？"
+          },
+          "revealed": {
+            "text": "答案是第一个：Console 报 Cannot read properties of null。按钮没加进 index.html，或者 id 拼得不一样。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice-csv",
+      "title": "你来做：加上导出，3 条一起试",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-csv-01",
+          "title": "放进去",
+          "text": "轮到你了。把 AI 给你的两处改动，放进左边的 index.html 和 app.js。"
+        },
+        {
+          "id": "practice-csv-02",
+          "title": "按标准试",
+          "text": "点按我的三条试。我会记六笔测试数据，点导出，再删一笔，三条一条条告诉你过没过。"
+        },
+        {
+          "id": "practice-csv-03",
+          "title": "真打开",
+          "text": "最后一条要你自己做：用 Excel 或 Numbers 真打开下载的文件，看一眼中文。"
+        }
+      ],
+      "practice": {
+        "id": "csv-export",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三条全过。导出的表头、六行、两位小数都对，原来的九十九块五也没变。在验收结果里写上通过吧。"
+          },
+          "error": {
+            "text": "页面一打开就报错了，看一下红字说的是哪一行。多半是粘贴时少了一个括号。"
+          },
+          "wrong:button": {
+            "text": "Console 说找不到按钮。index.html 里加上导出 CSV 那行按钮，id 要是 export。"
+          },
+          "wrong:csv": {
+            "text": "导出的表格不对，或者根本没下载出来。对一下：第一行是日期、金额、分类、备注，下面每笔一行，金额两位小数。"
+          },
+          "wrong:bom": {
+            "text": "文件开头少了 \\uFEFF，Excel 打开中文会乱码。生成文件那行，在开头加上它。"
+          },
+          "wrong:old": {
+            "text": "新功能有了，老功能坏了。总支出不是九十九块五，或者删掉一笔不跟着变。对比一下 AI 改了哪里。"
+          },
+          "wrong:opened": {
+            "text": "机器检查都过了，还差你自己那一步：用 Excel 或 Numbers 真打开看一眼，再勾上。"
+          },
+          "other": {
+            "text": "两个文件都要有内容，放好再点按我的三条试。"
+          },
+          "revealed": {
+            "text": "我们一起看参考答案。index.html 加一行按钮，app.js 末尾加导出那段，原来的代码一行没动。"
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "把 AI 给的两处改动放进 index.html 和 app.js：按钮 <button id=\"export\" type=\"button\">导出 CSV</button> 和导出那段代码；按 acceptance.md 的 3 条一条条试，并用 Excel 或 Numbers 真打开 expenses.csv。",
+          "prompt": "我是编程零基础，在做一个记账小工具。下面是我写好的 3 条验收标准、index.html 和 app.js。请按这 3 条加上导出 CSV 的功能：只加新的按钮和新的代码，原来的代码一行都不要改；只用浏览器自带的功能，不装任何库。中文要能在 Excel 里正常显示。改完告诉我在哪个文件加了哪几行，并对照 3 条标准说明每条怎么试。\n\n（粘贴 acceptance.md）\n\n（粘贴 index.html）\n\n（粘贴 app.js）",
+          "checks": [
+            {
+              "id": "download",
+              "text": "点“导出 CSV”下载 expenses.csv",
+              "good": "文件名是 expenses.csv"
+            },
+            {
+              "id": "table",
+              "text": "第一行是表头，6 笔记录 6 行，金额两位小数，开头有 \\uFEFF",
+              "good": "Excel 打开中文正常"
+            },
+            {
+              "id": "old",
+              "text": "原来的功能照常",
+              "good": "6 笔总支出 99.50，删掉一笔跟着变"
+            },
+            {
+              "id": "opened",
+              "text": "自己用 Excel 或 Numbers 真打开看过",
+              "good": "中文不乱码"
+            }
+          ],
+          "reference": "**文件名**：index.html（只加一行）\n\n```html\n<ul id=\"summary\"></ul>\n<button id=\"export\" type=\"button\">导出 CSV</button>\n```\n\n**文件名**：app.js（加在最后那行 render(); 之前）\n\n```js\nconst exportButton = document.getElementById(\"export\");\n\nexportButton.addEventListener(\"click\", function () {\n  const rows = [[\"日期\", \"金额\", \"分类\", \"备注\"]];\n  for (const entry of entries) {\n    rows.push([entry.date, entry.amount.toFixed(2), entry.category, entry.note]);\n  }\n  const csv = rows.map(function (row) {\n    return row.map(function (cell) {\n      return '\"' + String(cell).replace(/\"/g, '\"\"') + '\"';\n    }).join(\",\");\n  }).join(\"\\r\\n\");\n  const file = new Blob([\"\\uFEFF\" + csv], { type: \"text/csv;charset=utf-8\" });\n  const link = document.createElement(\"a\");\n  link.href = URL.createObjectURL(file);\n  link.download = \"expenses.csv\";\n  link.click();\n});\n```"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "导出的表，和三个坑",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "做对的样子",
+          "text": "做完对一对。左边是真的导出的 expenses.csv，打开成表格就是这样：七行，表头加六笔。"
+        },
+        {
+          "id": "verify-02",
+          "title": "乱码",
+          "text": "中文乱码的话，看生成文件那行开头有没有 \\uFEFF。它告诉 Excel，这是 UTF-8 编码。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑",
+          "text": "三个坑：没写标准就让 AI 开做；只试新功能不试老功能；一次想加好几个功能。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天的方法，用在任何工作里都省时间：先写清怎样才算做完，再动手，最后一条条试。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们把记账小工具放到网上，手机也能打开。"
+        }
+      ]
+    }
+  ]
+}

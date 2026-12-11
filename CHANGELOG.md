@@ -1,3 +1,7 @@
+## 2026-12-12 · 30 天零基础编程 Day 22–26 AI 课堂
+
+- 新增 30 天零基础编程 Day 22–26 五节 AI 课堂课件（小飞老师，讲稿未配音，`voiceStatus: script-only`）：Day 22 修好“12.5元”算成 NaN（九行对照表，学员在页面上改 app.js，程序真的跑一遍九行）、Day 23 对比 AI 改动并拒绝一处（三处逐处留或撤回，按选择拼出 app.js 真的打开试）、Day 24 用 git 存下 5 个版本（终端输出是真的跑 git 2.51.0 记下的，贴 git log 逐条检查，点任一版本看那一版的页面）、Day 25 自己加一个想要的功能（9 页：先写 3 条验收标准并检查，再放进导出 CSV，程序记 6 笔、导出、查表头、两位小数和 \uFEFF、删一笔看总计）、Day 26 放到网上（检查网址样子并真的打开学员的 GitHub Pages 网址）。记账小工具代码逐字取自课文 coding-from-zero-code.ts；各课附 5 道中英小测和缩略图。付费天不登记 lessons.html。Local，未部署（`lessons/thirtydays-coding-from-zero-d2{2..6}-classroom`）
+
 ## 2026-12-12 · 30 天零基础编程 Day 27–30 AI 课堂
 
 - 新增 30 天零基础编程 Day 27–30 的 AI 课堂课件（`lessons/thirtydays-coding-from-zero-d27..d30-classroom`，沿用 Day 1 的 3D 版式，小飞老师讲稿，每节 8 页，未配音）：Day 27 找 3 个人试用、记下卡点，Day 28 根据反馈只改一处（删除前先确认），Day 29 把记账小工具写进个人主页，Day 30 结课展示（2 个网址 + 一页结课记录，系列结束）。记账工具、个人主页的 index.html / style.css / script.js、试用和结课模板逐字取自课文；画面里的记账小工具和个人主页都在沙盒里真的在跑（填“15块”被拦住、删除时弹出确认框、主页卡片用学员自己的第 3 项画出来）。四节共用一份 `src/components/live.tsx`。练习由程序检查：Day 27 查试用记录（三人各一节、卡点具体、原话加引号、共同问题标人、不写手机号），Day 28 查贴回的 deleteEntry（确认在第一行、别处没改），并在预览里点删除、先取消再确定，Day 29 查 projects 第 3 项（引号没坏、AI 和自己分开写、https 网址），Day 30 查 wrap-up.md（两个 https 网址、至少 3 条写了第几天的具体问题、AI / 我 / 拒绝过的一处、下一步）；“网上那一版”和“手机上打开过”由学员自己确认。讲稿检查、类型检查、桌面与手机截图、review-slides 与练习走查（先错后对）通过，缩略图已生成；`build:classroom` 因没有音频清单按预期停在配音检查。付费日不登记 lessons.html。Local，未部署

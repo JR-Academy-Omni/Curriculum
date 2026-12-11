@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-coding-from-zero-d22-classroom",
+  "course": "30 天零基础编程（AI 陪你写）",
+  "lesson": "Day 22 · 修好一个真实问题",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "小飞老师（刘飞 2.0）。未配音：正式录音需 Owner 当次授权与字数上限"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "series": "coding-from-zero",
+    "day": 22,
+    "lessonId": "cfz-fix-real-bug",
+    "note": "讲稿依据 docs/30-days-series/plans/coding-from-zero.json 第 22 天与课文 apps/app/src/react-app/domains/career/content/thirty-days/coding-from-zero-days-5.ts（cfz-fix-real-bug）；app.js 与 index.html 取自 coding-from-zero-code.ts 的 tracker.js[20]、tracker.js[22]、tracker.html[20]；对照表取自材料 day22-checks.md，测试数据取自 test-expenses.md。课件里的“修复前 / 修复后”结果是把这两份代码真的跑一遍得出的。"
+  },
+  "summary": {
+    "takeaways": [
+      "先把“修完应该怎样”写成一行行能试的对照表，先填修复前，再改代码",
+      "只改出问题的那几行：parseAmount 去掉“元”字，不是大于 0 的数字就拦住",
+      "修完把每一行都重试，原来就正常的 12.50 和 99.50 也要试"
+    ],
+    "quiz": [
+      {
+        "id": "q1-number",
+        "slideId": "read",
+        "question": "What does the old app.js turn the typed amount \"12.5$\" into?\n\nNumber(\"12.5$\")",
+        "questionZh": "旧的 app.js 会把输入的“12.5元”变成什么？\n\nNumber(\"12.5元\")",
+        "options": [
+          { "id": "a", "label": "12.5", "labelZh": "12.5" },
+          { "id": "b", "label": "12", "labelZh": "12" },
+          { "id": "c", "label": "NaN, which means \"not a number\"", "labelZh": "NaN，意思是“这不是一个数”" },
+          { "id": "d", "label": "0", "labelZh": "0" }
+        ],
+        "answer": "c",
+        "explanation": "Number 只认纯数字，后面多一个“元”字它就认不出来，给出 NaN。这一个 NaN 一路传下去，总支出和餐饮小计也都变成了 NaN。",
+        "explanationEn": "Number only accepts a plain number. One extra sign after it and the result is NaN. That NaN then spreads into the total and the Food subtotal."
+      },
+      {
+        "id": "q2-refresh",
+        "slideId": "read",
+        "question": "Why does the page break after a refresh?",
+        "questionZh": "为什么一刷新，页面就坏了？",
+        "options": [
+          { "id": "a", "label": "The browser deleted all entries", "labelZh": "浏览器把记录全删了" },
+          { "id": "b", "label": "NaN was saved as null, and calling toFixed on null fails", "labelZh": "NaN 存进浏览器变成了 null，对 null 调用 toFixed 就报错" },
+          { "id": "c", "label": "The file name changed", "labelZh": "文件名变了" },
+          { "id": "d", "label": "The page has too many entries", "labelZh": "记录太多了" }
+        ],
+        "answer": "b",
+        "explanation": "存进浏览器时 NaN 被存成 null。刷新后读出来，render 里对 null 调用 toFixed(2)，浏览器报 Cannot read properties of null (reading 'toFixed')。",
+        "explanationEn": "Saving NaN in the browser stores it as null. After a refresh, render calls toFixed(2) on null and the browser reports Cannot read properties of null (reading 'toFixed')."
+      },
+      {
+        "id": "q3-decimals",
+        "slideId": "demo",
+        "question": "With the fixed app.js, what is saved when you type 3.14159?",
+        "questionZh": "修好以后的 app.js，输入 3.14159 会记成多少？",
+        "options": [
+          { "id": "a", "label": "3.14", "labelZh": "3.14" },
+          { "id": "b", "label": "3.14159", "labelZh": "3.14159" },
+          { "id": "c", "label": "3", "labelZh": "3" },
+          { "id": "d", "label": "Nothing, it is stopped", "labelZh": "什么都不记，被拦住" }
+        ],
+        "answer": "a",
+        "explanation": "parseAmount 最后一行把金额四舍五入到两位小数，3.14159 记成 3.14。对照表里正好有这一行。",
+        "explanationEn": "The last line of parseAmount rounds to two decimals, so 3.14159 is saved as 3.14. The checks table has exactly this row."
+      },
+      {
+        "id": "q4-negative",
+        "slideId": "idea",
+        "question": "After the fix, you type -5 and click Add. What should happen?",
+        "questionZh": "修好以后，输入 -5 点“添加”，应该怎样？",
+        "options": [
+          { "id": "a", "label": "It is saved as 5", "labelZh": "记成 5" },
+          { "id": "b", "label": "It is saved and the total goes down by 5", "labelZh": "记上，总支出少 5" },
+          { "id": "c", "label": "The whole page clears", "labelZh": "整页清空" },
+          { "id": "d", "label": "A message says the amount must be above 0, and nothing is added", "labelZh": "提示金额要填大于 0 的数字，列表不多一条" }
+        ],
+        "answer": "d",
+        "explanation": "修复前 -5 会被记上，总支出反而变少。修好后，-5、0、abc 和空着都被拦住，提示“金额要填大于 0 的数字”，列表不多出一条。",
+        "explanationEn": "Before the fix -5 went in and lowered the total. After it, -5, 0, abc and an empty box are all stopped with the message, and the list stays the same."
+      },
+      {
+        "id": "q5-old-entry",
+        "slideId": "verify",
+        "question": "The fix is in, but the page still fails right after a refresh. What is the most likely cause?",
+        "questionZh": "已经修好了，可一刷新页面还是报错。最可能是什么原因？",
+        "options": [
+          { "id": "a", "label": "The fix did nothing", "labelZh": "修了等于没修" },
+          { "id": "b", "label": "The browser is too old", "labelZh": "浏览器太旧" },
+          { "id": "c", "label": "The old broken entry is still saved in the browser", "labelZh": "以前存下的坏记录还在浏览器里" },
+          { "id": "d", "label": "12.50 is refused", "labelZh": "12.50 被拦住了" }
+        ],
+        "answer": "c",
+        "explanation": "修代码不会自动清掉以前存下的坏记录。loadEntries 里的 filter 会把金额不是数字的那条丢掉；没有这段，就在 Console 运行 localStorage.removeItem(\"expense-entries\") 清掉重记。",
+        "explanationEn": "Fixing the code does not remove the broken entry saved earlier. The filter in loadEntries drops entries whose amount is not a number; without it, run localStorage.removeItem(\"expense-entries\") in the Console and enter the data again."
+      }
+    ],
+    "next": "Day 23 · 对比 AI 改动并拒绝一处"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        { "id": "welcome-01", "title": "欢迎", "text": "你好，我是小飞老师。第二十二天，我们把昨天写进问题描述的那个毛病，真的修好。" },
+        { "id": "welcome-02", "title": "修完的样子", "text": "你看右边这个记账小工具，金额填 abc，它不记，还提醒你该怎么填。下课时，你的小工具也是这样。" },
+        { "id": "welcome-03", "title": "要准备什么", "text": "要准备三样：昨天的问题描述 bug-report.md，第二十天的 app.js，还有六笔测试数据。" }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先写好修完该怎样，再动代码",
+      "phase": "讲解",
+      "segments": [
+        { "id": "idea-01", "title": "该记对的", "text": "修之前，先把修完应该怎样写下来。你看第一张卡：12.5元 要记成 12.50，3.14159 记成 3.14。" },
+        { "id": "idea-02", "title": "该拦住的", "text": "第二张：负五、零、abc，还有什么都不填，都要拦住，页面提示金额要填大于零的数字。" },
+        { "id": "idea-03", "title": "原来就好的", "text": "第三张最容易忘：原来正常的 12.50 照样能记，六笔测试数据总支出还是 99.50，刷新也不报错。" },
+        { "id": "idea-04", "title": "这就是对照表", "text": "这三张卡合起来，就是今天的材料 day22-checks.md。每一行都要亲手试，修复前填一遍，修复后再填一遍。" }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "毛病出在 Number 这一行",
+      "phase": "讲解",
+      "segments": [
+        { "id": "read-01", "title": "Number 认不出", "text": "看左边第 22 行。旧代码用 Number 把你填的字变成数。可 Number 只认纯数字，多一个元字，它就给你一个 NaN。" },
+        { "id": "read-02", "title": "NaN 变成 null", "text": "右边第二行是浏览器当场算出来的：NaN 存进浏览器的时候，被存成了 null，也就是空。" },
+        { "id": "read-03", "title": "刷新就报错", "text": "刷新以后读出这个 null，再叫它保留两位小数，浏览器就报错。右边红字就是这句，和你昨天在 Console 里抄的一样。", "tone": "humor" },
+        { "id": "read-04", "title": "只改这几行", "text": "所以要改的地方很小：读金额的那几行，再加一道检查。别的代码，一行都不用碰。" }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        { "id": "check-01", "title": "考考你", "text": "考你一下。AI 帮你改完，你试了 12.5元，记成了 12.50。现在能说修好了吗？在左边选。" }
+      ],
+      "practice": {
+        "id": "done-yet",
+        "kind": "choice",
+        "feedback": {
+          "correct": { "text": "对。对照表每一行都要试，尤其是 12.50 这种原来就正常的。修一个毛病，最怕顺手弄坏另一个。" },
+          "wrong:only-bug": { "text": "12.5元 只是其中一行。负五和 abc 还没试，原来能记的 12.50 也可能被误伤。再选一次。" },
+          "wrong:ai-said": { "text": "AI 说修好了不算数，它又没替你点过添加按钮。再选一次。", "tone": "humor" },
+          "other": { "text": "想一想右边那张表，你填满了几行？" },
+          "revealed": { "text": "答案是第二个：表里每一行都要重新试，包括原来就正常的 12.50 和六笔 99.50。" }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：只改读金额的那几行",
+      "phase": "演示",
+      "segments": [
+        { "id": "demo-01", "title": "发给 AI", "text": "看我做一遍。左上角是我发给 AI 的话：只改读金额的部分，加一个 parseAmount 函数，其他代码不要动。" },
+        { "id": "demo-02", "title": "parseAmount", "text": "AI 给回这个函数。先去掉元字，再变成数字；空的、不是数的、小于等于零的，都交回 null。" },
+        { "id": "demo-03", "title": "换掉旧的那行", "text": "然后在添加那段，用它换掉原来的 Number。拿到 null，就在页面上提示，不往列表里加。" },
+        { "id": "demo-04", "title": "一行行重试", "text": "存好，刷新，把对照表一行行重新试。你看右边，这一列是新代码真的跑出来的结果，九行都对上了。" }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        { "id": "practice-01", "title": "发给 AI", "text": "轮到你了。复制右边的要求，连同你的 bug-report.md 和 app.js，发给你用的 AI 助手。" },
+        { "id": "practice-02", "title": "放进编辑框", "text": "右下角的框里已经放好了第二十天的 app.js。照着 AI 的回答，把改动放进去。" },
+        { "id": "practice-03", "title": "跑一遍对照表", "text": "然后点跑对照表。我会把九行一行行替你试一遍，哪一行不对，左边那条就亮红。" }
+      ],
+      "practice": {
+        "id": "fix-amount",
+        "kind": "task",
+        "feedback": {
+          "correct": { "text": "漂亮，九行全对。12.5元 记成 12.50，该拦的都拦住了，原来的 99.50 也没被碰坏。" },
+          "wrong:yuan": { "text": "12.5元 还是没记成 12.50。看看 parseAmount 第一行，有没有先把元字去掉。" },
+          "wrong:stop": { "text": "负五或者 abc 还是被记上了。检查一下那个条件：不是数字的、小于等于零的，都要交回 null。" },
+          "wrong:strict": { "text": "检查太严了，正常的金额也被误伤。把这一行的结果告诉 AI，请它放宽到两位小数以内都算对。" },
+          "wrong:total": { "text": "六笔测试数据加起来不是 99.50，或者刷新以后报错了。看一眼 loadEntries 里有没有丢掉坏记录的那段。" },
+          "error": { "text": "代码一打开就报错了，红字在左边。多半是函数没粘全，或者名字拼错了，对照 parseAmount 的拼写和大小写。" },
+          "other": { "text": "还差一点。看左边哪条亮红，先改那一条，再跑一遍。" },
+          "revealed": { "text": "我们一起看答案。框里现在是修好的 app.js，和你的对一对，多了 parseAmount，读金额那两行也换了。" }
+        },
+        "spec": {
+          "version": 1,
+          "task": "按第 21 天的问题描述修好金额输入：12.5元 记成 12.50；-5、0、abc、空着都被拦住并提示；12.50 和 3.14159 照常；6 笔测试数据总支出 99.50，刷新后不报错。",
+          "prompt": "我是编程零基础，在做一个记账小工具。问题描述和 app.js 在下面。请只改读取金额的部分：加一个 parseAmount(text) 函数，先去掉“元”字和首尾空格，转成数字；空的、不是数字的、小于等于 0 的都返回 null；其他的四舍五入到两位小数再返回。“添加”时用它，返回 null 就在 message 里提示“金额要填大于 0 的数字，比如 12.5 或 12.50。”并且不添加。另外，读取浏览器里的旧记录时，把金额不是数字的坏记录丢掉。其他代码不要动。改完告诉我改了哪几行、为什么。\n\n（粘贴 bug-report.md）\n\n（粘贴 app.js）",
+          "checks": [
+            { "id": "yuan", "text": "12.5元 记成 12.50", "good": "列表新的一条金额是 12.50，总支出跟着加 12.50" },
+            { "id": "stop", "text": "-5、0、abc、空着都被拦住", "good": "页面提示金额要填大于 0 的数字，列表不多出一条" },
+            { "id": "strict", "text": "12.50 照样能记，3.14159 记成 3.14", "good": "正常金额不被误伤，最多两位小数" },
+            { "id": "total", "text": "6 笔测试数据总支出 99.50，刷新后不报错", "good": "原来的功能都在，Console 没有红字" }
+          ],
+          "reference": "**文件名**：app.js（第 22 天成品）\n\n加了 parseAmount 函数；“添加”里用 parseAmount 代替 Number(amountText)；loadEntries 里加了 filter，丢掉金额不是数字的坏记录。"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "修复前后，每一行都亲手试",
+      "phase": "讲解",
+      "segments": [
+        { "id": "verify-01", "title": "修复前", "text": "做完对一对。你看中间这一列，是旧代码真的跑出来的：12.5元 是 NaN，负五被记上了，总支出反而少了。" },
+        { "id": "verify-02", "title": "修复后", "text": "最右边一列是修好以后：该记的记对，该拦的拦住，99.50 一分没少。你的表也该是这样。" },
+        { "id": "verify-03", "title": "旧的坏记录", "text": "还有一个坑：修好了，一刷新还是报错。那是昨天那条坏记录还躺在浏览器里。" },
+        { "id": "verify-04", "title": "怎么清掉", "text": "loadEntries 里那段 filter 会把它丢掉。没有这段，就在 Console 里运行下面这行，清掉重记。" }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        { "id": "wrap-01", "title": "今天学会的", "text": "今天三件事：先写对照表，只改出问题的那几行，修完每一行都重试，包括原来就好的。" },
+        { "id": "wrap-02", "title": "下课前", "text": "下课前有五道小题。明天，我们请 AI 优化一遍代码，你来逐处对比，拒绝一处不该改的。" }
+      ]
+    }
+  ]
+}

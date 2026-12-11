@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-coding-from-zero-d23-classroom",
+  "course": "30 天零基础编程（AI 陪你写）",
+  "lesson": "Day 23 · 对比 AI 改动并拒绝一处",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "小飞老师（刘飞 2.0）。未配音：正式录音需 Owner 当次授权与字数上限"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "series": "coding-from-zero",
+    "day": 23,
+    "lessonId": "cfz-review-ai-diff",
+    "note": "讲稿依据 docs/30-days-series/plans/coding-from-zero.json 第 23 天与课文 apps/app/src/react-app/domains/career/content/thirty-days/coding-from-zero-days-5.ts（cfz-review-ai-diff）；app.js 取自 coding-from-zero-code.ts 的 tracker.js[22]、tracker.js[23]，app-ai-suggested.js 按课文同样的两处替换生成；对比记录取自课文成品 ai-review.md。课件里的“刷新后几笔、总支出、光标”是把这几份代码真的跑一遍得出的。"
+  },
+  "summary": {
+    "takeaways": [
+      "AI 交回整份代码，先存成新文件，别覆盖自己的 app.js",
+      "逐处对比，每一处都在页面上试过，再决定留还是撤回",
+      "拒绝的理由写你亲眼看到的后果，比如“刷新后 6 笔不见了”“99.50 变成 100”"
+    ],
+    "quiz": [
+      {
+        "id": "q1-colors",
+        "slideId": "read",
+        "question": "In VS Code's compare view, what do the red and the green lines mean?",
+        "questionZh": "VS Code 的对比窗口里，红色和绿色的行分别是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Red: errors; green: correct code",
+            "labelZh": "红色是报错，绿色是对的代码"
+          },
+          {
+            "id": "b",
+            "label": "Red: lines removed; green: lines added",
+            "labelZh": "红色是删掉的行，绿色是新加的行"
+          },
+          {
+            "id": "c",
+            "label": "Red: the AI's lines; green: your lines",
+            "labelZh": "红色是 AI 写的，绿色是你写的"
+          },
+          {
+            "id": "d",
+            "label": "Red: comments; green: code",
+            "labelZh": "红色是注释，绿色是代码"
+          }
+        ],
+        "answer": "b",
+        "explanation": "对比窗口只说“哪里不一样”：红色是改动里删掉的行，绿色是新加的行。好不好，要你自己试过才知道。",
+        "explanationEn": "The compare view only shows what differs: red lines were removed and green lines were added. Whether a change is good, you find out by trying it."
+      },
+      {
+        "id": "q2-round",
+        "slideId": "demo",
+        "question": "The AI changed the total line to this. With the 6 test expenses, what does the page show?\n\ntotalText.textContent = Math.round(total);",
+        "questionZh": "AI 把总计那行改成了下面这样。记好 6 笔测试数据，页面上的总支出显示多少？\n\ntotalText.textContent = Math.round(total);",
+        "options": [
+          {
+            "id": "a",
+            "label": "99.50",
+            "labelZh": "99.50"
+          },
+          {
+            "id": "b",
+            "label": "99",
+            "labelZh": "99"
+          },
+          {
+            "id": "c",
+            "label": "100",
+            "labelZh": "100"
+          },
+          {
+            "id": "d",
+            "label": "NaN",
+            "labelZh": "NaN"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Math.round 四舍五入到整数，99.5 变成 100，分钱丢了。原来的 total.toFixed(2) 保留两位小数，显示 99.50。",
+        "explanationEn": "Math.round rounds to a whole number, so 99.5 becomes 100 and the cents are lost. The original total.toFixed(2) keeps two decimals and shows 99.50."
+      },
+      {
+        "id": "q3-save-new",
+        "slideId": "idea",
+        "question": "The AI hands back a whole new app.js. What do you do first?",
+        "questionZh": "AI 交回一整份新的 app.js，你第一步做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Save it as a new file such as app-ai-suggested.js, and keep your app.js",
+            "labelZh": "存成新文件，比如 app-ai-suggested.js，自己的 app.js 留着"
+          },
+          {
+            "id": "b",
+            "label": "Paste it over your app.js",
+            "labelZh": "直接粘贴覆盖自己的 app.js"
+          },
+          {
+            "id": "c",
+            "label": "Delete your backup folder",
+            "labelZh": "把备份文件夹删掉"
+          },
+          {
+            "id": "d",
+            "label": "Ask the AI to improve it again",
+            "labelZh": "让 AI 再优化一遍"
+          }
+        ],
+        "answer": "a",
+        "explanation": "整份覆盖，前一天修好的东西可能被悄悄盖掉。先备份文件夹，AI 的版本存成新文件，对比完只搬你要的那几行。",
+        "explanationEn": "Pasting over the whole file can silently undo yesterday's fix. Back up the folder, save the AI's version as a new file, compare, and move over only the lines you want."
+      },
+      {
+        "id": "q4-come-back",
+        "slideId": "verify",
+        "question": "You undo the change and STORAGE_KEY is \"expense-entries\" again. Do the 6 earlier entries come back?",
+        "questionZh": "你撤回了改动，STORAGE_KEY 又是 \"expense-entries\"。以前那 6 笔会回来吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "No, they were deleted",
+            "labelZh": "不会，已经被删了"
+          },
+          {
+            "id": "b",
+            "label": "Only if you enter them again",
+            "labelZh": "要重新记一遍才有"
+          },
+          {
+            "id": "c",
+            "label": "Only on another computer",
+            "labelZh": "换一台电脑才有"
+          },
+          {
+            "id": "d",
+            "label": "Yes, they were still saved under expense-entries",
+            "labelZh": "会，它们一直存在 expense-entries 下面"
+          }
+        ],
+        "answer": "d",
+        "explanation": "改名字没有删任何记录，只是新代码去另一个名字下面找。名字换回 expense-entries，6 笔就又读出来了，总支出 99.50。",
+        "explanationEn": "Renaming deleted nothing; the new code just looked under another name. Switch back to expense-entries and the 6 entries are read again, total 99.50."
+      },
+      {
+        "id": "q5-own-list",
+        "slideId": "verify",
+        "question": "The AI lists the changes it made. Is that enough?",
+        "questionZh": "AI 自己列出了它改了哪几处。这样够了吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, the AI knows what it changed",
+            "labelZh": "够了，AI 最清楚自己改了什么"
+          },
+          {
+            "id": "b",
+            "label": "Yes, if the list is long",
+            "labelZh": "清单够长就够了"
+          },
+          {
+            "id": "c",
+            "label": "No, check it yourself with the compare view or Ctrl+F",
+            "labelZh": "不够，用对比窗口或者 Ctrl+F 自己核一遍"
+          },
+          {
+            "id": "d",
+            "label": "No, ask a second AI instead",
+            "labelZh": "不够，再找另一个 AI 问"
+          }
+        ],
+        "answer": "c",
+        "explanation": "AI 自己列的清单也会漏。用 VS Code 的比较功能，或者 Ctrl+F（Mac 按 Cmd+F）在两份文件里搜 STORAGE_KEY 和 toFixed，自己对一遍。",
+        "explanationEn": "The AI's own list can miss things. Use VS Code's compare, or search both files for STORAGE_KEY and toFixed with Ctrl+F (Cmd+F on a Mac)."
+      }
+    ],
+    "next": "Day 24 · 用 git 存下 5 个版本"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师。第二十三天，我们请 AI 优化一遍代码，然后你来当审稿人。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看右边，这是 AI 交回来的改动，一共三处。下课时，你会留下一处，拒绝两处，还能说清为什么。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "要准备什么",
+          "text": "要准备三样：第二十二天修好的 app.js，AI 交回的那份新文件，还有六笔测试数据。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "AI 交回整份代码，先对比，再接受",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "存新文件",
+          "text": "先说规矩。第一张卡：AI 交回的整份代码，存成一个新文件。不要覆盖你自己的 app.js。"
+        },
+        {
+          "id": "idea-02",
+          "title": "逐处对比",
+          "text": "第二张：两份文件逐行对比，数清楚它到底改了几处。别只看它自己说改了什么。"
+        },
+        {
+          "id": "idea-03",
+          "title": "每处单独试",
+          "text": "第三张：每一处都在页面上试一遍，有用的留下，没要求又带来问题的，撤回。"
+        },
+        {
+          "id": "idea-04",
+          "title": "为什么这么麻烦",
+          "text": "AI 很爱顺手多改几处，像个热心的装修师傅，你只让他换个灯泡，他把墙也刷了。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "对比窗口：红色删掉，绿色新加",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "read-01",
+          "title": "第一处",
+          "text": "这是对比的结果。看第一处：添加那段末尾，多了一行 amountInput.focus，让光标回到金额框。"
+        },
+        {
+          "id": "read-02",
+          "title": "第二处",
+          "text": "第二处在文件第二行：存储的名字，从 expense-entries 改成了 expenses。我们没让它改名字。"
+        },
+        {
+          "id": "read-03",
+          "title": "第三处",
+          "text": "第三处是算总计那行：toFixed 两位小数，被换成了 Math.round 取整。旁边的注释还写着保留两位小数。"
+        },
+        {
+          "id": "read-04",
+          "title": "怎么打开对比",
+          "text": "怎么打开这个窗口？在 VS Code 里，先右键 app.js，选择以进行比较。再右键 AI 那份，选与已选项目进行比较。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。存储名从 expense-entries 改成 expenses 以后，刷新页面，以前记的六笔会怎样？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "key-rename",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。记录还存在 expense-entries 下面，新代码去 expenses 里找，当然一笔也找不到。"
+          },
+          "wrong:same": {
+            "text": "名字一换，新代码就去另一个地方找了。旧记录还在原来的名字下面，再想想页面上会看到什么。"
+          },
+          "wrong:crash": {
+            "text": "页面不会报错，它只是安安静静地显示一个空列表，这才更吓人。再选一次。"
+          },
+          "other": {
+            "text": "想一想：记录存在哪个名字下面，新代码又去哪个名字下面找？"
+          },
+          "revealed": {
+            "text": "答案是第二个：以前的账看起来全不见了。其实没删，只是新代码找错了地方。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：把 AI 的版本拿来试一遍",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "换上 AI 的版本",
+          "text": "看我试。先把自己的 app.js 改名 app-mine.js，再把 AI 那份暂时改名成 app.js，打开页面。"
+        },
+        {
+          "id": "demo-02",
+          "title": "账不见了",
+          "text": "你看右边：左边是我的版本，六笔都在。换成 AI 的版本，列表空了，一笔都没有。"
+        },
+        {
+          "id": "demo-03",
+          "title": "记一笔",
+          "text": "我在 AI 的版本里记一笔，光标确实回到了金额框，这一处是好的。可总支出显示的是整数。"
+        },
+        {
+          "id": "demo-04",
+          "title": "三处的结果",
+          "text": "下面三张卡，是三处改动各自试出来的结果。一个帮了忙，两个惹了祸。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "逐处决定",
+          "text": "轮到你了。左边三处改动，每一处选留下还是撤回。撤回的，选一个你看到的后果当理由。"
+        },
+        {
+          "id": "practice-02",
+          "title": "拼出来试",
+          "text": "选好了，点右边的按钮。我按你的选择拼出 app.js，真的打开试一遍，你看看结果对不对。"
+        }
+      ],
+      "practice": {
+        "id": "keep-or-undo",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮。留下光标那一行，撤回改名和取整，理由都是你亲眼看到的。右边这份对比记录，就是今天的成品。"
+          },
+          "wrong:key": {
+            "text": "你留下了改名字那一处，以前的六笔又不见了。这一处我们没要求，撤回它。"
+          },
+          "wrong:round": {
+            "text": "总支出又变成整数了，99.50 成了 100。取整这一处要撤回，分钱不能丢。"
+          },
+          "wrong:focus": {
+            "text": "光标那一行其实帮了忙，连着记账不用再点一下金额框。试试留下它。"
+          },
+          "wrong:reason": {
+            "text": "撤回得对，可理由对不上。看一眼右边的结果，写你亲眼看到的那个后果。"
+          },
+          "other": {
+            "text": "三处都要选，撤回的也要选理由，选好再点一次。"
+          },
+          "revealed": {
+            "text": "我们一起看答案：第一处留下，第二、第三处撤回。最后的 app.js 就是第二十二天的版本，多了光标那一行。"
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "逐处对比 app.js（第 22 天）和 app-ai-suggested.js：留下有用的一处，拒绝并撤回不需要的改动，在 ai-review.md 里写清每一处的改前、改后、留不留和理由。",
+          "prompt": "下面是同一个文件的两个版本：先是我原来的 app.js，后是你优化后的版本。请把每一处不同都列出来，每处写：第几行、改前、改后、这样改会让页面有什么变化。不要漏，也不要再改代码。\n\n（粘贴 app.js）\n\n（粘贴 app-ai-suggested.js）",
+          "checks": [
+            {
+              "id": "focus",
+              "text": "第 1 处 amountInput.focus()：留下",
+              "good": "记完一笔光标回到金额框，连着记不用再点"
+            },
+            {
+              "id": "key",
+              "text": "第 2 处存储名改成 expenses：撤回，理由是刷新后以前的账不见了",
+              "good": "STORAGE_KEY 还是 expense-entries，以前的 6 笔都在"
+            },
+            {
+              "id": "round",
+              "text": "第 3 处 Math.round：撤回，理由是总支出丢了分钱",
+              "good": "总支出还是 99.50，两位小数"
+            },
+            {
+              "id": "reason",
+              "text": "每条理由都是试出来的现象",
+              "good": "不是“感觉不好”，而是页面上看到的变化"
+            }
+          ],
+          "reference": "**文件名**：ai-review.md\n\n| # | 在哪 | 改前 | 改后 | 留不留 | 理由 |\n|---|---|---|---|---|---|\n| 1 | “添加”那段末尾 | （没有这一行） | amountInput.focus(); | 留 | 记完一笔，光标回到金额框，连着记不用再点一下。 |\n| 2 | 文件第 2 行 | const STORAGE_KEY = \"expense-entries\"; | const STORAGE_KEY = \"expenses\"; | 不留，撤回 | 换了名字以后刷新，以前记的 6 笔全不见了。 |\n| 3 | render 函数里算总计那行 | totalText.textContent = total.toFixed(2); | totalText.textContent = Math.round(total); | 不留，撤回 | 总支出从 99.50 变成了 100，分钱丢了。 |\n\n结果：只接受第 1 处。最后的 app.js = 第 22 天的版本 + 第 1 处那一行。"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "最后的 app.js：只多了一行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "做对的样子",
+          "text": "做完对一对。左边是最后的 app.js：存储名还是 expense-entries，总计还是两位小数。只多了光标那一行。"
+        },
+        {
+          "id": "verify-02",
+          "title": "试出来的结果",
+          "text": "下面是它真的跑出来的：以前的六笔都在，总支出 99.50，记完一笔光标回到金额框。"
+        },
+        {
+          "id": "verify-03",
+          "title": "两个坑",
+          "text": "再看右边两个坑。整份粘贴覆盖，前一天修好的东西可能被悄悄盖掉；看着专业就全收，也不行。"
+        },
+        {
+          "id": "verify-04",
+          "title": "第三个坑",
+          "text": "还有，AI 自己列的改动清单也会漏。用对比窗口，或者 Ctrl+F 搜 STORAGE_KEY 和 toFixed，自己核一遍。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天三件事：AI 的版本存成新文件，逐处对比、逐处试，拒绝的理由写你亲眼看到的后果。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们用 git 给记账小工具存下五个版本，以后改坏了也能看回去。"
+        }
+      ]
+    }
+  ]
+}
