@@ -1,0 +1,26 @@
+import './styles/jr-craft.css';
+import './styles/presentation.css';
+import './styles/deck.css';
+import './styles/depth.css';
+import './styles/employer.css';
+import SlideEngine from './components/SlideEngine';
+import {notes} from './data/notes';
+import S01_Cover from './components/slides/S01_Cover';
+import S02_Programme from './components/slides/S02_Programme';
+import S03_Relevance from './components/slides/S03_Relevance';
+import S04_Prerequisites from './components/slides/S04_Prerequisites';
+import S05_Map from './components/slides/S05_Map';
+import S06_Foundations from './components/slides/S06_Foundations';
+import S07_Retrieval from './components/slides/S07_Retrieval';
+import S08_Agents from './components/slides/S08_Agents';
+import S09_Memory from './components/slides/S09_Memory';
+import S10_Quality from './components/slides/S10_Quality';
+import S11_Projects from './components/slides/S11_Projects';
+import S12_Projects from './components/slides/S12_Projects';
+import S13_Architecture from './components/slides/S13_Architecture';
+import S14_Delivery from './components/slides/S14_Delivery';
+import S15_Transfer from './components/slides/S15_Transfer';
+import S16_Evidence from './components/slides/S16_Evidence';
+import S17_Reimbursement from './components/slides/S17_Reimbursement';
+import S18_Sources from './components/slides/S18_Sources';
+export default function App(){return <SlideEngine notes={notes}><S01_Cover/><S02_Programme/><S03_Relevance/><S04_Prerequisites/><S05_Map/><S06_Foundations/><S07_Retrieval/><S08_Agents/><S09_Memory/><S10_Quality/><S11_Projects/><S12_Projects/><S13_Architecture/><S14_Delivery/><S15_Transfer/><S16_Evidence/><S17_Reimbursement/><S18_Sources/></SlideEngine>}
