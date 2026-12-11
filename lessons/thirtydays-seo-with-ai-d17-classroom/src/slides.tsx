@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import narration from "../narration/script.json";
 import { CoverBackdrop, Orbit } from "./components/CoverScene";
 import { parallax, useActiveNode } from "./components/depth";
-import { ChoiceQuestion, CopyBox, Frame, inLang, show, usePractice } from "./kit";
+import { ChoiceQuestion, CopyBox, Frame, asset, inLang, show, usePractice } from "./kit";
 import { useStep } from "./lessonContext";
 
 /*
@@ -223,7 +223,7 @@ function NotesSlide() {
           ))}
         </ol>
       </div>
-      <p className={`data-note ${show(step, 2)}`}>照片课程包里没有文件：在文中写明拍的是什么和文件名，发布时显示不出来是正常的。</p>
+      <p className={`data-note ${show(step, 2)}`}>照片在练习包的 images 文件夹里（<a href={asset("practice/brake-pads-oil.jpg")} download="brake-pads-oil.jpg">在这里下载 brake-pads-oil.jpg</a>）：在文中写明拍的是什么和文件名，发布时把照片一起上传。</p>
     </Frame>
   );
 }

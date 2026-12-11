@@ -57,8 +57,8 @@ export const REFERENCE: Brief = {
     "每个刹车 $25，10–25 分钟，刹车片另算 $35–$55"
   ],
   record: "workshop-notes.md（阿森的工单记录，2026 年 9–10 月）",
-  link1: "https://www.brake-maker.example/manuals/disc-brake-pads",
-  link2: "https://www.lube-maker.example/chain-lube-spray"
+  link1: "https://www.sram.com/en/learn/disc-brake-troubleshooting",
+  link2: "https://www.liqui-moly.com/en/gb/bike-chain-spray-p003247.html"
 };
 
 export type BriefCheck = "words" | "reader" | "questions" | "extra" | "sources";

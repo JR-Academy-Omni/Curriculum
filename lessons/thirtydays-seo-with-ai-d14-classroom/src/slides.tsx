@@ -4,7 +4,7 @@ import narration from "../narration/script.json";
 import { CoverBackdrop, Orbit } from "./components/CoverScene";
 import { parallax, useActiveNode } from "./components/depth";
 import { type Compressed, IMAGES, type ImageCheck, type ImageRow, type Inspection, REFERENCE, TOTAL_BEFORE, compressPhoto, emptyRows, inspectSheet } from "./images";
-import { ChoiceQuestion, Frame, inLang, show, usePractice } from "./kit";
+import { ChoiceQuestion, Frame, asset, inLang, show, usePractice } from "./kit";
 import { useStep } from "./lessonContext";
 
 /*
@@ -50,7 +50,7 @@ function WelcomeSlide() {
             <li>1 次课堂提问</li>
             <li>在这页上压缩</li>
           </ul>
-          <p className={`no-site${at(step, 2)}`}>练习包里没有原图：压缩用你手机里的 5 张照片，在课堂练习页上直接压</p>
+          <p className={`no-site${at(step, 2)}`}>5 张原图在练习包的 images 文件夹里，练习页上点文件名就能下载，下载后直接在这页上压</p>
         </div>
         <div className="cover-stage">
           <Orbit items={["文件名", "替代文字", "KB", "width", "height"]} cx={400} cy={300} rx={350} ry={225} />
@@ -257,7 +257,7 @@ function PracticeSlide() {
 
   let note: { tone: "right" | "wrong"; text: string } | null = null;
   if (outcome === "correct") note = { tone: "right", text: "四条都过了：这一页的图轻了，也说得清了" };
-  else if (revealed) note = { tone: "right", text: "表里是课程的参考，压缩后的体积以你自己的照片为准" };
+  else if (revealed) note = { tone: "right", text: "表里是课程的参考，压缩后的体积以你实际压出来的为准" };
   else if (result?.failed) note = { tone: "wrong", text: "标黄的那条按老师说的改，改好再点检查" };
   else if (published === false) note = { tone: "wrong", text: "新图上传、img 改好、发布后，再点“都显示了”" };
   else if (allPassed && !published) note = { tone: "right", text: "表填对了。改到页面上发布后，点“都显示了”" };
@@ -280,7 +280,7 @@ function PracticeSlide() {
                 const out = files[i];
                 return (
                   <tr key={image.file}>
-                    <td className="old"><span className="mono" lang="en">{image.file}</span><small>{image.shows}</small></td>
+                    <td className="old"><a className="mono" lang="en" href={asset(`practice/${image.file}`)} download={image.file}>{image.file}</a><small>{image.shows}</small></td>
                     <td><input lang="en" value={rows[i].name} onChange={(e) => edit(i, { name: e.target.value })} disabled={done} placeholder="xxx-xxx-xxx.jpg" aria-label={`第 ${i + 1} 张新文件名`} /></td>
                     <td><input value={rows[i].alt} onChange={(e) => edit(i, { alt: e.target.value })} disabled={done} placeholder="图里是什么" aria-label={`第 ${i + 1} 张替代文字`} /></td>
                     <td><input inputMode="numeric" value={rows[i].before} onChange={(e) => edit(i, { before: e.target.value })} disabled={done} aria-label={`第 ${i + 1} 张压缩前 KB`} /></td>
@@ -302,7 +302,7 @@ function PracticeSlide() {
           </table>
         </div>
         <div className="practice14-foot">
-          <p className="form-note">照片只在你的浏览器里压缩，不会上传。宽度缩到 1200 像素，质量调低；填好新文件名后点“存下”，文件就用新名字保存。也可以用 squoosh.app 压好，再把两个体积填进来。</p>
+          <p className="form-note">点旧文件名下载原图。照片只在你的浏览器里压缩，不会上传。宽度缩到 1200 像素，质量调低；填好新文件名后点“存下”，文件就用新名字保存。也可以用 squoosh.app 压好，再把两个体积填进来。</p>
           <div className="stack">
             <ul className="checklist compact" aria-label="检查">
               {CHECKS.map((item) => {

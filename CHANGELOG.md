@@ -1,3 +1,7 @@
+## 2026-12-12 · 30 天入门 SEO Day 14/16/17/19 AI 课堂：原图可下载、真实官方来源
+
+- 修改 30 天入门 SEO 四节 AI 课堂（`lessons/thirtydays-seo-with-ai-d14/d16/d17/d19-classroom`）：Day 14 练习页点旧文件名可下载 guide-1.html 的 5 张原图（`public/practice/`，体积与 image-list.csv 一致，合计 10190 KB），开场和讲稿不再让学员用自己手机里的照片；Day 17 讲解页可下载刹车片对比照片 brake-pads-oil.jpg；Day 16 / 19 的两条 .example 来源换成 SRAM Disc Brake Troubleshooting 和 Liqui Moly Bike Chain Spray 产品页，“原文”按页面原话改写，链接文字改为“SRAM 的碟刹磨合说明”。照片用 Codex 生成，内容与 jr-ai-learning 课文同步。讲稿检查、类型检查（除 vite.config 缺 node 类型外 0 错）通过；未重新截图，未配音，Local，未部署
+
 ## 2026-12-12 · 30 天入门 SEO Day 1、Day 24 课堂和课文对齐
 
 - 修正 30 天入门 SEO Day 1 AI 课堂（`lessons/thirtydays-seo-with-ai-d01-classroom`）：标题按逐日安排改成“接上 Google Search Console 并验证网站”（封面、页面标题、讲稿、package 描述）；讲稿来源说明改为依据课文 seo-with-ai-days-1.ts；验证记录按课文补成 7 行（加资源类型、改了哪里，明天读数写 pages.csv），演示第二步加“选网址前缀”，练习检查和完成样例同步。讲稿检查、类型检查通过，缩略图已重拍。Day 24（`thirtydays-seo-with-ai-d24-classroom`）完成样例里的速答段字数按课文的数法（汉字、数字、字母、标点各算 1 个，空格不算）改成 71 / 67 / 78。只有讲稿，未配音，Local，未部署

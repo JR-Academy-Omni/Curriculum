@@ -10,8 +10,8 @@ import { useStep } from "./lessonContext";
  * 30 天入门 SEO · Day 19 (series seo-with-ai, day seo-eeat-signals).
  * Source: jr-ai-learning docs/30-days-series/plans/seo-with-ai.json day 19 and content/thirty-days/
  * seo-with-ai-days-4.ts (author block, dates, the two source links, mistakes); author facts from the
- * course file author-profile.md. The two official links are the lesson's .example addresses (a gap the
- * plan records): they stand for the type of source and do not open.
+ * course file author-profile.md. The two official links are the lesson's real manufacturer pages: SRAM's
+ * Disc Brake Troubleshooting (bed-in) and Liqui Moly's Bike Chain Spray product page; "原文" quotes them.
  * Visual: Day 1's talk-deck-3d look; the question and the practice stay flat.
  */
 
@@ -180,7 +180,7 @@ function DemoSlide() {
           </li>
         ))}
       </ol>
-      <p className={`night-note ${show(step, 2)}`}>课程里两条来源是 .example 地址，只代表来源类型，打不开是正常的；用自己网站时换成你打开核对过的官方页面</p>
+      <p className={`night-note ${show(step, 2)}`}>课程里两条来源是 SRAM 的碟刹磨合说明和 Liqui Moly 的链条油产品页，都是英文，点开找到原话再放；用自己网站时换成你打开核对过的官方页面</p>
     </Frame>
   );
 }
@@ -208,18 +208,18 @@ const SENTENCES = [
 ];
 
 const LINKS = [
-  { id: "brake", source: "刹车厂商的刹车片使用说明", url: "https://www.brake-maker.example/manuals/disc-brake-pads", says: "新刹车片要先磨合，刹车片沾油后要更换", right: "bed" },
-  { id: "lubeMaker", source: "链条油厂商的产品说明", url: "https://www.lube-maker.example/chain-lube-spray", says: "不要喷到碟片和刹车片上", right: "lube" }
+  { id: "brake", source: "SRAM 的碟刹磨合说明", url: "https://www.sram.com/en/learn/disc-brake-troubleshooting", says: "新刹车要先磨合：中速用力刹到步行速度，重复约 20 次", right: "bed" },
+  { id: "lubeMaker", source: "Liqui Moly 的链条油产品说明", url: "https://www.liqui-moly.com/en/gb/bike-chain-spray-p003247.html", says: "薄薄喷在干燥的链条上，避免接触刹车", right: "lube" }
 ] as const;
 
-const LINK_TEXTS = ["点这里", "刹车厂商的刹车片使用说明", "了解更多"] as const;
+const LINK_TEXTS = ["点这里", "SRAM 的碟刹磨合说明", "了解更多"] as const;
 
 function judge(picked: string[], place: Record<string, string>, linkText: string): CheckId | "none" | null {
   if (picked.length === 0 && !Object.values(place).some(Boolean) && !linkText) return "none";
   if (FACTS.some((f) => !f.real && picked.includes(f.id))) return "title";
   if (!["who", "relation"].every((role) => FACTS.some((f) => f.role === role && picked.includes(f.id)))) return "author";
   if (LINKS.some((l) => place[l.id] !== l.right)) return "place";
-  if (linkText !== "刹车厂商的刹车片使用说明") return "linktext";
+  if (linkText !== "SRAM 的碟刹磨合说明") return "linktext";
   return null;
 }
 
@@ -230,7 +230,7 @@ const CHECKS: { id: CheckId; text: string }[] = [
   { id: "linktext", text: "链接文字写清是什么来源" }
 ];
 
-const ANSWER = { picked: ["name", "years", "cert", "ride", "jobs"], place: { brake: "bed", lubeMaker: "lube" }, linkText: "刹车厂商的刹车片使用说明" };
+const ANSWER = { picked: ["name", "years", "cert", "ride", "jobs"], place: { brake: "bed", lubeMaker: "lube" }, linkText: "SRAM 的碟刹磨合说明" };
 
 function PracticeSlide() {
   const { outcome, revealed, submit } = usePractice("eeat-block");
@@ -263,7 +263,7 @@ function PracticeSlide() {
     title: FACTS.some((f) => !f.real && picked.includes(f.id)),
     author: !["who", "relation"].every((role) => FACTS.some((f) => f.role === role && picked.includes(f.id))),
     place: LINKS.some((l) => place[l.id] !== l.right),
-    linktext: linkText !== "刹车厂商的刹车片使用说明"
+    linktext: linkText !== "SRAM 的碟刹磨合说明"
   };
   const stateOf = (id: CheckId) => (done ? "ticked" : verdict === undefined || verdict === "none" ? "" : fails[id] ? "missed" : "ticked");
 

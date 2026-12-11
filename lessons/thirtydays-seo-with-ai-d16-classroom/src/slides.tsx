@@ -247,7 +247,7 @@ function PracticeSlide() {
 
   let note: { tone: "right" | "wrong"; text: string } | null = null;
   if (outcome === "correct") note = { tone: "right", text: "六条都过了：明天的初稿就照这一页写" };
-  else if (revealed) note = { tone: "right", text: "右边是课程参考；两个 .example 链接只代表来源类型" };
+  else if (revealed) note = { tone: "right", text: "右边是课程参考：SRAM 的碟刹磨合说明和 Liqui Moly 的链条油产品页，都点开核对一遍" };
   else if (result?.failed) note = { tone: "wrong", text: "标黄的那块按老师说的改，改好再点检查" };
   else if (opened === false) note = { tone: "wrong", text: "真搜一次、两个链接都打开核对后，再点“都做了”" };
   else if (allPassed && !opened) note = { tone: "right", text: "简报填对了。真搜过、链接都打开核对过，点“都做了”" };
