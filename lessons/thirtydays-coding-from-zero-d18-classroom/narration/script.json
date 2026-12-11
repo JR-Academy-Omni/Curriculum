@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-coding-from-zero-d18-classroom",
+  "course": "30 天零基础编程（AI 陪你写）",
+  "lesson": "Day 18 · 能删除并自动算总计",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "小飞老师（刘飞 2.0）。未配音：正式录音需 Owner 当次授权与字数上限"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "series": "coding-from-zero",
+    "day": 18,
+    "lessonId": "cfz-delete-and-total",
+    "note": "讲稿依据 jr-ai-learning coding-from-zero-days-4.ts 的 cfz-delete-and-total（目标、新 index.html、第 2 步要求、6 个步骤与数字 55.40 / 50.90 / 0.00、常见错误）与 coding-from-zero-code.ts 的 tracker 第 18 阶段代码；代码行号对应今天做好的 app.js。"
+  },
+  "summary": {
+    "takeaways": [
+      "每笔记录有自己的编号 id，删除只认编号，一样的金额也不会误删",
+      "删除不去“减钱”，删完调用 render，从头把剩下的加一遍，总计永远对得上",
+      "显示钱数用 toFixed(2)：保留两位小数，删光了显示 0.00"
+    ],
+    "quiz": [
+      {
+        "id": "q1-id",
+        "slideId": "idea",
+        "question": "Why does the tracker delete by id instead of by amount?",
+        "questionZh": "为什么按编号 id 删，而不按金额删？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ids are shorter to type",
+            "labelZh": "id 打字更短"
+          },
+          {
+            "id": "b",
+            "label": "Two entries can have the same amount, but every id is different",
+            "labelZh": "两笔可能金额一样，可每笔的 id 都不一样"
+          },
+          {
+            "id": "c",
+            "label": "Amounts cannot be compared",
+            "labelZh": "金额没法比较"
+          },
+          {
+            "id": "d",
+            "label": "The browser requires ids",
+            "labelZh": "浏览器规定必须用 id"
+          }
+        ],
+        "answer": "b",
+        "explanation": "两笔午饭都是 32，按金额删会一起删掉。id 在添加时用 Date.now() 生成，每笔都不同，删除只认它。",
+        "explanationEn": "Two lunches can both be 32, and deleting by amount removes both. Each id comes from Date.now() when the entry is added, so it is unique."
+      },
+      {
+        "id": "q2-render",
+        "slideId": "read",
+        "question": "After a delete, how does the total get worked out again?",
+        "questionZh": "删掉一条之后，总计是怎么重新算出来的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "deleteEntry calls render(), which adds up what remains from scratch",
+            "labelZh": "deleteEntry 删完调用 render()，从头把剩下的加一遍"
+          },
+          {
+            "id": "b",
+            "label": "The deleted amount is subtracted from the old total",
+            "labelZh": "从旧总计里减掉被删的那笔"
+          },
+          {
+            "id": "c",
+            "label": "The page reloads by itself",
+            "labelZh": "页面自己刷新"
+          },
+          {
+            "id": "d",
+            "label": "You type the new total by hand",
+            "labelZh": "自己手动填新总计"
+          }
+        ],
+        "answer": "a",
+        "explanation": "不去减钱，删完直接 render。render 每次从 0 开始，把还在的每一笔加一遍，所以列表和总计不会对不上。",
+        "explanationEn": "No subtracting: deleteEntry ends with render, which starts at 0 and adds up every entry that remains, so the list and the total always match."
+      },
+      {
+        "id": "q3-tofixed",
+        "slideId": "verify",
+        "question": "The total shows 55.400000000000006. What fixes it?",
+        "questionZh": "总计显示成 55.400000000000006，怎么改？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Delete and re-enter every entry",
+            "labelZh": "全部删掉重记"
+          },
+          {
+            "id": "b",
+            "label": "Round each amount down",
+            "labelZh": "每笔金额都往下取整"
+          },
+          {
+            "id": "c",
+            "label": "Use another browser",
+            "labelZh": "换一个浏览器"
+          },
+          {
+            "id": "d",
+            "label": "Show total.toFixed(2)",
+            "labelZh": "显示时用 total.toFixed(2)"
+          }
+        ],
+        "answer": "d",
+        "explanation": "电脑算小数会有极小的误差，显示时用 toFixed(2) 保留两位，就是 55.40。",
+        "explanationEn": "Computers make tiny errors with decimals. toFixed(2) shows two decimal places, so it reads 55.40."
+      },
+      {
+        "id": "q4-sum",
+        "slideId": "demo",
+        "question": "Lunch 32, bus 4.5 and laundry liquid 18.9 are in. You delete the bus. What is the total?",
+        "questionZh": "记了午饭 32、公交 4.5、洗衣液 18.9，删掉公交，总计是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "55.40",
+            "labelZh": "55.40"
+          },
+          {
+            "id": "b",
+            "label": "4.50",
+            "labelZh": "4.50"
+          },
+          {
+            "id": "c",
+            "label": "50.90",
+            "labelZh": "50.90"
+          },
+          {
+            "id": "d",
+            "label": "0.00",
+            "labelZh": "0.00"
+          }
+        ],
+        "answer": "c",
+        "explanation": "32 加 18.9 是 50.90。删掉公交 4.5，总计从 55.40 变成 50.90。",
+        "explanationEn": "32 plus 18.9 is 50.90. Removing the 4.5 bus fare takes the total from 55.40 to 50.90."
+      },
+      {
+        "id": "q5-empty",
+        "slideId": "practice",
+        "question": "Every entry is deleted. What should the total show?",
+        "questionZh": "所有记录都删完了，总计应该显示什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing at all",
+            "labelZh": "什么都不显示"
+          },
+          {
+            "id": "b",
+            "label": "0.00",
+            "labelZh": "0.00"
+          },
+          {
+            "id": "c",
+            "label": "NaN",
+            "labelZh": "NaN"
+          },
+          {
+            "id": "d",
+            "label": "The last amount deleted",
+            "labelZh": "最后删掉的那笔金额"
+          }
+        ],
+        "answer": "b",
+        "explanation": "一条都没有时，render 从 0 开始加，什么都没加上，toFixed(2) 显示 0.00。",
+        "explanationEn": "With no entries render starts at 0, adds nothing, and toFixed(2) shows 0.00."
+      }
+    ],
+    "next": "Day 19 · 刷新页面后数据还在"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师。昨天的记账工具能记账了，可记错一笔删不掉，也不知道一共花了多少。今天把这两件事补上。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看中间这个窗口：每行后面有个删除按钮，列表下面一行总支出，加一笔、删一笔，它自己重新算。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "要准备什么",
+          "text": "要准备的：昨天的 app.js，还有你的 AI 助手。今天材料里有个新 index.html，只多了总支出那一行。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "按编号删，删完从头算",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "一个老办法",
+          "text": "今天用一个老办法，表格、购物车、成绩单都这么干：按编号删，删完从头重算。"
+        },
+        {
+          "id": "idea-02",
+          "title": "编号",
+          "text": "你看第一张卡：每一笔添加的时候，都拿当前的毫秒数当编号，叫 id。两笔金额一样，编号也不一样。"
+        },
+        {
+          "id": "idea-03",
+          "title": "删除",
+          "text": "第二张：点删除，就把编号等于它的那一笔拿掉，其余的留下。"
+        },
+        {
+          "id": "idea-04",
+          "title": "从头算",
+          "text": "第三张：拿掉以后不去减钱，直接 render，从零开始把剩下的加一遍。这样列表和总计永远对得上。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "删除和总计，四处最要紧",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "read-01",
+          "title": "看代码",
+          "text": "这是今天做好的 app.js，我们只看 render 和 deleteEntry。黄色是今天新加的。"
+        },
+        {
+          "id": "read-02",
+          "title": "删除按钮",
+          "text": "第五十一到五十六行，每一行都造一个删除按钮。点它就调用 deleteEntry，把这一笔的 id 交过去。"
+        },
+        {
+          "id": "read-03",
+          "title": "按 id 删",
+          "text": "第六十七到七十二行，filter 的意思是筛一遍：编号不等于这个 id 的，统统留下，等于的就被拿掉了。"
+        },
+        {
+          "id": "read-04",
+          "title": "加总",
+          "text": "回到上面，第四十五行先把 total 设成零，第六十一行每画一笔就加上它的金额。"
+        },
+        {
+          "id": "read-05",
+          "title": "两位小数",
+          "text": "第六十三行用 toFixed 括号二显示，保留两位小数。删完别忘了，最后一行还是 render。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。你记了两笔一样的午饭，都是三十二块，点其中一条的删除，结果两条一起没了。代码按什么删的？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "same-lunch",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，按金额删的。两笔都是三十二，一比都相等，就一起拿掉了。改成按 id 删就好。"
+          },
+          "wrong:render": {
+            "text": "少了 render，删完列表最多不刷新，不会多删一条。两条一起没，说明比较的东西一样，再选一次。"
+          },
+          "wrong:tofixed": {
+            "text": "toFixed 只管显示几位小数，不管删谁。再想想，两笔午饭哪里一样？",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "两笔一起没了，说明代码觉得它俩是同一笔。想想它们哪里一样。"
+          },
+          "revealed": {
+            "text": "答案是按金额删的。两笔都是三十二，就一起被拿掉了；按 id 删，每笔编号不同，就只删你点的那条。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：加三笔，删一笔",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "换 index.html",
+          "text": "看我做一遍。先用今天的新 index.html 换掉旧的，刷新，列表下面多了一行：总支出零点零零。"
+        },
+        {
+          "id": "demo-02",
+          "title": "发要求",
+          "text": "再把 app.js 连同左上角的要求发给 AI。我特意写了：按 id 删，不要按金额删，返回完整的 app.js。"
+        },
+        {
+          "id": "demo-03",
+          "title": "加三笔",
+          "text": "存好刷新，加三笔：午饭三十二，公交四块五，洗衣液十八块九。金额都显示两位小数，总支出五十五点四零。"
+        },
+        {
+          "id": "demo-04",
+          "title": "删一笔",
+          "text": "你看右边，我点公交后面的删除。公交那行没了，总支出变成五十点九零，列表和总计是一起变的。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "发出去",
+          "text": "轮到你了。复制右上角的要求，它已经带上了第十七天做好的 app.js，你也可以换成你自己的那份，发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "贴回来",
+          "text": "把 AI 回的完整 app.js 贴进右下角的框，旁边的工具就用你的代码跑起来，先自己加几笔删几笔。"
+        },
+        {
+          "id": "practice-03",
+          "title": "检查",
+          "text": "然后点检查。我替你加三笔、删中间、记两笔一样的再删一条，最后全删光，左边四条一条条亮。"
+        }
+      ],
+      "practice": {
+        "id": "delete-total",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "四条全过。删哪条就只少哪条，总计跟着变，删光了就是零点零零。数字对得上了。"
+          },
+          "wrong:total": {
+            "text": "三笔加完，总计不是五十五点四零。看看算总计那行是不是写在 render 里，id 有没有拼成 total。"
+          },
+          "wrong:middle": {
+            "text": "删掉公交那条，列表或者总计没跟上。删除按钮要先出来；删完别自己减钱，直接调用 render，让它从头加一遍。"
+          },
+          "wrong:same": {
+            "text": "两笔一样的三十二块，点一条，两条一起没了。删除比的是金额，让 AI 改成比 id，每笔的 id 都不一样。"
+          },
+          "wrong:zero": {
+            "text": "全删完了，总计没显示零点零零。总计那行少了 toFixed 括号二，加上就好。"
+          },
+          "error": {
+            "text": "代码一跑就报错了，红字在框下面。让 AI 返回完整的 app.js，别自己拼接，拼错一个括号整个文件就坏了。"
+          },
+          "other": {
+            "text": "还差一点。左边哪条没亮，就先改哪条。"
+          },
+          "revealed": {
+            "text": "我们一起看答案。右边换上了今天做好的 app.js，你可以直接加几笔、删几笔试试。"
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "给每条记录加“删除”按钮，按 id 删；列表下面显示总支出，新增或删除后自动重算，保留两位小数。",
+          "prompt": "这是我的记账小工具 app.js（下面贴了）。index.html 里新加了 <strong id=\"total\">。请帮我改：1. 每条记录后面加一个“删除”按钮，按记录的 id 删除，不要按金额删；2. render 时把所有金额加起来，用 toFixed(2) 显示在 total 里；3. 删除后重新 render。只改需要改的地方，返回完整的 app.js，并告诉我改了哪几处。\n\n（这里会附上第 17 天的 app.js）",
+          "checks": [
+            {
+              "id": "total",
+              "text": "添加 午饭 32、公交 4.5、洗衣液 18.9，总支出是 55.40",
+              "good": "每行后面有删除按钮，金额显示 32.00、4.50、18.90"
+            },
+            {
+              "id": "middle",
+              "text": "删掉中间的公交，列表和总计一起变，总支出 50.90",
+              "good": "deleteEntry 删完调用 render()"
+            },
+            {
+              "id": "same",
+              "text": "两笔一样的 32 午饭，删一条，另一条还在",
+              "good": "删除比较的是 entry.id，不是 entry.amount"
+            },
+            {
+              "id": "zero",
+              "text": "全部删完，总支出显示 0.00",
+              "good": "totalText.textContent = total.toFixed(2)"
+            }
+          ],
+          "reference": "**文件名**：app.js（expense-tracker 文件夹，配今天的新 index.html）\n\n```js\n// 所有记账记录都放在这个列表（数组）里\nlet entries = [];\n\nconst form = document.getElementById(\"entry-form\");\nconst dateInput = document.getElementById(\"date\");\nconst amountInput = document.getElementById(\"amount\");\nconst categoryInput = document.getElementById(\"category\");\nconst noteInput = document.getElementById(\"note\");\nconst message = document.getElementById(\"message\");\nconst list = document.getElementById(\"entry-list\");\nconst totalText = document.getElementById(\"total\");\n\n// 点“添加”时运行下面这段\nform.addEventListener(\"submit\", function (event) {\n  event.preventDefault(); // 不让浏览器提交表单、刷新整页\n\n  const amountText = amountInput.value.trim();\n  if (amountText === \"\") {\n    message.textContent = \"先填金额。\";\n    return;\n  }\n  if (dateInput.value === \"\") {\n    message.textContent = \"选一下日期。\";\n    return;\n  }\n\n  entries.push({\n    id: Date.now(), // 用当前时间（毫秒）当这条记录的编号，每条都不一样\n    date: dateInput.value,\n    amount: Number(amountText),\n    category: categoryInput.value,\n    note: noteInput.value.trim()\n  });\n\n  const lastDate = dateInput.value;\n  form.reset(); // 清空输入框\n  dateInput.value = lastDate; // 日期留着，连着记同一天的账不用再选\n  message.textContent = \"\";\n  render();\n});\n\n// 按 entries 重新画出整个列表、总计\nfunction render() {\n  list.innerHTML = \"\";\n  let total = 0;\n  for (const entry of entries) {\n    const item = document.createElement(\"li\");\n    const text = document.createElement(\"span\");\n    text.textContent = entry.date + \" · \" + entry.category + \" · \" + entry.amount.toFixed(2) + \" · \" + entry.note;\n\n    const deleteButton = document.createElement(\"button\");\n    deleteButton.type = \"button\";\n    deleteButton.textContent = \"删除\";\n    deleteButton.addEventListener(\"click\", function () {\n      deleteEntry(entry.id);\n    });\n\n    item.appendChild(text);\n    item.appendChild(deleteButton);\n    list.appendChild(item);\n    total = total + entry.amount;\n  }\n  totalText.textContent = total.toFixed(2); // 保留两位小数\n}\n\n// 按编号删掉一条：留下编号不等于 id 的那些\nfunction deleteEntry(id) {\n  entries = entries.filter(function (entry) {\n    return entry.id !== id;\n  });\n  render();\n}\n\nrender(); // 页面打开时先画一遍\n```"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "数字对不上？先看这三处",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "总计没变",
+          "text": "你对一对。看第一张卡：删完一条，列表少了，总计没变。删除那段最后少了 render，加上它就行。"
+        },
+        {
+          "id": "verify-02",
+          "title": "一起被删",
+          "text": "第二张：两笔一样的午饭一起没了，就是按金额删的。改成按 id 删。"
+        },
+        {
+          "id": "verify-03",
+          "title": "长尾巴",
+          "text": "第三张：总计显示成五十五点四，后面一长串零，最后还有个六。电脑算小数有极小的误差，显示时用 toFixed 括号二。"
+        },
+        {
+          "id": "verify-04",
+          "title": "测试小窍门",
+          "text": "以后测删除，故意记两笔一样的钱，这个坑一下就露出来了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你今天学会三件事：按 id 删；删完从头重算；显示钱数用 toFixed 括号二。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天解决一个更扎心的问题：现在一刷新，记的账就全没了。"
+        }
+      ]
+    }
+  ]
+}

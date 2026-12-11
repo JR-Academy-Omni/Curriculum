@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-coding-from-zero-d19-classroom",
+  "course": "30 天零基础编程（AI 陪你写）",
+  "lesson": "Day 19 · 刷新页面后数据还在",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "小飞老师（刘飞 2.0）。未配音：正式录音需 Owner 当次授权与字数上限"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "series": "coding-from-zero",
+    "day": 19,
+    "lessonId": "cfz-local-storage",
+    "note": "讲稿依据 jr-ai-learning coding-from-zero-days-4.ts 的 cfz-local-storage（目标、第 1 步要求、6 个步骤与数字 55.40 / 50.90、常见错误、提示）与 coding-from-zero-code.ts 的 tracker 第 19 阶段代码；Safari 一句按课文的常见错误写，逐日安排里 Safari 未实测的缺口保留。"
+  },
+  "summary": {
+    "takeaways": [
+      "local storage 是浏览器里的一个小抽屉：按名字存一串文字，刷新、关掉再开都还在",
+      "存用 JSON.stringify，读用 JSON.parse；凡是改了 entries 的地方，后面都要 saveEntries",
+      "数据只在这台电脑的这个浏览器里，不上传；换浏览器、换电脑就看不到"
+    ],
+    "quiz": [
+      {
+        "id": "q1-where",
+        "slideId": "idea",
+        "question": "Where does local storage keep your entries?",
+        "questionZh": "local storage 把你记的账存在哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "On a server, so every device sees them",
+            "labelZh": "存在服务器上，所有设备都能看到"
+          },
+          {
+            "id": "b",
+            "label": "Inside index.html",
+            "labelZh": "写进 index.html 里"
+          },
+          {
+            "id": "c",
+            "label": "In this browser on this computer only",
+            "labelZh": "只在这台电脑的这个浏览器里"
+          },
+          {
+            "id": "d",
+            "label": "In your AI assistant",
+            "labelZh": "存在你的 AI 助手里"
+          }
+        ],
+        "answer": "c",
+        "explanation": "local storage 是浏览器自己的存储，只在这台电脑的这个浏览器里，不会上传。换浏览器、换电脑就看不到。",
+        "explanationEn": "Local storage belongs to the browser: only this browser on this computer, never uploaded. Another browser or computer will not see it."
+      },
+      {
+        "id": "q2-stringify",
+        "slideId": "read",
+        "question": "Why does saveEntries use JSON.stringify?",
+        "questionZh": "saveEntries 为什么要用 JSON.stringify？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Local storage keeps text, so the list is turned into a string first",
+            "labelZh": "local storage 只存文字，所以先把列表变成一串文字"
+          },
+          {
+            "id": "b",
+            "label": "It makes the page faster",
+            "labelZh": "能让页面变快"
+          },
+          {
+            "id": "c",
+            "label": "It deletes old entries",
+            "labelZh": "能删掉旧记录"
+          },
+          {
+            "id": "d",
+            "label": "It sends the data to the AI",
+            "labelZh": "能把数据发给 AI"
+          }
+        ],
+        "answer": "a",
+        "explanation": "local storage 只能存文字。JSON.stringify 把 entries 变成一串文字存进去，读的时候再用 JSON.parse 变回列表。",
+        "explanationEn": "Local storage only keeps text. JSON.stringify turns entries into text to save it, and JSON.parse turns it back into a list when reading."
+      },
+      {
+        "id": "q3-key",
+        "slideId": "read",
+        "question": "saveEntries saves under expense-entries but loadEntries reads expenses. What happens after a refresh?",
+        "questionZh": "saveEntries 存在 expense-entries 名下，loadEntries 却去读 expenses。刷新后会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Everything works as before",
+            "labelZh": "一切正常"
+          },
+          {
+            "id": "b",
+            "label": "The list is empty, because nothing is found under that name",
+            "labelZh": "列表是空的，因为那个名字下面什么都没有"
+          },
+          {
+            "id": "c",
+            "label": "Entries appear twice",
+            "labelZh": "每笔出现两次"
+          },
+          {
+            "id": "d",
+            "label": "The total doubles",
+            "labelZh": "总计翻倍"
+          }
+        ],
+        "answer": "b",
+        "explanation": "存和读必须用同一个名字。读的名字下面什么都没有，loadEntries 就给一个空列表，看着像账全丢了。",
+        "explanationEn": "Saving and reading must use the same name. Nothing is stored under the other name, so loadEntries returns an empty list and the entries look lost."
+      },
+      {
+        "id": "q4-private",
+        "slideId": "practice",
+        "question": "You open the same index.html in a private window. What do you see?",
+        "questionZh": "用无痕窗口打开同一个 index.html，会看到什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "All your entries",
+            "labelZh": "你记过的所有账"
+          },
+          {
+            "id": "b",
+            "label": "Only today's entries",
+            "labelZh": "只有今天记的"
+          },
+          {
+            "id": "c",
+            "label": "An error message",
+            "labelZh": "一条报错"
+          },
+          {
+            "id": "d",
+            "label": "An empty list",
+            "labelZh": "一个空列表"
+          }
+        ],
+        "answer": "d",
+        "explanation": "无痕窗口有自己单独的存储，看不到普通窗口里存的东西，所以列表是空的。",
+        "explanationEn": "A private window has its own separate storage and cannot see what the normal window saved, so the list is empty."
+      },
+      {
+        "id": "q5-clear",
+        "slideId": "verify",
+        "question": "After a refresh the list is empty and the Console mentions toFixed. What do you try first?",
+        "questionZh": "刷新后列表全空，Console 里有提到 toFixed 的红字。先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run localStorage.removeItem(\"expense-entries\") in the Console, refresh and record again",
+            "labelZh": "在 Console 里运行 localStorage.removeItem(\"expense-entries\")，刷新后重记"
+          },
+          {
+            "id": "b",
+            "label": "Reinstall the browser",
+            "labelZh": "重装浏览器"
+          },
+          {
+            "id": "c",
+            "label": "Delete index.html",
+            "labelZh": "删掉 index.html"
+          },
+          {
+            "id": "d",
+            "label": "Ask a friend to open it",
+            "labelZh": "让朋友打开试试"
+          }
+        ],
+        "answer": "a",
+        "explanation": "多半之前存进了一笔金额不是纯数字的坏数据。先清掉这份存档再重记，并记下当时输入了什么，第 21–22 天专门修它。",
+        "explanationEn": "Most likely a bad entry with an amount that is not a plain number was saved. Clear the saved copy, record again, and note what you typed; Days 21–22 fix it properly."
+      }
+    ],
+    "next": "Day 20 · 按分类统计花费"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师。昨天的记账工具能加能删，可一刷新，记的账全没了。这样的账本，记了个寂寞。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "今天让它有记性。你看中间这个窗口，记几笔，刷新一下，账还在；删掉一笔再刷新，删掉的也不会回来。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "要准备什么",
+          "text": "要准备的就是昨天的 app.js 和你的 AI 助手，index.html 不用改。浏览器先用 Chrome 或 Edge。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "存进浏览器，打开时读出来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "一个小抽屉",
+          "text": "先说说存在哪。浏览器里有个小抽屉，叫 local storage，本地存储。你看，它按名字存一串文字。"
+        },
+        {
+          "id": "idea-02",
+          "title": "存",
+          "text": "第一步，存。每次新增、删除以后，把整个列表变成一串文字，放进名字叫 expense-entries 的格子里。"
+        },
+        {
+          "id": "idea-03",
+          "title": "刷新",
+          "text": "第二步，刷新。页面重新打开，内存里的东西清空了，可抽屉里那串文字还在。"
+        },
+        {
+          "id": "idea-04",
+          "title": "读",
+          "text": "第三步，读。页面一打开，先去抽屉里拿出那串文字，变回列表，再画出来。"
+        },
+        {
+          "id": "idea-05",
+          "title": "只在这里",
+          "text": "记住一件事：这个抽屉只在这台电脑的这个浏览器里，不上传。换个浏览器，就是另一个空抽屉。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "读和存，四处最要紧",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "read-01",
+          "title": "看代码",
+          "text": "这是今天做好的 app.js，黄色是今天新加的，一共没几行。"
+        },
+        {
+          "id": "read-02",
+          "title": "名字",
+          "text": "第二行，存的名字叫 expense-entries。存和读必须用同一个名字，差一个字母就找不到。"
+        },
+        {
+          "id": "read-03",
+          "title": "读",
+          "text": "第五行，页面一打开就调用 loadEntries。往下看第八十到八十六行，没存过就给一个空列表，存过就用 JSON.parse 变回列表。"
+        },
+        {
+          "id": "read-04",
+          "title": "存",
+          "text": "第八十九到九十一行是 saveEntries。它用 JSON.stringify 把列表变成文字，再 setItem 放进抽屉。"
+        },
+        {
+          "id": "read-05",
+          "title": "两处调用",
+          "text": "最要紧的是第三十七行和第七十五行：新增之后存一次，删除之后也存一次，一处都不能少。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。你记了三笔，删掉一笔，刷新以后，删掉的那笔又回来了。最可能是哪里漏了？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "came-back",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。删除只改了内存里的列表，没存回抽屉，刷新读到的还是旧的那份。"
+          },
+          "wrong:key": {
+            "text": "名字要是写错了，刷新后一笔都读不出来，不会只回来一笔。再想想删除那一步，再选一次。"
+          },
+          "wrong:browser": {
+            "text": "浏览器没毛病，三笔都好好地存住了。问题出在删除以后少做了一件事，再选一次。"
+          },
+          "other": {
+            "text": "想想删除之后，有没有把新的列表存回去。"
+          },
+          "revealed": {
+            "text": "答案是删除之后没调用 saveEntries。凡是改了 entries 的地方，后面都要存一次。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：记三笔，刷新看看",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "发要求",
+          "text": "看我做一遍。左上角的要求连同 app.js 发给 AI。我写清了名字叫 expense-entries，新增和删除之后都要存。"
+        },
+        {
+          "id": "demo-02",
+          "title": "记三笔",
+          "text": "存好刷新，记三笔：午饭三十二，公交四块五，洗衣液十八块九，总支出五十五点四零。"
+        },
+        {
+          "id": "demo-03",
+          "title": "刷新",
+          "text": "你看右边，我刷新页面。三笔都还在，总支出还是五十五点四零。"
+        },
+        {
+          "id": "demo-04",
+          "title": "删一笔再刷新",
+          "text": "再删掉公交，刷新一次。剩两笔，五十点九零，公交没回来。"
+        },
+        {
+          "id": "demo-05",
+          "title": "看抽屉",
+          "text": "下面这块，就是开发者工具里 Application 那一栏。expense-entries 存着一串方括号包着的文字，能看到 amount 冒号三十二。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "发出去",
+          "text": "轮到你了。复制右上角的要求，它带上了第十八天做好的 app.js，你也可以换成自己的，发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "贴回来",
+          "text": "把 AI 回的完整 app.js 贴进右下角的框。旁边的工具有个刷新按钮，你自己记几笔，点刷新试试。"
+        },
+        {
+          "id": "practice-03",
+          "title": "写一句话",
+          "text": "最后在左边写一句话：这些数据存在哪，什么时候会看不到。写好点检查，我替你记三笔、刷新、删一笔、再刷新。"
+        }
+      ],
+      "practice": {
+        "id": "keep-entries",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "全过了。记三笔，刷新还在；删一笔，刷新也不回来。你的账本终于有记性了。",
+            "tone": "humor"
+          },
+          "wrong:kept": {
+            "text": "一刷新，三笔就没了。看看 push 之后有没有 saveEntries，开头是不是用 loadEntries 读的。"
+          },
+          "wrong:key": {
+            "text": "存是存了，名字不叫 expense-entries。让 AI 把存的名字统一改成 expense-entries，存和读两边要一样。"
+          },
+          "wrong:deleted": {
+            "text": "删掉的公交，一刷新又回来了。删除时没存。打开 deleteEntry，删完那行后面加上 saveEntries。"
+          },
+          "wrong:where": {
+            "text": "代码都过了。最后那句话再补一下：这些数据只在这台电脑的这个浏览器里，换电脑或者换浏览器就看不到。"
+          },
+          "error": {
+            "text": "代码一跑就报错了，红字在框下面。把红字原样发给 AI，让它返回完整的 app.js。"
+          },
+          "other": {
+            "text": "还差一点。左边哪条没亮，就先改哪条。"
+          },
+          "revealed": {
+            "text": "我们一起看答案。右边换上了今天做好的 app.js，记几笔，点刷新，看看它还在不在。"
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "每次新增、删除后，都把记录存进浏览器的 local storage（名字叫 expense-entries）；打开页面时读出来，刷新后已记的账不丢。再用一句话写下这些数据存在哪。",
+          "prompt": "这是我的记账小工具 app.js（下面贴了）。请帮我加上 localStorage：1. 存的名字叫 expense-entries；2. 写一个 loadEntries 函数，打开页面时读出来，没有就返回空数组；3. 写一个 saveEntries 函数，用 JSON.stringify 存；4. 新增和删除之后都要调用 saveEntries。返回完整的 app.js，并列出你在哪几处调用了 saveEntries。\n\n（这里会附上第 18 天的 app.js）",
+          "checks": [
+            {
+              "id": "kept",
+              "text": "记午饭 32、公交 4.5、洗衣液 18.9 后刷新，3 笔和总计 55.40 都在",
+              "good": "开头 let entries = loadEntries()，新增后调用 saveEntries()"
+            },
+            {
+              "id": "key",
+              "text": "存在 local storage 里，名字叫 expense-entries",
+              "good": "const STORAGE_KEY = \"expense-entries\""
+            },
+            {
+              "id": "deleted",
+              "text": "删掉公交再刷新，剩 2 笔、总计 50.90，删掉的没回来",
+              "good": "deleteEntry 删完调用 saveEntries()"
+            },
+            {
+              "id": "where",
+              "text": "一句话写下数据存在哪：只在这台电脑的这个浏览器里，换电脑或换浏览器就看不到",
+              "good": "比如：只存在这台电脑的这个浏览器里；换浏览器、换电脑、清掉网站数据，或者关掉无痕窗口，就看不到了"
+            }
+          ],
+          "reference": "**文件名**：app.js（expense-tracker 文件夹，index.html 不用改）\n\n```js\n// 记录存在浏览器里的名字（钥匙）\nconst STORAGE_KEY = \"expense-entries\";\n\n// 打开页面时，先把上次存下的记录读出来\nlet entries = loadEntries();\n\nconst form = document.getElementById(\"entry-form\");\nconst dateInput = document.getElementById(\"date\");\nconst amountInput = document.getElementById(\"amount\");\nconst categoryInput = document.getElementById(\"category\");\nconst noteInput = document.getElementById(\"note\");\nconst message = document.getElementById(\"message\");\nconst list = document.getElementById(\"entry-list\");\nconst totalText = document.getElementById(\"total\");\n\n// 点“添加”时运行下面这段\nform.addEventListener(\"submit\", function (event) {\n  event.preventDefault(); // 不让浏览器提交表单、刷新整页\n\n  const amountText = amountInput.value.trim();\n  if (amountText === \"\") {\n    message.textContent = \"先填金额。\";\n    return;\n  }\n  if (dateInput.value === \"\") {\n    message.textContent = \"选一下日期。\";\n    return;\n  }\n\n  entries.push({\n    id: Date.now(), // 用当前时间（毫秒）当这条记录的编号，每条都不一样\n    date: dateInput.value,\n    amount: Number(amountText),\n    category: categoryInput.value,\n    note: noteInput.value.trim()\n  });\n  saveEntries();\n\n  const lastDate = dateInput.value;\n  form.reset(); // 清空输入框\n  dateInput.value = lastDate; // 日期留着，连着记同一天的账不用再选\n  message.textContent = \"\";\n  render();\n});\n\n// 按 entries 重新画出整个列表、总计\nfunction render() {\n  list.innerHTML = \"\";\n  let total = 0;\n  for (const entry of entries) {\n    const item = document.createElement(\"li\");\n    const text = document.createElement(\"span\");\n    text.textContent = entry.date + \" · \" + entry.category + \" · \" + entry.amount.toFixed(2) + \" · \" + entry.note;\n\n    const deleteButton = document.createElement(\"button\");\n    deleteButton.type = \"button\";\n    deleteButton.textContent = \"删除\";\n    deleteButton.addEventListener(\"click\", function () {\n      deleteEntry(entry.id);\n    });\n\n    item.appendChild(text);\n    item.appendChild(deleteButton);\n    list.appendChild(item);\n    total = total + entry.amount;\n  }\n  totalText.textContent = total.toFixed(2); // 保留两位小数\n}\n\n// 按编号删掉一条：留下编号不等于 id 的那些\nfunction deleteEntry(id) {\n  entries = entries.filter(function (entry) {\n    return entry.id !== id;\n  });\n  saveEntries();\n  render();\n}\n\n// 从浏览器里读出记录；第一次打开还没有，就用空列表\nfunction loadEntries() {\n  const saved = localStorage.getItem(STORAGE_KEY);\n  if (saved === null) {\n    return [];\n  }\n  return JSON.parse(saved);\n}\n\n// 把记录存进浏览器：新增和删除之后都要调用\nfunction saveEntries() {\n  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));\n}\n\nrender(); // 页面打开时先画一遍\n```"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "刷新不对？先看这三处",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "删了又回来",
+          "text": "你对一对。第一张卡：删掉的刷新又回来，就是删除后没存。凡是改了 entries，后面都跟一句 saveEntries。"
+        },
+        {
+          "id": "verify-02",
+          "title": "坏数据",
+          "text": "第二张：刷新后列表全空，Console 里有提到 toFixed 的红字。多半之前记过一笔金额不是纯数字的，比如十二点五元。"
+        },
+        {
+          "id": "verify-03",
+          "title": "清掉重来",
+          "text": "在 Console 里把它清掉：输入 localStorage 点 removeItem。括号里写 expense-entries，回车。刷新重记，再把当时输了什么记下来，第二十一、二十二天专门修它。"
+        },
+        {
+          "id": "verify-04",
+          "title": "别人看不到",
+          "text": "第三张：别以为别人打开也能看到你的账。别人打开同一个文件，看到的是他自己浏览器里的。"
+        },
+        {
+          "id": "verify-05",
+          "title": "Safari",
+          "text": "还有一句：双击打开的文件刷新后数据没了，就换 Chrome 或 Edge 再试。第二十六天放到网上，就都能存了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你今天学会三件事：local storage 按名字存文字；改了 entries 就要存；数据只在这个浏览器里。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们按餐饮、交通、日用把花费分开算。"
+        }
+      ]
+    }
+  ]
+}

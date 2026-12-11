@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-coding-from-zero-d17-classroom",
+  "course": "30 天零基础编程（AI 陪你写）",
+  "lesson": "Day 17 · 能新增一条记账记录",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "小飞老师（刘飞 2.0）。未配音：正式录音需 Owner 当次授权与字数上限"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "series": "coding-from-zero",
+    "day": 17,
+    "lessonId": "cfz-add-entry",
+    "note": "讲稿依据 jr-ai-learning coding-from-zero-days-4.ts 的 cfz-add-entry（目标、材料 ai-request.txt、6 个步骤、常见错误、完成检查）与 coding-from-zero-code.ts 的 tracker 第 17 阶段代码；代码行号对应今天做好的 app.js。"
+  },
+  "summary": {
+    "takeaways": [
+      "网页工具的骨架：填表 → 点按钮 → 存进列表（entries）→ 按列表重新画一遍（render）",
+      "表单点提交默认会刷新整页，submit 里第一行写 event.preventDefault()",
+      "金额空着要先提示再 return，不让空记录混进列表"
+    ],
+    "quiz": [
+      {
+        "id": "q1-push",
+        "slideId": "idea",
+        "question": "After you click Add, where does the new entry go first?",
+        "questionZh": "点“添加”以后，这一笔先存到哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Straight onto the page as a new line",
+            "labelZh": "直接画到页面上，变成新的一行"
+          },
+          {
+            "id": "b",
+            "label": "Into the entries array, then render draws the list from it",
+            "labelZh": "先 push 进 entries 这个数组，再由 render 按它画出列表"
+          },
+          {
+            "id": "c",
+            "label": "Into index.html, which saves it",
+            "labelZh": "写进 index.html 存起来"
+          },
+          {
+            "id": "d",
+            "label": "Into the browser tab title",
+            "labelZh": "写进浏览器标签"
+          }
+        ],
+        "answer": "b",
+        "explanation": "每一笔先 push 进 entries 数组，render 再按 entries 把整个列表重新画一遍。页面上看到的列表，是数组画出来的样子。",
+        "explanationEn": "Each entry is pushed into the entries array first, then render redraws the whole list from entries. The list on the page is just a picture of the array."
+      },
+      {
+        "id": "q2-return",
+        "slideId": "read",
+        "question": "The empty-amount check shows Enter an amount first. but a line with amount 0 still appears. What is missing?",
+        "questionZh": "空金额的判断显示了“先填金额。”，可列表还是多了一行金额 0 的记录。少了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "return after setting the message",
+            "labelZh": "设置提示后面的 return"
+          },
+          {
+            "id": "b",
+            "label": "A second Add button",
+            "labelZh": "再加一个添加按钮"
+          },
+          {
+            "id": "c",
+            "label": "A new index.html",
+            "labelZh": "换一个新的 index.html"
+          },
+          {
+            "id": "d",
+            "label": "A browser refresh",
+            "labelZh": "刷新一下浏览器"
+          }
+        ],
+        "answer": "a",
+        "explanation": "提示显示了，但没有 return，代码会接着往下走，把空金额也 push 进去。写完提示紧跟一个 return，这次提交就停在这里。",
+        "explanationEn": "The message shows, but without return the code carries on and pushes the empty amount too. Put return right after the message so the submit stops there."
+      },
+      {
+        "id": "q3-reset",
+        "slideId": "demo",
+        "question": "After Add, which box keeps its value in today's tracker?",
+        "questionZh": "今天的记账工具点完“添加”，哪个格子会留着？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Amount",
+            "labelZh": "金额"
+          },
+          {
+            "id": "b",
+            "label": "Note",
+            "labelZh": "备注"
+          },
+          {
+            "id": "c",
+            "label": "None of them",
+            "labelZh": "一个都不留"
+          },
+          {
+            "id": "d",
+            "label": "Date",
+            "labelZh": "日期"
+          }
+        ],
+        "answer": "d",
+        "explanation": "form.reset() 会清空所有格子，代码先把日期存进 lastDate，reset 之后再填回去，连着记同一天的账就不用再选日期。",
+        "explanationEn": "form.reset() clears every box. The code keeps the date in lastDate first and puts it back after the reset, so entries of the same day need no new pick."
+      },
+      {
+        "id": "q4-null",
+        "slideId": "verify",
+        "question": "Nothing happens on click and the Console says Cannot read properties of null. What do you check first?",
+        "questionZh": "点了没反应，Console 里写着 Cannot read properties of null。先查什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whether the browser is too old",
+            "labelZh": "浏览器是不是太旧"
+          },
+          {
+            "id": "b",
+            "label": "Whether each id in getElementById matches index.html, and app.js is in the same folder",
+            "labelZh": "getElementById 里的每个 id 和 index.html 对不对得上，app.js 在不在同一个文件夹"
+          },
+          {
+            "id": "c",
+            "label": "Whether the amount is too big",
+            "labelZh": "金额是不是填太大了"
+          },
+          {
+            "id": "d",
+            "label": "Whether the note is in Chinese",
+            "labelZh": "备注是不是写了中文"
+          }
+        ],
+        "answer": "b",
+        "explanation": "null 的意思是“没找到”：代码找的 id 在 index.html 里不存在，或者 app.js 没放在同一个文件夹，脚本没被读到。逐个核对 getElementById 里的名字。",
+        "explanationEn": "null means not found: the code looks for an id that is not in index.html, or app.js is not in the same folder. Check every name inside getElementById."
+      },
+      {
+        "id": "q5-refresh",
+        "slideId": "verify",
+        "question": "You refresh the page and today's 3 entries are gone. What does that mean?",
+        "questionZh": "刷新页面，今天记的 3 笔都没了。这说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The code is broken and must be rewritten",
+            "labelZh": "代码坏了，要重写"
+          },
+          {
+            "id": "b",
+            "label": "The browser deleted your file",
+            "labelZh": "浏览器把文件删了"
+          },
+          {
+            "id": "c",
+            "label": "It is expected today; entries are only kept in memory until Day 19",
+            "labelZh": "今天就是这样，记录只在内存里，第 19 天才让它存下来"
+          },
+          {
+            "id": "d",
+            "label": "You must use another browser",
+            "labelZh": "必须换个浏览器"
+          }
+        ],
+        "answer": "c",
+        "explanation": "今天的 entries 只活在这一次打开的页面里，刷新就重新开始。第 19 天会把它存进浏览器，刷新也不丢。",
+        "explanationEn": "Today entries live only in the page you have open, so a refresh starts over. Day 19 saves them in the browser so they survive a refresh."
+      }
+    ],
+    "next": "Day 18 · 能删除并自动算总计"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师。从今天起，我们连着几天做一个记账小工具，今天先让它能记下第一笔账。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "你看中间这个窗口，就是今天的成品：填金额、分类和备注，点添加，这一笔马上出现在下面的列表里。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "要准备什么",
+          "text": "要准备的：昨天写好的工具说明，今天材料里的 index.html，还有你平时用的 AI 助手。表单和列表都写好了，今天只新写一个 app.js。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "四步骨架",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "一个骨架",
+          "text": "先看一个骨架。报名表、待办清单、留言板，背后都是这四步，记账也一样。"
+        },
+        {
+          "id": "idea-02",
+          "title": "填表",
+          "text": "第一步，你在表单里填好日期、金额、分类、备注。"
+        },
+        {
+          "id": "idea-03",
+          "title": "点添加",
+          "text": "第二步，点添加。网页收到一次提交，我们的代码就从这里开始干活。"
+        },
+        {
+          "id": "idea-04",
+          "title": "存进列表",
+          "text": "第三步，把这一笔 push 进一个叫 entries 的列表。push 就是往列表末尾再放一个。"
+        },
+        {
+          "id": "idea-05",
+          "title": "重画",
+          "text": "第四步，render 按 entries 从头到尾把列表重新画一遍。页面上看到的，就是这个列表画出来的样子。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "提交那一段，四行最要紧",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "read-01",
+          "title": "看代码",
+          "text": "这是今天做好的 app.js 里，点添加时运行的那一段。黄色几行最要紧，我们一行行看。"
+        },
+        {
+          "id": "read-02",
+          "title": "阻止刷新",
+          "text": "第十四行，event.preventDefault()。表单默认一提交就刷新整页，这一行先把它拦住。"
+        },
+        {
+          "id": "read-03",
+          "title": "空金额",
+          "text": "第十七到二十行，金额空着，就显示先填金额，然后 return。return 的意思是：到此为止，后面不做了。"
+        },
+        {
+          "id": "read-04",
+          "title": "push",
+          "text": "第二十六行，entries.push，把这一笔放进列表。每一笔还带一个编号 id，用的是当前的毫秒数，所以不会重复。"
+        },
+        {
+          "id": "read-05",
+          "title": "render",
+          "text": "最后第三十八行，调用 render，把列表重新画出来。存进去，再画出来，一笔就记好了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下。你点完添加，页面闪了一下，刚记的那笔就没了。最可能少了哪一行？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "page-flash",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，少了 event.preventDefault()。表单按老规矩提交，整页一刷新，刚记的那笔就跟着没了。"
+          },
+          "wrong:return": {
+            "text": "return 管的是空金额那种情况，这次金额填了也没留下。再想想是谁让页面刷新的，再选一次。"
+          },
+          "wrong:render": {
+            "text": "少了 render，列表最多不更新，页面不会闪。闪一下说明整页刷新了，再选一次。",
+            "tone": "humor"
+          },
+          "other": {
+            "text": "页面闪一下，就是整页刷新了。想想哪一行是拦住刷新的。"
+          },
+          "revealed": {
+            "text": "答案是 event.preventDefault()。它写在 submit 那段的第一行，专门拦住表单提交时的整页刷新。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：从要求到能记账",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "发要求",
+          "text": "看我做一遍。左上角是今天材料里的要求，我连同 index.html 一起发给 AI。"
+        },
+        {
+          "id": "demo-02",
+          "title": "拿到代码",
+          "text": "AI 回了一整段 JavaScript。我先扫一眼：有 entries，有 preventDefault，还有一个 render。"
+        },
+        {
+          "id": "demo-03",
+          "title": "存好",
+          "text": "我把它整段存成 app.js，和 index.html 放在同一个文件夹，然后刷新浏览器。"
+        },
+        {
+          "id": "demo-04",
+          "title": "真的记一笔",
+          "text": "你看右边，填三十二，餐饮，午饭，点添加，列表里多了一行。再记公交四块五、洗衣液十八块九，三行按顺序排好。"
+        },
+        {
+          "id": "demo-05",
+          "title": "空金额",
+          "text": "最后金额空着点添加，表单下面出现红字：先填金额。列表还是三行，没有多出一条空的。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "发出去",
+          "text": "轮到你了。复制右上角的要求，它已经带上了今天的 index.html，整段发给你的 AI 助手。"
+        },
+        {
+          "id": "practice-02",
+          "title": "贴回来",
+          "text": "把 AI 回给你的整段代码，贴进右下角的框。贴进去，旁边的记账工具就用你的代码跑起来，你可以自己先填几笔。"
+        },
+        {
+          "id": "practice-03",
+          "title": "检查",
+          "text": "然后点检查。我会替你连加三笔，再空着金额点一次，左边四条一条条亮给你看。"
+        }
+      ],
+      "practice": {
+        "id": "add-entry",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条全过。你的记账工具第一版能用了：填一笔，点添加，它就老老实实排进列表。"
+          },
+          "wrong:reload": {
+            "text": "点完添加，页面刷新了一下，刚记的那笔没了。让 AI 在 submit 那段的第一行加上 event.preventDefault()。"
+          },
+          "wrong:count": {
+            "text": "连加三笔，列表里不是三行。多半是 render 在循环里写了 list.innerHTML 等于。先清空一次，再一条条 appendChild。"
+          },
+          "wrong:fields": {
+            "text": "三行都在，可是日期、分类、金额、备注有的串了位置。对照要求第四条，让 AI 按日期、分类、金额、备注的顺序拼这一行。"
+          },
+          "wrong:empty": {
+            "text": "金额空着也加进去了，或者没看到先填金额那句提示。判断空金额的 if 里要写提示，还要写 return，让代码就此停下。"
+          },
+          "error": {
+            "text": "代码一跑就报错了，红字在框下面。多半是代码里找的 id 和 index.html 对不上，让 AI 按 index.html 里已有的 id 写。"
+          },
+          "other": {
+            "text": "还差一点。看左边哪条没亮，就先改哪条。"
+          },
+          "revealed": {
+            "text": "我们一起看答案。右边换上了今天做好的 app.js，你可以直接在页面里填几笔试试。"
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "让 AI 写出记账小工具的 app.js：填好金额、分类、备注点添加，这一笔马上出现在列表里；金额空着点添加，显示“先填金额。”，列表不多出一条。",
+          "prompt": "我是编程零基础，在做一个记账小工具。同一个文件夹里有 index.html（下面贴了），请帮我写 app.js：\n1. 用一个数组 entries 存所有记录，每条有 id、date、amount、category、note；\n2. 表单提交时先阻止网页刷新，金额空着就在 id 为 message 的段落里显示“先填金额。”，日期空着显示“选一下日期。”；\n3. 加进数组后清空输入框，但日期保留；\n4. 每次都按 entries 重新画出 id 为 entry-list 的列表，每条一行：日期 · 分类 · 金额 · 备注。\n只用最基础的 JavaScript，不用任何框架，每段加一行中文注释，返回完整的 app.js。\n\n（这里会附上今天的 index.html）\n",
+          "checks": [
+            {
+              "id": "reload",
+              "text": "点“添加”后页面不刷新，刚记的那笔还在",
+              "good": "submit 那段第一行是 event.preventDefault()"
+            },
+            {
+              "id": "count",
+              "text": "连续添加 3 笔，列表里正好 3 行",
+              "good": "render 先清空列表一次，再一条条 appendChild"
+            },
+            {
+              "id": "fields",
+              "text": "每一行按 日期 · 分类 · 金额 · 备注 排，没有错位",
+              "good": "比如 2026-12-01 · 餐饮 · 32 · 午饭"
+            },
+            {
+              "id": "empty",
+              "text": "金额空着点“添加”，出现“先填金额。”，列表不多出一条",
+              "good": "判断空金额的 if 里先写提示，再 return"
+            }
+          ],
+          "reference": "**文件名**：app.js（和 index.html 放在同一个 expense-tracker 文件夹）\n\n```js\n// 所有记账记录都放在这个列表（数组）里\nlet entries = [];\n\nconst form = document.getElementById(\"entry-form\");\nconst dateInput = document.getElementById(\"date\");\nconst amountInput = document.getElementById(\"amount\");\nconst categoryInput = document.getElementById(\"category\");\nconst noteInput = document.getElementById(\"note\");\nconst message = document.getElementById(\"message\");\nconst list = document.getElementById(\"entry-list\");\n\n// 点“添加”时运行下面这段\nform.addEventListener(\"submit\", function (event) {\n  event.preventDefault(); // 不让浏览器提交表单、刷新整页\n\n  const amountText = amountInput.value.trim();\n  if (amountText === \"\") {\n    message.textContent = \"先填金额。\";\n    return;\n  }\n  if (dateInput.value === \"\") {\n    message.textContent = \"选一下日期。\";\n    return;\n  }\n\n  entries.push({\n    id: Date.now(), // 用当前时间（毫秒）当这条记录的编号，每条都不一样\n    date: dateInput.value,\n    amount: Number(amountText),\n    category: categoryInput.value,\n    note: noteInput.value.trim()\n  });\n\n  const lastDate = dateInput.value;\n  form.reset(); // 清空输入框\n  dateInput.value = lastDate; // 日期留着，连着记同一天的账不用再选\n  message.textContent = \"\";\n  render();\n});\n\n// 按 entries 重新画出整个列表\nfunction render() {\n  list.innerHTML = \"\";\n  for (const entry of entries) {\n    const item = document.createElement(\"li\");\n    item.textContent = entry.date + \" · \" + entry.category + \" · \" + entry.amount + \" · \" + entry.note;\n    list.appendChild(item);\n  }\n}\n\nrender(); // 页面打开时先画一遍\n```"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "卡住了？先看这三处",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "整页刷新",
+          "text": "做完对一对。第一张卡：点添加页面就刷新，记录全没了。答案你已经知道了，submit 第一行加 preventDefault。"
+        },
+        {
+          "id": "verify-02",
+          "title": "找不到元素",
+          "text": "第二张卡：点了没反应。按 F12 打开开发者工具，Mac 按 Command Option I。Console 里写着 Cannot read properties of null。"
+        },
+        {
+          "id": "verify-03",
+          "title": "怎么查",
+          "text": "null 就是没找到。代码找的 id 在 index.html 里不存在，或者 app.js 没放进同一个文件夹。把 getElementById 里的名字一个个对一遍。"
+        },
+        {
+          "id": "verify-04",
+          "title": "日期重选",
+          "text": "第三张卡：连着记同一天的几笔，每次都要重选日期。先把日期存进 lastDate，reset 之后再填回去。"
+        },
+        {
+          "id": "verify-05",
+          "title": "刷新会丢",
+          "text": "还有一件事别慌：现在刷新页面，记录会没。这是正常的，第十九天我们再让它记住。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "今天就一个骨架：填表，点添加，push 进 entries，render 重画列表。再加上两道保险：preventDefault 和空金额的 return。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们给每一笔加一个删除按钮，再让总支出自己算出来。"
+        }
+      ]
+    }
+  ]
+}

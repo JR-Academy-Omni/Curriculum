@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-coding-from-zero-d20-classroom",
+  "course": "30 天零基础编程（AI 陪你写）",
+  "lesson": "Day 20 · 按分类统计花费",
+  "teacher": "xiaofei",
+  "durationMin": 18,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "小飞老师（刘飞 2.0）。未配音：正式录音需 Owner 当次授权与字数上限"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "series": "coding-from-zero",
+    "day": 20,
+    "lessonId": "cfz-category-summary",
+    "note": "讲稿依据 jr-ai-learning coding-from-zero-days-4.ts 的 cfz-category-summary（目标、第 2 步要求、6 个步骤与数字 44.50/29.50/25.50/99.50/74.50、常见错误、提示）与 coding-from-zero-code.ts 的 tracker 第 20 阶段代码和 test-expenses.md。"
+  },
+  "summary": {
+    "takeaways": [
+      "先判断有没有记录：没有就显示提示并停下，页面不会出现 NaN",
+      "按分类加总：每个分类一个小计，toFixed(2) 显示",
+      "renderSummary 写在 render 最后，新增、删除、刷新都会重算；小计加起来要等于总计"
+    ],
+    "quiz": [
+      {
+        "id": "q1-empty",
+        "slideId": "idea",
+        "question": "With no entries at all, what should the By category block show?",
+        "questionZh": "一条记录都没有时，“按分类”这块应该显示什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "NaN",
+            "labelZh": "NaN"
+          },
+          {
+            "id": "b",
+            "label": "A hint that there are no entries yet",
+            "labelZh": "一句“还没有记录”的提示"
+          },
+          {
+            "id": "c",
+            "label": "A blank space",
+            "labelZh": "一片空白"
+          },
+          {
+            "id": "d",
+            "label": "Food: 0.00 only",
+            "labelZh": "只显示“餐饮：0.00”"
+          }
+        ],
+        "answer": "b",
+        "explanation": "没有记录时先显示提示再停下，用户一看就知道该先记一笔，也不会算出 NaN。",
+        "explanationEn": "With no entries, show the hint and stop. The user knows to add one first, and nothing gets counted into NaN."
+      },
+      {
+        "id": "q2-subtotals",
+        "slideId": "read",
+        "question": "Food 44.50, Transport 29.50 and Household 25.50. What should the total be?",
+        "questionZh": "餐饮 44.50、交通 29.50、日用 25.50，总支出应该是多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "99.00",
+            "labelZh": "99.00"
+          },
+          {
+            "id": "b",
+            "label": "74.50",
+            "labelZh": "74.50"
+          },
+          {
+            "id": "c",
+            "label": "100.00",
+            "labelZh": "100.00"
+          },
+          {
+            "id": "d",
+            "label": "99.50",
+            "labelZh": "99.50"
+          }
+        ],
+        "answer": "d",
+        "explanation": "44.50 加 29.50 加 25.50 正好是 99.50。各分类加起来必须等于总计，对不上就是哪里漏算或多算了。",
+        "explanationEn": "44.50 plus 29.50 plus 25.50 is exactly 99.50. The categories must add up to the total; if not, something was missed or counted twice."
+      },
+      {
+        "id": "q3-where",
+        "slideId": "demo",
+        "question": "Where should renderSummary() be called so deletes update the subtotals?",
+        "questionZh": "renderSummary() 写在哪里，删除后小计才会跟着变？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only in the submit handler",
+            "labelZh": "只写在添加那段里"
+          },
+          {
+            "id": "b",
+            "label": "At the end of render()",
+            "labelZh": "写在 render() 的最后"
+          },
+          {
+            "id": "c",
+            "label": "Only when the page opens",
+            "labelZh": "只在页面打开时调用一次"
+          },
+          {
+            "id": "d",
+            "label": "Inside saveEntries()",
+            "labelZh": "写在 saveEntries() 里"
+          }
+        ],
+        "answer": "b",
+        "explanation": "新增、删除、刷新最后都会调用 render。放在 render 最后，三种情况都会重算小计。",
+        "explanationEn": "Adding, deleting and refreshing all end with render. Calling it at the end of render recounts the subtotals in every case."
+      },
+      {
+        "id": "q4-taxi",
+        "slideId": "practice",
+        "question": "With the 6 test expenses, you delete the taxi 25.00. What does Transport show?",
+        "questionZh": "填好 6 笔测试数据后删掉打车 25.00，交通显示多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "4.50",
+            "labelZh": "4.50"
+          },
+          {
+            "id": "b",
+            "label": "29.50",
+            "labelZh": "29.50"
+          },
+          {
+            "id": "c",
+            "label": "25.00",
+            "labelZh": "25.00"
+          },
+          {
+            "id": "d",
+            "label": "0.00",
+            "labelZh": "0.00"
+          }
+        ],
+        "answer": "a",
+        "explanation": "交通原来是公交 4.50 加打车 25.00，删掉打车只剩 4.50，总支出也从 99.50 变成 74.50。",
+        "explanationEn": "Transport was the bus 4.50 plus the taxi 25.00. Without the taxi it is 4.50, and the total drops from 99.50 to 74.50."
+      },
+      {
+        "id": "q5-mismatch",
+        "slideId": "verify",
+        "question": "The categories add up to a little less than the total. What do you check first?",
+        "questionZh": "各分类加起来比总计少一点，先查什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Reinstall the browser",
+            "labelZh": "重装浏览器"
+          },
+          {
+            "id": "b",
+            "label": "Change the colours",
+            "labelZh": "换个颜色"
+          },
+          {
+            "id": "c",
+            "label": "Each entry against the test data, for a wrong category or a non-number amount",
+            "labelZh": "把每笔对照测试数据，看有没有分类选错或金额不是纯数字"
+          },
+          {
+            "id": "d",
+            "label": "Delete index.html",
+            "labelZh": "删掉 index.html"
+          }
+        ],
+        "answer": "c",
+        "explanation": "多半有一笔分类选错了，或者金额带了别的字变成 NaN。逐笔对照测试数据，找出那一笔并记下来。",
+        "explanationEn": "Usually one entry has the wrong category, or an amount with extra characters became NaN. Check each entry against the test data and note the odd one."
+      }
+    ],
+    "next": "Day 21 · 给 AI 写一份问题描述"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "欢迎",
+          "text": "你好，我是小飞老师。账能记、能删，刷新也不丢了。可月底一看总支出，钱到底花哪儿去了，还是说不清。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "下课你会有什么",
+          "text": "今天在总支出下面加一块“按分类”。你看中间这个窗口：餐饮、交通、日用，各花了多少，一眼就知道。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "要准备什么",
+          "text": "要准备的是昨天的 app.js、今天的新 index.html，还有六笔测试数据。都放在这页上了。"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先分组，再加总，最后核对",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "一张表",
+          "text": "先看这张表，六笔测试数据，三个分类。你看，我们按分类给它们涂上不同的颜色。"
+        },
+        {
+          "id": "idea-02",
+          "title": "分组",
+          "text": "第一步，分组。餐饮两笔，交通两笔，日用两笔。"
+        },
+        {
+          "id": "idea-03",
+          "title": "加总",
+          "text": "第二步，每组加总。餐饮四十四块五，交通二十九块五，日用二十五块五。"
+        },
+        {
+          "id": "idea-04",
+          "title": "核对",
+          "text": "第三步，核对。三组加起来九十九块五，正好等于总支出。对不上，就说明哪里漏算或多算了。"
+        },
+        {
+          "id": "idea-05",
+          "title": "空的时候",
+          "text": "还有一种情况别忘了：一笔都没有。这时不该是空白，更不该是 NaN，而是一句提示，告诉人先记一笔。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "renderSummary，四处最要紧",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "read-01",
+          "title": "看代码",
+          "text": "这是今天做好的 app.js，黄色是新加的 renderSummary 函数。"
+        },
+        {
+          "id": "read-02",
+          "title": "先判断空",
+          "text": "第八十五到八十八行，先判断有没有记录。没有就显示提示，然后 return，不再往下算。"
+        },
+        {
+          "id": "read-03",
+          "title": "加总",
+          "text": "第九十一到九十七行，准备一个空盒子 totals，每笔按分类加进对应的格子。"
+        },
+        {
+          "id": "read-04",
+          "title": "一行一个",
+          "text": "第九十九到一百零三行，每个分类画一行，金额用 toFixed 保留两位小数。"
+        },
+        {
+          "id": "read-05",
+          "title": "在哪调用",
+          "text": "最要紧的是第七十行：renderSummary 写在 render 的最后。新增、删除、刷新，都会经过这里。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考你一下：六笔都填好了，交通是二十九块五。你删掉打车，列表和总支出都变了，交通却还是二十九块五。哪里出了问题？在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "stale-subtotal",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。删除时只重画了列表和总计，没重算小计。把 renderSummary 挪到 render 最后。"
+          },
+          "wrong:empty": {
+            "text": "提示那一句只管一笔都没有的时候，这里还剩五笔。再想想删除以后谁没被叫到，再选一次。"
+          },
+          "wrong:fixed": {
+            "text": "少了 toFixed，数字会拖小数尾巴，但不会停在二十九块五不动。再选一次。"
+          },
+          "other": {
+            "text": "想想删除以后，render 有没有叫上 renderSummary。"
+          },
+          "revealed": {
+            "text": "答案是 renderSummary 只在添加时调用了。写在 render 最后，删除也会重算。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：清空、填六笔、删打车",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "发要求",
+          "text": "看我做一遍。换上新的 index.html，再把左上角的要求连同 app.js 发给 AI。"
+        },
+        {
+          "id": "demo-02",
+          "title": "清空",
+          "text": "存好以后先清空数据。你看右边，列表空的，总支出零，“按分类”下面是那句提示。"
+        },
+        {
+          "id": "demo-03",
+          "title": "填六笔",
+          "text": "再把六笔测试数据一笔一笔填进去。餐饮四十四块五，交通二十九块五，日用二十五块五，总支出九十九块五。"
+        },
+        {
+          "id": "demo-04",
+          "title": "删打车",
+          "text": "删掉打车二十五块。交通变成四块五，总支出七十四块五，另外两个分类没动。"
+        },
+        {
+          "id": "demo-05",
+          "title": "全删完",
+          "text": "最后把剩下五笔全删掉，再刷新。提示又回来了，总支出零。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "发出去",
+          "text": "轮到你了。右上角的要求已经带上了第十九天的 app.js，复制发给 AI。"
+        },
+        {
+          "id": "practice-02",
+          "title": "贴回来",
+          "text": "把 AI 回的完整 app.js 贴进右下角的框，旁边的工具就用它跑起来。今天的 index.html 已经换好了。"
+        },
+        {
+          "id": "practice-03",
+          "title": "点检查",
+          "text": "你可以自己填几笔试试。点检查，我替你从空的开始，填六笔，删打车，再全删完刷新。"
+        }
+      ],
+      "practice": {
+        "id": "category-summary",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "全过了。空的时候有提示，六笔分得清清楚楚，删一笔小计也跟着变。这本账，会计看了都点头。",
+            "tone": "humor"
+          },
+          "wrong:emptyHint": {
+            "text": "一笔都没有时，提示没出来，或者冒出了 NaN。看 renderSummary 开头：没有记录就显示提示，然后 return。"
+          },
+          "wrong:six": {
+            "text": "六笔填完，分类小计对不上。让 AI 按 category 把金额加起来，每个分类一行，用 toFixed(2) 显示。"
+          },
+          "wrong:afterDelete": {
+            "text": "删了打车，交通还是 29.50。renderSummary 只在添加时调用了，挪到 render 的最后一行。"
+          },
+          "wrong:allDeleted": {
+            "text": "全删完以后，提示没回来。没有记录时要把 emptyText.hidden 设成 false。"
+          },
+          "error": {
+            "text": "代码一跑就报错了，红字在框下面。把红字原样发给 AI，让它返回完整的 app.js。"
+          },
+          "other": {
+            "text": "还差一点。左边哪条没亮，就先改哪条。"
+          },
+          "revealed": {
+            "text": "我们一起看答案。右边换上了今天做好的 app.js，六笔填进去，再删掉打车看看。"
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "在 render 的最后调用 renderSummary：没有记录时显示提示；有记录时按分类把金额加起来，每个分类一行，写成“餐饮：44.50”。",
+          "prompt": "这是我的记账小工具 app.js（下面贴了）。index.html 里新加了 <ul id=\"summary\"> 和 <p id=\"empty\">。请帮我加一个 renderSummary 函数：1. 没有记录时显示 empty 那段提示，然后不再往下算；2. 有记录时隐藏提示，按 category 把金额加起来，每个分类一行，写成“餐饮：44.50”；3. 在 render 的最后调用它，这样新增、删除、刷新后都会更新。返回完整的 app.js。\n\n（这里会附上第 19 天的 app.js）",
+          "checks": [
+            {
+              "id": "emptyHint",
+              "text": "一笔记录都没有时，显示“还没有记录”那句提示，没有 NaN 或 undefined",
+              "good": "entries.length === 0 时 emptyText.hidden = false，然后 return"
+            },
+            {
+              "id": "six",
+              "text": "填完 6 笔测试数据：餐饮 44.50、交通 29.50、日用 25.50，总支出 99.50，提示不见了",
+              "good": "按 category 加总，toFixed(2) 显示"
+            },
+            {
+              "id": "afterDelete",
+              "text": "删掉打车 25.00：交通变成 4.50，总支出 74.50",
+              "good": "renderSummary() 写在 render 的最后"
+            },
+            {
+              "id": "allDeleted",
+              "text": "剩下 5 笔全删完再刷新：提示又出现，总支出 0.00",
+              "good": "没有记录时显示提示并 return"
+            }
+          ],
+          "reference": "**文件名**：app.js（index.html 换成今天的新版）\n\n```js\n// 记录存在浏览器里的名字（钥匙）\nconst STORAGE_KEY = \"expense-entries\";\n\n// 打开页面时，先把上次存下的记录读出来\nlet entries = loadEntries();\n\nconst form = document.getElementById(\"entry-form\");\nconst dateInput = document.getElementById(\"date\");\nconst amountInput = document.getElementById(\"amount\");\nconst categoryInput = document.getElementById(\"category\");\nconst noteInput = document.getElementById(\"note\");\nconst message = document.getElementById(\"message\");\nconst list = document.getElementById(\"entry-list\");\nconst totalText = document.getElementById(\"total\");\nconst summaryList = document.getElementById(\"summary\");\nconst emptyText = document.getElementById(\"empty\");\n\n// 点“添加”时运行下面这段\nform.addEventListener(\"submit\", function (event) {\n  event.preventDefault(); // 不让浏览器提交表单、刷新整页\n\n  const amountText = amountInput.value.trim();\n  if (amountText === \"\") {\n    message.textContent = \"先填金额。\";\n    return;\n  }\n  if (dateInput.value === \"\") {\n    message.textContent = \"选一下日期。\";\n    return;\n  }\n\n  entries.push({\n    id: Date.now(), // 用当前时间（毫秒）当这条记录的编号，每条都不一样\n    date: dateInput.value,\n    amount: Number(amountText),\n    category: categoryInput.value,\n    note: noteInput.value.trim()\n  });\n  saveEntries();\n\n  const lastDate = dateInput.value;\n  form.reset(); // 清空输入框\n  dateInput.value = lastDate; // 日期留着，连着记同一天的账不用再选\n  message.textContent = \"\";\n  render();\n});\n\n// 按 entries 重新画出整个列表、总计和分类小计\nfunction render() {\n  list.innerHTML = \"\";\n  let total = 0;\n  for (const entry of entries) {\n    const item = document.createElement(\"li\");\n    const text = document.createElement(\"span\");\n    text.textContent = entry.date + \" · \" + entry.category + \" · \" + entry.amount.toFixed(2) + \" · \" + entry.note;\n\n    const deleteButton = document.createElement(\"button\");\n    deleteButton.type = \"button\";\n    deleteButton.textContent = \"删除\";\n    deleteButton.addEventListener(\"click\", function () {\n      deleteEntry(entry.id);\n    });\n\n    item.appendChild(text);\n    item.appendChild(deleteButton);\n    list.appendChild(item);\n    total = total + entry.amount;\n  }\n  totalText.textContent = total.toFixed(2); // 保留两位小数\n  renderSummary();\n}\n\n// 按编号删掉一条：留下编号不等于 id 的那些\nfunction deleteEntry(id) {\n  entries = entries.filter(function (entry) {\n    return entry.id !== id;\n  });\n  saveEntries();\n  render();\n}\n\n// 按分类加总；没有记录时显示提示\nfunction renderSummary() {\n  summaryList.innerHTML = \"\";\n  if (entries.length === 0) {\n    emptyText.hidden = false;\n    return;\n  }\n  emptyText.hidden = true;\n\n  const totals = {};\n  for (const entry of entries) {\n    if (totals[entry.category] === undefined) {\n      totals[entry.category] = 0;\n    }\n    totals[entry.category] = totals[entry.category] + entry.amount;\n  }\n\n  for (const category in totals) {\n    const item = document.createElement(\"li\");\n    item.textContent = category + \"：\" + totals[category].toFixed(2);\n    summaryList.appendChild(item);\n  }\n}\n\n// 从浏览器里读出记录；第一次打开还没有，就用空列表\nfunction loadEntries() {\n  const saved = localStorage.getItem(STORAGE_KEY);\n  if (saved === null) {\n    return [];\n  }\n  return JSON.parse(saved);\n}\n\n// 把记录存进浏览器：新增和删除之后都要调用\nfunction saveEntries() {\n  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));\n}\n\nrender(); // 页面打开时先画一遍\n```"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "数字对不上？先看这三处",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "删了没变",
+          "text": "你对一对。第一张卡：删除后小计没变，就是 renderSummary 只写在添加那段。挪到 render 最后。"
+        },
+        {
+          "id": "verify-02",
+          "title": "空白或 NaN",
+          "text": "第二张：一笔都没有时页面空白，或者出现 NaN。先判断 entries 的长度是不是零，是就显示提示并 return。"
+        },
+        {
+          "id": "verify-03",
+          "title": "差一点点",
+          "text": "第三张：各分类加起来和总计差一点。多半有一笔分类选错了，或者金额带了“元”字变成 NaN。"
+        },
+        {
+          "id": "verify-04",
+          "title": "拿计算器",
+          "text": "对不上时，先拿计算器把每个分类单独加一遍。找到那一笔，记下你当时输了什么，明天写问题描述正好用上。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天学会的",
+          "text": "你今天学会三件事：先判断空，再分组加总，最后核对小计等于总计。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题。明天，我们学着给 AI 写一份说得清楚的问题描述。"
+        }
+      ]
+    }
+  ]
+}
