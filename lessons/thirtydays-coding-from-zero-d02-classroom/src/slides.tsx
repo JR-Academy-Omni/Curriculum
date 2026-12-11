@@ -309,7 +309,7 @@ function VerifySlide() {
               <RenderedPage html={inFolder(HALF_PAGE, FOLDER_PICTURES)} title="少了 --> 的页面" zoom={0.75} />
             </BrowserWindow>
           </div>
-          <p><b>有条注释没结尾</b>从消失的地方往上找，第一条没有 --&gt; 的就是它</p>
+          <p><b>有条注释没结尾</b>照片或链接没了，看它上面那行，少的就是 --&gt;</p>
         </article>
         <article className={`fix-card bad ${lift(step, 2, "flip")}`}>
           <span className="fix-tag">照片是个裂图</span>
