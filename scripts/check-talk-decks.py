@@ -18,7 +18,7 @@ class Catalog(HTMLParser):
             is_card = 'card' in attrs.get('class', '').split()
             if is_card:
                 if self.card is not None: self.errors.append(f'nested card at line {self.getpos()[0]}')
-                self.card = {'title': '', 'text': '', 'links': [], 'line': self.getpos()[0]}
+                self.card = {'title': '', 'text': '', 'links': [], 'lesson': attrs.get('data-lesson', ''), 'line': self.getpos()[0]}
                 self.cards.append(self.card)
             self.stack.append((is_card, self.card))
         if tag == 'h2': self.in_heading = True
@@ -86,10 +86,24 @@ def check_deck(slug, catalog, root=ROOT, new=False):
         except (OSError, KeyError, ValueError): errors.append(f'{slug}: invalid engine manifest')
     return errors
 
+def unregistered(catalog, root=ROOT):
+    """Every deck directory under lessons/ must be reachable from a lessons.html card."""
+    listed = {c['lesson'] for c in catalog.cards}
+    for c in catalog.cards:
+        for href in c['links']:
+            target = local_target(href, root)
+            if target is not None and target.is_relative_to((root / 'lessons').resolve()):
+                parts = target.relative_to((root / 'lessons').resolve()).parts
+                if parts: listed.add(parts[0])
+    tracked = subprocess.check_output(['git', 'ls-files', '-z', 'lessons'], cwd=root, text=True).split('\0')
+    slugs = {Path(f).parts[1] for f in tracked if len(Path(f).parts) > 2}
+    return sorted(s for s in slugs if not s.startswith('_') and s not in listed)
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--base', help='Git base ref; enforce registration for changed lesson decks')
     ap.add_argument('--slug', action='append', default=[])
+    ap.add_argument('--coverage', action='store_true', help='Fail if any lessons/ deck is missing from lessons.html')
     ap.add_argument('--engine-inventory', action='store_true')
     ap.add_argument('--write-template-manifest', action='store_true')
     args = ap.parse_args()
@@ -113,6 +127,7 @@ def main():
                 slug=str(directory.relative_to(ROOT/'lessons'));slugs.add(slug)
                 existed=subprocess.run(['git','cat-file','-e',f'{args.base}:lessons/{slug}/package.json'],cwd=ROOT,capture_output=True).returncode==0
                 if not existed:new_slugs.add(slug)
+    if args.coverage or args.base: errors.extend(f'{s}: not registered in lessons.html' for s in unregistered(catalog))
     for slug in sorted(slugs): errors.extend(check_deck(slug,catalog,new=slug in new_slugs))
     try:
         expected=json.loads((template/'engine-manifest.json').read_text())

@@ -1,3 +1,7 @@
+## 2026-12-12 · Lesson 列表作为全部课件的默认总目录
+
+- 更新 lessons.html：补登记 30 天系列 9 个系列 270 课、标记 10 份 CCDV-F 课件、列出 5 份尚未提交的课件，新增搜索框；新增 `scripts/build-lesson-series.py` 与 `check-talk-decks.py --coverage` 漏登记检查。(`lessons.html` / `scripts`)
+
 ## 2026-12-12 · MCP 入门课件
 
 - 新增「MCP 是什么：给 AI 接上公司的工具」13 页 Talk Deck 3D（45 分钟，非技术学员），附 PRD、讲师流程、工作单、来源表，登记 lessons.html，未部署。(`lessons/mcp-introduction`)

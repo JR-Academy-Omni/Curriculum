@@ -19,6 +19,7 @@
 本仓库的课程 PPT、讲座、公开课和课程解读会默认制作成网页 Slide Deck。**使用 `/talk-deck`，制作或修改前完整读取 [Talk Deck Skill](.claude/skills/talk-deck/SKILL.md)**；不要把创建完整 Bootcamp 的 `bootcamp-curriculum-creator` 当成单节 PPT 的制作入口。
 
 - 从 `lessons/_template/` 创建新课件，遵循 Skill 的 PRD、React SlideEngine、品牌和验证流程。
+- **[lessons.html](lessons.html) 是全部课件的默认总目录（Owner 2026-12-12）**：查课件先看它，`lessons/` 下每一份都必须记录在内。30 天系列用 `python3 scripts/build-lesson-series.py` 生成；提交前跑 `python3 scripts/check-talk-decks.py --coverage`，有漏登记就补齐。
 - 每份独立课件必须在同一次修改中登记 [lessons.html](lessons.html)，写清课次、标题、讲师、时长、页数、课程映射、入口和资料链接，同步 `CHANGELOG.md`。
 - 发布时同步课件与目录；发布后从 [线上 Lesson 列表](https://jracademy.ai/curriculum/lessons.html) 打开课件核验，再标记已部署。未发布修订写 Local / 待部署，旧版按实际状态保留。
 - 用户要求不部署时，只完成授权的更新、验证、commit / push；push 使用非 main 分支，因为 push main 会触发生产部署。不得自动合入 main 或调用发布。
