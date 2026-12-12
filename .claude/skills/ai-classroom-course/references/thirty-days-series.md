@@ -55,6 +55,40 @@ python3 .claude/skills/ai-classroom-course/scripts/record-voice.py lessons/<deck
 - 多音字：录完听一遍，读错的字改写讲稿（如“差的是”读成 chā，改成“缺的是”）再重录那一句。
 - 不换声音、不换供应商；被限速等一分钟续跑；额度用完就停下报告。
 
+## 4b 配音：对话版（Seed Audio 1.5，Owner 2026-12-12）
+
+还没录音的课用对话录：两位老师加一个学员，或只有两位老师。已经用刘飞 2.0 录好的课保留原样，同一节课不混两种声音。
+
+| who | 人物 | 在课里做什么 |
+| --- | --- | --- |
+| `xiaofei` | 小飞老师（男） | 主讲，讲为什么，把机会让给学员 |
+| `xiaohua` | 小花老师（女） | 动手演示、核对、指出哪里容易错 |
+| `xiaolin` | 小林（女，二十五岁左右，零基础） | 问、试、犯真实的错、用自己的话复述 |
+
+她们是课堂里的人物，不说成真实客户或学习成果。
+
+**讲稿**：`script.json` 顶层写 `cast`（和实际说话的人一致），每个段落和每条反馈写 `lines: [{who, text, say?, tone}]`，`text` 等于各句相连。段落 id、数量和顺序不变，课件动画按它走。
+
+- `text` 是字幕，照课件写 `calculator.html`、`NaN`、`0`；`say` 只在念法不同时写（“calculator 点 H T M L”“N A N”“零”），意思和数字必须一样；`tone` 是 16 字以内的表演提示，不以“说”结尾。
+- 从当天一件真会发生的小事讲起，知识从里面出来；句子短，有追问、接话和改口。不轮流念说明书，不互相夸，不每天重复同一个笑点。
+- 老师也对屏幕前的学员说话；课堂提问和“你来做”两页谁都不能说出答案。反馈原文不改，拆成 1–2 句。
+- 每段说的是这一段课件正在显示的内容；数字、行号、步骤、文件名、按钮字以课文和课件为准。全课 4–6 分钟。
+- 样板：`lessons/thirtydays-coding-from-zero-d14-classroom/narration/script.json`（讲稿已写，还没录音；小花的声音 `zh_female_vv_uranus_bigtts` 要在第一次录音时确认接口接受、和小林分得开，不行就在 `record-dialogue.py` 的 `CAST` 里换）。
+
+**课件**：`classroom.config.ts`、`vite.config.ts`、`scripts/verify-classroom-manifest.mjs`、`scripts/build-local-classroom-fixture.mjs` 照样板那一天改（只有 `deckId` 不同）。构建出来的清单多了 `lesson.cast`，以及每个语音动作和反馈的 `lines: [{who, text, startMs}]`，用来切换字幕和说话的人；没有 `lines` 的课清单不变。
+
+**录音**（付费，每分钟约 1 元人民币；Owner 当次批范围和分钟上限才能录）：
+
+```bash
+R=.claude/skills/ai-classroom-course/scripts/record-dialogue.py
+python3 $R lessons/<deck> --dry-run         # 估分钟数，不花钱；--print-prompts 看发出去的原文
+SEED_CAP_MIN=<批的分钟数> SEED_LEDGER=<账本.json> python3 $R lessons/<deck>
+python3 $R lessons/<deck> --redo demo,wrap  # 重录这几页（同样要带上限和账本）
+python3 $R lessons/<deck> --check --finish  # 全部通过后写 voiceStatus: recorded
+```
+
+一页录成一条，接话才自然；工具再用本机 whisper 和停顿切成各段，写出每句的 `startMs`，音量拉到和刘飞 2.0 的课一样。原始录音在 `~/.cache/jr-classroom-takes/`，改了哪一页只重录哪一页。检查会指出：漏字、多字、数字念错、开头结尾被切、男女声不对、前后音量跳变；小花和小林谁在说、语气好不好，机器分不出，要人听。
+
 ## 5 检查与交付
 
 - 每天：`check-narration.mjs` 通过；`npx tsc -p tsconfig.app.json --noEmit` 0 错；`scripts/review-slides.cjs <端口> <输出前缀>` 每页截图、没有越界；在网页课堂里上一遍（`scripts/walk-lesson.mjs`）。

@@ -25,6 +25,37 @@ const ADDRESS = /你|咱们|我们|看|这里|这张|这一|右边|左边|上面
 const CJK = /[㐀-鿿]/;
 const sentences = (text) => text.split(/[。！？!?；]/).map((s) => s.trim()).filter(Boolean);
 
+// A lesson written as a conversation (Seed Audio 1.5): "cast" plus "lines" on every segment and reply.
+const PEOPLE = new Set(["xiaofei", "xiaohua", "xiaolin"]);
+const spokenParts = (script.sections ?? []).flatMap((section) => [
+  ...(section.segments ?? []).map((seg) => ({ where: seg.id, ...seg })),
+  ...Object.entries(section.practice?.feedback ?? {}).map(([outcome, line]) => ({ where: `${section.practice.id}/${outcome}`, reply: true, ...line }))
+]);
+const dialogue = Boolean(script.cast) || spokenParts.some((part) => part.lines);
+if (dialogue) {
+  const speaking = new Set();
+  for (const { where, text, lines: said, reply } of spokenParts) {
+    if (!Array.isArray(said) || said.length === 0) { errors.push(`${where}: no "lines" (a conversation lesson needs them everywhere)`); continue; }
+    if (said.length > (reply ? 2 : 8)) errors.push(`${where}: ${said.length} lines (max ${reply ? 2 : 8})`);
+    if (said.map((line) => line.text).join("") !== text) errors.push(`${where}: text is not the line texts joined`);
+    said.forEach((line, i) => {
+      const at = `${where} line ${i + 1}`;
+      if (!PEOPLE.has(line.who)) errors.push(`${at}: who "${line.who}" is not one of ${[...PEOPLE].join(", ")}`);
+      speaking.add(line.who);
+      if (!line.text || !/[。！？!?…]$/.test(line.text)) errors.push(`${at}: must end with 。！？ or …`);
+      if (!line.tone || [...line.tone].length > 16 || /说$/.test(line.tone)) errors.push(`${at}: tone must be a short direction (max 16 characters, not ending in 说)`);
+      const parts = sentences(line.text);
+      if (parts.length > 4) errors.push(`${at}: ${parts.length} sentences (max 4)`);
+      if (!reply && [...line.text].length > 70) errors.push(`${at}: ${[...line.text].length} characters, too long for one turn (max 70)`);
+      for (const spoken of [line.text, line.say ?? ""]) if (/[()（）*#_`]|哈哈/.test(spoken)) errors.push(`${at}: stage directions, markup or written laughter in the words; use "tone"`);
+      if (/[A-Za-z]\.[A-Za-z]|\d\.\d/.test(line.say ?? line.text)) errors.push(`${at}: needs "say": write the dot as it is read (点)`);
+      if (line.say === line.text) warnings.push(`${at}: "say" is the same as text; leave it out`);
+    });
+  }
+  const cast = script.cast ?? [];
+  if ([...speaking].sort().join() !== [...cast].sort().join()) errors.push(`cast [${cast}] is not who speaks [${[...speaking]}]`);
+}
+
 const lines = [];
 // A conversation lesson lists who says what in "lines"; "text" must stay the same words joined.
 const CAST = new Set(["xiaofei", "xiaohua", "xiaolin"]);
@@ -65,7 +96,7 @@ for (const section of script.sections ?? []) {
 for (const { where, text } of lines) {
   for (const phrase of BANNED) if (text.includes(phrase)) errors.push(`${where}: template phrase "${phrase}"`);
   const parts = sentences(text);
-  if (parts.length > 4) errors.push(`${where}: ${parts.length} sentences in one segment (max 4)`);
+  if (!dialogue && parts.length > 4) errors.push(`${where}: ${parts.length} sentences in one segment (max 4)`);
   for (const sentence of parts) {
     const length = [...sentence.replace(/[，、：“”‘’（）\s]/g, "")].length;
     if (length > 45) errors.push(`${where}: sentence of ${length} characters, too long to say in one breath: "${sentence.slice(0, 24)}…"`);
@@ -108,7 +139,7 @@ const numbers = new Set();
 for (const { text } of lines) for (const n of text.match(/\d+(?:[.:：]\d+)?/g) ?? []) numbers.add(n);
 
 const minutes = Math.round(lines.reduce((sum, line) => sum + [...line.text].length, 0) / 260);
-console.log(`${script.deckId}: ${script.sections?.length ?? 0} slides, ${lines.length} lines, about ${minutes} min of speech, ${humor} humor line(s)`);
+console.log(`${script.deckId}: ${script.sections?.length ?? 0} slides, ${lines.length} clips, about ${minutes} min of speech, ${humor} humor line(s)`);
 if (numbers.size) console.log(`numbers to check against the lesson: ${[...numbers].join(", ")}`);
 for (const w of warnings) console.log(`warn  ${w}`);
 for (const e of errors) console.log(`FAIL  ${e}`);

@@ -26,17 +26,33 @@ if (!manifest.entryPath?.endsWith("/index.html") || !manifest.entryUrl?.endsWith
 if (process.env.CLASSROOM_RELEASE_BASE && manifest.entryPath !== `${process.env.CLASSROOM_RELEASE_BASE.replace(/\/?$/, "/")}index.html`) fail("entryPath does not match CLASSROOM_RELEASE_BASE");
 if (process.env.CLASSROOM_RELEASE_ID && manifest.releaseId !== process.env.CLASSROOM_RELEASE_ID) fail("releaseId does not match CLASSROOM_RELEASE_ID");
 
-// Recorded voice: 刘飞 2.0 for every clip of this lesson.
+// One voice set for the whole lesson: 刘飞 2.0, or a conversation (Seed Audio 1.5) when the script has a cast.
+const dialogue = Array.isArray(narration.cast);
+const lessonVoice = dialogue
+  ? { provider: "volcengine-ark-seed-audio", voice: "seed-audio-cast-1", name: "Seed Audio 1.5 conversation" }
+  : { provider: "volcengine-doubao-tts-2", voice: "liufei-2", name: "刘飞 2.0" };
 if (narration.voiceStatus !== "recorded") fail(`voiceStatus must be recorded, got ${narration.voiceStatus}`);
-if (narration.voice?.voice !== "liufei-2" || narration.voice?.provider !== "volcengine-doubao-tts-2") fail("Lesson voice must be 刘飞 2.0 (volcengine-doubao-tts-2 / liufei-2)");
+if (narration.voice?.voice !== lessonVoice.voice || narration.voice?.provider !== lessonVoice.provider) fail(`Lesson voice must be ${lessonVoice.name} (${lessonVoice.provider} / ${lessonVoice.voice})`);
+if (JSON.stringify(manifest.lesson?.cast) !== JSON.stringify(narration.cast)) fail("lesson.cast does not match the script");
 if (recorded.voice !== narration.voice.voice || recorded.provider !== narration.voice.provider) fail("public/audio/manifest.json voice does not match the lesson voice");
-if (manifest.lesson?.teacher !== "xiaofei") fail("lesson.teacher must be xiaofei (the teacher of the 刘飞 2.0 voice)");
+if (manifest.lesson?.teacher !== "xiaofei") fail("lesson.teacher must be xiaofei (he leads this lesson)");
 if (!manifest.lesson?.title || !Array.isArray(manifest.lesson.takeaways) || !Array.isArray(manifest.lesson.quiz) || manifest.lesson.quiz.length === 0) fail("lesson summary is incomplete");
 
 const slideIds = new Set(manifest.slides.map((slide) => slide.id));
 for (const question of manifest.lesson.quiz) {
   const optionIds = question.options?.map((option) => option.id) ?? [];
   if (!question.id || !question.question || !question.questionZh || !question.explanation || !question.explanationEn || optionIds.length < 2 || question.options.some((option) => !option.label || !option.labelZh) || !optionIds.includes(question.answer) || !slideIds.has(question.slideId)) fail(`Quiz question ${question.id || "?"} is incomplete`);
+}
+
+/** A conversation clip: every line has its speaker, its subtitle and the moment it starts. */
+function checkLines(clipId, shown, scripted) {
+  if (!dialogue) { if (shown) fail(`${clipId}: lines without a cast`); return; }
+  if (!Array.isArray(shown) || shown.length !== scripted?.length) fail(`${clipId}: lines do not match the script`);
+  shown.forEach((line, i) => {
+    const start = recorded.clips?.[clipId]?.lines?.[i];
+    if (line.who !== scripted[i].who || line.text !== scripted[i].text || start?.who !== line.who) fail(`${clipId}: line ${i + 1} does not match the script`);
+    if (!Number.isInteger(line.startMs) || line.startMs !== start.startMs || (i === 0 ? line.startMs !== 0 : line.startMs <= shown[i - 1].startMs)) fail(`${clipId}: line ${i + 1} has no valid startMs`);
+  });
 }
 
 /** One recorded clip: it must exist, match the line it says, and match the recorded audio hash. */
@@ -69,7 +85,8 @@ manifest.slides.forEach((slide, index) => {
   speech.forEach((action, i) => {
     const segment = section.segments[i];
     if (action.id !== segment.id || action.text !== segment.text) fail(`${action.id}: speech does not match narration`);
-    if (action.audioStatus !== "recorded" || action.voice?.voice !== "liufei-2") fail(`${action.id}: speech must carry the recorded 刘飞 2.0 voice`);
+    if (action.audioStatus !== "recorded" || action.voice?.voice !== lessonVoice.voice) fail(`${action.id}: speech must carry the recorded ${lessonVoice.name} voice`);
+    checkLines(segment.id, action.lines, segment.lines);
     checkClip(action.audioUrl, segment.id, segment.text);
     speechCount += 1;
   });
@@ -86,10 +103,11 @@ manifest.slides.forEach((slide, index) => {
       const line = action.feedback[outcome];
       if (line.text !== section.practice.feedback[outcome].text) fail(`${action.id}/${outcome}: feedback text mismatch`);
       checkClip(line.audioUrl, `${action.practiceId}--${outcome.replace(":", "-")}`, line.text);
+      checkLines(`${action.practiceId}--${outcome.replace(":", "-")}`, line.lines, section.practice.feedback[outcome].lines);
       feedbackCount += 1;
     }
   }
   if (slide.actions.some((action) => !["speech", "practice"].includes(action.type))) fail(`${slide.id}: unexpected action type`);
 });
 
-console.log(`Verified ${manifest.deckId}@${manifest.releaseId}: ${manifest.slideCount} slides / ${speechCount} speech + ${feedbackCount} feedback clips, 刘飞 2.0 recorded`);
+console.log(`Verified ${manifest.deckId}@${manifest.releaseId}: ${manifest.slideCount} slides / ${speechCount} speech + ${feedbackCount} feedback clips, ${lessonVoice.name} recorded`);

@@ -15,11 +15,15 @@ const localClip = (name) =>
     : existsSync(`public/audio-local/${name}.m4a`)
       ? `${deckOrigin}/audio-local/${name}.m4a`
       : undefined;
+const recorded = existsSync("public/audio/manifest.json") ? JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) : {};
+/** Conversation lessons: who says each line, the subtitle, and when it starts in the recorded clip. */
+const linesOf = (name, { lines }) =>
+  lines ? { lines: lines.map(({ who, text }, i) => ({ who, text, startMs: recorded.clips?.[name]?.lines?.[i]?.startMs })) } : {};
 const withClips = (practiceId, feedback) =>
   Object.fromEntries(
     Object.entries(feedback).map(([outcome, line]) => [
       outcome,
-      { ...line, audioUrl: localClip(`${practiceId}--${outcome.replace(":", "-")}`) }
+      { ...line, ...linesOf(`${practiceId}--${outcome.replace(":", "-")}`, line), audioUrl: localClip(`${practiceId}--${outcome.replace(":", "-")}`) }
     ])
   );
 const fixture = {
@@ -27,6 +31,7 @@ const fixture = {
   lesson: {
     course: narration.course,
     ...(narration.teacher ? { teacher: narration.teacher } : {}),
+    ...(narration.cast ? { cast: narration.cast } : {}),
     title: narration.lesson,
     durationMin: narration.durationMin,
     takeaways: narration.summary.takeaways,
@@ -54,6 +59,7 @@ const fixture = {
         id: segment.id,
         type: "speech",
         text: segment.text,
+        ...linesOf(segment.id, segment),
         audioUrl: localClip(segment.id)
       })),
       ...(section.practice
