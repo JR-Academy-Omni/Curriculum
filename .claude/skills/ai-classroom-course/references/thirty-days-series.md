@@ -69,7 +69,7 @@ python3 .claude/skills/ai-classroom-course/scripts/record-voice.py lessons/<deck
 
 **讲稿**：`script.json` 顶层写 `cast`（和实际说话的人一致），每个段落和每条反馈写 `lines: [{who, text, say?, tone}]`，`text` 等于各句相连。段落 id、数量和顺序不变，课件动画按它走。
 
-- `text` 是字幕，照课件写 `calculator.html`、`NaN`、`0`；`say` 只在念法不同时写（“calculator 点 H T M L”“N A N”“零”），意思和数字必须一样；`tone` 是 16 字以内的表演提示，不以“说”结尾。
+- `text` 是字幕，照课件写 `calculator.html`、`NaN`、`0`；`say` 只在念法不同时写（“calculator 点 H T M L”“N A N”“零”），意思和数字必须一样；`tone` 是 16 字以内的表演提示。
 - 从当天一件真会发生的小事讲起，知识从里面出来；句子短，有追问、接话和改口。不轮流念说明书，不互相夸，不每天重复同一个笑点。
 - 老师也对屏幕前的学员说话；课堂提问和“你来做”两页谁都不能说出答案。反馈原文不改，拆成 1–2 句。
 - 每段说的是这一段课件正在显示的内容；数字、行号、步骤、文件名、按钮字以课文和课件为准。全课 4–6 分钟。

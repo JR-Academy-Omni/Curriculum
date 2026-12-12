@@ -43,11 +43,12 @@ if (dialogue) {
       if (!PEOPLE.has(line.who)) errors.push(`${at}: who "${line.who}" is not one of ${[...PEOPLE].join(", ")}`);
       speaking.add(line.who);
       if (!line.text || !/[。！？!?…]$/.test(line.text)) errors.push(`${at}: must end with 。！？ or …`);
-      if (!line.tone || [...line.tone].length > 16 || /说$/.test(line.tone)) errors.push(`${at}: tone must be a short direction (max 16 characters, not ending in 说)`);
+      if (!line.tone || [...line.tone].length > 16 || line.tone === "说") errors.push(`${at}: tone must be a short direction (max 16 characters)`);
       const parts = sentences(line.text);
       if (parts.length > 4) errors.push(`${at}: ${parts.length} sentences (max 4)`);
       if (!reply && [...line.text].length > 70) errors.push(`${at}: ${[...line.text].length} characters, too long for one turn (max 70)`);
-      for (const spoken of [line.text, line.say ?? ""]) if (/[()（）*#_`]|哈哈/.test(spoken)) errors.push(`${at}: stage directions, markup or written laughter in the words; use "tone"`);
+      if (/^[（(]|哈哈/.test(line.text)) errors.push(`${at}: stage directions or written laughter in the words; use "tone"`);
+      if (/[(){}<>*#_`=]/.test(line.say ?? line.text)) errors.push(`${at}: code symbols cannot be read aloud; write "say" in words`);
       if (/[A-Za-z]\.[A-Za-z]|\d\.\d/.test(line.say ?? line.text)) errors.push(`${at}: needs "say": write the dot as it is read (点)`);
       if (line.say === line.text) warnings.push(`${at}: "say" is the same as text; leave it out`);
     });
