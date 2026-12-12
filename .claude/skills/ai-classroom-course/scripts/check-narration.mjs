@@ -26,20 +26,38 @@ const CJK = /[㐀-鿿]/;
 const sentences = (text) => text.split(/[。！？!?；]/).map((s) => s.trim()).filter(Boolean);
 
 const lines = [];
+// A conversation lesson lists who says what in "lines"; "text" must stay the same words joined.
+const CAST = new Set(["xiaofei", "xiaohua", "xiaolin"]);
+const heard = new Set();
+function addSpoken(where, entry) {
+  const humor = entry.tone === "humor";
+  if (!entry.lines) {
+    lines.push({ where, text: entry.text, humor });
+    return;
+  }
+  if (entry.lines.length === 0) errors.push(`${where}: "lines" is empty`);
+  if (entry.lines.map((line) => line.text).join("") !== entry.text) errors.push(`${where}: text is not its lines joined`);
+  entry.lines.forEach((line, i) => {
+    heard.add(line.who);
+    if (!CAST.has(line.who)) errors.push(`${where}: unknown speaker "${line.who}"`);
+    if (!line.text?.trim() || !line.tone?.trim()) errors.push(`${where}: line ${i + 1} needs text and tone`);
+    lines.push({ where: `${where} ${line.who}`, text: line.text ?? "", humor: humor && i === 0 });
+  });
+}
 for (const section of script.sections ?? []) {
   const segs = section.segments ?? [];
   if (segs.length === 0) errors.push(`${section.id}: no segments`);
   if (!segs.some((seg) => ADDRESS.test(seg.text))) {
     errors.push(`${section.id}: no line talks to the learner or points at the slide`);
   }
-  for (const seg of segs) lines.push({ where: seg.id, text: seg.text, humor: seg.tone === "humor" });
+  for (const seg of segs) addSpoken(seg.id, seg);
   const practice = section.practice;
   if (practice) {
     for (const key of ["other", "revealed"]) {
       if (!practice.feedback?.[key]?.text) errors.push(`${section.id}: practice ${practice.id} has no "${key}" feedback`);
     }
     for (const [outcome, line] of Object.entries(practice.feedback ?? {})) {
-      lines.push({ where: `${practice.id}/${outcome}`, text: line.text, humor: line.tone === "humor" });
+      addSpoken(`${practice.id}/${outcome}`, line);
     }
   }
 }
@@ -52,6 +70,10 @@ for (const { where, text } of lines) {
     const length = [...sentence.replace(/[，、：“”‘’（）\s]/g, "")].length;
     if (length > 45) errors.push(`${where}: sentence of ${length} characters, too long to say in one breath: "${sentence.slice(0, 24)}…"`);
   }
+}
+
+if (heard.size && [...heard].sort().join() !== [...(script.cast ?? [])].sort().join()) {
+  errors.push(`"cast" must list exactly who speaks: ${[...heard].join(", ")}`);
 }
 
 const humor = lines.filter((line) => line.humor).length;
