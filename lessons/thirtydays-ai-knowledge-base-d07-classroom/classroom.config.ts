@@ -1,6 +1,6 @@
 import narration from "./narration/script.json";
 
-type Feedback = Record<string, { text: string }>;
+type Feedback = Record<string, { text: string; tone?: string }>;
 type Section = (typeof narration.sections)[number] & {
   practice?: { id: string; kind: "task" | "choice"; feedback: Feedback };
 };
@@ -19,6 +19,8 @@ export const classroomConfig = {
   /** The end-of-lesson card: what was learned, the 5-question quiz, and the next lesson. */
   lesson: {
     course: narration.course,
+    /** The teacher whose recorded voice this lesson uses; the classroom shows this teacher's photo and name. */
+    teacher: narration.teacher,
     title: narration.lesson,
     durationMin: narration.durationMin,
     takeaways: narration.summary.takeaways,
@@ -45,7 +47,13 @@ export const classroomConfig = {
             type: "practice" as const,
             practiceId: section.practice.id,
             practiceKind: section.practice.kind,
-            feedback: section.practice.feedback
+            /** Each reply carries its recorded clip: `<practiceId>--<outcome, ":" as "-">.mp3`. */
+            feedback: Object.fromEntries(
+              Object.entries(section.practice.feedback).map(([outcome, line]) => [
+                outcome,
+                { ...line, audioKey: `${section.practice!.id}--${outcome.replace(":", "-")}.mp3` }
+              ])
+            )
           }]
         : [])
     ]
