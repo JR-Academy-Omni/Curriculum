@@ -64,7 +64,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "isolate-memo",
-    task: "在 CareerOS 里照空白记录录入备忘并存成待确认，在纸港知识库跑一次取消查询，最后用 ② 请 AI 核对。",
+    task: "在纸港知识库照空白记录录入备忘并存成待确认，跑一次取消查询，最后用 ② 请 AI 核对。",
+    lab: true,
     checks: [
       { id: "record", text: "备忘按原文录入为 MEMO 0.1，写明缺来源和审批" },
       { id: "pending", text: "状态是待确认，没有加入现行查询" },

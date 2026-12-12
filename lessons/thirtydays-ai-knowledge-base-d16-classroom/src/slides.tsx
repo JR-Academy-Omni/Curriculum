@@ -58,7 +58,7 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "direct-answer",
-    task: "在 CareerOS 里照空白答复填四行，再连同材料发到中间对话框，用 ② 请 AI 核对。",
+    task: "照空白答复填四行，再连同材料发给 AI，用 ② 请它核对。",
     checks: [
       { id: "time", text: "算对时间差：还剩 1 小时" },
       { id: "next", text: "下一步写的是联系服务台，不是自行取消" },

@@ -57,7 +57,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "handover",
-    task: "在 CareerOS 里照空白交接页写版本、角色和撤回条件，连同材料发到中间对话框，用 ② 请 AI 核对；有机会请另一位学习者照着走一遍。",
+    task: "照空白交接页写版本、角色和撤回条件，连同材料发给 AI，用 ② 请它核对；有机会请另一位学习者打开纸港知识库照着走一遍。",
+    lab: true,
     checks: [
       { id: "versions", text: "写清四份现行、BOOK-OLD 只供追溯、EQUIP-V19 待确认" },
       { id: "roles", text: "登记、批准、校验、发布各有角色和证据" },

@@ -67,7 +67,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "check-report",
-    task: "在纸港知识库先跑内置校验，再加五条问法跑自定义校验，照空白报告记录，最后发到 CareerOS 中间对话框用 ② 请 AI 核对。",
+    task: "在纸港知识库先跑内置校验，再加五条问法跑自定义校验，照空白报告记录，最后发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "split", text: "内置和自定义通过数分开记" },
       { id: "extra", text: "第三条记为多出处：多返 VISIT-01" },

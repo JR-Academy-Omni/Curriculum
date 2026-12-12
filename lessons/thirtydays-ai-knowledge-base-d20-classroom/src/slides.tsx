@@ -36,7 +36,7 @@ const spec: LessonSpec = {
       items: [
         { text: "复制两个选定段落", sub: "包含编号的证据块", at: 1 },
         { text: "写明问题和答案要求", sub: "逐句出处，未知停止推断", at: 1, flag: true },
-        { text: "按要求起草答复", sub: "作品编辑器，或复制到 CareerOS 对话", at: 2 },
+        { text: "按要求起草答复", sub: "自己先写一份，再让 AI 写一份", at: 2 },
         { text: "逐句回到原文后保存", sub: "没有编培训预约流程", at: 2 }
       ]
     }]
@@ -62,7 +62,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "evidence-prompt",
-    task: "照空白要求写好问题、原文和要求，在作品编辑器起草；也可复制到 CareerOS 中间对话框请 AI 起草，再用 ② 核对，最后自己逐句回原文。",
+    task: "照空白要求写好问题、原文和要求，自己先起草；再把原文和要求发给 AI 起草，用 ② 核对，最后自己逐句回原文。",
+    lab: true,
     checks: [
       { id: "evidence", text: "放进两段原文和编号，不只贴结论" },
       { id: "rules", text: "要求写明逐句附出处、资料不足停止推断" },

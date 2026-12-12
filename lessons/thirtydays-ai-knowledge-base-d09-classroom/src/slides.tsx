@@ -67,7 +67,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "conflict-record",
-    task: "在 CareerOS 里照空白表写冲突记录，再连同资料发到中间对话框，用 ② 请 AI 核对。",
+    task: "在纸港知识库查一次取消预约，照空白表写冲突记录，再连同资料发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "numbers", text: "两段并排，2 小时和 24 小时各写了自己的编号" },
       { id: "status", text: "按登记表写状态：2.1 现行，1.6 历史" },

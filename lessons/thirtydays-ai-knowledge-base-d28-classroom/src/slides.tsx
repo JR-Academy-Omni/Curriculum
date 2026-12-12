@@ -66,7 +66,7 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "tickets",
-    task: "在 CareerOS 里照空白工单把三条记录各写一行，再连同材料发到中间对话框，用 ② 请 AI 核对。",
+    task: "照空白工单把三条记录各写一行，再连同材料发给 AI，用 ② 请它核对。",
     checks: [
       { id: "privacy", text: "工单只有意图、版本、预期和实际，没有个人资料" },
       { id: "parking", text: "停车归补资料，没当成别名问题" },

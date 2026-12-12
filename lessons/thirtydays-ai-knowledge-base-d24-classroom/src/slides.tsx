@@ -65,7 +65,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "refusal-table",
-    task: "照空白表先填预期，在纸港知识库查询校验录入四条并运行，写两句诊断，再发到 CareerOS 中间对话框用 ② 请 AI 核对。",
+    task: "照空白表先填预期，在纸港知识库查询校验录入四条并运行，写两句诊断，再发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "known", text: "耗材和周六分别找到 EQUIP-01 与 VISIT-01" },
       { id: "price", text: "价格是无依据，没写成免费" },

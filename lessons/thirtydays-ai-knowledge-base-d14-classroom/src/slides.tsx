@@ -56,7 +56,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "evidence-pack",
-    task: "在 CareerOS 里照空白证据包填两行，在纸港知识库先单独查、再合起来查，最后用 ② 请 AI 核对。",
+    task: "照空白证据包填两行，在纸港知识库先单独查、再合起来查，最后用 ② 请 AI 核对。",
+    lab: true,
     checks: [
       { id: "split", text: "合问拆成两行：入场陪同、首次打印" },
       { id: "quote", text: "两段原文完整，保留“全程”和“首次”" },

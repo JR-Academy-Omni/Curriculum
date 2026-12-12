@@ -1,5 +1,6 @@
 import { buildSlides, type LessonSpec } from "./kb";
 import { INTRO, MATERIAL, PROMPTS, REFERENCE, STARTER } from "./material";
+import workspaceCopy from "./paper-harbor-workspace.json";
 
 /* Day 30 · 交付可查询的知识库 (jr-ai-learning ai-knowledge-base "knowledge-base-handover"). */
 
@@ -55,7 +56,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "delivery",
-    task: "在纸港知识库版本页打开完整副本，逐条查询并点开原文，跑两组校验，生成副本并试两次恢复，再发到 CareerOS 中间对话框用 ② 请 AI 核对。",
+    task: "在纸港知识库版本页粘贴 ④ 打开完整副本，逐条查询并点开原文，跑两组校验，生成副本并试两次恢复，再发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "workspace", text: "交的是能打开的完整工作区副本，不只是截图" },
       { id: "old", text: "取消答复只有 BOOK-02，没有 24 小时旧规则" },
@@ -65,7 +67,8 @@ const spec: LessonSpec = {
     copies: [
       { label: "① 空白交付记录", text: STARTER },
       { label: "② 请 AI 核对", text: PROMPTS[2] },
-      { label: "③ 登记表和清单", text: MATERIAL }
+      { label: "③ 登记表和清单", text: MATERIAL },
+      { label: "④ 工作区副本", text: JSON.stringify(workspaceCopy), preview: "paper-harbor-workspace.json：五份资料、八条校验和两个版本。复制后粘贴到版本页的“可复制的工作区副本”，点打开工作区副本。" }
     ],
     finished: [{ kind: "card", tone: "doc", label: "打开方式", text: OPEN }, { kind: "md", text: QUERIES, small: true }]
   },

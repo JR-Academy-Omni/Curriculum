@@ -54,7 +54,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "partial-answer",
-    task: "在 CareerOS 里照空白表分开填两个子问题，在纸港知识库查合问并加校验，最后用 ② 请 AI 核对。",
+    task: "照空白表分开填两个子问题，在纸港知识库查合问并加校验，最后用 ② 请 AI 核对。",
+    lab: true,
     checks: [
       { id: "split", text: "开放和停车分成两行，各自判断" },
       { id: "hours", text: "开放时间写 10:00–18:00 AEST，并引 VISIT-01" },

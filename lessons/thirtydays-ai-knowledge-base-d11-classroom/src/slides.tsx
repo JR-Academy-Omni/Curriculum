@@ -56,7 +56,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "query-rules",
-    task: "在 CareerOS 里照空白表写对象和动作，在纸港知识库逐条查，再补一条取消的口语问法并重跑，最后用 ② 请 AI 核对。",
+    task: "照空白表写对象和动作，在纸港知识库逐条查，再补一条取消的口语问法并重跑，最后用 ② 请 AI 核对。",
+    lab: true,
     checks: [
       { id: "action", text: "三个问题的动作词各不相同：时长、取消、放位" },
       { id: "map", text: "取消对应 BOOK-02，放位对应 BOOK-03，没有全连到 BOOK-01" },

@@ -61,7 +61,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "heldout-list",
-    task: "在 CareerOS 里先读原文，照空白清单写至少四条新验收题和预期，加进查询校验但先不运行，再用 ② 请 AI 核对。",
+    task: "先读原文，照空白清单写至少四条新验收题和预期，在纸港知识库加进查询校验但先不运行，再用 ② 请 AI 核对。",
+    lab: true,
     checks: [
       { id: "copy", text: "验收题没有照抄调试清单的句子" },
       { id: "cover", text: "覆盖口语改写、规则组合、历史版本冲突、资料不足" },

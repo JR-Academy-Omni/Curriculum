@@ -68,7 +68,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "gap-list",
-    task: "在纸港知识库里查三个问题，照空白表填好，再连同资料发到中间对话框，用 ② 请 AI 核对。",
+    task: "在纸港知识库里查三个问题，照空白表填好，再连同资料发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "loan", text: "外借一条写未找到外借政策，不是禁止外借" },
       { id: "fee", text: "收费一条没写免费，补件写设备费用表" },

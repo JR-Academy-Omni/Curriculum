@@ -61,7 +61,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "screening",
-    task: "在 CareerOS 里照空白表筛查三个文件，再连同材料发到中间对话框，用 ② 请 AI 核对。",
+    task: "在纸港知识库查文件名能否写访客电话，照空白表筛查三个文件，再连同材料发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "risks", text: "抄出三类风险：姓名、联系方式、未经授权的第三方资料" },
       { id: "rename", text: "A 去掉号码位置并改名，B 保留名称" },

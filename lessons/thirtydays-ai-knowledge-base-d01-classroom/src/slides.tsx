@@ -87,7 +87,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "scope-card",
-    task: "先在 CareerOS 里照空白卡自己填，再把卡和资料一起发到中间对话框，用 ② 请 AI 核对。",
+    task: "打开纸港知识库看四份资料，照空白卡自己填，再把卡和资料一起发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "reader", text: "写明读者与用途：第一次到馆访客自助查询，包含入场和设备条件" },
       { id: "rows", text: "四类能查的事各一行，每行都写了现行段落编号" },

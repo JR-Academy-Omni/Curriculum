@@ -1,5 +1,6 @@
 import { buildSlides, type LessonSpec } from "./kb";
 import { MATERIAL, OUTRO, PROMPTS, REFERENCE, SRC, STARTER } from "./material";
+import workspaceCopy from "./booking-version-comparison.json";
 
 /* Day 27 · 更换版本前后跑同一组查询 (jr-ai-learning ai-knowledge-base "update-regression"). */
 
@@ -60,7 +61,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "regression",
-    task: "在纸港知识库生成副本、打开两个快照，同样三条问法各跑一遍，照空白清单记录并恢复到 2.1，再发到 CareerOS 中间对话框用 ② 请 AI 核对。",
+    task: "在纸港知识库版本页生成副本留好，粘贴 ④ 打开两个快照，同样三条问法各跑一遍，照空白清单记录并恢复到 2.1，再发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "same", text: "两个快照用的是逐字相同的三条问法" },
       { id: "change", text: "取消从 BOOK-OLD-02 变成 BOOK-02" },
@@ -70,7 +72,8 @@ const spec: LessonSpec = {
     copies: [
       { label: "① 空白回归清单", text: STARTER },
       { label: "② 请 AI 核对", text: PROMPTS[3] },
-      { label: "③ 原文", text: MATERIAL }
+      { label: "③ 原文", text: MATERIAL },
+      { label: "④ 工作区副本", text: JSON.stringify(workspaceCopy), preview: "booking-version-comparison.json：两个快照，Booking v1.6 rule replay 和 Booking v2.1 current。复制后粘贴到版本页的“可复制的工作区副本”，点打开工作区副本。" }
     ],
     finished: [{ kind: "md", text: REFERENCE, small: true }]
   },

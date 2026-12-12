@@ -56,6 +56,7 @@ const spec: LessonSpec = {
   practice: {
     id: "clarify-branches",
     task: "在纸港知识库原样查一次“可以用吗”，照空白表写追问和两条分支，再连同材料用 ② 请 AI 核对。",
+    lab: true,
     checks: [
       { id: "insufficient", text: "原样查询得到资料不足，没有猜是哪台设备" },
       { id: "ask", text: "追问只问 3D 打印机还是激光切割机，不问个人信息" },

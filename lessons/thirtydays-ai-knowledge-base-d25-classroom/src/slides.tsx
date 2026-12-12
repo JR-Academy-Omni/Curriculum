@@ -60,7 +60,7 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "grade-table",
-    task: "在 CareerOS 里照空白表按四项审核 A 和 B，写修正后的完整答复，再连同材料发到中间对话框，用 ② 请 AI 核对。",
+    task: "照空白表按四项审核 A 和 B，写修正后的完整答复，再连同材料发给 AI，用 ② 请它核对。",
     checks: [
       { id: "source", text: "来源一行只判检索，没有拿它代替内容审核" },
       { id: "condition", text: "条件保留“至少 2 小时”，没改成“超过”" },

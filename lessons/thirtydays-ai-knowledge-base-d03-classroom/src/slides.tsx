@@ -62,7 +62,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "query-list",
-    task: "先写六条问法和预期编号，再在纸港知识库里逐条查、填实际列，最后连同原文发到中间对话框，用 ② 请 AI 核对。",
+    task: "先写六条问法和预期编号，再在纸港知识库里逐条查、填实际列，最后连同原文发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "intents", text: "六条问法分成预约额度、取消、迟到三种意图" },
       { id: "rephrase", text: "每条都有一个换说法、意思不变的版本" },

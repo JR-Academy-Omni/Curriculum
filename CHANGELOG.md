@@ -1,3 +1,7 @@
+## 2026-12-12 · 30 天 AI 知识库课件在网页上就能做练习
+
+- 30 天入门 AI 知识库：24 节课的练习页新增「打开纸港知识库」，在课件上层打开网页 Lab（`llm-lab / knowledge-base`）；30 节讲稿和做法不再指向只有 CareerOS 才有的位置；Day 27、Day 30 练习页附可复制的工作区副本。未配音，未部署。(`lessons/thirtydays-ai-knowledge-base-d01–d30`)
+
 ## 2026-12-12 · Lesson 列表作为全部课件的默认总目录
 
 - 更新 lessons.html：补登记 30 天系列 9 个系列 270 课、标记 10 份 CCDV-F 课件、列出 5 份尚未提交的课件，新增搜索框；新增 `scripts/build-lesson-series.py` 与 `check-talk-decks.py --coverage` 漏登记检查。(`lessons.html` / `scripts`)

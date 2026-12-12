@@ -69,7 +69,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "source-inventory",
-    task: "在 CareerOS 里照空白表登记五份资料，再连同资料发到中间对话框，用 ② 请 AI 核对。",
+    task: "打开纸港知识库，照空白表登记五份资料，再连同资料发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "rows", text: "五份资料各占一行，两版预约手册分成 BOOK 和 BOOK-OLD" },
       { id: "status", text: "写了版本和状态：四份现行，BOOK-OLD 标历史" },

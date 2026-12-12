@@ -58,7 +58,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "alias-fix",
-    task: "在纸港知识库里先跑三条查询，加别名后再跑一遍，把前后结果填进表，发到中间对话框用 ② 请 AI 核对。",
+    task: "在纸港知识库里先跑三条查询，加别名后再跑一遍，把前后结果填进表，发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "gap", text: "确认了漏检：撤掉工位加规则前是无" },
       { id: "target", text: "新问法只加到 BOOK-02，没有当成放位" },

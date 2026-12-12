@@ -67,7 +67,7 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "decision-table",
-    task: "在 CareerOS 里照空白表填两行，再连同情境和原文发到中间对话框，用 ② 请 AI 核对。",
+    task: "照空白表填两行，再连同情境和原文发给 AI，用 ② 请它核对。",
     checks: [
       { id: "facts", text: "写清情境事实：15 岁，19 岁成人全程陪同" },
       { id: "entry", text: "入场陪同一行：19 岁达到 18 岁门槛，引用 VISIT-02" },

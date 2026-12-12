@@ -61,7 +61,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "filter-record",
-    task: "在 CareerOS 里照空白记录写候选和理由，在纸港知识库查一次取消、再手动打开历史手册，最后用 ② 请 AI 核对。",
+    task: "照空白记录写候选和理由，在纸港知识库查一次取消、再手动打开历史手册，最后用 ② 请 AI 核对。",
+    lab: true,
     checks: [
       { id: "candidates", text: "两条含取消规则的候选都列出来了" },
       { id: "reason", text: "被排除的 BOOK-OLD-02 写了理由：1.6 历史" },

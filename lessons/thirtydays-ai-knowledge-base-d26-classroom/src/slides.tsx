@@ -58,7 +58,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "staged-update",
-    task: "在纸港知识库存基线快照，新建待确认的 1.9 条款，跑三条查询，照空白变更单记录，再发到 CareerOS 中间对话框用 ② 请 AI 核对。",
+    task: "在纸港知识库存基线快照，新建待确认的 1.9 条款，跑三条查询，照空白变更单记录，再发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "baseline", text: "先存了能恢复的 1.8 基线快照" },
       { id: "separate", text: "新建 EQUIP-V19 和独立段落，没覆盖 1.8 原文" },

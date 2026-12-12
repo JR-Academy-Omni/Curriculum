@@ -42,7 +42,7 @@ export function Highlighted({ text, marks, on }: { text: string; marks: string[]
 }
 
 /** Copies through the Clipboard API when allowed, otherwise by selecting a hidden field. */
-export function CopyBox({ label, text }: { label: string; text: string }) {
+export function CopyBox({ label, text, preview }: { label: string; text: string; preview?: string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -67,7 +67,7 @@ export function CopyBox({ label, text }: { label: string; text: string }) {
         <span className="task-label">{label}</span>
         <button type="button" className="copy-btn" onClick={() => void copy()}>{copied ? "已复制" : "复制"}</button>
       </div>
-      <p className="copy-text">{text}</p>
+      <p className="copy-text">{preview ?? text}</p>
     </div>
   );
 }

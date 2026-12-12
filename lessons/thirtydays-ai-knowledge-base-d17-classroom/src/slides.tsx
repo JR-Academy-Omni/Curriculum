@@ -55,7 +55,7 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "claim-check",
-    task: "在 CareerOS 里照空白表逐条核对三条主张并写修正答复，再连同材料发到中间对话框，用 ② 请 AI 核对。",
+    task: "照空白表逐条核对三条主张并写修正答复，再连同材料发给 AI，用 ② 请它核对。",
     checks: [
       { id: "split", text: "草稿拆成三条主张：陪同、培训、免培训" },
       { id: "conflict", text: "指出免培训与 VISIT-02 第二句矛盾" },

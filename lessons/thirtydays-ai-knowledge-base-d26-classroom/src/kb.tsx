@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // 30 天入门 AI 知识库: the slide shapes every day of this series uses. Each day's slides.tsx only
 // holds that day's material (from the CareerOS lesson text) and when each part appears.
@@ -152,8 +153,11 @@ export type LessonSpec = {
   practice: {
     id: string;
     task: string;
+    /** This day works in the knowledge base: the slide opens the Lab on top of the deck. */
+    lab?: boolean;
     checks: readonly { id: string; text: string }[];
-    copies: { label: string; text: string }[];
+    /** `preview` is shown instead of `text` when the text itself is for pasting, not reading. */
+    copies: { label: string; text: string; preview?: string }[];
     finished: Block[];
   };
   verify: { title: string; eyebrow?: string; left: Block[]; right?: Block[]; wide?: "left" | "right" };
@@ -238,6 +242,42 @@ function DemoSlide({ spec }: { spec: LessonSpec["demo"] }) {
   );
 }
 
+/** 登记表 docs/labs: llm-lab / knowledge-base. */
+const LAB_URL = "https://jracademy.ai/learn/llm-lab/knowledge-base?embedded=1";
+
+/**
+ * Opens over the whole window: the classroom frame allows no new tabs, and the Lab is too dense to
+ * share a scaled slide. The Lab keeps the learner's work in the browser, so closing loses nothing.
+ */
+function LabButton() {
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const back = openRef.current;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); back?.focus(); };
+  }, [open]);
+  return (
+    <>
+      <button ref={openRef} type="button" className="lab-btn" onClick={() => setOpen(true)}>打开纸港知识库</button>
+      {open && createPortal(
+        <div className="lab-overlay" role="dialog" aria-modal="true" aria-label="纸港知识库">
+          <div className="lab-bar">
+            <strong>纸港知识库</strong>
+            <button ref={closeRef} type="button" onClick={() => setOpen(false)}>回到课件</button>
+          </div>
+          <iframe src={LAB_URL} title="纸港知识库" allow="clipboard-write" />
+        </div>,
+        document.body
+      )}
+    </>
+  );
+}
+
 function PracticeSlide({ spec }: { spec: LessonSpec["practice"] }) {
   const { revealed, outcome } = usePractice(spec.id);
   const showFinished = revealed && outcome !== "correct";
@@ -248,6 +288,7 @@ function PracticeSlide({ spec }: { spec: LessonSpec["practice"] }) {
           <div className="task">
             <span className="task-label">做法</span>
             <p>{spec.task}</p>
+            {spec.lab && <LabButton />}
           </div>
           <TaskChecklist practiceId={spec.id} checks={spec.checks} />
           {showFinished && <p className="verdict right">右边是做好的样子，对照四条检查</p>}
@@ -256,7 +297,7 @@ function PracticeSlide({ spec }: { spec: LessonSpec["practice"] }) {
           {showFinished ? (
             <div className="outcome-card"><span className="task-label">做好的样子</span><Blocks blocks={spec.finished} step={Number.POSITIVE_INFINITY} /></div>
           ) : (
-            spec.copies.map((copy) => <CopyBox key={copy.label} label={copy.label} text={copy.text} />)
+            spec.copies.map((copy) => <CopyBox key={copy.label} {...copy} />)
           )}
         </div>
       </div>

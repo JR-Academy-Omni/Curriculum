@@ -62,7 +62,7 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "clean-record",
-    task: "在 CareerOS 里照空白记录清理 BOOK-02，再连同材料发到中间对话框，用 ② 请 AI 核对。",
+    task: "照空白记录清理 BOOK-02，再连同材料发给 AI，用 ② 请它核对。",
     checks: [
       { id: "source", text: "写了编号和版本：BOOK-02，预约手册 2.1 现行" },
       { id: "original", text: "原文一栏两句话完整，没被检索正文覆盖" },

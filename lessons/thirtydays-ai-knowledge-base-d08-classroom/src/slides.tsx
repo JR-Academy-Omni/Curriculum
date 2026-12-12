@@ -39,7 +39,7 @@ const spec: LessonSpec = {
         { text: "写资料名、版本和三个编号", sub: "同属设备手册 1.8", at: 1 },
         { text: "每段完整抄入", sub: "包含激光材料批准和 PVC 条件", at: 1 },
         { text: "调整三段展示次序", sub: "整行一起挪，EQUIP-03 仍指故障", at: 2, flag: true },
-        { text: "在作品里点击激光引用", sub: "EQUIP-02 高亮原文", at: 2 }
+        { text: "在纸港知识库点击激光引用", sub: "EQUIP-02 高亮原文", at: 2 }
       ]
     }]
   },
@@ -64,7 +64,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "citation-record",
-    task: "在 CareerOS 里照空白表写三条引用并重排，连同材料发到中间对话框用 ② 核对，再在作品里点一次激光引用。",
+    task: "照空白表写三条引用并重排，连同材料发给 AI 用 ② 核对，再在纸港知识库里点一次激光引用。",
+    lab: true,
     checks: [
       { id: "meta", text: "每条写了设备使用手册、1.8 版和段落编号" },
       { id: "full", text: "三段原文完整，EQUIP-02 保留材料确认和 PVC 禁用" },

@@ -58,7 +58,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "chunk-record",
-    task: "在 CareerOS 里照空白记录切三块，再连同材料发到中间对话框，用 ② 请 AI 核对。",
+    task: "照空白记录切三块，在纸港知识库查一次取消预约，再连同材料发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "topics", text: "按额度、取消、迟到切成三块，没按字数截断" },
       { id: "whole", text: "取消两句在同一块，联系服务台的条件也在" },

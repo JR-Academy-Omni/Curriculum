@@ -58,7 +58,8 @@ const spec: LessonSpec = {
   },
   practice: {
     id: "narrow-fix",
-    task: "在纸港知识库原基线跑三条，加一条完整问法的规则后再跑，照空白记录写前后和撤回方法，再发到 CareerOS 中间对话框用 ② 请 AI 核对。",
+    task: "在纸港知识库原基线跑三条，加一条完整问法的规则后再跑，照空白记录写前后和撤回方法，再发给 AI，用 ② 请它核对。",
+    lab: true,
     checks: [
       { id: "before", text: "改动前在原基线跑过：无、BOOK-03、无" },
       { id: "phrase", text: "登记的是完整问法 Drop my slot，不是 slot" },
