@@ -1,3 +1,7 @@
+## 2026-12-12 · MCP 入门课件
+
+- 新增「MCP 是什么：给 AI 接上公司的工具」13 页 Talk Deck 3D（45 分钟，非技术学员），附 PRD、讲师流程、工作单、来源表，登记 lessons.html，未部署。(`lessons/mcp-introduction`)
+
 ## 2026-12-12 · 企业 AI 自动化实战营第四次课
 
 - 新增第 10 页「多人一起改内容」branch 原理图（五步对齐分支图、Pull Request 审核、冲突处理），课件增至 22 页；同步 lessons.html、PRD 与讲师备注，未部署。(`lessons/enterprise-ai-automation-content-tools`)
