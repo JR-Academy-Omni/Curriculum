@@ -1,3 +1,7 @@
+## 2026-12-12 · 30 天入门 AI 知识库：对话版讲稿与配音进度
+
+- 更新 Day 9、Day 17–30 讲稿为小飞老师、小花老师和小林的课堂对话（未配音）；Day 15–16 刘飞 2.0 录音入库，Day 1–8、10–16 录音已齐。未部署。(`lessons/thirtydays-ai-knowledge-base-d01–d30`)
+
 ## 2026-12-12 · 30 天 AI 知识库课件在网页上就能做练习
 
 - 30 天入门 AI 知识库：24 节课的练习页新增「打开纸港知识库」，在课件上层打开网页 Lab（`llm-lab / knowledge-base`）；30 节讲稿和做法不再指向只有 CareerOS 才有的位置；Day 27、Day 30 练习页附可复制的工作区副本。未配音，未部署。(`lessons/thirtydays-ai-knowledge-base-d01–d30`)
