@@ -1,5 +1,5 @@
 import narration from "../narration/script.json";
-import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, show, usePractice, useTypewriter } from "./kit";
+import { ChoiceQuestion, Frame, Highlighted, TaskChecklist, show, usePractice, useTypewriter } from "./kit";
 import type { PracticeOutcome } from "./classroomBridge";
 import { useStep } from "./lessonContext";
 
@@ -25,7 +25,7 @@ export type DeckSpec = {
   explain: [Layout, Layout];
   check: { practiceId: string; question: string; options: { label: string; outcome: PracticeOutcome }[]; rightNote: string; retryNote: string; side: Visual[] };
   demo: { title: string; ask: string; marks: string[]; result: Visual[] };
-  practice: { practiceId: string; task: string; checks: { id: string; text: string }[]; ask: string; answer: Visual };
+  practice: { practiceId: string; task: string; checks: { id: string; text: string }[]; answer: Visual };
   verify: Layout;
   wrap: { transfer: string };
 };
@@ -181,6 +181,16 @@ function DemoSlide({ spec }: { spec: DeckSpec["demo"] }) {
   );
 }
 
+/** The practice is made in the classroom's 动手区, which starts with the first message already written (practice.spec). */
+const PRACTICE_STEPS: Visual = {
+  kind: "list",
+  items: [
+    { text: "发出第一条消息", note: "材料和要求都写好了，有空格的先填上，也可以改成你自己的话" },
+    { text: "对着材料核一遍，自己动手改", note: "匠人 AI 写的是第一版，留给你填的那一行由你来写" },
+    { text: "交给小飞老师看看", note: "每一条都会说做到没有、差在哪里，改好可以再交" }
+  ]
+};
+
 function PracticeSlide({ spec }: { spec: DeckSpec["practice"] }) {
   const { revealed, outcome } = usePractice(spec.practiceId);
   const showAnswer = revealed && outcome !== "correct";
@@ -189,7 +199,7 @@ function PracticeSlide({ spec }: { spec: DeckSpec["practice"] }) {
       <div className="practice js-practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法 · 在 CareerOS 中间对话框里</span>
+            <span className="task-label">这一步要做</span>
             <p>{spec.task}</p>
           </div>
           <TaskChecklist practiceId={spec.practiceId} checks={spec.checks} />
@@ -198,7 +208,7 @@ function PracticeSlide({ spec }: { spec: DeckSpec["practice"] }) {
           {showAnswer ? (
             <div className="result-wrap"><span className="result-label">做好的样子</span><View v={spec.answer} step={Number.POSITIVE_INFINITY} /></div>
           ) : (
-            <CopyBox label="发给 AI 的这一段" text={spec.ask} />
+            <div className="result-wrap"><span className="result-label">怎么做 · 就在动手区</span><View v={PRACTICE_STEPS} step={Number.POSITIVE_INFINITY} /></div>
           )}
         </div>
       </div>

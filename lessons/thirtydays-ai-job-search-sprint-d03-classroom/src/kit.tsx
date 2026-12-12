@@ -102,7 +102,7 @@ export function useTypewriter(text: string, active: boolean, instant: boolean) {
 
 
 /**
- * A `task` exercise: the learner works in their own AI tool, then ticks each check. Every check
+ * A `task` exercise: the learner makes it in the classroom's 动手区, or ticks each check here by hand. Every check
  * ticked reports `correct`; "没做到" on one reports `wrong:<id>` so the teacher plays that fix.
  */
 export function TaskChecklist({ practiceId, checks }: { practiceId: string; checks: readonly { id: string; text: string }[] }) {
@@ -142,7 +142,7 @@ export function TaskChecklist({ practiceId, checks }: { practiceId: string; chec
           );
         })}
       </ul>
-      {missed && !done && <p className="verdict wrong">按老师说的让 AI 改一次，改好了再打勾</p>}
+      {missed && !done && <p className="verdict wrong">按老师说的改一处，改好了再打勾</p>}
       {passed && <p className="verdict right">都做到了，这一份可以用了</p>}
     </>
   );

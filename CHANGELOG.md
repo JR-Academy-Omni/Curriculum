@@ -1,6 +1,9 @@
 ## 2026-12-12 · Lesson 列表作为全部课件的默认总目录
 
 - 更新 lessons.html：补登记 30 天系列 9 个系列 270 课、标记 10 份 CCDV-F 课件、列出 5 份尚未提交的课件，新增搜索框；新增 `scripts/build-lesson-series.py` 与 `check-talk-decks.py --coverage` 漏登记检查。(`lessons.html` / `scripts`)
+## 2026-12-12 · 30 天入门 AI 求职：动手练习都在网页课堂里做
+
+- 更新 30 节课堂课：随堂练习接进网页课堂的动手区，材料和第一条消息已放好，4 个检查项逐条检查并说明差在哪里；练习讲稿改写，去掉 CareerOS 才有的位置；课件清单补上小飞老师、讲评音频和正式网址。未配音，未部署。(`lessons/thirtydays-ai-job-search-sprint-d01…d30-classroom`)
 
 ## 2026-12-12 · MCP 入门课件
 
