@@ -217,7 +217,7 @@ const DAY: Day = {
         "text": "写了一条尚待验证的边界：真实负载下的门槛"
       }
     ],
-    "copyLabel": "拿不准时，发到中间对话框（换成你卡住的那一格）",
+    "copyLabel": "拿不准时，发给你用的 AI（换成你卡住的那一格）",
     "copy": "只看这条资料：missing feed → no routing; 8/20 → rollback → /status 200 v1.0.0。请帮我检查「拒绝与回退」该怎样用可复核的证据写清楚，先指出要核对的一项。"
   },
   "verify": {

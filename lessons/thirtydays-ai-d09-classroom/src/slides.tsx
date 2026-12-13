@@ -211,7 +211,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>在 CareerOS 中间对话框依次发 ① 到 ④（三份正文在本课素材区），再对照下面四条。</p>
+            <p>在你用的 AI 对话里（用 CareerOS 的话，就是中间对话框）依次发 ① 到 ④（三份正文在本课素材区），再对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="tidy-plan" checks={CHECKS} />
           {revealed && outcome !== "correct" && <p className="verdict right">右边是做好的整理方案，对照五份文件核对</p>}

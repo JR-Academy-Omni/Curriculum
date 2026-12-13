@@ -174,7 +174,7 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法（在 CareerOS 这节课里）</span>
+            <span className="task-label">做法（用你的视频编辑工具，CareerOS 这节课里也能做）</span>
             <p>做出短片，播放，再对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="make-video" checks={CHECKS} />

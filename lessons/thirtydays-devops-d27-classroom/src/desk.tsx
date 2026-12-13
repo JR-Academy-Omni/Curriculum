@@ -216,7 +216,7 @@ function PracticeSlide({ day }: { day: Day }) {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法 · 在 CareerOS 里</span>
+            <span className="task-label">做法 · 用今天的练习材料（CareerOS 里也能做）</span>
             <p>{day.practice.task}</p>
           </div>
           <TaskChecklist practiceId="worksheet" checks={day.practice.checks} />

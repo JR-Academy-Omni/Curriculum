@@ -230,7 +230,7 @@ function DemoSlide() {
     <Frame slideId="demo" eyebrow="老师演示" title={d.title}>
       <div className="split sw-split">
         <div className="chat">
-          <div className="editor-bar"><span>{d.askBar ?? "在中间对话框里发给 AI"}</span><span className={`run-pill ${step >= 1 ? "on" : ""}`}>{step >= 1 ? (d.askDone ?? "已发送") : "老师正在写"}</span></div>
+          <div className="editor-bar"><span>{d.askBar ?? "发给 AI 助手"}</span><span className={`run-pill ${step >= 1 ? "on" : ""}`}>{step >= 1 ? (d.askDone ?? "已发送") : "老师正在写"}</span></div>
           <p className="chat-text pre">
             {step >= 1 ? <Highlighted text={d.ask} marks={d.marks} on /> : typed}
             <i className={step === 0 ? "caret" : "caret off"} />
@@ -257,7 +257,7 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">{p.howLabel ?? "做法 · 在 CareerOS 中间对话框里"}</span>
+            <span className="task-label">{p.howLabel ?? "做法 · 在 AI 助手里（CareerOS 里也能做）"}</span>
             <p><Rich text={p.how} /></p>
           </div>
           <TaskChecklist practiceId="day-task" checks={p.checks} />

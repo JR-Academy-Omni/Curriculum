@@ -59,7 +59,7 @@ export const content: Content = {
         "最谨慎：今天用不上脚本"
       ]
     ],
-    "note": "CareerOS 里没有逐条弹出的允许提示：让它先说再做，你的回答就是许可。"
+    "note": "终端里的 Claude Code 动手前通常会先问；有的环境（比如 CareerOS 桌面版）不会逐条弹出允许提示。统一让它先说再做，你的回答就是许可。"
   },
   "steps": {
     "title": "五步，先问清楚再放手",

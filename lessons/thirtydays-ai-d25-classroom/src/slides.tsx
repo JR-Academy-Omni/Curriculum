@@ -134,7 +134,7 @@ function DemoSlide() {
       <div className="split">
         <div className="stack">
           <div className="chat">
-            <div className="editor-bar"><span>CareerOS 中间对话框</span><span className={`run-pill ${step >= 2 ? "on" : ""}`}>{step >= 2 ? "已发送" : step === 1 ? "老师正在写" : "等待"}</span></div>
+            <div className="editor-bar"><span>你用的 AI 对话</span><span className={`run-pill ${step >= 2 ? "on" : ""}`}>{step >= 2 ? "已发送" : step === 1 ? "老师正在写" : "等待"}</span></div>
             <p className="chat-text pre">
               {step >= 2 ? <Highlighted text={ASK_SHORT} marks={ASK_KEY_LINES} on /> : typed}
               <i className={step === 1 ? "caret" : "caret off"} />
@@ -168,7 +168,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>在 CareerOS 中间对话框里发给 AI：先用 event.txt 失败一次，再改名重跑。</p>
+            <p>在你用的 AI 对话里（用 CareerOS 的话，就是中间对话框）发给 AI：先用 event.txt 失败一次，再改名重跑。</p>
           </div>
           <TaskChecklist practiceId="repair-flow" checks={CHECKS} />
           {showFinished && <p className="verdict right">右边是做好的记录，对照四条看一遍</p>}

@@ -80,7 +80,7 @@ const spec: Spec = {
           "label": "怎么运行",
           "lines": [
             "查询存成 q1.sql",
-            "在 CareerOS 请 AI 运行：python3 run_sql.py q1.sql",
+            "请 AI 助手运行：python3 run_sql.py q1.sql",
             "结果原样贴回来"
           ]
         }

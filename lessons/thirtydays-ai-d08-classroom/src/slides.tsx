@@ -194,7 +194,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>在 CareerOS 中间对话框发 ①，拿到树后发 ②，再用“更多 → 知识”做成地图，然后对照下面四条。</p>
+            <p>在你用的 AI 对话里（用 CareerOS 的话，就是中间对话框）发 ①，拿到树后发 ②，再用“更多 → 知识”做成地图，然后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="mindmap-tree" checks={CHECKS} />
           {revealed && outcome !== "correct" && <p className="verdict right">右边是做好的地图，对照说明原文核对</p>}

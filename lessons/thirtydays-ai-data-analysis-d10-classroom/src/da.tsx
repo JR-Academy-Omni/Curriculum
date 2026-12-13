@@ -251,7 +251,7 @@ function Practice({ spec }: { spec: Spec["practice"] }) {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法 · 在 CareerOS 中间对话框里</span>
+            <span className="task-label">做法 · 在 AI 助手里（CareerOS 里也能做）</span>
             <p>{spec.task}</p>
           </div>
           <TaskChecklist practiceId="task" checks={spec.checks} />

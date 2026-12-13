@@ -218,7 +218,7 @@ const DAY: Day = {
         "text": "确认了用户实际调用的 /status，不只看 /readyz"
       }
     ],
-    "copyLabel": "拿不准时，发到中间对话框（换成你卡住的那一格）",
+    "copyLabel": "拿不准时，发给你用的 AI（换成你卡住的那一格）",
     "copy": "只看这条资料：200 · v1.2.0 · {\"state\":\"operational\",\"feed\":\"north\"}。请帮我检查「/status」该怎样用可复核的证据写清楚，先指出要核对的一项。"
   },
   "verify": {

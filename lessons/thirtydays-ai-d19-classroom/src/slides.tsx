@@ -168,7 +168,7 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">在 CareerOS 里做</span>
+            <span className="task-label">用今天练习材料里的表单（CareerOS 里也能做）</span>
             <p>打开这节课的表单，照 ① 填好，只点检查；再照 ② 出错、恢复；然后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="form-draft" checks={CHECKS} />

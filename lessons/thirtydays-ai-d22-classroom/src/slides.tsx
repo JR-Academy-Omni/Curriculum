@@ -238,7 +238,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>先试右边的小工具，每组记下：输入、应得、实际。想要自己的版本，把 ① 发到 CareerOS 的中间对话框。</p>
+            <p>先试右边的小工具，每组记下：输入、应得、实际。想要自己的版本，把 ① 发到你用的 AI 对话里（用 CareerOS 的话，就是中间对话框）。</p>
           </div>
           <TaskChecklist practiceId="budget-check" checks={CHECKS} />
         </div>

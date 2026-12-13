@@ -166,7 +166,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>在 CareerOS 里用练习时钟拨一遍，再在中间对话框让 AI 整理记录。</p>
+            <p>打开今天练习材料里的练习时钟拨一遍，再让 AI 整理记录。CareerOS 里也能做。</p>
           </div>
           <TaskChecklist practiceId="clock-flow" checks={CHECKS} />
           {showFinished && <p className="verdict right">右边是做好的记录，对照四条看一遍</p>}

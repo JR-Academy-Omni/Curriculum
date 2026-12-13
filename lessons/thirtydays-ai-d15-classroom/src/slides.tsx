@@ -170,7 +170,7 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法（在 CareerOS 这节课里）</span>
+            <span className="task-label">做法（用今天的练习材料，CareerOS 这节课里也能做）</span>
             <p>下载三张卡，用浏览器打开，改一次日期再恢复，然后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="card-set" checks={CHECKS} />

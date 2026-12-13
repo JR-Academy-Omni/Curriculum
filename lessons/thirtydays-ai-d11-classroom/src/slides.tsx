@@ -200,7 +200,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>在 CareerOS 中间对话框发 ①，把网页内容贴进右侧“作品 → 编辑内容”并预览；再发 ②、③，然后对照下面四条。</p>
+            <p>在你用的 AI 对话里（用 CareerOS 的话，就是中间对话框）发 ①，把网页内容贴进右侧“作品 → 编辑内容”并预览；再发 ②、③，然后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="poster-make" checks={CHECKS} />
           {revealed && outcome !== "correct" && <p className="verdict right">右边是做好的海报，对照事实核对</p>}

@@ -144,7 +144,7 @@ function DemoSlide() {
   return (
     <Frame slideId="demo" eyebrow="老师演示" title="再试四种请求">
       <div className="stack">
-        <div className="editor-line"><span className="task-label">CareerOS 中间对话框 · 练习里的请求</span></div>
+        <div className="editor-line"><span className="task-label">你用的 AI 对话 · 练习里的请求</span></div>
         <LogTable rows={TRY_ROWS} upTo={upTo} focusLast={step >= 2} />
       </div>
     </Frame>
@@ -167,7 +167,7 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法 · 在 CareerOS 中间对话框里</span>
+            <span className="task-label">做法 · 在你用的 AI 对话里（CareerOS 里也能做）</span>
             <p>先发 ①，五种情况各试一次；拿到结果后发 ②，最后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="boundary-log" checks={CHECKS} />

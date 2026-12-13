@@ -182,7 +182,7 @@ const DAY: Day = {
         "text": "成功那行不只断言 200，还查了 state 和 feed"
       }
     ],
-    "copyLabel": "拿不准时，发到中间对话框（换成你卡住的那一行）",
+    "copyLabel": "拿不准时，发给你用的 AI（换成你卡住的那一行）",
     "copy": "只看这条资料：v1.1.0 · 503 · {\"error\":\"feed_unavailable\"}。请帮我检查「GET /status」该怎样用可复核的证据写清楚，先指出要核对的一项。"
   },
   "verify": {

@@ -215,7 +215,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>在 CareerOS 的中间对话框里，把 ① 和 ② 一起发给 AI，只要草稿；核对后再保存，重新打开读回。</p>
+            <p>在你用的 AI 对话里（用 CareerOS 的话，就是中间对话框），把 ① 和 ② 一起发给 AI，只要草稿；核对后再保存，重新打开读回。</p>
           </div>
           <TaskChecklist practiceId="note-check" checks={CHECKS} />
           {showFinished && <p className="verdict right">右边是做好的笔记，对照原文核对</p>}

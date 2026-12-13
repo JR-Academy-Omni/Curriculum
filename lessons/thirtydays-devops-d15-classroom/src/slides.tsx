@@ -224,7 +224,7 @@ const DAY: Day = {
         "text": "失败分支有 rollback → verify-recovery 两条转换"
       }
     ],
-    "copyLabel": "拿不准时，发到中间对话框（换成你卡住的那一行）",
+    "copyLabel": "拿不准时，发给你用的 AI（换成你卡住的那一行）",
     "copy": "只看这条资料：action = route(50) · window missing。请帮我检查「OBSERVING(10)」该怎样用可复核的证据写清楚，先指出要核对的一项。"
   },
   "verify": {

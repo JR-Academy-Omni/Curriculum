@@ -149,7 +149,7 @@ function DemoSlide() {
     <Frame slideId="demo" eyebrow="老师演示" title="让 AI 写简报">
       <div className="split">
         <div className="chat">
-          <div className="editor-bar"><span>CareerOS 中间对话框</span><span className={`run-pill ${step >= 1 ? "on" : ""}`}>{step >= 1 ? "已发送" : "老师正在写"}</span></div>
+          <div className="editor-bar"><span>你用的 AI 对话</span><span className={`run-pill ${step >= 1 ? "on" : ""}`}>{step >= 1 ? "已发送" : "老师正在写"}</span></div>
           <p className="chat-text pre tall">
             {step >= 1 ? <Highlighted text={ASK} marks={ASK_KEY_LINES} on /> : typed}
             <i className={step === 0 ? "caret" : "caret off"} />
@@ -180,7 +180,7 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法 · 在 CareerOS 中间对话框里</span>
+            <span className="task-label">做法 · 在你用的 AI 对话里（CareerOS 里也能做）</span>
             <p>先发 ①，拿到简报后发 ②，再回到 A、B 原文对一遍，最后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="brief-check" checks={CHECKS} />

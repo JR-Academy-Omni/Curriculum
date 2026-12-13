@@ -157,7 +157,7 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法 · 在 CareerOS 中间对话框里</span>
+            <span className="task-label">做法 · 在 Claude Code 里（CareerOS 里也能做）</span>
             <p className="cc-how">{practice.how}</p>
           </div>
           <TaskChecklist practiceId={practice.id} checks={practice.checks} />

@@ -188,7 +188,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>在 CareerOS 中间对话框先发 ①，核对回答，再发 ② 加入资料 C，然后对照下面四条。</p>
+            <p>在你用的 AI 对话里（用 CareerOS 的话，就是中间对话框）先发 ①，核对回答，再发 ② 加入资料 C，然后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="kb-test" checks={CHECKS} />
           {revealed && outcome !== "correct" && <p className="verdict right">右边是做好的测试记录，对照资料核对</p>}

@@ -230,7 +230,7 @@ const DAY: Day = {
         "text": "对照条件要求同一路径、同一个观察窗"
       }
     ],
-    "copyLabel": "拿不准时，发到中间对话框（换成你卡住的那一格）",
+    "copyLabel": "拿不准时，发给你用的 AI（换成你卡住的那一格）",
     "copy": "只看这条资料：next · GET /status · window = 200 requests。请帮我检查「对照条件」该怎样用可复核的证据写清楚，先指出要核对的一项。"
   },
   "verify": {

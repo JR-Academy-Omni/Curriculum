@@ -188,7 +188,7 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法（在 CareerOS 中间对话框里）</span>
+            <span className="task-label">做法（在你用的 AI 对话里，CareerOS 里也能做）</span>
             <p>先发 ①，拿到邮件后发 ②，然后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="three-channels" checks={CHECKS} />
