@@ -1,3 +1,7 @@
+## 2026-12-14 · 30 天零基础编程、30 天 SEO：Day 15–30 配音完成
+
+- 新增零基础编程和 SEO Day 15–30 共 32 节的课堂录音（小飞老师、小花老师、小林三人对话，Seed Audio 1.5，Owner 2026-12-13 批准、上限 300 分钟，实用 224.1 分钟）；课件清单带上说话人和每句开始时间，32 节构建和清单校验全部通过。两门课 Day 1–30 录音已齐。未部署。(`lessons/thirtydays-coding-from-zero-d15–d30-classroom`, `lessons/thirtydays-seo-with-ai-d15–d30-classroom`)
+
 ## 2026-12-12 · 30 天零基础编程：对话版讲稿
 
 - 更新 Day 15–30 讲稿为小飞老师、小花老师和小林的课堂对话（未配音，课件清单还没带说话人）；Day 12–13 刘飞 2.0 录音入库，Day 1–13 录音已齐。未部署。(`lessons/thirtydays-coding-from-zero-d12–d30`)
