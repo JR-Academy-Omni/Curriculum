@@ -170,7 +170,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行查询，再核对合计",
-    "ask": "我在做 Day 8「连接两张表」。我补好了 JOIN 的条件，存成 join_channel.sql。请用 run_sql.py 运行它，再运行这一句做核对：SELECT COUNT(*) FROM orders WHERE status = 'completed'。两个结果都原样贴回来，不要替我改。",
+    "ask": "我在做 Day 8「连接两张表」。我补好了 JOIN 的条件，存成 join_channel.sql，在 SQL 练习台里运行了，又运行了这一句做核对：SELECT COUNT(*) FROM orders WHERE status = 'completed'。两个结果都原样贴在下面，请帮我对一对，不要替我改。\n（把两个结果贴在这里）",
     "marks": [
       "SELECT COUNT(*) FROM orders WHERE status = 'completed'"
     ],
@@ -226,7 +226,7 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "补好连接条件存成 join_channel.sql，发 ① 请 AI 运行并核对；再多连一张 order_items 试一次，看合计怎么变，然后改回来。",
+    "task": "补好连接条件存成 join_channel.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI 核对；再多连一张 order_items 试一次，看合计怎么变，然后改回来。",
     "checks": [
       {
         "id": "four",
@@ -248,7 +248,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 8「连接两张表」。我补好了 JOIN 的条件，存成 join_channel.sql。请用 run_sql.py 运行它，再运行这一句做核对：SELECT COUNT(*) FROM orders WHERE status = 'completed'。两个结果都原样贴回来，不要替我改。"
+        "我在做 Day 8「连接两张表」。我补好了 JOIN 的条件，存成 join_channel.sql，在 SQL 练习台里运行了，又运行了这一句做核对：SELECT COUNT(*) FROM orders WHERE status = 'completed'。两个结果都原样贴在下面，请帮我对一对，不要替我改。\n（把两个结果贴在这里）"
       ]
     ],
     "answerLabel": "各渠道的结果",

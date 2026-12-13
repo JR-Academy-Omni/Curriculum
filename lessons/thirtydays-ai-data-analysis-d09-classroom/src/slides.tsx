@@ -141,9 +141,9 @@ const spec: Spec = {
   },
   "demo": {
     "title": "两个版本并排跑",
-    "ask": "我在做 Day 9「把嵌套查询改写成 WITH 版」。请用 run_sql.py 分别运行我 Day 7 的 group_category.sql 和新写的 WITH 版，两个结果原样贴回来，并排放。只指出哪一行不一样，不要替我改。",
+    "ask": "我在做 Day 9「把嵌套查询改写成 WITH 版」。我在 SQL 练习台里分别运行了 Day 7 的 group_category.sql 和新写的 WITH 版，两个结果原样贴在下面，并排放。只指出哪一行不一样，不要替我改。\n（把两个结果贴在这里）",
     "marks": [
-      "两个结果原样贴回来，并排放",
+      "两个结果原样贴在下面，并排放",
       "只指出哪一行不一样，不要替我改"
     ],
     "result": [
@@ -195,7 +195,7 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "照起始文件写好两块、补全最后的 SELECT，每块写一行用途；发 ① 请 AI 两个版本并排跑。",
+    "task": "照起始文件写好两块、补全最后的 SELECT，每块写一行用途；在 SQL 练习台里把两个版本都跑一遍，结果连同 ① 发给 AI 并排比。",
     "checks": [
       {
         "id": "same",
@@ -217,7 +217,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 9「把嵌套查询改写成 WITH 版」。请用 run_sql.py 分别运行我 Day 7 的 group_category.sql 和新写的 WITH 版，两个结果原样贴回来，并排放。只指出哪一行不一样，不要替我改。"
+        "我在做 Day 9「把嵌套查询改写成 WITH 版」。我在 SQL 练习台里分别运行了 Day 7 的 group_category.sql 和新写的 WITH 版，两个结果原样贴在下面，并排放。只指出哪一行不一样，不要替我改。\n（把两个结果贴在这里）"
       ]
     ],
     "answerLabel": "写好的 WITH 版",

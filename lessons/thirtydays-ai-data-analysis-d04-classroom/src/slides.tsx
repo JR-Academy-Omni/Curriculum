@@ -205,7 +205,7 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "六张表各查一项，每条存成 .sql 请 AI 运行；整理成清单后，发 ① 请 AI 查漏表。",
+    "task": "六张表各查一项，每条存成 .sql 在 SQL 练习台里运行；整理成清单后，发 ① 请 AI 查漏表。",
     "checks": [
       {
         "id": "six",

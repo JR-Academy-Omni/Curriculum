@@ -156,7 +156,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行两条查询，逐月比较",
-    "ask": "我在做 Day 13「与财务月报对账」。我写了两条查询：duplicates.sql 和 monthly_net_revenue.sql。请用 run_sql.py 都运行一遍，再把第二条的结果和 finance_monthly 逐月放在一起，算出每个月的差。只给结果，不要替我改查询。",
+    "ask": "我在做 Day 13「与财务月报对账」。我写了两条查询：duplicates.sql 和 monthly_net_revenue.sql，都在 SQL 练习台里运行了，结果贴在下面，finance_monthly 也一起贴上。请把第二条的结果和 finance_monthly 逐月放在一起，算出每个月的差。只给结果，不要替我改查询。\n（把两条结果和 finance_monthly 贴在这里）",
     "marks": [
       "逐月放在一起，算出每个月的差"
     ],
@@ -221,7 +221,7 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "先写下你的怀疑，再写 duplicates.sql 和 monthly_net_revenue.sql，发 ① 请 AI 运行并逐月比；最后写一句话给运营经理。",
+    "task": "先写下你的怀疑，再写 duplicates.sql 和 monthly_net_revenue.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI 逐月比；最后写一句话给运营经理。",
     "checks": [
       {
         "id": "suspect",
@@ -243,7 +243,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 13「与财务月报对账」。我写了两条查询：duplicates.sql 和 monthly_net_revenue.sql。请用 run_sql.py 都运行一遍，再把第二条的结果和 finance_monthly 逐月放在一起，算出每个月的差。只给结果，不要替我改查询。"
+        "我在做 Day 13「与财务月报对账」。我写了两条查询：duplicates.sql 和 monthly_net_revenue.sql，都在 SQL 练习台里运行了，结果贴在下面，finance_monthly 也一起贴上。请把第二条的结果和 finance_monthly 逐月放在一起，算出每个月的差。只给结果，不要替我改查询。\n（把两条结果和 finance_monthly 贴在这里）"
       ]
     ],
     "answerLabel": "逐月对账的结果",

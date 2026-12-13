@@ -153,7 +153,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "两个口径，各跑一次",
-    "ask": "我在做 Day 15「客单价与复购率口径页」。我补好了空，存成 12_repeat_rate.sql。请用 run_sql.py 运行；再把 WHERE 改成 status IN ('completed', 'refunded') 运行一次，两次结果并排贴回来。不要替我写口径页。",
+    "ask": "我在做 Day 15「客单价与复购率口径页」。我补好了空，存成 12_repeat_rate.sql，在 SQL 练习台里运行了；又把 WHERE 改成 status IN ('completed', 'refunded') 运行一次，两次结果并排贴在下面。不要替我写口径页。\n（把两次结果贴在这里）",
     "marks": [
       "把 WHERE 改成 status IN ('completed', 'refunded') 运行一次"
     ],
@@ -243,7 +243,7 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "先写定义；补好空存成 12_repeat_rate.sql，发 ① 请 AI 用两个口径各跑一次；写口径页：定义、两组数字、你的选择和理由。",
+    "task": "先写定义；补好空存成 12_repeat_rate.sql，在 SQL 练习台里用两个口径各跑一次，结果连同 ① 发给 AI；写口径页：定义、两组数字、你的选择和理由。",
     "checks": [
       {
         "id": "per-customer",
@@ -265,7 +265,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 15「客单价与复购率口径页」。我补好了空，存成 12_repeat_rate.sql。请用 run_sql.py 运行；再把 WHERE 改成 status IN ('completed', 'refunded') 运行一次，两次结果并排贴回来。不要替我写口径页。"
+        "我在做 Day 15「客单价与复购率口径页」。我补好了空，存成 12_repeat_rate.sql，在 SQL 练习台里运行了；又把 WHERE 改成 status IN ('completed', 'refunded') 运行一次，两次结果并排贴在下面。不要替我写口径页。\n（把两次结果贴在这里）"
       ]
     ],
     "answerLabel": "两个口径的结果",

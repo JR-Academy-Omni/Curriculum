@@ -165,7 +165,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行查询，再加一加订单数",
-    "ask": "我在做 Day 12「每月的三个关键数字」。我补好了空，存成 11_monthly_kpi.sql。请用 run_sql.py 运行，把结果原样贴回来，再把 orders 这一列加一加。不要替我改查询。",
+    "ask": "我在做 Day 12「每月的三个关键数字」。我补好了空，存成 11_monthly_kpi.sql，在 SQL 练习台里运行了，结果贴在下面。请再把 orders 这一列加一加。不要替我改查询。\n（把结果贴在这里）",
     "marks": [
       "再把 orders 这一列加一加"
     ],
@@ -233,7 +233,7 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "补好两个空存成 11_monthly_kpi.sql，发 ① 请 AI 运行；任选三个月，用订单表核对订单数。",
+    "task": "补好两个空存成 11_monthly_kpi.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI；任选三个月，用订单表核对订单数。",
     "checks": [
       {
         "id": "twelve",
@@ -255,7 +255,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 12「每月的三个关键数字」。我补好了空，存成 11_monthly_kpi.sql。请用 run_sql.py 运行，把结果原样贴回来，再把 orders 这一列加一加。不要替我改查询。"
+        "我在做 Day 12「每月的三个关键数字」。我补好了空，存成 11_monthly_kpi.sql，在 SQL 练习台里运行了，结果贴在下面。请再把 orders 这一列加一加。不要替我改查询。\n（把结果贴在这里）"
       ]
     ],
     "answerLabel": "12 个月的结果",

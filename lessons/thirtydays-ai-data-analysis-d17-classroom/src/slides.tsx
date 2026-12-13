@@ -188,7 +188,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行，再加一加订单数",
-    "ask": "我在做 Day 17「月度退款率」。我补好了空，存成 refund_rate_monthly.sql。请用 run_sql.py 运行，把结果原样贴回来，再把 orders 这一列加一加。不要替我写观察。",
+    "ask": "我在做 Day 17「月度退款率」。我补好了空，存成 refund_rate_monthly.sql，在 SQL 练习台里运行了，结果贴在下面。请再把 orders 这一列加一加。不要替我写观察。\n（把结果贴在这里）",
     "marks": [
       "再把 orders 这一列加一加"
     ],
@@ -256,7 +256,7 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "在注释写口径，补好空存成 refund_rate_monthly.sql，发 ① 请 AI 运行；核对合计，试一次错的分母，再写一句观察。",
+    "task": "在注释写口径，补好空存成 refund_rate_monthly.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI；核对合计，试一次错的分母，再写一句观察。",
     "checks": [
       {
         "id": "cancelled",
@@ -278,7 +278,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 17「月度退款率」。我补好了空，存成 refund_rate_monthly.sql。请用 run_sql.py 运行，把结果原样贴回来，再把 orders 这一列加一加。不要替我写观察。"
+        "我在做 Day 17「月度退款率」。我补好了空，存成 refund_rate_monthly.sql，在 SQL 练习台里运行了，结果贴在下面。请再把 orders 这一列加一加。不要替我写观察。\n（把结果贴在这里）"
       ]
     ],
     "answerLabel": "结果和一句话观察",

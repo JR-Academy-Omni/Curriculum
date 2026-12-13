@@ -169,10 +169,10 @@ const spec: Spec = {
     ]
   },
   "demo": {
-    "title": "请 AI 运行你的查询",
-    "ask": "我在做 Day 6「第一条筛选查询」。我补好了 WHERE 的两个条件，存成 where_bedding.sql。请用 run_sql.py 运行它（python3 run_sql.py where_bedding.sql），把结果原样贴回来。报错只指出哪一行，不要替我改。",
+    "title": "运行你的查询，再请 AI 核对",
+    "ask": "我在做 Day 6「第一条筛选查询」。我补好了 WHERE 的两个条件，存成 where_bedding.sql，在 SQL 练习台里运行了，结果原样贴在下面。报错只指出哪一行，不要替我改。\n（把结果贴在这里）",
     "marks": [
-      "把结果原样贴回来",
+      "结果原样贴在下面",
       "报错只指出哪一行，不要替我改"
     ],
     "result": [
@@ -204,7 +204,7 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "补好两个条件，存成 where_bedding.sql，发 ① 请 AI 运行；再去掉状态条件跑一次，看差多少，然后改回来。",
+    "task": "补好两个条件，存成 where_bedding.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI；再去掉状态条件跑一次，看差多少，然后改回来。",
     "checks": [
       {
         "id": "status",
@@ -226,7 +226,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 6「第一条筛选查询」。我补好了 WHERE 的两个条件，存成 where_bedding.sql。请用 run_sql.py 运行它（python3 run_sql.py where_bedding.sql），把结果原样贴回来。报错只指出哪一行，不要替我改。"
+        "我在做 Day 6「第一条筛选查询」。我补好了 WHERE 的两个条件，存成 where_bedding.sql，在 SQL 练习台里运行了，结果原样贴在下面。报错只指出哪一行，不要替我改。\n（把结果贴在这里）"
       ]
     ],
     "answerLabel": "写好的查询和结果",
