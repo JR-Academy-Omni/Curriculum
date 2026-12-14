@@ -51,6 +51,7 @@ const spec: Spec = {
     {
       "id": "idea",
       "eyebrow": "讲解",
+      "panels": [{"label": "看练习台怎么用（7 步）", "title": "SQL 练习台怎么用：从打开到复制结果", "blocks": [{"kind": "shots", "items": [{"src": "images/sql-workbench-01-open.jpg", "title": "打开练习台", "text": "点“打开 SQL 练习台”。左边是“我的查询”和“课程模板”，右边上面写查询，下面看结果。"}, {"src": "images/sql-workbench-02-first-look.jpg", "title": "跑 first_look.sql", "text": "first_look.sql 已经写好，直接点“运行”。下面出现“共 5 行”商品（P01 到 P05），说明数据装好了。"}, {"src": "images/sql-workbench-03-open-q1.jpg", "title": "打开 q1.sql 模板", "text": "在左边“课程模板”里点 q1.sql。它会出现在“我的查询”里并打开，要填的地方写着 ____。"}, {"src": "images/sql-workbench-04-filled-q1.jpg", "title": "填空", "text": "把 ____ 换成表名，按注释把 products、order_items、finance_monthly、dashboard_sales 各补一行。改动自动保存，不用另外点保存。"}, {"src": "images/sql-workbench-05-run-q1.jpg", "title": "运行", "text": "点“运行”（或按 Ctrl+Enter，Mac 上是 ⌘+Enter）。q1 得到“共 6 行”，每张表一行。"}, {"src": "images/sql-workbench-06-copied-q1.jpg", "title": "复制结果", "text": "点结果右上角的“复制结果”，回到 AI 助手（用 CareerOS 就是中间的对话框）粘贴，连同 ① 一起发。"}, {"src": "images/sql-workbench-07-open-q2.jpg", "title": "q2、q3 照样做", "text": "在“课程模板”里点 q2.sql、q3.sql，空自己填，运行，再复制结果。关掉页面也不怕，下次点同一个模板，打开的还是你填过的那份。"}]}]}],
       "title": "拿到数据，先问三件事",
       "left": [
         {
@@ -74,14 +75,28 @@ const spec: Spec = {
         }
       ],
       "right": [
-        {
-          "kind": "doc",
+{
+          "kind": "shot",
           "at": 2,
-          "label": "怎么运行",
-          "lines": [
-            "在 SQL 练习台新建 q1.sql",
-            "点“运行”，结果出现在下面",
-            "点“复制结果”，贴给 AI 核对"
+          "src": "images/sql-workbench-06-copied-q1.jpg",
+          "alt": "SQL 练习台：左边课程模板，右边查询和结果",
+          "caption": "① 课程模板里点 q1.sql　② 填好空，点“运行”　③ 点“复制结果”，贴给 AI 核对",
+          "dots": [
+            {
+              "x": 15.6,
+              "y": 42.5,
+              "n": "1"
+            },
+            {
+              "x": 32.7,
+              "y": 24.1,
+              "n": "2"
+            },
+            {
+              "x": 84.4,
+              "y": 44.1,
+              "n": "3"
+            }
           ]
         }
       ]
@@ -168,6 +183,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行第一条查询，再请 AI 核对",
+    "panels": [{"label": "看练习台怎么用（7 步）", "title": "SQL 练习台怎么用：从打开到复制结果", "blocks": [{"kind": "shots", "items": [{"src": "images/sql-workbench-01-open.jpg", "title": "打开练习台", "text": "点“打开 SQL 练习台”。左边是“我的查询”和“课程模板”，右边上面写查询，下面看结果。"}, {"src": "images/sql-workbench-02-first-look.jpg", "title": "跑 first_look.sql", "text": "first_look.sql 已经写好，直接点“运行”。下面出现“共 5 行”商品（P01 到 P05），说明数据装好了。"}, {"src": "images/sql-workbench-03-open-q1.jpg", "title": "打开 q1.sql 模板", "text": "在左边“课程模板”里点 q1.sql。它会出现在“我的查询”里并打开，要填的地方写着 ____。"}, {"src": "images/sql-workbench-04-filled-q1.jpg", "title": "填空", "text": "把 ____ 换成表名，按注释把 products、order_items、finance_monthly、dashboard_sales 各补一行。改动自动保存，不用另外点保存。"}, {"src": "images/sql-workbench-05-run-q1.jpg", "title": "运行", "text": "点“运行”（或按 Ctrl+Enter，Mac 上是 ⌘+Enter）。q1 得到“共 6 行”，每张表一行。"}, {"src": "images/sql-workbench-06-copied-q1.jpg", "title": "复制结果", "text": "点结果右上角的“复制结果”，回到 AI 助手（用 CareerOS 就是中间的对话框）粘贴，连同 ① 一起发。"}, {"src": "images/sql-workbench-07-open-q2.jpg", "title": "q2、q3 照样做", "text": "在“课程模板”里点 q2.sql、q3.sql，空自己填，运行，再复制结果。关掉页面也不怕，下次点同一个模板，打开的还是你填过的那份。"}]}]}, {"label": "打开 SQL 练习台", "title": "SQL 练习台", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1"}],
     "ask": "我在做 Day 2「三条体检查询」。q1.sql 我在 SQL 练习台里运行了，结果原样贴在下面，请帮我看看对不对。报错的话，只指出哪一行有错，不要替我重写整条。\n（把结果贴在这里）",
     "marks": [
       "结果原样贴在下面",
@@ -219,7 +235,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "填好 q2、q3 的空，在 SQL 练习台里运行三条查询，把结果连同 ① 发给 AI。每条结果写一句话。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "在练习台左边“课程模板”里打开 q2.sql、q3.sql，填好空并运行（自动保存）。点“复制结果”，把三条结果连同 ① 发给 AI，每条写一句话。",
+    "panels": [{"label": "打开 SQL 练习台", "title": "SQL 练习台", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1"}, {"label": "直接打开 q2.sql", "title": "SQL 练习台 · q2.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=q2"}, {"label": "直接打开 q3.sql", "title": "SQL 练习台 · q3.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=q3"}, {"label": "看练习台怎么用（7 步）", "title": "SQL 练习台怎么用：从打开到复制结果", "blocks": [{"kind": "shots", "items": [{"src": "images/sql-workbench-01-open.jpg", "title": "打开练习台", "text": "点“打开 SQL 练习台”。左边是“我的查询”和“课程模板”，右边上面写查询，下面看结果。"}, {"src": "images/sql-workbench-02-first-look.jpg", "title": "跑 first_look.sql", "text": "first_look.sql 已经写好，直接点“运行”。下面出现“共 5 行”商品（P01 到 P05），说明数据装好了。"}, {"src": "images/sql-workbench-03-open-q1.jpg", "title": "打开 q1.sql 模板", "text": "在左边“课程模板”里点 q1.sql。它会出现在“我的查询”里并打开，要填的地方写着 ____。"}, {"src": "images/sql-workbench-04-filled-q1.jpg", "title": "填空", "text": "把 ____ 换成表名，按注释把 products、order_items、finance_monthly、dashboard_sales 各补一行。改动自动保存，不用另外点保存。"}, {"src": "images/sql-workbench-05-run-q1.jpg", "title": "运行", "text": "点“运行”（或按 Ctrl+Enter，Mac 上是 ⌘+Enter）。q1 得到“共 6 行”，每张表一行。"}, {"src": "images/sql-workbench-06-copied-q1.jpg", "title": "复制结果", "text": "点结果右上角的“复制结果”，回到 AI 助手（用 CareerOS 就是中间的对话框）粘贴，连同 ① 一起发。"}, {"src": "images/sql-workbench-07-open-q2.jpg", "title": "q2、q3 照样做", "text": "在“课程模板”里点 q2.sql、q3.sql，空自己填，运行，再复制结果。关掉页面也不怕，下次点同一个模板，打开的还是你填过的那份。"}]}]}],
     "checks": [
       {
         "id": "q1",

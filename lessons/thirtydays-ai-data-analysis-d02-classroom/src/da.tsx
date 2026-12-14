@@ -1,10 +1,11 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // 30 天入门数据分析: the slide shapes every day of this series uses. Each day's slides.tsx only holds
 // that day's material (tables, queries, the request sent to AI, checks) and hands it to buildSlides.
 
 import narration from "../narration/script.json";
-import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, inLang, show, usePractice, useTypewriter } from "./kit";
+import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, asset, inLang, show, usePractice, useTypewriter } from "./kit";
 import type { PracticeOutcome } from "./classroomBridge";
 import { useStep } from "./lessonContext";
 
@@ -22,7 +23,15 @@ export type Block = At & (
   | { kind: "line"; caption?: string; points: [string, number, string][]; zero?: boolean; title?: string; foot?: string }
   | { kind: "doc"; label?: string; title?: string; lines: string[]; hl?: number[] }
   | { kind: "chips"; items: string[]; tone?: Tone }
+  /** A real screenshot, with numbered dots (x, y in % of the picture) for what to click. */
+  | { kind: "shot"; src: string; alt: string; caption?: string; dots?: { x: number; y: number; n: string }[] }
+  /** Step-by-step screenshots the learner clicks through (used inside a panel). */
+  | { kind: "shots"; items: { src: string; title: string; text: string }[] }
+  | { kind: "text"; title?: string; lines: string[] }
 );
+
+/** A button on the slide that opens a full-window panel: reference material, or a web Lab. */
+export type Panel = { label: string; title: string } & ({ blocks: Block[] } | { lab: string });
 
 export type Spec = {
   welcome: { title: string; lead: string; outcome: string; show: Block[] };
@@ -35,13 +44,24 @@ export type Spec = {
     retryNote: string;
     side: Block[];
   };
-  demo: { title: string; ask: string; marks: string[]; result: Block[]; label?: string };
-  practice: { task: string; checks: { id: string; text: string }[]; copies: [string, string][]; answer: Block[]; answerLabel: string; side?: Block[] };
+  demo: { title: string; ask: string; marks: string[]; result: Block[]; label?: string; panels?: Panel[] };
+  practice: {
+    task: string;
+    /** Where the task happens (defaults to the AI assistant). */
+    where?: string;
+    /** Each check can say what to look at and when it counts as done. */
+    checks: { id: string; text: string; how?: string }[];
+    copies: [string, string][];
+    answer: Block[];
+    answerLabel: string;
+    side?: Block[];
+    panels?: Panel[];
+  };
   verify: ContentSlide;
   transfer: string;
 };
 
-export type ContentSlide = { id: string; eyebrow: string; title: string; left: Block[]; right?: Block[]; wide?: boolean };
+export type ContentSlide = { id: string; eyebrow: string; title: string; left: Block[]; right?: Block[]; wide?: boolean; panels?: Panel[] };
 
 /* ───────────── blocks ───────────── */
 
@@ -156,12 +176,94 @@ export function BlockView({ b, step }: { b: Block; step: number }) {
           </div>
         );
       case "chips": return <div className={`da-chips ${b.tone ?? "sky"}`}>{b.items.map((item) => <span key={item}>{item}</span>)}</div>;
+      case "shot":
+        return (
+          <figure className="shot">
+            <div className="shot-frame">
+              <img src={asset(b.src)} alt={b.alt} />
+              {b.dots?.map((dot) => <i key={dot.n} className="shot-dot" style={{ left: `${dot.x}%`, top: `${dot.y}%` }}>{dot.n}</i>)}
+            </div>
+            {b.caption && <figcaption>{b.caption}</figcaption>}
+          </figure>
+        );
+      case "shots": return <Shots items={b.items} />;
+      case "text":
+        return (
+          <div className="ref-text">
+            {b.title && <strong>{b.title}</strong>}
+            {b.lines.map((line, i) => <p key={i}>{line}</p>)}
+          </div>
+        );
     }
   })();
   return <div className={`block ${cls}`}>{inner}</div>;
 }
 
 const Blocks = ({ list, step }: { list: Block[]; step: number }) => <>{list.map((b, i) => <BlockView key={i} b={b} step={step} />)}</>;
+
+function Shots({ items }: { items: Extract<Block, { kind: "shots" }>["items"] }) {
+  const [at, setAt] = useState(0);
+  const shot = items[at]!;
+  return (
+    <div className="shots">
+      <ol className="shots-steps">
+        {items.map((item, i) => (
+          <li key={item.src}>
+            <button type="button" aria-current={i === at} onClick={() => setAt(i)}>{i + 1}. {item.title}</button>
+          </li>
+        ))}
+      </ol>
+      <figure className="shots-view">
+        <figcaption><b>第 {at + 1} 步</b>{shot.text}</figcaption>
+        <img src={asset(shot.src)} alt={shot.title} />
+      </figure>
+      <div className="shots-nav">
+        <button type="button" disabled={at === 0} onClick={() => setAt(at - 1)}>上一步</button>
+        <button type="button" disabled={at === items.length - 1} onClick={() => setAt(at + 1)}>下一步</button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Opens over the whole window: the classroom frame allows no new tabs, and a Lab or a long reference
+ * is too dense for a scaled slide. Closing it comes straight back to the same slide.
+ */
+function PanelButton({ panel, primary }: { panel: Panel; primary?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const back = openRef.current;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); back?.focus(); };
+  }, [open]);
+  return (
+    <>
+      <button ref={openRef} type="button" className={`panel-btn ${primary ? "primary" : ""}`} onClick={() => setOpen(true)}>{panel.label}</button>
+      {open && createPortal(
+        <div className="panel-overlay" role="dialog" aria-modal="true" aria-label={panel.title}>
+          <div className="panel-bar">
+            <strong>{panel.title}</strong>
+            <button ref={closeRef} type="button" onClick={() => setOpen(false)}>回到课件</button>
+          </div>
+          {"lab" in panel ? (
+            <iframe src={panel.lab} title={panel.title} allow="clipboard-write" />
+          ) : (
+            <div className="panel-body"><div className="panel-inner"><Blocks list={panel.blocks} step={Number.POSITIVE_INFINITY} /></div></div>
+          )}
+        </div>,
+        document.body
+      )}
+    </>
+  );
+}
+
+const Panels = ({ list }: { list?: Panel[] }) =>
+  list?.length ? <div className="panel-row">{list.map((panel, i) => <PanelButton key={panel.label} panel={panel} primary={i === 0 && "lab" in panel} />)}</div> : null;
 
 /* ───────────── slides ───────────── */
 
@@ -200,6 +302,7 @@ function Content({ spec }: { spec: ContentSlide }) {
       ) : (
         <div className="stack"><Blocks list={spec.left} step={step} /></div>
       )}
+      <Panels list={spec.panels} />
     </Frame>
   );
 }
@@ -239,6 +342,7 @@ function Demo({ spec }: { spec: Spec["demo"] }) {
           <Blocks list={spec.result} step={step} />
         </div>
       </div>
+      <Panels list={spec.panels} />
     </Frame>
   );
 }
@@ -251,7 +355,7 @@ function Practice({ spec }: { spec: Spec["practice"] }) {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法 · 在 AI 助手里（CareerOS 里也能做）</span>
+            <span className="task-label">{spec.where ?? "做法 · 在 AI 助手里（CareerOS 里也能做）"}</span>
             <p>{spec.task}</p>
           </div>
           <TaskChecklist practiceId="task" checks={spec.checks} />
@@ -265,6 +369,7 @@ function Practice({ spec }: { spec: Spec["practice"] }) {
               {spec.side && <Blocks list={spec.side} step={Number.POSITIVE_INFINITY} />}
             </>
           )}
+          <Panels list={spec.panels} />
         </div>
       </div>
     </Frame>

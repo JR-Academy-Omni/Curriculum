@@ -284,19 +284,89 @@ const spec: Spec = {
     "checks": [
       {
         "id": "rows",
-        "text": "六张表各写了“一行是什么”，订单和订单明细说法不一样"
+        "text": "六张表各写了“一行是什么”，订单和订单明细说法不一样",
+        "how": "看你写的六句话：orders 写“一张订单”，order_items 写“订单里的一个商品”，才算过"
       },
       {
         "id": "keys",
-        "text": "每张表写了认出一行的列，order_items 是两列一起"
+        "text": "每张表写了认出一行的列，order_items 是两列一起",
+        "how": "看 order_items.csv 里 O2001 的 3 行：order_items 和 dashboard_sales 写 order_id + product_id，另外四张各写一列，才算过"
       },
       {
         "id": "lines",
-        "text": "每条连线两端的列名，在两张表里都真的存在"
+        "text": "每条连线两端的列名，在两张表里都真的存在",
+        "how": "对照 AI 列出的列名（点右边的参考）：每条线两端的列在两张表里都找得到，才算过"
       },
       {
         "id": "extra",
-        "text": "finance_monthly 和 dashboard_sales 写明了从哪来"
+        "text": "finance_monthly 和 dashboard_sales 写明了从哪来",
+        "how": "看参考里“另外两张表从哪来”：一个写“财务月报”，一个写“订单和明细拍平后的导出”，才算过"
+      }
+    ],
+    "panels": [
+      {
+        "label": "看参考：AI 列出的列名",
+        "title": "参考：AI 列出的列名和一条连线",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "AI 应该列出这些",
+            "lines": [
+              "请 AI 只列每个文件第一行写着的列，拿到的应该和下面一模一样。多出来的列（比如“退款原因”）不要画上图。"
+            ]
+          },
+          {
+            "kind": "table",
+            "size": "s",
+            "mono": true,
+            "head": [
+              "文件",
+              "第一行的列名"
+            ],
+            "rows": [
+              [
+                "customers.csv",
+                "customer_id, signup_date, state, channel"
+              ],
+              [
+                "products.csv",
+                "product_id, name, category, unit_price, unit_cost"
+              ],
+              [
+                "orders.csv",
+                "order_id, customer_id, order_date, status, discount_code"
+              ],
+              [
+                "order_items.csv",
+                "order_id, product_id, quantity, unit_price"
+              ],
+              [
+                "finance_monthly.csv",
+                "month, net_revenue"
+              ],
+              [
+                "dashboard_sales.csv",
+                "order_id, order_date, status, product_id, quantity, unit_price"
+              ]
+            ]
+          },
+          {
+            "kind": "text",
+            "title": "一条连线怎么核对：customers.customer_id → orders.customer_id",
+            "lines": [
+              "customers.csv 的第一行有 customer_id，orders.csv 的第一行也有 customer_id，两头都在，这条线成立。",
+              "另外两条线（订单连明细、明细连商品）照这样各核对一次。"
+            ]
+          },
+          {
+            "kind": "text",
+            "title": "另外两张表从哪来",
+            "lines": [
+              "finance_monthly.csv：财务单独记的月报，一行是一个月，只有 month 和 net_revenue（净销售额，只算 completed 订单）。",
+              "dashboard_sales.csv：周会看板读的导出表，把订单和订单明细拍平成一张表，一行是一张订单里的一个商品。"
+            ]
+          }
+        ]
       }
     ],
     "copies": [

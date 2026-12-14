@@ -1,3 +1,7 @@
+## 2026-12-14 · 30 天入门数据分析：Day 1–3 课堂补齐看参考、练习台用法和写作模板
+
+- Day 1 练习页每条检查写清看哪份资料、怎样算过，新增“看参考：AI 列出的列名”面板（六个 CSV 的真实文件名和列名、customers.customer_id → orders.customer_id 关联例子、另外两张表从哪来）；Day 2 用 7 张真实 SQL 练习台截图逐步演示（打开 → 跑 first_look.sql → 打开 q1.sql 模板 → 填空 → 运行 → 复制结果 → q2、q3 照样做），练习页给出“打开 SQL 练习台 / 直接打开 q2.sql / q3.sql”入口并写明哪一步用练习台、哪一步发给 AI；Day 3 新增三块写作模板、一段用 q2 真实数字写成的坑和 Day 2 参考结果（q1/q2/q3 全表）。讲稿和录音未改，不需要重新配音。未部署（`lessons/thirtydays-ai-data-analysis-d01/d02/d03-classroom`）
+
 ## 2026-12-14 · AI Engineer W12 System Design & Model Routing
 
 - AI Engineer W12 System Design & Model Routing 课件已部署并线上回读（36页，课件与 PRD / 讲师流程 / 讲义 / 来源表可打开，页面与响应头均为 noindex, nofollow，控制台无报错），目录卡片改为「已部署」；讲师逐字稿未部署（`lessons/ai-engineer-cohort-07-w12-system-design-routing` / `lessons.html`）
