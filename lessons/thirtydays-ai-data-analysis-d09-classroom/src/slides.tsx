@@ -195,7 +195,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "照起始文件写好两块、补全最后的 SELECT，每块写一行用途；在 SQL 练习台里把两个版本都跑一遍，结果连同 ① 发给 AI 并排比。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "照起始文件写好两块：在 SQL 练习台的“课程模板”里点 cte_category.sql，两块就放进你的文件了；补全最后的 SELECT，每块写一行用途；把两个版本都跑一遍，结果连同 ① 发给 AI 并排比。",
+    "panels": [{"label": "打开起始文件 cte_category.sql", "title": "SQL 练习台 · cte_category.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=cte_category"}],
     "checks": [
       {
         "id": "same",

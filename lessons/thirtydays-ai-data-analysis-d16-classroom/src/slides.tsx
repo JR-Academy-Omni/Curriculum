@@ -171,7 +171,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行，再挑出因果词",
-    "ask": "我在做 Day 16「品类毛利对比」。我补好了空，存成 13_margin_by_category.sql，在 SQL 练习台里运行了，结果贴在下面。再读我写的三行解读，指出哪一句用了“导致”“因为”这类词。不要替我改。\n（把结果和三行解读贴在这里）",
+    "ask": "我在做 Day 16「品类毛利对比」。我补好了空，在 SQL 练习台里运行了 13_margin_by_category.sql，结果贴在下面。再读我写的三行解读，指出哪一句用了“导致”“因为”这类词。不要替我改。\n（把结果和三行解读贴在这里）",
     "marks": [
       "指出哪一句用了“导致”“因为”这类词"
     ],
@@ -229,7 +229,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "在注释写口径，补好空存成 13_margin_by_category.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI；挑一个品类核对，再写三行解读。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "在 SQL 练习台的“课程模板”里点 13_margin_by_category.sql（今天的起始文件），在注释写口径，补好空，点“运行”（自动保存），结果连同 ① 发给 AI；挑一个品类核对，再写三行解读。",
+    "panels": [{"label": "打开起始文件 13_margin_by_category.sql", "title": "SQL 练习台 · 13_margin_by_category.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=13_margin_by_category"}],
     "checks": [
       {
         "id": "status",
@@ -251,7 +253,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 连同三行解读发给 AI",
-        "我在做 Day 16「品类毛利对比」。我补好了空，存成 13_margin_by_category.sql，在 SQL 练习台里运行了，结果贴在下面。再读我写的三行解读，指出哪一句用了“导致”“因为”这类词。不要替我改。\n（把结果和三行解读贴在这里）"
+        "我在做 Day 16「品类毛利对比」。我补好了空，在 SQL 练习台里运行了 13_margin_by_category.sql，结果贴在下面。再读我写的三行解读，指出哪一句用了“导致”“因为”这类词。不要替我改。\n（把结果和三行解读贴在这里）"
       ]
     ],
     "answerLabel": "结果和三行解读",

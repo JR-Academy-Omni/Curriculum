@@ -165,7 +165,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行查询，再加一加订单数",
-    "ask": "我在做 Day 12「每月的三个关键数字」。我补好了空，存成 11_monthly_kpi.sql，在 SQL 练习台里运行了，结果贴在下面。请再把 orders 这一列加一加。不要替我改查询。\n（把结果贴在这里）",
+    "ask": "我在做 Day 12「每月的三个关键数字」。我补好了空，在 SQL 练习台里运行了 11_monthly_kpi.sql，结果贴在下面。请再把 orders 这一列加一加。不要替我改查询。\n（把结果贴在这里）",
     "marks": [
       "再把 orders 这一列加一加"
     ],
@@ -233,7 +233,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "补好两个空存成 11_monthly_kpi.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI；任选三个月，用订单表核对订单数。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "在 SQL 练习台的“课程模板”里点 11_monthly_kpi.sql（今天的起始文件），补好两个空，点“运行”（自动保存），结果连同 ① 发给 AI；任选三个月，用订单表核对订单数。",
+    "panels": [{"label": "打开起始文件 11_monthly_kpi.sql", "title": "SQL 练习台 · 11_monthly_kpi.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=11_monthly_kpi"}],
     "checks": [
       {
         "id": "twelve",
@@ -255,7 +257,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 12「每月的三个关键数字」。我补好了空，存成 11_monthly_kpi.sql，在 SQL 练习台里运行了，结果贴在下面。请再把 orders 这一列加一加。不要替我改查询。\n（把结果贴在这里）"
+        "我在做 Day 12「每月的三个关键数字」。我补好了空，在 SQL 练习台里运行了 11_monthly_kpi.sql，结果贴在下面。请再把 orders 这一列加一加。不要替我改查询。\n（把结果贴在这里）"
       ]
     ],
     "answerLabel": "12 个月的结果",

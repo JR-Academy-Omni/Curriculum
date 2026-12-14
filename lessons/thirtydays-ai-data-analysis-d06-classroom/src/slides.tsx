@@ -170,7 +170,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行你的查询，再请 AI 核对",
-    "ask": "我在做 Day 6「第一条筛选查询」。我补好了 WHERE 的两个条件，存成 where_bedding.sql，在 SQL 练习台里运行了，结果原样贴在下面。报错只指出哪一行，不要替我改。\n（把结果贴在这里）",
+    "ask": "我在做 Day 6「第一条筛选查询」。我补好了 WHERE 的两个条件，在 SQL 练习台里运行了 where_bedding.sql，结果原样贴在下面。报错只指出哪一行，不要替我改。\n（把结果贴在这里）",
     "marks": [
       "结果原样贴在下面",
       "报错只指出哪一行，不要替我改"
@@ -204,7 +204,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "补好两个条件，存成 where_bedding.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI；再去掉状态条件跑一次，看差多少，然后改回来。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "在 SQL 练习台的“课程模板”里点 where_bedding.sql（今天的起始文件），补好两个条件，点“运行”（自动保存），结果连同 ① 发给 AI；再去掉状态条件跑一次，看差多少，然后改回来。",
+    "panels": [{"label": "打开起始文件 where_bedding.sql", "title": "SQL 练习台 · where_bedding.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=where_bedding"}],
     "checks": [
       {
         "id": "status",
@@ -226,7 +228,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 6「第一条筛选查询」。我补好了 WHERE 的两个条件，存成 where_bedding.sql，在 SQL 练习台里运行了，结果原样贴在下面。报错只指出哪一行，不要替我改。\n（把结果贴在这里）"
+        "我在做 Day 6「第一条筛选查询」。我补好了 WHERE 的两个条件，在 SQL 练习台里运行了 where_bedding.sql，结果原样贴在下面。报错只指出哪一行，不要替我改。\n（把结果贴在这里）"
       ]
     ],
     "answerLabel": "写好的查询和结果",

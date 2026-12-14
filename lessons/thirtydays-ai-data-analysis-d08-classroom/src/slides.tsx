@@ -170,7 +170,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行查询，再核对合计",
-    "ask": "我在做 Day 8「连接两张表」。我补好了 JOIN 的条件，存成 join_channel.sql，在 SQL 练习台里运行了，又运行了这一句做核对：SELECT COUNT(*) FROM orders WHERE status = 'completed'。两个结果都原样贴在下面，请帮我对一对，不要替我改。\n（把两个结果贴在这里）",
+    "ask": "我在做 Day 8「连接两张表」。我补好了 JOIN 的条件，在 SQL 练习台里运行了 join_channel.sql，又运行了这一句做核对：SELECT COUNT(*) FROM orders WHERE status = 'completed'。两个结果都原样贴在下面，请帮我对一对，不要替我改。\n（把两个结果贴在这里）",
     "marks": [
       "SELECT COUNT(*) FROM orders WHERE status = 'completed'"
     ],
@@ -226,7 +226,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "补好连接条件存成 join_channel.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI 核对；再多连一张 order_items 试一次，看合计怎么变，然后改回来。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "在 SQL 练习台的“课程模板”里点 join_channel.sql（今天的起始文件），补好连接条件，点“运行”（自动保存），结果连同 ① 发给 AI 核对；再多连一张 order_items 试一次，看合计怎么变，然后改回来。",
+    "panels": [{"label": "打开起始文件 join_channel.sql", "title": "SQL 练习台 · join_channel.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=join_channel"}],
     "checks": [
       {
         "id": "four",
@@ -248,7 +250,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 8「连接两张表」。我补好了 JOIN 的条件，存成 join_channel.sql，在 SQL 练习台里运行了，又运行了这一句做核对：SELECT COUNT(*) FROM orders WHERE status = 'completed'。两个结果都原样贴在下面，请帮我对一对，不要替我改。\n（把两个结果贴在这里）"
+        "我在做 Day 8「连接两张表」。我补好了 JOIN 的条件，在 SQL 练习台里运行了 join_channel.sql，又运行了这一句做核对：SELECT COUNT(*) FROM orders WHERE status = 'completed'。两个结果都原样贴在下面，请帮我对一对，不要替我改。\n（把两个结果贴在这里）"
       ]
     ],
     "answerLabel": "各渠道的结果",

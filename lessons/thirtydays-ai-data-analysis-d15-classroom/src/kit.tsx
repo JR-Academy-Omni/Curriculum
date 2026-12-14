@@ -105,7 +105,7 @@ export function useTypewriter(text: string, active: boolean, instant: boolean) {
  * A `task` exercise: the learner works in their own AI tool, then ticks each check. Every check
  * ticked reports `correct`; "没做到" on one reports `wrong:<id>` so the teacher plays that fix.
  */
-export function TaskChecklist({ practiceId, checks }: { practiceId: string; checks: readonly { id: string; text: string }[] }) {
+export function TaskChecklist({ practiceId, checks }: { practiceId: string; checks: readonly { id: string; text: string; how?: string }[] }) {
   const { outcome, revealed, submit } = usePractice(practiceId);
   const [ticked, setTicked] = useState<string[]>([]);
   const [missed, setMissed] = useState<string | null>(null);
@@ -136,7 +136,7 @@ export function TaskChecklist({ practiceId, checks }: { practiceId: string; chec
               <button type="button" className="tick" aria-pressed={isTicked} disabled={done} onClick={() => tick(item.id)}>
                 {isTicked ? "✓" : ""}
               </button>
-              <span>{item.text}</span>
+              <span>{item.text}{item.how && <small className="check-how">{item.how}</small>}</span>
               {!isTicked && <button type="button" className="not-yet" onClick={() => notYet(item.id)}>没做到</button>}
             </li>
           );

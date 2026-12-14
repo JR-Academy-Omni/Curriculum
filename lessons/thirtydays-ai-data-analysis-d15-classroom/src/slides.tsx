@@ -153,7 +153,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "两个口径，各跑一次",
-    "ask": "我在做 Day 15「客单价与复购率口径页」。我补好了空，存成 12_repeat_rate.sql，在 SQL 练习台里运行了；又把 WHERE 改成 status IN ('completed', 'refunded') 运行一次，两次结果并排贴在下面。不要替我写口径页。\n（把两次结果贴在这里）",
+    "ask": "我在做 Day 15「客单价与复购率口径页」。我补好了空，在 SQL 练习台里运行了 12_repeat_rate.sql；又把 WHERE 改成 status IN ('completed', 'refunded') 运行一次，两次结果并排贴在下面。不要替我写口径页。\n（把两次结果贴在这里）",
     "marks": [
       "把 WHERE 改成 status IN ('completed', 'refunded') 运行一次"
     ],
@@ -243,7 +243,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "先写定义；补好空存成 12_repeat_rate.sql，在 SQL 练习台里用两个口径各跑一次，结果连同 ① 发给 AI；写口径页：定义、两组数字、你的选择和理由。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "先写定义；在 SQL 练习台的“课程模板”里点 12_repeat_rate.sql（今天的起始文件），补好空，用两个口径各跑一次（自动保存），结果连同 ① 发给 AI；写口径页：定义、两组数字、你的选择和理由。",
+    "panels": [{"label": "打开起始文件 12_repeat_rate.sql", "title": "SQL 练习台 · 12_repeat_rate.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=12_repeat_rate"}],
     "checks": [
       {
         "id": "per-customer",
@@ -265,7 +267,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 15「客单价与复购率口径页」。我补好了空，存成 12_repeat_rate.sql，在 SQL 练习台里运行了；又把 WHERE 改成 status IN ('completed', 'refunded') 运行一次，两次结果并排贴在下面。不要替我写口径页。\n（把两次结果贴在这里）"
+        "我在做 Day 15「客单价与复购率口径页」。我补好了空，在 SQL 练习台里运行了 12_repeat_rate.sql；又把 WHERE 改成 status IN ('completed', 'refunded') 运行一次，两次结果并排贴在下面。不要替我写口径页。\n（把两次结果贴在这里）"
       ]
     ],
     "answerLabel": "两个口径的结果",

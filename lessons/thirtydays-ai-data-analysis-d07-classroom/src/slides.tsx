@@ -160,7 +160,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行查询，再把占比加一加",
-    "ask": "我在做 Day 7「分组统计」。我补好了 GROUP BY、ORDER BY 和占比的分母，存成 group_category.sql，在 SQL 练习台里运行了，结果贴在下面。请再帮我把五个占比加一加。不要替我改查询。\n（把结果贴在这里）",
+    "ask": "我在做 Day 7「分组统计」。我补好了 GROUP BY、ORDER BY 和占比的分母，在 SQL 练习台里运行了 group_category.sql，结果贴在下面。请再帮我把五个占比加一加。不要替我改查询。\n（把结果贴在这里）",
     "marks": [
       "再帮我把五个占比加一加",
       "不要替我改查询"
@@ -220,7 +220,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "补好三个空存成 group_category.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI；再故意用错分母跑一次，看每组是不是 100，然后改回来。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "在 SQL 练习台的“课程模板”里点 group_category.sql（今天的起始文件），补好三个空，点“运行”（自动保存），结果连同 ① 发给 AI；再故意用错分母跑一次，看每组是不是 100，然后改回来。",
+    "panels": [{"label": "打开起始文件 group_category.sql", "title": "SQL 练习台 · group_category.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=group_category"}],
     "checks": [
       {
         "id": "sum",
@@ -242,7 +244,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 7「分组统计」。我补好了 GROUP BY、ORDER BY 和占比的分母，存成 group_category.sql，在 SQL 练习台里运行了，结果贴在下面。请再帮我把五个占比加一加。不要替我改查询。\n（把结果贴在这里）"
+        "我在做 Day 7「分组统计」。我补好了 GROUP BY、ORDER BY 和占比的分母，在 SQL 练习台里运行了 group_category.sql，结果贴在下面。请再帮我把五个占比加一加。不要替我改查询。\n（把结果贴在这里）"
       ]
     ],
     "answerLabel": "五个品类的结果",

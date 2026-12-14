@@ -188,7 +188,7 @@ const spec: Spec = {
   },
   "demo": {
     "title": "运行，再加一加订单数",
-    "ask": "我在做 Day 17「月度退款率」。我补好了空，存成 refund_rate_monthly.sql，在 SQL 练习台里运行了，结果贴在下面。请再把 orders 这一列加一加。不要替我写观察。\n（把结果贴在这里）",
+    "ask": "我在做 Day 17「月度退款率」。我补好了空，在 SQL 练习台里运行了 refund_rate_monthly.sql，结果贴在下面。请再把 orders 这一列加一加。不要替我写观察。\n（把结果贴在这里）",
     "marks": [
       "再把 orders 这一列加一加"
     ],
@@ -256,7 +256,9 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "在注释写口径，补好空存成 refund_rate_monthly.sql，在 SQL 练习台里运行，结果连同 ① 发给 AI；核对合计，试一次错的分母，再写一句观察。",
+    "where": "做法 · 在 SQL 练习台里写和运行，结果发给 AI 助手",
+    "task": "在 SQL 练习台的“课程模板”里点 refund_rate_monthly.sql（今天的起始文件），在注释写口径，补好空，点“运行”（自动保存），结果连同 ① 发给 AI；核对合计，试一次错的分母，再写一句观察。",
+    "panels": [{"label": "打开起始文件 refund_rate_monthly.sql", "title": "SQL 练习台 · refund_rate_monthly.sql", "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1&open=refund_rate_monthly"}],
     "checks": [
       {
         "id": "cancelled",
@@ -278,7 +280,7 @@ const spec: Spec = {
     "copies": [
       [
         "① 发给 AI",
-        "我在做 Day 17「月度退款率」。我补好了空，存成 refund_rate_monthly.sql，在 SQL 练习台里运行了，结果贴在下面。请再把 orders 这一列加一加。不要替我写观察。\n（把结果贴在这里）"
+        "我在做 Day 17「月度退款率」。我补好了空，在 SQL 练习台里运行了 refund_rate_monthly.sql，结果贴在下面。请再把 orders 这一列加一加。不要替我写观察。\n（把结果贴在这里）"
       ]
     ],
     "answerLabel": "结果和一句话观察",
