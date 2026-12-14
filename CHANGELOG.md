@@ -1,3 +1,7 @@
+## 2026-12-14 · AI Engineer W12 System Design & Model Routing
+
+- 新增 AI Engineer W12 Production AI System Design & Model Routing 36页理论课课件（90分钟，Zoom 线上，页面不放讲师指令、不用备注，讲法与完整答案放讲师本地 PDF 逐字稿）：全课是一轮项目深挖面试，学员拿 CareKind 当自己的项目，轮流当面试官和候选人，提示逐段减少；七样证据清单贯穿全课，接 W13 release evidence pack；讲清 CareKind 流水线与三级审核，production architecture 总图，Model Router 的位置与不能绕过的六件事、task taxonomy、capability matrix 先硬过滤再排序、四种路由方式与 cache 失效，五种失败、fallback 规则与 human escalation、router 评测与 routing decision evidence，Prompt / RAG / Tools / Memory / Routing / Fine-Tuning 选择边界，最后按真实条件完整模拟；事故单 #15–#16 与所有数字为虚构教学示例；附 PRD / RUNSHEET / WORKSHEET / SOURCE_MAP / QA，登记课件并补构建与复制步骤（`curriculum/lessons/ai-engineer-cohort-07-w12-system-design-routing` / `lessons.html` / `deploy.yml`）
+
 ## 2026-12-14 · 30 天零基础编程、30 天 SEO：Day 15–30 配音完成
 
 - 新增零基础编程和 SEO Day 15–30 共 32 节的课堂录音（小飞老师、小花老师、小林三人对话，Seed Audio 1.5，Owner 2026-12-13 批准、上限 300 分钟，实用 224.1 分钟）；课件清单带上说话人和每句开始时间，32 节构建和清单校验全部通过。两门课 Day 1–30 录音已齐。未部署。(`lessons/thirtydays-coding-from-zero-d15–d30-classroom`, `lessons/thirtydays-seo-with-ai-d15–d30-classroom`)
