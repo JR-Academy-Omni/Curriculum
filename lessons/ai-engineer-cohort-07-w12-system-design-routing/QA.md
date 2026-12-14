@@ -2,7 +2,7 @@
 
 ## 状态
 
-待部署（2026-12-14 合入 main 发布）
+已部署（2026-12-14）
 
 ## 检查记录（2026-12-13）
 
@@ -13,7 +13,7 @@
 - 讲师指令和备注不在页面上（App.tsx 不传 notes）。引擎工具栏仍显示“讲师备注”按钮，打开后为“本页暂无讲师备注”；引擎文件只读，未改。
 - 逐字稿 PDF：`jr/w12-system-design-reference/W12-逐字稿.pdf`，13 页 A4，由同目录 `.md` 经 Chrome headless 打印生成；本机没有 PDF 渲染工具，PDF 页面没有逐页目视。
 - 未执行：三档视口 `qa:deck` 全量截图、外网阻断与字体、reduced-motion、全部 36 页逐页目视。
-- 线上回读：未部署。
+- 线上回读（2026-12-14）：课件 200，PRD / RUNSHEET / WORKSHEET / SOURCE_MAP 200，X-Robots-Tag 与页面均为 noindex, nofollow，第 13 页渲染正常，控制台无报错。
 
 ## 运行时偏离模板
 
