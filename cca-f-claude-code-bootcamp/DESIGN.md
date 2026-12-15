@@ -16,7 +16,7 @@ themeColor `#D97757`（Claude 品牌珊瑚色，浅调传达"陪练/上手"，�
 
 1. **真实环境实战，不是看录播**：11 个 Quest 全部在**学员自己的终端/项目**里做，AI 主动带练 + 验证——装 Claude Code、跑第一个任务、写 CLAUDE.md、配 hooks、做 slash command、亲手搭 MCP server、用 subagents 多智能体、设计上下文方案。
 2. **实战直接对齐考纲**：每个 Quest 都标了对应 domain（如"配 hooks"= Domain 3 考点）。练的就是考的，考的就是能用的。
-3. **打通官方报名准入**：CCAR-F 个人无法自行注册 Anthropic Partner Academy，匠人已注册加入 CPN（Claude Partner Network），通过合规通道为你开通账号、打通报名准入，并全程陪你走完注册 → 约考 → 考场。考试费按官方标准，在 Partner Academy 结账时由学员本人直接支付，不含在包价里。
+3. **打通官方报名准入**：CCAR-F 个人无法自行注册 Anthropic Partner Academy，匠人已注册加入 CPN（Claude Partner Network），通过合规通道为你开通账号、打通报名准入，并全程陪你走完注册 → 约考 → 考场。考试费按官方标准，在 Pearson 结账时由学员本人直接支付，不含在包价里。
 4. **直播小班带节奏 + 答疑社群**：8 场直播覆盖 5 domain 核心 + 考前串讲；4-6 周冲刺，有人盯进度。
 
 ---
@@ -49,13 +49,13 @@ themeColor `#D97757`（Claude 品牌珊瑚色，浅调传达"陪练/上手"，�
 
 ## 📌 定价（待定）
 
-价格**待定**。`outline.json` 里现填的 `tuition: 1699 / promoTuition: 1299` 是占位建议价，**未定稿**。定价锚点：直通包 US$399 / 首期 US$299（均不含官方考试费——考试费由学员本人在 Partner Academy 结账时直接支付），本课在其之上加 8 场直播 + 40h 真实环境实战 + 答疑。定稿后回填 `program.tuition`，并与直通包一致用 **USD** 币种。
+价格**待定**。`outline.json` 里现填的 `tuition: 1699 / promoTuition: 1299` 是占位建议价，**未定稿**。定价锚点：直通包 US$399 / 首期 US$299（均不含官方考试费——考试费由学员本人在 Pearson 结账时直接支付），本课在其之上加 8 场直播 + 40h 真实环境实战 + 答疑。定稿后回填 `program.tuition`，并与直通包一致用 **USD** 币种。
 
 ---
 
 ## 数据准确性红线
 
 - 报名链路铁律、考试政策、Partner 身份口径、保过禁令、官方样题版权 → 全部见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)，**不要在这里另写一份**。
-- 60 题 / 120 分钟 / 720 分（100–1000 量表分）/ 6 个场景抽 4 个 / 五域权重 —— 全部是官方 Exam Guide v1.0 确认的事实，**不再标"社区口径"**。权重最高的是 Agentic Architecture（27%），不是 Claude Code（20%）。
+- 60 题 / 120 分钟 / 720 分（100–1000 量表分）/ 6 个场景抽 4 个 / 五域权重 —— 全部是官方 Exam Guide v1.2 确认的事实，**不再标"社区口径"**。权重最高的是 Agentic Architecture（27%），不是 Claude Code（20%）。
 - **绝不**承诺"保过"（红线 3）。
-- **🚨 Partner 身份口径**：同 cca-f-cert-pack/DESIGN.md——匠人当前为 CPN **Registered 级**，对外**禁止**自称"官方 Claude Partner"/ 用 Partner badge；只说"已注册加入 Claude Partner Network / CPN 合规通道开通报名资格"。升 Select 后话术方可升级。
+- **🚨 Partner 身份口径**：同 `cca-f-cert-pack/DESIGN.md`——对外只用徽章原话 **Claude Certified Services Partner**，不自造“Anthropic 官方战略合作伙伴”这类说法；也可以说“已注册加入 Claude Partner Network / CPN 合规通道开通报名资格”。

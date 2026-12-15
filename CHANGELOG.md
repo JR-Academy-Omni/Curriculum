@@ -5,6 +5,14 @@
 - SEO Day 1：加两个用途例子和 Search Console 真实界面（添加网站、网址前缀）；选验证方式和验证成功两步先用文字，缺截图。
 - 七节都未经零基础试学。
 
+## 2026-12-15 · 五门 Claude 证书：课程包、课堂讲稿和目录按现行考纲统一
+
+- CCAR-F 直通包改到 Exam Guide v1.2：L01、L02、L05–L12、L16 课文和考纲事实表更新，补上会话接续、结构化报错、内置工具选择、plan mode、CI/CD、升级与人工复审，以及 v1.2 新增的轮数与花费上限、system prompt 参数、`REVIEW.md`、滑动窗口和工具定义占用；L10 写明 prompt caching 实现细节不考。（`cca-f-cert-pack`）
+- 四个直通包和实战冲刺班的报名实战改成新流程：Partner Academy 注册 → Pearson 选时间并付款；改期线上 1 小时、考场 48 小时；“四门”改为五门证书；伙伴身份统一为徽章原话。（`*-cert-pack`、`cca-f-claude-code-bootcamp`、`CLAUDE_CERT_FAMILY.md`）
+- CCAO-F、CCDV-F、CCAR-P 对应课时补入 Skills 与 effort、记忆与数据保护、流式事件与 Files API、权限模式、幂等与备用路由、模型迁移、租户隔离等考点。
+- CCDV-F 10 节配音课堂的 53 段讲稿和画面改到 v1.1，旧配音标为待更新，未部署。（`lessons/ccdv-f-*`）
+- 课件首页和 Lesson 目录里的旧题数、旧权重一并更新。（`.github/workflows/deploy.yml` 的首页卡片、`lessons.html`）
+
 ## 2026-12-15 · 30 天用 Claude 做好你的工作：Day 1–3 AI 课堂样课
 
 - 新增 Day 1 结构化 Prompt 五要素、Day 2 白板照片变会议纪要、Day 3 反向提问三节课堂课件，各 8 页，三人对话讲稿、课堂提问、动手练习和 5 道小测；电脑和手机排版已看过截图。未配音、未部署。（`lessons/thirtydays-claude-for-work-d01–d03-classroom`、`lessons.html`）

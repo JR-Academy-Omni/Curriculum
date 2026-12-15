@@ -5,7 +5,7 @@
 > 🤖 本文件由 `lineage/build_lineage.py` 从同目录 `outline.json` 自动生成 —— **勿手改**。要改大纲改 `outline.json`，再重跑 `python3 lineage/build_lineage.py`。
 > （`outline.json` 是生产管线吃的机器权威；这份 `.md` 是给人读、给谱系当真相文档的统一格式。）
 
-在<strong>考试直通包</strong>的基础上加一整套 <strong>Claude Code 实战培训</strong>：从装机、CLAUDE.md 项目规则、hooks / slash commands / subagents，到 MCP 工具接入、多智能体架构、上下文管理，全部在<strong>真实终端里手把手带你跑通</strong>，再对齐 CCAR-F 5 大考纲 domain 冲刺过考。为你开通 Anthropic Partner Academy 账号（个人无法自行注册），打通报名准入并全程陪你走完注册 → 约考 → 考场；考试费按官方标准在 Partner Academy 结账时由你直接支付，不含在包价里。直播小班 + 自学混合，4-6 周冲刺。
+在<strong>考试直通包</strong>的基础上加一整套 <strong>Claude Code 实战培训</strong>：从装机、CLAUDE.md 项目规则、hooks / slash commands / subagents，到 MCP 工具接入、多智能体架构、上下文管理，全部在<strong>真实终端里手把手带你跑通</strong>，再对齐 CCAR-F 5 大考纲 domain 冲刺过考。为你开通 Anthropic Partner Academy 账号（个人无法自行注册），打通报名准入并全程陪你走完注册 → 约考 → 考场；考试费按官方标准在 Pearson 结账时由你直接支付，不含在包价里。直播小班 + 自学混合，4-6 周冲刺。
 
 **级别** 中级进阶 · **类型** training · **时长** 4-6 周冲刺 · 40 节课（9 直播 + 录播 + 自学 + 真实环境实战）+ 开通官方报名准入（考试费另付） · **总课时** 40 · **步骤** 64 · **直播** 8 · **互动 Lab** 0 · **预计学时** 40
 
