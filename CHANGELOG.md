@@ -1,3 +1,7 @@
+## 2026-12-15 · 匠说 Vol.12 线上圆桌
+
+新增 [FDE 做什么？怎么转型？](lessons/jiangshuo-vol12-fde/PRD.md) 15 页观众版，含三位嘉宾、八道议题、观众问答、第 13 期报名预告及独立致谢页。待部署。
+
 ## 2026-12-15 · CCDV-F、CCAR-P 考试直通包换成 v1.1 考纲
 
 - 按 Anthropic 2026-12-07 生效的 Exam Guide v1.1 改两门直通包：CCDV-F 53 → 70 题，八域权重 17/20/8/10/12/15/8/10，删掉已不在考纲里的子技能权重表、第三方框架专题和「Claude Code 只占 3.1%」话术，改成新旧考纲对照和诊断题型；CCAR-P 63 → 70 题，七域 18/13/21/17/16/7/8，删掉「不是加难版、F 里 0 次出现的 40%」话术（v1.1 明说以 Foundations 为已知前提，GDPR/HIPAA/FedRAMP、A/B 测试已不在考纲），实战课改为检索架构选型与审 ADR / 交接包。考纲事实表、DESIGN、PERSONAS、PROMOTION_PLAN、大纲、介绍页同步，课时数和课程代号不变。四门共用的 CLAUDE_CERT_FAMILY.md 改题量与改期规则（线上监考考前 1 小时、考场 48 小时），三门直通包大纲里的改期说法一并更正。未部署（`ccdv-f-cert-pack`、`ccar-p-cert-pack`、`ccao-f-cert-pack`、`CLAUDE_CERT_FAMILY.md`）
