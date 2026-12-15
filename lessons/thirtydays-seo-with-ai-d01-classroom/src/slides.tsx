@@ -3,6 +3,7 @@ import { CoverBackdrop, Orbit } from "./components/CoverScene";
 import { parallax, useActiveNode } from "./components/depth";
 import { ChoiceQuestion, CopyBox, Frame, TaskChecklist, inLang, show, usePractice } from "./kit";
 import { useStep } from "./lessonContext";
+import { PanelButton, RefText, Shots } from "./panels";
 
 /*
  * 30 天入门 SEO · Day 1 (series seo-with-ai, day seo-connect-gsc).
@@ -112,7 +113,55 @@ function WhatSlide() {
         </div>
       </div>
       <p className={`data-note ${show(step, 3)}`}>后面 29 天查收录、挑关键词、写月报，数据都从这里来。</p>
+      <div className="panel-row"><UsesPanel /></div>
     </Frame>
+  );
+}
+
+/** Two situations from the course's own site data (Day 2 pages.csv, Day 3 not-indexed-urls.csv). */
+function UsesPanel() {
+  return (
+    <PanelButton label="看两个例子：什么时候会用到它" title="两个例子：接上以后，先看哪里">
+      <RefText title="例 1 · 重要页面在 Google 上搜不到" lines={[
+        "街角单车工坊写了一页工具清单 tools-checklist.html，在 Google 上怎么也搜不到。",
+        "先别急着改内容，先查收录：Search Console 里这一页写着 Crawled - currently not indexed，意思是 Google 来看过，但没放进库里。没收录，别人当然搜不到。",
+        "所以先弄清楚为什么没收录，再谈排名。这是 Day 3 要做的事。"
+      ]} />
+      <RefText title="例 2 · 很多人看到，却很少有人点" lines={[
+        "另一页 guide-1.html，三个月里在搜索结果中出现了 9870 次，只有 95 个人点进来，点击率 1.0%。同一个网站的预约页是 11.3%。",
+        "页面已经收录，也有人看到，问题多半在“看到了不想点”。去看这些人搜的是什么词，再看标题有没有回答他们要找的东西。",
+        "不接 Search Console，这两个数你都看不到，只能猜。"
+      ]} />
+      <table className="orders">
+        <caption>街角单车工坊 · 2026-08-01 至 2026-10-31</caption>
+        <thead><tr><th>页面</th><th>点击</th><th>曝光</th><th>点击率</th></tr></thead>
+        <tbody>
+          <tr><td>guide-1.html</td><td>95</td><td>9870</td><td>1.0%</td></tr>
+          <tr><td>booking.html</td><td>120</td><td>1060</td><td>11.3%</td></tr>
+        </tbody>
+      </table>
+    </PanelButton>
+  );
+}
+
+/** The real Search Console screens (captured 2026-12-15, Chinese interface), then what to do on the last two. */
+function ScreensPanel({ primary }: { primary?: boolean }) {
+  return (
+    <PanelButton primary={primary} label="看真实界面：从添加网站到已验证" title="Search Console 里点哪里">
+      <Shots items={[
+        { src: "images/gsc-01-add.jpg", title: "添加网站", text: "打开 search.google.com/search-console，用你的 Google 账号登录，点 ①“添加网站”。以前加过网站的，点左上角的资源名称，再点“添加资源”。" },
+        { src: "images/gsc-02-prefix.jpg", title: "选网址前缀", text: "选右边的 ①“网址前缀”，把地址栏里的完整网址贴进 ②，点 ③“继续”。左边的“网域”只能用 DNS 验证，今天不选。" }
+      ]} />
+      <RefText title="第 3 步 · 选验证方式" lines={[
+        "点“继续”后会列出几种验证方法，找到“HTML 标记”（也叫 HTML 标签），点开，复制以 <meta name=\"google-site-verification\" 开头的那一行。",
+        "贴进首页 index.html 的 head 部分，放在 title 那一行下面，保存并发布。GitHub Pages 要等一两分钟才更新。",
+        "发布后先自查：打开你的首页，右键“查看网页源代码”，搜 google-site-verification，搜得到再往下走。"
+      ]} />
+      <RefText title="第 4 步 · 点验证" lines={[
+        "回到 Search Console 点“验证”。页面告诉你所有权已验证，就接上了，把日期记进验证记录。",
+        "没通过，先回去查首页源代码里有没有那一行，再点一次。别删掉那行标签，删了以后验证会失效。"
+      ]} />
+    </PanelButton>
   );
 }
 
@@ -211,6 +260,7 @@ function DemoSlide() {
           <p>去你买域名的地方，在后台加一条 Google 给的记录</p>
         </article>
       </div>
+      <div className="panel-row"><ScreensPanel /></div>
     </Frame>
   );
 }
@@ -242,6 +292,7 @@ function PracticeSlide() {
             <span className="task-label">做法</span>
             <p>照四步接上你的网站，复制 ① 填好记录，再把 ② 和记录一起发给 AI，最后对照下面四条。</p>
           </div>
+          <div className="panel-row tight"><ScreensPanel primary /></div>
           <TaskChecklist practiceId="gsc-record" checks={CHECKS} />
           {showFinished && <p className="verdict right">右边是填好的记录，对照四条看一遍</p>}
         </div>

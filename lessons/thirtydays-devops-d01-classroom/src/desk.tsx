@@ -4,6 +4,7 @@ import narration from "../narration/script.json";
 import type { PracticeOutcome } from "./classroomBridge";
 import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, inLang, show, usePractice, useTypewriter } from "./kit";
 import { useStep } from "./lessonContext";
+import { PanelButton, RefText, type ShotItem, Shots } from "./panels";
 
 // 30 天入门 DevOps: the Status Desk visuals every day uses, and the eight-slide lesson built from one
 // day's data (src/slides.tsx). The words come from the CareerOS lesson text; this file only lays them out.
@@ -18,15 +19,21 @@ export type Block =
   | { kind: "formula"; at?: number; small?: string; text: string; hi?: string }
   | { kind: "cards"; at?: number; cols?: number; items: { k: string; v: string; tone?: Tone; at?: number }[] }
   | { kind: "code"; at?: number; caption?: string; text: string }
-  | { kind: "note"; at?: number; tone?: "mint" | "warn" | "sun"; text: string };
+  | { kind: "note"; at?: number; tone?: "mint" | "warn" | "sun"; text: string }
+  /** Real screenshots of the console, clicked through step by step (used inside a panel). */
+  | { kind: "shots"; at?: number; items: ShotItem[] }
+  | { kind: "text"; at?: number; title?: string; lines: string[] };
+
+/** A button that opens the whole window; the first one on the practice slide is the main one. */
+export type Panel = { label: string; title: string; blocks: Block[] };
 
 export type Day = {
   welcome: { hero: string; lead: string; outcome: string; items: [string, string][] };
   idea: { title: string; left: Block[]; right?: Block[] };
   rows: { title: string; caption: string; items: { field: string; ev: string; result: string; at: number }[] };
   check: { q: [string, string]; options: { label: [string, string]; outcome: PracticeOutcome }[]; right: string; retry: string; side: Block[] };
-  demo: { title: string; ask: string; marks: string[]; reply: { text: string; at: number }[] };
-  practice: { task: string; checks: { id: string; text: string }[]; copyLabel: string; copy: string };
+  demo: { title: string; ask: string; marks: string[]; reply: { text: string; at: number }[]; panels?: Panel[] };
+  practice: { where?: string; task: string; checks: { id: string; text: string }[]; copyLabel: string; copy: string; side?: Block[]; panels?: Panel[] };
   verify: { title: string; mistakes: [string, string][]; note: string };
   wrap: { transfer: string };
 };
@@ -105,11 +112,24 @@ function Visual({ blocks, step }: { blocks: Block[]; step: number }) {
       case "cards": return <div key={i} className={cls}><Cards block={block} step={step} /></div>;
       case "formula": return <div key={i} className={`formula ${cls}`}>{block.small && <small>{block.small}</small>}{block.text}{block.hi && <span> {block.hi}</span>}</div>;
       case "code": return <div key={i} className={`stack ${cls}`}>{block.caption && <span className="result-label">{block.caption}</span>}<pre className="desk-code">{block.text}</pre></div>;
+      case "shots": return <div key={i} className={cls}><Shots items={block.items} /></div>;
+      case "text": return <div key={i} className={cls}><RefText title={block.title} lines={block.lines} /></div>;
       case "note": return <p key={i} className={`mini-note ${block.tone ?? "mint"} ${cls}`}>{block.text}</p>;
     }
   });
   return <div className="stack">{parts}</div>;
 }
+
+const Panels = ({ list, primary }: { list?: Panel[]; primary?: boolean }) =>
+  list?.length ? (
+    <div className="panel-row">
+      {list.map((panel, i) => (
+        <PanelButton key={panel.label} label={panel.label} title={panel.title} primary={primary && i === 0}>
+          <Visual blocks={panel.blocks} step={Number.POSITIVE_INFINITY} />
+        </PanelButton>
+      ))}
+    </div>
+  ) : null;
 
 /* ───────────── the eight slides ───────────── */
 
@@ -204,6 +224,7 @@ function DemoSlide({ day }: { day: Day }) {
           {day.demo.reply.map((line) => <p key={line.text} className={`ai-line ${show(step, line.at)}`}>{line.text}</p>)}
         </div>
       </div>
+      <Panels list={day.demo.panels} />
     </Frame>
   );
 }
@@ -216,7 +237,7 @@ function PracticeSlide({ day }: { day: Day }) {
       <div className="practice">
         <div className="stack">
           <div className="task">
-            <span className="task-label">做法 · 用今天的练习材料（CareerOS 里也能做）</span>
+            <span className="task-label">{day.practice.where ?? "做法 · 用今天的练习材料（CareerOS 里也能做）"}</span>
             <p>{day.practice.task}</p>
           </div>
           <TaskChecklist practiceId="worksheet" checks={day.practice.checks} />
@@ -228,8 +249,12 @@ function PracticeSlide({ day }: { day: Day }) {
               {day.rows.items.map((row) => <p key={row.field}><b>{row.field}</b>{row.result}</p>)}
             </div>
           ) : (
-            <CopyBox label={day.practice.copyLabel} text={day.practice.copy} />
+            <>
+              <CopyBox label={day.practice.copyLabel} text={day.practice.copy} />
+              {day.practice.side && <Visual blocks={day.practice.side} step={Number.POSITIVE_INFINITY} />}
+            </>
           )}
+          <Panels list={day.practice.panels} primary />
         </div>
       </div>
     </Frame>

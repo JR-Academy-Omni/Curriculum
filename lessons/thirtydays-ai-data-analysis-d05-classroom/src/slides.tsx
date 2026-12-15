@@ -170,14 +170,85 @@ const spec: Spec = {
     ]
   },
   "practice": {
-    "task": "写 8 个问题、留 5 个，每个写上“表.列”；发 ① 请 AI 挑刺，每条意见你来决定。",
+    "where": "做法 · 写在 day-5-worksheet-zh.md，对着 Day 1 的数据地图找列；今天不用写查询",
+    "task": "写 8 个问题，留 5 个。交一张 5 行的表：问题、能不能回答、用到的表和列；再写下 AI 每条意见你改不改。只交文字，不用附 CSV。",
+    "panels": [
+      {
+        "label": "看一条怎么从问题找到列",
+        "title": "从问题找到列：两条走一遍",
+        "blocks": [
+          {
+            "kind": "text",
+            "title": "能回答：每月有多少笔订单？",
+            "lines": [
+              "“每月”要日期：在 Day 1 的数据地图里找，orders 表有 order_date。",
+              "“多少笔订单”要能数的编号：orders 表有 order_id。",
+              "写成：每月有多少笔订单？｜能｜orders.order_date、orders.order_id"
+            ]
+          },
+          {
+            "kind": "text",
+            "title": "答不了：顾客为什么不再回来买？",
+            "lines": [
+              "“为什么”要原因：十张表翻一遍，只有买了什么、什么时候买，没有一列记录顾客的想法。",
+              "写成：顾客为什么不再回来买？｜现有数据不够｜缺顾客反馈、问卷或客服记录"
+            ]
+          },
+          {
+            "kind": "text",
+            "title": "容易判错的：顾客为什么退款？",
+            "lines": [
+              "老师讲的那份小数据没有退款原因，所以答不了。练习用的完整数据多了 refunds 表，里面有 reason 这一列，这个问题就能回答了。",
+              "所以先翻数据地图，再下判断。"
+            ]
+          },
+          {
+            "kind": "table",
+            "size": "s",
+            "caption": "练习数据里最常用的列",
+            "head": [
+              "表",
+              "列"
+            ],
+            "rows": [
+              [
+                "orders",
+                "order_id、customer_id、order_date、status、discount_code"
+              ],
+              [
+                "order_items",
+                "order_id、product_id、quantity、unit_price"
+              ],
+              [
+                "products",
+                "product_id、category、unit_price、unit_cost"
+              ],
+              [
+                "customers",
+                "customer_id、signup_date、state、channel"
+              ],
+              [
+                "refunds",
+                "order_id、refund_date、reason、refund_amount"
+              ]
+            ],
+            "mono": false
+          }
+        ]
+      },
+      {
+        "label": "打开 SQL 练习台查列名",
+        "title": "SQL 练习台",
+        "lab": "https://jracademy.ai/learn/llm-lab/sql-workbench?embedded=1"
+      }
+    ],
     "checks": [
       {
-        "id": "columns",
+        "id": "fields",
         "text": "5 个问题都写了具体的表和列"
       },
       {
-        "id": "not-enough",
+        "id": "gap",
         "text": "至少 1 个标“现有数据不够”，说明缺什么"
       },
       {
@@ -195,7 +266,35 @@ const spec: Spec = {
         "我在做 Day 5「列 5 个能回答的问题」。下面是我的 5 个问题和要用的表和列。请挑刺：哪个问题含糊，哪个其实不能用这份数据回答。只指出来，改不改我自己决定。\n（把你的问题贴在这里）"
       ]
     ],
-    "answerLabel": "做好的 5 个问题",
+    "side": [
+      {
+        "kind": "table",
+        "size": "s",
+        "caption": "照这两行写",
+        "head": [
+          "问题",
+          "能不能回答",
+          "用到的表和列"
+        ],
+        "rows": [
+          [
+            "每月有多少笔订单？",
+            "能",
+            "orders.order_date、orders.order_id"
+          ],
+          [
+            "顾客为什么不再回来买？",
+            "现有数据不够",
+            "缺顾客反馈或问卷"
+          ]
+        ],
+        "warn": [
+          1
+        ]
+      },
+      {"kind": "note", "tone": "sun", "text": "练习用的完整数据比老师那份多了 refunds 表，里面有退款原因 reason。判断能不能答，先翻数据地图。"}
+    ],
+    "answerLabel": "做好的 5 个问题（练习数据）",
     "answer": [
       {
         "kind": "table",
@@ -213,11 +312,6 @@ const spec: Spec = {
             "orders.order_date、orders.status、order_items.quantity、order_items.unit_price"
           ],
           [
-            "哪个品类卖得最多？",
-            "能",
-            "products.category、order_items.quantity、order_items.unit_price"
-          ],
-          [
             "哪个获客渠道的顾客更常回头买？",
             "能",
             "customers.channel、orders.customer_id、orders.status"
@@ -228,18 +322,19 @@ const spec: Spec = {
             "orders.discount_code、order_items.*、products.unit_cost"
           ],
           [
-            "顾客为什么退款？",
+            "退款集中在哪些商品、什么原因？",
+            "能",
+            "refunds.reason、order_items.product_id、products.category"
+          ],
+          [
+            "顾客为什么不再回来买？",
             "现有数据不够",
-            "没有退款原因；需要客服记录或退款表单"
+            "缺顾客反馈、问卷或客服记录"
           ]
         ],
         "warn": [
           4
         ]
-      },
-      {
-        "kind": "note",
-        "text": "AI 说折扣问题缺数据：不改。discount_code 在 orders 里有，加一句“没有活动成本和对照组”"
       }
     ]
   },
