@@ -278,9 +278,14 @@ def transcribe(path, model="small"):
     """(text, [(syllable, char, ms)]) with local whisper.cpp."""
     with tempfile.TemporaryDirectory() as tmp:
         wav = pathlib.Path(tmp) / "a.wav"
-        run("ffmpeg", "-v", "error", "-y", "-i", path, "-af", "apad=pad_dur=0.6", "-ac", 1, "-ar", RATE, wav)
-        run("whisper-cli", "-m", MODELS / {"small": "ggml-small-q5_1.bin", "base": "ggml-base.bin"}[model], "-l", "zh", "-nfa", "-dtw", model, "-mc", 0, "-np",
-            "-ojf", "-of", wav.with_suffix(""), "--prompt", "以下是普通话的对话。", "-f", wav)
+        for pad in (0.6, 1.1, 0.3):  # whisper.cpp aborts on a few exact lengths; another pause at the end gets past it
+            run("ffmpeg", "-v", "error", "-y", "-i", path, "-af", f"apad=pad_dur={pad}", "-ac", 1, "-ar", RATE, wav)
+            try:
+                run("whisper-cli", "-m", MODELS / {"small": "ggml-small-q5_1.bin", "base": "ggml-base.bin"}[model], "-l", "zh", "-nfa", "-dtw", model, "-mc", 0, "-np",
+                    "-ojf", "-of", wav.with_suffix(""), "--prompt", "以下是普通话的对话。", "-f", wav)
+                break
+            except subprocess.CalledProcessError:
+                if pad == 0.3: raise
         data = json.loads(wav.with_suffix(".json").read_bytes().decode("utf8", "surrogateescape"))
     tokens = [t for s in data["transcription"] for t in s["tokens"] if not t["text"].startswith("[_")]
     blob, times = b"", []
