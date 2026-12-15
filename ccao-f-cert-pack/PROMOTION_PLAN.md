@@ -30,7 +30,7 @@
 
 **一句话**（DESIGN.md）：你已经天天在用 Claude 干活了，这门证把「我会用 AI」变成「我能证明我判断得了 AI 靠不靠谱」—— **而且不需要写一行代码**。
 
-**目标人群**（官方明写"不需要开发或 API 经验"，技术水平有限到中等）：
+**目标人群**（考纲里没有写代码或调用 API 的考点，技术水平有限到中等）：
 - P1 — 运营 / 市场 / 项目管理，天天用 Claude 但没证明的知识工作者（核心，TAM 最大）
 - P2 — 教育 / 传播 / 通用知识工作者，想给简历加一张官方 AI 证
 - P3 — 想入门 AI 认证、但被"要不要写代码"劝退的非技术人
@@ -38,7 +38,7 @@
 
 **主推内容角度**（Type 8 首发窗口变体 · 权重排序）：
 1. ⭐⭐⭐⭐⭐ **"不用写一行代码就能拿的 Anthropic 官方 AI 证"** —— 直击非技术人最大顾虑，这是四门里唯一能这么说的
-2. ⭐⭐⭐⭐⭐ **最锋利的一句（数字来自官方 blueprint，可放心引用）**："市面上所有中文 AI 通识课都在教你写 prompt，可这门官方认证里 prompt 只占 14%，而『怎么判断 Claude 在胡说』占 21% —— 评估+治理合计 36%，是 prompt 的两倍半，方向搞反了刷再多题也没用"
+2. ⭐⭐⭐⭐⭐ **最锋利的一句（数字来自官方 blueprint，可放心引用）**："市面上所有中文 AI 通识课都在教你写 prompt，可这门官方认证里 prompt 只占 15%，而『怎么判断 Claude 在胡说』占 20% —— 评估+负责任使用合计 37%，是 prompt 的两倍多，方向搞反了刷再多题也没用"
 3. ⭐⭐⭐⭐ **CPN 报名准入 + 首批窗口**（可信度支柱，不做封面主钩子）
 
 **售价档**：对外不露价。考试费另付、学员本人在 Partner Academy 结账，金额私聊讲。
@@ -80,10 +80,10 @@
 
 | Rank | 渠道 | 主负责人 | 子 skill | 频次（首发 D0→D+30）| 备注 |
 |------|------|---------|---------|------|------|
-| 1 | 小红书种草 | Summer / Lily / KIKI | `/xhs-topic-picker`→`/xhs-draft`→`/xhs-poster`→`/xhs-review` | **9 篇/周**（3 人各 3，主战场加码）| 钩子："不用写代码的官方 AI 证"、"prompt 只占 14% 这张图" |
-| 2 | 公众号长文 | Marketing 文案 | `/blog-longform-writer` + `/wechat-article-quality` | 1 篇/周 | "所有 AI 通识课都教错了重点：官方认证里 prompt 只占 14%" |
+| 1 | 小红书种草 | Summer / Lily / KIKI | `/xhs-topic-picker`→`/xhs-draft`→`/xhs-poster`→`/xhs-review` | **9 篇/周**（3 人各 3，主战场加码）| 钩子："不用写代码的官方 AI 证"、"prompt 只占 15% 这张图" |
+| 2 | 公众号长文 | Marketing 文案 | `/blog-longform-writer` + `/wechat-article-quality` | 1 篇/周 | "所有 AI 通识课都教错了重点：官方认证里 prompt 只占 15%" |
 | 3 | 朋友圈 + 社群真名发声 | 全员 | — | D0/D+3/D+7/D+14 各 1 波 | 非技术人靠熟人背书下单，真名可信 |
-| 4 | 线上说明会 | Beta 主持 | `/webinar-topic-feasibility` | D+7、D+14 各 1 场 | "七域权重一张图 + 输出评估 checklist 演示 + 报名答疑" |
+| 4 | 线上说明会 | Beta 主持 | `/webinar-topic-feasibility` | D+7、D+14 各 1 场 | "六域权重一张图 + 输出评估 checklist 演示 + 报名答疑" |
 | 5 | 官网 Landing / 详情页 | Dev + Beta | `/course-custom-landing`（按需）| D0 前上线承接 | 首屏突出"零代码" + FAQ 必答"适合零基础吗" |
 | 6 | SEO 长尾（阶段 B）| Dev | `/seo-optimizer` + `/eeat-optimizer` | D+30 起 | "Claude 认证 / AI 通识认证 / 非技术 AI 证书" 长尾 |
 
@@ -107,7 +107,7 @@
 | Day | Task | 负责 | 分工 | Skill | 耗时 | 优先级 | Status |
 |-----|------|------|------|-------|------|------|------|
 | T-14 Mon 09:00 | 官网承接页 PRD + "零代码"首屏定稿 | Beta + Dev | ✏️ | `/course-custom-landing`（按需）| 半天 | P0 | ⬜ |
-| T-14 Mon 14:00 | 出首批 3 小红书选题（零代码证/14% 图解/评估 checklist）| Summer | 🤖→✏️ | `/xhs-topic-picker` | 30min | P1 | ⬜ |
+| T-14 Mon 14:00 | 出首批 3 小红书选题（零代码证/15% 图解/评估 checklist）| Summer | 🤖→✏️ | `/xhs-topic-picker` | 30min | P1 | ⬜ |
 | T-14 Tue | 公众号首篇长文起草（"AI 通识课教错了重点"）| 文案 | 🤖→✏️ | `/blog-longform-writer` | 6h | P1 | ⬜ |
 | T-14 Wed | 小红书首批 3 稿写+配图+审 | 3 人 | 🤖→✏️ | `/xhs-draft`+`/xhs-poster`+`/xhs-review` | 3h | P1 | ⬜ |
 
@@ -132,7 +132,7 @@
 
 | Day | Task | 负责 | 分工 | Skill | 耗时 | 优先级 | Status |
 |-----|------|------|------|-------|------|------|------|
-| D+7 19:30 | 说明会第 1 场（七域图 + 评估 checklist demo + 逼单）| Beta | ✏️ | — | 1.5h | P1 | ⬜ |
+| D+7 19:30 | 说明会第 1 场（六域图 + 评估 checklist demo + 逼单）| Beta | ✏️ | — | 1.5h | P1 | ⬜ |
 | D+7 09:00 | 首周招生 review，决定是否 rescue | Lightman + Aurora | ✏️ | `/course-promotion-architect audit` | 1h | P0 | ⬜ |
 | D+14 19:30 | 说明会第 2 场（席位倒数）+ 朋友圈第 3 波 | Beta + 全员 | ✏️ | — | 1.5h | P1 | ⬜ |
 | D+30 | postmortem 回写数据；转阶段 B SEO 长尾 | Aurora + Dev | ✏️ | `/course-promotion-architect postmortem` + `/seo-optimizer` | 半天 | P1 | ⬜ |
