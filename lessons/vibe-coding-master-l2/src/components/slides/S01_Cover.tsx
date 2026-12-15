@@ -54,7 +54,7 @@ export default function S01_Cover() {
 							padding: '16px 28px', marginTop: 26,
 							background: colors.white, border, boxShadow: shadow,
 						}}>
-						<span style={{ fontFamily: fonts.mono, fontSize: 14, color: '#666', letterSpacing: 2 }}>JIANGREN.COM.AU</span>
+						<span style={{ fontFamily: fonts.mono, fontSize: 14, color: '#666', letterSpacing: 2 }}>JRACADEMY.AI</span>
 						<span style={{ fontSize: 18, fontWeight: 700 }}>全球华人学习 AI 第一站</span>
 					</motion.div>
 

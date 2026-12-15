@@ -21,7 +21,7 @@ for month, day, event_id, slide_id in [
     ink = '#ffffff' if dark else '#10162f'
     accent = '#FFDE59' if dark else '#ff5757'
     subtle = '#c6c9d4' if dark else '#68666a'
-    url = f'https://jiangren.com.au/events/{event_id}'
+    url = f'https://jracademy.ai/events/{event_id}'
     elements = [
         txt(120,165,920,180,f'{month}月场｜墨尔本 AI\n创业项目展示交流',68,ink,True),
         txt(120,367,920,61,'AI Startup Showcase & Networking',33,ink),

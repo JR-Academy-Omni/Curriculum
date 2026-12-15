@@ -74,7 +74,7 @@ export default function C02_DyingMap() {
 						<span style={{
 							padding: '5px 12px', background: colors.explosive, color: colors.white,
 							fontFamily: fonts.mono, fontSize: 13, fontWeight: 700, letterSpacing: 1,
-						}}>SOURCE · jiangren.com.au/career-impact-map</span>
+						}}>SOURCE · jracademy.ai/career-impact-map</span>
 					</div>
 					<Title size="52px">
 						<span style={{ color: colors.explosive }}>78 个</span>传统岗位的 <span style={{ color: colors.dark }}>AI 风险地图</span>
@@ -158,7 +158,7 @@ export default function C02_DyingMap() {
 						display: 'inline-block', padding: '12px 24px', background: colors.dark, color: colors.white,
 						fontSize: 17, fontWeight: 700,
 					}}>
-						完整 78 个岗位评级 → <span style={{ color: colors.yellow, fontFamily: fonts.mono }}>jiangren.com.au/career-impact-map</span>
+						完整 78 个岗位评级 → <span style={{ color: colors.yellow, fontFamily: fonts.mono }}>jracademy.ai/career-impact-map</span>
 					</span>
 				</motion.div>
 			</Inner>

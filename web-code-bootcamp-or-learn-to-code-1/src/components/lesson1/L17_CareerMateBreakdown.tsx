@@ -18,7 +18,7 @@ const PROJECTS = [
 	{
 		p: 'Project 3', dur: 'Stage 3+4 · 6-8 周', name: 'CareerMate AI · Streaming Chat + RAG',
 		stack: ['OpenAI', 'LangChain', 'Vector DB', 'Streaming', 'AWS', 'CI/CD'],
-		out: 'AI 简历优化 + 面试模拟 + 岗位推荐 · production-grade · 已经在 jiangren.com.au 跑生产',
+		out: 'AI 简历优化 + 面试模拟 + 岗位推荐 · production-grade · 已经在 jracademy.ai 跑生产',
 		color: colors.red,
 	},
 ];

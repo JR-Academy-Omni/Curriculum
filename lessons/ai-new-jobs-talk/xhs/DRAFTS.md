@@ -252,7 +252,7 @@ PM / BA / 咨询 / 运营 → AI Product Manager / AI Adoption Specialist / Chie
 
 你属于哪一条？
 
-不确定的话，jiangren.com.au/career-impact-map/diagnostic 有 9 道题免费诊断，3 分钟出结果，不收邮箱，不需注册。
+不确定的话，jracademy.ai/career-impact-map/diagnostic 有 9 道题免费诊断，3 分钟出结果，不收邮箱，不需注册。
 
 —
 

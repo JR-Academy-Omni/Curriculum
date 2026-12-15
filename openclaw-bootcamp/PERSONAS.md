@@ -40,7 +40,7 @@
 ### 三条需要先跟课程负责人对齐的矛盾
 
 1. **"线下沉浸式"宣传 vs 生产环境 `city: "Online"`**——`DESIGN.md` 和 `outline.json` 反复强调"4 周线下沉浸式·不录播·不开线上"，但 Bootcamp 和 Workshop 两条真实 Program 记录在系统里的城市字段都是 "Online"。可能只是运营还没把默认值改成具体城市，也可能线下/线上的产品形态本身还没最终拍板。**这条我判断不了哪个是对的，需要问课程负责人**——在没确认之前，不要在 PROMOTION_PLAN 里写死"某城市场地预算"或者反过来写"纯线上投流"，两边都可能白做。
-2. **销售页 `https://jiangren.com.au/program-course/openclaw-bootcamp` 真实存在但开课日期显示 "Invalid Date"**——这跟 `courseArrangement: []`（生产环境没排课）是同一个根因，不是两个孤立问题。页面上也没有任何学费数字、没有学员案例——这些都对得上 `studentCount: 0` 和 `pricingOptions: []` 的事实，不是页面本身坏了，是它如实反映了"这门课还没准备好接单"这个状态。**在这个 bug 修之前，任何投流引导到这个页面都会在"看到 Invalid Date"这一步直接流失**，这是 PROMOTION_PLAN 动笔前的硬阻塞，不是这份 persona 文档能解决的，但必须写在这里让下游看到。
+2. **销售页 `https://jracademy.ai/program-course/openclaw-bootcamp` 真实存在但开课日期显示 "Invalid Date"**——这跟 `courseArrangement: []`（生产环境没排课）是同一个根因，不是两个孤立问题。页面上也没有任何学费数字、没有学员案例——这些都对得上 `studentCount: 0` 和 `pricingOptions: []` 的事实，不是页面本身坏了，是它如实反映了"这门课还没准备好接单"这个状态。**在这个 bug 修之前，任何投流引导到这个页面都会在"看到 Invalid Date"这一步直接流失**，这是 PROMOTION_PLAN 动笔前的硬阻塞，不是这份 persona 文档能解决的，但必须写在这里让下游看到。
 3. **主题色冲突（次要）**——`DESIGN.md` 定的主色是 `#E84142`（OpenClaw 红），但生产环境 Training 文档里 `bootcampTheme.primaryColor` 实际是 `#ff5757`（跟 AI Engineer Bootcamp 撞色，正好是 `DESIGN.md` 自己写的"要避开"的颜色）。不影响这份文档的内容，但海报/落地页视觉执行前要先同步。
 
 ### 仍然没验证、需要人工补的部分
@@ -232,7 +232,7 @@ ground_truth_sources:
 | 3 | 生产环境 API | `GET /admin-cms/programs/by-training/{id}` → 首期 Program 真实记录（studentCount/courseArrangement/city/industryFocus） | 2026-07-03 | 支撑 §0 + Persona B 画像来源 |
 | 4 | 生产环境 API | `GET /admin-cms/programs/next-phase/{id}` → nextPhase=2（仅编号预留） | 2026-07-03 | 支撑 §0 矛盾点说明 |
 | 5 | 生产环境 API（引流课） | 同上四项，trainingId `69df357b4267524e901f1645`，studentCount=10 | 2026-07-03 | 支撑 §1 速查表占比推测的唯一真实锚点 |
-| 6 | 公开网页 | `https://jiangren.com.au/program-course/openclaw-bootcamp` 实测抓取 | 2026-07-03 | 支撑 §0 销售页 Invalid Date bug 描述 |
+| 6 | 公开网页 | `https://jracademy.ai/program-course/openclaw-bootcamp` 实测抓取 | 2026-07-03 | 支撑 §0 销售页 Invalid Date bug 描述 |
 | 7 | 公开网络二手研究 | OpenClaw operator-trust 安全模型（Enclave AI / Vellum 等评测，未逐篇核实原文） | 2026-07-03 | 支撑 Persona B 不信什么 / 异议，标注为方向性可信、细节未核实 |
 | 8 | 本地文件（非 GT，仅课程内容参考） | `curriculum/openclaw-bootcamp/public/outline.json` 的 `suitable`/"谁不适合来"字段 | — | 支撑 §1/§2/§4 画像来源，明确标注为课程设计者的营销/定位声明，不是用户调研 |
 

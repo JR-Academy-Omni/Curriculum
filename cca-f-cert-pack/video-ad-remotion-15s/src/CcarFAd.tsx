@@ -113,7 +113,7 @@ const HookScene: React.FC = () => {
         <div style={{ display: 'flex', gap: 10, marginBottom: 55 }}>
           {[ORANGE, '#f3bd43', '#4ab17f'].map((color) => <span key={color} style={{ width: 18, height: 18, borderRadius: 99, background: color }} />)}
         </div>
-        <div style={{ fontSize: 28, fontWeight: 900, color: ORANGE }}>jiangren.com.au</div>
+        <div style={{ fontSize: 28, fontWeight: 900, color: ORANGE }}>jracademy.ai</div>
         <div style={{ fontSize: 48, lineHeight: 1.2, fontWeight: 950, marginTop: 26 }}>课程大纲 → 英文题库 → 模拟考试</div>
         <div style={{ position: 'absolute', left: cursor, bottom: 85, width: 48, height: 48, borderRadius: 99, background: ORANGE, boxShadow: '0 0 0 14px rgba(212,81,44,.2)' }} />
       </div>
@@ -151,7 +151,7 @@ const CourseScene: React.FC = () => {
   return (
     <AbsoluteFill style={{ opacity: fadeScene(frame, 225) }}>
       <SceneHeading kicker="01 · 章节学习" title="14 章课程大纲" detail="五大考试域按官方权重组织，章节、练习与考点映射在同一条路径里。" />
-      <BrowserShell label="jiangren.com.au/certifications/exam/ccar-f">
+      <BrowserShell label="jracademy.ai/certifications/exam/ccar-f">
         <Video src={staticFile('captures/course-tour.webm')} muted trimBefore={8 * fps} objectFit="cover" style={{ width: '100%', height: '100%', objectPosition: '50% 48%', transform: `scale(${zoom})` }} />
       </BrowserShell>
     </AbsoluteFill>

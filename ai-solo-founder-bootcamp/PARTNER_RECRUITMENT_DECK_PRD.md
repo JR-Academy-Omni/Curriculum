@@ -213,7 +213,7 @@ purpose: 规范一份可复用的 B2B 合作方招募 deck —— 用于拉机�
 - **目的**：给犹豫的 BD 最后一块信任 —— 匠人是谁、Faculty 可不可信。
 - **核心信息**：匠人平台体量 + 实名可验证 Faculty + 已有合作机构（占位）。
 - **必含要素**：
-  - 匠人一句话：`匠人学院 jiangren.com.au · 全球华人学习 AI 第一站 · [校友/月活数据 · 商务确认]`（**不编数字**，占位）。
+  - 匠人一句话：`匠人学院 jracademy.ai · 全球华人学习 AI 第一站 · [校友/月活数据 · 商务确认]`（**不编数字**，占位）。
   - Faculty 可信度：实名 + LinkedIn 可一一核实（PERSONAS 提到 content.ts 有 6 名实名 Faculty：CPA / Grant consultant / VC / senior eng 等）—— deck 用类别 + `[Faculty 实名占位，LinkedIn 可验证]`，不编姓名。
   - 已合作/支持机构 logo 墙：`[合作方 logo 占位 · 商务确认后填真实已合作机构]`（MOU 提到 content.ts SUPPORTERS 有混沌澳洲/UMVC/AFN，但**需商务确认是否可对外用 logo**，否则留占位）。
 - **数据来源**：FUNNEL §3 / PERSONAS §0（6 实名 Faculty）、content.ts SUPPORTERS（需商务确认）。

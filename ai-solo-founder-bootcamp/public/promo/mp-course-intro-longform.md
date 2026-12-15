@@ -228,7 +228,7 @@ PHASE 4 · AI Demo Day（W10-W11）
 
 ---
 
-📌 **关于匠人学院**：8 年澳洲华人 IT / AI 教育品牌。校友分布在 Atlassian / Canva / Telstra / 四大银行 / 四大律所 / 四大会计。中文站 [jiangren.com.au](https://jiangren.com.au) 月活万级 · 历届训练营校友千级。这门课是匠人学院第一次面向"想自己开公司"的学员开课，也是第一次在三城同时落地 cohort。
+📌 **关于匠人学院**：8 年澳洲华人 IT / AI 教育品牌。校友分布在 Atlassian / Canva / Telstra / 四大银行 / 四大律所 / 四大会计。中文站 [jracademy.ai](https://jracademy.ai) 月活万级 · 历届训练营校友千级。这门课是匠人学院第一次面向"想自己开公司"的学员开课，也是第一次在三城同时落地 cohort。
 
 📌 **承诺红线**：本文不承诺金钱收入、不承诺拿到 RDTI 退税金额、不使用"副业"等模糊话术。所有数据（Faculty 类别 / cohort 网络估算 / 价格锚）都基于公开市场数据或匠人内部模型，可在销售页交叉验证。
 

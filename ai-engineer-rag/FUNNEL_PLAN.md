@@ -13,7 +13,7 @@
 1. **这门课自己在生产环境就是单一 SKU**——查 `admin-cms/programs/by-training/695f55f8d6221b0fef013efb` 只有 1 条 program 记录（`6959ff4c084cf0f0766c9936`），`tuition: 399` / `promoTuition: 299`，没有第二档价格，也没有直播/陪跑选项。[来源：生产环境 API，2026-07-03 查询]
 2. **它自己的课程文案已经把自己定位成另一门课的入口**——outline.json 的 `cardDescription` 写的是"AI Engineer 进阶学习的**官方前置入门课**"，`courseObjective` 最后一条明确写"为后续深入学习 Agent、多智能体、MCP、模型微调等**进阶内容**打下扎实基础"。[来源：`curriculum/ai-engineer-rag/public/outline.json`]
 
-换句话说：这门课在公司整条 AI Engineer 产品线里，扮演的角色更接近"引流课"，而不是"要拆三档的主课"。真正的"主课"是另一门已经存在、已经有自己 `FUNNEL_PLAN.md` 的课——`ai-engineer-bootcamp`（12 周技术课 + 12 周 P3 企业孵化，现价 **$3,850 AUD / 促销价 $3,000 AUD**，来源：生产环境 API `admin-cms/trainings?search=AI Engineer` + `admin-cms/programs/by-training/66e3e7641664e500126d237f`，7 期 program `6a2f619866cf989b58c499bb` 定档 2026-08-29 开课，5 期 program `698c339dbb0ad7fe43b0c99d` 已招 65 名学员；WebFetch `jiangren.com.au/program-course/ai-engineer-bootcamp` 交叉核实同一价格）。
+换句话说：这门课在公司整条 AI Engineer 产品线里，扮演的角色更接近"引流课"，而不是"要拆三档的主课"。真正的"主课"是另一门已经存在、已经有自己 `FUNNEL_PLAN.md` 的课——`ai-engineer-bootcamp`（12 周技术课 + 12 周 P3 企业孵化，现价 **$3,850 AUD / 促销价 $3,000 AUD**，来源：生产环境 API `admin-cms/trainings?search=AI Engineer` + `admin-cms/programs/by-training/66e3e7641664e500126d237f`，7 期 program `6a2f619866cf989b58c499bb` 定档 2026-08-29 开课，5 期 program `698c339dbb0ad7fe43b0c99d` 已招 65 名学员；WebFetch `jracademy.ai/program-course/ai-engineer-bootcamp` 交叉核实同一价格）。
 
 **这带来一个必须摆出来的冲突，见 §5。**
 

@@ -314,7 +314,7 @@ const PlatformScene: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{opacity: sceneOpacity(frame, sceneFrames[6])}}>
-      <BrowserShell label="jiangren.com.au · Claude 架构师认证 Demo Exam">
+      <BrowserShell label="jracademy.ai · Claude 架构师认证 Demo Exam">
         <Video src={staticFile('captures/demo-exam-h264.mp4')} muted loop trimBefore={300} objectFit="contain" style={{width: '100%', height: '100%'}} />
         <div style={{position: 'absolute', left: 26, top: 24, width: 390, padding: 22, background: CORAL, color: PAPER, border: `2px solid ${INK}`, boxShadow: '8px 8px 0 #211916'}}>
           <div style={{fontSize: 20, fontWeight: 900}}>复习不是从头重看</div>

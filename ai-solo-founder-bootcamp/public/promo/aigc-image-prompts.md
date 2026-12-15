@@ -483,7 +483,7 @@ Editorial poster, dark navy background, single bold quote in white center:
 Below the quote, smaller orange text: "ONE PERSON COMPANY · 11 weeks · Melbourne + Sydney + Brisbane · Apply now"
 
 Style: extremely minimal, NYT op-ed aesthetic. NO clutter. NO logos beyond
-a small "jiangren.com.au" at bottom corner.
+a small "jracademy.ai" at bottom corner.
 ```
 
 ---

@@ -35,7 +35,7 @@
 
 ## 3. 主课三档（提议方案）
 
-> 🚨 只有"教学版"这一行是真实在卖的价格，来自 PERSONAS.md 已核实的数据（`jiangren.com.au/course-catalog` + `program-course/ai-builder` + `class-schedule/ai-builder` 三处 JSON 交叉验证一致）。"自学版"和"陪跑版"是本次规划的占位提案，价格取自 `course-funnel-architect` skill 给的行业基线区间，不是真实定价，上线前必须由课程负责人拍板。
+> 🚨 只有"教学版"这一行是真实在卖的价格，来自 PERSONAS.md 已核实的数据（`jracademy.ai/course-catalog` + `program-course/ai-builder` + `class-schedule/ai-builder` 三处 JSON 交叉验证一致）。"自学版"和"陪跑版"是本次规划的占位提案，价格取自 `course-funnel-architect` skill 给的行业基线区间，不是真实定价，上线前必须由课程负责人拍板。
 
 | 档位 | 价格 | 一句话承诺 | 和现状的关系 |
 |---|---|---|---|

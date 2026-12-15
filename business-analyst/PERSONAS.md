@@ -12,7 +12,7 @@
 |---|---|
 | slug | `business-analyst` |
 | 课程名 | AI 产品经理 Business Analyst 训练营（trainings 文档里 `courseCode` = `AIPM`） |
-| 语言站点 | 仅中文站（jiangren.com.au）。这门课没有英文版本，不需要 `PERSONAS.en.md` |
+| 语言站点 | 仅中文站（jracademy.ai）。这门课没有英文版本，不需要 `PERSONAS.en.md` |
 | trainingId（生产环境真实值） | `5d7ee2982c25a95114b950e6` —— 用 `GET /admin-cms/trainings?search=BA` 查到，slug/name 与本地 outline.json 一致，已核实 |
 | 本文档创建日期 | 2026-07-03 |
 | 下次 refresh 建议日期 | **不建议按固定"6 个月"排期** —— 这门课当前没有在售班期（见下），应该在业务侧确定下一期真实开课日期后，立刻 refresh 一次（不要等半年）。如果 3 个月内（2026-10-03 前）还没有新班期计划，也应该回来 review 一次这份文档是否还有意义 |
@@ -40,8 +40,8 @@
 
 **结论（今天是 2026-07-03）：最近一期已经在 2026-01-18 完课，过去了近 5.5 个月，生产环境里查不到任何一期开课日期晚于 2026-01-18 的 cohort。这门课当前没有正在招生或即将开班的真实班期。**
 
-- 销售页 `https://jiangren.com.au/program-course/business-analyst`（真实 URL，用 WebSearch 找到，不是 `/course/business-analyst` 那个会 404 的猜测路径）目前展示的价格 `¥4,800（含¥400 GST）`、开课日 `2025年12月1日`，跟上表里已经结课那期的数据完全对得上——**这不是巧合，是销售页文案没更新，在卖一期已经结束 5 个多月的班**。这是需要立刻反馈给运营/BD 的 P0 问题，不是本文档能自己修的。
-- 班期安排页 `https://jiangren.com.au/program-course/class-schedule/business-analyst` 目前**没有列出任何具体班期**，进一步印证"当前无在售班期"。
+- 销售页 `https://jracademy.ai/program-course/business-analyst`（真实 URL，用 WebSearch 找到，不是 `/course/business-analyst` 那个会 404 的猜测路径）目前展示的价格 `¥4,800（含¥400 GST）`、开课日 `2025年12月1日`，跟上表里已经结课那期的数据完全对得上——**这不是巧合，是销售页文案没更新，在卖一期已经结束 5 个多月的班**。这是需要立刻反馈给运营/BD 的 P0 问题，不是本文档能自己修的。
+- 班期安排页 `https://jracademy.ai/program-course/class-schedule/business-analyst` 目前**没有列出任何具体班期**，进一步印证"当前无在售班期"。
 - `GET /admin-cms/programs/next-phase/{trainingId}` 返回 `{"nextPhase": 2}`，但真实历史 cohort 有 3 期（其中 2 期是 training 类型）。这个字段本身是脏的——`curriculum/business-analyst/PRD.md` 已经记录过同样的问题（"programPhase = 1（但这是第 4 期了），cohortStatus = null"）。**不要把 `nextPhase` 的数字当"下一期是第几期"的营销文案用**，需要人工核实真实期数。
 - `business-analyst-2`（¥3500）就是 outline.json FAQ 里提到的"老 BA 训练营（¥3500）"——这条是少数"本地文件描述 + 生产数据"互相印证一致的地方，可以放心引用。
 
@@ -187,8 +187,8 @@ ground_truth_sources:
     weight: 视为介于 ai_inference 和真实用户证据之间的弱依据，不单独计入"覆盖率"分子
 
   - type: web_search_and_fetch
-    location: https://jiangren.com.au/program-course/business-analyst,
-              https://jiangren.com.au/program-course/class-schedule/business-analyst
+    location: https://jracademy.ai/program-course/business-analyst,
+              https://jracademy.ai/program-course/class-schedule/business-analyst
     date: 2026-07-03
     note: 核实销售页真实 URL + 当前展示内容（价格/开课日/CTA），交叉验证"当前无在售班期"结论。
           WebFetch 经过小模型摘要提取，不是直接读 HTML 源码，措辞可能被转述，但数字本身来自页面。

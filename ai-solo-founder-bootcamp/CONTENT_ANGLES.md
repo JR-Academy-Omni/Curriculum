@@ -69,7 +69,7 @@
 - **红线**：networking/撮合是机会不是承诺，别写「保证接到单」。
 
 ### 8. 找钱回血 / 澳洲 Grant（C/E · 资源角度，常青 SEO）
-- **核心 hook**：一人公司能薅的澳洲「搞钱机会」——RDTI 43.5% 退税（持牌会计师带）+ 州/联邦 Grant + startup credits（省 $5-50k 算力工具钱）。配合已上线的免费公开机会雷达周报（`jiangren.com.au/blog/ai-hackathon-weekly`，每周更新带 deadline + 官方链接）。
+- **核心 hook**：一人公司能薅的澳洲「搞钱机会」——RDTI 43.5% 退税（持牌会计师带）+ 州/联邦 Grant + startup credits（省 $5-50k 算力工具钱）。配合已上线的免费公开机会雷达周报（`jracademy.ai/blog/ai-hackathon-weekly`，每周更新带 deadline + 官方链接）。
 - **标题示例**：「澳洲一人公司能申请的钱，比你以为的多」「RDTI 退税自己怎么准备」
 - **红线**：「教你准备+提交」，不写「帮你退 $X」；雷达是公开引流层，申请陪跑是会员服务。
 

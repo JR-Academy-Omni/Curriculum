@@ -28,7 +28,7 @@ export default function S16b_AdOPC() {
 						</ul>
 						<motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}
 							style={{ marginTop: 18, fontFamily: fonts.mono, fontSize: 15, fontWeight: 700, color: '#888' }}>
-							jiangren.com.au/program-course/ai-solo-founder-bootcamp
+							jracademy.ai/program-course/ai-solo-founder-bootcamp
 						</motion.div>
 					</motion.div>
 

@@ -2,8 +2,8 @@ import { motion } from 'framer-motion';
 import { Slide, Inner, Title, colors, fonts, border, shadow } from '../ui';
 
 const LINKS = [
-	{ label: '23 个新岗位完整库', url: 'jiangren.com.au/ai-new-jobs', note: '每个岗位的薪资、核心技能、典型雇主、推荐学习路径' },
-	{ label: '自检你现在的岗位', url: 'jiangren.com.au/career-impact-map', note: '78 个传统岗位 AI 风险评级 + 转型建议' },
+	{ label: '23 个新岗位完整库', url: 'jracademy.ai/ai-new-jobs', note: '每个岗位的薪资、核心技能、典型雇主、推荐学习路径' },
+	{ label: '自检你现在的岗位', url: 'jracademy.ai/career-impact-map', note: '78 个传统岗位 AI 风险评级 + 转型建议' },
 	{ label: '加微信社群', url: 'WeChat: jracademy_official', note: '1 对 1 学习咨询 / 课程详情 / 转型路径建议' },
 ];
 
@@ -91,7 +91,7 @@ export default function S38_Closing() {
 						fontFamily: fonts.mono, fontSize: 12, color: 'rgba(255,255,255,0.4)',
 						letterSpacing: 3,
 					}}>
-						JR ACADEMY · 全球华人学习 AI 第一站 · jiangren.com.au · 数据截至 2026-05
+						JR ACADEMY · 全球华人学习 AI 第一站 · jracademy.ai · 数据截至 2026-05
 					</div>
 				</motion.div>
 			</Inner>

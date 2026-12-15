@@ -312,7 +312,7 @@ Engineer》给这个岗位下了定义：
 组装成产品的人。"
 
 技能栈 5 大支柱（共 77 项），见 N3 主稿《AI Engineer 跟普通程序
-员到底差什么》（jiangren.com.au 主页可查）。
+员到底差什么》（jracademy.ai 主页可查）。
 
 ▌Chief AI Officer · $200K-$400K+，总包至 $1.8M
 

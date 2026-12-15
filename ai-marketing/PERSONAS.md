@@ -13,7 +13,7 @@
 | 课程名 | AI 营销全链路实战 4 周 | 同上 |
 | 语言轨道 | 中英双轨（同一门课，W2 投放/GEO 和 W3 私域 agent 中英分轨直播） | `outline.json.targetAudienceList`（5 条，3 条 track=cn / 2 条 track=en）|
 | 客单价档 | 引流课 ¥99/$29 × 4；主课自学 ¥699/$199、教学 ¥2980/$899、陪跑 ¥9800/$2980 | `outline.json.pricing` 字段（**⚠️ 规划稿，非 prod 生效价，见下方"生产环境状态"**）|
-| **生产环境状态** | **`admin-cms/trainings` 搜索 `search=ai-marketing` 和 `search=营销` 均返回 `total:0`——这门课在生产环境完全不存在，没有 Training 记录，没有 trainingId，谈不上"当前定价"或"当前招生"。** | 本轮实测：`GET https://api.jiangren.com.au/admin-cms/trainings?search=ai-marketing` 和 `search=营销`，2026-07-03 用 `tools/skills-data-manager/.env.local` 的 `ADMIN_TOKEN` 直接查，两次返回都是 `{"data":[],"pagination":{"total":0}}`。上一轮调研还额外测过 `AI`（拿到 31 门带"AI"字样的课逐条核对，没有）、`全链路`、`营销全链路`、`私域`，全部 0；`https://jiangren.com.au/program-course/ai-marketing/` 和 `/course/ai-marketing` 两个可能销售页 URL 都是 HTTP 404 |
+| **生产环境状态** | **`admin-cms/trainings` 搜索 `search=ai-marketing` 和 `search=营销` 均返回 `total:0`——这门课在生产环境完全不存在，没有 Training 记录，没有 trainingId，谈不上"当前定价"或"当前招生"。** | 本轮实测：`GET https://api.jiangren.com.au/admin-cms/trainings?search=ai-marketing` 和 `search=营销`，2026-07-03 用 `tools/skills-data-manager/.env.local` 的 `ADMIN_TOKEN` 直接查，两次返回都是 `{"data":[],"pagination":{"total":0}}`。上一轮调研还额外测过 `AI`（拿到 31 门带"AI"字样的课逐条核对，没有）、`全链路`、`营销全链路`、`私域`，全部 0；`https://jracademy.ai/program-course/ai-marketing/` 和 `/course/ai-marketing` 两个可能销售页 URL 都是 HTTP 404 |
 | README.md 里的"首讲 2026-07-30 / 招生窗口 2026-06-20—2026-07-25" | **本地规划意向，不是已发生的事实** | `README.md` 第 1 期目标段——这段话写得很确定，但没有对应 Training/Program 记录，不能当"已在招生"引用 |
 | 已核实为真的部分 | 4 周 / 64 lessons（Phase1=17/Phase2=14/Phase3=19/Phase4=14）+ 4 场毕业仪式 + 37 InteractiveLab + 4 Quest + 15 场直播（`liveClasses` 字段，outline 里显式 `isLive=true` 的实际是 14 节）；主题色 `#E63977` | `outline.json` 本地字段（内容/结构类信息可信，不受"过期运营数据"红线约束）|
 | 上次更新 | 2026-07-03 | 本文档创建日 |
@@ -149,7 +149,7 @@ ground_truth_sources:
     method: "GET https://api.jiangren.com.au/admin-cms/trainings?search={keyword}"
     keywords_tried: ["ai-marketing", "营销", "AI", "marketing", "全链路", "营销全链路", "私域"]
     result: "全部 total:0，唯二命中 marketing 关键词的是不相关老课 digital-marketing / digital-marketing-1"
-    also_checked: "WebFetch https://jiangren.com.au/program-course/ai-marketing/ 和 /course/ai-marketing，均 HTTP 404"
+    also_checked: "WebFetch https://jracademy.ai/program-course/ai-marketing/ 和 /course/ai-marketing，均 HTTP 404"
     weight: 用于 §0 Meta 生产环境状态判断，不用于 persona 10 字段
   - type: local_data_file
     location: curriculum/ai-marketing/public/outline.json

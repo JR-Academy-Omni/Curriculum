@@ -13,26 +13,26 @@
 
 | # | 产品 | 价格 | 类型 | 官网链接 | 仓库目录 |
 |---|------|------|------|---------|---------|
-| 1 | AI Engineer 入门 | $299+GST | 视频课 | [/program-course/ai-engineer-rag](https://jiangren.com.au/program-course/ai-engineer-rag) ✅活 | `ai-engineer-rag/` |
-| 2 | AI Engineer 进阶：从 RAG 到 Agent 与模型调优 | $1999+GST | 视频课 | [/program-course/ai-engineer-rag-agent](https://jiangren.com.au/program-course/ai-engineer-rag-agent) ✅活 | ❌ 无 |
-| 3 | AI Engineer 核心技术实战课（入门+进阶合集） | $2180+GST | 视频课 | [/program-course/ai-engineer](https://jiangren.com.au/program-course/ai-engineer) ✅活 | ❌ 无 |
-| 4 | AI Engineer 简历 + 面试 | $39 | 视频课 | [/program-course/ai-e](https://jiangren.com.au/program-course/ai-e) ✅活 | `ai-engineer-resume-interview/`（讲座 deck，非商品页） |
-| 5 | AI Engineer 训练营（课程 + P3 职业孵化器） | $3500+GST | 直播课 | [/program-course/ai-engineer-bootcamp](https://jiangren.com.au/program-course/ai-engineer-bootcamp) ✅活 | `ai-engineer-bootcamp/` |
-| 6 | 大模型应用开发 · 真项目训练营 | 暂定 8999 | 直播课 | [/program-course/ai-engineer-cn](https://jiangren.com.au/program-course/ai-engineer-cn) | `ai-engineer-cn/` |
+| 1 | AI Engineer 入门 | $299+GST | 视频课 | [/program-course/ai-engineer-rag](https://jracademy.ai/program-course/ai-engineer-rag) ✅活 | `ai-engineer-rag/` |
+| 2 | AI Engineer 进阶：从 RAG 到 Agent 与模型调优 | $1999+GST | 视频课 | [/program-course/ai-engineer-rag-agent](https://jracademy.ai/program-course/ai-engineer-rag-agent) ✅活 | ❌ 无 |
+| 3 | AI Engineer 核心技术实战课（入门+进阶合集） | $2180+GST | 视频课 | [/program-course/ai-engineer](https://jracademy.ai/program-course/ai-engineer) ✅活 | ❌ 无 |
+| 4 | AI Engineer 简历 + 面试 | $39 | 视频课 | [/program-course/ai-e](https://jracademy.ai/program-course/ai-e) ✅活 | `ai-engineer-resume-interview/`（讲座 deck，非商品页） |
+| 5 | AI Engineer 训练营（课程 + P3 职业孵化器） | $3500+GST | 直播课 | [/program-course/ai-engineer-bootcamp](https://jracademy.ai/program-course/ai-engineer-bootcamp) ✅活 | `ai-engineer-bootcamp/` |
+| 6 | 大模型应用开发 · 真项目训练营 | 暂定 8999 | 直播课 | [/program-course/ai-engineer-cn](https://jracademy.ai/program-course/ai-engineer-cn) | `ai-engineer-cn/` |
 | 7 | AI Engineer 训练营 + DevOps 视频课（组合包） | $5000+GST | 直播+视频 | 🔴 **官网无页面**，只和 sales 沟通过可以这样搭配卖 | ❌ 无 |
-| 8 | AI Engineer 项目（单独报名 Dispatch AI） | $1980+GST（学员）/ $2600+GST（非学员） | 项目 | [/program-course/ai-agent](https://jiangren.com.au/program-course/ai-agent) ✅活 | ❌ 无 |
-| 9 | AI Engineer 高薪 Offer VIP 计划 | $5500 服务费 + Offer Package 的 7% | 1-on-1 | [/ai-engineer-vip](https://jiangren.com.au/ai-engineer-vip) ✅活 | ❌ 无 |
+| 8 | AI Engineer 项目（单独报名 Dispatch AI） | $1980+GST（学员）/ $2600+GST（非学员） | 项目 | [/program-course/ai-agent](https://jracademy.ai/program-course/ai-agent) ✅活 | ❌ 无 |
+| 9 | AI Engineer 高薪 Offer VIP 计划 | $5500 服务费 + Offer Package 的 7% | 1-on-1 | [/ai-engineer-vip](https://jracademy.ai/ai-engineer-vip) ✅活 | ❌ 无 |
 | 10 | AI Engineer 高薪 Offer VIP 预备计划（Jobpin AI 8 周企业项目） | $5500 | 项目 | 🔴 **无链接**，只和 sales 同步过 | ❌ 无 |
-| 11 | AI Engineer 全栈项目班 | $3599+GST | 全栈视频课 + 老师 AI Coding 项目陪跑 | [/program-course/web-code-bootcamp-or-learn-to-code-1](https://jiangren.com.au/program-course/web-code-bootcamp-or-learn-to-code-1) | `web-code-bootcamp-or-learn-to-code-1/` |
-| 12 | 数据工程 AI 项目陪跑 | $3999+GST | 数据工程视频课 + 项目陪跑 | [/program-course/data-engineer-data-analyst](https://jiangren.com.au/program-course/data-engineer-data-analyst) | `data-engineer-data-analyst/` |
+| 11 | AI Engineer 全栈项目班 | $3599+GST | 全栈视频课 + 老师 AI Coding 项目陪跑 | [/program-course/web-code-bootcamp-or-learn-to-code-1](https://jracademy.ai/program-course/web-code-bootcamp-or-learn-to-code-1) | `web-code-bootcamp-or-learn-to-code-1/` |
+| 12 | 数据工程 AI 项目陪跑 | $3999+GST | 数据工程视频课 + 项目陪跑 | [/program-course/data-engineer-data-analyst](https://jracademy.ai/program-course/data-engineer-data-analyst) | `data-engineer-data-analyst/` |
 | 13 | DevOps AI 项目陪跑（Dispatch AI） | 纯视频 $999 / 视频+陪跑 $3550+GST | DevOps 视频课 + 项目陪跑 | 🟠 官网未更新（课件：[/curriculum/techscrum-devops/curriculum.html](https://jracademy.ai/curriculum/techscrum-devops/curriculum.html)） | `techscrum-devops/` |
-| 14 | AI Agent & MCP 项目实战营 | $465+GST | 视频课 | [/program-course/mcp](https://jiangren.com.au/program-course/mcp) ✅活 | ❌ 无 |
-| 15 | 职场 AI 提效实战营 | $960+GST（基础班 8 周）/ $2280+GST（进阶班 12 周） | 直播课 | [/program-course/ai-programming](https://jiangren.com.au/program-course/ai-programming) | `ai-programming/` |
-| 16 | Vibe Coding 提升班（for tech） | $770+GST | 直播课 | [/program-course/ai-builder](https://jiangren.com.au/program-course/ai-builder) | `ai-builder/` |
-| 17 | AI 产品经理 | $4000+GST | 视频课 + 直播课 | [/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst) | `business-analyst/` |
-| 18 | AI 一人创业营 | $2800+GST（一期）/ $3800+GST（二期起） | 线下直播课 | [/program-course/ai-solo-founder-bootcamp](https://jiangren.com.au/program-course/ai-solo-founder-bootcamp) | `ai-solo-founder-bootcamp/` |
-| 19 | AI 工作流提效营 · AI Workflow Bootcamp | $1599+GST | 直播课 | [/program-course/ai-adoption-bootcamp](https://jiangren.com.au/program-course/ai-adoption-bootcamp) | `ai-adoption-bootcamp/` |
-| 20 | AI 漫剧实战营 | $699+GST | 直播课 | [/program-course/ai-comic-drama-camp](https://jiangren.com.au/program-course/ai-comic-drama-camp) | `ai-comic-drama-camp/` |
+| 14 | AI Agent & MCP 项目实战营 | $465+GST | 视频课 | [/program-course/mcp](https://jracademy.ai/program-course/mcp) ✅活 | ❌ 无 |
+| 15 | 职场 AI 提效实战营 | $960+GST（基础班 8 周）/ $2280+GST（进阶班 12 周） | 直播课 | [/program-course/ai-programming](https://jracademy.ai/program-course/ai-programming) | `ai-programming/` |
+| 16 | Vibe Coding 提升班（for tech） | $770+GST | 直播课 | [/program-course/ai-builder](https://jracademy.ai/program-course/ai-builder) | `ai-builder/` |
+| 17 | AI 产品经理 | $4000+GST | 视频课 + 直播课 | [/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst) | `business-analyst/` |
+| 18 | AI 一人创业营 | $2800+GST（一期）/ $3800+GST（二期起） | 线下直播课 | [/program-course/ai-solo-founder-bootcamp](https://jracademy.ai/program-course/ai-solo-founder-bootcamp) | `ai-solo-founder-bootcamp/` |
+| 19 | AI 工作流提效营 · AI Workflow Bootcamp | $1599+GST | 直播课 | [/program-course/ai-adoption-bootcamp](https://jracademy.ai/program-course/ai-adoption-bootcamp) | `ai-adoption-bootcamp/` |
+| 20 | AI 漫剧实战营 | $699+GST | 直播课 | [/program-course/ai-comic-drama-camp](https://jracademy.ai/program-course/ai-comic-drama-camp) | `ai-comic-drama-camp/` |
 
 > 前 10 个是 **AI Engineer 岗位方向本线**；11–14 是**相邻技术岗方向**（全栈 / 数据 / DevOps / Agent 专项）；15–20 是**其它 AI 方向产品**（AI Coding / 产品经理 / 创业 / 职场提效 / 内容创作），不属于 AI Engineer 阶梯，一并收录方便老板整体调用。
 
@@ -41,7 +41,7 @@
 ## 二、逐个产品详情
 
 ### 1. AI Engineer 入门 — $299+GST · 视频课 · 随时开课
-🔗 https://jiangren.com.au/program-course/ai-engineer-rag ✅ 已验证在售（原价 $399，现 $299）
+🔗 https://jracademy.ai/program-course/ai-engineer-rag ✅ 已验证在售（原价 $399，现 $299）
 
 **卖点（top5）**
 - **理解 AI 工程思维**：帮助学习者从 AI 工具使用者 → AI 工程思维。课程讲清楚：LLM 在系统中的角色 / Prompt、RAG、Agent 的工程区别 / AI 如何接入真实系统
@@ -52,7 +52,7 @@
 ---
 
 ### 2. AI Engineer 进阶：从 RAG 到 Agent 与模型调优 — $1999+GST · 视频课 · 随时开课
-🔗 https://jiangren.com.au/program-course/ai-engineer-rag-agent ✅ 已验证在售（原价 $2099，现 $1999 · 16 个 Phase）
+🔗 https://jracademy.ai/program-course/ai-engineer-rag-agent ✅ 已验证在售（原价 $2099，现 $1999 · 16 个 Phase）
 
 **卖点（top5）**
 - 从 RAG Demo → Production AI System：真正 AI 工程能力
@@ -64,14 +64,14 @@
 ---
 
 ### 3. AI Engineer 核心技术实战课（入门 + 进阶合集） — $2180+GST · 视频课 · 随时开课
-🔗 https://jiangren.com.au/program-course/ai-engineer ✅ 已验证在售（官网名「AI Engineer 视频自学班」，原价 $3299，现 $2180 · 22 个 module · 140+ 节视频）
+🔗 https://jracademy.ai/program-course/ai-engineer ✅ 已验证在售（官网名「AI Engineer 视频自学班」，原价 $3299，现 $2180 · 22 个 module · 140+ 节视频）
 
 **卖点**：产品 1 与产品 2 的全部卖点合集（理解 AI 工程思维 / 深度聚焦 RAG / 系统掌握核心组件 / 建立技术地图 + 从 RAG Demo 到 Production / Agent 与 Multi-Agent 架构 / RAG Evaluation / LangChain·LangGraph·MCP / 模型调优与 Embedding Fine-tuning）
 
 ---
 
 ### 4. AI Engineer 简历 + 面试 — $39 · 视频课 · 随时开课
-🔗 https://jiangren.com.au/program-course/ai-e ✅ 已验证在售（官网名「AI Engineer简历+面试视频课」）
+🔗 https://jracademy.ai/program-course/ai-e ✅ 已验证在售（官网名「AI Engineer简历+面试视频课」）
 📎 配套讲座课件（**非商品页，不要当购买链接发给客户**）：https://jracademy.ai/curriculum/ai-engineer-resume-interview/?page=1
 > ✅ **2026-08-19 上线**。此前因后台「新增课程保存不了」长期未上线（Ada 8/12 记录），已由 Ada 于 8/19 解决并上架。
 
@@ -80,7 +80,7 @@
 ---
 
 ### 5. AI Engineer 训练营（课程 + P3 职业孵化器） — $3500+GST · 直播课
-🔗 https://jiangren.com.au/program-course/ai-engineer-bootcamp ✅ 已验证在售（官网含 GST 显示 $3,850）
+🔗 https://jracademy.ai/program-course/ai-engineer-bootcamp ✅ 已验证在售（官网含 GST 显示 $3,850）
 📅 **开课**：AI Engineer 06 期美国班 / AI Engineer 07 期澳洲班
 
 **卖点（top5）**
@@ -95,7 +95,7 @@
 ---
 
 ### 6. 大模型应用开发 · 真项目训练营 — 暂定 8999 · 直播课
-🔗 https://jiangren.com.au/program-course/ai-engineer-cn　（**slug 不动**，只改显示名）
+🔗 https://jracademy.ai/program-course/ai-engineer-cn　（**slug 不动**，只改显示名）
 📛 **2026-08-19 改名**（Ada 定）：原「AI 应用开发工程师训练营（国内版）」→「**大模型应用开发 · 真项目训练营**」
 > 依据 `_research/jr-china-gtm-2026.md` §5.2：①「大模型应用开发」= BOSS 直聘岗位原词，搜索/投流/简历三处对得上；②「真项目」是唯一差异化钩子，直指竞品「项目千人一面、一追问就废」的软肋；③「训练营」避开已被占的"实战营/培养计划/高手班"；④ 删掉「国内版」这个内部口径。
 > ⚠️ `LANDING_PAGE_AUDIT.md` 强调：**技术栈副标「RAG、Agent、MCP 与私有化部署」是原名最好的部分，改名时必须保留**。推荐完整写法：
@@ -122,7 +122,7 @@
 ---
 
 ### 8. AI Engineer 项目（单独报名 Dispatch AI 项目） — 项目
-🔗 https://jiangren.com.au/program-course/ai-agent ✅ 已验证在售（官网名「AI Engineer 项目实习 02 期」）
+🔗 https://jracademy.ai/program-course/ai-agent ✅ 已验证在售（官网名「AI Engineer 项目实习 02 期」）
 👤 **授课老师：Lance**
 💰 $1980+GST（AI Engineer 班学员价）/ $2600+GST（非学员价）
 📅 **开课：每期课程结束开始做项目**
@@ -132,7 +132,7 @@
 ---
 
 ### 9. AI Engineer 高薪 Offer VIP 计划 — $5500 服务费 + Offer Package 的 7% · 1-on-1
-🔗 https://jiangren.com.au/ai-engineer-vip ✅ 已验证在线
+🔗 https://jracademy.ai/ai-engineer-vip ✅ 已验证在线
 👤 **主导师：Jason**
 📅 随时
 
@@ -164,7 +164,7 @@
 ---
 
 ### 11. AI Engineer 全栈项目班 — $3599+GST
-🔗 https://jiangren.com.au/program-course/web-code-bootcamp-or-learn-to-code-1
+🔗 https://jracademy.ai/program-course/web-code-bootcamp-or-learn-to-code-1
 　 Curriculum：https://jracademy.ai/curriculum/web-code-bootcamp-or-learn-to-code-1/curriculum.html（**还没更新到官网**）
 👤 **老师**：悉尼 winston ／ 墨尔本 Peter ／ 布里斯班 Joe ／ 阿德莱德 Paco
 📅 **31 期开始改版成为线下项目小班课，3-5 人开班，招满即开**
@@ -179,7 +179,7 @@
 ---
 
 ### 12. 数据工程 AI 项目陪跑 — $3999+GST
-🔗 https://jiangren.com.au/program-course/data-engineer-data-analyst
+🔗 https://jracademy.ai/program-course/data-engineer-data-analyst
 👤 **老师：Jevy**
 📅 **3-5 人开班，招满即开**
 
@@ -197,7 +197,7 @@
 ---
 
 ### 14. AI Agent & MCP 项目实战营 — $465+GST · 视频课
-🔗 https://jiangren.com.au/program-course/mcp ✅ 已验证在售（官网显示讲师 Tianyi Li · 15.5 小时）
+🔗 https://jracademy.ai/program-course/mcp ✅ 已验证在售（官网显示讲师 Tianyi Li · 15.5 小时）
 
 **卖点（top5）**
 - 从 0 搭建 MCP Server，掌握智能体核心协议
@@ -208,7 +208,7 @@
 ---
 
 ### 15. 职场 AI 提效实战营 — $960+GST（基础班 8 周）/ $2280+GST（进阶班 12 周）· 直播课
-🔗 https://jiangren.com.au/program-course/ai-programming
+🔗 https://jracademy.ai/program-course/ai-programming
 👤 **老师：待定**（Hyna 可以上基础班）
 📅 **开课：待定**
 📝 **Ada 备注：需要改个名字做 900 人民币促销，增加销量**
@@ -222,7 +222,7 @@
 ---
 
 ### 16. Vibe Coding 提升班（for tech） — $770+GST · 直播课
-🔗 https://jiangren.com.au/program-course/ai-builder
+🔗 https://jracademy.ai/program-course/ai-builder
 👤 **老师：Lightman、Rick**
 📅 **第二期已经开课**
 
@@ -236,7 +236,7 @@
 ---
 
 ### 17. AI 产品经理 — $4000+GST · 视频课 + 直播课 · 随时开课
-🔗 https://jiangren.com.au/program-course/business-analyst
+🔗 https://jracademy.ai/program-course/business-analyst
 
 **卖点（top5）**
 - 从零系统学习 BA 职业知识体系：课程会系统讲清 Business Analyst 的完整知识体系
@@ -248,7 +248,7 @@
 ---
 
 ### 18. AI 一人创业营 — $2800+GST（一期）/ $3800+GST（二期起）· 线下直播课
-🔗 https://jiangren.com.au/program-course/ai-solo-founder-bootcamp
+🔗 https://jracademy.ai/program-course/ai-solo-founder-bootcamp
 👤 **老师：Lightman、Ray、Stan、Michael（AI Marketing）、朱依晨（AI 视频）**
 📅 **第一期已开班**
 
@@ -260,7 +260,7 @@
 ---
 
 ### 19. AI 工作流提效营 · AI Workflow Bootcamp — $1599+GST · 直播课
-🔗 https://jiangren.com.au/program-course/ai-adoption-bootcamp
+🔗 https://jracademy.ai/program-course/ai-adoption-bootcamp
 👤 **老师：Vanessa、Lightman、Patrick**
 📅 **开课：待定**
 
@@ -276,7 +276,7 @@ AI 工作流提效营是一门面向在职人士的 **8 周** AI 落地实战课
 ---
 
 ### 20. AI 漫剧实战营 — $699+GST · 直播课
-🔗 https://jiangren.com.au/program-course/ai-comic-drama-camp
+🔗 https://jracademy.ai/program-course/ai-comic-drama-camp
 👤 **老师：朱依晨**
 📅 **开课：待定**
 

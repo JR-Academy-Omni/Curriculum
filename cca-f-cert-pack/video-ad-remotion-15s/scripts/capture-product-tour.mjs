@@ -57,7 +57,7 @@ const browser = await chromium.launch({ headless: true, executablePath: CHROME }
 
 try {
   await record(browser, 'course-tour', async (page) => {
-    await page.goto('https://jiangren.com.au/certifications/exam/ccar-f', {
+    await page.goto('https://jracademy.ai/certifications/exam/ccar-f', {
       waitUntil: 'networkidle',
       timeout: 60_000,
     });
@@ -84,7 +84,7 @@ try {
   });
 
   await record(browser, 'demo-exam', async (page) => {
-    await page.goto('https://jiangren.com.au/certifications/exam/ccar-f/demo-exam', {
+    await page.goto('https://jracademy.ai/certifications/exam/ccar-f/demo-exam', {
       waitUntil: 'networkidle',
       timeout: 60_000,
     });

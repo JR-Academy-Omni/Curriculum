@@ -2,7 +2,7 @@
 
 > **Status**: ✅ Shipped (2026-04-11)
 > **Owner**: Stan Luo (CTO, Jobpin AI)
-> **Production URL**: https://jiangren.com.au/program-course/training/full-stack-developer-interview
+> **Production URL**: https://jracademy.ai/program-course/training/full-stack-developer-interview
 > **Curriculum URL**: https://jracademy.ai/curriculum/full-stack-developer-interview/curriculum.html
 
 ---
@@ -77,7 +77,7 @@
 Production
 ├── api.jiangren.com.au           # 数据库 (Training/Modules/Programs/Lessons)
 ├── jracademy.ai/curriculum/   # 静态 HTML (curriculum.html)
-└── jiangren.com.au/program-course/training/full-stack-developer-interview  # 课程详情页
+└── jracademy.ai/program-course/training/full-stack-developer-interview  # 课程详情页
 ```
 
 ### 4.3 关键资源映射

@@ -430,7 +430,7 @@ W11 Demo Day    → 三城联合 Demo Day + Networking Tour
 |------|------------------|-----------------|
 | AI Engineer Bootcamp 老学员 | 千级 | ⭐⭐⭐⭐⭐ |
 | OpenClaw Bootcamp 老学员 | 百级 | ⭐⭐⭐⭐ |
-| jiangren.com.au 中文站精准流量 | 万级月活 | ⭐⭐⭐ |
+| jracademy.ai 中文站精准流量 | 万级月活 | ⭐⭐⭐ |
 | 公众号 / 小红书既有粉丝 | 万级 | ⭐⭐⭐ |
 | 历届 JR 训练营校友群 | 千级 | ⭐⭐⭐⭐ |
 

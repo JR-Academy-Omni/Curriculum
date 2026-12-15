@@ -8,7 +8,7 @@
 
 这份规划最容易踩的坑，是把这门课当成"还没上线、要从零设计怎么卖"。事实不是这样：
 
-- **课程已经在 production 上线**，`production-ids.json` 里有真实 `trainingId: 6510338e4e6d79002bf31ee1`，销售页 `https://jiangren.com.au/program-course/it-career-support` 能正常打开。
+- **课程已经在 production 上线**，`production-ids.json` 里有真实 `trainingId: 6510338e4e6d79002bf31ee1`，销售页 `https://jracademy.ai/program-course/it-career-support` 能正常打开。
 - **已经卖过至少两期**：Cohort 1 开班 2024/01/14，Cohort 2 开班 2024/06/26（数据来源见 `PERSONAS.md` 第 0 节）。
 - **现在只有一个价格，不是三档**：正价 A$199+GST，早鸟 A$90+GST（同上来源，2026-07-03 从销售页抓取，本次会话没有重新去销售页复核，如果价格最近改过以销售页当场为准）。
 - **`public/prod-state.json` 这份文件不存在** —— 这是 Skills Data Manager 同步用的本地缓存快照，它不存在只说明这门课从来没跑过那条自动同步链路去生成快照，**不代表课程没上线**（trainingId 是真的，销售页价格是真的）。所以下面凡是引用"现在正在卖的价格"，都是从销售页/PERSONAS.md 来的真实数据，不是占位提案；凡是"建议新增的档位/价格"，才是没有验证过的提案，需要跟运营/销售对一遍再拍板。

@@ -11,12 +11,12 @@
 | 项 | 值 |
 |---|---|
 | 课程 slug | `it-career-support` |
-| 语言范围 | 只中文站。这门课的销售页（`https://jiangren.com.au/program-course/it-career-support`）、目标人群描述、师资介绍全部是中文，且这次调研里能定位到的相关真实用户讨论（V2EX、新足迹）也全是中文社区。没看到任何英文版素材或英文用户群体的迹象，所以暂不建 `PERSONAS.en.md`。如果以后发现有本地澳洲雇主/英文求职者也在用这门课，要另开一份，不能直接把中文 persona 翻译过去用（翻译过去的 persona 是假的，中文求职者和本地雇主关心的完全是两码事）。 |
+| 语言范围 | 只中文站。这门课的销售页（`https://jracademy.ai/program-course/it-career-support`）、目标人群描述、师资介绍全部是中文，且这次调研里能定位到的相关真实用户讨论（V2EX、新足迹）也全是中文社区。没看到任何英文版素材或英文用户群体的迹象，所以暂不建 `PERSONAS.en.md`。如果以后发现有本地澳洲雇主/英文求职者也在用这门课，要另开一份，不能直接把中文 persona 翻译过去用（翻译过去的 persona 是假的，中文求职者和本地雇主关心的完全是两码事）。 |
 | 本次性质 | 从零创建（init），不是 refresh。任务交代里提到的「覆盖率 0.15」这个数字，我翻遍了 `curriculum/it-career-support/` 全部文件和整个仓库都没找到出处，大概率是记混了别的课程——这门课本来就没有 PERSONAS.md，谈不上什么覆盖率。 |
 | 这门课的真实状态（容易被搞错的一点） | 这门课**已经在 production 上线**，不是待发布的新课。`production-ids.json` 里有真实 trainingId `6510338e4e6d79002bf31ee1`，`skills-data/training-outlines/it-career-support.json` 里 `isShown: true`，销售页能正常打开、有真实定价（原价 A$199+GST，早鸟 A$90+GST）。这个背景很重要：这不是一张白纸课程，运营已经用「早鸟半价」这套杠杆卖了至少两期（Cohort 1: 2024/01/14，Cohort 2: 2024/06/26），下面写 persona 的时候要把这个「已经在卖、已经有真实市场反馈」的背景当成前提，不能当成「我们要去猜一个完全没上过线的课卖给谁」。 |
 | 上次更新 | 2026-07-03 |
 | 建议下次 refresh | 2027-01-03（6 个月后）。到时候手上应该已经有真实的咨询记录和学员反馈，可以把下面标「⚠️ 待补」的字段换成真数据。 |
-| Ground truth 来源汇总（本次用了什么） | (1) 生产销售页 `https://jiangren.com.au/program-course/it-career-support`（2026-07-03 抓取）；(2) V2EX 帖子 2 条（`us.v2ex.com/t/992640`、`www.v2ex.com/t/889980`）；(3) 新足迹论坛帖子 1 条（`oursteps.com.au/bbs/forum.php?mod=viewthread&tid=1751224`，这条是唯一直接讨论我们自己机构的第三方真实帖子）；(4) `curriculum/it-career-support/public/outline.json` 里的 `targetAudience` 字段（这是运营自己写的目标人群描述，不是用户调研，只能当"这门课设计时想卖给谁"的参考，不能当 persona 本身的证据） |
+| Ground truth 来源汇总（本次用了什么） | (1) 生产销售页 `https://jracademy.ai/program-course/it-career-support`（2026-07-03 抓取）；(2) V2EX 帖子 2 条（`us.v2ex.com/t/992640`、`www.v2ex.com/t/889980`）；(3) 新足迹论坛帖子 1 条（`oursteps.com.au/bbs/forum.php?mod=viewthread&tid=1751224`，这条是唯一直接讨论我们自己机构的第三方真实帖子）；(4) `curriculum/it-career-support/public/outline.json` 里的 `targetAudience` 字段（这是运营自己写的目标人群描述，不是用户调研，只能当"这门课设计时想卖给谁"的参考，不能当 persona 本身的证据） |
 | 调研副产品（和 persona 无关但顺手记一笔） | 搜"匠人教育"会搜到另一家完全不相关的公司（`jiangrenjiaoyu.com`，2005 年建校专做央企国企入职辅导，黑猫投诉上有虚假承诺类投诉）。这家跟我们的"匠人学院"没有任何关系，只是中文名字接近。这次没把它的任何信息当 ground truth 用，只是提醒——以后做 SEO 或看用户反馈时，如果搜到"匠人教育"的负面评价，先确认是不是搞错了公司。 |
 
 ---

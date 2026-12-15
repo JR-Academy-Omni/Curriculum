@@ -7,7 +7,7 @@ export const courseSources: Record<string, CourseSource> = {
  breadcrumbs:{label:'Google · Breadcrumbs',url:'https://developers.google.com/search/docs/appearance/structured-data/breadcrumb'},
  starter:{label:'Google · SEO基础',url:'https://developers.google.com/search/docs/fundamentals/seo-starter-guide'},
  helpful:{label:'Google · 内容与E-E-A-T',url:'https://developers.google.com/search/docs/fundamentals/creating-helpful-content'},
- lovable:{label:'匠人 · 真实页面',url:'https://jiangren.com.au/wiki/lovable-guide/01-what-is-lovable'},
+ lovable:{label:'匠人 · 真实页面',url:'https://jracademy.ai/wiki/lovable-guide/01-what-is-lovable'},
  mdnUrl:{label:'MDN · What is a URL?',url:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL'},
  mdn:{label:'MDN · HTTP 404',url:'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404'},
  simon:{label:'Simon Willison · About',url:'https://simonwillison.net/about/'},

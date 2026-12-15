@@ -694,7 +694,7 @@ def render_poster() -> str:
       <div class="alt">开课时间 / 学费请咨询顾问<br>完整大纲：<b>jracademy.ai/curriculum/ai-programming/</b></div>
     </div>
     <div class="legal">零基础 · 全程线上直播 · 不教编程语法。本课不承诺就业结果、不承诺任何收入结果。</div>
-    <div class="brand">JIANGREN.COM.AU</div>
+    <div class="brand">JRACADEMY.AI</div>
   </div>
 </div>
 
@@ -1880,7 +1880,7 @@ Cowork（写需求 + 想思路）
 
 我学的不是编程，是 — 怎么把想法"描述清楚"让 AI 做。
 
-这门课叫《职场 AI 产出力实战营》（People-First AI Coding），由匠人学院（jiangren.com.au）出品。
+这门课叫《职场 AI 产出力实战营》（People-First AI Coding），由匠人学院（jracademy.ai）出品。
 
 推荐给在职做产品 / 想转型 / 想做 MVP 的 connections。
 

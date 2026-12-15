@@ -222,7 +222,7 @@ purpose: 规范一份给投资人 / VC / 天使 / exited founder / 加速器的�
 - **目的**：让投资人相信这个 cohort 靠谱、值得来。
 - **核心信息**：匠人学院既有资产 = 这个 cohort 转得起来的底气。
 - **必含要素**（卡片，引用量级标"商务确认精确数"）：
-  - 平台：jiangren.com.au「全球华人学习 AI 第一站」+ 32 门课 + InteractiveLab / Learn / Wiki / Roadmap（PRD §9 / CLAUDE.md）。
+  - 平台：jracademy.ai「全球华人学习 AI 第一站」+ 32 门课 + InteractiveLab / Learn / Wiki / Roadmap（PRD §9 / CLAUDE.md）。
   - 校友鱼塘：AI Engineer Bootcamp（千级）+ OpenClaw（百级）+ 历届校友群 —— 首期 70% 生源来自内部鱼塘（PRD §7.1 / §7.2，量级标"商务确认精确数"）。
   - 澳洲本地：三城（墨/悉/布）已配 Tutor + 本地嘉宾资源（PRD §6.2）—— 全球华人创业课里唯一有澳洲本地 footprint 的。
   - 主理人 / 团队：`[Lightman + 核心团队 · 商务确认实名]`（不编履历）。

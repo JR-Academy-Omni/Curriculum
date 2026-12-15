@@ -14,7 +14,7 @@
 
 ### 为什么 slug 不改
 
-1. URL `jiangren.com.au/course/ai-adoption-bootcamp` 已上线、Google 已索引、有反向链接。改 slug = 几十~几百页 404 + Google 索引清零 + GSC 数据断层。CLAUDE.md 最高级铁律「禁止修改已上线 URL 结构」明确禁止。
+1. URL `jracademy.ai/course/ai-adoption-bootcamp` 已上线、Google 已索引、有反向链接。改 slug = 几十~几百页 404 + Google 索引清零 + GSC 数据断层。CLAUDE.md 最高级铁律「禁止修改已上线 URL 结构」明确禁止。
 2. 外部链接（小红书、微信公众号、海报二维码、合作 BD 材料）全部用了旧 URL，改 slug 全死链。
 3. 显示名 ≠ slug 是好设计。slug 是技术 ID，显示名是给用户看的字符串，两者本就该解耦。
 4. 给"再改回来"留安全网 — 这次重定位是基于 reality check 的赌注，赌"在岗提效"卖得动。如失败，name/title/description 改回去即可，slug 没动 = SEO / 后台数据零损失。

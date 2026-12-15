@@ -50,7 +50,7 @@
 |---|---|---|---|
 | C1 | 原 PPT 26 页：手袋养护文章、顾客与搜索截图 | 从用户困惑到内容任务 | 原稿历史素材；观察任务与文章的对应，不承诺当前排名，也不冒充当前 SERP |
 | C2 | 原 PPT 33、42、47、75–78 页：realestate.com.au 等房产 / 装修 / 内链案例 | 搜索意图、摘要、图片、层级与锚文本 | 历史图像；照片、结果和地址分别核对。78 页 DOM 地址与卡片地址不同，不能说成同一房源的前后证据 |
-| C3 | [匠人 Lovable 指南入口](https://jiangren.com.au/wiki/lovable-guide)与[本次读取到的章节页](https://jiangren.com.au/wiki/lovable-guide/01-what-is-lovable) | 信息文章的任务、内容层级、原 URL 到章节的承接 | 本次网页读取发现入口导向章节页；课堂前用浏览器核实响应链、DOM、canonical 与当前布局，再记录实际值。未验证作者署名、索引、排名或转化 |
+| C3 | [匠人 Lovable 指南入口](https://jracademy.ai/wiki/lovable-guide)与[本次读取到的章节页](https://jracademy.ai/wiki/lovable-guide/01-what-is-lovable) | 信息文章的任务、内容层级、原 URL 到章节的承接 | 本次网页读取发现入口导向章节页；课堂前用浏览器核实响应链、DOM、canonical 与当前布局，再记录实际值。未验证作者署名、索引、排名或转化 |
 | C4 | [MDN：404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404) | 精确技术说明、请求响应示例、问题排查与来源 | 已读取正文与示例；它是解释 HTTP 404 的正常文档页，不因为标题有 404 就说明该文档请求返回 404 |
 | C5 | [Simon Willison 的 About 页面](https://simonwillison.net/about/)与[LLM 编程经验文章](https://simonwillison.net/2025/Mar/11/using-llms-for-code/) | 个人网站、经验内容、项目链接、方法及利益披露 | 已读取本人介绍、披露与文章。可观察证据组织方法；个人简介中的经历仍应沿独立来源核对，不称为 Google 的作者认证或 E-E-A-T 得分 |
 | C6 | 原 PPT 49–51、63–72 页的 CSR / SSR / SSG 流程 | 正文何时生成、何时到达、何时能操作 | 机制图来自原稿；以当前官方 JS SEO 文档更新解释。不能凭一个框架名确认真实页面的渲染结果 |

@@ -20,7 +20,7 @@
 | Prod Training ID | `68d27c49150c9d0071939f7a` | `prod-state.json` |
 | 定位 | 零基础 Cursor + AI 从想法到产品上线（入门 / 大众线）| outline.json |
 | 主题色 | `#FF7B5A` 暖珊瑚 + JR Neo-Brutalism | DESIGN.md |
-| 基础班定价（AUD 预售）| **$860**（原 $960，10% off，前 10 名）| jiangren.com.au 销售页 curl |
+| 基础班定价（AUD 预售）| **$860**（原 $960，10% off，前 10 名）| jracademy.ai 销售页 curl |
 | 进阶班定价（AUD 预售）| **$1360**（原 $2080，35% off）| 同上 |
 | 多币种 | USD $559/$884 · CNY ¥4042/¥6388 · SGD/MYR/GBP 已配 | 销售页 regionalPrices |
 | 02 期开课日 | 2025-11-16（已开课 113 lessons）| prod-state.json |
@@ -60,7 +60,7 @@ MASTER.md（本文件）  ← 执行调度台（这周谁干什么 / 卡在哪 /
 
 | 数据 | 真相源 | 怎么 verify |
 |------|--------|------------|
-| 定价 | `curl https://jiangren.com.au/program-course/ai-programming` → `pricingOptions` | 销售页 SSR |
+| 定价 | `curl https://jracademy.ai/program-course/ai-programming` → `pricingOptions` | 销售页 SSR |
 | Training schema | `tools/skills-data-manager/SCHEMA_REFERENCE.md` | 改字段必读 |
 | 02 期 lessons | `curriculum/ai-programming/public/prod-state.json` | SDM Refresh 拉 |
 | outline 唯一数据源 | `curriculum/ai-programming/public/outline.json` | 编辑这个，sync 时推到 prod |

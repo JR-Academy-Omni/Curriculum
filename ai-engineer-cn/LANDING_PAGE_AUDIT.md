@@ -1,6 +1,6 @@
 # `ai-engineer-cn` 落地页体检报告
 
-> 审查对象：https://jiangren.com.au/program-course/ai-engineer-cn （2026-08-19 抓取）
+> 审查对象：https://jracademy.ai/program-course/ai-engineer-cn （2026-08-19 抓取）
 > 参照：[`../_research/china-ai-course-market-2026.md`](../_research/china-ai-course-market-2026.md) 竞品调研 ｜ [`../_research/jr-china-gtm-2026.md`](../_research/jr-china-gtm-2026.md) 国内 GTM
 > 结论一句话：**页面骨架比国内多数竞品都扎实，但缺的全是"下单前最后三分钟要看的东西"。名字不是当前最该改的（它排第 5）。**
 
@@ -90,7 +90,7 @@
 
 ### P0-4 · 境内访问与微信打开的问题
 
-`jiangren.com.au` 是澳洲域名和服务器。国内用户会遇到：**加载慢、图片刷不出来、微信内打开可能被拦**。
+`jracademy.ai` 是澳洲域名和服务器。国内用户会遇到：**加载慢、图片刷不出来、微信内打开可能被拦**。
 
 我们 90% 的国内流量会来自微信（顾问私聊、朋友圈、群），**页面打不开 = 前面所有工作归零**。
 

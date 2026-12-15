@@ -41,7 +41,7 @@ export default function S05b2_EngineeringConvergence() {
 							ENGINEERING · 方向趋势
 						</div>
 						<span style={{ fontFamily: fonts.mono, fontSize: 11, color: '#555', fontWeight: 700 }}>
-							jiangren.com.au · 2026 技术岗收敛图
+							jracademy.ai · 2026 技术岗收敛图
 						</span>
 					</div>
 					<h2 style={{
@@ -317,7 +317,7 @@ export default function S05b2_EngineeringConvergence() {
 						color: 'rgba(255,255,255,0.7)',
 						fontWeight: 700,
 					}}>
-						图源 · jiangren.com.au · 2026 Engineering 趋势图
+						图源 · jracademy.ai · 2026 Engineering 趋势图
 					</div>
 				</motion.div>
 			</div>

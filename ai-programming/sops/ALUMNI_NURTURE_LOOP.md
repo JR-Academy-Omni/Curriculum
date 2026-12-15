@@ -202,7 +202,7 @@ Q4：学员本职是 marketing / 运营 / 内容吗？
 
 - 后端 `referrals` collection（schema 在 gap audit Top4 提到）
 - ApplyForm 增加 referralCode 字段
-- Alumni 在 admin 自助生成 referral link：`jiangren.com.au/program-course/ai-programming?ref=alumni_<userId>`
+- Alumni 在 admin 自助生成 referral link：`jracademy.ai/program-course/ai-programming?ref=alumni_<userId>`
 - UTM 自动归因 + admin Referral 看板
 
 ### 3.3 朋友圈裂变机制

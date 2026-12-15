@@ -95,7 +95,7 @@ open http://localhost:5188/bootcamp
 Sync 完成 + admin 配置完，验收：
 
 - [ ] `https://jracademy.ai/curriculum/gp-program-workshop/curriculum.html` 200（已通过）
-- [ ] `https://jiangren.com.au/program-course/gp-program-workshop` 显示销售页（admin 配 publishStatus=APPROVED 后生效）
+- [ ] `https://jracademy.ai/program-course/gp-program-workshop` 显示销售页（admin 配 publishStatus=APPROVED 后生效）
 - [ ] 课程出现在用户『我的课程』 / 课程列表里（Sync 写入后端 Training 即生效）
 - [ ] 支付链接能跳到 29 AUD 收款
 - [ ] 录播链接邮件模板就位（admin 平台层处理）

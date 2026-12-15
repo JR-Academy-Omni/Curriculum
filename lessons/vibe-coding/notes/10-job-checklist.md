@@ -4,7 +4,7 @@
 
 - 求职不是"投简历"，是一套 **4 个 Checklist** 的系统工程
 - 4 个 checklist 各自独立、缺一不可
-- 资源链接：[Web Checklist Wiki](https://jiangren.com.au/wiki/web/12cdd76b576d8054957ad755c0bb6588)
+- 资源链接：[Web Checklist Wiki](https://jracademy.ai/wiki/web/12cdd76b576d8054957ad755c0bb6588)
 
 > 讲师提示：先把 4 个 checklist 名字念一遍，让学员心里有结构。
 
@@ -55,7 +55,7 @@
 
 ## 10.5 收尾 · 4 个 Checklist 闭环
 
-> 讲师提示：4 个 Checklist 都做齐 = 求职闭环；缺一个就漏漏。完整内容在 jiangren.com.au wiki。
+> 讲师提示：4 个 Checklist 都做齐 = 求职闭环；缺一个就漏漏。完整内容在 jracademy.ai wiki。
 
 - Resume + LinkedIn + 求职信 + 面试 = 完整漏斗
 - 任何一环掉链子 = 整个求职周期拉长 1-3 个月

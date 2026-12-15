@@ -87,7 +87,7 @@ export default function S35_SelfCheck() {
 				>
 					<div>
 						<div style={{ fontFamily: fonts.mono, fontSize: 12, color: colors.yellow, letterSpacing: 2, marginBottom: 4 }}>SCAN / VISIT</div>
-						<div style={{ fontSize: 22, fontWeight: 700 }}>jiangren.com.au/career-impact-map</div>
+						<div style={{ fontSize: 22, fontWeight: 700 }}>jracademy.ai/career-impact-map</div>
 					</div>
 					<motion.div
 						initial={{ scale: 0, rotate: -10 }}

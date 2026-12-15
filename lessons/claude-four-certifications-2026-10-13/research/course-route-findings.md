@@ -6,12 +6,12 @@
 
 四项学习中心均返回 HTTP 200：
 
-- Claude Certified Associate – Foundations：https://jiangren.com.au/certifications/exam/ccao-f/learn
-- Claude Certified Developer – Foundations：https://jiangren.com.au/certifications/exam/ccdv-f/learn
-- Claude Certified Architect – Foundations：https://jiangren.com.au/certifications/exam/ccar-f/learn
-- Claude Certified Architect – Professional：https://jiangren.com.au/certifications/exam/ccar-p/learn
+- Claude Certified Associate – Foundations：https://jracademy.ai/certifications/exam/ccao-f/learn
+- Claude Certified Developer – Foundations：https://jracademy.ai/certifications/exam/ccdv-f/learn
+- Claude Certified Architect – Foundations：https://jracademy.ai/certifications/exam/ccar-f/learn
+- Claude Certified Architect – Professional：https://jracademy.ai/certifications/exam/ccar-p/learn
 
-四项第一章入口形态均为 `https://jiangren.com.au/certifications/exam/{slug}/learn/exam-overview`，返回 HTTP 200。
+四项第一章入口形态均为 `https://jracademy.ai/certifications/exam/{slug}/learn/exam-overview`，返回 HTTP 200。
 
 Playwright 新建匿名浏览器上下文真实 body 读回：
 

@@ -34,7 +34,7 @@ for i,(time,body) in enumerate(agenda):
     y=300+i*84;e += [text(120,y,355,60,time,33,RED,True),text(510,y,980,60,body,36,DARK,True)]
 
 partners=[
-('S04_JRAcademy','JR Academy 匠人学院','jr-logo.png','面向华人学习者与科技从业者的\nIT 与 AI 教育平台。','通过课程、项目实践与职业支持，\n帮助学习者提升技能、连接行业。','https://jiangren.com.au/about'),
+('S04_JRAcademy','JR Academy 匠人学院','jr-logo.png','面向华人学习者与科技从业者的\nIT 与 AI 教育平台。','通过课程、项目实践与职业支持，\n帮助学习者提升技能、连接行业。','https://jracademy.ai/about'),
 ('S05_ANNG','ANNG Gallery','anng-logo.png','位于 South Melbourne 的\n艺术与科技交流空间。','结合数字、互动与传统艺术，\n为展览、分享与社区活动创造相遇的场所。','https://www.anng.gallery/'),
 ('S06_ZPark','中关村科技企业家协会','zpark-logo.jpg','服务科技企业与创业者的行业协会。','围绕科技成果转化、创业辅导与资源对接，\n促进企业交流与创新合作。','https://www.chitec.cn/article/93/1a/a93e323543ec6d25d66b5d0dd170931a.html'),
 ]

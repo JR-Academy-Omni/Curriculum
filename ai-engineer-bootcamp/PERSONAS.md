@@ -1,6 +1,6 @@
 # AI Engineer Bootcamp 目标用户画像 PERSONAS.md
 
-> 🌐 **市场范围：本文档 = 中国 / 澳洲市场（中文站，jiangren.com.au）。** 美国市场（在美华人）是平行文档 [`PERSONAS.us.md`](./PERSONAS.us.md)，签证类型、薪酬水平、常用平台完全不同，两份不能互相套用（比如美区用户不刷脉脉/Boss/抖音，主要在一亩三分地/Blind/北美小红书）。
+> 🌐 **市场范围：本文档 = 中国 / 澳洲市场（中文站，jracademy.ai）。** 美国市场（在美华人）是平行文档 [`PERSONAS.us.md`](./PERSONAS.us.md)，签证类型、薪酬水平、常用平台完全不同，两份不能互相套用（比如美区用户不刷脉脉/Boss/抖音，主要在一亩三分地/Blind/北美小红书）。
 >
 > 课程：AI Engineer Bootcamp（12 周技术课 + 12 周 P3 职业孵化，从 Context Engineering 一路教到 RAG / Agent / 微调 / Eval）
 > 首版由 `/target-user-persona-mapper init` 生成于 2026-06-16；本版是第一次真实数据调研后的重写，2026-07-03。
@@ -27,7 +27,7 @@
 | Slug | ai-engineer-bootcamp | — |
 | 课程定位 | 12 周技术课 + 12 周 P3 职业孵化，从"会调 API"练到"能搭 RAG/Agent/微调"的全栈 AI 工程能力 | `public/outline.json` courseObjective |
 | 课程方定义的招生对象 | 有 Python + REST API 基础的软件工程师 / 数据科学家 / ML 工程师 / DevOps 工程师 / AI 创业者，云平台（AWS/Azure）+ Git 基础，level="中级进阶" | `public/outline.json` targetAudience / suitable / prerequisiteknowledge |
-| **真实定价（新，本次核实）** | 官网标价 **$3,850 AUD**，第 5 期招生促销价 **$3,000 AUD** | `https://jiangren.com.au/program-course/ai-engineer-bootcamp`（WebFetch 抓取，下面有可靠性说明）|
+| **真实定价（新，本次核实）** | 官网标价 **$3,850 AUD**，第 5 期招生促销价 **$3,000 AUD** | `https://jracademy.ai/program-course/ai-engineer-bootcamp`（WebFetch 抓取，下面有可靠性说明）|
 | **真实招生结果（新，本次核实）** | 销售页写"200+ 人验证过的课"、"30+ 校友真实 offer"，并列了 3 个具体职位案例：Senior Software Engineer（年薪含 Super 共 $212,800 AUD）、Macquarie Group Senior Associate、EY Senior Consultant - AI Engineer | 同上销售页 |
 | **真实招生历史（新，本次核实）** | Production 后端真实记录着 4 期招生：01 期 69 节课、02 期 85 节课、04 期 95 节课、05 期（现在这期，招生中）286 节课。**期数序列缺了 03 期，原因不明，没查到，不要在任何对外文案里瞎猜为什么** | `public/prod-state.json`，快照时间 2026-04-21 |
 | 中英文双轨 | 是，英文站画像见平行文档 `PERSONAS.us.md`，两边人群不一样，不互译 | — |
@@ -166,7 +166,7 @@
 |---|---------|---------|-----------|
 | GT-01 | 课程方定义 | `curriculum/ai-engineer-bootcamp/public/outline.json` 的 targetAudience / suitable / prerequisiteknowledge / highlights / features | 中等——这是课程方对招生对象的官方定义，能锁定"这门课要求什么背景"，但不是用户自己说的话，不能替代真实访谈 |
 | GT-02 | 真实生产数据 | `curriculum/ai-engineer-bootcamp/public/prod-state.json`，programs 字段记录 4 期真实招生（01/02/04/05 期），快照时间 2026-04-21 | 中等——证明课程确实开过 4 期、结构是真实的，但不含任何学员画像信息，只是"课程存在且在运营"的证据 |
-| GT-03 | 真实销售页 | `https://jiangren.com.au/program-course/ai-engineer-bootcamp`，2026-07 用 WebFetch 抓取，拿到定价（$3,850 / $3,000 AUD）、招生规模宣传语（200+ 人 / 30+ 校友 offer）、3 个具体 offer 案例、12 道 FAQ | 较强但有转述风险——WebFetch 走的是 AI 总结页面内容，不是逐字节核对原始 HTML，数字类信息（价格、薪资）建议找 Aurora 人工截图复核后再用于对外文案 |
+| GT-03 | 真实销售页 | `https://jracademy.ai/program-course/ai-engineer-bootcamp`，2026-07 用 WebFetch 抓取，拿到定价（$3,850 / $3,000 AUD）、招生规模宣传语（200+ 人 / 30+ 校友 offer）、3 个具体 offer 案例、12 道 FAQ | 较强但有转述风险——WebFetch 走的是 AI 总结页面内容，不是逐字节核对原始 HTML，数字类信息（价格、薪资）建议找 Aurora 人工截图复核后再用于对外文案 |
 | GT-04 | V2EX 真实帖子 | `https://v2ex.com/t/1114631`（"程序员 10 年，想转做 AI 应用方向"）+ `https://www.v2ex.com/t/1130764`（"35+失业前端转AI训练师"）| 中等偏弱——样本只有 2-3 条相关帖子，第一条跟 Persona C 高度吻合可直接引用原话，第二条讨论的是不同职业方向（数据标注员而非 AI Engineer），只能提取"对培训班的警惕情绪"这一层通用信号，不能套用具体诉求 |
 | GT-05 | 公开网络无第三方评价 | 多次 WebSearch（"匠人学院 AI训练营 评价 靠谱吗"等），搜出来的全是官网自己的内容或跟 JR 无关的泛泛"如何选AI培训机构"文章 | 这本身是一条事实：这门课在公开互联网上几乎没有讨论度，没被骂也没被夸。含义是不能假设"用户已经听说过我们在犹豫要不要报"，更可能是第一次接触点就是海报或销售页本身 |
 | 其余字段（决策周期、日常活跃平台除 V2EX 已印证部分外、信任谁、大部分不信什么、购买触发器、异议原话、触达 ROI 排序）| ⚠️ AI 推测 | 没有可指向的真实来源 | 这是目前最大的缺口，也是权重最高的缺口 |

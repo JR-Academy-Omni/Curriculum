@@ -2,8 +2,8 @@
 
 日期：2026-10-22。owner 已明确授权部署，并要求独立 Custom Page。
 
-- 官网入口：`https://jiangren.com.au/program-course/enterprise-ai-automation-bootcamp`。
-- 英文入口：`https://jiangren.com.au/en/program-course/enterprise-ai-automation-bootcamp`。
+- 官网入口：`https://jracademy.ai/program-course/enterprise-ai-automation-bootcamp`。
+- 英文入口：`https://jracademy.ai/en/program-course/enterprise-ai-automation-bootcamp`。
 - 完整静态大纲与示例：官网 `public/course-previews/enterprise-ai-automation-bootcamp/`，随同一官网镜像发布。
 - 来源：本目录 `public/outline.json`；网站价格直接从该 JSON 投影读取，不创建第二套定价。
 - 官网沿用 Register A、语义 token、共享 Button、导航和 next-intl。

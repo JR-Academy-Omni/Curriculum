@@ -3,7 +3,7 @@
 活动事实、议程、项目介绍与明确顺序：用户于 2026-09-30 提供的完整活动稿。旧版 PROJECTS.md 仅提供已存在的项目 logo。
 
 ## 合作伙伴
-- JR Academy：https://jiangren.com.au/about
+- JR Academy：https://jracademy.ai/about
 - ANNG Gallery：https://www.anng.gallery/
 - 中关村科技企业家协会：https://www.chitec.cn/article/93/1a/a93e323543ec6d25d66b5d0dd170931a.html
 - 新金山：https://newgoldmountain.io/ ，加入入口：https://newgoldmountain.io/join ，本次经实际 HTTP 200 页面内容核实。
@@ -17,8 +17,8 @@
 微信二维码原图注明 10 月 7 日前有效。解码成功不等于已通过微信客户端实际入群。
 
 ## 10月与11月活动预告
-- 10月：https://jiangren.com.au/events/6a979c1b24431e1a2806fd18 ，2026年10月28日（周三）。
-- 11月：https://jiangren.com.au/events/6a97ae7a24431e1a28184797 ，2026年11月25日（周三）。
+- 10月：https://jracademy.ai/events/6a979c1b24431e1a2806fd18 ，2026年10月28日（周三）。
+- 11月：https://jracademy.ai/events/6a97ae7a24431e1a28184797 ，2026年11月25日（周三）。
 - 两场正文明确写17:30–20:30、ANNG Gallery、Level 17, 60 Albert Road, South Melbourne VIC 3205。
 - 系统页头北京时间15:30–18:30与正文在夏令时下相差一小时。用户已确认PPT均按正文17:30–20:30（墨尔本当地时间）。本任务未修改活动网站。
 

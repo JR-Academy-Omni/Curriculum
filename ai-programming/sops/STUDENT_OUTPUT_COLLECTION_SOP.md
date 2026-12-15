@@ -238,7 +238,7 @@ ai-programming 基础班 6 周（42 天）、进阶班 8 周（56 天）。本 S
 - 提交人邮箱必填（用于后续联系）
 - 提交后自动发感谢邮件（含 release 同意书 PDF 附件）
 - Form responses 同步到 Google Sheets `ai-programming-portfolio-{cohort}` 让 Beta 看
-- Form URL 短链：`jiangren.com.au/r/portfolio-cohort-02`（找 Dev 配 redirect）
+- Form URL 短链：`jracademy.ai/r/portfolio-cohort-02`（找 Dev 配 redirect）
 
 ### 3.3 直接 git PR（高质量学员通道）
 

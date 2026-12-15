@@ -110,7 +110,7 @@ export default function S23_PricingCta() {
 						))}
 					</div>
 					<div style={{ marginTop: 16, padding: '10px 12px', background: colors.yellow, border: `2px solid ${colors.black}`, fontFamily: fonts.mono, fontSize: 14, fontWeight: 800, textAlign: 'center', letterSpacing: 0.5 }}>
-						👉 报名官网: jiangren.com.au/programs/web-code-bootcamp-or-learn-to-code
+						👉 报名官网: jracademy.ai/programs/web-code-bootcamp-or-learn-to-code
 					</div>
 				</motion.div>
 			</div>

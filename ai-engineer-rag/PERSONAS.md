@@ -20,7 +20,7 @@
 | Course 中文名 | AI Engineer 入门（`ai-engineer-bootcamp` 12 周旗舰营的 4 周入门版，self-paced，不分期开班） | outline.json |
 | 语言 / 站点 | 仅中文站（未见英文版素材，本轮不建 `PERSONAS.en.md`） | — |
 | **生产环境 Training ID** | `695f55f8d6221b0fef013efb` | **生产环境 API** `GET /admin-cms/trainings?search=AI Engineer` 核实，slug/name 与本地 outline.json 完全一致 |
-| **真实定价** | 原价 **$399 AUD**，优惠价 **$299 AUD**（⚠️ 不是 training 文档里的 `tuition: 599`，那是历史遗留字段没人在用）| **生产环境 API** `GET /admin-cms/programs/by-training/{trainingId}`（program 记录 `6959ff4c084cf0f0766c9936`）+ WebFetch 销售页 `jiangren.com.au/program-course/ai-engineer-rag` 交叉核实一致 |
+| **真实定价** | 原价 **$399 AUD**，优惠价 **$299 AUD**（⚠️ 不是 training 文档里的 `tuition: 599`，那是历史遗留字段没人在用）| **生产环境 API** `GET /admin-cms/programs/by-training/{trainingId}`（program 记录 `6959ff4c084cf0f0766c9936`）+ WebFetch 销售页 `jracademy.ai/program-course/ai-engineer-rag` 交叉核实一致 |
 | **当前招生状态** | 正常招生中，未下架未隐藏，销售页有"加入购物车"+"免费试学 3 节"入口 | **生产环境 API**（`shouldShowInCourseArrangement: true` / `hideSchedule: false` / `isDeleted: false`）+ WebFetch 销售页确认 |
 | **真实 cohort 数量** | 从 2026-01-04 建课到查询时刻（2026-07-03）只有 1 条 program 记录，从未开过第 2 期。这不是数据缺口——这门课是 `type: video` 自主节奏课，不按期开班，"只有一个滚动招生的 program" 本身就是这个产品形态该有的样子 | **生产环境 API** `GET /admin-cms/programs/next-phase/{trainingId}` 返回 `nextPhase: 2`（意思是如果要开新一期编号会是 2，反证目前没有 phase 2）|
 | **真实学员数** | 3 人 | **生产环境 API** program 记录 `studentCount` 字段，查询时刻真实值 |
@@ -168,7 +168,7 @@ sources:
   - type: public_web_fetch
     date: 2026-07-03
     content: 销售页真实价格/招生状态/无学员案例
-    location: https://jiangren.com.au/program-course/ai-engineer-rag
+    location: https://jracademy.ai/program-course/ai-engineer-rag
     weight: 0.05
   - type: local_jobs_cache
     date: 2026-05-09（已快 2 个月未更新，需要重跑）
@@ -299,7 +299,7 @@ sources:
 |----|------|------|--------|---------|------------|
 | GT-01 | production_api | 2026-07-03 | trainingId+定价+cohort+学员数+syllabus 核对 | `api.jiangren.com.au/admin-cms`（trainings / programs/by-training / programs/next-phase / syllabuses） | A, B, C, §0 |
 | GT-02 | outline_json | — | targetAudience/courseObjective/suitable 字段 | `curriculum/ai-engineer-rag/public/outline.json` | A, B, C |
-| GT-03 | public_web_fetch | 2026-07-03 | 1 页 | `https://jiangren.com.au/program-course/ai-engineer-rag` | A, B |
+| GT-03 | public_web_fetch | 2026-07-03 | 1 页 | `https://jracademy.ai/program-course/ai-engineer-rag` | A, B |
 | GT-04 | local_jobs_cache（已快 2 个月未更新）| 2026-05-09 | 3 条真实岗位 | `curriculum/ai-engineer-rag/public/jobs/2026-05-09.json` | A, C |
 | GT-05 | public_web_search | 2026-07-03 | 若干篇（未存档 URL 列表）| WebSearch "软件工程师 AI Engineer 转型"，非本课专属 | A |
 | GT-06 | v2ex_browse（非关键词搜索，弱信号）| 2026-07-03 | 4 节点约 40 条热帖标题 | V2EX `topics/show.json` | A（平台字段）|

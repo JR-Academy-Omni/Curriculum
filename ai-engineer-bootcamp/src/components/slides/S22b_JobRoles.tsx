@@ -134,7 +134,7 @@ export default function S22b_JobRoles() {
 							color: '#555',
 							fontWeight: 700,
 						}}>
-							📊 jiangren.com.au/ai-new-jobs · 全部直接 map 到本 Bootcamp
+							📊 jracademy.ai/ai-new-jobs · 全部直接 map 到本 Bootcamp
 						</div>
 					</div>
 
@@ -469,7 +469,7 @@ export default function S22b_JobRoles() {
 						color: 'rgba(255,255,255,0.72)',
 						fontWeight: 700,
 					}}>
-						完整 23 个 AI 新岗位 → jiangren.com.au/ai-new-jobs
+						完整 23 个 AI 新岗位 → jracademy.ai/ai-new-jobs
 					</div>
 				</motion.div>
 			</div>

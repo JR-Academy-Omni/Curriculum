@@ -41,7 +41,7 @@ export default function S31b_AdOPC() {
 
 				<motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}
 					style={{ marginTop: 24, fontFamily: fonts.mono, fontSize: 15.5, fontWeight: 700, color: 'rgba(255,255,255,0.65)' }}>
-					jiangren.com.au/program-course/ai-solo-founder-bootcamp · JR Academy 学 AI 来匠人
+					jracademy.ai/program-course/ai-solo-founder-bootcamp · JR Academy 学 AI 来匠人
 				</motion.div>
 			</div>
 		</Slide>

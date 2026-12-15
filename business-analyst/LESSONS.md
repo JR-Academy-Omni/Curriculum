@@ -45,7 +45,7 @@
 ### L01 · Welcome
 **Video** · 120 min
 
-**lesson id**: `68e9e9559d92161156a7afc2` · **teacher**: Ling Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68e9e9559d92161156a7afc2` · **teacher**: Ling Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -80,7 +80,7 @@
 ### L02 · AI基础概念及应用场景
 **Video** · 120 min
 
-**lesson id**: `68e9e98e9d92161156a7b7df` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68e9e98e9d92161156a7b7df` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -272,7 +272,7 @@ AI 可协助的常见 PM/BA 任务：
 ### L03 · AI 产品经理与 AI Builder：岗位与边界
 **Video** · 120 min
 
-**lesson id**: `68e9e9e19d92161156a7c0f9` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68e9e9e19d92161156a7c0f9` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -460,7 +460,7 @@ Builder：模型/工具选型、原型搭建、流程集成、评测
 ### L04 · AI 核心概念与术语
 **Video** · 120 min
 
-**lesson id**: `68e9ea099d92161156a7c2f7` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68e9ea099d92161156a7c2f7` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -718,7 +718,7 @@ Agent：AI 应用的未来方向
 ### L05 · AI典型应用场景分析
 **Video** · 120 min
 
-**lesson id**: `68e9ea2e9d92161156a7ceb3` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68e9ea2e9d92161156a7ceb3` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1011,7 +1011,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L06 · 工具与账号配置：Notion / Jira / ChatGPT
 **InteractiveLab** 🔬hello-ai · 60 min
 
-**lesson id**: `68e9ea5c9d92161156a7d0a3` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68e9ea5c9d92161156a7d0a3` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1027,7 +1027,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L07 · AI基础知识 - Week 0
 **Quiz** · 60 min
 
-**lesson id**: `68e9ea9b9d92161156a7d429` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68e9ea9b9d92161156a7d429` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1055,7 +1055,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L08 · 全栈班和 DevOps 班大项目 Bootstrap
 **Workshop** 🔴LIVE · 60 min
 
-**lesson id**: `68ea0bb79d92161156aa6d30` · **teacher**: Lightman Wang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0bb79d92161156aa6d30` · **teacher**: Lightman Wang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1070,7 +1070,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L09 · Web 全栈班 P3 项目汇报
 **Workshop** 🔴LIVE · 60 min
 
-**lesson id**: `68ea0bee9d92161156aa7291` · **teacher**: Lightman Wang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0bee9d92161156aa7291` · **teacher**: Lightman Wang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -1083,7 +1083,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L10 · BA 解惑屋（1）
 **Video** · 60 min
 
-**lesson id**: `68ea0c3e9d92161156aa7c3a` · **teacher**: Ivy Gao · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0c3e9d92161156aa7c3a` · **teacher**: Ivy Gao · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1106,7 +1106,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L11 · BA 解惑屋（2）
 **Video** · 60 min
 
-**lesson id**: `68ea0c699d92161156aa7fed` · **teacher**: Ivy Gao · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0c699d92161156aa7fed` · **teacher**: Ivy Gao · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1129,7 +1129,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L12 · BA 解惑屋（3）
 **Video** · 60 min
 
-**lesson id**: `68ea0c909d92161156aa82c1` · **teacher**: Ivy Gao · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0c909d92161156aa82c1` · **teacher**: Ivy Gao · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1151,7 +1151,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L13 · BA 解惑屋（4）
 **Video** · 60 min
 
-**lesson id**: `68ea0cbd9d92161156aa8566` · **teacher**: Ivy Gao · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0cbd9d92161156aa8566` · **teacher**: Ivy Gao · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1173,7 +1173,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L14 · 进入 P3 项目之前的 QUIZ
 **Quiz** · 60 min
 
-**lesson id**: `68ea0cf59d92161156aa8d0e` · **teacher**: Yolanda Yang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0cf59d92161156aa8d0e` · **teacher**: Yolanda Yang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1191,7 +1191,7 @@ PM 要懂：输入类型、权限、模型选择、工作流设计
 ### L15 · DEFINITION OF DONE
 **Information** · 60 min
 
-**lesson id**: `68ea0d419d92161156aa9189` · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0d419d92161156aa9189` · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1240,7 +1240,7 @@ Epic DoD Examples:
 ### L16 · Web 全栈班 P3 项目介绍
 **Video** · 60 min
 
-**lesson id**: `68ea0d6a9d92161156aa9418` · **teacher**: Lightman Wang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0d6a9d92161156aa9418` · **teacher**: Lightman Wang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1255,7 +1255,7 @@ Web 全栈班 P3 项目介绍
 ### L17 · BA 在 P3 项目中的角色
 **Information** · 60 min
 
-**lesson id**: `68ea0d929d92161156aa97d0` · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0d929d92161156aa97d0` · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1285,7 +1285,7 @@ P3 项目流程拆解：
 ### L18 · 新手加入项目指南
 **Information** · 60 min
 
-**lesson id**: `68ea0dba9d92161156aa9d8b` · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0dba9d92161156aa9d8b` · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1343,7 +1343,7 @@ P3 项目流程拆解：
 ### L19 · AI产品经理&Builder实习
 **Workshop** 🔴LIVE · 60 min
 
-**lesson id**: `68ea0df39d92161156aa9fd9` · **teacher**: Lightman Wang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0df39d92161156aa9fd9` · **teacher**: Lightman Wang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1358,7 +1358,7 @@ AI产品经理&Builder实习
 ### L20 · 1v1 面试/简历辅导
 **Tutorial** · 120 min
 
-**lesson id**: `68ea0e309d92161156aaa30b` · **teacher**: Ling Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0e309d92161156aaa30b` · **teacher**: Ling Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1374,7 +1374,7 @@ AI产品经理&Builder实习
 ### L21 · BA 简历指导
 **Video** · 60 min
 
-**lesson id**: `68ea0e649d92161156aaa482` · **teacher**: Xin · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0e649d92161156aaa482` · **teacher**: Xin · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1398,7 +1398,7 @@ AI产品经理&Builder实习
 ### L22 · BA 面试指导
 **Video** · 60 min
 
-**lesson id**: `68ea0e8c9d92161156aaa855` · **teacher**: Xin · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0e8c9d92161156aaa855` · **teacher**: Xin · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -1412,7 +1412,7 @@ AI产品经理&Builder实习
 ### L23 · BA 如何写简历
 **Workshop** 🔴LIVE · 60 min
 
-**lesson id**: `68ea0ecb9d92161156aab0ba` · **teacher**: Xin · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0ecb9d92161156aab0ba` · **teacher**: Xin · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -1426,7 +1426,7 @@ AI产品经理&Builder实习
 ### L24 · Linkedin & CV
 **Workshop** 🔴LIVE · 60 min
 
-**lesson id**: `68ea0f009d92161156aab6b7` · **teacher**: Lightman Wang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0f009d92161156aab6b7` · **teacher**: Lightman Wang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1450,7 +1450,7 @@ AI产品经理&Builder实习
 ### L25 · Thoughtworks 面试经验分享
 **Video** · 60 min
 
-**lesson id**: `68ea0f2c9d92161156aac01f` · **teacher**: Yolanda Yang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0f2c9d92161156aac01f` · **teacher**: Yolanda Yang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -1464,7 +1464,7 @@ AI产品经理&Builder实习
 ### L26 · IS 专业毕业生回国求职经验分享
 **Video** · 60 min
 
-**lesson id**: `68ea0f509d92161156aac222` · **teacher**: Yolanda Yang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0f509d92161156aac222` · **teacher**: Yolanda Yang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -1477,7 +1477,7 @@ AI产品经理&Builder实习
 ### L27 · BA 优秀学员 Eric 工作经验分享
 **Video** · 60 min
 
-**lesson id**: `68ea0f779d92161156aac355` · **teacher**: Yolanda Yang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `68ea0f779d92161156aac355` · **teacher**: Yolanda Yang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -1491,7 +1491,7 @@ AI产品经理&Builder实习
 ### L28 · 如何撰写IT专业简历
 **Lesson** · 120 min
 
-**lesson id**: `6921cf1a83c15bc978ba3e2a` · **teacher**: Lightman Wang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `6921cf1a83c15bc978ba3e2a` · **teacher**: Lightman Wang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -1505,7 +1505,7 @@ AI产品经理&Builder实习
 ### L29 · 什么是AI Product Manangement
 **Video** · 60 min
 
-**lesson id**: `693141ee6167e14551f48f3c` · **teacher**: Huansong（Winston） Zeng · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693141ee6167e14551f48f3c` · **teacher**: Huansong（Winston） Zeng · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1600,7 +1600,7 @@ AI产品经理&Builder实习
 ### L30 · BA 自我提升宝典
 **Video** · 60 min
 
-**lesson id**: `693142266167e14551f49208` · **teacher**: Xin · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693142266167e14551f49208` · **teacher**: Xin · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1642,7 +1642,7 @@ AI产品经理&Builder实习
 ### L31 · BA 的工作流程
 **Video** · 60 min
 
-**lesson id**: `693142d56167e14551f4a446` · **teacher**: Ling Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693142d56167e14551f4a446` · **teacher**: Ling Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1676,7 +1676,7 @@ AI产品经理&Builder实习
 ### L32 · 什么是 Business Analyst(BA)
 **Video** · 60 min
 
-**lesson id**: `693143ab6167e14551f4abec` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693143ab6167e14551f4abec` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1726,7 +1726,7 @@ AI产品经理&Builder实习
 ### L33 · BA 成长 - Initiation Phase 简介
 **Video** · 60 min
 
-**lesson id**: `693143d26167e14551f4b2bb` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693143d26167e14551f4b2bb` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1747,7 +1747,7 @@ AI产品经理&Builder实习
 ### L34 · BA 成长 - Delivery Phase 简介
 **Video** · 60 min
 
-**lesson id**: `693143fb6167e14551f4b6cf` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693143fb6167e14551f4b6cf` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1773,7 +1773,7 @@ AI产品经理&Builder实习
 ### L35 · BA 成长 - Concept&Discovery Phases 简介
 **Video** · 60 min
 
-**lesson id**: `6931441f6167e14551f4b833` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `6931441f6167e14551f4b833` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1801,7 +1801,7 @@ AI产品经理&Builder实习
 ### L36 · BA 职业发展方向
 **Video** · 60 min
 
-**lesson id**: `693144516167e14551f4bab2` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693144516167e14551f4bab2` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -1834,7 +1834,7 @@ AI产品经理&Builder实习
 ### L37 · Workshop：行业案例：教育 / 电商 / 金融的 AI 产品形态
 **Lesson** · 120 min
 
-**lesson id**: `6931452d6167e14551f4bf8f` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `6931452d6167e14551f4bf8f` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2124,7 +2124,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L38 · AI 应用体验与分析实践
 **InteractiveLab** 🔬workplace-scenarios · 60 min
 
-**lesson id**: `6931456d6167e14551f4c226` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `6931456d6167e14551f4c226` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -2138,7 +2138,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L39 · 产品流程与BA职责 - Week 1
 **Quiz** · 60 min
 
-**lesson id**: `693145bb6167e14551f4c784` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693145bb6167e14551f4c784` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -2152,7 +2152,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L40 · 需求分析概述
 **Video** · 60 min
 
-**lesson id**: `693a6b7abf4e89f88e6c8b33` · **teacher**: Ling Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6b7abf4e89f88e6c8b33` · **teacher**: Ling Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2190,7 +2190,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L41 · 什么是需求
 **Video** · 60 min
 
-**lesson id**: `693a6cfdbf4e89f88e6c9f79` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6cfdbf4e89f88e6c9f79` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2223,7 +2223,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L42 · 如何挖掘需求
 **Video** · 60 min
 
-**lesson id**: `693a6d27bf4e89f88e6ca09b` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6d27bf4e89f88e6ca09b` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2257,7 +2257,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L43 · 如何做需求分析
 **Video** · 60 min
 
-**lesson id**: `693a6d4abf4e89f88e6ca21e` · **teacher**: Xin · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6d4abf4e89f88e6ca21e` · **teacher**: Xin · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -2271,7 +2271,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L44 · 编写有效的 User Story
 **Video** · 60 min
 
-**lesson id**: `693a6da3bf4e89f88e6ca4d3` · **teacher**: Ling Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6da3bf4e89f88e6ca4d3` · **teacher**: Ling Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2316,7 +2316,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L45 · 用户故事 User Story I
 **Video** · 60 min
 
-**lesson id**: `693a6de5bf4e89f88e6ca54d` · **teacher**: Xin · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6de5bf4e89f88e6ca54d` · **teacher**: Xin · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2369,7 +2369,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L46 · 用户故事 User Story II
 **Video** · 60 min
 
-**lesson id**: `693a6e13bf4e89f88e6ca665` · **teacher**: Xin · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6e13bf4e89f88e6ca665` · **teacher**: Xin · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2410,7 +2410,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L47 · 用户故事 User Story III
 **Video** · 60 min
 
-**lesson id**: `693a6e35bf4e89f88e6ca76b` · **teacher**: Xin · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6e35bf4e89f88e6ca76b` · **teacher**: Xin · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2456,7 +2456,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L48 · 如何书写和读懂 User Story
 **Video** · 60 min
 
-**lesson id**: `693a6e80bf4e89f88e6cab75` · **teacher**: Yolanda Yang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6e80bf4e89f88e6cab75` · **teacher**: Yolanda Yang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2481,7 +2481,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L49 · Story cards and Block Backlog
 **Video** · 60 min
 
-**lesson id**: `693a6edabf4e89f88e6cb2ef` · **teacher**: Ivy Gao · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6edabf4e89f88e6cb2ef` · **teacher**: Ivy Gao · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2514,7 +2514,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L50 · AI 小编剧：需求一键变用户故事
 **InteractiveLab** 🔬few-shot · 60 min
 
-**lesson id**: `693a6f59bf4e89f88e6cb78d` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6f59bf4e89f88e6cb78d` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -2528,7 +2528,7 @@ PPT内容适量，预留学员讨论、问问题时间。
 ### L51 · Agile - Week 2
 **Quiz** · 60 min
 
-**lesson id**: `693a6fc9bf4e89f88e6cbbb9` · **teacher**: Yolanda Yang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a6fc9bf4e89f88e6cbbb9` · **teacher**: Yolanda Yang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2543,7 +2543,7 @@ Agile - Quiz
 ### L52 · 软件开发流程基础
 **Video** · 60 min
 
-**lesson id**: `693a70ddbf4e89f88e6cc39c` · **teacher**: Ling Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a70ddbf4e89f88e6cc39c` · **teacher**: Ling Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2602,7 +2602,7 @@ Agile - Quiz
 ### L53 · 现代的开发 vs AI产品开发流程
 **Video** · 60 min
 
-**lesson id**: `693a89a4bf4e89f88e6f3b03` · **teacher**: Lightman Wang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a89a4bf4e89f88e6f3b03` · **teacher**: Lightman Wang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -2616,7 +2616,7 @@ Agile - Quiz
 ### L54 · Agile 基础 1
 **Video** · 60 min
 
-**lesson id**: `693a89cdbf4e89f88e6f3bcf` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a89cdbf4e89f88e6f3bcf` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2665,7 +2665,7 @@ Agile - Quiz
 ### L55 · Agile 基础 2：Scrum 框架
 **Video** · 60 min
 
-**lesson id**: `693a89eebf4e89f88e6f3cd6` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a89eebf4e89f88e6f3cd6` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2703,7 +2703,7 @@ Agile - Quiz
 ### L56 · Scrum Ceremonies 1: Stand-Up
 **Video** · 60 min
 
-**lesson id**: `693a8a11bf4e89f88e6f3e5e` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a8a11bf4e89f88e6f3e5e` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2738,7 +2738,7 @@ Agile - Quiz
 ### L57 · Scrum Ceremonies 2: Retro
 **Video** · 60 min
 
-**lesson id**: `693a8a3dbf4e89f88e6f4151` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a8a3dbf4e89f88e6f4151` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2775,7 +2775,7 @@ Agile - Quiz
 ### L58 · Scrum Ceremonies 3: Showcase
 **Video** · 60 min
 
-**lesson id**: `693a8a5dbf4e89f88e6f4219` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a8a5dbf4e89f88e6f4219` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2813,7 +2813,7 @@ Agile - Quiz
 ### L59 · Scrum Ceremonies 4: Elaboration
 **Video** · 60 min
 
-**lesson id**: `693a8a7dbf4e89f88e6f430a` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a8a7dbf4e89f88e6f430a` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2858,7 +2858,7 @@ Agile - Quiz
 ### L60 · Scrum Ceremonies 5: Planning
 **Video** · 60 min
 
-**lesson id**: `693a8aa6bf4e89f88e6f445b` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a8aa6bf4e89f88e6f445b` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2900,7 +2900,7 @@ Agile - Quiz
 ### L61 · GenAI-empowered BA 实战
 **Video** · 60 min
 
-**lesson id**: `693a954f6c24aaeec544155c` · **teacher**: Ling Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693a954f6c24aaeec544155c` · **teacher**: Ling Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2933,7 +2933,7 @@ Agile - Quiz
 ### L62 · User Story & Backlog - Week 2
 **Quiz** · 60 min
 
-**lesson id**: `693bc4dd69b317b9b007ff01` · **teacher**: Yolanda Yang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693bc4dd69b317b9b007ff01` · **teacher**: Yolanda Yang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2951,7 +2951,7 @@ User Story & Backlog - Quiz
 ### L63 · Stakeholder Interview
 **Video** · 60 min
 
-**lesson id**: `693bc67869b317b9b0080c7d` · **teacher**: Wendy Bai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `693bc67869b317b9b0080c7d` · **teacher**: Wendy Bai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -2981,7 +2981,7 @@ User Story & Backlog - Quiz
 ### L64 · PRD 结构：功能/流程/约束/指标
 **Video** · 60 min
 
-**lesson id**: `694c95f27e409b06546c5d53` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `694c95f27e409b06546c5d53` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -2996,7 +2996,7 @@ User Story & Backlog - Quiz
 ### L65 · Requirements Documentation Mindset
 **Video** · 60 min
 
-**lesson id**: `694c965e7e409b06546c6480` · **teacher**: Ivy Gao · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `694c965e7e409b06546c6480` · **teacher**: Ivy Gao · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3020,7 +3020,7 @@ User Story & Backlog - Quiz
 ### L66 · Requirements Documentation Case Study
 **Video** · 60 min
 
-**lesson id**: `694c96e57e409b06546c6a87` · **teacher**: Ivy Gao · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `694c96e57e409b06546c6a87` · **teacher**: Ivy Gao · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3091,7 +3091,7 @@ User Story & Backlog - Quiz
 ### L67 · How to respond/what do you need to do when you receive a request from a PO/Stakeholder
 **Video** · 60 min
 
-**lesson id**: `694c97627e409b06546c7115` · **teacher**: Ivy Gao · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `694c97627e409b06546c7115` · **teacher**: Ivy Gao · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3129,7 +3129,7 @@ User Story & Backlog - Quiz
 ### L68 · AI PRD 关键章节：数据/模型/伦理/安全
 **Video** · 60 min
 
-**lesson id**: `694c97927e409b06546c7354` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `694c97927e409b06546c7354` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3143,7 +3143,7 @@ User Story & Backlog - Quiz
 ### L69 · 原型协同：PRD 与 Figma / Jira 联动
 **Video** · 60 min
 
-**lesson id**: `694c97b57e409b06546c758c` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `694c97b57e409b06546c758c` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3157,7 +3157,7 @@ User Story & Backlog - Quiz
 ### L70 · PRD 示例评审：好文档的标准
 **Video** · 60 min
 
-**lesson id**: `694c98067e409b06546c7e56` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `694c98067e409b06546c7e56` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3170,7 +3170,7 @@ User Story & Backlog - Quiz
 ### L71 · Requirements and Stakeholder Management - Week 3
 **Quiz** · 60 min
 
-**lesson id**: `6951df946f6b26614633caa6` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `6951df946f6b26614633caa6` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3183,7 +3183,7 @@ User Story & Backlog - Quiz
 ### L72 · 从业务到 AI 需求：场景 → 能力 → 数据
 **Video** · 60 min
 
-**lesson id**: `695b625d2873cad90bab75c4` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `695b625d2873cad90bab75c4` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3230,7 +3230,7 @@ User Story & Backlog - Quiz
 ### L73 · AI助力需求分析案例
 **Video** · 60 min
 
-**lesson id**: `695b62862873cad90bab7a10` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `695b62862873cad90bab7a10` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3299,7 +3299,7 @@ AI 助力需求分析案例
 ### L74 · 撰写PRD需求文档实践：完成一份 AI 功能 PRD（含指标与风险)
 **InteractiveLab** 🔬business-writing · 60 min
 
-**lesson id**: `695b62bd2873cad90bab7c64` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `695b62bd2873cad90bab7c64` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3313,7 +3313,7 @@ AI 助力需求分析案例
 ### L75 · PRD 与文档规范测验 - Week 4
 **Quiz** · 60 min
 
-**lesson id**: `695b62e62873cad90bab8118` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `695b62e62873cad90bab8118` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3324,7 +3324,7 @@ AI 助力需求分析案例
 ### L76 · Prompt 工程原理与技巧
 **Video** · 60 min
 
-**lesson id**: `695b630b2873cad90bab891b` · **teacher**: Peiyao Li · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `695b630b2873cad90bab891b` · **teacher**: Peiyao Li · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3338,7 +3338,7 @@ AI 助力需求分析案例
 ### L77 · 多轮对话与记忆：上下文管理
 **Video** · 60 min
 
-**lesson id**: `696450380e32007ea0f9d0ad` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `696450380e32007ea0f9d0ad` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3401,7 +3401,7 @@ AI 助力需求分析案例
 ### L78 · 为“客服问答/需求拆解”写 3 套 Prompt 并 A/B 对比
 **InteractiveLab** 🔬prompt-evaluation · 60 min
 
-**lesson id**: `6964505a0e32007ea0f9d4b8` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `6964505a0e32007ea0f9d4b8` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3415,7 +3415,7 @@ AI 助力需求分析案例
 ### L79 · Prompt 工程测验 - Week 4
 **Quiz** · 60 min
 
-**lesson id**: `696450880e32007ea0f9d68c` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `696450880e32007ea0f9d68c` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3429,7 +3429,7 @@ AI 助力需求分析案例
 ### L80 · AI Programming 入门（1）
 **Lesson** · 180 min
 
-**lesson id**: `69674b06fa809e6d38a61ce6` · **teacher**: Ally Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69674b06fa809e6d38a61ce6` · **teacher**: Ally Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3458,7 +3458,7 @@ AI 助力需求分析案例
 ### L81 · AI Programming 入门（2）
 **Lesson** · 180 min
 
-**lesson id**: `69674b37fa809e6d38a626d3` · **teacher**: Ally Tang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69674b37fa809e6d38a626d3` · **teacher**: Ally Tang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3487,7 +3487,7 @@ AI 助力需求分析案例
 ### L82 · 前端 后端 API 入门介绍
 **Video** · 60 min
 
-**lesson id**: `69674bc7fa809e6d38a63597` · **teacher**: Yolanda Yang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69674bc7fa809e6d38a63597` · **teacher**: Yolanda Yang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3545,7 +3545,7 @@ AI 助力需求分析案例
 ### L83 · 四大 AI 原型模式概览 (Prompt/Fine-tune/RAG/Agent)
 **Video** · 180 min
 
-**lesson id**: `69772c33a39c9c5c3a8b12b5` · **teacher**: Tony Wang · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69772c33a39c9c5c3a8b12b5` · **teacher**: Tony Wang · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3790,7 +3790,7 @@ LangChain / LangGraph
 ### L84 · 二选一：搭建文档问答助手（ChatGPT 自定义 或 Notion Q&A）
 **InteractiveLab** 🔬qa-system-design · 60 min
 
-**lesson id**: `69a4ef61504b918f48680019` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69a4ef61504b918f48680019` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -3804,7 +3804,7 @@ LangChain / LangGraph
 ### L85 · 低/无代码 RAG 与自动化原型实战
 **Video** · 120 min
 
-**lesson id**: `69a4f6f9504b918f4869ad79` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69a4f6f9504b918f4869ad79` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3865,7 +3865,7 @@ BA 求职方向学员
 ### L86 · Agent 工作流设计与权限边界
 **Video** · 120 min
 
-**lesson id**: `69a4f760504b918f4869c979` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69a4f760504b918f4869c979` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -3926,7 +3926,7 @@ BA 求职方向学员
 ### L87 · AI自动化系统产品设计（PM/BA视角）
 **Video** · 120 min
 
-**lesson id**: `69a4f7a3504b918f4869d24e` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69a4f7a3504b918f4869d24e` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -4004,7 +4004,7 @@ BA 求职方向学员
 ### L88 · 知识库问答与 RAG 概念测验  - Week 5
 **Quiz** · 60 min
 
-**lesson id**: `69a4fe8a504b918f486b38e7` · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69a4fe8a504b918f486b38e7` · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -4038,7 +4038,7 @@ RAG 的基本结构与适用场景
 ### L89 · 打通一个可控的自动化链路：Notion → AI → Jira
 **InteractiveLab** 🔬prompt-chaining · 120 min
 
-**lesson id**: `69ae92cd87188c47e80346b8` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69ae92cd87188c47e80346b8` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -4053,7 +4053,7 @@ RAG 的基本结构与适用场景
 ### L90 · 自动化系统与 Agent 决策思维测验 - Week 6
 **Quiz** · 60 min
 
-**lesson id**: `69aeb6cf87188c47e80de2b4` · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69aeb6cf87188c47e80de2b4` · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 > ⚠️ **描述为空** — BA v2 PRD batch 处理
 
@@ -4064,7 +4064,7 @@ RAG 的基本结构与适用场景
 ### L91 · 自动化思维：从手工流程到系统流程
 **Video** · 120 min
 
-**lesson id**: `69afb5cdc24a6158eac00777` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69afb5cdc24a6158eac00777` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -4280,7 +4280,7 @@ Agent 与传统系统的区别
 ### L92 · Agent 思维：从执行动作到决策系统
 **Video** · 120 min
 
-**lesson id**: `69afb6a0c24a6158eac02d74` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69afb6a0c24a6158eac02d74` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -4511,7 +4511,7 @@ Agent 思维三层变化
 ### L93 · 自动化架构思维：系统边界与控制结构
 **Video** · 120 min
 
-**lesson id**: `69afb72cc24a6158eac03f17` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69afb72cc24a6158eac03f17` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 
@@ -4752,7 +4752,7 @@ BA 求职方向学员
 ### L94 · AI Agent 产品落地实战：从想法到上线
 **Video** · 120 min
 
-**lesson id**: `69afb8ffc24a6158eac06d81` · **teacher**: Vanessa Cai · **link**: [https://jiangren.com.au/program-course/business-analyst](https://jiangren.com.au/program-course/business-analyst)
+**lesson id**: `69afb8ffc24a6158eac06d81` · **teacher**: Vanessa Cai · **link**: [https://jracademy.ai/program-course/business-analyst](https://jracademy.ai/program-course/business-analyst)
 
 #### 描述（完整内容，可复用到其他课程）
 

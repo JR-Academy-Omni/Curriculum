@@ -585,7 +585,7 @@ class: text-center
 # AI Coding · From Idea to Product
 
 <div class="muted" style="margin-bottom: 12px; font-size: 18px;">
-45 个知识点 · 40 小时 · jiangren.com.au/roadmaps/ai-coding
+45 个知识点 · 40 小时 · jracademy.ai/roadmaps/ai-coding
 </div>
 
 <iframe

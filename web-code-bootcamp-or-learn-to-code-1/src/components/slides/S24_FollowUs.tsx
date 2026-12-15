@@ -25,7 +25,7 @@ export default function S24_FollowUs() {
 					style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginTop: 34 }}
 				>
 					{[
-						{ name: '官网', url: 'jiangren.com.au', bg: colors.red, icon: '🌐' },
+						{ name: '官网', url: 'jracademy.ai', bg: colors.red, icon: '🌐' },
 						{ name: '小红书', url: '@匠人学院', bg: colors.m7, icon: '📕' },
 						{ name: '公众号', url: '匠人学院', bg: colors.m5, icon: '📰' },
 						{ name: '知识库', url: '/learn', bg: colors.m4, icon: '📚' },

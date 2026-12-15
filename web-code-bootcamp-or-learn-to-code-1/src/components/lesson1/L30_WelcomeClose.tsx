@@ -79,7 +79,7 @@ export default function L30_WelcomeClose() {
 					}}
 				>
 					{[
-						{ k: 'jiangren.com.au', v: '所有内容入口' },
+						{ k: 'jracademy.ai', v: '所有内容入口' },
 						{ k: '微信群', v: '日常 Q&A · 同期 connection' },
 						{ k: '直播 #1 · 4-12 周日', v: '7pm AEST' },
 					].map((m) => (

@@ -22,7 +22,7 @@ OUTPUT_PATH = HERE / 'LESSONS.md'
 TRAINING_OUTLINE_PATH = Path(__file__).parent.parent.parent / 'skills-data' / 'training-outlines' / 'business-analyst.json'
 
 COURSE_SLUG = 'business-analyst'
-COURSE_PUBLIC_URL = f'https://jiangren.com.au/program-course/{COURSE_SLUG}'
+COURSE_PUBLIC_URL = f'https://jracademy.ai/program-course/{COURSE_SLUG}'
 
 # Natural phase boundaries (derived from Quiz titles "Week N" in outline)
 # Structure is currently 1-phase-94-lessons in outline.json; this is a purely

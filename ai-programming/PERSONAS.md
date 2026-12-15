@@ -17,7 +17,7 @@
 | Prod Training ID | `68d27c49150c9d0071939f7a` | prod-state.json |
 | 课程定位 | 零基础 Cursor + AI 从想法到产品上线（入门 / 大众线）| outline.json |
 | 语言 | 主中文站（en 字段存在但人群偏中文，英文站 persona 暂不建）| — |
-| **真实客单价**（AUD 预售）| 基础班 6 周 $860（原 $960）/ 进阶班 8 周 $1360（原 $2080）| jiangren.com.au 销售页 curl |
+| **真实客单价**（AUD 预售）| 基础班 6 周 $860（原 $960）/ 进阶班 8 周 $1360（原 $2080）| jracademy.ai 销售页 curl |
 | 多币种 | USD $559/$884 · CNY ¥4042/¥6388 · SGD/MYR/GBP | 销售页 regionalPrices |
 | 02 期 cohort | 已开课（2025-11-16，113 lessons）| prod-state.json |
 | **Ground truth 覆盖率** | **0.55** ✅ 阈值刚过（v0 0.25 → v0.5 enhance 2026-05-29）| 见 §6 |
@@ -33,7 +33,7 @@
 | GT-01 | `outline.json` targetAudience / suitable / prerequisiteknowledge | 0.10 | 课程方定义的 3 类目标人群 |
 | GT-02 | `prod-state.json` 02 期 113 lessons + 基础班 5 周 cohort 数据 | 0.10 | 真实已开课结构 |
 | GT-03 | 销售页 `content.ts` 6 KILL POINTS + 4 大交付物 + 6 FAQ + TIER_COMPARISON | 0.15 | Marketing 已落地的真实卖点描述 |
-| GT-04 | 真实定价（curl jiangren.com.au · 2 档预售）+ 多币种配置 | 0.10 | 销售决策依据 |
+| GT-04 | 真实定价（curl jracademy.ai · 2 档预售）+ 多币种配置 | 0.10 | 销售决策依据 |
 | GT-05 | JR 平台三圈用户画像（留学生在校 / 求职 active / 在职 AI 学习者）来自 `webinar-topic-feasibility` | 0.10 | 平台级（非本课专属）|
 | **GT-AI** | AI 推测（年龄 / 痛点 Top 3 / 决策周期 / 平台 / 信任 / 黑名单 / 触发器 / 异议）| **0.45** ⚠️ 仍偏高 | 待补 |
 

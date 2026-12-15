@@ -31,7 +31,7 @@
 
 | 课程 | 中文平台 | 中文落地页 URL | 英文平台 | 英文落地页 URL |
 |---|---|---|---|---|
-| W1 引流 | 小鹅通 | `jiangren.com.au/intro/ai-marketing-w1-xhs` | Stripe | `jiangren.com.au/en/intro/ai-marketing-w1-xhs` |
+| W1 引流 | 小鹅通 | `jracademy.ai/intro/ai-marketing-w1-xhs` | Stripe | `jracademy.ai/en/intro/ai-marketing-w1-xhs` |
 | W2 引流 | 小鹅通 | `/intro/ai-marketing-w2-geo` | Stripe | `/en/intro/ai-marketing-w2-geo` |
 | W3 引流 | 小鹅通 | `/intro/ai-marketing-w3-bot` | Stripe | `/en/intro/ai-marketing-w3-bot` |
 | W4 引流 | 小鹅通 | `/intro/ai-marketing-w4-report` | Stripe | `/en/intro/ai-marketing-w4-report` |

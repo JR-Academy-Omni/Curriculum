@@ -31,7 +31,7 @@
 - prod-state.json 已 `git checkout` 回滚到 4-21 旧 snapshot（535 lesson / 4 program 数据完整）
 
 ### 📋 后续动作
-- [ ] 拿新 ADMIN_TOKEN（登录 jiangren.com.au admin → devtools 复制 Bearer），更新 `tools/skills-data-manager/.env.local`
+- [ ] 拿新 ADMIN_TOKEN（登录 jracademy.ai admin → devtools 复制 Bearer），更新 `tools/skills-data-manager/.env.local`
 - [ ] 重跑 refresh-prod-state，再做一次 prod-vs-local diff
 - [ ] SDM bug — refresh 在 401 时不该返 `ok:true totalLessons:0`，应该 throw 'Token expired'
 

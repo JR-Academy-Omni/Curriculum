@@ -23,7 +23,7 @@ export default function S28_Closing() {
 				<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
 					style={{ borderRadius: 18, display: 'inline-flex', gap: 16, alignItems: 'center', padding: '16px 30px', marginTop: 34, background: colors.white, border, boxShadow: shadow }}>
 					<span style={{ fontFamily: fonts.mono, fontSize: 14, color: '#666', letterSpacing: 2 }}>JR ACADEMY</span>
-					<span style={{ fontSize: 18, fontWeight: 700 }}>全球华人学习 AI 第一站 · jiangren.com.au</span>
+					<span style={{ fontSize: 18, fontWeight: 700 }}>全球华人学习 AI 第一站 · jracademy.ai</span>
 				</motion.div>
 
 				<motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }}

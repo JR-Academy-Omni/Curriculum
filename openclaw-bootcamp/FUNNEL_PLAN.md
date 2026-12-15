@@ -39,7 +39,7 @@
 | 首期 Program 文档 `_id` | `69df357c4267524e901f1652` | `GET /admin-cms/programs/by-training/69df357b4267524e901f1645` |
 | Program 层 `tuition` | **`199`** | 同上，本轮完整 dump 该 Program 文档发现（PERSONAS.md 之前只查了 Training 层 `pricingOptions`，没查到这个 Program 层的字段，这是本轮新发现，补记在这里而不是回去改 PERSONAS.md） |
 | Program 层 `promoTuition` | `199`（和 `tuition` 相同，说明当时没有单独设置促销价，或者促销价就是原价） | 同上 |
-| 币种 | **未确认** — 返回的 JSON 里没有独立的 currency 字段。JR Academy 主体是澳洲公司（`jiangren.com.au`），这门课面向的又是中文站受众，理论上可能是 AUD 也可能是人民币计价换算成数字存储，本轮没有查到能确认币种的字段，不要在下游文档里擅自写成"$199 AUD"或"¥199"——两个都是未经证实的假设 | — |
+| 币种 | **未确认** — 返回的 JSON 里没有独立的 currency 字段。JR Academy 主体是澳洲公司（`jracademy.ai`），这门课面向的又是中文站受众，理论上可能是 AUD 也可能是人民币计价换算成数字存储，本轮没有查到能确认币种的字段，不要在下游文档里擅自写成"$199 AUD"或"¥199"——两个都是未经证实的假设 | — |
 | `studentCount` | `10`（真实报名人数） | 同上 |
 | `courseArrangement` | `[]` | 同上 |
 | `commenceCourseDate` / `completeDate` | `2026-04-22` / `2027-04-22`（正好相差一整年） | 同上 |

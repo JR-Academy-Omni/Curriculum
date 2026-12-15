@@ -11,7 +11,7 @@ priority: high
 > 版本：**v0.2（已上线 · 持续迭代）** — v0.1 是 38 页计划稿，本版同步到实际上线的 63 页结构
 > 项目代号：`ai-new-jobs-talk`
 > 线上地址：`jracademy.ai/curriculum/lessons/ai-new-jobs-talk/`（已部署，已现场讲过，反馈好）
-> 数据来源：`jiangren.com.au/ai-new-jobs`（23 个新岗位）+ `jiangren.com.au/career-impact-map`（78 个传统岗位 AI 风险地图）
+> 数据来源：`jracademy.ai/ai-new-jobs`（23 个新岗位）+ `jracademy.ai/career-impact-map`（78 个传统岗位 AI 风险地图）
 
 ---
 
@@ -97,7 +97,7 @@ priority: high
 
 1. **P01 · 封面** — 标题《AI 催生了哪些新岗位？》/ 副标题《23 个真实新工种 + 4 个盘点漏掉的》/ JR Academy logo / 日期
 2. **P02 · 一组反差数据** — 左半"过去 18 个月最快消失的岗位"（CRUD 程序员、SDR、手动 SEO、纯 UI 前端、QA 测试），右半"过去 18 个月最快出现的岗位"（AI Engineer +300%、AI Agent Developer +986%、Digital Agronomist +470%、AI Trainer +112%）。**立论**：AI 不是单纯杀岗位，而是同时**催生了一批全新岗位**
-3. **P03 · 为什么这次盘点不一样** — 三条标准：(1) 有公开雇主 JD（不是 LinkedIn 上的营销 title）；(2) 有可验证薪资范围；(3) 在 2023 年之前不存在或几乎不存在。**所有数据来自 `jiangren.com.au/ai-new-jobs` 的原始研究**
+3. **P03 · 为什么这次盘点不一样** — 三条标准：(1) 有公开雇主 JD（不是 LinkedIn 上的营销 title）；(2) 有可验证薪资范围；(3) 在 2023 年之前不存在或几乎不存在。**所有数据来自 `jracademy.ai/ai-new-jobs` 的原始研究**
 4. **P04 · 三大分类地图** — 一张分类总览图：技术岗 13（紫色）/ 治理管理岗 5（橙色）/ 行业垂直岗 5（青色）。承诺 "60 分钟内我们会过完这 23 个，其中 10 个深讲，再补 4 个盘点漏掉的"
 
 #### **Chapter 1 · 技术岗（13 个）**（9 页 / 12 min）
@@ -156,8 +156,8 @@ priority: high
     - **非技术背景 → AI Ethics Officer / GEO Specialist / AI Compliance**（路径：AI 必修课 + AI Marketing / Digital Marketing）
 37. **P37 · JR 学习入口** — 三张课程卡（不超过 3 张避免硬卖感）：AI Essentials Bootcamp（全员入门）/ AI Engineer Bootcamp（技术深度）/ Business Analyst Bootcamp（产品/业务方向）。每张卡只显示一句价值主张 + 价格 + 时长
 38. **P38 · 收尾 · Q&A 入口 + 资源** — 三个资源链接：
-    - 完整 23 岗位详情 → `jiangren.com.au/ai-new-jobs`
-    - 自检你现在的岗位 → `jiangren.com.au/career-impact-map`
+    - 完整 23 岗位详情 → `jracademy.ai/ai-new-jobs`
+    - 自检你现在的岗位 → `jracademy.ai/career-impact-map`
     - 加微信社群 / 1 对 1 咨询入口
 
 ---
@@ -195,7 +195,7 @@ priority: high
 ## 2. 内容口径与红线（必须遵守）
 
 ### 2.1 数据口径
-- 所有薪资数据**必须**来自 `jiangren.com.au/ai-new-jobs` 已公开的数据；不在该页面的数字（漏网之鱼 4 个除外）一律不上 slide
+- 所有薪资数据**必须**来自 `jracademy.ai/ai-new-jobs` 已公开的数据；不在该页面的数字（漏网之鱼 4 个除外）一律不上 slide
 - 漏网之鱼 4 个的数据需要现场拉外部源（Levels.fyi、Glassdoor、公司公开 JD），slide 上写明 "来源：xxx"
 - 所有"X% 增长"数据保留**月份和数据源**（如"LinkedIn 2025 Q3 报告"），不要孤数字
 

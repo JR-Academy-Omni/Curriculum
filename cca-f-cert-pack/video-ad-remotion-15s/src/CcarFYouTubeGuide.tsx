@@ -261,7 +261,7 @@ const CourseScene: React.FC = () => {
   const count = Math.round(interpolate(frame, [40, 150], [0, 479], clamp));
   return (
     <AbsoluteFill style={{opacity: fade(frame, 210)}}>
-      <BrowserShell label="jiangren.com.au · CCAR-F 学习与题库">
+      <BrowserShell label="jracademy.ai · CCAR-F 学习与题库">
         <Video src={staticFile('captures/demo-exam.webm')} muted trimBefore={300} objectFit="contain" style={{width: '100%', height: '100%', transform: 'scale(1.025)'}} />
         <div style={{position: 'absolute', left: 30, top: 28, width: 420, padding: '24px 28px', background: CORAL, color: PAPER, border: `2px solid ${INK}`, boxShadow: '9px 9px 0 #211916'}}>
           <div style={{fontSize: 72, lineHeight: 1, fontWeight: 950}}>{count}</div>

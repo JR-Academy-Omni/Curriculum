@@ -108,7 +108,7 @@ export default function L01_Cover() {
 					transition={{ duration: 0.5, delay: 1.2 }}
 					style={{ marginTop: 40, fontFamily: fonts.mono, fontSize: 18, color: 'rgba(255,255,255,0.6)', fontWeight: 700, letterSpacing: 2 }}
 				>
-					LIGHTMAN WANG · JR ACADEMY · jiangren.com.au
+					LIGHTMAN WANG · JR ACADEMY · jracademy.ai
 				</motion.div>
 			</div>
 		</Slide>

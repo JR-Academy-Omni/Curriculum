@@ -11,7 +11,7 @@
 ## 落地页已接的真实链接（写死在 hundun-au/index.html）
 
 ```
-https://jiangren.com.au/program-course/ai-solo-founder-bootcamp?utm_source=hundun-au&utm_medium=wechat&utm_campaign=opc-launch&coupon=HUNDUN-OPC
+https://jracademy.ai/program-course/ai-solo-founder-bootcamp?utm_source=hundun-au&utm_medium=wechat&utm_campaign=opc-launch&coupon=HUNDUN-OPC
 ```
 
 - `utm_source=hundun-au` → 全站 `AttributionTracker`（`app/[locale]/layout.tsx`）自动 `parseAttributionFromUrl` + `saveAttribution` + 记 `visit-utm`，报名成交归因到混沌渠道。**无需额外前端代码**。

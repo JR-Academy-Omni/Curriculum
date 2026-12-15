@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Slide, Inner, Title, colors, fonts, border, shadow } from '../ui';
 
 // AI Engineer 技能框架 —— 5 大支柱 + 2 延伸思考
-// 数据 / 内容来源：jiangren.com.au/learn/ai-engineer (JR Academy 自评工具，77 项技能 / 2,300+ 人测过)
+// 数据 / 内容来源：jracademy.ai/learn/ai-engineer (JR Academy 自评工具，77 项技能 / 2,300+ 人测过)
 
 interface Pillar {
 	id: string;
@@ -271,7 +271,7 @@ export default function S06c_AIEngineerSkills() {
 							letterSpacing: 1.5, color: colors.yellow,
 						}}>SELF-CHECK</span>
 						<span style={{ fontSize: 13, fontWeight: 700 }}>
-							{TOTAL_SKILLS} 项技能自评 → <span style={{ color: colors.yellow, fontFamily: fonts.mono }}>jiangren.com.au/learn/ai-engineer</span>
+							{TOTAL_SKILLS} 项技能自评 → <span style={{ color: colors.yellow, fontFamily: fonts.mono }}>jracademy.ai/learn/ai-engineer</span>
 						</span>
 					</div>
 				</motion.div>

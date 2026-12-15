@@ -113,7 +113,7 @@ export default function L16_CareerMateIntro() {
 							为什么不是 todo / weather app
 						</div>
 						<div style={{ fontFamily: fonts.body, fontSize: 20, fontWeight: 600, lineHeight: 1.5 }}>
-							CareerMate AI = production-grade 项目（已经在 jiangren.com.au 跑生产）。结业可以放简历、推 GitHub、给面试官 Demo。
+							CareerMate AI = production-grade 项目（已经在 jracademy.ai 跑生产）。结业可以放简历、推 GitHub、给面试官 Demo。
 						</div>
 					</div>
 					<div style={{

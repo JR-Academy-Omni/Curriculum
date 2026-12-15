@@ -233,7 +233,7 @@ const DomainsScene: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ opacity: fade(frame, 207) }}>
-      <BrowserShell label="jiangren.com.au · CCAR-F 课程大纲">
+      <BrowserShell label="jracademy.ai · CCAR-F 课程大纲">
         <Video src={staticFile('captures/course-tour.webm')} muted trimBefore={8 * fps} objectFit="cover" style={{ width: '100%', height: '100%', objectPosition: '50% 46%', transform: 'scale(1.04)' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.92) 48%, rgba(255,255,255,.08) 76%)' }} />
         <div style={{ position: 'absolute', left: 42, top: 40, width: 790 }}>

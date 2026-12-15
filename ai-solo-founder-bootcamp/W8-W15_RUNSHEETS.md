@@ -200,7 +200,7 @@ W8 是等人来,W9 是主动上门。**这两条腿必须都有**——只做内
 
 **① SEO vs GEO(20min)** — ChatGPT search / Perplexity / Claude search 已分走 15-20% 的搜索流量(⚠️ 这个数字来自 outline,讲师引用时说明来源和时间点,别当成定论),所以要双线:传统 SEO 强 long-tail keyword + technical SEO + backlink;GEO 强 cite-worthy 内容 + 结构化数据 + entity authority。**内容写法不一样**——GEO 要的是能被 AI 整段引用的段落(明确结论 + 可核实数据 + 清晰实体关系),不是关键词密度。
 
-**② 拆 GSC(25min)** — 用 jiangren.com.au 的**真实 Search Console 数据**现场演示:怎么找 long-tail 机会词、哪些页有曝光没点击、哪些 query 已经被 AI 搜索引用。讲一个产品页同时做 SEO 和 GEO 的落地步骤,以及为什么新站前三个月只该做 long-tail。
+**② 拆 GSC(25min)** — 用 jracademy.ai 的**真实 Search Console 数据**现场演示:怎么找 long-tail 机会词、哪些页有曝光没点击、哪些 query 已经被 AI 搜索引用。讲一个产品页同时做 SEO 和 GEO 的落地步骤,以及为什么新站前三个月只该做 long-tail。
 > 这一段是本节最有说服力的部分——**别人的课讲理论,这里投的是自家真实后台**。讲师提前把要展示的视图存好,现场不要临时翻。
 
 **③ 内容矩阵(25min)** — 把学员产品拆成一组 long-tail 关键词 + 对应内容主题,每个对应一个**真实搜索意图**(不是关键词变体堆砌)。生成矩阵表,标出优先写的和适合做 GEO 引用源的。重点:**怎么判断一个词是不是"你现在能排上的"——看现有结果的质量和站点权重,不看搜索量。**

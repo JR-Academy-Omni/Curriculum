@@ -18,9 +18,9 @@
 
 **这门课的真实上线状态**（这是这次调研查证过的，不是猜的）：
 
-这不是一门还在纸面上的课，是真实开了两期、正在招第三批人的课。本地 `curriculum/ai-builder/public/prod-state.json`（同步时间 2026-06-30）里的 `trainingId: 68a6e2d98a670b0071c9d975`，和线上 `https://jiangren.com.au/course-catalog` 页面源码里嵌的原始 JSON 用的是同一个 ID，两边对得上，说明这不是本地写了但没同步上线的半成品。
+这不是一门还在纸面上的课，是真实开了两期、正在招第三批人的课。本地 `curriculum/ai-builder/public/prod-state.json`（同步时间 2026-06-30）里的 `trainingId: 68a6e2d98a670b0071c9d975`，和线上 `https://jracademy.ai/course-catalog` 页面源码里嵌的原始 JSON 用的是同一个 ID，两边对得上，说明这不是本地写了但没同步上线的半成品。
 
-`https://jiangren.com.au/program-course/class-schedule/ai-builder` 页面（curl 抓的原始 HTML，从里面的 `showPrograms` JSON 字段读出来的，不是找 AI 摘要转述）显示：
+`https://jracademy.ai/program-course/class-schedule/ai-builder` 页面（curl 抓的原始 HTML，从里面的 `showPrograms` JSON 字段读出来的，不是找 AI 摘要转述）显示：
 
 - 01 期「Vibe Coding提升班01期（for Tech）」：2026-01-10 开课，42 节课
 - 02 期「Vibe Coding 大师课02期（for Tech）」：2026-06-28 开课（写这份文档的 5 天前），扩到 110 节课
@@ -40,7 +40,7 @@
 | C · 留学生 / 应届 CS（副线） | 想用能上线的项目给简历加分的高年级/应届生 | 待补 | 弱——这次调研完全没找到任何真实数据 |
 | D · 转码全栈毕业生（副线） | 会搭传统全栈但没把 AI 嵌进开发流程的人 | 待补 | 弱——同上，全部是假设 |
 
-课程当前已知硬数据（不属于任何单一 persona，但所有 persona 的购买触发器都要用到）：基础学费 **$880 AUD**，早鸟价 $770（01 期用过，02 期目前 `promoTuition` 字段是 0，没在跑早鸟），会员折扣后约 $704（8 折），页面标"税务可抵扣，可节省约 A$205"。报名人数页面显示"37 人"，但这个数字挂在课程整体的对象上，没法从 JSON 结构分清是 01+02 期加总还是单指某一期，如实标不确定。[来源：`jiangren.com.au/course-catalog` 原始 JSON + `program-course/ai-builder` + `class-schedule/ai-builder`，三处数字互相印证一致]
+课程当前已知硬数据（不属于任何单一 persona，但所有 persona 的购买触发器都要用到）：基础学费 **$880 AUD**，早鸟价 $770（01 期用过，02 期目前 `promoTuition` 字段是 0，没在跑早鸟），会员折扣后约 $704（8 折），页面标"税务可抵扣，可节省约 A$205"。报名人数页面显示"37 人"，但这个数字挂在课程整体的对象上，没法从 JSON 结构分清是 01+02 期加总还是单指某一期，如实标不确定。[来源：`jracademy.ai/course-catalog` 原始 JSON + `program-course/ai-builder` + `class-schedule/ai-builder`，三处数字互相印证一致]
 
 ---
 
@@ -80,7 +80,7 @@
 
 这四条不是针对匠人学院或这门课的评论，是对"付费学 vibe coding 这件事本身"的负面态度，但因为社区画像高度重叠，值得当真。[来源：V2EX `t/1224040`，官方公开接口未登录抓取，2026-07 抓取快照]
 
-**购买触发器**：目前唯一有真实数据支撑的是价格锚点——基础学费 $880 AUD，会员折扣后约 $704，税务可抵扣约 $205，对 2-6 年经验的在职工程师来说是一次性能承受的投入（不是月薪级别的负担）。[来源：`jiangren.com.au/course-catalog` + `program-course/ai-builder` + `class-schedule/ai-builder` 三处 JSON 交叉验证一致] 但"看到什么场景会让他决定下单"这个具体触发链——比如"被老板要求交 AI 提效方案"这类——完全是假设，没有真实咨询记录支撑。[来源：⚠️ 待补]
+**购买触发器**：目前唯一有真实数据支撑的是价格锚点——基础学费 $880 AUD，会员折扣后约 $704，税务可抵扣约 $205，对 2-6 年经验的在职工程师来说是一次性能承受的投入（不是月薪级别的负担）。[来源：`jracademy.ai/course-catalog` + `program-course/ai-builder` + `class-schedule/ai-builder` 三处 JSON 交叉验证一致] 但"看到什么场景会让他决定下单"这个具体触发链——比如"被老板要求交 AI 提效方案"这类——完全是假设，没有真实咨询记录支撑。[来源：⚠️ 待补]
 
 **异议 Top 3**：
 
@@ -99,7 +99,7 @@
 ```yaml
 ground_truth_sources:
   - type: production_data
-    location: curriculum/ai-builder/public/prod-state.json + jiangren.com.au/course-catalog + program-course/ai-builder + class-schedule/ai-builder
+    location: curriculum/ai-builder/public/prod-state.json + jracademy.ai/course-catalog + program-course/ai-builder + class-schedule/ai-builder
     date: 2026-06-30 ~ 2026-07-03
     weight: 0.3
     note: 课程上线状态/课时结构/定价数字，产品事实层面强，但不是用户访谈
@@ -272,10 +272,10 @@ ground_truth_sources:
 
 | 来源 | 类型 | 用在哪 |
 |---|---|---|
-| `curriculum/ai-builder/public/prod-state.json` + `jiangren.com.au/course-catalog` + `program-course/ai-builder` + `class-schedule/ai-builder` | 生产环境真实数据 | 课程上线状态、01/02 期课时结构、定价（$880/$770/$704/约$205 抵扣） |
+| `curriculum/ai-builder/public/prod-state.json` + `jracademy.ai/course-catalog` + `program-course/ai-builder` + `class-schedule/ai-builder` | 生产环境真实数据 | 课程上线状态、01/02 期课时结构、定价（$880/$770/$704/约$205 抵扣） |
 | `https://www.v2ex.com/t/1224040` | 公开社区真实用户发言 | Persona A/B 的核心异议、不信什么、Persona B 核心痛点 |
 | `https://www.v2ex.com/api/topics/hot.json` | 公开社区热度快照（间接证据） | Persona A 痛点 2（AI 代码失控/工具选型焦虑话题热度） |
-| WebSearch 摘要（知乎相关页 + `jiangren.com.au/about`） | 品牌信任度数据（弱证据，未逐条核实） | 信任谁字段的机构背书部分，且已标注不能当成"这门课的成绩"用 |
+| WebSearch 摘要（知乎相关页 + `jracademy.ai/about`） | 品牌信任度数据（弱证据，未逐条核实） | 信任谁字段的机构背书部分，且已标注不能当成"这门课的成绩"用 |
 
 **还没拿到、需要人工补的**（谁来做、做什么，具体列出来）：
 

@@ -251,13 +251,13 @@ Phase 1 的出关周。这周刻意**不建任何获客系统**——内容、ou
 **现场 3 小时**：
 
 - **传统 SEO vs GEO：两套逻辑，两种写法**（30min）—— 课上给的口径是 ChatGPT search / Perplexity / Claude search 已经分走一部分搜索流量，所以要双线跑。传统 SEO 强 long-tail keyword、technical SEO、backlink；GEO 强 cite-worthy 内容、结构化数据、entity authority。**GEO 要的是能被 AI 整段引用的段落**（有明确结论、有可核实的数据、有清晰的实体关系），不是关键词密度。
-- **拆真实 GSC 数据找 long-tail 机会**（35min）—— 用 jiangren.com.au 的真实 Search Console 数据现场演示：怎么找机会词、看哪些页有曝光没点击、哪些 query 已经被 AI 搜索引用，以及为什么新站前三个月只该做 long-tail。
+- **拆真实 GSC 数据找 long-tail 机会**（35min）—— 用 jracademy.ai 的真实 Search Console 数据现场演示：怎么找机会词、看哪些页有曝光没点击、哪些 query 已经被 AI 搜索引用，以及为什么新站前三个月只该做 long-tail。
 - **用 AI 产 long-tail 内容矩阵**（30min）—— 每个词对应一个真实搜索意图，不是关键词变体堆砌。判断一个词你现在能不能排上，**看现有结果的质量和站点权重，不看搜索量**。
 - **E-E-A-T 四要素落到产品页**（25min）—— Author 框带 LinkedIn、真实 case study、外部引用与媒体提及、联系方式与公司信息（澳洲的话把 ABN 放上去很加分）。
 - **给产品页加 Schema.org JSON-LD**（35min）—— 现场加 FAQPage / SoftwareApplication / Person 三种，用 Cursor 直接写进页面，逐个过必填字段。
 - **提交 GSC 验证**（25min）—— 现场提交 Rich Results 测试和 URL 检查，确认 schema 通过。定下 10 个目标词 / 3 篇优先内容 / 1 个 GEO 优化点。
 
-**周中（4 小时）**：走 jiangren.com.au 的 `/learn/seo-master` 学习方向全部章节。SEO 是长期工程，系统过一遍，不只是看直播。
+**周中（4 小时）**：走 jracademy.ai 的 `/learn/seo-master` 学习方向全部章节。SEO 是长期工程，系统过一遍，不只是看直播。
 
 **本周产出**：10 个 long-tail 目标词 ＋ 3 篇优先内容主题 ＋ 产品页 JSON-LD 通过 Rich Results 测试。
 

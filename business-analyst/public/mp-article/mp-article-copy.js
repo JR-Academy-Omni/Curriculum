@@ -174,7 +174,7 @@ window.MP_ARTICLE = {
     title: '🌿 想了解更多？',
     body: '扫码关注「匠人 AI 学院」公众号，回复 <strong>BA</strong> 获取课程大纲 PDF + 免费 AI PRD 模板。<br>或直接访问课程页面了解详情。',
     qrcodeNote: '长按识别 → 关注公众号 → 回复"BA"',
-    linkText: '🔗 jiangren.com.au/bootcamp/business-analyst',
+    linkText: '🔗 jracademy.ai/bootcamp/business-analyst',
   },
 };
 

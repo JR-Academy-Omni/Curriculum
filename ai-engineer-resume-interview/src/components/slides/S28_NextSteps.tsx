@@ -186,7 +186,7 @@ export default function S28_NextSteps() {
 					<span style={{
 						fontFamily: fonts.mono, fontSize: 12, fontWeight: 700, color: '#666',
 					}}>
-						2026 · jiangren.com.au
+						2026 · jracademy.ai
 					</span>
 				</motion.div>
 			</div>

@@ -290,7 +290,7 @@
 - ❌ 绝对化：最 / 第一 / 唯一 / 100% / 绝对 / 顶级 / 顶配
 - ❌ 金钱承诺：包过 / 保 offer / 月入 X / 副业 / 翻倍 / 一定能
 - ❌ 教育红线：包过 / 100% 通过 / 不过退款 / 保 PR / 保签证
-- ❌ 引流红线：+V / 加微信 / 扫码 / 私信领 / 站外外链（jiangren.com.au 不能贴全 URL）
+- ❌ 引流红线：+V / 加微信 / 扫码 / 私信领 / 站外外链（jracademy.ai 不能贴全 URL）
 - ❌ AI 味词：首先 / 其次 / 最后 / 此外 / 综上所述 / 值得注意的是
 - ✅ 数据必须署名：Levels.fyi / Karpathy / OpenAI careers / Gartner / Pieter Levels
 - ✅ 只承诺过程 / 作品 / 技能 / 服务量，不承诺金钱结果（feedback_no_revenue_promise）

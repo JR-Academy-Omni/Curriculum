@@ -7,7 +7,7 @@
 > **状态：初稿，待 Ada 复核 → Lightman 拍板。**
 > 生成日期：2026-08-12 ｜ 生成人：Claude（受 Ada 委托）｜ 派单来源：`jr-omni/team-log/worklog/Ada/2026-08-11.md`
 > 本文只做**第①步「盘清家底」+ 第④步「缺口清单」**。第②步（谁主谁辅、谁合并谁砍）已给出**建议**，标 🟡 的必须 Lightman 拍板后才能落为定论。
-> 数据来源：各目录 `public/outline.json` / `prod-state.json` / `DESIGN.md` / git log（截至 2026-08-12），线上状态取自 jiangren.com.au 公开页面。**未接后台数据库，后台真实上架状态需 Ada 登录核对。**
+> 数据来源：各目录 `public/outline.json` / `prod-state.json` / `DESIGN.md` / git log（截至 2026-08-12），线上状态取自 jracademy.ai 公开页面。**未接后台数据库，后台真实上架状态需 Ada 登录核对。**
 
 ---
 

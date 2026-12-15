@@ -18,10 +18,10 @@
 |-------|-------|
 | Course Slug | `full-stack-developer-interview` |
 | 课程中文名 | 手撕全栈面试题班（不是全栈项目班，是面试刷题课） |
-| 语言 / 站点 | 中文站（jiangren.com.au），无独立英文轨 |
+| 语言 / 站点 | 中文站（jracademy.ai），无独立英文轨 |
 | **trainingId（生产环境核实）** | `6113777f11946dfa480ce146` — 用 `GET /admin-cms/trainings?search=手撕全栈面试题班` 搜到，`_id`/`slug`/`name` 三项与本地 `outline.json.courseId` 完全对上 [来源: 生产环境 admin-cms API，本轮实测] |
 | **真实定价（生产环境核实）** | 标准 **$299 AUD**（`tuition` 字段）/ 早鸟 **$270 AUD**（`promoTuitionOnline` 字段），7 期 cohort 全部一致 [来源: `GET /admin-cms/trainings/{id}`，生产环境 API 实测] |
-| **加购项定价（公开销售页实测，未走 API 核实具体 pricingOption 文档）** | 模拟面试单项 $150 / Take-home Assignment 讲解单项 $300 / 含模拟面试完整套餐 $360 [来源: WebFetch `https://jiangren.com.au/program-course/full-stack-developer-interview`] |
+| **加购项定价（公开销售页实测，未走 API 核实具体 pricingOption 文档）** | 模拟面试单项 $150 / Take-home Assignment 讲解单项 $300 / 含模拟面试完整套餐 $360 [来源: WebFetch `https://jracademy.ai/program-course/full-stack-developer-interview`] |
 | **当前真实 cohort 状态（生产环境核实，🚨 与本地 outline.json/PRD 认知有出入，见下方"当前招生状态"专节）** | 07 期（自学制）2026-04-11 已上线在卖，06 期 2026-07-31 即将开课（27 天后，已有 1 人报名） [来源: `GET /admin-cms/programs/by-training/{trainingId}`，生产环境 API 实测] |
 | 系统认定下一期编号 | `nextPhase: 8`（`GET /admin-cms/programs/next-phase/{trainingId}`）[来源: 生产环境 API 实测] |
 | Persona 数量 | 3（典型买家 / 边缘买家（升级转化）/ 不会买的人另列 §4） |
@@ -47,7 +47,7 @@
 
 **大白话解读**：04→05 期报名从 2 人跳到 12 人，06 期开课前已有 1 人报名——这门课不是完全没人要，05 期是目前唯一一次报到两位数的批次。但第 7 期（当前"正式"挂牌的自学制版本，上线快 3 个月）系统显示 `studentCount = 0`，这个数字**大概率是统计口径问题**——自学制走的是"买完立刻学"，不再是传统"报名 Program cohort"流程，`studentCount` 字段很可能压根没在统计自学制的真实购买数。**这条没有验证清楚**，需要有 admin 订单权限的人去查真实收入/订单记录，不能拿这个 API 里的 0 当结论。
 
-**🚨 销售页正在展示一个已过期 14 个月的批次**：公开销售页 `https://jiangren.com.au/program-course/full-stack-developer-interview` 的"近期开课 Upcoming"板块只显示"手撕全栈面试题班04期 / 2025/05/12 / 可以插班"——04 期 2025-05-21 就结课了，14 个月前的事。根因是 `training.showPrograms` 字段（控制销售页展示哪个 cohort 的开关）还停在 04 期，没人在第 7/6 期上线时同步更新 [来源: `curl` 抓取销售页原始 HTML，直接看嵌入 JSON 字段名和值，生产环境实测]。**这是一个运营 bug，不是 PERSONAS/FUNNEL 该解决的问题，但直接影响转化——用户点进来看到"14 个月前已结束的批次还写可以插班"，本身就是流失点。建议单独提工单，本文档不处理，只如实记录。**
+**🚨 销售页正在展示一个已过期 14 个月的批次**：公开销售页 `https://jracademy.ai/program-course/full-stack-developer-interview` 的"近期开课 Upcoming"板块只显示"手撕全栈面试题班04期 / 2025/05/12 / 可以插班"——04 期 2025-05-21 就结课了，14 个月前的事。根因是 `training.showPrograms` 字段（控制销售页展示哪个 cohort 的开关）还停在 04 期，没人在第 7/6 期上线时同步更新 [来源: `curl` 抓取销售页原始 HTML，直接看嵌入 JSON 字段名和值，生产环境实测]。**这是一个运营 bug，不是 PERSONAS/FUNNEL 该解决的问题，但直接影响转化——用户点进来看到"14 个月前已结束的批次还写可以插班"，本身就是流失点。建议单独提工单，本文档不处理，只如实记录。**
 
 **元数据打架提醒**：`outline.json`/PRD 反复强调"自学制、买完立刻学"，但生产环境 `training.teachingMethod` 字段真实值是 `['线上直播']`——这是老字段没跟着升级。写文案时以 outline.json/PRD 的"自学"描述为准，`teachingMethod` 当前是过期信息 [来源: `GET /admin-cms/trainings/{id}`，生产环境 API 实测]。
 
@@ -367,7 +367,7 @@ sources:
 | GT-02 | production_api（7 期真实 cohort）| 2026-07-03 | 7 programs | `GET /admin-cms/programs/by-training/6113777f11946dfa480ce146` | Meta |
 | GT-03 | production_api（next phase）| 2026-07-03 | 1 值 | `GET /admin-cms/programs/next-phase/6113777f11946dfa480ce146` | Meta |
 | GT-04 | production_api（真实定价/teachingMethod）| 2026-07-03 | 1 training doc | `GET /admin-cms/trainings/6113777f11946dfa480ce146` | Meta |
-| GT-05 | public_webpage_fetch（销售页原始 HTML + showPrograms bug 发现）| 2026-07-03 | 1 页面 | `https://jiangren.com.au/program-course/full-stack-developer-interview` | Meta |
+| GT-05 | public_webpage_fetch（销售页原始 HTML + showPrograms bug 发现）| 2026-07-03 | 1 页面 | `https://jracademy.ai/program-course/full-stack-developer-interview` | Meta |
 | GT-06 | outline_json_field（`suitable` 6 条课程设计假设）| — | 6 条 | `curriculum/full-stack-developer-interview/public/outline.json` | A, B, C（仅"画像"字段，非用户调研）|
 | GT-07 | company_self_reported（官网 /about 自述数据，未经第三方核实）| — | — | WebSearch 命中官网自述 | 不直接用于本文档 persona 字段，仅供后续 PROMOTION_PLAN 参考并需标注"未经第三方核实" |
 | GT-08 | v2ex_public_api（排除法，未命中相关话题）| 2026-07-03 | 当前热门话题列表 | v2ex.com/api | C（负面证据）|

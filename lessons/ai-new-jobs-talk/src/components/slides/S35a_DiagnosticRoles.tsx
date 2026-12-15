@@ -93,7 +93,7 @@ export default function S35a_DiagnosticRoles() {
 				>
 					<div>
 						<span style={{ fontFamily: fonts.mono, fontSize: 11, color: colors.yellow, letterSpacing: 2 }}>立刻测试 →</span>
-						<span style={{ marginLeft: 12, fontSize: 18, fontWeight: 700 }}>jiangren.com.au/career-impact-map/diagnostic</span>
+						<span style={{ marginLeft: 12, fontSize: 18, fontWeight: 700 }}>jracademy.ai/career-impact-map/diagnostic</span>
 					</div>
 					<div style={{ fontSize: 13, color: 'rgba(255,255,255,0.7)' }}>
 						免费 · 不收邮箱 · 当场出结果

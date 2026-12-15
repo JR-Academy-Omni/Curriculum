@@ -2,7 +2,7 @@
 
 > 课程：人人都能学的 AI Coding 实战课（零基础 · Cursor + AI · 从想法到产品上线）
 > 由 `/course-funnel-architect init` 生成 · 2026-05-29
-> 数据源：production prod-state.json + jiangren.com.au/program-course/ai-programming 实时定价 + custom landing content.ts
+> 数据源：production prod-state.json + jracademy.ai/program-course/ai-programming 实时定价 + custom landing content.ts
 
 ---
 
