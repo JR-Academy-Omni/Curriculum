@@ -1,3 +1,8 @@
+## 2026-12-15 · 四个旧 Claude 直通包补齐课时正文
+
+- CCAO-F、CCDV-F、CCAR-P 三个包原来 16 节都只有介绍和步骤，现在每节都有正文：域课按官方考纲的考点写规则、对照表、动手任务和一道英文自测题（附中文解析和官方文档链接），实战课给完整的操作步骤和练习材料，模考课给读题动作、复盘表和考前清单。CCAR-F 补上原来空着的 L03、L04、L14、L15。五个包的注册课和预约课统一补了操作说明。（`ccao-f-cert-pack`、`ccdv-f-cert-pack`、`ccar-p-cert-pack`、`cca-f-cert-pack`、`ccdv-p-cert-pack`）
+- CCAR-F 两份阶段测试选好了题：阶段一 15 题、阶段三 60 题，全部取自考证匠 CCAR-F 题库里匠人自己出的题，按 27/18/20/20/15 分配，题目编号见 `cca-f-cert-pack/STAGE_TESTS.md` 和 `stage-tests.json`。线上的空测验和「必须通过才能继续」没有改，处理办法写在同一份文档里。未同步生产，未部署。
+
 ## 2026-12-15 · CCDV-P 考试直通包
 
 - 新增 `ccdv-p-cert-pack`：18 节（2 节考试说明、2 节注册与预约任务、1 节路线图、10 节逐域精析、1 节发布评审实战、2 场模考），八个域按官方权重 17/20/12/10/12/8/11/10 分配课时，25 个考点逐个落到课时（对照表在 `SYLLABUS_OFFICIAL.md`）。每节有正文、动手任务、英文自测题和官方文档链接，配套考证匠 CCDV-P 十章。包价和账户管理费未定，期次保持 PLANNING，不开售。课程目录和 `CLAUDE_CERT_FAMILY.md` 同步写明五门都有直通包。未同步生产，未部署。（`ccdv-p-cert-pack`、`CLAUDE_CERT_FAMILY.md`、`.github/workflows/deploy.yml`）
