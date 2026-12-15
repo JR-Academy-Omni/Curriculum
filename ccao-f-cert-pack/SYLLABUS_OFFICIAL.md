@@ -51,7 +51,7 @@
 Prompt Construction：按业务目标、读者、约束和源材料写出结构完整的 prompt（角色、背景、任务、输出格式，以及 Claude 默认不知道的上下文）。Task Decomposition and Sequencing：把太大的交付物拆成分步 prompt、追问或 Project 工作流，步与步之间设检查点；按任务类型换提示策略。Prompt Diagnosis and Iteration：输出不理想时判断是缺上下文、指令含糊、缺约束还是策略不对，再决定迭代、重开还是换方法。
 
 **Domain 2 · Output Evaluation and Quality Control (20%)**
-Output Evaluation and Fitness for Purpose：对照需求、源材料或专业标准，判断输出可直接用、需修改还是需人工更正。Hallucination Detection and Verification：识别编造的引用、自信的虚构细节、不一致与偏见，用查源、核引用、独立确认来核实。Review Depth and Escalation：按出错后果、内部草稿还是对外交付，决定要独立核实、更正或升级给人的部分。Output Adaptation and Format Selection：按读者和渠道选输出形态（内联、artifact、结构化数据、要求精确的计算交给代码执行、Skill 生成的文档）。
+Output Evaluation and Fitness for Purpose：对照需求、源材料或专业标准，判断输出可直接用、需修改还是需人工更正。Hallucination Detection and Verification：识别编造的引用、说得很肯定但其实是编的细节、不一致与偏见，用查源、核引用、独立确认来核实。Review Depth and Escalation：按出错后果、内部草稿还是对外交付，决定要独立核实、更正或升级给人的部分。Output Adaptation and Format Selection：按读者和渠道选输出形态（内联、artifact、结构化数据、要求精确的计算交给代码执行、Skill 生成的文档）。
 
 **Domain 3 · Capability, Model, and Context Selection (15%)**
 Capability Selection：在 chat、Projects、Artifacts、research、代码执行分析、Skills、连接器、记忆之间选组合。Model and Effort Selection：按质量、速度、成本选模型档位和 effort，知道什么时候更快更便宜的选项才是对的，并能说出理由。Context and Memory Management：长任务或多次会话里何时重开、摘要、存进 Project 或依赖记忆；通过查看、编辑、删除记忆和无痕聊天维护记忆质量。
