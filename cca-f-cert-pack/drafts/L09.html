@@ -12,7 +12,7 @@
 <li><strong>可靠性归因</strong>：一个 prompt 修不好的问题，判断该改 schema、加校验重试、还是换架构。</li>
 </ul>
 
-<p>贯穿这一课的一根主线：<strong>"把 system prompt 指令写得更强硬" 在考场上极其常见地是错误答案</strong>。它听起来负责任（"我明确要求它必须返回合法 JSON 了呀"），但它给的是一种确定性的假象。模型的输出永远不是完全确定的——官方文档写得很直白：即使 <code>temperature</code> 设成 <code>0.0</code>，结果也不会完全确定（"even with temperature of 0.0, the results will not be fully deterministic"）。要确定性，得靠结构（schema、工具、校验循环、独立实例），不是靠措辞。</p>
+<p>贯穿这一课的一根主线：<strong>"把 system prompt 指令写得更强硬" 在考场上极其常见地是错误答案</strong>。它听起来负责任（"我明确要求它必须返回合法 JSON 了呀"），但它给的是一种确定性的假象。模型的输出不是完全确定的：调低 <code>temperature</code> 只能减少随机性，管不了结构对不对。要确定性，得靠结构（schema、工具、校验循环、独立实例），不是靠措辞。</p>
 
 <h2>Step 1 · 生产级 Prompt 设计</h2>
 
@@ -33,6 +33,8 @@
 </ul>
 
 <p>官方还有一条容易被当考点的补充：<code>tool_choice</code> 设成 <code>any</code> 或 <code>tool</code> 时，API 会预填 assistant 消息强制调工具，所以模型<strong>不会</strong>在 <code>tool_use</code> 块之前输出自然语言解释，即使你叫它这么做也不会。想同时要"结构化 + 一段解释"，就用 <code>auto</code> 再在 user 消息里明确要求调某工具。要连输入字段都严格符合 schema，把 <code>tool_choice: {"type":"any"}</code> 配上工具定义里的 <code>strict: true</code>——这才是"保证调用 + 保证入参符合 schema"的组合，不是在 prompt 里喊"你必须遵守格式"。</p>
+
+<p>顺带一句：强制调用在 Claude Fable 5.2、Opus 5.5、Sonnet 5.5 上会返回 400，这几个模型上改用 <code>auto</code> 加 <code>strict: true</code>，或者用 structured outputs。考试按考纲的四种模式出题，完整说明在 L07。</p>
 
 <p>关键边界：<code>tool_use</code> 消除的是<strong>语法错误</strong>，不是<strong>语义错误</strong>。schema 能保证"有 <code>total</code> 这个字段、类型是 number"，但保证不了这个 number 是对的、没放错字段、没在源文档缺信息时被硬编出来。语义错误要靠 Step 3 的校验重试和字段设计。</p>
 
@@ -63,7 +65,7 @@
 
 <p>落到那个双语客服分类器上：先攒一个 30–50 条真实工单的 eval 集，每条标好正确 <code>category</code>，用精确匹配算准确率；再单独挑一批"歧义工单"（既像退款又像投诉）看模型怎么处理。改一版 prompt / schema，跑同一个 eval 集，看数字动没动，而不是随手试两条觉得顺眼就上线。主观维度（比如生成的小红书文案"语气够不够真诚"）用 LLM 打 1–5 分，且<strong>换一个模型来打分</strong>，别让写的和判的是同一次调用。</p>
 
-<p>迭代里一个常被误解的点：<strong>确定性不是靠 prompt 或 temperature 拿到的</strong>。<code>temperature</code> 范围 0.0–1.0、默认 1.0，分析/选择题类任务调到接近 0——但官方明确即使 0.0 输出也不完全确定。所以"我把 temperature 设 0 就能保证每次一模一样"是错的；真要每次结构一致，靠 schema/工具约束结构，不靠调温度。</p>
+<p>迭代里一个常被误解的点：<strong>确定性不是靠 prompt 或 temperature 拿到的</strong>。<code>temperature</code> 管的是随机性，管不了结构，所以"我把 temperature 设 0 就能保证每次一模一样"是错的；真要每次结构一致，靠 schema/工具约束结构，不靠调温度。还有一条现行行为：Claude 4.7 及之后的模型（包括现在的 Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5）不再接受非默认的 <code>temperature</code>、<code>top_p</code>、<code>top_k</code>，带上会返回 400。题目里"调低 temperature"仍然常作为错误选项出现，判断方法不变。</p>
 
 <h2>Step 3 · SCENARIO：可靠性不达标，改 prompt 还是改架构</h2>
 
@@ -94,7 +96,7 @@
 <p><strong>Answer: B.</strong></p>
 <ul>
 <li><strong>A.</strong> Emphasis lowers the error rate somewhat. A recurring parse failure needs a mechanism, and wording is not one.</li>
-<li><strong>B.</strong> Correct. Tool use with a JSON schema removes syntax errors by construction, and strict mode keeps the arguments conformant to the schema.</li>
+<li><strong>B.</strong> Correct. Tool use with a JSON schema removes syntax errors by construction, and strict mode keeps the arguments conformant to the schema. On Claude Fable 5.2, Opus 5.5 and Sonnet 5.5, forced tool choice returns a 400; there the same guarantee comes from <code>auto</code> with strict tool use, or from structured outputs.</li>
 <li><strong>C.</strong> Lower temperature reduces variation in wording. It places no constraint on syntax.</li>
 <li><strong>D.</strong> Each pattern repairs one known breakage. The next variation, such as a missing quote, gets through, so the patching never ends.</li>
 </ul>
@@ -169,6 +171,6 @@
 <li>Prompting best practices（few-shot 3–5 示例、XML 标签、adaptive thinking、prefill 迁移）：https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</li>
 <li>Message Batches API（50% 成本、24 小时过期、custom_id、单个请求内不能多轮调用工具、无 SLA）：https://platform.claude.com/docs/en/build-with-claude/batch-processing</li>
 <li>建立 prompt 评估集与打分方法（自动打分、量优先、多维成功标准）：https://platform.claude.com/docs/en/test-and-evaluate/develop-tests</li>
-<li>temperature 参数（范围 0.0–1.0、默认 1.0、0.0 也不完全确定）：https://platform.claude.com/docs/en/api/messages</li>
+<li>temperature、top_p、top_k 在现行模型上的处理（非默认值返回 400）：https://platform.claude.com/docs/en/about-claude/model-deprecations</li>
 <li>Subagent 独立 context window（起干净实例做独立审查、不背父对话历史）：https://code.claude.com/docs/en/sub-agents</li>
 </ul>

@@ -1,3 +1,7 @@
+## 2026-12-16 · CCAR-F 课程包按现行文档改了几处技术说法
+
+- 第 7、9、10 课：工具名长度上限改成 128；补上强制 `tool_choice` 在 Fable 5.2、Opus 5.5、Sonnet 5.5 上返回 400 的说明和替代做法；temperature 一段改成现行行为（非默认值返回 400），去掉查不到出处的引文；上下文窗口按现行模型更新。自测题答案不变，只在两道题的解析里补一句。未部署。（`cca-f-cert-pack`）
+
 ## 2026-12-15 · Claude 课 Day 3 配音完成
 
 - 36 段全部录好并核对，约 280 字/分。实测 Seed Audio 不听语速描述（各页 190–306 字/分），`record-dialogue.py` 加 `--pace auto`，按页调到一致，以后每课录完都跑。累计用量 29.6 分钟。未部署。（`thirtydays-claude-for-work-d03-classroom`、`ai-classroom-course`）

@@ -14,7 +14,7 @@
 <h2>① 上下文预算与管理：先搞清楚 context window 到底装了什么</h2>
 <h3>context window = 模型的"工作记忆"，不是硬盘</h3>
 <p>官方定义很直白：context window 是模型生成回复时能引用的全部文本，<strong>包括它正在生成的回复本身</strong>。它是"working memory"，跟模型训练时见过的海量语料是两回事。一个请求里所有东西都算进这个窗口：system prompt、<code>messages</code> 里每一条消息（含 tool results、图片、文档）、你的 tool definitions，以及 Claude 这一轮生成的输出（连它的 extended thinking 也算）。每次响应的 <code>usage</code> 字段会报告这次请求消耗了多少。</p>
-<p>窗口大小按模型分档：Claude Sonnet 4.5 及更早是 <strong>200K token</strong>；Opus 4.8 / 4.7 / 4.6、Sonnet 5 / Sonnet 4.6 是 <strong>1M token</strong>。1M 模型不用加 beta header，默认就是 1M。单个请求最多带 600 张图或 PDF 页（200K 模型是 100 张）。</p>
+<p>窗口大小按模型分档：现行的 Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 都是 <strong>1M token</strong>，Opus 4.8 / 4.7 / 4.6、Sonnet 5 / Sonnet 4.6 也是；Haiku 4.5、Opus 4.5 这些更早的型号是 <strong>200K token</strong>。1M 模型不用加 beta header，默认就是 1M。单个请求最多带 600 张图或 PDF 页（200K 模型是 100 张）。</p>
 <h3>API 无状态：每次都要背着全部历史走</h3>
 <p>关键认知：Messages API 是无状态的，服务端不替你存 session。你看到的多轮对话，本质是<strong>每一轮请求的 input 都把之前所有对话历史原样带上</strong>再发一遍。这条直接决定了两件事：(1) 会话越长，每次请求越贵、越慢，因为历史在滚雪球；(2) 你不能随手截掉中间某几轮"省点 token"——那会破坏对话连贯，模型会突然失忆。要减负，先裁剪工具结果、把关键事实抽成固定块，再考虑滑动窗口或摘要，不是随手剪掉中间几轮。</p>
 <h3>为什么 1M 窗口不是万能药：context rot</h3>

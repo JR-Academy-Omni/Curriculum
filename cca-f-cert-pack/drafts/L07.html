@@ -11,7 +11,7 @@
 
 <h2>工具设计原则：description 决定模型选不选、选得对不对</h2>
 <h3>一个工具在 API 里就三个字段</h3>
-<p>用 Claude 的 Messages API 定义一个自定义工具，核心就三样：<code>name</code>、<code>description</code>、<code>input_schema</code>。<code>name</code> 必须匹配正则 <code>^[a-zA-Z0-9_-]{1,64}$</code>；<code>input_schema</code> 是标准 JSON Schema，用 <code>properties</code> 描述参数、用 <code>required</code> 数组列必填项。模型决定调工具时，返回 <code>stop_reason: "tool_use"</code> 和一个 <code>tool_use</code> 块（含 <code>id</code> / <code>name</code> / <code>input</code>），你的代码跑完再用 <code>tool_result</code> 把结果送回去。</p>
+<p>用 Claude 的 Messages API 定义一个自定义工具，核心就三样：<code>name</code>、<code>description</code>、<code>input_schema</code>。<code>name</code> 必须匹配正则 <code>^[a-zA-Z0-9_-]{1,128}$</code>；<code>input_schema</code> 是标准 JSON Schema，用 <code>properties</code> 描述参数、用 <code>required</code> 数组列必填项。模型决定调工具时，返回 <code>stop_reason: "tool_use"</code> 和一个 <code>tool_use</code> 块（含 <code>id</code> / <code>name</code> / <code>input</code>），你的代码跑完再用 <code>tool_result</code> 把结果送回去。</p>
 <p>官方原话把话说死了：<strong>「Provide extremely detailed descriptions. This is by far the most important factor in tool performance.」</strong>——描述是工具表现的头号因素。建议每个工具描述至少 3-4 句，复杂工具更多，要写清四件事：这工具做什么、什么时候该用（以及什么时候<strong>不</strong>该用）、每个参数是什么含义、有什么重要限制（比如它<strong>不</strong>返回什么）。</p>
 <p>拿匠人学院一个真实场景：给留学生求职平台做双语客服 agent。看两版查会员资料的工具描述——</p>
 <pre><code>差的描述（模型只能靠猜）：
@@ -44,6 +44,7 @@
                                      用于「保证结构化输出、但不确定该用哪个 schema」。
 {"type": "tool", "name": "extract"} — 强制调指定工具。用于强制某个 mandatory 首步。
 {"type": "none"}                    — 禁止调任何工具。不提供 tools 时的默认值。</code></pre>
+<p>还有一条现行行为要知道：Claude Fable 5.2、Opus 5.5、Sonnet 5.5 这几个新模型不支持强制调用，请求里带 <code>any</code> 或 <code>tool</code> 会直接返回 400；Haiku 5.5、Opus 5 和更早的模型照常接受。在这几个新模型上要保证结构，用 <code>auto</code> 加工具定义里的 <code>strict: true</code>，或者用 structured outputs，再在代码里检查这一轮有没有真的调工具。考纲 v1.2 考的仍是四个取值各自的用途，做题按考纲选。</p>
 <p>落到场景：双语客服 bot 每收到一条留言，必须归类并建一张结构化工单，四类各有不同 schema——<code>create_refund_ticket</code>（退款）、<code>create_tech_ticket</code>（技术故障）、<code>create_course_ticket</code>（课程咨询）、<code>create_visa_ticket</code>（签证问题），绝不能回一段闲聊文本。可事先不知道该归哪一类。这时用 <code>any</code>：强制模型一定建某张工单，但由它自己判断归哪类。不能用 <code>tool</code>（锁死到某一类 schema，来的是别类就建错单），也不能用 <code>auto</code>（可能直接回自然语言、不建工单）。反过来，如果每条流程都必须先跑同一个 <code>triage</code> 再往下，用 <code>{"type":"tool","name":"triage"}</code> 强制第一步，之后的 turn 再切回 <code>auto</code>。注意：<code>any</code> 和 <code>tool</code> 会预填 assistant 消息，模型不会在 <code>tool_use</code> 前输出自然语言解释。</p>
 
 <h3>错误返回：is_error 用对，别把「空结果」当「失败」</h3>
@@ -141,7 +142,7 @@ user      | 你所有项目       | 否                    | ~/.claude.json</cod
 <ul>
 <li><strong>A.</strong> Under <code>auto</code> the model may answer in text. An instruction makes that rarer; it does not rule it out.</li>
 <li><strong>B.</strong> Resending usually works in the end, but it costs extra calls and has no bound on how many, and the setting that gives the guarantee is available.</li>
-<li><strong>C.</strong> Correct. <code>any</code> requires a tool call and leaves the choice of tool to the model, which fits "must produce structured output, schema not known in advance".</li>
+<li><strong>C.</strong> Correct. <code>any</code> requires a tool call and leaves the choice of tool to the model, which fits "must produce structured output, schema not known in advance". Claude Fable 5.2, Opus 5.5 and Sonnet 5.5 reject <code>any</code> and <code>tool</code> with a 400; the Exam Guide still tests the four values as defined.</li>
 <li><strong>D.</strong> Forcing one named tool files every message as a refund ticket, including technical faults and visa questions.</li>
 </ul>
 
