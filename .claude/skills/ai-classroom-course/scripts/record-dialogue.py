@@ -14,8 +14,10 @@ Free: --dry-run, --print-prompts, --check, --cut-only.
     --check          check the published clips again (transcription, numbers, ends, levels)
     --only A,B       work on these pages only (page id = slide id, or a feedback clip id)
     --redo A,B       record these pages again even though a take exists
-    --pace 1.15      shorten pauses to a third of a second and speak this much faster (free, pitch unchanged);
-                     kept in the manifest, so later runs of the lesson use the same. 1 only shortens pauses
+    --pace auto      shorten pauses to a third of a second and bring every page to about 285 characters a minute
+                     (free, pitch unchanged, at most 20% faster, never slower). Seed Audio has no speed setting and
+                     its pages come out anywhere from 190 to 300. A number (--pace 1.15) speeds up every page alike.
+                     Kept in the manifest, so later runs of the lesson use the same
     --finish         when every clip is recorded and passes, set voice and voiceStatus in script.json
     --accept A,B     with --finish: pages you listened to and found right although the check objects
 
@@ -36,18 +38,19 @@ PROVIDER = "volcengine-ark-seed-audio"
 VOICE = "seed-audio-cast-1"
 CAST = {
     "xiaofei": ("小飞老师", "zh_male_liufei_uranus_bigtts",
-                "是三十岁出头的青年男性，普通话标准，嗓音温和带笑意，像坐在旁边带朋友做事，语速明快，说话利落"),
+                "是三十岁出头的青年男性，普通话标准，嗓音温和带笑意，像坐在旁边带朋友做事，语速偏快，说话利落，字和字之间紧凑"),
     "xiaohua": ("小花老师", "zh_female_vv_uranus_bigtts",
-                "是三十岁左右的女老师，普通话标准，声音沉稳清晰，语速明快，句子之间不拖，话不多但每句都准，像在指着屏幕带人核对"),
+                "是三十岁左右的女老师，普通话标准，声音沉稳清晰，语速偏快，句子之间不停顿，话不多但每句都准，像在指着屏幕带人核对"),
     "xiaolin": ("小林", "zh_female_xiaohe_uranus_bigtts",
                 "是二十五岁左右的年轻女性，零基础刚学编程两周，声音轻快自然，反应快，会嘀咕，会自己笑自己"),
 }
 MALE = {"xiaofei"}
-ROOM = "安静的房间，没有背景音乐，没有环境声。{n}坐在同一台电脑前正常聊天，节奏轻快，接话紧凑自然，不播音腔，也不抢话。"
-ALONE = "安静的房间，没有背景音乐，没有环境声。像当面回应坐在旁边的学生，节奏轻快，不播音腔。"
+ROOM = "安静的房间，没有背景音乐，没有环境声。{n}坐在同一台电脑前正常聊天，语速比平时聊天快两成，一句接一句，接话紧凑自然，不播音腔，也不抢话。"
+ALONE = "安静的房间，没有背景音乐，没有环境声。像当面回应坐在旁边的学生，语速比平时聊天快两成，不播音腔。"
 # How it was asked until 2026-12-15 (came out slow, about 220 characters a minute). Only to find those takes again.
-OLD_WORDS = [("语速明快，说话利落", "不急不慢"), ("语速明快，句子之间不拖，", "语速平稳，"), ("节奏轻快，接话紧凑自然", "接话自然"), ("学生，节奏轻快，", "学生，")]
+OLD_WORDS = [("语速偏快，说话利落，字和字之间紧凑", "不急不慢"), ("语速偏快，句子之间不停顿，", "语速平稳，"), ("语速比平时聊天快两成，一句接一句，接话紧凑自然", "接话自然"), ("学生，语速比平时聊天快两成，", "学生，")]
 PAUSE = 0.32          # the longest pause --pace leaves, seconds
+TARGET_SPEED, MOST = 285, 1.2   # --pace auto: characters a minute, and the most a voice is sped up
 SLOWEST = 255         # characters a minute; the 刘飞 2.0 lessons run at 280
 TARGET_LUFS = -23.3   # the level of the recorded 刘飞 2.0 lessons (median of 60 clips)
 LINE_SPREAD = 1.5     # LU a single line may stay away from the target, so whispers remain softer
@@ -352,10 +355,21 @@ def quicken(wav, pace):
     return lambda ms: int((ms - 1000 * sum(max(0, min(b, ms / 1000) - a) for a, b in gone)) / pace)
 
 
+def page_pace(page, take):
+    """How much faster this page has to be spoken, once its pauses are short, to reach TARGET_SPEED."""
+    quiet = -38 + loudness(take) - TARGET_LUFS
+    log = run("ffmpeg", "-hide_banner", "-nostats", "-i", take, "-af", f"silencedetect=noise={quiet:.1f}dB:d=0.3", "-f", "null", "-").stderr.decode("utf8", "replace")
+    pauses = sum(max(0, float(s) - PAUSE) for s in re.findall(r"silence_duration: ([\d.]+)", log))
+    minutes = (len(pcm(take)) / RATE - pauses) / 60
+    speed = sum(len(units(spoken(l))) for l in page_lines(page)) / minutes
+    return round(max(1.0, min(MOST, TARGET_SPEED / speed)), 3)
+
+
 def cut(page, take, out_dir, pace=None):
     """Cuts one take into its clips. Returns {clip id: manifest entry} and notes for the report."""
     samples = pcm(take)
     _, heard = transcribe(take)
+    if pace == "auto": pace = page_pace(page, take)
     starts, tail, total = find_lines(page, samples, heard)
     hints = take.with_suffix(".pauses.json")  # {"line number from 0": [quiet from, quiet to]} in ms, where the search picked the wrong pause
     if hints.exists():
@@ -486,8 +500,9 @@ def main():
     if "--print-prompts" in sys.argv:
         for p in work: print(f"── {p['id']}\n{prompt_of(p)[0]}\n")
         return 0
-    pace = float(sys.argv[sys.argv.index("--pace") + 1]) if "--pace" in sys.argv else manifest.get("pace")
-    if pace and not 1 <= pace <= 1.25: raise SystemExit("--pace is between 1 and 1.25")
+    pace = sys.argv[sys.argv.index("--pace") + 1] if "--pace" in sys.argv else manifest.get("pace")
+    if pace and pace != "auto": pace = float(pace)
+    if pace and pace != "auto" and not 1 <= pace <= 1.25: raise SystemExit("--pace is between 1 and 1.25")
     if pace != manifest.get("pace") and (only or redo) and manifest.get("clips"): raise SystemExit("a new --pace is for the whole lesson, without --only/--redo")
     if "--check" not in sys.argv:
         todo = [p for p in work if p["id"] in redo or not take_path(takes, p).exists()]

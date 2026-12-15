@@ -1,3 +1,7 @@
+## 2026-12-15 · Claude 课 Day 3 配音完成
+
+- 36 段全部录好并核对，约 280 字/分。实测 Seed Audio 不听语速描述（各页 190–306 字/分），`record-dialogue.py` 加 `--pace auto`，按页调到一致，以后每课录完都跑。累计用量 29.6 分钟。未部署。（`thirtydays-claude-for-work-d03-classroom`、`ai-classroom-course`）
+
 ## 2026-12-15 · Claude 课 Day 1、Day 2 配音提速
 
 - 两课从每分钟约 220 字提到约 280 字，和刘飞 2.0 的课一致：缩短停顿、说话快 15%，用原录音处理，没有重录；字幕和换人时间一起对齐。`record-dialogue.py` 加 `--pace` 和语速检查（低于 255 字/分不能收尾），三位人物的录音描述改成语速明快。未部署。（`thirtydays-claude-for-work-d01/d02-classroom`、`ai-classroom-course`）
