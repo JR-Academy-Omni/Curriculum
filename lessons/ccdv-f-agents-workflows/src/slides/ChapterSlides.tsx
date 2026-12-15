@@ -33,13 +33,13 @@ function Frame({ number, label, title, takeaway, tone = "cream", children }: {
 
 function WeightMapSlide() {
   const skills = [
-    ["Agent Construction", "5.3%", "loop · hooks · deployment", "coral"],
-    ["Patterns & Frameworks", "4.9%", "subagent · memory · frameworks", "yellow"],
-    ["Agent Architecture", "4.5%", "workflow vs agent · supervisor", "blue"]
+    ["Architecture & Runtime", "选型", "workflow vs agent · orchestrator · 托管沙箱", "coral"],
+    ["Agent SDK & Hooks", "构建", "agent 定义 · loop · 确定性 hook", "yellow"],
+    ["Pattern Diagnosis", "诊断", "看 trace：循环 · 隔离 · 记忆 · 上下文", "blue"]
   ];
-  return <Frame number={1} label="DOMAIN MAP" title="14.7% 不是只考 Agent Loop" takeaway="三个子技能接近等重；第三方框架不能跳过。">
+  return <Frame number={1} label="DOMAIN MAP" title="17%：第二重的域，不只考 Agent Loop" takeaway="考纲只给域权重，三项技能都要练；看 trace 最容易漏。">
     <div className="agent-weight-layout">
-      <div className="agent-weight-total"><span>DOMAIN 1</span><strong>14.7%</strong><b>≈ 8 题</b><p>八个 Domain 中排第三</p></div>
+      <div className="agent-weight-total"><span>DOMAIN 1</span><strong>17%</strong><b>≈ 10 题</b><p>八个 Domain 中排第二</p></div>
       <div className="agent-skill-stack">{skills.map(([name, weight, detail, tone]) => <article className={tone} key={name}><div><b>{name}</b><strong>{weight}</strong></div><p>{detail}</p></article>)}</div>
     </div>
   </Frame>;

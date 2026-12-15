@@ -29,9 +29,9 @@ function Frame({ number, label, title, takeaway, tone = "cream", children }: {
 }
 
 function DomainMapSlide() {
-  const weights = [["Application Design", "8.6%"], ["Software Engineering", "7.4%"], ["API Mechanics", "6.8%"], ["Configuration", "4.1%"], ["Requirements", "3.4%"], ["Life Cycle", "2.8%"]];
-  return <Frame number={1} label="DOMAIN MAP" title="33.1%：整卷三分之一" takeaway="这一域约 18 题；考的是可靠应用，不只是 Prompt。">
-    <div className="app3-domain"><div className="app3-big"><span>DOMAIN 2</span><strong>33.1%</strong><b>≈ 18 题</b><p>比第二名高出近一倍</p></div><div className="app3-weight-grid">{weights.map(([name, value], i) => <article className={`c${i + 1}`} key={name}><span>{name}</span><strong>{value}</strong></article>)}</div></div>
+  const weights = [["Messages API 机制", "API"], ["应用边界与入口行为", "BOUNDARY"], ["配置与开发流程", "CONFIG"], ["集成韧性", "RETRY"]];
+  return <Frame number={1} label="DOMAIN MAP" title="20%：还是第一，但不再独大" takeaway="这一域约 12 题；考的是可靠应用，不只是 Prompt。">
+    <div className="app3-domain"><div className="app3-big"><span>DOMAIN 2</span><strong>20%</strong><b>≈ 12 题</b><p>第二名 Agents 占 17%</p></div><div className="app3-weight-grid">{weights.map(([name, value], i) => <article className={`c${i + 1}`} key={name}><span>{name}</span><strong>{value}</strong></article>)}</div></div>
   </Frame>;
 }
 
@@ -140,7 +140,7 @@ function ContractQuestionSlide() {
 
 function RecapSlide() {
   const facts = [["01", "在等 → Sync"], ["02", "长输出 → Stream"], ["03", "不急 → Batch"], ["04", "稳定前缀 → Cache"], ["05", "429/5xx → Retry"], ["06", "4xx → Fix"], ["07", "格式 → API 约束"], ["08", "模型 / Prompt → Pin"]];
-  return <Frame number={18} label="RECAP" title="33.1% 的八个判断开关" takeaway="在正确的层解决问题：延迟、成本、协议、安全和治理别混在一起。" tone="rose">
+  return <Frame number={18} label="RECAP" title="这一域的八个判断开关" takeaway="在正确的层解决问题：延迟、成本、协议、安全和治理别混在一起。" tone="rose">
     <div className="app3-recap">{facts.map(([n, text]) => <article key={n}><span>{n}</span><strong>{text}</strong></article>)}</div>
   </Frame>;
 }
