@@ -10,7 +10,7 @@
 | 30 天入门 AI 求职 | `ai-job-search-sprint` | 未开售 | 30/30 | 29/30 | 有 | 读懂岗位 → 简历对位 → 材料成套 → 投递与跟进 → 面试准备 → 复盘与下一轮 |
 | 30 天入门 AI 知识库 | `ai-knowledge-base` | 未开售 | 30/30 | 15/30 | 有 | 划定范围 → 整理可引用的资料 → 找对证据 → 按证据写答案 → 用新问法验收 → 交接并更新 |
 | 30 天入门 Claude Code | `claude-code-at-work` | 已开售 | 30/30 | 30/30 | 有 | 在文件夹里和 Claude 工作 → 写下规则 → 技能 → 子代理与检查 → 连接外部资料与 hooks → 交付与交接 |
-| 30 天用 Claude 做好你的工作 | `claude-for-work` | 只有大纲 | 0/30 | 0/30 | 没有 | Prompt 工程 → 输出评估与幻觉识别 → 核心功能：Artifacts、文件、Office、Research、模型 → Projects、Skills 与 Connectors → 工作流、浏览器与 Cowork → 安全、隐私与毕业 |
+| 30 天用 Claude 做好你的工作 | `claude-for-work` | 未开售 | 3/30 | 0/30 | 有 | Prompt 工程 → 输出评估与幻觉识别 → 核心功能：Artifacts、文件、Office、Research、模型 → Projects、Skills 与 Connectors → 工作流、浏览器与 Cowork → 安全、隐私与毕业 |
 | 30 天零基础编程（AI 陪你写） | `coding-from-zero` | 已开售 | 30/30 | 30/30 | 有 | 第一次写代码 → 个人主页 → 让网页动起来 → 记账小工具 → 和 AI 一起改 → 上线与展示 |
 | 30 天入门 DevOps | `devops` | 已开售 | 30/30 | 30/30 | 有 | 读懂正在交付的服务 → 让候选版可复现、可验证 → 分批放量 → 用观测决定下一步 → 回滚、恢复与防复发 → 完成发布交接 |
 | 30 天 AI 小白课 | `general-ai` | 已开售 | 30/30 | 30/30 | 有 | 基础上手 → 资料与知识 → 创作与表达 → 连接你的工作 → Build 与工作流 → 自动化与复用 |
