@@ -1,42 +1,26 @@
-import { useMemo, useState } from "react";
-
 import narration from "../narration/script.json";
-import { DRAFT_SVG } from "./draftSvg";
 import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, asset, inLang, show, usePractice, useTypewriter } from "./kit";
-import { useStep } from "./lessonContext";
+import { useLesson, useStep } from "./lessonContext";
 
-/* The lesson's own material (jr-ai-learning Day 3). */
+/* The lesson's own material (jr-ai-learning Day 3): the invitation draft, and the request sent with it. */
 
-const ASK =
-  "下面是一张完整的 SVG 初稿。请只把四个人改成两个人，保留餐桌、食物、画布尺寸、颜色和左侧留白。请返回完整 SVG，不要省略代码，也不要添加脚本、外部图片或文字。\n\n【在这里粘贴完整初稿】";
-const ASK_KEY_LINES = ["请只把四个人改成两个人，保留餐桌、食物、画布尺寸、颜色和左侧留白", "请返回完整 SVG，不要省略代码"];
+type PracticeSpec = { prompt: string; checks: { id: string; text: string }[] };
+const { spec } = (narration.sections.find((section) => section.id === "practice") as unknown as { practice: { spec: PracticeSpec } }).practice;
+const ASK = spec.prompt;
+const ASK_KEY_LINES = ["请只把四个人改成两个人：留下左边穿珊瑚色毛衣的女生和戴眼镜的男生。", "餐桌、食物、房间、颜色和画风都不变，左边三分之一继续空着。"];
 
-function Cover({ guests, caption }: { guests: 2 | 4; caption?: string }) {
+const PICTURES = {
+  draft: "初稿：圆木桌边四个朋友吃火锅，左边三分之一是空白",
+  revised: "改后：只剩穿珊瑚色毛衣的女生和戴眼镜的男生，餐桌、食物和左边空白不变",
+  vague: "只说“再好看一点”拿回来的图：还是四个人，画风、灯光和窗外天色都变了"
+} as const;
+
+function Cover({ name, caption }: { name: keyof typeof PICTURES; caption?: string }) {
   return (
     <figure className="cover">
-      <img src={asset(`images/cover-${guests}.svg`)} alt={guests === 4 ? "初稿：餐桌边四个人，左边留白" : "改后：餐桌边两个人，餐桌、食物和左边留白不变"} />
+      <img src={asset(`images/${name}.jpg`)} alt={PICTURES[name]} />
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
-  );
-}
-
-/** Shows what the learner pasted back as a picture. Rendered through <img>, so nothing in it can run. */
-function SvgPreview() {
-  const [code, setCode] = useState("");
-  const src = useMemo(() => {
-    const start = code.indexOf("<svg");
-    const end = code.lastIndexOf("</svg>");
-    if (start < 0 || end < start) return null;
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(code.slice(start, end + 6))}`;
-  }, [code]);
-  return (
-    <div className="preview-box">
-      <span className="task-label">③ 把 AI 返回的 SVG 贴进来看图</span>
-      <div className="preview-row">
-        <textarea value={code} onChange={(event) => setCode(event.target.value)} placeholder="从 <svg 开始，到 </svg> 结束" spellCheck={false} aria-label="粘贴 SVG" />
-        <div className="preview-pane">{src ? <img src={src} alt="你贴进来的图片" /> : <span>{code.trim() ? "还不是完整的 SVG" : "贴进来后在这里看图"}</span>}</div>
-      </div>
-    </div>
   );
 }
 
@@ -48,7 +32,7 @@ function WelcomeSlide() {
       <div className="welcome">
         <div className="welcome-copy">
           <h1 className="hero-title">改一张聚餐邀请图</h1>
-          <p className="lead">说清楚要改哪一处、保留什么，拿到能打开的图，再对照两版检查有没有多改。</p>
+          <p className="lead">跟 AI 说一句话就能改图：说清改哪一处、保留什么，再对照两版检查有没有多改。</p>
           <ul className="meta-chips">
             <li>约 {narration.durationMin} 分钟</li>
             <li>1 次课堂提问</li>
@@ -58,7 +42,7 @@ function WelcomeSlide() {
         <div className="outcome-card">
           <span className="task-label">下课时你会有</span>
           <strong>两版邀请图，只改了人数</strong>
-          <div className="cover-pair"><Cover guests={4} caption="初稿 · 四个人" /><Cover guests={2} caption="改后 · 两个人" /></div>
+          <div className="cover-pair"><Cover name="draft" caption="初稿 · 四个人" /><Cover name="revised" caption="改后 · 两个人" /></div>
         </div>
       </div>
     </Frame>
@@ -71,6 +55,10 @@ function IdeaSlide() {
   const step = useStep("idea");
   return (
     <Frame slideId="idea" eyebrow="讲解" title="改哪里，留什么，都要说">
+      <div className="vague">
+        <Cover name="vague" />
+        <p><b>只说“再好看一点”，AI 回来的图</b>画风、灯光、窗外天色都换了，人还是四个。</p>
+      </div>
       <div className="roles">
         <article className={`role wash-sky ${show(step, 1)}`}>
           <span className="role-who">要改的</span>
@@ -78,8 +66,7 @@ function IdeaSlide() {
         </article>
         <article className={`role wash-mint ${show(step, 2)}`}>
           <span className="role-who">要留的</span>
-          <p>餐桌、食物、颜色、画布尺寸，还有左边那块空白。</p>
-          <div className="unknowns"><span>只说“再好看一点”：AI 会按它自己的审美改</span></div>
+          <p>餐桌、食物、颜色，还有左边那块空白。</p>
         </article>
       </div>
     </Frame>
@@ -93,8 +80,8 @@ function LookSlide() {
   return (
     <Frame slideId="look" eyebrow="讲解 · 第一步" title="先看清图里有什么">
       <div className="split">
-        <Cover guests={4} caption="初稿 · 桌边四个人，左边留白放标题" />
-        <div className={show(step, 1)}><Cover guests={2} caption="改后 · 两个人，其余都没动" /></div>
+        <Cover name="draft" caption="初稿 · 桌边四个人，左边留白放标题" />
+        <div className={show(step, 1)}><Cover name="revised" caption="改后 · 两个人，其余都没动" /></div>
       </div>
       <p className={`data-note ${show(step, 2)}`}>图里画两个人是构图；真来吃饭的，还是那六位。</p>
     </Frame>
@@ -118,7 +105,7 @@ function CheckSlide() {
           rightNote="改哪里、留什么，都说清楚了"
           retryNote="想一想：这句话有没有说哪些不许动？"
         />
-        <Cover guests={4} caption="初稿" />
+        <Cover name="draft" caption="初稿" />
       </div>
     </Frame>
   );
@@ -128,22 +115,24 @@ function CheckSlide() {
 
 function DemoSlide() {
   const step = useStep("demo");
-  const typed = useTypewriter(ASK, step === 1, step >= 2);
+  const typed = useTypewriter(ASK, step === 0, step >= 1);
   return (
     <Frame slideId="demo" eyebrow="老师演示" title="把初稿交给 AI">
       <div className="split">
-        <div className="stack">
-          <div className="svg-explain">
-            <span className="task-label">SVG 是用文字描述的图片</span>
-            <pre className="svg-snippet" lang="en">{DRAFT_SVG.split("\n").slice(0, 5).join("\n")}{"\n…"}</pre>
-          </div>
-        </div>
-        <div className={`chat ${show(step, 1)}`}>
-          <div className="editor-bar"><span>发给 AI</span><span className={`run-pill ${step >= 2 ? "on" : ""}`}>{step >= 2 ? "已写好" : "老师正在写"}</span></div>
-          <p className="chat-text pre">
-            {step >= 2 ? <Highlighted text={ASK} marks={ASK_KEY_LINES} on /> : typed}
-            <i className={step === 1 ? "caret" : "caret off"} />
+        <div className="chat">
+          <div className="editor-bar"><span>发给 AI</span><span className={`run-pill ${step >= 1 ? "on" : ""}`}>{step >= 1 ? "已写好" : "老师正在写"}</span></div>
+          <p className="chat-text">
+            {step >= 1 ? <Highlighted text={ASK} marks={ASK_KEY_LINES} on /> : typed}
+            <i className={step === 0 ? "caret" : "caret off"} />
           </p>
+          <div className="attached"><img src={asset("images/draft.jpg")} alt={PICTURES.draft} /><span>初稿图片<small>点上传，从相册或文件里选</small></span></div>
+        </div>
+        <div className="stack">
+          <div className="fixes">
+            <p><b>改什么</b>四个人改成两个人，点名留下哪两位</p>
+            <p><b>留什么</b>餐桌、食物、颜色、左边空白</p>
+          </div>
+          <p className="data-note">平时用的 AI 助手也一样：上传一张图，直接说怎么改。</p>
         </div>
       </div>
     </Frame>
@@ -152,15 +141,9 @@ function DemoSlide() {
 
 /* ───────────── 6 · practice ───────────── */
 
-const CHECKS = [
-  { id: "partial", text: "AI 返回了完整的 SVG，从 <svg 到 </svg>，中间没有省略号" },
-  { id: "count", text: "图里是两个人" },
-  { id: "changed-more", text: "餐桌、食物、颜色和左边留白都没变" },
-  { id: "not-saved", text: "两版都下载了，写下一句改了什么" }
-] as const;
-
 function PracticeSlide() {
   const { revealed, outcome } = usePractice("cover-edit");
+  const { phone } = useLesson();
   const showFinished = revealed && outcome !== "correct";
   return (
     <Frame slideId="practice" eyebrow="你来做">
@@ -168,19 +151,18 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>复制 ① 和 ②，一起发给 AI；把它返回的 SVG 贴进 ③ 看图，再对照下面四条。</p>
+            <p>{phone ? "保存初稿图片，发给能改图的 AI 助手，说清改哪里、留什么，再对照下面四条。" : "在动手区写一句话，说清改哪里、留什么，点「改图」。新图出来后，对照下面四条。"}</p>
           </div>
-          <TaskChecklist practiceId="cover-edit" checks={CHECKS} />
+          <TaskChecklist practiceId="cover-edit" checks={spec.checks} />
           {showFinished && <p className="verdict right">右边是做好的两版，对照四条检查</p>}
         </div>
         <div className="stack">
           {showFinished ? (
-            <div className="cover-pair"><Cover guests={4} caption="初稿" /><Cover guests={2} caption="改后" /></div>
+            <div className="cover-pair"><Cover name="draft" caption="初稿" /><Cover name="revised" caption="改后" /></div>
           ) : (
             <>
-              <CopyBox label="① 要求" text={ASK.replace("\n\n【在这里粘贴完整初稿】", "")} />
-              <div className="clamp"><CopyBox label="② 初稿 SVG（复制全部）" text={DRAFT_SVG} /></div>
-              <SvgPreview />
+              <Cover name="draft" caption="初稿 · 就改这一张" />
+              <CopyBox label="不知道怎么写？可以参考这一句" text={ASK} />
             </>
           )}
         </div>
@@ -197,7 +179,7 @@ function VerifySlide() {
   return (
     <Frame slideId="verify" eyebrow="讲解 · 核对" title="对照两版，看有没有多改">
       <div className="split">
-        <div className="cover-pair"><Cover guests={4} caption="初稿" /><Cover guests={2} caption="改后" /></div>
+        <div className="cover-pair"><Cover name="draft" caption="初稿" /><Cover name="revised" caption="改后" /></div>
         <div className="stack">
           <div className="fixes"><p><b>变了</b>人数：四个 → 两个</p></div>
           <div className={`kept-list ${show(step, 1)}`}>

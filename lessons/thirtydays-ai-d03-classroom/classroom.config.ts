@@ -8,6 +8,8 @@ type PracticeSpec = {
   prompt: string;
   checks: { id: string; text: string; good: string }[];
   reference: string;
+  /** A picture task: the learner edits this lesson's picture in the website 动手区 (CLASSROOM_IMAGE_PRACTICE_PRD). */
+  image?: { mode: "edit"; source: string; reference?: string } | { mode: "generate"; reference?: string };
 };
 type Section = (typeof narration.sections)[number] & {
   practice?: { id: string; kind: "task" | "choice"; feedback: Feedback; spec?: PracticeSpec };
