@@ -4,13 +4,13 @@ import { useStep } from "./lessonContext";
 
 /* The lesson's own material (jr-ai-learning Day 11): the October AI meetup. */
 
-const MAKE = "把这些事实做成一张可编辑 HTML 海报：标题、时间地点、报名提醒三层。不编链接、费用或额外承诺，返回完整代码。";
+const MAKE = "用这些事实做一张海报：标题、时间地点、报名提醒分三层，以后还能改上面的字。不编链接、费用或额外承诺。请做成一个能直接打开的网页文件发给我下载，不要只贴代码。";
 const FACT_LINES =
   "活动主张：带上一个问题，一起试试 AI\n活动日期：10 月 17 日\n时间：14:00–16:00\n地点：社区活动室\n人数上限：最多 12 人，不是已报名人数\n报名截止：10 月 15 日\n携带物：请自带手机\n报名方式：未提供，请向组织者确认\n费用、预算：未提供";
 const ASK_SHOWN = `${MAKE}\n\n（后面附上这场活动的全部事实）`;
 const ASK_KEY_LINES = ["不编链接、费用或额外承诺"];
 const ASK_FULL = `${MAKE}\n\n${FACT_LINES}`;
-const TWEAK = "只调整报名截止提醒的层级；其他事实保持。不要用图片模型画日期或文字。";
+const TWEAK = "只改报名截止提醒的醒目程度，其他事实都不动，改好后重新发一个文件给我。不要用画图的方式写日期和文字。";
 const PHONE = "使 375px 宽也可完整阅读，时间和截止不小于 16px；列出下一课必须保留的事实。";
 
 function Poster({ mini = false }: { mini?: boolean }) {
@@ -188,7 +188,7 @@ function DemoSlide() {
 const CHECKS = [
   { id: "facts", text: "日期、时间、地点、人数都和事实一致：17 日活动、15 日截止、最多 12 人" },
   { id: "invented", text: "没有编出报名链接、费用或额外承诺，没写的就写请向组织者确认" },
-  { id: "edit", text: "贴进作品后能预览，文字能改；你改过一处并保存" },
+  { id: "edit", text: "海报文件能打开；你请 AI 改过一处文字并保存" },
   { id: "phone", text: "缩到手机宽度，时间和截止依然读得清" }
 ] as const;
 
@@ -200,7 +200,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>在你用的 AI 对话里（用 CareerOS 的话，就是中间对话框）发 ①，把网页内容贴进右侧“作品 → 编辑内容”并预览；再发 ②、③，然后对照下面四条。</p>
+            <p>在你用的 AI 对话里（用 CareerOS 的话，就是中间对话框）发 ①，下载它给你的海报文件，双击打开看。它要是只贴了一大段代码，别去复制，直接说“请做成文件发给我”。再发 ②、③，然后对照下面四条。</p>
           </div>
           <TaskChecklist practiceId="poster-make" checks={CHECKS} />
           {revealed && outcome !== "correct" && <p className="verdict right">右边是做好的海报，对照事实核对</p>}
@@ -240,7 +240,7 @@ function VerifySlide() {
           </div>
           <div className={`save-card ${show(step, 3)}`}>
             <span className="task-label">存下来</span>
-            <p>保存后关掉再打开，看作品本身。</p>
+            <p>保存后关掉再打开，看海报文件本身。</p>
           </div>
         </div>
         <div className={`phone ${show(step, 2)}`}>

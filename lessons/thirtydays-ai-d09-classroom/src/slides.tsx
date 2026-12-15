@@ -5,7 +5,7 @@ import { useStep } from "./lessonContext";
 /* The lesson's own material (jr-ai-learning Day 9). */
 
 const ASK =
-  "为 notes-final.txt、notes-final2.txt、poster.png、meeting-10-08.txt、notice-card.svg 做五行整理预览。两份 notes 都保留，不凭文件名删文件，不声称已读内容。";
+  "为 notes-final.txt、notes-final2.txt、poster.png、meeting-10-08.txt、notice-card.png 做五行整理预览。两份 notes 都保留，不凭文件名删文件，不声称已读内容。";
 const ASK_KEY_LINES = ["两份 notes 都保留，不凭文件名删文件"];
 const READ_NOTES = "根据我贴的两份笔记和会议记录，说明时间、人数的差异与未确认事项，不把 final2 当最终版。";
 const CONFLICT = "另一个冲突场景：images/poster.png 已经存在。请先停止确认；若提议另名，也先检查名称是否占用，不删除或覆盖。";
@@ -16,7 +16,7 @@ const FILES = [
   { name: "notes-final2.txt", what: "笔记 · 周三修改", place: "待核对笔记", note: "保留，内容未读" },
   { name: "poster.png", what: "活动海报图 · 版本未知", place: "活动图片", note: "原名保留" },
   { name: "meeting-10-08.txt", what: "会议记录", place: "待核对笔记", note: "原名保留" },
-  { name: "notice-card.svg", what: "通知图", place: "活动图片", note: "原名保留" }
+  { name: "notice-card.png", what: "通知图", place: "活动图片", note: "原名保留" }
 ] as const;
 
 function FileTable({ focusNotes = false }: { focusNotes?: boolean }) {

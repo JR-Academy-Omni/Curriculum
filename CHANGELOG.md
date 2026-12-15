@@ -1,3 +1,7 @@
+## 2026-12-15 · 30 天入门 AI Day 11 不再复制海报代码
+
+- Day 11：练习改成让 AI 发一个能直接打开的海报文件，不贴代码；删掉讲“贴进作品、别带代码框线”的录音，其余沿用原录音。Day 9 文件名跟网站资料一致（notice-card.png）。未经零基础试学。（`lessons/thirtydays-ai-d11-classroom`、`lessons/thirtydays-ai-d09-classroom`）
+
 ## 2026-12-15 · 30 天入门 AI Day 3 改成用一句话改图
 
 - 按学员反馈去掉代码改图：换成真实聚餐插画，学员看着图写一句话、点「改图」，对照四条检查；原录音保留，只剪掉讲代码的句子。未经零基础试学。（`lessons/thirtydays-ai-d03-classroom`）
