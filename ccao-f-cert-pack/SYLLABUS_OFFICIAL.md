@@ -2,7 +2,7 @@
 
 > **来源**：Anthropic 官方《Claude Certified Associate – Foundations Exam Guide》**Version 1.1 · Effective December 7, 2026**（[官方 PDF](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf)）。v1.0（July 2026，七域 60 题）已被取代；旧原件 `curriculum/_cert-official-guides/CCAO-F_Associate-Foundations_v1.0_Jul2026.pdf` 只作历史对照。
 >
-> **四门证共用的报名链路、考试政策、合规红线不在本文件里** —— 见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。本文件只写 CCAO-F 独有的事实。
+> **五门证共用的报名链路、考试政策、合规红线不在本文件里** —— 见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。本文件只写 CCAO-F 独有的事实。
 >
 > 本文件是**事实真相源**；`DESIGN.md` 是**话术真相源**。冲突以本文件为准。
 
@@ -20,7 +20,7 @@
 | Delivery | 监考制：线上监考 和/或 考场 |
 | Prerequisites | **None**。建议在工作中有实际使用 Claude 的经验，但不是必需 |
 | Passing score | 100–1,000 量表分，**720** 及格 |
-| **Exam fee** | **$99 USD**（四门里最低） |
+| **Exam fee** | **$99 USD**（五门里最低） |
 | Validity period | 自授予日起 **12 个月** |
 | Result reporting | 通过/不通过 + 量表分；成绩单附各 domain 答对百分比 |
 
@@ -103,9 +103,9 @@ v1.1 附 3 道 illustrative items（分别出自 Domain 2、5、6），明确标
 
 ## 七、对我们产品的直接影响
 
-1. **这是四门里 TAM 最大、也最贴匠人中文站定位的一门。** 考纲里没有写代码或调用 API 的考点，受众是运营、市场、PM、教育、HR、顾问——正是"全球华人学习 AI 第一站"要打的人群。考试费也最低（$99）。
+1. **这是五门里 TAM 最大、也最贴匠人中文站定位的一门。** 考纲里没有写代码或调用 API 的考点，受众是运营、市场、PM、教育、HR、顾问——正是"全球华人学习 AI 第一站"要打的人群。考试费也最低（$99）。
 2. **内容重心放在"评估与治理"，不是"prompt 技巧"。** Domain 2（输出评估与质量控制）20% + Domain 6（负责任使用、数据保护与治理）17% = 37%，Domain 1（任务定义与提示）只有 15%。
 3. **必须覆盖 Claude 产品功能面**（Projects、Artifacts、research、代码执行分析、Skills、连接器、记忆与无痕聊天、模型档位与 effort）。这是 Domain 3 + Domain 5 共 30% 的考点，非技术学员完全学得会，也最容易做成图文与录屏。
 4. **v1.1 新写进考点、题库要补的**：Delegation 标准与过度委托、第三方 Skills 与连接器的信任判断、记忆与无痕聊天、代码执行分析前的数据处理、Diligence 疏漏与"政策缺口 vs 培训缺口"。
 5. **不要套用 CCAR-F 的结构**：无场景抽题、无 6 抽 4；70 题、6 个域。
-6. 与 CCAR-F 的分流话术：**"你不写代码 → CCAO-F；你写代码 → CCDV-F；你做架构决策 → CCAR-F。"** 四门互不设前置，不能宣传"必须先考 Associate"。
+6. 与 CCAR-F 的分流话术：**"你不写代码 → CCAO-F；你写代码 → CCDV-F；你做架构决策 → CCAR-F。"** 五门都没有强制前置，不能宣传"必须先考 Associate"。

@@ -2,7 +2,7 @@
 
 > **来源**：Anthropic 官方《Claude Certified Architect – Professional Exam Guide》**Version 1.1 · Effective December 7, 2026**。v1.0（July 2026，63 题）已被取代；旧原件 `curriculum/_cert-official-guides/CCAR-P_Architect-Professional_v1.0_Jul2026.pdf` 只作历史对照。
 >
-> **四门证共用的报名链路、考试政策、合规红线不在本文件里** —— 见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。本文件只写 CCAR-P 独有的事实。
+> **五门证共用的报名链路、考试政策、合规红线不在本文件里** —— 见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。本文件只写 CCAR-P 独有的事实。
 >
 > 本文件是**事实真相源**；`DESIGN.md` 是**话术真相源**。冲突以本文件为准。
 
@@ -20,7 +20,7 @@
 | Delivery | 监考制：线上监考 和/或 考场 |
 | Prerequisites | **None**。建议（但不要求）先备考 Claude Certified Architect – Foundations；只按考试表现授予 |
 | Passing score | 100–1,000 量表分，**720** 及格 |
-| **Exam fee** | **$175 USD**（四门里最贵） |
+| **Exam fee** | **$175 USD**（和 CCDV-P 并列最贵） |
 | Validity period | 自授予日起 **12 个月** |
 | Result reporting | 通过/不通过 + 量表分；成绩单附各 domain 答对百分比 |
 

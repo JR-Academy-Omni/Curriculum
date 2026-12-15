@@ -2,7 +2,7 @@
 
 > 单一真相文档。推广的排期、责任、渠道、数据都在这里。
 > 由 `/course-promotion-architect` 生成与维护，不要手工大改结构。
-> **话术 / 卖点 / 合规口径不在本文件** —— 见 [`./DESIGN.md`](./DESIGN.md)（话术真相源）+ [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)（四门共用报名链路 / 政策 / 红线）。本文件只管**谁、什么时候、用哪个 skill、做什么**。
+> **话术 / 卖点 / 合规口径不在本文件** —— 见 [`./DESIGN.md`](./DESIGN.md)（话术真相源）+ [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)（五门共用报名链路 / 政策 / 红线）。本文件只管**谁、什么时候、用哪个 skill、做什么**。
 > **🎯 目标用户画像见 [`./PERSONAS.md`](./PERSONAS.md)**（2026-07-26 建，ground truth 覆盖率偏弱）。⚠️ 本文件 §3 渠道矩阵是按**受众类型经验推断**得出，**不是** persona 反推——拿到首期真实数据后须跑 `/target-user-persona-mapper export-channels` 重算替换。
 
 ---
@@ -14,7 +14,7 @@
 | Course Slug | `ccao-f-cert-pack` |
 | Course 中文名 | Claude 认证 Associate – Foundations · 考试直通包 |
 | **🎯 Course Type** | **Type 8 · 认证课（首发窗口变体）** |
-| 类型识别理由 | 付费直通包，核心价值=CPN 报名准入 + 首批持证窗口。**四门里唯一面向非技术人群、考试费最低、TAM 最大**，最贴匠人「全球华人学 AI 第一站」定位 —— 因此渠道权重与另三门不同，**小红书 + 公众号是主战场**。|
+| 类型识别理由 | 付费直通包，核心价值=CPN 报名准入 + 首批持证窗口。**五门里唯一面向非技术人群、考试费最低、TAM 最大**，最贴匠人「全球华人学 AI 第一站」定位 —— 因此渠道权重与其他几门不同，**小红书 + 公众号是主战场**。|
 | 两阶段 | 阶段 A 首发窗口冲刺（D0→D+30）→ 阶段 B 长尾常青（D+30 起）|
 | **🧑 PERSONAS.md 状态** | ❌ 不存在 → ⚠️ 待补。受众依据 = 官方 Exam Guide（`CLAUDE_CERT_FAMILY.md §5`）+ `DESIGN.md`。建议后续 `/target-user-persona-mapper init ccao-f-cert-pack`。|
 | Launch Date | ⚠️ 待补（建议 CCAR-F 首期跑通后 2-4 周错峰启动）|
@@ -37,11 +37,11 @@
 - ❌ 不适合：想考技术证的开发者（分流去 CCDV-F / CCAR-F）
 
 **主推内容角度**（Type 8 首发窗口变体 · 权重排序）：
-1. ⭐⭐⭐⭐⭐ **"不用写一行代码就能拿的 Anthropic 官方 AI 证"** —— 直击非技术人最大顾虑，这是四门里唯一能这么说的
+1. ⭐⭐⭐⭐⭐ **"不用写一行代码就能拿的 Anthropic 官方 AI 证"** —— 直击非技术人最大顾虑，这是五门里唯一能这么说的
 2. ⭐⭐⭐⭐⭐ **最锋利的一句（数字来自官方 blueprint，可放心引用）**："市面上所有中文 AI 通识课都在教你写 prompt，可这门官方认证里 prompt 只占 15%，而『怎么判断 Claude 在胡说』占 20% —— 评估+负责任使用合计 37%，是 prompt 的两倍多，方向搞反了刷再多题也没用"
 3. ⭐⭐⭐⭐ **CPN 报名准入 + 首批窗口**（可信度支柱，不做封面主钩子）
 
-**售价档**：对外不露价。考试费另付、学员本人在 Partner Academy 结账，金额私聊讲。
+**售价档**：对外不露价。考试费另付、学员本人在 Pearson 结账，金额私聊讲。
 
 **承诺红线**（全部见 `CLAUDE_CERT_FAMILY.md §2-4`）：
 - ❌ 官方 Partner → ✅ 已注册加入 CPN / CPN 合规通道

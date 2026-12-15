@@ -2,7 +2,7 @@
 
 > 单一真相文档。下游所有 marketing / 漏斗 / 内容 skill（`course-promotion-architect` / `course-custom-landing` / `xhs-draft` / `eoi-followup` 等）都读这里定义的 persona。
 > 由 `/target-user-persona-mapper` 生成与维护，不要手工大改结构。
-> **话术见 [`./DESIGN.md`](./DESIGN.md)；推广排期见 [`./PROMOTION_PLAN.md`](./PROMOTION_PLAN.md)；四门共用政策与报名铁律见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。**
+> **话术见 [`./DESIGN.md`](./DESIGN.md)；推广排期见 [`./PROMOTION_PLAN.md`](./PROMOTION_PLAN.md)；五门共用政策与报名铁律见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。**
 
 ---
 
@@ -96,8 +96,8 @@
 ### Persona D · 会写代码、想要技术证的开发者（🚫 不会买 / 必须分流）
 
 - **画像**：软件工程师 / AI 工程师 / 架构师。`[来源: PROMOTION_PLAN §1「❌ 不适合：想考技术证的开发者」⭐⭐⭐ 明确]`
-- **为什么不是本课买家**：CCAO-F 是四门里唯一**不考代码**的一门。开发者考它拿不到想要的技术背书，还会觉得"太浅"。
-- **分流话术**：「你写代码交付应用 → CCDV-F；你做架构决策 → CCAR-F；你带团队做端到端交付、要跟安全法务过会 → CCAR-P。」🚨 **四门互不设前置，禁止说"必须先考 Associate"**。`[来源: 官方考纲（四门均无 prerequisite）⭐⭐⭐⭐⭐ + DESIGN 分流段]`
+- **为什么不是本课买家**：CCAO-F 是五门里唯一**不考代码**的一门。开发者考它拿不到想要的技术背书，还会觉得"太浅"。
+- **分流话术**：「你写代码交付应用 → CCDV-F；你做架构决策 → CCAR-F；你带团队做端到端交付、要跟安全法务过会 → CCAR-P。」🚨 **五门都没有强制前置，禁止说"必须先考 Associate"**。`[来源: 官方考纲（五门均无 prerequisite）⭐⭐⭐⭐⭐ + DESIGN 分流段]`
 - 其余字段：不适用（不投放，只在销售私聊里识别并分流）
 
 ---
@@ -155,4 +155,4 @@
 4. 小红书 / 公众号 CCAO-F 相关内容的评论区（内容发出后即可采集）。
 5. 中文买家平台 / 时段行为 → 跑 `/persona-ground-truth-scraper` 补，或用首期咨询来源渠道反推。
 
-> 补齐 1–3 可把覆盖率从 50% 拉到 80%+。**注意：本课与另外三门共享报名链路，第 3 项数据一次采集、四门共用。**
+> 补齐 1–3 可把覆盖率从 50% 拉到 80%+。**注意：本课与其他几门共享报名链路，第 3 项数据一次采集、五门共用。**

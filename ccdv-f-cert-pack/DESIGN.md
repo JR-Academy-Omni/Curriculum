@@ -2,7 +2,7 @@
 
 > 📣 **推广排期 / task 派单见 [`./PROMOTION_PLAN.md`](./PROMOTION_PLAN.md)**（`/course-promotion-architect` 产出）。本文件只管话术，PROMOTION_PLAN 管谁什么时候用哪个 skill 做什么。
 
-> **共用红线不在这里。** 报名链路铁律（卖准入不卖名额）、考试政策、Partner 身份口径、保过禁令、官方样题版权、四门证对比 —— 全部见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)，**写任何对外内容前先读那份**。
+> **共用红线不在这里。** 报名链路铁律（卖准入不卖名额）、考试政策、Partner 身份口径、保过禁令、官方样题版权、五门证对比 —— 全部见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)，**写任何对外内容前先读那份**。
 >
 > **事实真相源** = [`SYLLABUS_OFFICIAL.md`](./SYLLABUS_OFFICIAL.md)（CCDV-F 的 v1.1 blueprint、各域考点、受众）。本文件只管**对外怎么说**。
 >
@@ -58,11 +58,11 @@ Domain 3（Claude Code 8%）+ Domain 4（Eval/Debug 10%）在 L13 一节里讲�
 
 ---
 
-## 🆚 和另外三门的分流
+## 🆚 和其他几门的分流
 
 **"你不写代码 → CCAO-F；你写代码交付应用 → CCDV-F；你做架构决策 → CCAR-F；你带团队做端到端交付、要跟法务高管过会 → CCAR-P。"**
 
-🚨 **四门互不设前置。** 禁止宣传"必须先考 Associate"。
+🚨 **五门都没有强制前置。** 禁止宣传"必须先考 Associate"。
 
 CCDV-F 与 CCAR-F 考试费相同，最容易被混淆。分辨依据：**你的日常是写代码交付应用（DV），还是画架构图做取舍决策（AR）**。两门的 blueprint 重叠有限——CCDV-F 有 Messages API 与集成排错、评估设计、密钥管理；CCAR-F 有 agentic loop 细节、场景抽题、Claude Code 深度配置（20%，CCDV-F 是 8%）。
 

@@ -2,7 +2,7 @@
 
 > 单一真相文档。推广的排期、责任、渠道、数据都在这里。
 > 由 `/course-promotion-architect` 生成与维护，不要手工大改结构。
-> **话术 / 卖点 / 合规口径不在本文件** —— 见 [`./DESIGN.md`](./DESIGN.md)（话术真相源）+ [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)（四门共用报名链路 / 政策 / 红线）。本文件只管**谁、什么时候、用哪个 skill、做什么**。
+> **话术 / 卖点 / 合规口径不在本文件** —— 见 [`./DESIGN.md`](./DESIGN.md)（话术真相源）+ [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)（五门共用报名链路 / 政策 / 红线）。本文件只管**谁、什么时候、用哪个 skill、做什么**。
 > **🎯 目标用户画像见 [`./PERSONAS.md`](./PERSONAS.md)**（2026-07-26 建，ground truth 覆盖率偏弱）。⚠️ 本文件 §3 渠道矩阵是按**受众类型经验推断**得出，**不是** persona 反推——拿到首期真实数据后须跑 `/target-user-persona-mapper export-channels` 重算替换。
 
 ---
@@ -41,7 +41,7 @@
 2. ⭐⭐⭐⭐⭐ **新题型**："v1.1 的题大多给你一段 trace、报错、用量数据或配置，让你找根因选修法——背 API 参数不够用"
 3. ⭐⭐⭐⭐ **v1.1 新考点专题**（Claude Managed Agents、校准过的 LLM-as-judge 与 golden set、分层 cache 断点、grounding 与"找不到"）—— 技术受众的差异化诱饵
 
-**售价档**：对外不露价。考试费另付、学员本人 Partner Academy 结账，金额私聊讲。
+**售价档**：对外不露价。考试费另付、学员本人在 Pearson 结账，金额私聊讲。
 
 **承诺红线**（全部见 `CLAUDE_CERT_FAMILY.md §2-4`）：官方 Partner→CPN 合规通道；保过→冲刺过考；含名额→开通账号；不露考试费金额+包价。
 

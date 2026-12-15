@@ -1,7 +1,7 @@
 <h2>场景题机制：一段情境，一组判断</h2>
-<p>CCAR-F 不考"背定义"，考的是"给你一个真实系统设计现场，你选哪个做法"。这类题叫<strong>场景题</strong>：题干先铺一段情境——某个 agent 系统在什么规模下、卡在什么问题上、有什么业务约束，然后让你在几个候选做法里挑。它和"单选事实题"的区别是：正确答案不止一个字面正确的，而是<strong>最贴合这段情境约束的那个（或那几个）</strong>。</p>
-<p>关于形式，官方 Exam Guide v1.0 写得很清楚：场景题从<strong>一个 6 题的场景库里抽 4 个</strong>考你（原文 "4 scenarios drawn from a bank of 6"），这就是"<strong>6 抽 4</strong>"的官方出处——指的是"从 6 个场景抽 4 个上你的卷子"，不是某一道题给你 6 个选项。官方还写明，全卷<strong>单选与多选混合，每道题会标明该选几个</strong>——所以一道场景题可能只让你选一个，也可能给你一串候选做法要你选出其中几个。本课后面的带练就用一道"6 个候选做法里选 4 个"的多选场景题来演示，练的正是多选题最难的那种判断。你真正要练的能力是：面对一堆看着都沾边的选项，能稳定地分出"对且贴合" vs "对但不贴合" vs "根本错"。</p>
-<p>为什么多选比单选难：单选题里错项往往有明显破绽，场景多选里的干扰项个个都写得"技术上说得通"。比如题干是高峰期延迟高，选项里"上多智能体编排"听起来更专业、更稳——但多 agent <strong>约比单纯对话多用 15 倍 token</strong>（Anthropic 多 agent research 系统实测），在延迟/成本吃紧的场景里恰恰是反面答案。选项对不对，脱离约束根本判不了。所以场景题必须有一套固定流程，不能凭手感——闭卷、有监考、不许用 AI 辅助（Pearson VUE 承办、OnVUE 远程监考或线下考场），考场上没有查文档的机会，只能靠脑子里这套流程稳定复现。下面这套四步框架就是干这个的。</p>
+<p>CCAR-F 不考"背定义"，考的是"给你一个真实系统设计现场，你选哪个做法"。这类题叫<strong>场景题</strong>：题干先铺一段情境——某个 agent 系统在什么规模下、卡在什么问题上、有什么业务约束，然后让你在几个候选做法里挑。它和"记事实的题"的区别是：好几个选项字面上都对，要选的是<strong>最贴合这段情境约束的那个</strong>。</p>
+<p>关于形式，官方 Exam Guide v1.2 写得很清楚：场景题从<strong>一个 6 题的场景库里抽 4 个</strong>考你（原文 "4 scenarios drawn from a bank of 6"），这就是"<strong>6 抽 4</strong>"的官方出处——指的是"从 6 个场景抽 4 个上你的卷子"，不是某一道题给你 6 个选项。题型写的是 “Scenario-based multiple-choice items”（场景选择题），没有写每题选几个，考场上按题目要求选。本课后面的带练给你 6 个改造项，让你逐个判断该不该采纳——它是用来练判断的，不是真题的样子。你真正要练的能力是：面对一堆看着都沾边的选项，能稳定地分出"对且贴合" vs "对但不贴合" vs "根本错"。</p>
+<p>场景题难在哪：干扰项个个都写得"技术上说得通"。比如题干是高峰期延迟高，选项里"上多智能体编排"听起来更专业、更稳——但多 agent <strong>约比单纯对话多用 15 倍 token</strong>（Anthropic 多 agent research 系统实测），在延迟/成本吃紧的场景里恰恰是反面答案。选项对不对，脱离约束根本判不了。所以场景题必须有一套固定流程，不能凭手感——闭卷、有监考、不许用 AI 辅助（Pearson VUE 承办、OnVUE 远程监考或线下考场），考场上没有查文档的机会，只能靠脑子里这套流程稳定复现。下面这套四步框架就是干这个的。</p>
 
 <h2>四步定位法：抓约束 → 判域 → 排雷 → 选最贴</h2>
 <p>下面这套流程叫<strong>四步定位法</strong>，四步的名字和动作后面 L12（六类场景实战）、L13（干扰项拆解）会直接引用，先把每一步的判断动作记死。</p>
@@ -10,16 +10,16 @@
 <p>读题干时不看选项，先用笔圈出四类信号：<strong>规模</strong>（并发量、高峰、数据体量）、<strong>延迟</strong>（要不要实时、用户等得起几秒）、<strong>成本</strong>（token 预算、调用频次）、<strong>合规</strong>（涉钱/涉法/涉隐私/需人工背书）。约束决定一切——同一个技术方案，在"内部低频工具"里是对的，在"黑五高峰实时客服"里就是错的。抓不到约束，后面三步全废。经验：题干里每一个具体数字和形容词（"高峰""偶尔""绝对不能"）都是约束线索，不是废话。举个对照：题干写"给内部 10 人团队做份周报汇总"（低频、无实时、无风险）和写"给上万并发用户做实时下单助手"（高规模、低延迟、涉钱），哪怕问的是同一个 agent 结构，答案会朝相反方向走。所以约束是先于选项存在的尺子，别等看完选项再回头找。</p>
 
 <h3>第二步「判域」——把题归到五个域里的哪一个</h3>
-<p>判断这道题主要考哪个 domain，你就知道该调用哪套判据。五个域及官方权重（Exam Guide v1.0）：<strong>Domain 1 Agentic Architecture &amp; Orchestration 27%、Domain 2 Tool Design &amp; MCP Integration 18%、Domain 3 Claude Code Configuration &amp; Workflows 20%、Domain 4 Prompt Engineering &amp; Structured Output 20%、Domain 5 Context Management &amp; Reliability 15%</strong>。判域看题干关键词：出现"单/多 agent、coordinator、loop、升级人工"→ Agentic Architecture；"退款/转账必须 100% 不发生、hook、验证前置"→ 落到可靠性（属 Agentic Architecture 域）；"工具选哪个、MCP、参数 schema"→ Tool Design；"上下文塞不下、成本、裁剪历史"→ Context Management。判错域，你会拿错误的判据去套，直接选偏。一道题可能横跨两个域（比如多 agent 编排里夹一个退款可靠性问题），这时判"主域"是哪个——题干最终问你解决什么，就以那个域的判据为主、另一个为辅。别在次域的细节上纠结，那往往是出题人埋的烟雾。</p>
+<p>判断这道题主要考哪个 domain，你就知道该调用哪套判据。五个域及官方权重（Exam Guide v1.2）：<strong>Domain 1 Agentic Architecture &amp; Orchestration 27%、Domain 2 Tool Design &amp; MCP Integration 18%、Domain 3 Claude Code Configuration &amp; Workflows 20%、Domain 4 Prompt Engineering &amp; Structured Output 20%、Domain 5 Context Management &amp; Reliability 15%</strong>。判域看题干关键词：出现"单/多 agent、coordinator、loop、升级人工"→ Agentic Architecture；"退款/转账必须 100% 不发生、hook、验证前置"→ 落到可靠性（属 Agentic Architecture 域）；"工具选哪个、MCP、参数 schema"→ Tool Design；"上下文塞不下、成本、裁剪历史"→ Context Management。判错域，你会拿错误的判据去套，直接选偏。一道题可能横跨两个域（比如多 agent 编排里夹一个退款可靠性问题），这时判"主域"是哪个——题干最终问你解决什么，就以那个域的判据为主、另一个为辅。别在次域的细节上纠结，那往往是出题人埋的烟雾。</p>
 
 <h3>第三步「排雷」——先删掉明显错误项</h3>
 <p>不要一上来找最优，先做减法，删掉三类雷：<strong>事实错误</strong>（"Claude 不支持多 agent"这种硬伤）、<strong>方向反了</strong>（用 <code>PostToolUse</code> 去"阻止"一笔转账——触发时钱已出，方向就错）、<strong>反模式</strong>（拿 <code>content[0].type=="text"</code> 判断任务完成、把 <code>tool_choice</code> 长期设 <code>"any"</code>、用迭代上限当正常终止信号）。这些在 L06/L07 都点过名，是干扰项的常客。除了这三类，还有一类"张冠李戴"的雷：拿别的域的正确做法来答这道题——比如题干考的是 Context Management（历史塞不下），却给你一个"改进 prompt 措辞"的 Prompt Engineering 选项，字面没错但答非所问，第二步判对域就能识破。排雷通常能砍掉一半选项，剩下的才值得细比。</p>
 
 <h3>第四步「选最贴」——在剩下的里选最贴合约束的</h3>
-<p>排完雷剩下的往往都"技术上正确"，这时唯一的裁判是<strong>第一步抓到的约束</strong>。逐个把候选项拿去对约束：这个方案在题干那个规模/延迟/成本/合规下，是不是最优解？多选题就选出所有"对且贴合"的。判不下来时问一句官方最爱的原则——<strong>"先用最简单能解决的方案，只有简单方案顶不住才加复杂度"</strong>（Anthropic《Building Effective Agents》原话：只在复杂度"能明确改善结果"时才加）。这句话是场景题的万能裁决器：两个方案都对，选更简单的那个，通常就是答案。</p>
+<p>排完雷剩下的往往都"技术上正确"，这时唯一的裁判是<strong>第一步抓到的约束</strong>。逐个把候选项拿去对约束：这个方案在题干那个规模/延迟/成本/合规下，是不是最优解？判不下来时问一句官方最爱的原则——<strong>"先用最简单能解决的方案，只有简单方案顶不住才加复杂度"</strong>（Anthropic《Building Effective Agents》原话：只在复杂度"能明确改善结果"时才加）。这句话是场景题的万能裁决器：两个方案都对，选更简单的那个，通常就是答案。</p>
 
 <h2>SCENARIO 带练：双语电商客服的多智能体改造</h2>
-<p>用四步定位法完整过一道多选场景题（6 个候选做法里选 4 个）。</p>
+<p>用四步定位法完整过一遍：下面 6 个改造项，逐个判断该不该采纳。</p>
 <p><strong>题干</strong>：你给墨尔本一家中英双语电商平台维护客服 agent，接的活有订单查询、库存问询、退款、投诉升级。当前是单 agent 版本，团队反馈两个问题：(1) 黑五高峰期延迟明显变高；(2) agent <strong>偶尔把该转人工的激烈投诉自己回了</strong>，还编了套听着专业的说辞。下面 6 个改造项，选出应当采纳的 4 个。</p>
 <ul>
 <li>A. 用 <code>PreToolUse</code> hook 匹配 <code>process_refund</code> 和 <code>escalate_complaint</code> 工具，退款超阈值或投诉命中升级条件时返回 <code>permissionDecision: "deny"</code>/<code>"ask"</code> 转人工</li>

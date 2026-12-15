@@ -1,14 +1,14 @@
 <h2>考点地图：Domain 3 为什么最容易失分</h2>
 <p>Domain 3（Claude Code Configuration &amp; Workflows）在官方 blueprint 里占 <strong>20%</strong>，仅次于 Agentic Architecture 的 27%，和 Prompt Engineering 并列第二（两者都是 20%）。它失分率高的原因很具体：网上大量二手教程把配置层级讲成"更具体的覆盖更宽的"，而官方文档明确否认这套优先级——你如果凭直觉答，会成片踩坑。</p>
-<p>这个 domain 的官方描述覆盖五块，按考试出现频率排：</p>
+<p>这个 domain 先抓下面五块，后面再补 plan mode、迭代方法和 CI/CD：</p>
 <ul>
-<li><strong>CLAUDE.md 层级与 <code>.claude/rules/</code></strong> — 三级作用域、拼接 vs 覆盖、path-scoped 规则。最高频。</li>
+<li><strong>CLAUDE.md 层级与 <code>.claude/rules/</code></strong> — 几级作用域、拼接 vs 覆盖、path-scoped 规则。</li>
 <li><strong>settings.json 与权限模式</strong> — 谁是硬强制、permission mode 有哪几个值。</li>
-<li><strong>hooks</strong> — 触发时机、exit code 语义（exit 2 才阻断，exit 1 不阻断，几乎必考一题）。</li>
-<li><strong>slash commands / skills</strong> — project vs personal 作用域（跨版本稳定的核心考点）、frontmatter；新版 docs 已把两者合并，但考试可能锁在合并前的快照。</li>
+<li><strong>hooks</strong> — 触发时机、exit code 语义（exit 2 才阻断，exit 1 不阻断，最容易写错）。</li>
+<li><strong>slash commands / skills</strong> — project vs personal 作用域（跨版本稳定的核心考点）、frontmatter；新版 docs 已把两者合并，考纲里两种写法都列着。</li>
 <li><strong>subagents 与 MCP 接入</strong> — 独立 context window、<code>claude mcp add</code> 的三种 transport 和三种 scope。</li>
 </ul>
-<p>一句话抓总纲：<strong>CLAUDE.md 是"引导"，settings.json 和 hooks 是"强制"。</strong> 分不清这两层，Domain 3 至少丢一半分。</p>
+<p>一句话抓总纲：<strong>CLAUDE.md 是"引导"，settings.json 和 hooks 是"强制"。</strong> 分不清这两层，Domain 3 会成片丢分。</p>
 
 <h2>第一层：CLAUDE.md 层级 vs settings.json（到底谁说了算）</h2>
 <h3>CLAUDE.md 的四个作用域是"拼接"，不是"覆盖"</h3>
@@ -27,7 +27,7 @@
 <p>官方给了一句判据式的原话：<strong>"Settings rules are enforced by the client regardless of what Claude decides to do. CLAUDE.md instructions shape Claude's behavior but are not a hard enforcement layer."</strong> settings 由客户端强制，跟模型怎么想无关；CLAUDE.md 只塑造行为。</p>
 <p>settings.json 的作用域<strong>有</strong>严格优先级（这点和 CLAUDE.md 相反），从高到低：<strong>managed（企业托管）&gt; command line &gt; local（<code>.claude/settings.local.json</code>）&gt; project（<code>.claude/settings.json</code>）&gt; user（<code>~/.claude/settings.json</code>）</strong>。权限相关字段在 <code>permissions</code> 对象下：<code>allow</code> / <code>deny</code> / <code>ask</code> / <code>defaultMode</code> / <code>additionalDirectories</code>。注意一个细节：优先级链管的是<strong>普通设置</strong>，而权限规则是<strong>跨作用域合并（merge）</strong>的，不是简单覆盖——所以某一层加了 <code>deny</code>，别的层删不掉。</p>
 <p>要 100% 挡住 Claude 读微信 key，正确姿势是往 <code>permissions.deny</code> 加一行 <code>Read(./.env)</code>，而不是在 CLAUDE.md 写"禁止读 .env"（后者是引导，会被违反）。</p>
-<p><code>defaultMode</code> 的四个合法值要背下来：<code>default</code>（标准，该问就问）、<code>acceptEdits</code>（自动批准文件编辑）、<code>plan</code>（先出计划不动手）、<code>bypassPermissions</code>（完全跳过权限检查）。</p>
+<p><code>defaultMode</code> 常见取值有六个：<code>default</code>（标准，该问就问）、<code>acceptEdits</code>（自动批准文件编辑）、<code>plan</code>（先出计划不动手）、<code>auto</code>（由安全检查代你判断要不要放行）、<code>dontAsk</code>（没预先批准的一律拒绝，不弹窗）、<code>bypassPermissions</code>（跳过权限检查，只该在隔离环境里用）。</p>
 <p>还有两个易混工具：<code>/memory</code> 命令只<strong>列出</strong>当前 session 已加载哪些 CLAUDE.md / rules 文件，是诊断用的，<strong>不触发加载、也不强制执行</strong>。<code>@path</code> import（如 <code>@docs/git-instructions.md</code>）能把 CLAUDE.md 拆成多个文件，但它是 launch 时原地 inline 加载，<strong>拆文件并不省 context</strong>——想省 token 要用下面的 <code>.claude/rules/</code>。</p>
 
 <h2>第二层：hooks / skills / subagents / MCP（强制、复用、隔离、接入）</h2>
@@ -43,7 +43,7 @@
 
 <h3>slash commands 与 skills：作用域是硬考点，"合没合并"看版本</h3>
 <p>官方新版文档原话 <strong>"Custom commands have been merged into skills"</strong>：<code>.claude/commands/deploy.md</code> 和 <code>.claude/skills/deploy/SKILL.md</code> 都创建同一个 <code>/deploy</code>，旧的 <code>.claude/commands/</code> 文件继续能用，同名时 skill 形态优先。skill 比旧 command 多三样——SKILL.md 旁的 supporting-files 目录、Claude 按 <code>description</code> 自动发现调用、<code>disable-model-invocation</code> 等 frontmatter 开关。</p>
-<p><strong>⚠️ 但"已合并"是版本敏感的断言，别拿它去赌单选。</strong> CCAR-F 通常锁定某个 docs 快照，如果考试所依据的版本里 commands 和 skills 还是两套并列机制，你按"已合并、skill 优先"去答反而可能踩坑。跨版本稳定、也是这个考点真正要考的，是下面的作用域规则——它不受"合没合并"影响。</p>
+<p><strong>⚠️ 但"已合并"是版本敏感的断言，别拿它去赌单选。</strong> 考纲 v1.2 里 <code>.claude/commands/</code> 和 <code>.claude/skills/</code> 仍然分开列，考点写的是“项目级还是个人级”，没有考两者合没合并。跨版本稳定、也是这个考点真正要考的，是下面的作用域规则——它不受"合没合并"影响。</p>
 <p>两级作用域，新旧版本一致：<strong>project</strong>（<code>.claude/skills/</code> 或旧的 <code>.claude/commands/</code>，进 git 全队 clone 即得）vs <strong>personal</strong>（<code>~/.claude/skills/</code> 或 <code>~/.claude/commands/</code>，个人机器独占、不进 git）。要"全队 clone 就能用同一个 <code>/deploy</code>"，无论做成 skill 还是 command，都必须放项目级并提交进 git；放 <code>~/.claude/</code> 队友 clone 拿不到。场景题落点在这儿，不在"哪种形态更 canonical"。</p>
 <p>常考 frontmatter 字段（真实字段名）：<code>description</code>（Claude 判断何时自动调）、<code>allowed-tools</code>（此 skill 活跃时免权限提示的工具，<strong>注意它不是"限制工具集"</strong>，只是预批准免问）、<code>disallowed-tools</code>（从可用池里移除）、<code>argument-hint</code>、<code>disable-model-invocation: true</code>（只允许用户显式 <code>/name</code> 调，禁止模型自动触发）、<code>context: fork</code>（在 forked subagent 里跑，verbose 输出不污染主对话）。内容里用 <code>$ARGUMENTS</code> 或 <code>$1</code> 接收参数。</p>
 <p>什么该做 skill、什么该进 CLAUDE.md？<strong>skill = 按需的任务型 workflow（body 只在调用时加载，长参考几乎不占 context）；CLAUDE.md = 每 session 常驻的通用事实。</strong> 任务流程塞进 CLAUDE.md，或把常驻标准做成 skill，都是反模式。</p>
@@ -64,6 +64,39 @@ paths:
 <h3>MCP —— 把外部工具接进 Claude Code</h3>
 <p>接一个 MCP server 用 <code>claude mcp add</code>。三种 transport：<strong>http</strong>（远程，官方推荐）、<strong>sse</strong>（已 deprecated）、<strong>stdio</strong>（本地进程）。远程：<code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code>；本地 stdio 用 <code>--</code> 分隔 Claude 的选项和真正要跑的命令：<code>claude mcp add --transport stdio myserver -- npx server</code>。</p>
 <p>三种 scope 决定共享范围，也和前面的模式一致：<strong>local</strong>（默认，存 <code>~/.claude.json</code>，只有你自己、只在该项目）、<strong>project</strong>（<code>--scope project</code>，写进 repo 根的 <code>.mcp.json</code>，随 git 分发全队共享，队友首次需批准）、<strong>user</strong>（<code>--scope user</code>，你的所有项目）。团队要共用一个 Notion server，就得用 <code>--scope project</code> 让它进 <code>.mcp.json</code>。</p>
+
+<h2>第三层：一条要求到底放哪（v1.2 新增考点）</h2>
+<p>考纲 3.1 新加了一条：在 CLAUDE.md、权限规则和 hook 之间选，看这条要求是什么性质。读题时先把它翻译成下面三类之一，答案基本就出来了。</p>
+<table>
+<thead><tr><th>这条要求是……</th><th>放哪</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td><strong>偏好</strong>：最好这样，偶尔没做到也能接受</td><td>CLAUDE.md</td><td>变量名用驼峰、提交信息写中文</td></tr>
+<tr><td><strong>禁令</strong>：这个动作不许发生</td><td>settings 的 <code>permissions.deny</code></td><td>不许读 <code>.env</code>、不许 <code>git push</code></td></tr>
+<tr><td><strong>每次必跑</strong>：到了某个时点一定要执行</td><td>hook</td><td>改完文件自动格式化、提交前跑 lint</td></tr>
+</tbody>
+</table>
+<p>禁令要看内容才能判断时（“可以提交，但暂存区里有密钥就不行”），权限规则看不到文件内容，改用 <code>PreToolUse</code> hook 检查，命中就 <code>exit 2</code>。</p>
+
+<h2>第四层：plan mode、迭代方法与 CI/CD</h2>
+<h3>先出计划，还是直接动手</h3>
+<p>改动大、有好几种做法、牵涉架构、要动很多文件（比如迁一个库、影响 45 个以上文件）→ <strong>plan mode</strong>，先看清楚再改，省得返工。范围清楚的小改动（有明确报错的单文件 bug、加一个日期校验）→ <strong>直接执行</strong>。两者可以接着用：先用 plan mode 查清楚定方案，再直接执行。探索阶段输出特别多时，交给 <strong>Explore subagent</strong>，它只带摘要回来，主对话不会被撑满。</p>
+<h3>结果不对时怎么往下磨</h3>
+<ul>
+<li>文字说明它总理解得不一样 → 给 <strong>2–3 组具体的输入 / 输出例子</strong>。</li>
+<li>要求多、边界多 → <strong>先写测试</strong>，再把失败结果贴给它，一轮轮改。</li>
+<li>你自己也没想全的新领域 → 让它<strong>先反过来问你问题</strong>（interview pattern），把缓存失效、故障处理这些坑提前问出来。</li>
+<li>几个问题<strong>互相影响</strong> → 一条消息说全；<strong>互不相干</strong> → 一个一个修。</li>
+</ul>
+<h3>把 Claude Code 放进流水线</h3>
+<ul>
+<li><code>-p</code>（<code>--print</code>）：非交互运行。没有它，流水线会卡在等人输入。</li>
+<li><code>--output-format json</code> + <code>--json-schema</code>：输出能被程序读的结果，方便自动贴成 PR 行内评论。</li>
+<li><code>--max-turns</code> 管轮数，<code>--max-budget-usd</code> 管花费（<strong>v1.2 新增</strong>）：让 Claude Code 自己停下来。只把 job 超时调短、或者在 prompt 里写“最多试 5 次”，都是错项。</li>
+<li><code>--append-system-prompt</code> 在默认 system prompt 后面追加；<code>--system-prompt</code> 把默认那份<strong>整个换掉</strong>（<strong>v1.2 新增</strong>）。只想加几条审查要求，用追加。</li>
+<li><code>REVIEW.md</code>（<strong>v1.2 新增</strong>）：放在仓库根目录，<strong>只给代码审查看</strong>，写什么算重要、哪些路径跳过、小问题最多报几条。写代码时也要守的规矩仍放 CLAUDE.md。</li>
+<li>审查要<strong>另开一个实例</strong>：写代码的那个会话带着自己的思路，不容易挑出自己的错。新提交后重跑审查，把上次的发现一起给它，只报新的和还没修的。</li>
+<li>让它补测试，就把现有测试文件也给它，免得重复造。</li>
+</ul>
 
 <h2>SCENARIO：给匠人团队配一套可靠的 AI 工作流</h2>
 <p>把上面的机制串成一个真实决策。场景：匠人在做"留学生求职工具"这个 monorepo，团队五个人共享一套 Claude Code 配置。需求逐条落到正确的机制上——这正是 Domain 3 场景题的考法。</p>
@@ -159,10 +192,14 @@ paths:
 <li><strong>D 错</strong>：把任务型流程塞 CLAUDE.md 违反"任务 workflow 用 skill"的原则；<code>~/.claude.json</code> 是本地私有，团队看不到。</li>
 </ul>
 
+<h2>再练一步：无人值守的夜间任务</h2>
+<p>团队每晚用 <code>claude -p</code> 自动修 lint。某晚它在一个修不好的文件上反复重试，第二天大家才看到账单。下面四种改法，哪个先做？A. 把流水线的 job 超时从 3 小时调到 1 小时；B. 在 prompt 里写“最多试 5 次”；C. 加上 <code>--max-turns</code> 和 <code>--max-budget-usd</code>；D. 换一个更便宜的模型。</p>
+<p>选 <strong>C</strong>。它让 Claude Code 在碰到轮数或花费上限时自己停，正对病根。A 是从外面掐掉进程，一小时里照样可能花很多；B 是请求，不是限制；D 只是让失控便宜一点。</p>
+
 <h2>官方文档引用</h2>
 <ul>
 <li>How Claude remembers your project（CLAUDE.md 层级 / 拼接 vs 覆盖 / @import / .claude/rules / /memory）：https://code.claude.com/docs/en/memory</li>
-<li>Settings（settings.json 优先级 / permissions.allow·deny·ask / defaultMode 四值）：https://code.claude.com/docs/en/settings</li>
+<li>Settings（settings.json 优先级 / permissions.allow·deny·ask / defaultMode 取值）：https://code.claude.com/docs/en/settings</li>
 <li>Hooks（事件列表 / exit code 0·2·其它语义 / PreToolUse 阻断）：https://code.claude.com/docs/en/hooks</li>
 <li>Create custom subagents（.claude/agents / 独立 context window / name·description·tools·model）：https://code.claude.com/docs/en/sub-agents</li>
 <li>Extend Claude with skills（"Custom commands have been merged into skills" 原文 / project vs personal / frontmatter / disable-model-invocation / 同名 skill 优先）：https://code.claude.com/docs/en/skills</li>

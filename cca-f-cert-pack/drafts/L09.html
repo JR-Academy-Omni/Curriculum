@@ -42,6 +42,8 @@
 
 <p>正确做法是把判据写成<strong>分类式的明确条件</strong>：明确列出"要标什么"（虚构的雇主 logo、编造的量化数字）、"要跳过什么"（中英混排、个人排版偏好），并给触发条件（"当描述里的数字在正文其它地方找不到出处时才标"）。校准示例要用<strong>具体样例</strong>而不是散文描述——"可能显得不专业"这种话逼着模型自己去解释它是什么意思，一个具体反例则消除歧义。</p>
 
+<p>代码审查误报多，是这条考点最常见的出题方式（考纲 4.1）。三个动作按顺序记：<strong>先写清报什么、跳过什么</strong>（bug 和安全问题要报，个人风格不报），“保守一点”“只报有把握的”这类话没有用；<strong>每个严重级别配一段代码例子</strong>，分级才会稳定；某一类误报特别高，就<strong>先把这一类关掉</strong>，改好 prompt 再开。误报多的类别会拖累大家对其他结论的信任，开发者一旦不看了，报得再准也白搭。</p>
+
 <h3>XML 结构化 + Few-shot + 思维链</h3>
 
 <p>当 prompt 里同时混着指令、上下文、示例、变量输入时，用 <strong>XML 标签</strong>切开：<code>&lt;instructions&gt;</code>、<code>&lt;context&gt;</code>、<code>&lt;input&gt;</code> 各包一段，减少模型把上下文当指令误读。多文档时每篇包 <code>&lt;document&gt;</code>，内含 <code>&lt;document_content&gt;</code> 和 <code>&lt;source&gt;</code>。标签名保持一致、有描述性。</p>
@@ -77,7 +79,7 @@
 <li><strong>症状：要求"每次调用输出完全一致"。</strong> → prompt 和 temperature 都给不了。用 schema/enum 约束结构；真需要幂等就在应用层缓存结果。</li>
 </ul>
 
-<p>还有一类是<strong>批处理选型</strong>的场景题。Message Batches API 便宜 <strong>50%</strong>，大多数 batch 1 小时内完成，但结果要等全部完成或满 24 小时（以先到者为准），<strong>24 小时没跑完就过期</strong>，且异步、<strong>没有延迟 SLA 保证</strong>。用 <code>custom_id</code> 关联请求和响应。所以经理说"全部切 Batch 省一半钱"时，正确答案是：<strong>只把能容忍延迟的部分迁 Batch</strong>（隔夜批量翻译课程描述、每周内容审计），有人/系统在线等结果的（实时客服 bot、报名页即时应答）必须留同步 API。（补一句常见误传：现在官方 Batch 是支持 tool use 和多轮对话的，别背老资料说"batch 里不能用工具"。）</p>
+<p>还有一类是<strong>批处理选型</strong>的场景题。Message Batches API 便宜 <strong>50%</strong>，大多数 batch 1 小时内完成，但结果要等全部完成或满 24 小时（以先到者为准），<strong>24 小时没跑完就过期</strong>，且异步、<strong>没有延迟 SLA 保证</strong>。用 <code>custom_id</code> 关联请求和响应。所以经理说"全部切 Batch 省一半钱"时，正确答案是：<strong>只把能容忍延迟的部分迁 Batch</strong>（隔夜批量翻译课程描述、每周内容审计），有人/系统在线等结果的（实时客服 bot、报名页即时应答）必须留同步 API。（工具这块要分清：Batch 请求可以带工具定义和多轮历史，但考纲写明<strong>单个请求里做不了多轮工具调用</strong>——它没法中途停下来等你执行工具、再把结果交回去。需要边调工具边往下走的任务，别选 Batch。）</p>
 
 <h2>自测 5 题</h2>
 
@@ -130,7 +132,7 @@
 <ul>
 <li>Define tools / tool_choice（auto·any·tool·none、strict、input_schema）：https://platform.claude.com/docs/en/build-with-claude/tool-use/implement-tool-use</li>
 <li>Prompting best practices（few-shot 3–5 示例、XML 标签、adaptive thinking、prefill 迁移）：https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</li>
-<li>Message Batches API（50% 成本、24 小时过期、custom_id、支持工具/多轮、无 SLA）：https://platform.claude.com/docs/en/build-with-claude/batch-processing</li>
+<li>Message Batches API（50% 成本、24 小时过期、custom_id、单个请求内不能多轮调用工具、无 SLA）：https://platform.claude.com/docs/en/build-with-claude/batch-processing</li>
 <li>建立 prompt 评估集与打分方法（自动打分、量优先、多维成功标准）：https://platform.claude.com/docs/en/test-and-evaluate/develop-tests</li>
 <li>temperature 参数（范围 0.0–1.0、默认 1.0、0.0 也不完全确定）：https://platform.claude.com/docs/en/api/messages</li>
 <li>Subagent 独立 context window（起干净实例做独立审查、不背父对话历史）：https://code.claude.com/docs/en/sub-agents</li>

@@ -1,8 +1,8 @@
 # 官方考纲事实表 · Claude Certified Architect – Foundations
 
-> **来源**：Anthropic 官方《Claude Certified Architect – Foundations Exam Guide》**Version 1.0 · Effective July 2026**，39 页，由 Lightman 从 Partner Academy 下载（2026-07-09）。
+> **来源**：Anthropic 官方《Claude Certified Architect – Foundations Exam Guide》**Version 1.2 · Effective December 2026**。五域和权重与 v1.0（2026-07）相同；v1.1（2026-11）改了报名、证件和支持流程，v1.2 改了部分 Knowledge / Skills、In-scope 清单和题型写法。
 >
-> **原件位置**：`curriculum/_cert-official-guides/CCAR-F_Architect-Foundations_v1.0_Jul2026.pdf`（+ 提取文本；四门考纲统一存放于此，见该目录 `README.md`）。**该目录已 gitignore** —— Anthropic 版权材料，与竞品 mirror 同等对待：只做写作 ground truth，**不进 git、不整篇翻译、不转载给学员**。
+> **原件位置**：`curriculum/_cert-official-guides/`（五门考纲统一存放，见该目录 `README.md`）。**该目录已 gitignore** —— Anthropic 版权材料，与竞品 mirror 同等对待：只做写作 ground truth，**不进 git、不整篇翻译、不转载给学员**。
 >
 > **本文件的定位**：官方**事实**（数字、政策、考纲结构）的记录，不是考纲的翻译件。事实不受版权保护，表达受保护。需要细读 30 条 task statement 的 "Knowledge of / Skills in" 明细时，读本地那份 PDF，不要把明细粘进任何对外内容。
 >
@@ -10,7 +10,7 @@
 
 ---
 
-## 一、这份考纲推翻了我们之前的哪些判断
+## 一、拿到官方考纲后改掉的判断（2026-07，v1.0）
 
 我们此前是在没有 blueprint 的情况下靠公开资料 + 社区整理拼出来的。官方考纲到手后，逐条对照结果如下。
 
@@ -22,10 +22,22 @@
 | 4 | Domain 3 = Claude Code Configuration（**权重最高**） | Claude Code 是 **20%**；权重最高的是 Domain 1 Agentic Architecture **27%** | 🔴 事实错误，已写进 L02/L08 标题和销售页 |
 | 5 | 认证有效期 —— **从未提及** | **12 个月**。到期前免费非监考续证；过期则全价重考 | 🔴 重大遗漏，学员会误以为终身有效 |
 | 6 | 考试费 —— **从未提及** | **$125 USD**，且"结账价按 partner tier 折扣" | 🔴 直接关系我们 $399/$299 的定价叙事 |
-| 7 | 报名路径 = 匠人给"官方考试名额" | 考纲写的是：考生自己在 **Partner Academy 页面 register + checkout**，再建 Pearson VUE 账号约考 | 🔴 **已核实：匠人不能代发/代购名额**，只能开通账号。全线话术已改写 |
+| 7 | 报名路径 = 匠人给"官方考试名额" | 考生自己在 **Partner Academy 点 Register**，再到 **Pearson 选时间并结账** | 🔴 **已核实：匠人不能代发/代购名额**，只能开通账号。全线话术已改写 |
 | 8 | Domain 5 = Context Management | 官方全名 **Context Management & Reliability**，6 条 task statement 里 3 条是 Reliability（升级、错误传播、人工复审校准） | 🔴 L10 漏了半个域 |
 
-**未被推翻、原样成立的**：Pearson VUE 承办、OnVUE/线下双通道、闭卷监考、认证归属个人、重考 14/30/90 天且滚动 12 个月内最多 4 次、改期取消须在考前 24 小时之外（进入最后 24 小时改不了、缺考费用不退）。
+**未被推翻、原样成立的**：Pearson VUE 承办、OnVUE/线下双通道、闭卷监考、认证归属个人、重考 14/30/90 天且滚动 12 个月内最多 4 次。改期规则当时是考前 24 小时，现已换成线上 1 小时 / 考场 48 小时，见第七节。
+
+### v1.0 → v1.2 变了什么
+
+| 位置 | 变化 | 我们落在哪 |
+|---|---|---|
+| 考点 3.1 | 新增：权限规则与 hook 是强制配置；按偏好 / 禁令 / 每次必跑在 CLAUDE.md、权限规则、hook 之间选 | L08「第三层」 |
+| 考点 3.6 | 新增：`--max-turns` / `--max-budget-usd`、`--system-prompt` / `--append-system-prompt`、`REVIEW.md` | L08「第四层」 |
+| 考点 5.1 | 新增：滑动窗口；工具定义占用的上下文 | L10 ① |
+| 题型 | 写成 “Scenario-based multiple-choice items”，不再写单选多选混合 | L02、L11 |
+| 报名 | Register → Continue to Pearson → 在 Pearson 选时间并结账 | L01、L03、L04 |
+| 改期 / 取消 | 线上最晚考前 1 小时，考场最晚考前 48 小时 | L02、L04、L16 |
+| 改名 | 考试资料里自己改一次，确认后锁定 | L03、L16 |
 
 ---
 
@@ -36,12 +48,12 @@
 | Credential | Claude Certified Architect – Foundations |
 | **Exam code** | **CCAR-F** |
 | Number of items | **60** |
-| Item format | 单选 + 多选混合；**每题会标明该选几个** |
+| Item format | “Scenario-based multiple-choice items”（场景选择题）。指南没写每题选几个，**不要自行推断取消了多选** |
 | Exam structure | **从 6 个场景里抽 4 个**（"4 scenarios drawn from a bank of 6"） |
 | Time limit | **120 分钟** |
 | Delivery | 监考制：线上监考 和/或 考场，依 program policy |
 | Passing score | **100–1,000 量表分，720 及格** |
-| **Exam fee** | **$125 USD**（结账价反映 partner tier 折扣） |
+| **Exam fee** | **$125 USD**（在 Pearson 结账，结账价反映伙伴折扣） |
 | **Validity period** | **自授予日起 12 个月** |
 | Result reporting | 通过/不通过 + 量表分；**成绩单附各 domain 的答对百分比** |
 
@@ -78,7 +90,7 @@
 
 ## 五、30 条 Task Statement × 我们的覆盖率
 
-标题为官方原文（客观结构），明细见本地 PDF。覆盖状态 = 对 `drafts/L06–L10.html` 做关键词检索 + 人工复核所得。
+标题为官方原文（客观结构），明细见本地 PDF。覆盖状态 = 对照 v1.2 考点人工复核 `drafts/L06–L10.html`（与 `outline.json` 的课文一致）。
 
 ### Domain 1 · Agentic Architecture & Orchestration (27%) → L06
 
@@ -90,34 +102,34 @@
 | 1.4 | Implement multi-step workflows with enforcement and handoff patterns | ✅ |
 | 1.5 | Apply Agent SDK hooks for tool call interception and data normalization | ✅ |
 | 1.6 | Design task decomposition strategies for complex workflows | ✅ |
-| 1.7 | Manage session state, resumption, and forking | ❌ **缺**（`--resume` / `fork_session` / 何时另起新会话注入摘要） |
+| 1.7 | Manage session state, resumption, and forking | ✅ |
 
 ### Domain 2 · Tool Design & MCP Integration (18%) → L07
 
 | TS | 官方标题 | 覆盖 |
 |---|---|---|
 | 2.1 | Design effective tool interfaces with clear descriptions and boundaries | ✅ |
-| 2.2 | Implement structured error responses for MCP tools | ⚠️ 泛泛提到 `is_error`，缺 `errorCategory` / `isRetryable` / 四类错误分型 |
+| 2.2 | Implement structured error responses for MCP tools | ✅ |
 | 2.3 | Distribute tools appropriately across agents and configure tool choice | ✅ |
 | 2.4 | Integrate MCP servers into Claude Code and agent workflows | ✅ |
-| 2.5 | Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively | ❌ **缺**（整条没写） |
+| 2.5 | Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively | ✅ |
 
 ### Domain 3 · Claude Code Configuration & Workflows (20%) → L08
 
 | TS | 官方标题 | 覆盖 |
 |---|---|---|
-| 3.1 | Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization | ✅ |
+| 3.1 | Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization | ✅ 含 v1.2 新增 |
 | 3.2 | Create and configure custom slash commands and skills | ✅ |
 | 3.3 | Apply path-specific rules for conditional convention loading | ✅ |
-| 3.4 | Determine when to use plan mode vs direct execution | ❌ **缺**（只把 plan 当权限模式提了一句，没讲决策框架 / Explore subagent） |
-| 3.5 | Apply iterative refinement techniques for progressive improvement | ❌ **缺**（输入输出示例 / 测试驱动迭代 / interview pattern） |
-| 3.6 | Integrate Claude Code into CI/CD pipelines | ❌ **缺**（`-p` / `--output-format json` / `--json-schema`） |
+| 3.4 | Determine when to use plan mode vs direct execution | ✅ |
+| 3.5 | Apply iterative refinement techniques for progressive improvement | ✅ |
+| 3.6 | Integrate Claude Code into CI/CD pipelines | ✅ 含 v1.2 新增 |
 
 ### Domain 4 · Prompt Engineering & Structured Output (20%) → L09
 
 | TS | 官方标题 | 覆盖 |
 |---|---|---|
-| 4.1 | Design prompts with explicit criteria to improve precision and reduce false positives | ❌ **缺** |
+| 4.1 | Design prompts with explicit criteria to improve precision and reduce false positives | ✅ |
 | 4.2 | Apply few-shot prompting to improve output consistency and quality | ✅ |
 | 4.3 | Enforce structured output using tool use and JSON schemas | ✅ |
 | 4.4 | Implement validation, retry, and feedback loops for extraction quality | ✅ |
@@ -128,14 +140,14 @@
 
 | TS | 官方标题 | 覆盖 |
 |---|---|---|
-| 5.1 | Manage conversation context to preserve critical information across long interactions | ✅ |
-| 5.2 | Design effective escalation and ambiguity resolution patterns | ❌ **缺** |
-| 5.3 | Implement error propagation strategies across multi-agent systems | ❌ **缺** |
+| 5.1 | Manage conversation context to preserve critical information across long interactions | ✅ 含 v1.2 新增 |
+| 5.2 | Design effective escalation and ambiguity resolution patterns | ✅ |
+| 5.3 | Implement error propagation strategies across multi-agent systems | ✅ |
 | 5.4 | Manage context effectively in large codebase exploration | ✅ |
-| 5.5 | Design human review workflows and confidence calibration | ❌ **缺** |
+| 5.5 | Design human review workflows and confidence calibration | ✅ |
 | 5.6 | Preserve information provenance and handle uncertainty in multi-source synthesis | ✅ |
 
-**合计：30 条里 20 条已覆盖、8 条完全没写、2 条只沾边。** 缺口集中在 L08（Domain 3 缺 3 条 / 共 6 条）和 L10（Domain 5 的 "Reliability" 半边整个没写）。
+**合计：30 条都有课文。** 2026-12 补上了此前缺的 1.7、2.2、2.5、3.4、3.5、3.6、4.1、5.2、5.3、5.5，以及 v1.2 的新增考点。课文是提纲深度，展开讲解在会员章节 `skills-data/certification-chapters/ccar-f/`。
 
 ---
 
@@ -157,9 +169,11 @@
 
 ## 七、报名、政策、续证（§11–§16）
 
-**报名链路（官方 §11 六步）**：Partner Academy 认证页 → 下载考纲 + 阅读条款 → **在 Partner Academy 注册并完成结账**（价格含 partner tier 折扣）→ 按确认邮件建 Pearson VUE 账号 → 选日期 + 选线上监考或考场 → 考前 **24 小时**外可改期/取消，**24 小时内改动 = 考试费作废**。
+**报名链路（官方 §11）**：Partner Academy 认证页看详情 → 下载考纲、读 Terms and Conditions 与 Exam Policy → 点 **Register**，确认考试和考试资料 → **Continue to Pearson** → 在 Pearson 选线上监考或考场、选日期时间并**结账** → 以后用 **Go to my Pearson account** 看预约、成绩和收据。
 
-**证件**：政府签发、未过期的带照片证件，姓名须与报名**完全一致**。改名走 `certifications-support@anthropic.com`，且必须在约考前处理。
+**改期 / 取消**：线上监考（OnVUE）最晚考前 **1 小时**，考场最晚考前 **48 小时**，再晚考试费作废。改期保留原价；取消后在 Pearson 付的款 7–10 个工作日自动退回。
+
+**证件**：政府签发、未过期的带照片证件，姓名须与报名**完全一致**。姓名在 Partner Academy 的考试资料里改，自己只能改一次，确认后锁定；再改写信到 `certifications-support@anthropic.com`。考场考试至少提前 24 小时改，线上考试接近实时同步。
 
 **特殊便利（Accommodations）**：须由 Pearson VUE **事先批准**，批准前不要约考。
 
@@ -179,9 +193,9 @@
 
 ## 八、In-Scope / Out-of-Scope（§17，划重点用）
 
-**明确考**（18 条，摘要）：agentic loop 控制流、多 agent 编排与并行、subagent 上下文显式传递与崩溃恢复 manifest、工具描述设计与拆分合并、MCP 资源 vs 工具、MCP server 作用域与环境变量展开、结构化错误与本地恢复、升级决策、CLAUDE.md 层级与 `@import`、`.claude/rules/` glob、命令与 skill 的作用域与 frontmatter、plan mode vs 直接执行、迭代改进、`tool_use` schema 设计与 `tool_choice`、few-shot、Message Batches 适用性与 `custom_id`、上下文裁剪与位置效应、人工复审校准与分层抽样、信息溯源。
+**明确考**（摘要）：agentic loop 控制流、多 agent 编排与并行、subagent 上下文显式传递与崩溃恢复 manifest、工具描述设计与拆分合并、MCP 资源 vs 工具、MCP server 作用域与环境变量展开、结构化错误与本地恢复、升级决策、CLAUDE.md 层级与 `@import`、`.claude/rules/` glob、**权限规则 / hook / 轮数与花费上限 / system prompt 参数 / `REVIEW.md`（v1.2 新增）**、命令与 skill 的作用域与 frontmatter、plan mode vs 直接执行、迭代改进、`tool_use` schema 设计与 `tool_choice`、few-shot、Message Batches 适用性与 `custom_id`、上下文裁剪与位置效应、**滑动窗口与工具定义大小（v1.2 新增）**、人工复审校准与分层抽样、信息溯源。
 
-**明确不考**（14 条）：微调/训练模型、API 鉴权计费账号管理、具体语言框架实现细节、MCP server 部署与基础设施、Claude 内部架构与权重、Constitutional AI / RLHF / 安全训练、embedding 与向量库、computer use、视觉/图像分析、streaming / SSE、限流配额与价格计算、OAuth 与密钥轮换、具体云厂商配置、性能基准与模型对比、prompt caching 实现细节（知道有这东西即可）、token 计数与分词细节。
+**明确不考**（16 条）：微调/训练模型、API 鉴权计费账号管理、具体语言框架实现细节、MCP server 部署与基础设施、Claude 内部架构与权重、Constitutional AI / RLHF / 安全训练、embedding 与向量库、computer use、视觉/图像分析、streaming / SSE、限流配额与价格计算、OAuth 与密钥轮换、具体云厂商配置、性能基准与模型对比、prompt caching 实现细节（知道有这东西即可）、token 计数与分词细节。
 
 > **这份 out-of-scope 清单是我们最好用的原创素材之一** —— 备考者最怕白学。L05 路线图里应当明确写"这些别看"。
 
@@ -189,7 +203,7 @@
 
 ## 九、官方样题（§9）：12 道，带解析
 
-考纲第 27–33 页给了 12 道样题（含正确答案与逐项解析），来源标注为 "drawn from the **practice test**" —— 即**官方存在一套 practice test**。
+考纲 §9 给了 12 道样题（含正确答案与逐项解析），来源标注为 "drawn from the **practice test**" —— 即**官方存在一套 practice test**。
 
 🚨 **红线**：这 12 道题是 Anthropic 的版权内容。
 - **禁止**把它们（原文或翻译）放进 L14/L15 的模拟考。
@@ -203,12 +217,12 @@
 
 ---
 
-## 十、对我们产品的直接影响（待 Lightman 决策）
+## 十、对我们产品的直接影响（2026-07 记录，附现状）
 
 1. **考试代码要不要全线改成 CCAR-F**。目录名 `cca-f-cert-pack` 与线上 URL `/curriculum/cca-f-cert-pack/` 按 URL 冻结铁律**不动**；但正文里 27 处 "CCA-F" 属于我们自造的代码，官方文档零出现。建议：正文凡指"考试代码"处改 CCAR-F，品牌主称呼用全名「Claude 认证架构师 – Foundations」。
 2. **定价叙事必须重写**。官方考试费 $125 USD，我们卖 $399/$299。原话术"这个包 = 一个官方考试名额 + 路线 + 模拟"在学员算出 $125 后会显得溢价 3 倍。诚实且更强的说法是把 $125 摊开讲，明说我们收的是"路线 + 原创冲刺件 + 陪跑"的钱。
-3. ~~**"官方考试名额"这个词需要重新核实**~~ → **已核实定案（2026-07-09 Lightman）**：匠人**不能代发、代购**考试名额。真实链路 = 匠人在 CPN 后台为学员开通 Partner Academy 账号（该平台不对个人开放自助注册）→ 学员本人注册考试并直接向官方支付考试费 → 学员建 Pearson VUE 账号约考。所有对外内容已改写为"开通账号 / 打通报名准入 / 全程陪跑"。用词对照表见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md) 第三节。
+3. ~~**"官方考试名额"这个词需要重新核实**~~ → **已核实定案（2026-07-09 Lightman）**：匠人**不能代发、代购**考试名额。真实链路 = 匠人在 CPN 后台为学员开通 Partner Academy 账号（该平台不对个人开放自助注册）→ 学员本人在 Partner Academy 注册考试 → 到 Pearson 约考并支付官方考试费。所有对外内容已改写为"开通账号 / 打通报名准入 / 全程陪跑"。用词对照表见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md) 第三节。
 4. **有效期 12 个月是新卖点也是新责任**。必须在 L01/L02 讲清楚，并可衍生"续证提醒 + 免费续证陪跑"的留存钩子。
-5. **补 8 条缺失 task statement**（L06 的 1.7、L07 的 2.5、L08 的 3.4/3.5/3.6、L09 的 4.1、L10 的 5.2/5.3/5.5），另修 2 条只沾边的（2.2、L08 的 plan mode 深度）。
+5. ~~补 8 条缺失 task statement~~ → 2026-12 已补齐，见第五节。
 6. **修"权重最高"事实错误**：L02 描述、L08 标题、销售页三处把 Claude Code 说成权重最高。
 7. **60 处"社区口径"标注可以升级为"官方考纲"** —— 我们现在有一手依据了。

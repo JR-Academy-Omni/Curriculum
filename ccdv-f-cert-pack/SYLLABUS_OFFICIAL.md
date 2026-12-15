@@ -2,7 +2,7 @@
 
 > **来源**：Anthropic 官方《Claude Certified Developer – Foundations Exam Guide》**Version 1.1 · Effective December 7, 2026**。v1.0（July 2026，53 题、带 25 项子技能权重）已被取代；旧原件 `curriculum/_cert-official-guides/CCDV-F_Developer-Foundations_v1.0_Jul2026.pdf` 只作历史对照。
 >
-> **四门证共用的报名链路、考试政策、合规红线不在本文件里** —— 见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。本文件只写 CCDV-F 独有的事实。
+> **五门证共用的报名链路、考试政策、合规红线不在本文件里** —— 见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。本文件只写 CCDV-F 独有的事实。
 >
 > 本文件是**事实真相源**；`DESIGN.md` 是**话术真相源**。冲突以本文件为准。
 
@@ -133,4 +133,4 @@ v1.1 附 3 道 illustrative items（出自 Domain 2、5、8），明确标注 "*
 2. **复习重心从"知识面"转到"读材料找根因"。** trace、报错、usage 数据、配置文件的诊断题要大量练。
 3. **v1.1 新写进考点、题库和章节要补的**：Claude Managed Agents 与运行时选择、Integration Resilience（终止事件、按错误类型重试）、Files API、校准过的 LLM-as-judge 与 golden set、分层与滚动 cache 断点、grounding 与"找不到"、workspace key 与 admin key、MCP 的 HTTP 传输与认证。
 4. **第三方 agentic 框架（Strands、LangGraph、PydanticAI）已不在考纲里**，不再作为卖点。
-5. 分流话术：**"你不写代码 → CCAO-F；你写代码交付应用 → CCDV-F；你做架构决策与取舍 → CCAR-F。"** 四门互不设前置。
+5. 分流话术：**"你不写代码 → CCAO-F；你写代码交付应用 → CCDV-F；你做架构决策与取舍 → CCAR-F。"** 五门都没有强制前置。

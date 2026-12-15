@@ -63,6 +63,15 @@
 <p>回到 loop。很多人想用 <code>MAX_ITERATIONS = 20</code> 这种上限来"控制 agent"。官方定位很清楚：迭代上限是 <strong>safety net</strong>，防的是失控 agent（runaway）无限跑下去的最大边界，<strong>不是</strong>正常的终止信号。正常查询应该远早于上限就靠 <code>stop_reason == "end_turn"</code> 自然结束。如果你发现 agent 老是提前退出（premature termination），加大迭代上限是<strong>治不了</strong>的——那是 <code>stop_reason</code> 判断写错了，去修判断逻辑，别调上限。</p>
 <p>还有一个自毁操作：为了"逼模型别输出闲聊文本"把 <code>tool_choice</code> 长期设成 <code>"any"</code>。<code>any</code> 会强制模型必须调一个工具，而且 <code>any</code>/<code>tool</code> 模式下 API 会 prefill、模型连自然语言解释都不会出。结果就是——agent 真正该收尾的那一轮也被迫再调一次工具，<strong>死循环</strong>。</p>
 
+<h2>会话接着用，还是另起一个</h2>
+<p>考纲 1.7 单独考这件事。三个选择，判断依据只有一条：<strong>之前读到的东西现在还算不算数</strong>。</p>
+<ul>
+<li><strong><code>--resume &lt;会话名&gt;</code></strong>：昨天查了一半的问题今天接着查，代码基本没动，旧上下文大多还有效。中间改过几个文件，就<strong>明确告诉它改了哪几个</strong>，让它只重看这几个，不用从头再探索一遍。</li>
+<li><strong><code>fork_session</code></strong>：同一份代码分析做完了，想分头试两种测试策略或两种重构方案。从同一个起点分出两条独立的线，互不干扰，最后比结果。</li>
+<li><strong>新开会话 + 结构化摘要</strong>：代码大改过，旧的工具结果已经过期。把结论整理成摘要带进新会话，比接着用一堆过期的文件内容可靠。</li>
+</ul>
+<p>题目里最诱人的错项是“接着 resume，反正它都记得”。它记得的是<strong>改之前</strong>的文件内容，越自信越容易错。</p>
+
 <h2>自测 5 题</h2>
 
 <h3>第 1 题</h3>

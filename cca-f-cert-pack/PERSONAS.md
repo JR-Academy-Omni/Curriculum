@@ -2,7 +2,7 @@
 
 > 单一真相文档。下游所有 marketing / 漏斗 / 内容 skill（`course-promotion-architect` / `course-custom-landing` / `xhs-draft` / `eoi-followup` 等）都读这里定义的 persona。
 > 由 `/target-user-persona-mapper` 生成与维护，不要手工大改结构。
-> **话术见 [`./DESIGN.md`](./DESIGN.md) / [`./MARKETING_PLAN.md`](./MARKETING_PLAN.md)；推广排期见 [`./PROMOTION_PLAN.md`](./PROMOTION_PLAN.md)；四门共用政策见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。**
+> **话术见 [`./DESIGN.md`](./DESIGN.md) / [`./MARKETING_PLAN.md`](./MARKETING_PLAN.md)；推广排期见 [`./PROMOTION_PLAN.md`](./PROMOTION_PLAN.md)；五门共用政策见 [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)。**
 
 ---
 
@@ -13,7 +13,7 @@
 | Course Slug | `cca-f-cert-pack`（正文 = CCAR-F，目录名历史遗留）|
 | 语言站 | 中文站（本文件）。英文站 persona 若要投 LinkedIn/AU 受众须另建 `PERSONAS.en.md`，**不许翻译本文件**（红线 4）|
 | 生成方式 | `init` mode（新产品从零起底）|
-| Ground truth 来源 | ① Anthropic 官方《CCAR-F Exam Guide v1.0》目标受众定义（一手，见 `SYLLABUS_OFFICIAL.md` / `CLAUDE_CERT_FAMILY.md §5`）② `MARKETING_PLAN.md §4`（优先人群 / 不适合人群 / 分流话术）③ `DESIGN.md`（三支柱定位）|
+| Ground truth 来源 | ① Anthropic 官方《CCAR-F Exam Guide v1.2》目标受众定义（一手，见 `SYLLABUS_OFFICIAL.md` / `CLAUDE_CERT_FAMILY.md §5`）② `MARKETING_PLAN.md §4`（优先人群 / 不适合人群 / 分流话术）③ `DESIGN.md`（三支柱定位）|
 | **🚨 Ground truth 覆盖率** | **自评 ~35%（⚠️ 偏弱）**。画像 / 不会买的人 / 部分购买触发器 / 部分异议有官方或销售侧依据；**痛点用户原话 / 决策周期具体天数 / 日常活跃平台时段 / 不信什么 / 异议原话 = 无真实数据，标 ⚠️ 待补**。**当前不足以驱动精细渠道投放决策，仅作起步骨架。** |
 | 首期状态 | **首期已售罄，现转常规滚动报名**（2026-07-15 Lightman 口播）—— **首期学员名单 = 最强 refresh 数据源，应尽快拉来做 Mode D refresh** |
 | 下次 refresh | 首期学员结业 / 考试后立即 `refresh --cohort=1`（预计 2026-08~09）；或首期报名名单可得时即刻做 |
@@ -116,7 +116,7 @@
 
 | 标注 | 具体来源 | 可信度 |
 |------|---------|--------|
-| `[官方 Exam Guide 受众]` | Anthropic《CCAR-F Exam Guide v1.0》目标受众段（`_cert-official-guides/`，gitignore 版权材料，仅作 GT）+ `CLAUDE_CERT_FAMILY.md §5` | ⭐⭐⭐⭐⭐ 一手 |
+| `[官方 Exam Guide 受众]` | Anthropic《CCAR-F Exam Guide v1.2》目标受众段（`_cert-official-guides/`，gitignore 版权材料，仅作 GT）+ `CLAUDE_CERT_FAMILY.md §5` | ⭐⭐⭐⭐⭐ 一手 |
 | `[MARKETING_PLAN §4/§5/§6]` | 本产品对外宣传 SoT 的优先人群 / 卖点 / FAQ / 分流话术 | ⭐⭐⭐ 销售侧口径（非学员原话）|
 | `[DESIGN]` | 话术真相源三支柱 | ⭐⭐⭐ 产品侧 |
 | `[AI 推断]` | 无数据，从定位推测 | ⭐ 待验证，不可当依据投放 |

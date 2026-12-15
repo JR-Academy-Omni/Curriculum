@@ -50,6 +50,15 @@
 <p>工具执行出错时，在 <code>tool_result</code> 里把错误信息放进 <code>content</code>，并设 <code>"is_error": true</code>，模型才会把它当失败去推理恢复。官方还强调错误信息要有指导性：不要只回 <code>"failed"</code>，要写清出了什么错、下一步该怎么办，例如 <code>"Rate limit exceeded. Retry after 60 seconds."</code>——给模型足够上下文自己恢复。</p>
 <p>本域最爱考的一个坑：<strong>「够不到数据源的失败」和「查询成功但没有匹配」是两回事</strong>。签证规则查询工具查一个冷门签证类别、库里确实没有对应规则——这是查询<strong>成功</strong>了、结果为空，不该设 <code>is_error</code>，直接返回一条「no matching rule found」就是答案。如果这里错误地设了 <code>is_error: true</code>，模型会以为是抓取失败、去重试，可空结果每次都一样，最后白白转人工。空结果 ≠ 错误，这一条要刻进肌肉记忆。</p>
 
+<h3>报错要让 agent 知道下一步怎么办</h3>
+<p>只回一句 “Operation failed”，agent 只能瞎猜：该重试、该换参数，还是该告诉客户办不了？考纲 2.2 要的是结构化的错误信息：<code>errorCategory</code>（哪一类）、<code>isRetryable</code>（值不值得重试）、一句人看得懂的说明。</p>
+<ul>
+<li><strong>暂时性错误</strong>（超时、服务不可用）：可以重试，先在 subagent 里自己消化，解决不了再带着“试过什么、拿到了哪部分结果”报给 coordinator。</li>
+<li><strong>校验错误</strong>（参数不对）：改参数再调，原样重试没有意义。</li>
+<li><strong>业务错误</strong>（违反政策，比如超过退款期）：标成不可重试，并给一句能直接转述给客户的解释。</li>
+<li><strong>权限错误</strong>：重试多少次都一样，交给有权限的人。</li>
+</ul>
+
 <h3>什么时候上 MCP、什么时候直接写函数</h3>
 <p>上面那种「在自己 API 里定义 tool、自己的代码执行 <code>tool_use</code>」就是最直接的做法（client tools），没有额外协议开销，适合单一应用内部逻辑。<strong>MCP 是另一层抽象</strong>：当你想把同一套工具和数据源复用到多个 AI host（Claude Code、Claude Desktop、你自己的 app），或者要接远程服务、想直接用社区已经写好的 server 时，用 MCP 这个开放标准协议把工具「插」进去，而不是每个应用各写一遍。判断依据是复用面和标准化，不是「MCP 更高级」。</p>
 
@@ -82,6 +91,16 @@ local     | 仅当前项目       | 否                    | ~/.claude.json（�
 project   | 仅当前项目       | 是，通过版本控制      | 项目根的 .mcp.json
 user      | 你所有项目       | 否                    | ~/.claude.json</code></pre>
 <p>给团队接公司内部自建的 Confluence、希望全队共享又不把 token 写进 repo：用 <strong>project scope</strong>，配置落项目根 <code>.mcp.json</code>（设计上就是要 check 进版本控制），token 用环境变量展开——<code>${VAR}</code> 展开成环境变量 <code>VAR</code> 的值，<code>${VAR:-default}</code> 在没设时用默认值。这样 config 能安全提交、各人本地设自己的 token、轮换 token 不用改 config。命令形态：<code>claude mcp add --transport http --scope project &lt;name&gt; &lt;url&gt;</code>；本地 stdio server 用 <code>claude mcp add --scope project &lt;name&gt; -- &lt;command&gt; [args...]</code>，<code>--</code> 后面的东西原样传给 server。</p>
+
+<h2>内置工具怎么选：Read / Write / Edit / Bash / Grep / Glob</h2>
+<p>考纲 2.5 考的就是“这活该用哪个”。记住两句话：<strong>Grep 搜内容，Glob 找文件名</strong>；<strong>Edit 改局部，Write 写整份</strong>。</p>
+<ul>
+<li>找一个函数的所有调用方、找一句报错出自哪里 → <strong>Grep</strong>。</li>
+<li>找所有 <code>**/*.test.tsx</code> → <strong>Glob</strong>。</li>
+<li>改文件里的一小段 → <strong>Edit</strong>，它靠唯一的一段文字定位。文件里有好几处一模一样、定位不了时，退回 <strong>Read 整份 + Write 写回</strong>。</li>
+<li>弄懂一个陌生代码库 → 先 Grep 找入口，再 Read 顺着 import 往下读。一上来把所有文件全读一遍，是题目里常见的错项。</li>
+<li>函数被包了一层再导出 → 先列出所有导出名，再逐个名字去搜，只搜原名会漏。</li>
+</ul>
 
 <h2>SCENARIO：调试工具选择错误</h2>
 <p><strong>现象</strong>：双语客服 agent 上线后，学员用中文问「我这个月的课上到哪了」，agent 却调了 <code>query_member_profile</code>（查会员资料），返回订阅到期日，答非所问。换成英文问「how far am I in the course」有时对有时错。产品经理第一反应是「模型太笨，加几个 few-shot 例子」或者「上个 routing 分类器」。都不是第一步。</p>

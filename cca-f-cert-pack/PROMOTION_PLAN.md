@@ -2,7 +2,7 @@
 
 > 单一真相文档。推广的排期、责任、渠道、数据都在这里。
 > 由 `/course-promotion-architect` 生成与维护，不要手工大改结构。
-> **话术 / 卖点 / 合规口径不在本文件** —— 见 [`./MARKETING_PLAN.md`](./MARKETING_PLAN.md)（对外宣传 SoT）+ [`./DESIGN.md`](./DESIGN.md)（话术真相源）+ [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)（四门共用报名链路 / 政策 / 红线）。本文件只管**谁、什么时候、用哪个 skill、做什么**。
+> **话术 / 卖点 / 合规口径不在本文件** —— 见 [`./MARKETING_PLAN.md`](./MARKETING_PLAN.md)（对外宣传 SoT）+ [`./DESIGN.md`](./DESIGN.md)（话术真相源）+ [`../CLAUDE_CERT_FAMILY.md`](../CLAUDE_CERT_FAMILY.md)（五门共用报名链路 / 政策 / 红线）。本文件只管**谁、什么时候、用哪个 skill、做什么**。
 
 ---
 
@@ -44,10 +44,10 @@
 3. ⭐⭐⭐⭐ **5-domain 最短备考路线** —— 官方课免费但散，我们把它排成能过考的路线（Agentic Architecture 权重 27% 最高，备考重心先压这里）
 4. ⭐⭐⭐⭐ **Anthropic 官方 CCAR-F 专属精选页借势（2026-07 新上线）** —— Anthropic 刚为 CCAR-F 打包了 7 门免费备考课专属页（Claude Certification Exam Prep Courses：《Building with the Claude API》《Claude Code in Action》《Introduction to Model Context Protocol》等）。内容切角：「官方都替你选好课了，为什么还过不了考？」——7 门课≈20+ 小时，没有考点权重、没有题、没有反馈；我们的第一章免费预览里有**逐门解读**（哪几门真压中考点、哪几门是通用素养可跳过）。官网销售页已上线对应链接（2026-07-15 部署），小红书/公众号引流可直接落到销售页看逐门解读。
 
-**售价档**：对外不露价（红线）。考试费另付、由学员本人在 Partner Academy 结账，金额只在销售私聊讲。
+**售价档**：对外不露价（红线）。考试费另付、由学员本人在 Pearson 结账，金额只在销售私聊讲。
 
 **承诺红线**（全部见 `CLAUDE_CERT_FAMILY.md §2-4`，逐条对照）：
-- ❌ 官方 Claude Partner / Anthropic 合作伙伴（匠人 CPN = Registered 级）→ ✅ 已注册加入 CPN / 通过 CPN 合规通道开通账号
+- ❌ 自造的伙伴头衔（如“Anthropic 官方战略合作伙伴”）→ ✅ 徽章原话 Claude Certified Services Partner / 已注册加入 CPN / 通过 CPN 合规通道开通账号
 - ❌ 保过 / 稳过 / 必过 / 包通过 → ✅ 冲刺过考 / 以一次过考为目标
 - ❌ 含考试名额 / 帮你拿名额 / 名额已激活 → ✅ 为你开通 Partner Academy 账号 / 打通报名准入
 - ❌ 对外写考试费金额 + 对外露包价 → ✅ 让学员知道考试费存在且需另付，金额私聊讲
