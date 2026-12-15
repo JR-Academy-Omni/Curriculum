@@ -110,7 +110,7 @@ async function synthesize(apiKey, segment) {
   const rawPath = `${outputPath}.raw.mp3`;
   mkdirSync(path.dirname(outputPath), { recursive: true });
 
-  if (!force && segment.audioStatus !== "stale" && existsSync(outputPath)) {
+  if (!force && existsSync(outputPath)) {
     const durationSeconds = probeDuration(outputPath);
     console.log(`skip ${segment.id} (${durationSeconds.toFixed(2)}s)`);
     return Math.round(durationSeconds * 1000);
@@ -174,7 +174,6 @@ try {
     console.log(`\n[${section.title}]`);
     for (const segment of section.segments) {
       segment.durationMs = await synthesize(apiKey, segment);
-      delete segment.audioStatus;
       totalDurationMs += segment.durationMs;
       segmentCount += 1;
     }

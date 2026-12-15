@@ -7,7 +7,7 @@ function Frame({ number, label, title, takeaway, tone = "cream", children }: { n
 }
 
 function WeightFocusSlide() {
-  return <Frame number={1} label="EXAM WEIGHT" title="2.6% 涨到 10%，涨得最多的一域" takeaway="两项技能都要练：会设计评估，也会从 trace 认失败类型。"><div className="eval-weight"><section><span>DOMAIN 4</span><strong>10%</strong><b>≈ 6 题</b></section><div className="eval-title-vs"><article><span>技能一 · 评估设计</span><strong>固定用例 · 回归 · 人工标注校准评审</strong></article><i>+</i><article><span>技能二 · 失败诊断</span><strong>从 trace 认类型，分清集成层与模型层</strong></article></div></div></Frame>;
+  return <Frame number={1} label="EXAM WEIGHT" title="全卷最低，但边界题不能丢" takeaway="2.6% ≈ 1 题；只复习 Debugging and Error Handling。"><div className="eval-weight"><section><span>DOMAIN 4</span><strong>2.6%</strong><b>≈ 1 题</b></section><div className="eval-title-vs"><article><span>域名称写着</span><strong>Eval · Testing · Debugging</strong></article><i>≠</i><article><span>唯一有权重的子技能</span><strong>Debugging & Error Handling</strong></article></div></div></Frame>;
 }
 
 function FaultLineSlide() {

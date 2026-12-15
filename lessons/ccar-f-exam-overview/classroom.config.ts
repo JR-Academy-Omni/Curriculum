@@ -44,9 +44,8 @@ export const classroomConfig = {
         {
           id: "compare-four-certifications",
           type: "speech",
-          text: "Anthropic 现在一共五门 Claude 认证：Associate 面向业务人员，Developer 分两级，面向工程师，Architect Foundations 面向解决方案架构师，Architect Professional 面向技术负责人。",
-          audioUrl: `${AUDIO}/scene-1-action-0.mp3`,
-          audioStatus: "stale"
+          text: "Anthropic 一共四门 Claude 认证：Associate 面向业务人员，Developer 面向工程师，Architect Foundations 面向解决方案架构师，Professional 面向技术负责人。",
+          audioUrl: `${AUDIO}/scene-1-action-0.mp3`
         },
         {
           id: "scenario-structure",

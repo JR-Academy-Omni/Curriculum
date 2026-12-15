@@ -5,8 +5,8 @@ function Frame({ number, label, title, takeaway, tone = "cream", children }: { n
 }
 
 function WeightTrapSlide() {
-  return <Frame number={1} label="DOMAIN WEIGHT" title="涨到 8%，约 5 题，别再跳过" takeaway="会用，还要会给团队扩展；时间别照搬 CCAR-F 的 20%。">
-    <div className="app3-domain"><div className="app3-big"><span>DOMAIN 3</span><strong>8%</strong><b>≈ 5 题</b><p>旧版只有 3.1%</p></div><div className="ccode-compare"><article><span>CCDV-F</span><strong>8%</strong><p>各端怎么用对，团队流程选哪种扩展方式</p></article><div>≠</div><article><span>CCAR-F</span><strong>20%</strong><p>不能按架构师认证的配比复习</p></article></div></div>
+  return <Frame number={1} label="WEIGHT TRAP" title="叫 Developer，却只考约 2 题" takeaway="CCDV-F 的 Claude Code 只有 3.1%；别照搬 CCAR-F 的复习配比。">
+    <div className="app3-domain"><div className="app3-big"><span>DOMAIN 3</span><strong>3.1%</strong><b>≈ 2 题</b><p>八个 Domain 中倒数第二</p></div><div className="ccode-compare"><article><span>CCDV-F</span><strong>3.1%</strong><p>识别组件、层级、作用域、模式</p></article><div>≠</div><article><span>CCAR-F</span><strong>20%</strong><p>不能按架构师认证的配比复习</p></article></div></div>
   </Frame>;
 }
 
@@ -59,7 +59,7 @@ function CiQuestionSlide() {
 
 function RecapSlide() {
   const facts = [["01", "Rules 常驻"], ["02", "Skills 按需"], ["03", "Commands 显式"], ["04", "团队规则进 Git"], ["05", "MCP project + ${VAR}"], ["06", "CI Headless"], ["07", "Auto 要限权"], ["08", "API 不读 CLAUDE.md"]];
-  return <Frame number={12} label="RECAP" title="约五道题，锁死这八条" takeaway="这个域值 8%；看懂边界，再练六种扩展方式怎么选。" tone="rose"><div className="app3-recap">{facts.map(([n, t]) => <article key={n}><span>{n}</span><strong>{t}</strong></article>)}</div></Frame>;
+  return <Frame number={12} label="RECAP" title="两道题，锁死这八条" takeaway="这个域值 3.1%；看懂边界，别过度投入。" tone="rose"><div className="app3-recap">{facts.map(([n, t]) => <article key={n}><span>{n}</span><strong>{t}</strong></article>)}</div></Frame>;
 }
 
 export const chapterSlides = [<WeightTrapSlide key="weight-trap" />, <ComponentsSlide key="five-components" />, <TriggerSlide key="trigger-model" />, <HierarchySlide key="claude-md-hierarchy" />, <SettingsSlide key="settings-precedence" />, <McpScopesSlide key="mcp-scopes" />, <RuntimeModesSlide key="runtime-modes" />, <CiPermissionsSlide key="ci-permissions" />, <SessionInitSlide key="session-init" />, <FailureSlide key="failure-gallery" />, <CiQuestionSlide key="ci-question" />, <RecapSlide key="recap" />];

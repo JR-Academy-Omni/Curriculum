@@ -17,7 +17,7 @@ export const classroomConfig = {
       audioKey: segment.audioPath.replace(/^audio\//, ""),
       audioDurationMs: segment.durationMs,
       voice: "ElevenLabs Amy",
-      audioStatus: (segment as { audioStatus?: string }).audioStatus ?? narration.voiceStatus
+      audioStatus: narration.voiceStatus
     }))
   }))
 } as const;
