@@ -1,3 +1,7 @@
+## 2026-12-15 · 30 天用 Claude 做好你的工作：Day 1–3 AI 课堂样课
+
+- 新增 Day 1 结构化 Prompt 五要素、Day 2 白板照片变会议纪要、Day 3 反向提问三节课堂课件，各 8 页，三人对话讲稿、课堂提问、动手练习和 5 道小测；电脑和手机排版已看过截图。未配音、未部署。（`lessons/thirtydays-claude-for-work-d01–d03-classroom`、`lessons.html`）
+
 ## 2026-12-15 · 30 天课制作规则：第一次用操作台要带着做完一题
 
 按员工 12 月 15 日测试反馈（SEO、数据分析、DevOps 前几天），新增 [动手环节规则](.claude/skills/ai-classroom-course/references/hands-on-first-time.md)：动手前要答得出的六个问题、真实界面完整带做、新语法先用小例子、任务旁放填好的一条、上线前找没学过的人试做。课件规则里的“不放截图”改清楚：代码和结果用真组件，教工具用真实界面截图。四个制作 Skill 都指到这一份。课件本身还没改，缺口记在 jr-ai-learning 逐日安排里（`ai-classroom-course`、`ai-classroom-deck`、`thirty-days-series`）
