@@ -28,7 +28,7 @@
 
 ## 1. 课程定位摘要
 
-**一句话**（DESIGN.md）：这门叫 Developer 的考试里，Claude Code 只占 3.1%、基础软件工程占 7.4% —— 你以为在考 AI，其实在考你是不是个好工程师。我们按官方子技能权重帮你把时间花对地方。
+**一句话**（DESIGN.md）：v1.1 考纲把题量从 53 加到 70，Claude Code 从 3.1% 提到 8%，Eval 从 2.6% 提到 10%。网上照旧考纲写的攻略整套过时了——我们按新权重和新题型帮你重新排好复习路线。
 
 **目标人群**：
 - P1 — 1-5 年软件工程经验 + ≥6 个月 Claude 实战，Python/TypeScript，熟 REST API 与 CLI（核心）
@@ -37,9 +37,9 @@
 - ❌ 不适合：非技术人（→ CCAO-F）/ 纯架构决策不写代码的（→ CCAR-F/P）
 
 **主推内容角度**（Type 8 首发窗口变体 · 权重排序）：
-1. ⭐⭐⭐⭐⭐ **子技能级权重表（四门唯一精确到小数位，可放心引用官方数字）**："官方 blueprint 把权重精确到小数点后一位 —— Claude Code 3.1%、基础软工 7.4%、Applications and Integration 33.1%、Eval/Testing/Debugging 2.6%（全考纲最低）。你可以不信我们，但请相信这张表"
-2. ⭐⭐⭐⭐⭐ **反 CCAR-F 打法警示**："照着架构师 Foundations 打法复习 CCDV-F 的人，会把六倍于应得的时间砸在 Claude Code 上（20% vs 3.1%）"
-3. ⭐⭐⭐⭐ **第三方 agentic 框架专题**（Strands / LangGraph / PydanticAI，官方点名，架构师 Foundations 完全不考）—— 技术受众的差异化诱饵
+1. ⭐⭐⭐⭐⭐ **新旧考纲对照表（官方数字，可放心引用）**："12 月 7 日起 CCDV-F 改版：70 题；Claude Code 3.1% → 8%，Eval 2.6% → 10%，Applications and Integration 33.1% → 20%。旧攻略教你跳过的，现在都要考"
+2. ⭐⭐⭐⭐⭐ **新题型**："v1.1 的题大多给你一段 trace、报错、用量数据或配置，让你找根因选修法——背 API 参数不够用"
+3. ⭐⭐⭐⭐ **v1.1 新考点专题**（Claude Managed Agents、校准过的 LLM-as-judge 与 golden set、分层 cache 断点、grounding 与"找不到"）—— 技术受众的差异化诱饵
 
 **售价档**：对外不露价。考试费另付、学员本人 Partner Academy 结账，金额私聊讲。
 
@@ -76,11 +76,11 @@
 
 | Rank | 渠道 | 主负责人 | 子 skill | 频次（首发 D0→D+30）| 备注 |
 |------|------|---------|---------|------|------|
-| 1 | 公众号技术向长文 + 掘金/技术社区 | Marketing 文案（技术向）| `/blog-longform-writer` + `/wechat-article-quality` | 1-2 篇/周 | "官方把 CCDV-F 权重精确到小数位，我们逐条拆给你看" |
+| 1 | 公众号技术向长文 + 掘金/技术社区 | Marketing 文案（技术向）| `/blog-longform-writer` + `/wechat-article-quality` | 1-2 篇/周 | "CCDV-F 考纲 12 月改版，新旧权重逐条对照" |
 | 2 | LinkedIn 长文（英文站工程师）| Beta / 外包 | — | 1 篇/周 | AU IT 圈大量考 cert，工程师爱在 LinkedIn 晒证 |
 | 3 | 私域 / 技术群深耕 | Beta + 销售 | — | 持续 | Claude 实战群 / 开发者社群精准推，非广撒网 |
 | 4 | 销售私聊（高意向 1v1）| Amelia / Rain / Angela | `/eoi-followup`（认证话术）| 每 lead 24h 首触 | 判断：有 Claude 项目经验→直通包 |
-| 5 | 线上技术说明会 | Beta 主持 | `/webinar-topic-feasibility` | D+7、D+14 各 1 场 | "25 子技能权重表 demo + 第三方框架专题 + 报名答疑" |
+| 5 | 线上技术说明会 | Beta 主持 | `/webinar-topic-feasibility` | D+7、D+14 各 1 场 | "新旧考纲对照 + 一道 trace 诊断题现场拆解 + 报名答疑" |
 | 6 | 小红书少量（低频）| Summer | `/xhs-*` | 2 篇/周 | 仅品牌曝光 + 触达考证匠 App 用户，不指望下单 |
 | 7 | SEO 长尾（阶段 B）| Dev | `/seo-optimizer` + `/eeat-optimizer` | D+30 起 | "Claude Developer 认证 / CCDV-F 备考 / Claude 应用开发认证" |
 
@@ -102,7 +102,7 @@
 
 | Day | Task | 负责 | 分工 | Skill | 耗时 | 优先级 | Status |
 |-----|------|------|------|-------|------|------|------|
-| T-14 Mon | 官网承接页 + "子技能权重表"首屏定稿 | Beta + Dev | ✏️ | `/course-custom-landing`（按需）| 半天 | P0 | ⬜ |
+| T-14 Mon | 官网承接页 + "新旧考纲对照表"首屏定稿 | Beta + Dev | ✏️ | `/course-custom-landing`（按需）| 半天 | P0 | ⬜ |
 | T-14 Tue | 公众号技术首篇起草（权重表逐条拆解）| 文案 | 🤖→✏️ | `/blog-longform-writer` | 6h | P1 | ⬜ |
 | T-14 Wed | LinkedIn 首篇英文长文起草 | Beta | ✏️ | — | 3h | P2 | ⬜ |
 | T-14 Thu | 盘点精准技术群 + 触达清单 | Beta + 销售 | ✏️ | — | 2h | P1 | ⬜ |

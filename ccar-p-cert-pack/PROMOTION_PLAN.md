@@ -28,7 +28,7 @@
 
 ## 1. 课程定位摘要
 
-**一句话**（DESIGN.md）：Professional 不是 Foundations 的加难版，是另一门考试 —— RAG、合规、干系人沟通这三块在 Foundations 一个字都没有，在这里合计超过 40%。
+**一句话**（DESIGN.md）：Professional 在 Foundations 之上考决策与交付：给你架构图、日志、评估结果、ADR 和交接包，让你找出哪里不满足约束、该怎么改。12 月新考纲 70 题，每题约 1.7 分钟。
 
 **目标人群**（官方受众：中高级技术专家，3+ 年系统架构，端到端交付 + 干系人 + 安全治理）：
 - P1 — 技术负责人 / Tech Lead，对交付和干系人负责（核心）
@@ -37,7 +37,7 @@
 - ❌ 不适合：Foundations 都没把握的人（不要求先考 F，但受众天然是资深）/ 非技术人（→ CCAO-F）
 
 **主推内容角度**（Type 8 首发窗口变体 · 权重排序）：
-1. ⭐⭐⭐⭐⭐ **F≠P 逐词比对（官方两份考纲逐词核对的结果，数字可放心引用）**："RAG、stakeholder、GDPR 这些词在 Foundations 考纲里出现 0 次。你按 F 的方法复习 P，等于把 40% 的考点当空气 —— RAG/检索 19%（权重最高）、干系人沟通整域 14%、A/B 测试 16%"
+1. ⭐⭐⭐⭐⭐ **v1.1 新考纲拆解（官方数字，可放心引用）**："12 月 7 日起 CCAR-P 70 题；Integration 21% 最重；官方把 F 的范围当已知前提，P 在上面考部署面选择、检索架构、把合规落到架构控制、审 ADR 与交接包"
 2. ⭐⭐⭐⭐⭐ **最高阶背书（资深受众要的是"给客户/雇主证明我是这个级别"）** + CPN 报名准入
 3. ⭐⭐⭐⭐ **与 CCAR-F 联动叙事**："F 证明你会造，P 证明你能决策与交付"—— 借 CCAR-F 首批过考案例导流到 P
 
@@ -60,7 +60,7 @@
   ↓ 各渠道分摊（资深圈层版）
   - LinkedIn（英文站资深工程师/架构师池）：40%（主战场）
   - 1v1 私聊 / 技术负责人圈层深耕：35%
-  - 公众号深度长文（F vs P 逐词比对）：20%
+  - 公众号深度长文（F 与 P 考点对照 + v1.1 拆解）：20%
   - 小红书/朋友圈曝光：5%
 ```
 
@@ -76,9 +76,9 @@
 
 | Rank | 渠道 | 主负责人 | 子 skill | 频次（首发 D0→D+30）| 备注 |
 |------|------|---------|---------|------|------|
-| 1 | LinkedIn 深度长文（英文站）| Beta | — | 1-2 篇/周 | F vs P 逐词比对；资深工程师爱在 LinkedIn 晒最高阶证 |
+| 1 | LinkedIn 深度长文（英文站）| Beta | — | 1-2 篇/周 | F 与 P 考点对照、v1.1 新题型；资深工程师爱在 LinkedIn 晒最高阶证 |
 | 2 | 1v1 私聊 / 技术负责人圈层深耕 | Beta + 高级顾问 | `/eoi-followup`（认证话术，不群发）| 每天精准 1-2 个 | 资深受众反感模板，必须 Beta/高级顾问亲聊 |
-| 3 | 公众号深度长文 | Marketing 文案（技术向）| `/blog-longform-writer` + `/wechat-article-quality` | 1 篇/周 | "我们把两份官方考纲逐词比对过：F 里 0 次出现的 40% 考点" |
+| 3 | 公众号深度长文 | Marketing 文案（技术向）| `/blog-longform-writer` + `/wechat-article-quality` | 1 篇/周 | "CCAR-P 12 月改版：在 Foundations 之上多考了什么" |
 | 4 | 与 CCAR-F 联动导流 | Beta + Aurora | — | 持续 | CCAR-F 首批过考学员 → 推 P（"F 之上还有 P"），复用已建立信任 |
 | 5 | 线上小型闭门答疑会（非公开大讲座）| Beta 主持 | `/webinar-topic-feasibility` | D+14 1 场 | 小群高质，不做公开大讲座（受众不在那场景）|
 | 6 | SEO 长尾（阶段 B）| Dev | `/seo-optimizer` + `/eeat-optimizer` | D+30 起 | "Claude 架构师 Professional / CCAR-P 备考 / Claude 最高阶认证" |
@@ -102,10 +102,10 @@
 
 | Day | Task | 负责 | 分工 | Skill | 耗时 | 优先级 | Status |
 |-----|------|------|------|-------|------|------|------|
-| T-14 Mon | 官网承接页 + "F vs P 逐词比对表"首屏定稿 | Beta + Dev | ✏️ | `/course-custom-landing`（按需）| 半天 | P0 | ⬜ |
-| T-14 Tue | LinkedIn 首篇英文长文起草（F≠P，40% 考点差异）| Beta | ✏️ | — | 3h | P1 | ⬜ |
+| T-14 Mon | 官网承接页 + "F 与 P 考点对照表"首屏定稿 | Beta + Dev | ✏️ | `/course-custom-landing`（按需）| 半天 | P0 | ⬜ |
+| T-14 Tue | LinkedIn 首篇英文长文起草（CCAR-P v1.1 拆解：F 之上考什么）| Beta | ✏️ | — | 3h | P1 | ⬜ |
 | T-14 Wed | 圈层触达清单盘点（技术负责人/资深 SA 名单 + CCAR-F 学员池）| Beta + Aurora | ✏️ | — | 2h | P1 | ⬜ |
-| T-14 Thu | 公众号深度长文起草（逐词比对）| 技术文案 | 🤖→✏️ | `/blog-longform-writer` | 6h | P2 | ⬜ |
+| T-14 Thu | 公众号深度长文起草（v1.1 拆解）| 技术文案 | 🤖→✏️ | `/blog-longform-writer` | 6h | P2 | ⬜ |
 
 ### T-7
 
@@ -130,7 +130,7 @@
 |-----|------|------|------|-------|------|------|------|
 | D+7 09:00 | 首周招生 review（小批高质，看深聊质量非数量）| Lightman + Aurora + Beta | ✏️ | `/course-promotion-architect audit` | 1h | P0 | ⬜ |
 | D+7 | LinkedIn 第 2 篇 + 公众号第 2 篇 | Beta + 文案 | 🤖→✏️ | `/blog-longform-writer` | 半天 | P2 | ⬜ |
-| D+14 19:30 | 小型闭门答疑会（RAG/合规/干系人 40% 专题 + 1v1 答疑）| Beta | ✏️ | — | 1.5h | P1 | ⬜ |
+| D+14 19:30 | 小型闭门答疑会（部署面 / 检索 / 合规控制专题 + 1v1 答疑）| Beta | ✏️ | — | 1.5h | P1 | ⬜ |
 | D+30 | postmortem 回写；转阶段 B SEO 长尾 | Aurora + Dev | ✏️ | `/course-promotion-architect postmortem` + `/seo-optimizer` | 半天 | P1 | ⬜ |
 
 > 首批过考案例授权后才升级证明期口号，禁止无案例编造。CCAR-P 尤其可借 CCAR-F 已有案例做"F→P 进阶"叙事。

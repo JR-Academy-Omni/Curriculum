@@ -11,7 +11,7 @@ Anthropic 官方 Claude Certified Architect – Professional（考试代码 CCAR
 
 **适合**：中高级技术专家：解决方案架构师、AI/ML 工程师、技术负责人、资深软件工程师。3+ 年系统架构或平台工程经验，做端到端交付，要跟安全、法务、高管过会。
 
-**目标**：打通 CCAR-P 报名准入并系统备考：吃透官方 blueprint 的 7 个 domain（Integration 19% / Solution Design 17% / Evaluation & Testing 16% / Governance & Risk 14% / Stakeholder Communication 14% / Models & Context Engineering 13% / Developer Productivity 7%），掌握 RAG 设计、合规治理与干系人沟通，在 63 题 / 120 分钟的紧节奏下冲刺 720 分。
+**目标**：打通 CCAR-P 报名准入并系统备考：吃透 2026-12-07 生效的 v1.1 blueprint 7 个 domain（Integration 21% / Solution Design 18% / Evaluation & Testing 17% / Governance & Risk 16% / Models & Context Engineering 13% / Developer Productivity 8% / Stakeholder Communication 7%），练熟部署面与检索架构选择、把合规落到架构控制、审架构图 / trace / ADR / 交接包，在 70 题 / 120 分钟的紧节奏下冲刺 720 分。
 
 ---
 
@@ -19,34 +19,34 @@ Anthropic 官方 Claude Certified Architect – Professional（考试代码 CCAR
 
 _4 节 — 搞懂考什么 + 开通账号、自行注册并预约_
 
-- **CCAR-P 是什么，它和 Foundations 到底差在哪** — 30 分钟
-- **考试形式全解 — 63 题 / 120 分钟 / 720 分** — 30 分钟
+- **CCAR-P 是什么，它在 Foundations 之上考什么** — 30 分钟
+- **考试形式全解 — 70 题 / 120 分钟 / 720 分** — 30 分钟
 - **实战：开通 Partner Academy 账号并完成考试注册** — 30 分钟
 - **实战：预约考试 + OnVUE 环境自检** — 30 分钟
 
 ## Phase 1 — 七大 Domain 备考路径
 
-_8 节 — 官方 blueprint 逐域精析_
+_8 节 — 官方 v1.1 blueprint 逐域精析_
 
 - **备考总路线图 — 七域权重地图与学习顺序** — 45 分钟
-- **Domain 1 精析 — Solution Design & Architecture（17%）** — 40 分钟
-- **Domain 2 精析 — Claude Models, Prompting & Context Engineering（13%）** — 35 分钟
-- **Domain 3 精析 — Integration（19%，权重最高）** — 50 分钟
-- **Domain 4 精析 — Evaluation, Testing & Optimization（16%）** — 45 分钟
-- **Domain 5 精析 — Governance, Safety & Risk Management（14%）** — 40 分钟
-- **Domain 6 精析 — Stakeholder Communication & Lifecycle Management（14%）** — 40 分钟
-- **Domain 7 精析 — Developer Productivity & Operational Enablement（7%）** — 25 分钟
+- **Domain 1 精析 — Solution Design and Architecture（18%）** — 40 分钟
+- **Domain 2 精析 — Claude Models, Prompting, and Context Engineering（13%）** — 35 分钟
+- **Domain 3 精析 — Integration（21%，权重最高）** — 50 分钟
+- **Domain 4 精析 — Evaluation, Testing, and Optimization（17%）** — 45 分钟
+- **Domain 5 精析 — Governance, Safety, and Risk Management（16%）** — 40 分钟
+- **Domain 6 精析 — Stakeholder Communication and Lifecycle Management（7%）** — 40 分钟
+- **Domain 7 精析 — Developer Productivity and Operational Enablement（8%）** — 25 分钟
 
 ## Phase 2 — 架构师软硬两手实战
 
-_2 节 — Foundations 完全没有的两块_
+_2 节 — 检索架构设计 + 审交付文档_
 
-- **实战：设计一条 RAG 流水线** — 60 分钟
-- **实战：把一个架构决策讲给非技术干系人** — 55 分钟
+- **实战：选一套检索架构** — 60 分钟
+- **实战：审一份 ADR 和交接包** — 55 分钟
 
 ## Phase 3 — 全真模拟 & 冲刺
 
 _2 节 — 两套模拟稳定 720+ 再进考场_
 
-- **全真模拟考 A（63 题 / 120 分钟）+ 逐题详解** — 165 分钟
+- **全真模拟考 A（70 题 / 120 分钟）+ 逐题详解** — 165 分钟
 - **全真模拟考 B + 考前 48 小时清单** — 175 分钟

@@ -13,7 +13,7 @@
 | Course Slug | `ccdv-f-cert-pack`（CCDV-F = Claude Certified Developer – Foundations）|
 | 语言站 | 中文站（本文件）。英文站若要投 LinkedIn / AU 受众须另建 `PERSONAS.en.md`，**不许翻译本文件**（红线 4）|
 | 生成方式 | `init` mode |
-| Ground truth 来源 | ① Anthropic 官方《CCDV-F Exam Guide v1.0》目标受众（一手）② 官方 Partner FAQ 网页（2026-07-26 抓取，一手）③ `DESIGN.md` 三支柱（产品侧）④ `PROMOTION_PLAN.md`（销售侧）⑤ 英文圈从业者公开复盘与备考站（Medium / findskill.ai，2026-06~07）|
+| Ground truth 来源 | ① Anthropic 官方《CCDV-F Exam Guide v1.1》（2026-12-07 生效）目标受众（一手）② 官方 Partner FAQ 网页（2026-07-26 抓取，一手）③ `DESIGN.md` 三支柱（产品侧）④ `PROMOTION_PLAN.md`（销售侧）⑤ 英文圈从业者公开复盘与备考站（Medium / findskill.ai，2026-06~07）|
 | **🚨 Ground truth 覆盖率** | **自评 ~55%（⚠️ 偏弱但四门里最高）**。画像 / 痛点 1、3 / 购买触发器 / 异议 = 有一手或公开原话依据；**决策周期 / 中文平台时段 / 信任谁 / 触达 ROI = ⚠️ 待补**。 |
 | 🚨 语言站警告 | 引用的用户原话**全部来自英文圈从业者**。可用范围仅限**品类层面摩擦**（报名墙、重考成本、ROI 未验证、权重陷阱）——这些与语言无关。**行为字段（平台 / 时段 / 信任谁 / 决策链）不可从英文原话外推到中文买家**（红线 4）。 |
 | 首期状态 | 未开售（D0 ⚠️ 待定）|
@@ -30,7 +30,7 @@
 |---|---|---|---|---|
 | 一句话 | 1–5 年后端/全栈，正在把 Claude 接进公司产品 | 自己接活做 AI 应用，要一张能写进提案的证 | 有实战、但被四门证名字绕晕，选错就白考 | 想靠考证入门 AI 编程的人 |
 | 占比预估 | 🔵🔵🔵 最大 ⚠️ 待验证 | 🔵🔵 中（付费意愿强）| 🔵🔵 中（**内容型入口，非直接买家**）| 🔴 分流 |
-| 核心买点 | 按官方子技能权重把复习时间花对地方 | 打通个人根本进不去的报名链路 | 一张把四门证讲清楚的对照表 | —（转实战班）|
+| 核心买点 | 按 v1.1 新权重和诊断题型把复习时间花对地方 | 打通个人根本进不去的报名链路 | 一张把四门证讲清楚的对照表 | —（转实战班）|
 | 决策周期 | ⚠️ 待补 | ⚠️ 待补 | ⚠️ 待补 | — |
 | 主渠道 | ⚠️ 待补（推断：公众号技术号 / 掘金 / 技术群）| ⚠️ 待补（推断：私域 / LinkedIn / 圈层）| ⚠️ 待补（**搜索意图强 → SEO**）| — |
 
@@ -42,20 +42,20 @@
 
 - **画像**：25–35 岁，**1–5 年软件工程经验 + 至少 6 个月 Claude 实战**，写 Python 和/或 TypeScript，熟 REST API 与 CLI。公司在把 Claude 接进产品，他是执行的人。`[来源: 官方 CCDV-F Exam Guide 受众段 ⭐⭐⭐⭐⭐；英文备考站同口径转述 "engineers who build applications on the Claude API"]`
 - **痛点 Top 3**：
-  1. **复习方向会跑偏，而且偏得很离谱** —— 官方 blueprint 精确到小数位：Applications & Integration **33.1%**（英文圈原话：*"one domain is a third of the entire exam"*），而 Claude Code 只有 **3.1%**、Eval/Testing/Debugging **2.6%**。对照架构师 Foundations 里 Claude Code 占 20%——**照 CCAR-F 打法复习 CCDV-F 的人，会把六倍于应得的时间砸在 Claude Code 上**。`[来源: 官方 blueprint ⭐⭐⭐⭐⭐ + 英文圈公开原话 ⭐⭐⭐]`
+  1. **手里的备考资料是旧考纲** —— 2026-12-07 起 v1.1 生效：题量 53 → 70，Applications & Integration 33.1% → 20%，Claude Code 3.1% → 8%，Eval/Testing/Debugging 2.6% → 10%。英文圈 2026-06~07 的复盘和攻略（如 *"one domain is a third of the entire exam"*）都按 v1.0 写，照着复习会把 Claude Code 和 Eval 当成可以跳过的部分。`[来源: 官方 v1.0 / v1.1 blueprint 对照 ⭐⭐⭐⭐⭐ + 英文圈公开原话 ⭐⭐⭐]`
   2. **「我天天写 Claude 应用，但拿不出对外可证明的东西」** —— ⚠️ 推断方向，无中文原话 `[来源: DESIGN 定位推断 ⭐]`
   3. **报名卡在门口** —— 英文圈从业者原话：*"the first wall isn't the exam. It's that all of this lives behind the Partner Network."*（Roan Brasil Monteiro, Medium, 2026-07）。且官方规定**必须用已登记公司域名邮箱，个人邮箱注册不了**。`[来源: 英文圈公开原话 ⭐⭐⭐ + 官方 Partner FAQ ⭐⭐⭐⭐⭐，详见 CLAUDE_CERT_FAMILY §3.1]`
 - **决策周期**：⚠️ 待补。**硬约束**：域名未登记时官方处理需 **7–10 天**，"下单 → 能约考"存在硬延迟，任何漏斗时长假设都要含这一段。`[来源: 官方 Partner FAQ ⭐⭐⭐⭐⭐]`
 - **日常活跃平台 Top 5 + 时段**：⚠️ 待补（推断：公众号技术号 / 掘金 / V2EX / 微信技术群 / LinkedIn，时段未知）`[来源: AI 推断 ⭐]`
 - **信任谁**：⚠️ 待补（推断：官方 blueprint 原始数字、已过考同行的逐域得分复盘。技术受众对"给我看数据"的反应强于对话术）`[来源: AI 推断 ⭐]`
 - **不信什么（黑名单）**：⚠️ 待补（推断：「保过/包过」、自称"官方合作伙伴"、没有数字支撑的"精讲"。⚠️ 注意后两条同时是我方红线——匠人在 CPN 只是 **Registered** 级，**禁止**自称官方 Partner）`[来源: AI 推断 ⭐ + CLAUDE_CERT_FAMILY §4 ⭐⭐⭐⭐⭐]`
-- **购买触发器**：看到**子技能级权重表**本身。这是四门里唯一给到 25 项子技能、精确到小数位的考纲——「你可以不信我们，但请你相信这张表」。`[来源: DESIGN 支柱 2 ⭐⭐⭐ + 官方 blueprint ⭐⭐⭐⭐⭐]`
+- **购买触发器**：看到**v1.0 → v1.1 的权重对照表**和新题型（读 trace / 报错 / 用量数据找根因）。`[来源: DESIGN 支柱 2 ⭐⭐⭐ + 官方 blueprint ⭐⭐⭐⭐⭐]`
 - **异议 Top 3**：
   1. **「这证刚出来，招聘方/市场认不认」** —— 英文圈原话：*"the credential is days old, so nobody can show you salary data or recruiter-filter evidence for this specific exam."*（findskill.ai, 2026-07）`[来源: 英文圈公开原话 ⭐⭐⭐]`
   2. **「有实战经验的话，是不是自己刷刷就过了」** —— 真实存在且有公开背书：*"I didn't spend weeks studying for this certification. I spent 90 minutes, a cup of coffee, and one focused practice exam session — and I passed."* / *"if you have hands on experience then the certification process will feel like a breeze."*（Nayan Paul, Medium, 2026-06）。⚠️ **注意时间点**：该文写于 2026-06，早于 2026-07 初考试交付迁移到 Pearson VUE OnVUE，不能直接套到现在。**但这是本产品最该正面回应的异议——不要回避，用"权重陷阱 + 重考成本"作答。** `[来源: 英文圈公开原话 ⭐⭐⭐]`
   3. **「官方 Academy 备考课免费，为什么还要买包」** `[来源: 同产品线 cca-f MARKETING_PLAN §6 FAQ ⭐⭐⭐ 销售侧]`
 - **触达 ROI 排序（个人）**：⚠️ 待补
-- **虚构日记**：⚠️ 虚构示意 —— 「团队让我把 Claude 接进后台，我做完了。想顺手考个证，打开考纲傻眼：八个域，权重到小数点。我本来准备把 Claude Code 好好过一遍——结果它只占 3.1%。差点把两周花在三分之一道题上。」
+- **虚构日记**：⚠️ 虚构示意 —— 「团队让我把 Claude 接进后台，我做完了。想顺手考个证，翻到的攻略都说 Claude Code 只占 3% 可以跳过。再一看官方 12 月的新考纲：70 题，Claude Code 8%，Eval 10%，题目全是给 trace 让你找 bug。差点照着旧攻略复习。」
 
 ### Persona B · 独立开发者 / 接活做 AI 应用外包的人
 
@@ -80,7 +80,7 @@
 
 - **画像**：与 Persona A 高度重合，区别在**他还没决定考哪门**。CCDV-F 与 CCAR-F **考试费相同（$125）、名字都带 Foundations**，是四门里最容易混淆的一对。`[来源: DESIGN 分流段 ⭐⭐⭐ + CLAUDE_CERT_FAMILY 四门对照表 ⭐⭐⭐⭐⭐]`
 - **痛点 Top 3**：
-  1. **选错门 = 白花钱白花时间**，而且两门 blueprint 重叠有限：CCDV-F 有第三方 agentic 框架、软件工程功底、密钥管理；CCAR-F 有 agentic loop 细节、场景抽题、Claude Code 深度配置。`[来源: 官方两份 blueprint 逐条对照 ⭐⭐⭐⭐⭐]`
+  1. **选错门 = 白花钱白花时间**，而且两门 blueprint 重叠有限：CCDV-F 有 Messages API 与集成排错、评估设计、密钥管理；CCAR-F 有 agentic loop 细节、场景抽题、Claude Code 深度配置（20%，CCDV-F 是 8%）。`[来源: 官方两份 blueprint 逐条对照 ⭐⭐⭐⭐⭐]`
   2. ⚠️ 待补 —— 推断：「四个证的名字看不出区别，官方文档要自己逐份读」`[来源: AI 推断 ⭐，但英文圈已出现多篇"四门证对比"长文，侧证这个搜索需求真实存在 ⭐⭐⭐]`
   3. ⚠️ 待补
 - **决策周期**：⚠️ 待补（推断：选证阶段本身就是决策周期的一部分，比 A 长）`[来源: AI 推断 ⭐]`
@@ -140,7 +140,7 @@
 
 | 标注 | 具体来源 | 可信度 |
 |------|---------|--------|
-| `[官方 Exam Guide]` | Anthropic《CCDV-F Exam Guide v1.0, Effective July 2026》（`_cert-official-guides/`，gitignore，版权材料，仅作 GT）| ⭐⭐⭐⭐⭐ 一手 |
+| `[官方 Exam Guide]` | Anthropic《CCDV-F Exam Guide v1.1, Effective December 7, 2026》（v1.0 July 2026 存于 `_cert-official-guides/` 作历史对照，gitignore，版权材料，仅作 GT）| ⭐⭐⭐⭐⭐ 一手 |
 | `[官方 Partner FAQ 2026-07-26]` | `anthropic-partners.skilljar.com/page/faq-certifications`，原文见 `CLAUDE_CERT_FAMILY §3.1` | ⭐⭐⭐⭐⭐ 一手 |
 | `[英文圈公开原话]` | Medium：Roan Brasil Monteiro（2026-07，报名墙）/ Nayan Paul（2026-06，90 分钟通过）；findskill.ai CCDV-F 备考指南（2026-07，重考成本 / ROI 未验证 / 33.1% 单域）| ⭐⭐⭐ **品类层面可用，行为字段不可外推** |
 | `[DESIGN]` / `[PROMOTION_PLAN]` | 产品侧 / 销售侧口径 | ⭐⭐⭐ |

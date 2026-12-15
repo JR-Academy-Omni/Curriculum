@@ -1,3 +1,7 @@
+## 2026-12-15 · CCDV-F、CCAR-P 考试直通包换成 v1.1 考纲
+
+- 按 Anthropic 2026-12-07 生效的 Exam Guide v1.1 改两门直通包：CCDV-F 53 → 70 题，八域权重 17/20/8/10/12/15/8/10，删掉已不在考纲里的子技能权重表、第三方框架专题和「Claude Code 只占 3.1%」话术，改成新旧考纲对照和诊断题型；CCAR-P 63 → 70 题，七域 18/13/21/17/16/7/8，删掉「不是加难版、F 里 0 次出现的 40%」话术（v1.1 明说以 Foundations 为已知前提，GDPR/HIPAA/FedRAMP、A/B 测试已不在考纲），实战课改为检索架构选型与审 ADR / 交接包。考纲事实表、DESIGN、PERSONAS、PROMOTION_PLAN、大纲、介绍页同步，课时数和课程代号不变。四门共用的 CLAUDE_CERT_FAMILY.md 改题量与改期规则（线上监考考前 1 小时、考场 48 小时），三门直通包大纲里的改期说法一并更正。未部署（`ccdv-f-cert-pack`、`ccar-p-cert-pack`、`ccao-f-cert-pack`、`CLAUDE_CERT_FAMILY.md`）
+
 ## 2026-12-15 · CCAO-F 考试直通包换成 v1.1 六个考试域
 
 - 按 Anthropic 2026-12-07 生效的 CCAO-F Exam Guide v1.1 改课程包：考纲事实表改为 70 题（60 题计分）、六个域（15/20/15/18/15/17）及 v1.0 对应关系；大纲 L05–L11 换成新域名和权重，原 Domain 7 排障那节改为跨域排查专题（v1.1 并入 D1 与 D5），课时数、课程代号不变；L02、L15、L16 改为 70 题；介绍页、DESIGN、PERSONAS、PROMOTION_PLAN 的权重话术同步，不再引用 v1.1 已删去的“不需要开发或 API 经验”原话；outline.md 由 outline.json 重新生成。生产课程未同步，未部署（`ccao-f-cert-pack`）
