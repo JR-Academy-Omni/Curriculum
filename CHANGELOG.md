@@ -1,3 +1,7 @@
+## 2026-12-15 · 30 天课制作规则：第一次用操作台要带着做完一题
+
+按员工 12 月 15 日测试反馈（SEO、数据分析、DevOps 前几天），新增 [动手环节规则](.claude/skills/ai-classroom-course/references/hands-on-first-time.md)：动手前要答得出的六个问题、真实界面完整带做、新语法先用小例子、任务旁放填好的一条、上线前找没学过的人试做。课件规则里的“不放截图”改清楚：代码和结果用真组件，教工具用真实界面截图。四个制作 Skill 都指到这一份。课件本身还没改，缺口记在 jr-ai-learning 逐日安排里（`ai-classroom-course`、`ai-classroom-deck`、`thirty-days-series`）
+
 ## 2026-12-15 · 匠说 Vol.12 线上圆桌
 
 新增 [FDE 做什么？怎么转型？](lessons/jiangshuo-vol12-fde/PRD.md) 15 页观众版，含三位嘉宾、八道议题、观众问答、第 13 期报名预告及独立致谢页。[在线放映版](https://jracademy.ai/curriculum/lessons/jiangshuo-vol12-fde/)已部署，已从官网目录打开并核对翻页、手机横屏和第 13 期报名码。

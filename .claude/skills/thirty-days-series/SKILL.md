@@ -51,15 +51,17 @@ description: "30 days 系列的总入口和标准流程：每个系列一份逐�
 - **只用网页能学完**：材料 `onWeb` 是“网页可下载”或“写在课文里”；工具只需要浏览器、AI 助手（30 天入门 AI）或 Claude Code（Claude Code 系列）。要靠 CareerOS 或本机环境的，写进 `gaps`，用 Lab 或可下载的整包补上；CareerOS 只是“装了更顺手”，不是前提。
 - **Lab**：动手的地方先查 `docs/labs/LAB_REGISTRY.md`；放进安排时是 `candidate`，有人打开核对内容、写好第几步用（`step`）后改 `confirmed`；表里没有合适的就按登记表第 2 节新做一个 Lab 并登记。每天 1–2 个，只放“可嵌入”的。
 - **课堂**：每天一节课件 `<课件前缀>-dNN-classroom`，配音齐全。
+- **零基础做得出来**：第一次用的工具有真实界面的完整带做，任务框写清为什么做、点哪里、写在哪、看到什么算做对、交什么。规则和上线前试学见 `../ai-classroom-course/references/hands-on-first-time.md`。
 - **人话**：标题、成品、缺口都写人能看懂的话（`thirty-days-launch.md` 第 1 节）。
 
 ## 3. 缺口怎么记、怎么销
 
-`gaps` 写“缺什么、为什么、怎么补”，一句话一条。补完就删掉这条，在同一个提交里改课文 / 网站 / Lab。`plans/README.md` 的“有缺口的天”是待办总数。
+`gaps` 写“缺什么、为什么、怎么补”，一句话一条。补完就删掉这条，在同一个提交里改课文 / 网站 / Lab。测试反馈（员工、学员）按天写进来，开头写“测试反馈 <日期>”；这类缺口要请人重新走一遍通过了才删，只改了文字不算。`plans/README.md` 的“有缺口的天”是待办总数。
 
 ## 4. 子 skill
 
 - 整节课堂课：`ai-classroom-course`；课件：`ai-classroom-deck`。
+- 动手环节和试学：`ai-classroom-course/references/hands-on-first-time.md`。
 - 上线、Day 页、学习空间、首页、发布顺序、验收：`ai-classroom-course/references/thirty-days-launch.md`。
 - Lab：根仓库 `docs/labs/LAB_REGISTRY.md`。
 

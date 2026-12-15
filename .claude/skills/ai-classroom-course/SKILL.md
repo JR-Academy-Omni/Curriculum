@@ -9,6 +9,7 @@ description: "把一天课文（30 days 每一天、或任意一节课）做成 
 PRD（唯一说明）：根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md`。
 课件与课堂桥接的技术细节：`../talk-deck/references/classroom-lesson.md`（第 5–7 步用它）。
 讲课风格：[`references/voice-style.md`](references/voice-style.md)，写讲稿前必须读完。
+动手环节：[`references/hands-on-first-time.md`](references/hands-on-first-time.md)（第一次用操作台怎么带、任务框写什么、上线前谁来试），设计“老师演示”和“你来做”前必须读完。
 整个 30 days 系列一次做完：[`references/thirty-days-series.md`](references/thirty-days-series.md)（课文导出、目录命名、整系列衔接、刘飞 2.0 配音）。
 整个系列上线给学员用：[`references/thirty-days-launch.md`](references/thirty-days-launch.md)（课文写成人话、生成网站 Day 页、登记系列、学习空间地图与打卡、首页、AI 动手区、发布顺序、线上验收）。**做一个新系列，先读它的第 0 节和第 1 节。**
 参考成品：30 天入门 AI 全部 30 天 `curriculum/lessons/thirtydays-ai-dNN-classroom/`（Day 1 动手后自查）、`thirtydays-ai-d02-classroom/`、`thirtydays-ai-d03-classroom/`；`sql-l01-classroom/`（程序判题练习）。
@@ -35,6 +36,7 @@ PRD（唯一说明）：根仓库 `docs/prd/AI_CLASSROOM_COURSE_WORKFLOW_PRD.md`
 - **8 页左右**：开场 → 讲解（1–2 页）→ 课堂提问 → 老师演示 → 你来做 → 核对 → 小结。
 - **课堂提问**：一道选择题，考最常见的那个错（如“人数忘了算自己”）。
 - **随堂练习类型**：`sql`（程序判题）／`task`（动手发给 AI，对照检查项自查；每条“没做到”对应一个 `wrong:<检查项>` 讲评）／`choice`。
+- **动手六问**：为什么做、用什么材料、点哪里、写在哪怎么存、看到什么算做对、最后交什么，逐条写出答案；当天第一次用某个工具，加一段真实界面的完整带做（`hands-on-first-time.md` 第 1–5 节）。
 - **按错法讲评**：从课文“常见错误”挑 2–4 个，每个一句老师讲评。
 - **5 道小测**：只考讲过的，不重复课堂提问。
 - 每 90 秒左右一次互动；全课 ≤ 20 分钟（讲稿约 260 字／分钟）。
@@ -57,7 +59,7 @@ node .claude/skills/ai-classroom-course/scripts/check-narration.mjs lessons/<dec
 
 ### 6 随堂练习与讲评
 
-`task` 练习：检查项 = 课文“完成检查”改写成可打勾的四条左右；四条都打勾回报 `correct`，点“没做到”回报 `wrong:<id>`；“看答案”显示课文的成品。课堂提问回报 `correct`／`wrong:<错法>`／`other`。
+`task` 练习：检查项 = 课文“完成检查”改写成可打勾的四条左右；四条都打勾回报 `correct`，点“没做到”回报 `wrong:<id>`；“看答案”显示课文的成品。任务框列全要交的东西，旁边放一条填好的；在哪运行、在哪写，和侧栏、Day 页说法一致。课堂提问回报 `correct`／`wrong:<错法>`／`other`。
 
 ### 7 小测
 
@@ -70,7 +72,7 @@ node scripts/build-local-classroom-fixture.mjs      # 生成本地课堂数据
 npx vite --port 4174 --host 127.0.0.1 --strictPort  # 本地课件
 ```
 
-打开 web-zh `/dev/classroom/ccdv-f`（读 `127.0.0.1:4174`），或用 `scripts/walk-lesson.mjs` 自动上一遍；从头上到小结卡：提问答错再答对、练习至少一条“没做到”再完成、做完小测、看小结卡；1440×900 和手机各截图。每页截图并查越界：`node scripts/review-slides.cjs <端口> <输出前缀>`。
+打开 web-zh `/dev/classroom/ccdv-f`（读 `127.0.0.1:4174`），或用 `scripts/walk-lesson.mjs` 自动上一遍；从头上到小结卡：提问答错再答对、练习至少一条“没做到”再完成、做完小测、看小结卡；练习按页面上写的从打开工具一直做到交出成品，不靠自己已经知道的步骤；1440×900 和手机各截图。每页截图并查越界：`node scripts/review-slides.cjs <端口> <输出前缀>`。
 
 ### 9 配音与发布（需授权）
 
