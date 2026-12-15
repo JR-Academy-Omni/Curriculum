@@ -13,19 +13,19 @@ const TEAM_FULL = `陈安，运营协调。${TEAM_TEXT}`;
 const TEAM_SENTENCES: { text: string; from: string }[] = [
   { text: "陈安，运营协调。", from: "回答 1" },
   { text: "在大学中国学生会办过两年活动，最大一场 200 人迎新会，负责签到和物料。", from: "回答 2" },
-  { text: "签到排队 20 分钟，第二年改成按姓氏分 4 个签到台，降到 5 分钟左右。", from: "回答 3" },
+  { text: "签到排队 20 分钟，第二年改成按姓氏分 4 个签到台，降到 5 分钟左右。", from: "回答 2" },
   { text: "会用 Excel 做预算。", from: "回答 4" },
-  { text: "在拾光活动负责排供应商、对时间表、跟进客户。", from: "回答 1、5" }
+  { text: "在拾光活动负责排供应商、对时间表、跟进客户。", from: "回答 1" }
 ];
-const SPOKEN_TEXT = "大家好，我是陈安，做运营协调。之前在学生会办过两年活动，最大一场 200 人。我印象最深的是签到：第一年排了 20 分钟队，第二年我们分了 4 个签到台，降到 5 分钟左右。以后供应商、时间表、客户那些细节的事，可以找我。";
+const SPOKEN_TEXT = "大家好，我是陈安，做运营协调。之前在学生会办过两年活动，最大一场 200 人。我印象最深的是签到：第一年排了 20 分钟队，第二年改成 4 个签到台，降到 5 分钟左右。以后供应商、时间表、客户那些细节的事，可以找我。";
 
-/** The five questions Claude asked in the finished example, and 陈安's answers from the backup profile. */
+/** The five questions Claude really asked (claude.ai, 2026-12-15) and 陈安's answers from the backup profile. */
 const INTERVIEW: { q: string; a: string }[] = [
-  { q: "你在拾光活动主要负责什么？", a: "运营协调：排供应商、对时间表、跟进客户" },
-  { q: "以前做过的活动里，规模最大的是哪一场？你具体做了什么？", a: "学生会活动部两年，最大一场是 200 人迎新会，负责签到和物料" },
-  { q: "那一场有没有出过问题？你是怎么解决的？", a: "签到排了 20 分钟的队，改成按姓氏分 4 个签到台，第二年缩到 5 分钟左右" },
-  { q: "你平时用什么工具干活？", a: "用 Excel 做预算表，会一点 Canva" },
-  { q: "同事遇到什么事，最适合来找你？", a: "供应商、时间表、客户的细节" }
+  { q: "你在拾光活动具体是做什么的？", a: "运营协调：排供应商、对时间表、跟进客户的细节" },
+  { q: "能讲一件你经手过、自己觉得做得还不错的具体事情吗？", a: "200 人迎新会，负责签到和物料。签到排了 20 分钟的队，后来改成按姓氏分 4 个签到台，第二年缩到 5 分钟左右" },
+  { q: "你是刚加入拾光活动吗？有没有已经参与过的项目？", a: "商科刚毕业。还没有做完的项目，这个我没有，别写" },
+  { q: "有没有哪些实际会用、能帮上同事的技能或工具？", a: "会用 Excel 做预算表，会一点 Canva" },
+  { q: "你希望整体是什么感觉？", a: "轻松一点，爱好不加" }
 ];
 
 const BRIEF = [
@@ -214,11 +214,11 @@ function DemoSlide() {
             <div className="bubble ask"><span className="who">Claude 问 · {i + 1}</span>{row.q}</div>
             <div className={`bubble ans ${i === 0 ? lift(stage, 1) : ""}`}>
               <span className="who">陈安答</span>
-              {i === 2 ? <Highlighted text={row.a} marks={["20 分钟", "5 分钟左右"]} on /> : row.a}
+              {i === 1 ? <Highlighted text={row.a} marks={["20 分钟", "5 分钟左右"]} on /> : row.a}
             </div>
           </div>
         ))}
-        <p className={`qa-ready ${show(stage, 3)}`}>五个问完，Claude 说准备好，可以开始写了</p>
+        <p className={`qa-ready ${show(stage, 3)}`}>五个问完，它就直接开写了</p>
       </div>
     </Frame>
   );
@@ -230,7 +230,7 @@ const CHECKS = [
   { id: "one", text: "它没有一口气把 5 个问题全抛出来，也没有直接开写" },
   { id: "concrete", text: "你的回答里至少有一件具体的事：做了什么、结果怎样" },
   { id: "length", text: "官网那段不超过 120 字，口头版读出来大约 30 秒" },
-  { id: "source", text: "“精通”“资深”“提升 75%”这类你没说过的话，都标出来了或删了" }
+  { id: "source", text: "你没说过的话（多给的功劳、夸奖、自己算的数字），都标出来或改掉了" }
 ] as const;
 
 function PracticeSlide() {
@@ -258,7 +258,7 @@ function PracticeSlide() {
           ) : (
             <>
               <div className="copy-box-wrap"><CopyBox label="① 先发这一段（要求已经放在里面）" text={ASK_1} compact /></div>
-              <CopyBox label="② 它问完 5 个，再发这一段" text={ASK_2} compact />
+              <CopyBox label="② 它问完 5 个还没写，就发这一段" text={ASK_2} compact />
               <CopyBox label="③ 写好以后，发这一段逐句找出处" text={ASK_3} compact />
             </>
           )}
@@ -271,9 +271,9 @@ function PracticeSlide() {
 /* ───────────── 7 · verify：句句有出处，吹的话拿掉 ───────────── */
 
 const CUTS = [
-  { tag: "替你吹的话", was: "精通活动策划", fix: "资料里没这个本事，", how: "删掉" },
-  { tag: "自己算的数字", was: "排队时间减少 75%", fix: "它自己算的，", how: "改回原话：从 20 分钟到 5 分钟左右" },
-  { tag: "夸大的工具", was: "熟练使用 Canva", fix: "资料只说会一点，", how: "不写" }
+  { tag: "多给的功劳", was: "陈安设了 4 个签到台", fix: "她没说是自己想的，", how: "改回“后来改成 4 个签到台”" },
+  { tag: "悄悄加的词", was: "平时用 Excel 做预算表", fix: "她只说会用，", how: "改成“会用”" },
+  { tag: "变了样的结果", was: "五分钟左右就签完了", fix: "她说的是排队时间，", how: "改回“排队缩到 5 分钟左右”" }
 ];
 
 function VerifySlide() {

@@ -2,6 +2,11 @@
 
 - Day 11：练习改成让 AI 发一个能直接打开的海报文件，不贴代码；删掉讲“贴进作品、别带代码框线”的录音，其余沿用原录音。Day 9 文件名跟网站资料一致（notice-card.png）。未经零基础试学。（`lessons/thirtydays-ai-d11-classroom`、`lessons/thirtydays-ai-d09-classroom`）
 
+## 2026-12-15 · 30 天用 Claude 做好你的工作：Day 1–2 配音完成，三节改成真实跑出来的结果
+
+- 用 Claude 网页版把三天的任务真做了一遍，课件、讲稿和小测按真实结果改写；Day 1 加“从打开到存好”、Day 2 加“第一次传照片”的真实界面带做。Day 1、Day 2 三人对话配音录完并检查通过（Seed Audio 1.5）；Day 3 还差 10 段，等火山引擎账户恢复后补录。未经零基础试学，未部署。（`lessons/thirtydays-claude-for-work-d01–d03-classroom`、`lessons.html`）
+- 课件制作说明写明：手机上课件固定 16:9，整页等比缩小，不为手机重新排版。（`talk-deck`）
+
 ## 2026-12-15 · 30 天入门 AI Day 3 改成用一句话改图
 
 - 按学员反馈去掉代码改图：换成真实聚餐插画，学员看着图写一句话、点「改图」，对照四条检查；原录音保留，只剪掉讲代码的句子。未经零基础试学。（`lessons/thirtydays-ai-d03-classroom`）

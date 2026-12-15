@@ -36,7 +36,7 @@ lessons/{slug}/
   src/App.tsx               ← 1600×900 画布缩放；所有页同时挂载（隐藏），翻页不丢学员草稿
   src/classroomBridge.ts    ← 与课堂外壳的消息通道（照抄参考成品）
   src/lessonContext.ts      ← useLesson / useStep（照抄参考成品）
-  src/appMode.css + src/phoneLayout.ts ← AI 匠人 App 里的手机版面（?shell=app，照抄参考成品）；某页手机上放不下，在 styles.css 末尾补 `.layout-phone …`
+  src/appMode.css + src/phoneLayout.ts ← 照抄参考成品即可，不用为手机写样式：手机上（网页和 App）都是同一张 16:9 页面整页等比缩小，不重新排版（Owner 2026-12-15）
   src/slides.tsx           ← 每页一个组件，data-slide = 页 id
   src/styles.css + src/styles/jr-craft-tokens.css + src/fonts/
   public/images/            ← Codex 生成的氛围图（见 §6）
@@ -170,7 +170,7 @@ npx vite --port 4174 --host 127.0.0.1 --strictPort
 ```
 
 验收要真的上一遍课，不只是打开：
-1. 桌面 1440×900、手机竖屏 390×844 各截图，截图放仓库根 `tmp/`，不放 `docs/`。
+1. 桌面 1440×900、手机竖屏 390×844（课件仍是 16:9，整页缩小）各截图，截图放仓库根 `tmp/`，不放 `docs/`。
 2. 每个环节都走到：课堂提问答错一次再答对；随堂练习每种错法至少触发一种，最后做对；试一次"看答案"；试"重听这段"和"我懂了下一段"；记一条笔记；做完 5 道小测（故意错一道）；走到小结卡，核对随堂表现、小测得分、答错的题和笔记数与实际一致。
 3. 检查：没有文字溢出或被裁；字幕不盖住课件；老师状态和实际一致；页面上没有"示例 / 演示 / 测试"之类字样。
 4. web-zh 只跑课堂相关的定向测试：`npx jest src/__tests__/components/Quest/ClassroomMode src/__tests__/classroom`。不跑全量 lint、type-check、build。

@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import narration from "../narration/script.json";
 import CoverScene from "./components/CoverScene";
@@ -6,7 +6,7 @@ import { BrowserWindow } from "./components/kit";
 import {
   FINISHED_NOTE, MADE_UP, MISSED, ONBOARDING_FACTS, PROMPT_FIVE, PROMPT_FOLLOW, PROMPT_ONE, PROMPT_TEMPLATE
 } from "./content";
-import { ChoiceQuestion, CopyBox, DAY_LABEL, Frame, TaskChecklist, inLang, lift, show, usePractice, useTypewriter } from "./kit";
+import { ChoiceQuestion, CopyBox, DAY_LABEL, Frame, TaskChecklist, asset, inLang, lift, show, usePractice, useTypewriter } from "./kit";
 import { useStep } from "./lessonContext";
 
 /* ───────────── today's material (src/content.ts is copied from the lesson text) ───────────── */
@@ -94,11 +94,11 @@ function IdeaSlide() {
           <ul>{MADE_UP.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
         <section className={`gap-col miss ${lift(step, 2, "flip")}`}>
-          <span className="gap-tag">它漏了什么<small>资料里有，它没写</small></span>
+          <span className="gap-tag">它漏了什么<small>资料里有，它没写；上班时间、地点、联系人全留了空格</small></span>
           <ul>{MISSED.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
       </div>
-      <p className={`gap-foot ${show(step, 3)}`}>编了没有的，漏了有的。<span className="marker">日期、地点、钱</span>，它最爱编。</p>
+      <p className={`gap-foot ${show(step, 3)}`}>编了没有的，漏了有的。越<span className="marker">像每家公司都有的规定</span>，越可能是它猜的。</p>
     </Frame>
   );
 }
@@ -189,7 +189,8 @@ function DemoSlide() {
             <span className="task-label">它指出的</span>
             <ul>
               <li>周五下午茶：资料里写着 10 月起已经取消</li>
-              <li>也可能提到：周会 11 月起从周一改到了周二</li>
+              <li>周会：11 月起从周一改到了周二</li>
+              <li>12 月 23 日是周三，本来能在家办公，但当天要去现场</li>
             </ul>
           </div>
         </div>
@@ -198,7 +199,91 @@ function DemoSlide() {
   );
 }
 
-/* ───────────── 6 · practice：在你自己的 Claude 里做，回来对照四条 ───────────── */
+/* ───────────── walk：真实界面，第一次带着做 ───────────── */
+
+type Ring = { no: string; x: number; y: number; w: number; h: number };
+type Shot = { src: string; title: string; text: string; alt: string; width: number; rings: Ring[] };
+
+/** Real Claude screenshots (claude.ai, taken 2026-12-15). Rings are percentages of the picture. */
+const SHOTS: Shot[] = [
+  {
+    "src": "images/claude-01-ask.jpg",
+    "title": "打开 claude.ai，写一句",
+    "text": "① 写在这个框里，② 点橙色按钮发送",
+    "alt": "Claude 的输入框，写着“帮我写一份新员工入职须知。”",
+    "width": 1400,
+    "rings": [
+      { "no": "①", "x": 3.1, "y": 11.9, "w": 30.7, "h": 27.1 },
+      { "no": "②", "x": 91.8, "y": 59.3, "w": 5.4, "h": 30.5 }
+    ]
+  },
+  {
+    "src": "images/claude-02-reply.jpg",
+    "title": "看它写了什么",
+    "text": "① 方括号是它不知道、等你填的",
+    "alt": "Claude 写的新员工入职须知开头，公司名称留着方括号",
+    "width": 1400,
+    "rings": [
+      { "no": "①", "x": 12.6, "y": 44.6, "w": 13.5, "h": 18.9 }
+    ]
+  },
+  {
+    "src": "images/claude-03-paste.jpg",
+    "title": "把资料贴在后面",
+    "text": "① 五要素后面整段贴上，② 一起发",
+    "alt": "输入框里贴着小周入职资料的最后几条",
+    "width": 1400,
+    "rings": [
+      { "no": "①", "x": 1.5, "y": 0.9, "w": 70.6, "h": 67.3 },
+      { "no": "②", "x": 94.1, "y": 79.5, "w": 4.8, "h": 16.4 }
+    ]
+  },
+  {
+    "src": "images/claude-04-copy.jpg",
+    "title": "复制，存进作业",
+    "text": "① 点复制，贴进 day-01-work.md 保存",
+    "alt": "Claude 回答末尾的复制、朗读、重试三个小图标",
+    "width": 1200,
+    "rings": [
+      { "no": "①", "x": 1.8, "y": 42.1, "w": 4.9, "h": 19.8 }
+    ]
+  }
+];
+
+function WalkSlide() {
+  const step = useStep("walk");
+  const [picked, setPicked] = useState<number | null>(null);
+  const spoken = Number.isFinite(step) ? Math.min(step, SHOTS.length - 1) : 0;
+  useEffect(() => setPicked(null), [step]);
+  const now = picked ?? spoken;
+  const shot = SHOTS[now];
+  return (
+    <Frame slideId="walk" eyebrow="老师操作 · 真实界面" title="第一次用 Claude：从打开到存好" compact>
+      <div className="walk">
+        <figure className="walk-shot">
+          <div className="walk-pic" style={{ maxWidth: shot.width }}>
+            <img src={asset(shot.src)} alt={shot.alt} />
+            {shot.rings.map((r) => (
+              <span key={r.no} className={`walk-ring${r.w < 6 && r.x < 10 ? " tight" : ""}`} style={{ left: `${r.x}%`, top: `${r.y}%`, width: `${r.w}%`, height: `${r.h}%` }}><b>{r.no}</b></span>
+            ))}
+          </div>
+        </figure>
+        <ol className="walk-steps">
+          {SHOTS.map((item, i) => (
+            <li key={item.src}>
+              <button type="button" className={`walk-step ${i === now ? "on" : ""}`} aria-current={i === now ? "step" : undefined} onClick={() => setPicked(i)}>
+                <span className="walk-no">{i + 1}</span>
+                <span><b>{item.title}</b>{item.text}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Frame>
+  );
+}
+
+/* ───────────── 7 · practice：在你自己的 Claude 里做，回来对照四条 ───────────── */
 
 const CHECKS = [
   { id: "made-up", text: "一句话版里，找出至少两样公司没说过的东西" },
@@ -276,7 +361,7 @@ function VerifySlide() {
         </article>
       </div>
       <p className={`where-ext ${show(step, 3)}`}>
-        <b>核对时先看</b>日期、地点、钱：它最爱在这三类上编
+        <b>核对时先看</b>日期和钱，错了最麻烦；再看像每家公司都有的规定，多半是它猜的
       </p>
     </Frame>
   );
@@ -313,6 +398,7 @@ export const slides = [
   <StepsSlide key="steps" />,
   <CheckSlide key="check" />,
   <DemoSlide key="demo" />,
+  <WalkSlide key="walk" />,
   <PracticeSlide key="practice" />,
   <VerifySlide key="verify" />,
   <WrapSlide key="wrap" />

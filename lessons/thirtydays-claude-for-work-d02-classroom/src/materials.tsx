@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { asset } from "./kit";
+
 // Today's material, all taken from the Day 2 lesson text: the whiteboard the learner copies onto
 // paper, a Claude chat window, and the finished meeting notes (day-02-done.md) as a page.
 
@@ -24,12 +26,11 @@ export function Whiteboard({ marks = [], size = "normal" }: { marks?: Whiteboard
   );
 }
 
-/** The whiteboard as a phone photo: a little crooked, with glare. */
-export function WhiteboardPhoto({ marks }: { marks?: WhiteboardMark[] }) {
+/** The whiteboard as a phone photo: the same picture the Day page offers for download. */
+export function WhiteboardPhoto() {
   return (
     <div className="photo">
-      <Whiteboard marks={marks} />
-      <span className="photo-glare" aria-hidden />
+      <img src={asset("images/whiteboard.jpg")} alt="筹备会白板照片：签到、音响、桌数、餐、摄影、预算、入口" />
     </div>
   );
 }
@@ -68,18 +69,18 @@ const DECIDED = [
   "入口走侧门（B 厅那边）"
 ];
 const TODO = [
-  ["确认声海音响下午 4 点进场", "阿凯", "12 月 23 日之前"],
-  ["准备扫码签到", "白板没写负责人", "12 月 23 日之前"]
+  ["确认声海音响下午 4 点进场", "阿凯", "白板没写"],
+  ["准备扫码签到", "白板没写", "白板没写"]
 ];
-const TO_CONFIRM = ["素食是不是 12 份：白板上打了两个问号", "扫码签到由谁负责：白板没写"];
+const TO_CONFIRM = ["素食：是 12 份没定，还是要不要素食都没定，白板上打了两个问号", "扫码签到由谁负责：白板没写"];
 const PROBLEMS = [
-  "第一次读的时候把桌数读成了 15，没注意 15 被划掉了，追问后改成 16",
-  "素食 12 份它一开始写进了“已定”，我把它挪到了待确认",
-  "它自己说箭头指向“阿凯确认”，意思是阿凯负责确认音响时间，这条我核对过，对的"
+  "它把“音响下午 4 点进场”放进了已定，可箭头后面写着阿凯确认，我把它挪回了待办",
+  "素食后面的两个问号，它说有两种可能，我放在待确认，等林姐定",
+  "划掉的 15，它说有点像“+5”，我对着白板看了，就是 15"
 ];
 
 /**
- * The notes page. `draft` is Claude's first try (12 vegetarian meals wrongly under 已定), used by
+ * The notes page. `draft` is Claude's first try (the 4 pm sound arrival wrongly under 已定, as Claude really did), used by
  * the class question; the full page is the finished result the learner ends up with.
  */
 export function NotesPaper({ draft = false, compact = false }: { draft?: boolean; compact?: boolean }) {
@@ -89,24 +90,20 @@ export function NotesPaper({ draft = false, compact = false }: { draft?: boolean
       <h3 className="mint">已定</h3>
       <ul>
         {DECIDED.map((item) => <li key={item}>{item}</li>)}
-        {draft && <li className="slip">素食 12 份 <b>？？</b></li>}
+        {draft && <li className="slip">音响：由声海负责，下午 4 点进场</li>}
       </ul>
-      {!draft && (
-        <>
-          <h3 className="sky">待办</h3>
-          <table>
+      <h3 className="sky">待办</h3>
+      <table>
             <thead><tr><th>事</th><th>谁</th><th>什么时候</th></tr></thead>
             <tbody>{TODO.map(([what, who, when]) => <tr key={what}><td>{what}</td><td>{who}</td><td>{when}</td></tr>)}</tbody>
           </table>
-        </>
-      )}
       <h3 className="sunshine">待确认</h3>
       <ul>
-        {(draft ? TO_CONFIRM.slice(1) : TO_CONFIRM).map((item) => <li key={item}>{item}</li>)}
+        {TO_CONFIRM.map((item) => <li key={item}>{item}</li>)}
       </ul>
       {!draft && (
         <>
-          <h3 className="coral">Claude 读错或拿不准的地方</h3>
+          <h3 className="coral">Claude 放错或拿不准的地方</h3>
           <ul>{PROBLEMS.map((item) => <li key={item}>{item}</li>)}</ul>
         </>
       )}
