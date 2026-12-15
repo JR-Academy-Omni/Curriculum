@@ -1,6 +1,6 @@
 # Claude 认证产品线 · 共享真相源
 
-> **本文件是五门 Claude 官方认证的共享 SoT**（其中四门有直通课程包，CCDV-P 目前只有考证匠的章节和题库）。五门证共用同一条报名链路、同一套考试政策、同一组合规红线——这些**只在这里写一次**。各产品的 `DESIGN.md`（话术）与 `SYLLABUS_OFFICIAL.md`（该门考试的事实）从这里继承，**不要复制粘贴本文件的内容**。
+> **本文件是五门 Claude 官方认证的共享 SoT**（五门都有直通课程包；CCDV-P 的包 `ccdv-p-cert-pack/` 于 2026-12-15 建好，包价和账户管理费未定，定价前不开售）。五门证共用同一条报名链路、同一套考试政策、同一组合规红线——这些**只在这里写一次**。各产品的 `DESIGN.md`（话术）与 `SYLLABUS_OFFICIAL.md`（该门考试的事实）从这里继承，**不要复制粘贴本文件的内容**。
 >
 > 冲突时以本文件为准。
 >
@@ -114,7 +114,7 @@
 | `ccao-f-cert-pack/` | CCAO-F | 把 Claude 当生产力工具、会搭 Claude Projects 的业务人：运营、市场、项目管理、教育、传播、通用知识工作者。**技术水平有限到中等，不需要开发或 API 经验。** |
 | `ccdv-f-cert-pack/` | CCDV-F | 动手写代码、交付 Claude 应用的工程师。1–5 年软件工程经验 + 至少 6 个月 Claude 实战，Python 和/或 TypeScript，熟 REST API 与 CLI。 |
 | `cca-f-cert-pack/` | CCAR-F | 用 Claude 搭生产级应用的解决方案架构师，6 个月以上 Claude / Agent SDK / Claude Code / MCP 实战。⚠️ 目录名沿用旧的 `cca-f`，是历史遗留（当时误以为考试代码是 CCA-F）。**线上 URL 已冻结，不改目录名**；正文用 CCAR-F。 |
-| （暂无直通包，考证匠有章节和题库） | CCDV-P | 在生产里负责 Claude 系统的资深工程师：senior / staff 工程师、平台与 SRE、解决方案工程师。要对可用性、质量、成本和安全负责，会处理事故，也会指挥一批编码 agent 干活。 |
+| `ccdv-p-cert-pack/` | CCDV-P | 在生产里负责 Claude 系统的资深工程师：senior / staff 工程师、平台与 SRE、解决方案工程师。要对可用性、质量、成本和安全负责，会处理事故，也会指挥一批编码 agent 干活。 |
 | `ccar-p-cert-pack/` | CCAR-P | 中高级技术专家：解决方案架构师、AI/ML 工程师、技术负责人、资深软件工程师。3+ 年系统架构经验，做端到端交付、对接干系人、负责安全合规与治理。 |
 
 **阶梯不是强制的**（五门都没有强制前置），但按受众自然排序是 CCAO-F → CCDV-F / CCAR-F → CCDV-P / CCAR-P。

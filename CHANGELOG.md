@@ -1,3 +1,7 @@
+## 2026-12-15 · CCDV-P 考试直通包
+
+- 新增 `ccdv-p-cert-pack`：18 节（2 节考试说明、2 节注册与预约任务、1 节路线图、10 节逐域精析、1 节发布评审实战、2 场模考），八个域按官方权重 17/20/12/10/12/8/11/10 分配课时，25 个考点逐个落到课时（对照表在 `SYLLABUS_OFFICIAL.md`）。每节有正文、动手任务、英文自测题和官方文档链接，配套考证匠 CCDV-P 十章。包价和账户管理费未定，期次保持 PLANNING，不开售。课程目录和 `CLAUDE_CERT_FAMILY.md` 同步写明五门都有直通包。未同步生产，未部署。（`ccdv-p-cert-pack`、`CLAUDE_CERT_FAMILY.md`、`.github/workflows/deploy.yml`）
+
 ## 2026-12-15 · 30 天入门 AI Day 11 不再复制海报代码
 
 - Day 11：练习改成让 AI 发一个能直接打开的海报文件，不贴代码；删掉讲“贴进作品、别带代码框线”的录音，其余沿用原录音。Day 9 文件名跟网站资料一致（notice-card.png）。未经零基础试学。（`lessons/thirtydays-ai-d11-classroom`、`lessons/thirtydays-ai-d09-classroom`）
