@@ -132,19 +132,19 @@
 </ul>
 
 <h3>第 4 题</h3>
-<p>A team translates 5,000 course descriptions overnight, where a next-morning result is fine. The same translation prompt also serves a user-facing live chat feature. A manager proposes moving both to the Message Batches API to save 50%. What is the right call?</p>
+<p>A team wants to cut API costs by moving one workload to the Message Batches API, which is 50% cheaper. Which of these workloads is the best fit?</p>
 <ul>
-<li>A. Move both to the Batch API for the lowest cost.</li>
-<li>B. Keep both on the synchronous API to be safe.</li>
-<li>C. Move both to the Batch API and give each chat request a <code>custom_id</code> so its result can be fetched in order as soon as it is ready.</li>
-<li>D. Move only the overnight translation job to the Batch API and keep the live chat on the synchronous API.</li>
+<li>A. Translating messages in a live chat while the user waits for each reply.</li>
+<li>B. An agent that, for each document, looks up terms in a glossary service through several rounds of tool calls before it writes the translation.</li>
+<li>C. A moderation check that has to return before a forum post becomes visible.</li>
+<li>D. Translating 5,000 course descriptions overnight for review the next morning.</li>
 </ul>
 <p><strong>Answer: D.</strong></p>
 <ul>
-<li><strong>A.</strong> Batch processing can take up to 24 hours with no latency guarantee, which a waiting user cannot accept.</li>
-<li><strong>B.</strong> This gives up the saving on a workload that tolerates delay.</li>
-<li><strong>C.</strong> <code>custom_id</code> matches each result to its request. It does not make batch processing fast or ordered.</li>
-<li><strong>D.</strong> Correct. The Batch API suits non-blocking, latency-tolerant work, and blocking, user-facing calls stay synchronous.</li>
+<li><strong>A.</strong> Batch results can take up to 24 hours and carry no latency guarantee, so a waiting user cannot be served this way.</li>
+<li><strong>B.</strong> A batch request cannot run a multi-turn tool loop. There is no opportunity to execute a tool and send its result back inside one request.</li>
+<li><strong>C.</strong> This is a blocking step. The post would wait for as long as the batch takes.</li>
+<li><strong>D.</strong> Correct. The job tolerates delay and nothing blocks on it. Each request carries a <code>custom_id</code>, so failed items can be identified and resubmitted.</li>
 </ul>
 
 <h3>第 5 题</h3>

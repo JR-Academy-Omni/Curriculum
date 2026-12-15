@@ -3,11 +3,12 @@
 <p>注意官方域名带 <strong>&amp; Reliability</strong>：除了上下文管理，这个域还考<strong>可靠性</strong>——升级决策、错误传播、人工复审与置信度校准。本课 ①–③ 讲上下文，④ 讲可靠性，两半都要会。</p>
 <p>这一课把这个域拆成四块：</p>
 <ul>
-<li><strong>上下文预算与管理</strong>——context window 装什么、工具定义占多少、滑动窗口会丢什么、API 无状态意味着什么、context editing 怎么自动清工具结果</li>
+<li><strong>上下文预算与管理</strong>——context window 装什么、工具定义占多少、滑动窗口会丢什么、API 无状态意味着什么、工具结果怎么先裁剪再进上下文</li>
 <li><strong>检索 vs 塞满上下文</strong>——just-in-time 按需检索和一次性预加载的取舍，以及 context rot 这个根因</li>
-<li><strong>长会话的记忆与状态设计</strong>——memory tool、compaction、跨会话恢复</li>
+<li><strong>长会话的记忆与状态设计</strong>——事实块、scratchpad 文件、状态清单和 <code>/compact</code>，外加几个了解即可的接口功能</li>
 <li><strong>可靠性</strong>——什么时候升级给人、错误怎么往上报、人工复审怎么抽样</li>
 </ul>
+<p>先把范围说清楚。v1.2 考纲在这个域点名的是：事实块（case facts）、裁剪工具输出、滑动窗口、工具定义的占用、位置效应、scratchpad 文件、状态清单和 <code>/compact</code>，再加上可靠性那一半。<strong>context editing、memory tool、服务端 compaction 这三个接口功能考纲没有点名；prompt caching 写明只需要知道有它。</strong>这四样本课留作了解，对应小节的标题上都标了，参数不用背。</p>
 <p>关于考试形式：这域偏场景判断题多。官方 Exam Guide 明确 <strong>60 题 / 120 分钟</strong>，场景题从 <strong>6 个里抽 4 个</strong>作答，及格线 <strong>720</strong>（100–1000 量表分，不是答对百分比）。下面每个技术断言都能追溯到官方文档，文末列了抓取过的 URL。</p>
 
 <h2>① 上下文预算与管理：先搞清楚 context window 到底装了什么</h2>
@@ -15,7 +16,7 @@
 <p>官方定义很直白：context window 是模型生成回复时能引用的全部文本，<strong>包括它正在生成的回复本身</strong>。它是"working memory"，跟模型训练时见过的海量语料是两回事。一个请求里所有东西都算进这个窗口：system prompt、<code>messages</code> 里每一条消息（含 tool results、图片、文档）、你的 tool definitions，以及 Claude 这一轮生成的输出（连它的 extended thinking 也算）。每次响应的 <code>usage</code> 字段会报告这次请求消耗了多少。</p>
 <p>窗口大小按模型分档：Claude Sonnet 4.5 及更早是 <strong>200K token</strong>；Opus 4.8 / 4.7 / 4.6、Sonnet 5 / Sonnet 4.6 是 <strong>1M token</strong>。1M 模型不用加 beta header，默认就是 1M。单个请求最多带 600 张图或 PDF 页（200K 模型是 100 张）。</p>
 <h3>API 无状态：每次都要背着全部历史走</h3>
-<p>关键认知：Messages API 是无状态的，服务端不替你存 session。你看到的多轮对话，本质是<strong>每一轮请求的 input 都把之前所有对话历史原样带上</strong>再发一遍。这条直接决定了两件事：(1) 会话越长，每次请求越贵、越慢，因为历史在滚雪球；(2) 你不能随手截掉中间某几轮"省点 token"——那会破坏对话连贯，模型会突然失忆。要减负得用专门机制（下面讲的 context editing / compaction），不是手动剪历史。</p>
+<p>关键认知：Messages API 是无状态的，服务端不替你存 session。你看到的多轮对话，本质是<strong>每一轮请求的 input 都把之前所有对话历史原样带上</strong>再发一遍。这条直接决定了两件事：(1) 会话越长，每次请求越贵、越慢，因为历史在滚雪球；(2) 你不能随手截掉中间某几轮"省点 token"——那会破坏对话连贯，模型会突然失忆。要减负，先裁剪工具结果、把关键事实抽成固定块，再考虑滑动窗口或摘要，不是随手剪掉中间几轮。</p>
 <h3>为什么 1M 窗口不是万能药：context rot</h3>
 <p>官方点名了一个现象叫 <strong>context rot</strong>：随着窗口里 token 变多，模型准确召回信息的能力会下降。这不是 bug，是 transformer 架构的固有代价——注意力要在越来越多的 token 对之间摊薄。所以官方原话是"curating what's in context just as important as how much space is available"——<strong>往 context 里放什么，和你有多大空间同等重要</strong>。考试里但凡出现"直接换更大窗口解决问题"的选项，基本是错的。</p>
 <p>撞上限时的行为也要记：如果光 input 就超了窗口，API 直接返回 <code>400 invalid_request_error</code>（"prompt is too long"）。在 Claude 4.5 及更新的模型上，如果 input + <code>max_tokens</code> 超窗口，请求会被接受，但生成到上限时会以 <code>stop_reason: "model_context_window_exceeded"</code> 停下——所以"撞上限它会优雅降级"是错的，它是停，不是自动压缩。</p>
@@ -38,7 +39,8 @@
 <li>响应 <code>usage</code> 里看效果：<code>cache_creation_input_tokens</code>（写进缓存的量）、<code>cache_read_input_tokens</code>（命中读的量）、<code>input_tokens</code>（最后一个 breakpoint 之后、没缓存的量）。</li>
 <li>注意：<strong>缓存的前缀仍然占用 context window</strong>。caching 改的是你为这些 token 付多少钱，不改它们算不算进窗口。</li>
 </ul>
-<h3>自动清理工具结果：context editing</h3>
+<h3>自动清理工具结果：context editing（了解即可，考纲没有点名）</h3>
+<p>考试里这件事的答法是上一节那句：工具结果进上下文之前先裁到用得上的字段。下面是 API 里一个现成的自动清理功能，知道它存在就够。</p>
 <p>agent 会话里，工具每调一次就往历史里塞一坨结果，很快撑爆预算。官方给的自动方案是 context editing 的 <code>clear_tool_uses_20250919</code> 策略：当 input token 超过 <code>trigger</code> 阈值（默认 <code>{"type":"input_tokens","value":100000}</code>），最旧的工具结果按时间顺序被清掉、替换成一段占位文本（让模型知道"这里被清过"），并保留最近 <code>keep</code> 个工具调用（默认 3 个）。还能用 <code>exclude_tools</code> 保护某些工具的结果永不被清、用 <code>clear_at_least</code> 保证每次至少清够多少（避免频繁失效缓存）。这套要带 beta header <code>context-management-2025-06-27</code>。<strong>它和手动剪历史的区别就是——自动、按阈值触发、还给模型留了占位符提示，不会让模型莫名其妙失忆。</strong></p>
 
 <h2>② 检索 vs 塞满上下文：两种拿数据的姿势，考的是取舍</h2>
@@ -52,12 +54,21 @@
 
 <h2>③ SCENARIO：给双语客服 agent 设计长会话的记忆与状态</h2>
 <p>真实场景：匠人给一家澳洲本地企业做了个中英双语客服 agent，处理退课咨询。一通对话经常几十轮，还可能跨天——用户今天问一半，明天回来接着问。问题来了：会话拖长后模型开始忘前面说过的关键事实（学员报的是哪门 bootcamp、退款政策哪条适用），跨天回来更是从零开始。怎么设计？</p>
-<h3>第一层：会话内变长 → server-side compaction</h3>
+<h3>考纲点名的做法</h3>
+<p>考试里，长会话和跨会话的题有四个标准答法：</p>
+<ul>
+<li><strong>事实块</strong>：学员 ID、报的课、金额、日期、已经答应的事，抽出来放进每次请求，不放在会被摘要的历史里。</li>
+<li><strong>scratchpad 文件</strong>：agent 把关键发现随手记到文件里，后面的问题先翻文件再回答，上下文被重置也不丢。</li>
+<li><strong>状态清单（manifest）</strong>：多 agent 流程里，每个 agent 把自己的状态导出到约定位置，coordinator 恢复时先读清单，再把内容放进各 agent 的 prompt。</li>
+<li><strong><code>/compact</code></strong>：Claude Code 长时间探索、上下文被大量查找输出占满时用它压缩；进入下一阶段前先把上一阶段的结论总结好，放进新 subagent 的初始上下文。</li>
+</ul>
+<p>下面两层是 API 里对应的现成功能，考纲没有点名，了解它们各自管什么就够。</p>
+<h3>第一层：会话内变长 → server-side compaction（了解即可）</h3>
 <p>单通对话逼近窗口上限时，用 compaction 让它能继续下去。官方的 <code>compact_20260112</code> 策略：当 input token 到 <code>trigger</code>（默认 <code>{"type":"input_tokens","value":150000}</code>，value 至少 50000）时，服务端自动把早期对话总结进一个 <code>&lt;summary&gt;</code> 块，生成一个 <code>compaction</code> content block；之后的请求里，API 自动丢掉 compaction 块之前的所有内容，从摘要继续。要带 beta header <code>compact-2026-01-12</code>。它的价值是——<strong>让对话越过窗口上限还能连贯往下走，而不是撞墙报错或被粗暴截断。</strong></p>
-<h3>第二层：跨会话 / 跨天 → memory tool</h3>
+<h3>第二层：跨会话 / 跨天 → memory tool（了解即可）</h3>
 <p>compaction 只在单次会话内起作用；跨天回来那通全新会话，靠它没用。这时候要 memory tool（<code>memory_20250818</code>，已 GA，不用 beta header）。它让 Claude 在一个你自己掌控的客户端目录（<code>/memories</code>）里读写文件，跨会话持久化。支持的命令：<code>view</code> / <code>create</code> / <code>str_replace</code> / <code>insert</code> / <code>delete</code> / <code>rename</code>。开了这工具，API 会自动往 system prompt 注入一段协议，核心是两句：<strong>"ALWAYS VIEW YOUR MEMORY DIRECTORY BEFORE DOING ANYTHING ELSE"</strong> 和 <strong>"ASSUME INTERRUPTION：你的 context 随时可能被重置，没写进 memory 的进度都可能丢"</strong>。</p>
 <p>官方的多会话模式落到我们这个客服场景就是：第一通对话把关键事实（学员 ID、报的课、争议点、退款政策适用条款）写进 memory 文件；用户明天回来，新会话先 <code>view /memories</code> 恢复状态，接着上次的进度谈，而不是重新问一遍"您报的是哪门课"。注意安全红线——所有路径操作必须锁死在 <code>/memories</code> 目录内，防目录穿越（<code>/memories/../../secrets.env</code> 这种要拒绝）。</p>
-<h3>四个机制别搞混</h3>
+<h3>四个机制别搞混（了解即可）</h3>
 <ul>
 <li><strong>prompt caching</strong>：只省钱，不是持久状态。缓存 5 分钟或 1 小时就过期，指望它跨天记住客户信息是错的。</li>
 <li><strong>context editing（clear_tool_uses）</strong>：在客户端清掉旧的工具结果，给当前会话腾地方。</li>
@@ -77,35 +88,35 @@
 
 <h2>自测 5 题</h2>
 <h3>第 1 题</h3>
-<p>A support agent calls an order lookup tool on every turn, and each result returns many fields. After a few dozen turns the model starts losing earlier conclusions. Which way of reducing the load is the least effort and the least error-prone?</p>
+<p>A support agent keeps only the most recent 12 turns of each conversation to cap token use. Around turn 30 it asks the customer for the order number again and misquotes the refund amount that was agreed in turn 4. Which change fixes this with the least added context?</p>
 <ul>
-<li>A. Move to a model with a 1M-token context window so everything fits.</li>
-<li>B. Configure context editing with <code>clear_tool_uses_20250919</code>, setting a <code>trigger</code> threshold and a <code>keep</code> count, so older tool results are replaced with placeholders automatically.</li>
-<li>C. Before each request, delete the earliest few messages from the history by hand.</li>
-<li>D. Tell the model in the system prompt to ignore old tool results and use only the most recent ones.</li>
+<li>A. Widen the window from 12 turns to 40.</li>
+<li>B. Extract the order number, amounts, dates and commitments into a case facts block that is included in every request, and keep sliding the rest of the history.</li>
+<li>C. Replace the window with progressive summarisation, folding each dropped turn into a running summary.</li>
+<li>D. Keep the first two turns and the last ten, because the important information sits at the start and the end of a conversation.</li>
 </ul>
 <p><strong>Answer: B.</strong></p>
 <ul>
-<li><strong>A.</strong> A larger window postpones the problem. Stale tool output still accumulates and competes for attention, and each request costs more.</li>
-<li><strong>B.</strong> Correct. This strategy clears the oldest tool results once input tokens pass the threshold, keeps the most recent ones, and leaves placeholder text so the model knows something was removed.</li>
-<li><strong>C.</strong> Hand-deleting messages risks removing a tool call without its result, or a fact that is still needed, and it has to be maintained in your own code.</li>
-<li><strong>D.</strong> The old results stay in the window and are still billed. An instruction to ignore them is not reliably followed.</li>
+<li><strong>A.</strong> A wider window delays the loss and makes every request more expensive. The order number still scrolls out, only later.</li>
+<li><strong>B.</strong> Correct. A sliding window drops turns by age, without regard to importance. Transactional facts kept in a separate block are present in every request, so the rest of the history can go on sliding.</li>
+<li><strong>C.</strong> Summaries are where exact values get blurred: "a refund of A$418.50 by 3 March" turns into "a partial refund soon". The facts would still need to live outside the summarised history.</li>
+<li><strong>D.</strong> Important facts are not confined to the opening turns. This amount was agreed in turn 4, and the next commitment may come in turn 20.</li>
 </ul>
 
 <h3>第 2 题</h3>
-<p>(Useful in production; the exam does not test caching details.) A job-search tool has a long, fixed block of role knowledge and résumé scoring rules in its system prompt, and each request adds the user's résumé. To save cost with prompt caching, how should the content and the <code>cache_control</code> breakpoint be arranged?</p>
+<p>A returns-handling agent is connected to six MCP servers that expose 58 tools between them. A large share of the context is used before the customer has typed anything, and the agent has started choosing wrong tools more often. Handling returns needs seven of the tools. What should you change?</p>
 <ul>
-<li>A. Put the fixed knowledge and scoring rules first, set the breakpoint at the end of that static block, and place the résumé after it.</li>
-<li>B. Put the résumé first with a breakpoint on it, because it is the most important content.</li>
-<li>C. Add a breakpoint to every message for the highest hit rate.</li>
-<li>D. Use <code>ttl: &quot;1h&quot;</code> on everything, because a longer cache lifetime always costs less.</li>
+<li>A. Cut every tool description down to a short phrase so the definitions take fewer tokens.</li>
+<li>B. Move the tool guidance into the system prompt and leave the description fields of the definitions empty.</li>
+<li>C. Apply a sliding window to the conversation history so more room is left for the tool definitions.</li>
+<li>D. Give this agent only the tools its role needs, and leave the others to agents whose roles use them.</li>
 </ul>
-<p><strong>Answer: A.</strong></p>
+<p><strong>Answer: D.</strong></p>
 <ul>
-<li><strong>A.</strong> Correct. The cache matches a prefix in the order <code>tools</code>, <code>system</code>, <code>messages</code>. Stable content has to come first with the breakpoint at its end, and content that changes per request goes after.</li>
-<li><strong>B.</strong> A résumé that differs on every request changes the prefix every time, so nothing after it can match.</li>
-<li><strong>C.</strong> A request allows at most four breakpoints, and breakpoints on changing content cache nothing useful.</li>
-<li><strong>D.</strong> A one-hour cache write costs 2x the base input price against 1.25x for five minutes. It pays off only if the content is reused across that longer gap.</li>
+<li><strong>A.</strong> Descriptions are what the model selects on. Shortening them saves some tokens and makes the selection errors worse.</li>
+<li><strong>B.</strong> The same text is sent on every request either way, so nothing is saved, and the guidance is now detached from the tools it describes.</li>
+<li><strong>C.</strong> Tool definitions are sent in full with every request, including the first. Trimming history does not shrink them and does nothing for tool selection.</li>
+<li><strong>D.</strong> Correct. Tool definitions consume context on every request, and a large tool set makes selection less reliable. Scoping tools to the agent's role addresses both.</li>
 </ul>
 
 <h3>第 3 题</h3>
@@ -125,35 +136,35 @@
 </ul>
 
 <h3>第 4 题</h3>
-<p>An agent helps a learner build a résumé website step by step over several days, and its context may be reset at any point. How do you make the next session continue where the last one stopped?</p>
+<p>A learner writes to a support agent: "My course access was cut off again even though I paid. This is the second time. Just fix it." The agent's tools show a valid payment and can restore access in one call. The earlier incident was a billing sync delay that has since been corrected. The learner is clearly angry and has not asked for a person. What should the agent do?</p>
 <ul>
-<li>A. Rely on prompt caching to keep the previous conversation available for the next session.</li>
-<li>B. Resend the complete history of every earlier session at the start of each new one.</li>
-<li>C. Pass the previous response's <code>id</code> in the next session so the Messages API reloads that conversation.</li>
-<li>D. Use the memory tool: write a progress log and feature checklist under <code>/memories</code>, and have each new session read them before continuing.</li>
+<li>A. Acknowledge the frustration, restore access now, and hand over to a person only if the learner then asks for one.</li>
+<li>B. Escalate immediately, because strongly negative sentiment signals a case the agent should not handle.</li>
+<li>C. Rate its own confidence in resolving the case and escalate if the score is below 0.8.</li>
+<li>D. Escalate, because a customer who has had the same problem twice should always be passed to a person.</li>
 </ul>
-<p><strong>Answer: D.</strong></p>
+<p><strong>Answer: A.</strong></p>
 <ul>
-<li><strong>A.</strong> A cache entry lasts five minutes or an hour and exists to reduce cost. It is not durable state.</li>
-<li><strong>B.</strong> The history grows with every session until it no longer fits, and it gets slower and more expensive long before that.</li>
-<li><strong>C.</strong> The Messages API is stateless. Each request carries its own conversation, and a response id does not restore one.</li>
-<li><strong>D.</strong> Correct. This is the memory tool's multi-session pattern: record progress in files, read them at the start of the next session, update them before stopping. The Exam Guide describes the same idea as scratchpad files that persist key findings across context boundaries.</li>
+<li><strong>A.</strong> Correct. The issue is within the agent's capability and policy covers it, so the agent resolves it while acknowledging the frustration. An explicit request for a person would change that at once.</li>
+<li><strong>B.</strong> Sentiment is an unreliable proxy for complexity. This case is simple, and escalating it makes an angry learner wait longer.</li>
+<li><strong>C.</strong> Self-reported confidence is not a reliable measure of how hard a case is. The escalation triggers are an explicit request for a person, a policy gap or exception, and being unable to make progress.</li>
+<li><strong>D.</strong> Repetition alone is not a trigger. The agent can make progress here; a repeat would matter if the fix failed again or the learner asked for a person.</li>
 </ul>
 
 <h3>第 5 题</h3>
-<p>A support conversation has become very long and its input tokens are near the model's window limit, but the user keeps asking questions. Which mechanism lets the conversation continue while keeping as much of the earlier key information as possible?</p>
+<p>An invoice extraction pipeline scores 97% accuracy overall on a labelled set. The team wants to stop human review of every extraction for which the model reports confidence of 0.9 or higher. What should happen before review is reduced?</p>
 <ul>
-<li>A. Drop the earliest messages to make room.</li>
-<li>B. Enable server-side compaction (<code>compact_20260112</code>), so that at the threshold the server summarises the earlier conversation and continues from the summary.</li>
-<li>C. Rely on context awareness: the model sees its remaining token budget and compresses the history itself.</li>
-<li>D. Raise <code>max_tokens</code> so the model has more room to keep answering.</li>
+<li>A. Nothing more. 97% is above the 95% target, so review of high-confidence items can stop.</li>
+<li>B. Raise the cut-off to 0.95 for a safety margin, then stop reviewing items above it.</li>
+<li>C. Run a second pass in which the model re-checks its high-confidence extractions, and auto-approve the ones it confirms.</li>
+<li>D. Break accuracy down by document type and by field, check the confidence scores against labelled samples, and keep sampling high-confidence items after review is reduced.</li>
 </ul>
-<p><strong>Answer: B.</strong></p>
+<p><strong>Answer: D.</strong></p>
 <ul>
-<li><strong>A.</strong> Truncation discards early facts, such as which course the learner bought and how the dispute began.</li>
-<li><strong>B.</strong> Correct. At the <code>trigger</code> threshold (150,000 input tokens by default) the server writes a summary, and later requests continue from it. Summaries can blur exact numbers and dates, so keep those in a separate facts block as well.</li>
-<li><strong>C.</strong> Context awareness tells the model how much budget remains. It does not rewrite or shorten the history.</li>
-<li><strong>D.</strong> <code>max_tokens</code> caps the length of the output. It adds nothing to the context window.</li>
+<li><strong>A.</strong> An aggregate figure can hide a document type or a field that is wrong much more often, such as tax amounts on handwritten invoices.</li>
+<li><strong>B.</strong> A stricter number is still an unvalidated number. Until scores are compared with labelled outcomes, nobody knows what 0.95 means for accuracy.</li>
+<li><strong>C.</strong> The second pass shares the blind spots of the first, so its agreement is weak evidence, and it cannot reveal error patterns that are new.</li>
+<li><strong>D.</strong> Correct. Accuracy by segment shows where automation is safe, calibration against labelled data gives the threshold a meaning, and stratified sampling of high-confidence items measures the remaining error rate and catches new error patterns.</li>
 </ul>
 
 <h2>官方文档引用</h2>

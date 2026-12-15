@@ -15,21 +15,21 @@
 <h2>限时自测：5 题（先别翻详解）</h2>
 
 <h3>第 1 题</h3>
-<p>A "course selection report" feature has an agent summarise four dimensions for each candidate course: credits, teaching term, prerequisites and past student reviews. It is a multi-agent system in which a coordinator assigns one subagent per line of research. The reports always lack the prerequisites dimension entirely; the data is absent, not thin. Where do you look first?</p>
+<p>A "course selection report" feature summarises four dimensions for each candidate course: credits, teaching term, prerequisites and past student reviews. A coordinator assigns the research to subagents. Every report lacks the prerequisites dimension. Each subagent finishes normally and reports neither an error nor an empty result, and the input handed to the synthesis agent contains no prerequisites material at all. Where do you look first?</p>
 <ul>
-<li>A. A data subagent's search terms, which should be made more precise.</li>
-<li>B. The synthesis agent's prompt, which is not detecting the gap.</li>
-<li>C. The coordinator's task decomposition, which never creates a prerequisites subtask.</li>
-<li>D. The number of subagents, which should be increased to cover more ground.</li>
+<li>A. The subagents' output limits, because long results may be cut off before the prerequisites part.</li>
+<li>B. The order of the aggregated input, because material in the middle of a long input is easily overlooked by the synthesis agent.</li>
+<li>C. The coordinator's task decomposition, because no subtask for prerequisites is being created.</li>
+<li>D. The error handling of the prerequisites lookup, because access failures may be coming back as empty results.</li>
 </ul>
 
 <h3>第 2 题</h3>
-<p>Two tools, <code>query_course_schedule</code> (teaching term and credits) and <code>query_credit_requirement</code> (prerequisites and graduation credits), each have a one-sentence description: "Look up course schedule" and "Look up credit requirements". When a learner asks in Chinese whether a course has a prerequisite, the agent sometimes calls the schedule tool and returns the teaching term. The product manager suggests adding few-shot examples or a routing classifier. What should you do first?</p>
+<p>Two tools, <code>query_course_schedule</code> (teaching term and credits) and <code>query_credit_requirement</code> (prerequisites and graduation credits), each have a one-sentence description: "Look up course schedule" and "Look up credit requirements". When a learner asks in Chinese whether a course has a prerequisite, the agent sometimes calls the schedule tool and answers with the teaching term. What should you do first?</p>
 <ul>
 <li>A. Expand both descriptions to three or four sentences that state what each tool returns and which questions it handles, and point the other kind of question to the other tool.</li>
-<li>B. Add few-shot examples of such questions to the system prompt.</li>
-<li>C. Put a routing classifier in front of the tools to decide intent before dispatch.</li>
-<li>D. Merge the two tools into one with an <code>action</code> parameter.</li>
+<li>B. Add a line to the system prompt: "For questions about prerequisites, always call <code>query_credit_requirement</code>."</li>
+<li>C. Translate each incoming question into English before tool selection, since the tool descriptions are written in English.</li>
+<li>D. Have <code>query_course_schedule</code> return prerequisites as well, so that either tool gives a usable answer.</li>
 </ul>
 
 <h3>第 3 题</h3>
@@ -64,18 +64,18 @@
 
 <h3>第 1 题详解 · Answer: C · Domain 1 Agentic Architecture &amp; Orchestration</h3>
 <ul>
-<li><strong>A.</strong> Better search terms help a line of research that returns too little. No line of research exists for this dimension.</li>
-<li><strong>B.</strong> The synthesis agent combines what it receives. With no prerequisites data arriving, a stronger prompt can only lead it to invent the section.</li>
-<li><strong>C.</strong> Correct. A dimension missing in breadth points to the decomposition: nobody was assigned to it. The fix is to add the subtopic there.</li>
-<li><strong>D.</strong> New subagents are given work from the same decomposition, so they would share the same incomplete list.</li>
+<li><strong>A.</strong> A cut-off would shorten one subagent's output. It would not remove one dimension cleanly from every report while each subagent finishes normally.</li>
+<li><strong>B.</strong> Position effects explain material that is in the input and gets missed. Here the input has no prerequisites material.</li>
+<li><strong>C.</strong> Correct. With no errors, no empty results and nothing in the synthesis input, the dimension was never researched. The division of work is decided in the coordinator's decomposition.</li>
+<li><strong>D.</strong> Failures disguised as empty results are a real anti-pattern, but the situation rules it out: no subagent returned an empty result.</li>
 </ul>
 
 <h3>第 2 题详解 · Answer: A · Domain 2 Tool Design &amp; MCP Integration</h3>
 <ul>
-<li><strong>A.</strong> Correct. Tool descriptions are the main input the model uses to choose a tool. These two are too short to separate "prerequisite" from "schedule", and fixing them is the cheapest change with the most effect.</li>
-<li><strong>B.</strong> Examples can help with ambiguous cases later. Added on top of descriptions that do not state the boundary, they spend tokens working around the cause.</li>
-<li><strong>C.</strong> A classifier is extra infrastructure that bypasses the model's own language understanding, for a fault in two sentences of description.</li>
-<li><strong>D.</strong> Merging is a redesign. The tools have distinct purposes and route correctly once their descriptions say so.</li>
+<li><strong>A.</strong> Correct. Tool descriptions are the main input the model uses to choose a tool. These two do not say which one owns prerequisites, and stating that is the cheapest change with the widest effect.</li>
+<li><strong>B.</strong> This patches one phrasing. The next ambiguous question, such as one about graduation credits, is still decided by the same thin descriptions, and keyword rules in the system prompt can later pull against better descriptions.</li>
+<li><strong>C.</strong> The model matches meaning across languages. The schedule tool is chosen because neither description mentions prerequisites, and that is equally true after translation.</li>
+<li><strong>D.</strong> Overlapping tools make selection less predictable, and the schedule tool would return fields most of its callers do not need.</li>
 </ul>
 
 <h3>第 3 题详解 · Answer: D · Domain 3 Claude Code Configuration &amp; Workflows</h3>
@@ -109,7 +109,7 @@
 <li><strong>错第 2 题</strong> → 弱在 <strong>Domain 2 Tool Design &amp; MCP</strong>（description 是选择主机制、排障先扩描述、<code>is_error</code>、<code>tool_choice</code>、MCP scope）→ 回读 <strong>L07</strong>。</li>
 <li><strong>错第 3 题</strong> → 弱在 <strong>Domain 3 Claude Code Configuration</strong>（CLAUDE.md 引导 vs settings/hook 强制、exit code 语义、path rules、scope）→ 回读 <strong>L08</strong>，exit 2 那条几乎必考。</li>
 <li><strong>错第 4 题</strong> → 弱在 <strong>Domain 4 Prompt Engineering</strong>（结构化输出、明确判据、few-shot、fabrication 用 nullable、eval 迭代）→ 回读 <strong>L09</strong>，核心是"加强措辞≠拿到确定性"。</li>
-<li><strong>错第 5 题</strong> → 弱在 <strong>Domain 5 Context Management</strong>（检索 vs 塞满、context rot、prompt caching、compaction、memory tool）→ 回读 <strong>L10</strong>。</li>
+<li><strong>错第 5 题</strong> → 弱在 <strong>Domain 5 Context Management</strong>（检索 vs 塞满、context rot、事实块与滑动窗口、升级与人工复审）→ 回读 <strong>L10</strong>。</li>
 </ul>
 <p>五题全对也别急着翻篇——回头检查你写的"靠哪条约束选的"是否站得住。场景题真正的能力是<strong>把选择的理由说清楚</strong>，而不是答案恰好蒙对。理由说不清的题，等于没掌握。这套"独立作答 → 定位薄弱域 → 回读原课"的循环，就是冲刺阶段最高效的用法。</p>
 
