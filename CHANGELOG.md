@@ -1,6 +1,6 @@
 ## 2026-12-15 · 匠说 Vol.12 线上圆桌
 
-新增 [FDE 做什么？怎么转型？](lessons/jiangshuo-vol12-fde/PRD.md) 15 页观众版，含三位嘉宾、八道议题、观众问答、第 13 期报名预告及独立致谢页。待部署。
+新增 [FDE 做什么？怎么转型？](lessons/jiangshuo-vol12-fde/PRD.md) 15 页观众版，含三位嘉宾、八道议题、观众问答、第 13 期报名预告及独立致谢页。[在线放映版](https://jracademy.ai/curriculum/lessons/jiangshuo-vol12-fde/)已部署，已从官网目录打开并核对翻页、手机横屏和第 13 期报名码。
 
 ## 2026-12-15 · CCDV-F、CCAR-P 考试直通包换成 v1.1 考纲
 
