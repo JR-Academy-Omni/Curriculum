@@ -14,6 +14,8 @@ Free: --dry-run, --print-prompts, --check, --cut-only.
     --check          check the published clips again (transcription, numbers, ends, levels)
     --only A,B       work on these pages only (page id = slide id, or a feedback clip id)
     --redo A,B       record these pages again even though a take exists
+    --pace 1.15      shorten pauses to a third of a second and speak this much faster (free, pitch unchanged);
+                     kept in the manifest, so later runs of the lesson use the same. 1 only shortens pauses
     --finish         when every clip is recorded and passes, set voice and voiceStatus in script.json
     --accept A,B     with --finish: pages you listened to and found right although the check objects
 
@@ -34,15 +36,19 @@ PROVIDER = "volcengine-ark-seed-audio"
 VOICE = "seed-audio-cast-1"
 CAST = {
     "xiaofei": ("小飞老师", "zh_male_liufei_uranus_bigtts",
-                "是三十岁出头的青年男性，普通话标准，嗓音温和带笑意，像坐在旁边带朋友做事，不急不慢"),
+                "是三十岁出头的青年男性，普通话标准，嗓音温和带笑意，像坐在旁边带朋友做事，语速明快，说话利落"),
     "xiaohua": ("小花老师", "zh_female_vv_uranus_bigtts",
-                "是三十岁左右的女老师，普通话标准，声音沉稳清晰，语速平稳，话不多但每句都准，像在指着屏幕带人核对"),
+                "是三十岁左右的女老师，普通话标准，声音沉稳清晰，语速明快，句子之间不拖，话不多但每句都准，像在指着屏幕带人核对"),
     "xiaolin": ("小林", "zh_female_xiaohe_uranus_bigtts",
                 "是二十五岁左右的年轻女性，零基础刚学编程两周，声音轻快自然，反应快，会嘀咕，会自己笑自己"),
 }
 MALE = {"xiaofei"}
-ROOM = "安静的房间，没有背景音乐，没有环境声。{n}坐在同一台电脑前正常聊天，接话自然，不播音腔，也不抢话。"
-ALONE = "安静的房间，没有背景音乐，没有环境声。像当面回应坐在旁边的学生，不播音腔。"
+ROOM = "安静的房间，没有背景音乐，没有环境声。{n}坐在同一台电脑前正常聊天，节奏轻快，接话紧凑自然，不播音腔，也不抢话。"
+ALONE = "安静的房间，没有背景音乐，没有环境声。像当面回应坐在旁边的学生，节奏轻快，不播音腔。"
+# How it was asked until 2026-12-15 (came out slow, about 220 characters a minute). Only to find those takes again.
+OLD_WORDS = [("语速明快，说话利落", "不急不慢"), ("语速明快，句子之间不拖，", "语速平稳，"), ("节奏轻快，接话紧凑自然", "接话自然"), ("学生，节奏轻快，", "学生，")]
+PAUSE = 0.32          # the longest pause --pace leaves, seconds
+SLOWEST = 255         # characters a minute; the 刘飞 2.0 lessons run at 280
 TARGET_LUFS = -23.3   # the level of the recorded 刘飞 2.0 lessons (median of 60 clips)
 LINE_SPREAD = 1.5     # LU a single line may stay away from the target, so whispers remain softer
 RATE = 16000
@@ -128,7 +134,7 @@ def record(todo, takes, deck_id):
                 ledger["calls"].append({"deck": deck_id, "page": page["id"], "ms": ms, "at": now()})
                 ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1))
             audio = urllib.request.urlopen(url, timeout=120).read()
-            take_path(takes, page).write_bytes(audio)
+            take_path(takes, page, fresh=True).write_bytes(audio)
             print(f"recorded {page['id']} {ms / 1000:.1f}s  total {ledger['billed_ms'] / 60000:.2f} min", flush=True)
         except Exception as e:  # keep the other pages going; report at the end
             failed.append(f"{page['id']}: {e}")
@@ -141,9 +147,14 @@ def record(todo, takes, deck_id):
     return 2 if stopped else 1 if failed else 0
 
 
-def take_path(takes, page):
+def take_path(takes, page, fresh=False):
+    """Where the take of this page is or will be; a take asked for in the old words still counts."""
     text, speakers = prompt_of(page)
-    return takes / f"{page['id']}.{sha(MODEL + text + '|'.join(speakers))[:16]}.mp3"
+    name = lambda t: takes / f"{page['id']}.{sha(MODEL + t + '|'.join(speakers))[:16]}.mp3"
+    head, talk = text.split("\n\n", 1)
+    for new, old in OLD_WORDS: head = head.replace(new, old)
+    before = name(head + "\n\n" + talk)
+    return before if before.exists() and not name(text).exists() and not fresh else name(text)
 
 
 # ───────────── words → comparable syllables ─────────────
@@ -327,11 +338,28 @@ def loudness(path_or_args, at=None):
     return float(re.findall(r"I:\s+(-?[\d.]+|-inf)", log)[-1].replace("-inf", "-70"))
 
 
-def cut(page, take, out_dir):
+def quicken(wav, pace):
+    """Shortens the pauses of a cut clip and speaks it faster. Returns old ms → new ms."""
+    log = run("ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", "silencedetect=noise=-38dB:d=0.3", "-f", "null", "-").stderr.decode("utf8", "replace")
+    found = zip(re.findall(r"silence_start: (-?[\d.]+)", log), re.findall(r"silence_end: ([\d.]+)", log))
+    # the start and the end of a pause stay, so breaths and word endings are not touched
+    gone = [(float(a) + PAUSE / 2, float(b) - PAUSE / 2) for a, b in found if float(b) - float(a) > PAUSE and float(a) > 0.02]
+    inside = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in gone) or "0"
+    out = wav.with_suffix(".pace.wav")
+    run("ffmpeg", "-v", "error", "-y", "-i", wav, "-af",
+        f"asetnsamples=120,aselect='not({inside})',asetpts=N/SR/TB,apad=pad_dur=0.15" + (f",atempo={pace}" if pace != 1 else ""), out)
+    out.replace(wav)
+    return lambda ms: int((ms - 1000 * sum(max(0, min(b, ms / 1000) - a) for a, b in gone)) / pace)
+
+
+def cut(page, take, out_dir, pace=None):
     """Cuts one take into its clips. Returns {clip id: manifest entry} and notes for the report."""
     samples = pcm(take)
     _, heard = transcribe(take)
     starts, tail, total = find_lines(page, samples, heard)
+    hints = take.with_suffix(".pauses.json")  # {"line number from 0": [quiet from, quiet to]} in ms, where the search picked the wrong pause
+    if hints.exists():
+        for k, (q0, q1) in json.loads(hints.read_text()).items(): starts[int(k)] = (q1, q0, q1, True)
     lines, notes, entries, n = page_lines(page), [], {}, 0
     ends = [s[1] for s in starts[1:]] + [tail]
     lv = levels(samples)  # a finished take dies away to silence; one that stops loud lost its last word
@@ -359,12 +387,17 @@ def cut(page, take, out_dir):
         run("ffmpeg", "-v", "error", "-y", "-i", take, "-ac", 1, "-ar", 24000, "-af",
             f"atrim={a / 1000:.3f}:{b / 1000:.3f},asetpts=PTS-STARTPTS,asetnsamples=240,volume='pow(10,({expr})/20)':eval=frame,"
             f"afade=t=in:d=0.02,afade=t=out:st={max(0, length - 0.06):.3f}:d=0.06", tmp)
+        moved = int
+        if pace:
+            run("ffmpeg", "-v", "error", "-y", "-i", tmp, "-af", f"volume={TARGET_LUFS - loudness(tmp):.2f}dB", "-c:a", "pcm_f32le", tmp.with_suffix(".lv.wav"))
+            tmp.with_suffix(".lv.wav").replace(tmp)
+            moved = quicken(tmp, pace)
         run("ffmpeg", "-v", "error", "-y", "-i", tmp, "-af",
             f"volume={TARGET_LUFS - loudness(tmp):.2f}dB,alimiter=limit=0.8:level=false", "-ac", 1, "-ar", 24000, "-b:a", "64k", target)
         tmp.unlink()
         entries[clip["id"]] = {"textHash": sha(clip["text"]), "audioHash": sha(target.read_bytes()), "chars": len(clip["text"]),
                                "recordedAt": datetime.datetime.fromtimestamp(take.stat().st_mtime, datetime.timezone.utc).isoformat(),
-                               "lines": [{"who": lines[k]["who"], "startMs": 0 if k == n else int(starts[k][0] - a)} for k in range(n, last + 1)],
+                               "lines": [{"who": lines[k]["who"], "startMs": 0 if k == n else moved(starts[k][0] - a)} for k in range(n, last + 1)],
                                "take": take.stem.rsplit(".", 1)[-1]}
         n = last + 1
     if hard_end: entries[page["clips"][-1]["id"]]["hardEnd"] = True
@@ -453,6 +486,9 @@ def main():
     if "--print-prompts" in sys.argv:
         for p in work: print(f"── {p['id']}\n{prompt_of(p)[0]}\n")
         return 0
+    pace = float(sys.argv[sys.argv.index("--pace") + 1]) if "--pace" in sys.argv else manifest.get("pace")
+    if pace and not 1 <= pace <= 1.25: raise SystemExit("--pace is between 1 and 1.25")
+    if pace != manifest.get("pace") and (only or redo) and manifest.get("clips"): raise SystemExit("a new --pace is for the whole lesson, without --only/--redo")
     if "--check" not in sys.argv:
         todo = [p for p in work if p["id"] in redo or not take_path(takes, p).exists()]
         print(f"{deck.name}: {len(every)} pages, {len(todo)} to record, about {sum(map(estimate_ms, todo)) / 60000:.1f} min")
@@ -460,9 +496,9 @@ def main():
         takes.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
         if "--cut-only" not in sys.argv and todo: code = record(todo, takes, deck.name)
         manifest = {"provider": PROVIDER, "route": "volcengine-ark", "model": MODEL, "voice": VOICE, "cast": script["cast"],
-                    "scriptHash": "", "clips": manifest.get("clips", {})}
+                    "scriptHash": "", **({"pace": pace} if pace else {}), "clips": manifest.get("clips", {})}
         ready = [p for p in work if take_path(takes, p).exists()]
-        with ThreadPoolExecutor(3) as pool: results = list(pool.map(lambda p: cut(p, take_path(takes, p), out), ready))
+        with ThreadPoolExecutor(3) as pool: results = list(pool.map(lambda p: cut(p, take_path(takes, p), out, pace), ready))
         for entries, notes in results:
             manifest["clips"].update(entries)
             for n in notes: print("note ", n)
@@ -472,7 +508,7 @@ def main():
         manifest["scriptHash"] = sha(script_path.read_bytes())
         mf.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
 
-    bad, lufs, total = [], [], 0
+    bad, lufs, total, said, ms = [], [], 0, 0, 0
     for p in work:
         for clip in p["clips"]:
             entry, path = manifest.get("clips", {}).get(clip["id"]), out / f"{clip['id']}.mp3"
@@ -480,10 +516,14 @@ def main():
             problems, level = check_clip(clip, entry, path)
             if lufs and abs(level - lufs[-1]) > 2.5: problems = problems + ["level jump"]; print(f"{'':10}level jump from {lufs[-1]:.1f} to {level:.1f} LUFS")
             lufs.append(level); total += 1
+            said += sum(len(units(spoken(l))) for l in clip["lines"]); ms += len(pcm(path)) / RATE * 1000
             if problems: bad.append(p["id"])
     bad = list(dict.fromkeys(bad))
     print(f"\n{deck.name}: {total} clips checked, {'all pass' if not bad else 'look at: ' + ','.join(bad)}")
+    speed = said / ms * 60000 if ms else 0
+    print(f"{speed:.0f} characters a minute" + ("" if speed >= SLOWEST else f" — slow, the other lessons run at about 280; use --pace"))
     if "--finish" in sys.argv:
+        if speed < SLOWEST: raise SystemExit("not finished: the lesson is too slow")
         if len(work) != len(every): raise SystemExit("--finish needs the whole lesson, without --only/--redo")
         if set(bad) - option("--accept"): raise SystemExit("not finished: re-take the pages above, or --accept the ones you have read and found right")
         script["voiceStatus"] = "recorded"

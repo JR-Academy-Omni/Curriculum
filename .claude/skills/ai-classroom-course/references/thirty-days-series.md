@@ -84,10 +84,13 @@ R=.claude/skills/ai-classroom-course/scripts/record-dialogue.py
 python3 $R lessons/<deck> --dry-run         # 估分钟数，不花钱；--print-prompts 看发出去的原文
 SEED_CAP_MIN=<批的分钟数> SEED_LEDGER=<账本.json> python3 $R lessons/<deck>
 python3 $R lessons/<deck> --redo demo,wrap  # 重录这几页（同样要带上限和账本）
+python3 $R lessons/<deck> --cut-only --pace 1.15  # 偏慢时：缩短停顿、加快 15%，不重录、不花钱，字幕时间一起换算
 python3 $R lessons/<deck> --check --finish  # 全部通过后写 voiceStatus: recorded
 ```
 
 一页录成一条，接话才自然；工具再用本机 whisper 和停顿切成各段，写出每句的 `startMs`，音量拉到和刘飞 2.0 的课一样。原始录音在 `~/.cache/jr-classroom-takes/`，改了哪一页只重录哪一页。检查会指出：漏字、多字、数字念错、开头结尾被切、男女声不对、前后音量跳变；小花和小林谁在说、语气好不好，机器分不出，要人听。
+
+**语速**（Owner 2026-12-15 听 Claude 课 Day 1 觉得慢，选了快 15%）：和刘飞 2.0 的课一致，约 280 字/分；低于 255 字/分 `--finish` 不通过。Seed Audio 没有语速参数，只看 `CAST` 里的描述，不要写“不急不慢”“语速平稳”。它按成品时长收费，录的时候就说得快才省钱，事后加速不省钱。新录音先量原始语速，再决定要不要 `--pace`；同一课里快慢录音不要混用一个 `--pace`。停顿切错时，在原始录音旁放 `<录音名>.pauses.json` 指定正确的停顿。
 
 ## 5 检查与交付
 
