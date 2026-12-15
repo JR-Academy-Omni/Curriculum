@@ -15,91 +15,91 @@
 <h2>限时自测：5 题（先别翻详解）</h2>
 
 <h3>第 1 题</h3>
-<p>你另做了一个"选课建议报告"功能，让 agent 针对学员目标专业，汇总每门备选课的<strong>学分 / 开课学期 / 先修课要求 / 往届评价</strong>四个维度。上线后报告总是整块缺"先修课要求"这一维——不是查得浅，是这一路的数据<strong>完全不出现</strong>。这是个多 agent（coordinator 派多个 subagent 各查一路）系统。你先怀疑哪里？</p>
+<p>A "course selection report" feature has an agent summarise four dimensions for each candidate course: credits, teaching term, prerequisites and past student reviews. It is a multi-agent system in which a coordinator assigns one subagent per line of research. The reports always lack the prerequisites dimension entirely; the data is absent, not thin. Where do you look first?</p>
 <ul>
-<li>A. 负责查数据的某个 subagent 关键词写得不好，换更精准的关键词</li>
-<li>B. 汇总 agent 的 prompt 不够强，没发现缺口</li>
-<li>C. coordinator 的任务分解压根没切"先修课要求"这一路 subtopic</li>
-<li>D. subagent 数量不够，再多 spawn 几个就补上了</li>
+<li>A. A data subagent's search terms, which should be made more precise.</li>
+<li>B. The synthesis agent's prompt, which is not detecting the gap.</li>
+<li>C. The coordinator's task decomposition, which never creates a prerequisites subtask.</li>
+<li>D. The number of subagents, which should be increased to cover more ground.</li>
 </ul>
 
 <h3>第 2 题</h3>
-<p>系统里两个工具 <code>query_course_schedule</code>（查开课学期/学分）和 <code>query_credit_requirement</code>（查先修课与毕业学分要求），description 都只写了一句话（"查课程时间表""查学分要求"）。学员用中文问"这门课要先上什么课吗"，agent 时对时错地调错工具，返回开课学期。产品经理说"加几个 few-shot 例子"或"上个 routing 分类器"。<strong>最该先做</strong>的是？</p>
+<p>Two tools, <code>query_course_schedule</code> (teaching term and credits) and <code>query_credit_requirement</code> (prerequisites and graduation credits), each have a one-sentence description: "Look up course schedule" and "Look up credit requirements". When a learner asks in Chinese whether a course has a prerequisite, the agent sometimes calls the schedule tool and returns the teaching term. The product manager suggests adding few-shot examples or a routing classifier. What should you do first?</p>
 <ul>
-<li>A. 把两个工具的 description 各扩写到 3–4 句，写清各自返回什么、什么问法该用、并显式把另一类问题指给对方工具</li>
-<li>B. 往 prompt 里加 few-shot 例子，把这类问法讲细</li>
-<li>C. 在两个工具前面加一个 routing 分类器，先判意图再分发</li>
-<li>D. 把两个工具合并成一个带 <code>action</code> 参数的大工具</li>
+<li>A. Expand both descriptions to three or four sentences that state what each tool returns and which questions it handles, and point the other kind of question to the other tool.</li>
+<li>B. Add few-shot examples of such questions to the system prompt.</li>
+<li>C. Put a routing classifier in front of the tools to decide intent before dispatch.</li>
+<li>D. Merge the two tools into one with an <code>action</code> parameter.</li>
 </ul>
 
 <h3>第 3 题</h3>
-<p>团队共享一套 Claude Code 配置。你写了个 <code>PreToolUse</code> hook，想拦住"把含真实学员手机号的文件提交进 git"这个动作：脚本检测到命中就往 stderr 打原因、然后 <code>exit 1</code>。测试时发现命令照样跑了、文件照样被提交。为什么？</p>
+<p>A team shares one Claude Code configuration. You wrote a <code>PreToolUse</code> hook to stop files containing real learner phone numbers from being committed: on a match the script writes the reason to stderr and runs <code>exit 1</code>. In testing, the command still ran and the file was committed. Why?</p>
 <ul>
-<li>A. <code>PreToolUse</code> 拦不了 Bash 类工具，只能拦文件编辑</li>
-<li>B. hook 必须先加进 <code>settings.json</code> 的 <code>permissions.allow</code> 才生效</li>
-<li>C. stderr 不会回传给 Claude，得改用 stdout 才能阻断</li>
-<li>D. 只有 <code>exit 2</code> 才阻断动作，<code>exit 1</code> 被当成非阻断错误、动作照常继续</li>
+<li>A. <code>PreToolUse</code> hooks cannot block the Bash tool; they apply to file edits.</li>
+<li>B. A hook must be listed under <code>permissions.allow</code> in <code>settings.json</code> before it takes effect.</li>
+<li>C. Hook output on stderr is discarded, so the reason must go to stdout to block.</li>
+<li>D. Only exit code 2 blocks the action. Exit code 1 is treated as a non-blocking error and the tool call proceeds.</li>
 </ul>
 
 <h3>第 4 题</h3>
-<p>有个模块从学员上传的成绩单里抽结构化字段喂给选课引擎，schema 把 <code>gpa</code> 设成 required。可很多海外成绩单根本没有标准 4.0 制 GPA，模型每次都<strong>编</strong>一个看着合理的数字填进去。怎么修？</p>
+<p>A module extracts structured fields from uploaded transcripts for the course selection engine, and its schema marks <code>gpa</code> as required. Many overseas transcripts have no GPA on a 4.0 scale, and the model supplies a plausible number each time. How do you fix it?</p>
 <ul>
-<li>A. 在 system prompt 里加一句"成绩单没有 GPA 就留空"</li>
-<li>B. 把 <code>gpa</code> 改成 nullable（<code>"type": ["number","null"]</code>）并从 <code>required</code> 移除，让模型能诚实返回 null</li>
-<li>C. 加一次复核调用，让第二次调用检查第一次抽的 GPA 对不对</li>
-<li>D. 干脆把 <code>gpa</code> 字段从 schema 删掉</li>
+<li>A. Add "leave GPA empty if the transcript does not show one" to the system prompt.</li>
+<li>B. Make <code>gpa</code> nullable (<code>&quot;type&quot;: [&quot;number&quot;, &quot;null&quot;]</code>) and remove it from <code>required</code>, so the model can return null.</li>
+<li>C. Add a second call that checks whether the GPA from the first call is correct.</li>
+<li>D. Remove the <code>gpa</code> field from the schema.</li>
 </ul>
 
 <h3>第 5 题</h3>
-<p>选课 agent 要基于一本<strong>800 页的大学 course handbook</strong>（偶尔更新）回答学员问题。上下文该怎么设计，既准又不烧钱？</p>
+<p>A course selection agent has to answer questions from an 800-page university course handbook that is updated occasionally. How should the context be designed to be both accurate and economical?</p>
 <ul>
-<li>A. 用 just-in-time 检索：只存 handbook 的索引/片段路径，运行时按当前问题动态拉相关的几段进上下文</li>
-<li>B. 把整本 handbook 塞进 system prompt，配 prompt caching 缓存起来就不占成本了</li>
-<li>C. 直接上 1M 窗口的模型，一次把整本塞进去让模型自己找</li>
-<li>D. 每次请求切一小块 handbook 轮流塞，凑几轮把全书过一遍</li>
+<li>A. Retrieve just in time: keep only an index or section paths, and load the few relevant sections for each question at run time.</li>
+<li>B. Put the whole handbook in the system prompt and cache it, so it no longer adds cost.</li>
+<li>C. Use a model with a 1M-token window and load the whole handbook in one go.</li>
+<li>D. Send a different chunk of the handbook on each request so the whole book is covered over several turns.</li>
 </ul>
 
 <h2>详解</h2>
 <p>逐题公布答案 + 逐选项解析 + 标注该题所属域。对答案时重点不是"我对了几道"，是<strong>错的那道错在四步的哪一步</strong>——是约束没圈到、还是判错域、还是没识破成对干扰项。</p>
 
-<h3>第 1 题详解 · 正确答案 C ·（Domain 1 Agentic Architecture）</h3>
+<h3>第 1 题详解 · Answer: C · Domain 1 Agentic Architecture &amp; Orchestration</h3>
 <ul>
-<li><strong>C 对</strong>：输出在<strong>广度</strong>上整块缺失（不是某一路查得浅），根因几乎总在 coordinator 的任务分解——它压根没派人去查这一路。修法是改分解逻辑、补上这个 subtopic。</li>
-<li><strong>A 错且诱人</strong>：换关键词能治"某路查得浅"，治不了"整维不存在"——没人被派去查，关键词再好也没用。</li>
-<li><strong>B 错</strong>：汇总 agent 只能整合它<strong>收到</strong>的东西，没数据进来，prompt 再强也变不出先修课信息。</li>
-<li><strong>D 错</strong>：分解逻辑不改，新加的 subagent 只会领到同样残缺的任务清单。</li>
+<li><strong>A.</strong> Better search terms help a line of research that returns too little. No line of research exists for this dimension.</li>
+<li><strong>B.</strong> The synthesis agent combines what it receives. With no prerequisites data arriving, a stronger prompt can only lead it to invent the section.</li>
+<li><strong>C.</strong> Correct. A dimension missing in breadth points to the decomposition: nobody was assigned to it. The fix is to add the subtopic there.</li>
+<li><strong>D.</strong> New subagents are given work from the same decomposition, so they would share the same incomplete list.</li>
 </ul>
 
-<h3>第 2 题详解 · 正确答案 A ·（Domain 2 Tool Design &amp; MCP）</h3>
+<h3>第 2 题详解 · Answer: A · Domain 2 Tool Design &amp; MCP Integration</h3>
 <ul>
-<li><strong>A 对</strong>：工具的 <code>description</code> 是模型做选择的<strong>主机制</strong>，官方原话"这是工具表现最重要的因素"。两个描述都太短、边界没写，模型分不清"要先上什么课"算时间表还是学分要求——先扩描述、加显式边界，这是最低成本最高杠杆的一步。</li>
-<li><strong>B 错</strong>：描述都没写清就堆 few-shot，只是往 prompt 塞 token，绕开了真正的根因。</li>
-<li><strong>C 过度工程</strong>：分类器绕开模型自带的语言理解、平白加一层基础设施，而问题本是描述写太糙。</li>
-<li><strong>D 不是第一步</strong>：合并工具是架构层改动；这里两个工具职责本就该分开，先扩描述就能路由对。</li>
+<li><strong>A.</strong> Correct. Tool descriptions are the main input the model uses to choose a tool. These two are too short to separate "prerequisite" from "schedule", and fixing them is the cheapest change with the most effect.</li>
+<li><strong>B.</strong> Examples can help with ambiguous cases later. Added on top of descriptions that do not state the boundary, they spend tokens working around the cause.</li>
+<li><strong>C.</strong> A classifier is extra infrastructure that bypasses the model's own language understanding, for a fault in two sentences of description.</li>
+<li><strong>D.</strong> Merging is a redesign. The tools have distinct purposes and route correctly once their descriptions say so.</li>
 </ul>
 
-<h3>第 3 题详解 · 正确答案 D ·（Domain 3 Claude Code Configuration）</h3>
+<h3>第 3 题详解 · Answer: D · Domain 3 Claude Code Configuration &amp; Workflows</h3>
 <ul>
-<li><strong>D 对</strong>：官方讲得很死——<strong>只有 <code>exit 2</code> 阻断动作</strong>，<code>exit 1</code> 被当成非阻断错误、动作照常继续。<code>exit 1</code> 是 Unix 惯用失败码，正因如此最容易顺手写错。要拦就必须 <code>exit 2</code>（或 <code>exit 0</code> + 输出 JSON <code>permissionDecision: "deny"</code>）。</li>
-<li><strong>A 错</strong>：<code>PreToolUse</code> 对任意工具（含 Bash）都能阻断，命中就拦。</li>
-<li><strong>B 错</strong>：hook 不进 <code>permissions.allow</code>，两套机制不搭界。</li>
-<li><strong>C 错</strong>：恰好反了——<code>exit 2</code> 时 stderr 正是回传给 Claude 的错误信息通道。</li>
+<li><strong>A.</strong> <code>PreToolUse</code> can block any tool its matcher selects, Bash included.</li>
+<li><strong>B.</strong> Hooks and permission rules are separate mechanisms. A hook is not enabled through the allow list.</li>
+<li><strong>C.</strong> With exit code 2, stderr is the channel that carries the reason back to Claude.</li>
+<li><strong>D.</strong> Correct. Exit code 2 is the blocking code in Claude Code hooks. The alternative is to exit 0 and print JSON with <code>permissionDecision: &quot;deny&quot;</code>.</li>
 </ul>
 
-<h3>第 4 题详解 · 正确答案 B ·（Domain 4 Prompt Engineering）</h3>
+<h3>第 4 题详解 · Answer: B · Domain 4 Prompt Engineering &amp; Structured Output</h3>
 <ul>
-<li><strong>B 对</strong>：required 字段本身在<strong>逼</strong>模型给缺失信息编值（这是 fabrication）。nullable + 移出 required，才让它能诚实返回 null——修的是 schema 设计这个根因，诚实的 null 永远好过看着合理的假数据。</li>
-<li><strong>A 错</strong>：又回到靠 prompt 措辞兜底，required 的结构性压力还在，照样编。prompt 里写"don't hallucinate"基本没用。</li>
-<li><strong>C 错且更贵</strong>：源头成绩单上没印的数字，第二次调用也变不出来，治标又加成本。</li>
-<li><strong>D 因噎废食</strong>：有 GPA 的成绩单本来能抽到，删字段等于把能抽的也一起丢了。</li>
+<li><strong>A.</strong> The schema still requires a number, so the pressure to produce one remains whatever the prompt says.</li>
+<li><strong>B.</strong> Correct. A required field forces a value. A nullable, optional field lets the model report that the information is absent, and an honest null is better than a plausible invention.</li>
+<li><strong>C.</strong> The second call sees the same transcript. It cannot recover a GPA that is not printed, and it adds cost.</li>
+<li><strong>D.</strong> Transcripts that do show a GPA would lose a value that could have been extracted correctly.</li>
 </ul>
 
-<h3>第 5 题详解 · 正确答案 A ·（Domain 5 Context Management）</h3>
+<h3>第 5 题详解 · Answer: A · Domain 5 Context Management &amp; Reliability</h3>
 <ul>
-<li><strong>A 对</strong>：官方推荐的按需检索——只握轻量标识符（路径/索引），运行时把相关片段动态载入，上下文始终精简、只放高信号 token，既省钱又躲开 context rot；handbook 更新也只改被检索的源，不用重灌整个 prompt。</li>
-<li><strong>B 诱人但错</strong>：prompt caching 只改<strong>计费</strong>，被缓存的前缀<strong>照样占 context window</strong>，800 页全程在窗口里，context rot 一点没解决。</li>
-<li><strong>C 错</strong>：加大窗口不解决 rot，token 越多召回越差，还更慢更贵；官方明说"more context isn't automatically better"。</li>
-<li><strong>D 错</strong>：手动切块轮流塞既低效又容易丢上下文，不是按相关性检索的正解。</li>
+<li><strong>A.</strong> Correct. Lightweight references plus on-demand loading keep the context small and high-signal, and a handbook update only changes the retrieved source.</li>
+<li><strong>B.</strong> Caching changes the price of the tokens. All 800 pages still occupy the window on every request.</li>
+<li><strong>C.</strong> A larger window does not make the model use irrelevant pages well. Recall falls as they accumulate, and requests get slower and dearer.</li>
+<li><strong>D.</strong> Chunks chosen by rotation are unrelated to the question, so the relevant passage is usually not in context when it is needed.</li>
 </ul>
 
 <h2>错题定位表：薄弱 domain → 回哪一课重读</h2>

@@ -75,82 +75,83 @@
 <h2>自测 5 题</h2>
 
 <h3>第 1 题</h3>
-<p>你的双语客服 agent 偶尔在还需要继续调工具的时候就提前返回了最终答复。排查发现代码用 <code>if response.content[0].type == "text": return done</code> 来判断任务完成。最该改成哪种做法？</p>
+<p>Your bilingual support agent sometimes returns a final reply while it still has tool calls to make. The loop decides it is finished with <code>if response.content[0].type == &quot;text&quot;: return</code>. What is the best fix?</p>
 <ul>
-<li>A. 把最大迭代次数从 10 调到 30，给它更多轮数</li>
-<li>B. 把 <code>tool_choice</code> 设为 <code>"any"</code>，强制它每轮都调工具</li>
-<li>C. 改成检查响应的 <code>stop_reason</code>：<code>"tool_use"</code> 继续循环、<code>"end_turn"</code> 才结束</li>
-<li>D. 解析文本里有没有出现 "done" / "完成" 之类的词来判断</li>
+<li>A. Raise the maximum iteration count from 10 to 30 so the loop has more turns available.</li>
+<li>B. Set <code>tool_choice</code> to <code>&quot;any&quot;</code> so every turn has to call a tool.</li>
+<li>C. Branch on <code>stop_reason</code>: keep looping while it is <code>&quot;tool_use&quot;</code> and stop when it is <code>&quot;end_turn&quot;</code>.</li>
+<li>D. Tell the model in the system prompt to end its last answer with a fixed marker such as <code>TASK_COMPLETE</code>, and stop when the marker appears.</li>
 </ul>
-<p><strong>正确答案：C。</strong></p>
+<p><strong>Answer: C.</strong></p>
 <ul>
-<li><strong>C 对</strong>：<code>stop_reason</code> 是官方指定的、确定且无歧义的 loop 控制信号。提前终止的根因就是没看它、只看了 content 的第 0 个块——而一个响应可以同时含 text 和 tool_use 块。</li>
-<li><strong>A 错且诱人</strong>：迭代上限是防 runaway 的安全网，跟"提前退出"是反方向的病，加大上限对提前终止毫无作用。看起来像"给它更多机会"，其实文不对题。</li>
-<li><strong>B 错</strong>：<code>"any"</code> 强制每轮必调工具，会在该结束时制造死循环，把一个 bug 换成更糟的 bug。</li>
-<li><strong>D 错</strong>：自然语言有歧义，"我已经分析完第一个文件" 到底是全完了还是还要继续？靠解析文本判断终止本身就是被考试点名的反模式。</li>
+<li><strong>A.</strong> An iteration cap guards against a loop that never ends. This loop ends too early, so a higher cap changes nothing.</li>
+<li><strong>B.</strong> With <code>&quot;any&quot;</code> the model can never finish with a plain answer, which turns an early exit into a loop that cannot end.</li>
+<li><strong>C.</strong> Correct. <code>stop_reason</code> is the signal the Exam Guide names for loop control. The current check fails because a response can carry a text block before a <code>tool_use</code> block.</li>
+<li><strong>D.</strong> A marker in the text depends on the model remembering to write it and on nothing else producing it. The API already reports the same fact reliably.</li>
 </ul>
 
 <h3>第 2 题</h3>
-<p>一个帮学员做"目标公司面试情报"的多 agent 系统，最终报告总是缺一整块维度（比如公司技术栈那一路完全没有）。你会先怀疑哪里？</p>
+<p>A multi-agent system prepares interview briefings on target companies. Every final report lacks one whole dimension, the company's technology stack. The subagents that ran returned complete, well-sourced findings, and the synthesis agent used everything it received. Where do you look first?</p>
 <ul>
-<li>A. 负责搜索的 subagent 关键词写得不够好</li>
-<li>B. coordinator 的任务分解漏切了这一路 subtopic</li>
-<li>C. 汇总 agent 的 prompt 不够强，没发现缺口</li>
-<li>D. subagent 数量不够，再多加几个就好了</li>
+<li>A. The search subagent's queries, which are probably too generic to surface technology details.</li>
+<li>B. The coordinator's task decomposition, which is not producing a subtask for that dimension.</li>
+<li>C. The synthesis agent's prompt, which should be told to detect and fill missing sections.</li>
+<li>D. The number of subagents, which should be increased so more of the topic gets covered.</li>
 </ul>
-<p><strong>正确答案：B。</strong></p>
+<p><strong>Answer: B.</strong></p>
 <ul>
-<li><strong>B 对</strong>：输出在<strong>广度</strong>上整块缺失，根因几乎总在 coordinator 的 decomposition——它压根没派人去查这一路。修法是改分解逻辑、补上这个 subtopic。</li>
-<li><strong>A 错且诱人</strong>：如果只是某路查得浅，怀疑关键词还说得过去；但"整块维度不存在"说明就没人被派去查，不是查得好不好的问题。</li>
-<li><strong>C 错</strong>：汇总 agent 只能整合它<strong>收到</strong>的东西。没派 subagent 去查，汇总再强也变不出数据。</li>
-<li><strong>D 错</strong>：分解逻辑不改，新加的 subagent 只会领到同样残缺的任务清单，多几个也没用。</li>
+<li><strong>A.</strong> Weak queries would give thin results on the dimension. Here the dimension is absent while everything that was assigned came back complete.</li>
+<li><strong>B.</strong> Correct. When coverage is missing in breadth and each assigned piece is sound, nobody was sent to research the missing piece. The decomposition is where assignments are decided.</li>
+<li><strong>C.</strong> The synthesis agent can only combine what reaches it. Asking it to fill the gap invites it to write the section without sources.</li>
+<li><strong>D.</strong> Extra subagents receive their work from the same decomposition, so they would split the same incomplete list.</li>
 </ul>
 
 <h3>第 3 题</h3>
-<p>退款流程要求：任何退款在客户身份验证通过之前<strong>绝对不能执行</strong>。下面哪种实现能真正做到"100% 不发生"？</p>
+<p>A refund must never run before the customer's identity has been verified. Which implementation meets a requirement of zero exceptions?</p>
 <ul>
-<li>A. 在 system prompt 里写 "always verify customer identity before any refund"</li>
-<li>B. 加几个 few-shot 示例演示"先验证再退款"</li>
-<li>C. 用 PostToolUse hook，在退款执行后检查身份是否验证过，没验证就标记待人工复查</li>
-<li>D. 用 PreToolUse hook 匹配退款工具，会话内未拿到已验证身份就返回 <code>permissionDecision: "deny"</code></li>
+<li>A. State the rule in the system prompt and repeat it in the refund tool's description.</li>
+<li>B. Add few-shot examples that verify first, plus a second model call that reviews each planned refund before it is sent.</li>
+<li>C. Use a PostToolUse hook that checks after each refund whether identity had been verified and flags the case for human review if not.</li>
+<li>D. Use a PreToolUse hook on the refund tool that returns <code>permissionDecision: &quot;deny&quot;</code> unless the session holds a verified identity.</li>
 </ul>
-<p><strong>正确答案：D。</strong></p>
+<p><strong>Answer: D.</strong></p>
 <ul>
-<li><strong>D 对</strong>：PreToolUse 在工具执行<strong>之前</strong>触发，<code>deny</code> 让退款根本跑不起来，这是确定性的代码级 gate，模型绕不过。</li>
-<li><strong>A / B 错</strong>：prompt 和 few-shot 都是概率性手段，能把遵守率推到很高但压不到 0 失败。对"绝对不能发生"的要求不合格。</li>
-<li><strong>C 错且最诱人</strong>：方向反了。PostToolUse 触发时退款<strong>已经执行</strong>，事后标记复查救不回已经出去的钱，满足不了 100% 的硬要求。</li>
+<li><strong>A.</strong> Instructions raise compliance but remain probabilistic, in the system prompt or in a tool description.</li>
+<li><strong>B.</strong> Examples and a reviewing model are both model judgments. Two probabilistic checks in a row still leave a failure rate above zero.</li>
+<li><strong>C.</strong> PostToolUse fires after the tool has run. The money has already left by the time the case is flagged.</li>
+<li><strong>D.</strong> Correct. PreToolUse runs before execution and the deny is enforced in code, so the refund call cannot go through without the prerequisite.</li>
 </ul>
 
 <h3>第 4 题</h3>
-<p>coordinator spawn 了一个 subagent 去分析一份财报 PDF，但 subagent 报错说不知道要分析哪个文件、也不清楚前一步的结论。最可能的原因是？</p>
+<p>A coordinator spawns a subagent to analyse a financial report. The subagent replies that it does not know which file to analyse or what the earlier step concluded. What is the most likely cause?</p>
 <ul>
-<li>A. coordinator 没把文件路径和前序结论写进 Agent 工具的 prompt 里</li>
-<li>B. subagent 会自动继承 coordinator 的对话历史，只是这次同步失败了</li>
-<li>C. 应该让这个 subagent 直接去问另一个 subagent 要上下文</li>
-<li>D. subagent 默认能读 coordinator 的 system prompt，配置漏了一项</li>
+<li>A. The coordinator did not include the file path and the earlier findings in the prompt of the Task call that spawned the subagent.</li>
+<li>B. Subagents inherit the coordinator's conversation history, but the history was compacted before the spawn and the file reference was dropped.</li>
+<li>C. The subagent's <code>AgentDefinition</code> does not grant the Read tool, so it cannot see files the coordinator has already opened.</li>
+<li>D. The subagent should have requested the context from the sibling subagent that produced the earlier findings.</li>
 </ul>
-<p><strong>正确答案：A。</strong></p>
+<p><strong>Answer: A.</strong></p>
 <ul>
-<li><strong>A 对</strong>：subagent 跑在全新对话里，parent 传给它的<strong>唯一通道</strong>就是 Agent 工具那段 prompt。路径、前序发现没写进去，它就是不知道。</li>
-<li><strong>B 错且诱人</strong>：正好相反——subagent <strong>不</strong>继承 parent 的对话历史、tool 结果或 system prompt。"自动继承"是这个域最常见的误解。</li>
-<li><strong>C 错</strong>：subagent 之间不直接通信，所有 context 由 coordinator 显式传递。让它们直连会破坏可观测性和信息流控制。</li>
-<li><strong>D 错</strong>：subagent 只带自己的 system prompt（<code>AgentDefinition.prompt</code>），拿不到 parent 的 system prompt，这不是"漏配一项"能开出来的。</li>
+<li><strong>A.</strong> Correct. A subagent starts with an isolated context. The prompt in the spawning call is the only channel from the coordinator, so anything left out of it is unknown to the subagent.</li>
+<li><strong>B.</strong> Subagents do not inherit the coordinator's history at all, compacted or not.</li>
+<li><strong>C.</strong> A missing tool would produce a failure to read a file the subagent had been told about. Here it was never told which file, and tool access would not supply the earlier conclusions either.</li>
+<li><strong>D.</strong> Subagents do not talk to each other directly. The coordinator passes context explicitly, which also keeps the information flow observable.</li>
 </ul>
 
 <h3>第 5 题</h3>
-<p>产品经理问："我们要不要把'查开班时间'这个简单咨询也做成多 agent 架构，显得更高级？" 你基于官方指导应该怎么答？</p>
+<p>A product manager asks whether the "when does the next cohort start" lookup should be rebuilt as a multi-agent system. Based on Anthropic's guidance, what do you answer?</p>
 <ul>
-<li>A. 要，多 agent 永远比单 agent 准，是更先进的架构</li>
-<li>B. 要，反正 token 成本可以忽略不计</li>
-<li>C. 不要，先用最简单方案，多 agent 大约多用 15 倍 token，只在任务价值高到值回成本时才用</li>
-<li>D. 不要，因为 Claude 根本不支持多 agent</li>
+<li>A. Yes. A coordinator with specialised subagents answers more accurately than a single agent on any task, because each subagent works in a clean context.</li>
+<li>B. Yes. The subagents run in parallel, so lower latency offsets the extra tokens.</li>
+<li>C. No. Start with the simplest design that works. Anthropic reports that its multi-agent research system used about 15 times the tokens of a chat interaction, which pays off only for valuable, broad tasks.</li>
+<li>D. No. Subagents cannot call tools, so the schedule lookup would have to stay in the coordinator anyway.</li>
 </ul>
-<p><strong>正确答案：C。</strong></p>
+<p><strong>Answer: C.</strong></p>
 <ul>
-<li><strong>C 对</strong>：官方原则是"先找最简单方案，简单方案不够才加复杂度"；多 agent research 系统实测约比对话多用 15 倍 token，需要任务价值撑得起这个开销。查开班时间单次调用就够。</li>
-<li><strong>A 错且诱人</strong>："更多 agent = 更先进 = 更准"是很吸引人的直觉，但官方明确说复杂度是拿延迟和成本换性能，不是无脑越多越好。</li>
-<li><strong>B 错</strong>：token 成本恰恰是多 agent 的主要制约，15 倍不是可忽略的量级。</li>
-<li><strong>D 错</strong>：事实错误，Claude Agent SDK 通过 <code>Agent</code> 工具原生支持 subagent 编排。</li>
+<li><strong>A.</strong> Clean contexts help when a task has several independent lines of work. A single lookup has one, so the coordination adds cost and failure points with nothing to gain.</li>
+<li><strong>B.</strong> Parallelism shortens broad tasks. A single lookup has nothing to parallelise, and latency does not pay for tokens.</li>
+<li><strong>C.</strong> Correct. The guidance is to add complexity only when a simpler design falls short. One tool call answers this question.</li>
+<li><strong>D.</strong> Subagents can be given their own tools. The reason to stay simple is cost against value, not a missing capability.</li>
 </ul>
 
 <h2>官方文档引用</h2>

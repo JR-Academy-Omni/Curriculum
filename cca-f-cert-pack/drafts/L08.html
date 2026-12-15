@@ -113,88 +113,100 @@ paths:
 
 <h2>自测 5 题</h2>
 <h3>第 1 题</h3>
-<p>匠人双语客服机器人 repo 的安全要求：Claude 永远不能读 <code>.env</code>（里面有微信 API key）。你在项目 CLAUDE.md 写了"禁止读取 .env"，但 Claude 偶尔还是打开了它。要真正 100% 挡住，最靠谱的做法是？</p>
+<p>A repository for a bilingual support bot has one security requirement: Claude must never read <code>.env</code>, which holds an API key. The project CLAUDE.md says "do not read .env", yet Claude has occasionally opened the file. What reliably prevents it?</p>
 <ul>
-<li>A. 把禁令改写得更具体、加粗、放到 CLAUDE.md 最顶部</li>
-<li>B. 在 <code>.claude/settings.json</code> 的 <code>permissions.deny</code> 加一条 <code>Read(./.env)</code></li>
-<li>C. 把禁令搬到 <code>~/.claude/CLAUDE.md</code>，因为 user-level 优先级最高</li>
-<li>D. 运行 <code>/memory</code> 强制重新加载规则</li>
+<li>A. Rewrite the rule to be more specific, emphasise it and move it to the top of CLAUDE.md.</li>
+<li>B. Add <code>Read(./.env)</code> to <code>permissions.deny</code> in <code>.claude/settings.json</code>.</li>
+<li>C. Move the rule to <code>~/.claude/CLAUDE.md</code>, because user-level memory takes precedence over project memory.</li>
+<li>D. Run <code>/memory</code> at the start of each session to make sure the rule is loaded.</li>
 </ul>
-<p><strong>正确答案：B</strong></p>
+<p><strong>Answer: B.</strong></p>
 <ul>
-<li><strong>A 错</strong>：CLAUDE.md 以 user message 投喂，官方明说 "no guarantee of strict compliance"，措辞再狠也是引导不是强制。这个干扰项诱人在于"更用力写规则"是很多人的第一直觉。</li>
-<li><strong>B 对</strong>：<code>permissions.deny</code> 由客户端强制执行，"enforced by the client regardless of what Claude decides"。这是硬拦截层。</li>
-<li><strong>C 错</strong>：user-level 并不覆盖 project-level——文档明确是 concatenate 不 override；而且 <code>~/.claude</code> 不进 git，队友那台机器没有这条规则。"优先级最高"本身就是被官方否认的误解。</li>
-<li><strong>D 错</strong>：<code>/memory</code> 只列出已加载的文件，既不触发加载也不做强制。它是诊断工具，被误当成"刷新配置"的按钮。</li>
+<li><strong>A.</strong> CLAUDE.md is guidance that the model reads. Stronger wording raises compliance without guaranteeing it.</li>
+<li><strong>B.</strong> Correct. Permission rules are enforced by the client whatever the model decides. In the Exam Guide's terms, a prohibition belongs in settings permissions or a hook.</li>
+<li><strong>C.</strong> User and project memory files are combined, and neither turns guidance into enforcement. A file under <code>~/.claude</code> also does not reach teammates.</li>
+<li><strong>D.</strong> <code>/memory</code> shows which memory files are loaded, which helps diagnose a missing rule. This rule was loaded and not followed.</li>
 </ul>
 
 <h3>第 2 题</h3>
-<p>留学生求职工具 monorepo 里，<code>.test.ts</code> 测试文件散落在 40+ 个功能目录。团队想让"测试必须覆盖 happy path + 边界"这条约定<strong>只在编辑测试文件时</strong>加载，写 React 组件时别占 context。怎么配最对？</p>
+<p>In a monorepo, <code>.test.ts</code> files are spread across more than 40 feature directories. The team wants the convention "tests cover the happy path and the edge cases" to load only when test files are being edited, without using context while React components are written. Which configuration fits best?</p>
 <ul>
-<li>A. 在 40+ 个目录各放一份 directory-level CLAUDE.md</li>
-<li>B. 写进 repo 根 CLAUDE.md，让它全局生效</li>
-<li>C. 做成一个 skill，让 Claude always-on 自动调它</li>
-<li>D. 在 <code>.claude/rules/testing.md</code> 用 <code>paths: ["**/*.test.ts"]</code> frontmatter</li>
+<li>A. Place a directory-level CLAUDE.md with the convention in each of the feature directories.</li>
+<li>B. Put the convention in the root CLAUDE.md so it applies everywhere.</li>
+<li>C. Create a testing-conventions skill and rely on its description so Claude loads it when it judges the task relevant.</li>
+<li>D. Create <code>.claude/rules/testing.md</code> with <code>paths: [&quot;**/*.test.ts&quot;]</code> in its frontmatter.</li>
 </ul>
-<p><strong>正确答案：D</strong></p>
+<p><strong>Answer: D.</strong></p>
 <ul>
-<li><strong>A 错</strong>：40+ 份拷贝，改一条约定要改 40+ 处，必然 drift。看着"就近生效"很合理，实际是维护灾难。</li>
-<li><strong>B 错</strong>：root CLAUDE.md 每个 session 都全量加载，写 React 时测试规则也在烧 token，正好违背了"只在编辑测试时加载"。</li>
-<li><strong>C 错</strong>：skill 是按需任务型（调用时才加载），不是"随文件类型自动常驻的背景约定"；把它说成 always-on 本身就误解了 skill。</li>
-<li><strong>D 对</strong>：path-scoped rule 只在 Claude 读到匹配 glob 的文件时进 context，正是为"跨目录文件类型约定 + token 效率"设计的。</li>
+<li><strong>A.</strong> Forty copies must be kept identical by hand, and each one loads for every file in its directory, components included.</li>
+<li><strong>B.</strong> The root CLAUDE.md loads in every session, so the convention uses context during component work as well.</li>
+<li><strong>C.</strong> A skill loads when the model decides the task calls for it or when someone invokes it. The requirement is tied to a file pattern, and a skill does not guarantee that.</li>
+<li><strong>D.</strong> Correct. A path-scoped rule loads when Claude works on files matching the glob, wherever they sit in the tree.</li>
 </ul>
 
 <h3>第 3 题</h3>
-<p>你写了个 <code>PreToolUse</code> hook 拦截 <code>rm -rf</code>：脚本检测到危险命令时往 stderr 打了原因并 <code>exit 1</code>。但 Claude 照样把命令跑了。为什么？</p>
+<p>You wrote a <code>PreToolUse</code> hook to stop <code>rm -rf</code>. When the script detects the command it writes the reason to stderr and runs <code>exit 1</code>. Claude still executed the command. Why?</p>
 <ul>
-<li>A. 只有 <code>exit 2</code> 才阻断动作；<code>exit 1</code> 被当成非阻断错误，动作照常继续</li>
-<li>B. <code>PreToolUse</code> 不能拦 Bash，只能拦 Edit 类工具</li>
-<li>C. hook 必须先加进 <code>settings.json</code> 的 <code>allow</code> 列表才会生效</li>
-<li>D. stderr 不会回传给 Claude，必须改用 stdout</li>
+<li>A. Only exit code 2 blocks the action. Exit code 1 is treated as a non-blocking error and the tool call proceeds.</li>
+<li>B. <code>PreToolUse</code> hooks cannot block the Bash tool; they apply to file-editing tools.</li>
+<li>C. A hook takes effect only after it is listed under <code>permissions.allow</code> in <code>settings.json</code>.</li>
+<li>D. Hook output on stderr is discarded; the reason has to be written to stdout to block.</li>
 </ul>
-<p><strong>正确答案：A</strong></p>
+<p><strong>Answer: A.</strong></p>
 <ul>
-<li><strong>A 对</strong>：官方警告得很死，"only exit code 2 blocks the action... treats exit code 1 as a non-blocking error and proceeds"。<code>exit 1</code> 是 Unix 惯用失败码，正因如此最容易顺手写错。</li>
-<li><strong>B 错</strong>：<code>PreToolUse</code> 对任意工具（含 Bash）都能阻断，命中就拦。</li>
-<li><strong>C 错</strong>：hook 不进 <code>permissions.allow</code>，两套机制不搭界。</li>
-<li><strong>D 错</strong>：恰好反了——<code>exit 2</code> 时 stderr 正是回传给 Claude 的错误信息通道。</li>
+<li><strong>A.</strong> Correct. In Claude Code hooks, exit code 2 is the blocking code. <code>exit 1</code> is the habitual Unix failure code, which is why this mistake is common.</li>
+<li><strong>B.</strong> <code>PreToolUse</code> can block any tool that its matcher selects, Bash included.</li>
+<li><strong>C.</strong> Hooks and permission rules are separate mechanisms. A hook is not registered through the allow list.</li>
+<li><strong>D.</strong> With exit code 2, stderr is the channel that carries the reason back to Claude.</li>
 </ul>
 
 <h3>第 4 题</h3>
-<p>你在一个大 repo 里让 Claude 排查 bug，需要先 grep 几十个文件、翻一堆日志才能定位，但你不想让这些中间输出塞满主对话 context。最合适的做法是？</p>
+<p>You ask Claude Code to find a bug in a large repository. Locating it means searching dozens of files and reading long logs, and you do not want that intermediate output to fill the main conversation. What is the most suitable approach?</p>
 <ul>
-<li>A. 把相关日志都贴进 CLAUDE.md，让 Claude 直接读</li>
-<li>B. 开 <code>bypassPermissions</code> 模式，让它跑快点少产生输出</li>
-<li>C. 用一个 subagent 做定位，它在独立 context window 里跑、只回传 summary</li>
-<li>D. 每读完一个文件就 <code>/compact</code> 一次，随时压缩</li>
+<li>A. Reference the log files from CLAUDE.md with <code>@import</code> so they are available from the start of the session.</li>
+<li>B. Start the session in plan mode so Claude explores without making changes.</li>
+<li>C. Delegate the search to a subagent, which works in its own context window and returns a summary.</li>
+<li>D. Run <code>/compact</code> after each file is read.</li>
 </ul>
-<p><strong>正确答案：C</strong></p>
+<p><strong>Answer: C.</strong></p>
 <ul>
-<li><strong>A 错</strong>：CLAUDE.md 是放常驻指令的，不是临时日志缓冲；而且它每 session 全量加载，塞日志纯属浪费 context。</li>
-<li><strong>B 错</strong>：<code>bypassPermissions</code> 只是跳过权限确认，和 context 占用完全无关。这个干扰项蹭"加速"的直觉。</li>
-<li><strong>C 对</strong>：subagent "runs in its own context window... returns only the summary"，正是为隔离 verbose 探索、保持主对话干净而设计。</li>
-<li><strong>D 错</strong>：频繁 compact 有信息损耗且开销大，也不解决"探索输出污染主线程"这个根因。</li>
+<li><strong>A.</strong> Imported files are loaded into context in full at session start, which is the outcome you are trying to avoid.</li>
+<li><strong>B.</strong> Plan mode stops edits. The files and logs Claude reads while planning still land in the main context.</li>
+<li><strong>C.</strong> Correct. The Exam Guide describes subagent delegation, including the Explore subagent, for isolating verbose discovery output and returning summaries.</li>
+<li><strong>D.</strong> <code>/compact</code> helps when context has filled up, at the cost of detail. Running it after every file loses findings and still routes all output through the main thread first.</li>
 </ul>
 
 <h3>第 5 题</h3>
-<p>匠人团队想让所有人 clone repo 后就能用同一个 <code>/deploy</code> 命令，还要接上团队共用的 Notion MCP server。哪组配置对？</p>
+<p>A team wants everyone who clones the repository to have the same <code>/deploy</code> command and the same shared Notion MCP server. Which configuration achieves both?</p>
 <ul>
-<li>A. <code>/deploy</code> 放 <code>~/.claude/commands/</code>；Notion 用 <code>claude mcp add --scope local</code></li>
-<li>B. <code>/deploy</code> 放 <code>.claude/skills/deploy/SKILL.md</code> 并提交进 git；Notion 用 <code>claude mcp add --transport http notion &lt;url&gt; --scope project</code>（写进 <code>.mcp.json</code>）</li>
-<li>C. <code>/deploy</code> 放 <code>.claude/commands/</code>，但 MCP server 只能每人手动 <code>mcp add</code>，没法团队共享</li>
-<li>D. 把 <code>/deploy</code> 流程写进 CLAUDE.md 当一段说明；Notion 配到 <code>~/.claude.json</code></li>
+<li>A. Put <code>/deploy</code> in <code>~/.claude/commands/</code>, and add Notion with <code>claude mcp add --scope local</code>.</li>
+<li>B. Commit <code>/deploy</code> as <code>.claude/skills/deploy/SKILL.md</code>, and add Notion with <code>claude mcp add --transport http notion &lt;url&gt; --scope project</code>, which writes <code>.mcp.json</code>.</li>
+<li>C. Commit <code>/deploy</code> under <code>.claude/commands/</code>, and have each person add the Notion server themselves, because MCP servers cannot be shared through the repository.</li>
+<li>D. Describe the deploy steps in CLAUDE.md, and configure Notion in <code>~/.claude.json</code>.</li>
 </ul>
-<p><strong>正确答案：B</strong></p>
+<p><strong>Answer: B.</strong></p>
 <ul>
-<li><strong>A 错</strong>：<code>~/.claude/</code> 是个人路径不进 git，队友 clone 拿不到；MCP 的 local scope 存 <code>~/.claude.json</code> 同样只有你自己有。两处都不共享。</li>
-<li><strong>B 对</strong>：project skill 进 git 全队共享；MCP <code>--scope project</code> 写进 repo 根的 <code>.mcp.json</code> 随 git 分发（队友首次会看到待批准）。两者都是团队共享的正解。关键判据是"进 git 的项目级"——放 <code>.claude/commands/deploy.md</code> 并提交同样能共享，不取决于它算 skill 还是 command，所以这题不押"合没合并"。</li>
-<li><strong>C 错</strong>：前半对（<code>.claude/commands/</code> 能共享），但"MCP 没法团队共享"是错的——project scope 就是为共享设计的。半对最诱人。</li>
-<li><strong>D 错</strong>：把任务型流程塞 CLAUDE.md 违反"任务 workflow 用 skill"的原则；<code>~/.claude.json</code> 是本地私有，团队看不到。</li>
+<li><strong>A.</strong> Both locations are personal. Nothing under <code>~/.claude/</code> or at local scope reaches a teammate who clones the repository.</li>
+<li><strong>B.</strong> Correct. A project skill and a project-scoped <code>.mcp.json</code> both travel with the repository. Teammates are asked to approve the server on first use. A committed <code>.claude/commands/deploy.md</code> would share the command equally well.</li>
+<li><strong>C.</strong> The first half works. The second half is wrong: project scope exists so that MCP servers can be shared through version control.</li>
+<li><strong>D.</strong> Steps written in CLAUDE.md are guidance loaded into every session, not a command, and <code>~/.claude.json</code> is private to one machine.</li>
 </ul>
 
 <h2>再练一步：无人值守的夜间任务</h2>
-<p>团队每晚用 <code>claude -p</code> 自动修 lint。某晚它在一个修不好的文件上反复重试，第二天大家才看到账单。下面四种改法，哪个先做？A. 把流水线的 job 超时从 3 小时调到 1 小时；B. 在 prompt 里写“最多试 5 次”；C. 加上 <code>--max-turns</code> 和 <code>--max-budget-usd</code>；D. 换一个更便宜的模型。</p>
-<p>选 <strong>C</strong>。它让 Claude Code 在碰到轮数或花费上限时自己停，正对病根。A 是从外面掐掉进程，一小时里照样可能花很多；B 是请求，不是限制；D 只是让失控便宜一点。</p>
+<p>A team runs <code>claude -p</code> every night to fix lint errors. One night it retried a file it could not fix over and over, and the team saw the bill the next morning. Which change should come first?</p>
+<ul>
+<li>A. Cut the pipeline job timeout from three hours to one.</li>
+<li>B. Add "try at most five times" to the prompt.</li>
+<li>C. Add <code>--max-turns</code> and <code>--max-budget-usd</code> to the command.</li>
+<li>D. Switch the job to a cheaper model.</li>
+</ul>
+<p><strong>Answer: C.</strong></p>
+<ul>
+<li><strong>A.</strong> The timeout stops the process from outside. An hour of retries can still cost a lot.</li>
+<li><strong>B.</strong> A sentence in the prompt is a request. Nothing enforces it.</li>
+<li><strong>C.</strong> Correct. Turn and spend limits make Claude Code stop itself when it reaches either one, which addresses the runaway directly.</li>
+<li><strong>D.</strong> A cheaper model makes the same runaway less expensive without preventing it.</li>
+</ul>
 
 <h2>官方文档引用</h2>
 <ul>

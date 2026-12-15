@@ -76,75 +76,84 @@
 <p>整体准确率好看，可能正盖着某一种单据、某一个字段错得很多。减少人工之前，先<strong>按文档类型和字段分开看</strong>。让模型给每个字段打信心分，再<strong>用标注好的样本校准</strong>，定出多少分以下送人工。高信心的也要<strong>分层抽样</strong>持续抽查，才能发现新出现的错法。人手有限，先看低信心的和原件自己前后矛盾的。</p>
 
 <h2>自测 5 题</h2>
-<h3>Q1. 双语客服 agent 每轮都调订单查询工具，返回一堆字段，几十轮后模型开始忘记前面的结论。最省事、最不容易出错的减负做法是？</h3>
+<h3>第 1 题</h3>
+<p>A support agent calls an order lookup tool on every turn, and each result returns many fields. After a few dozen turns the model starts losing earlier conclusions. Which way of reducing the load is the least effort and the least error-prone?</p>
 <ul>
-<li>A. 把模型换到 1M 窗口的版本，多出来的空间够塞</li>
-<li>B. 配 context editing 的 <code>clear_tool_uses_20250919</code>，设好 <code>trigger</code> 阈值和 <code>keep</code>，旧工具结果自动清成占位符</li>
-<li>C. 每轮请求前手动从历史里删掉最早几条消息</li>
-<li>D. 在 system prompt 里叮嘱模型"忽略旧的工具结果，只看最近的"</li>
+<li>A. Move to a model with a 1M-token context window so everything fits.</li>
+<li>B. Configure context editing with <code>clear_tool_uses_20250919</code>, setting a <code>trigger</code> threshold and a <code>keep</code> count, so older tool results are replaced with placeholders automatically.</li>
+<li>C. Before each request, delete the earliest few messages from the history by hand.</li>
+<li>D. Tell the model in the system prompt to ignore old tool results and use only the most recent ones.</li>
 </ul>
-<p><strong>正确答案：B。</strong></p>
+<p><strong>Answer: B.</strong></p>
 <ul>
-<li>A 错：加大窗口治标不治本，context rot 依旧存在，token 还更贵。官方明说"more context isn't automatically better"。</li>
-<li>B 对：这正是 <code>clear_tool_uses_20250919</code> 的设计——按 input_tokens 阈值自动清最旧的工具结果、保留最近 <code>keep</code> 个、换成占位文本让模型知道被清过。自动、可控、不破坏连贯。</li>
-<li>C 诱人但错：API 无状态，历史是你手动带的，随手删中间消息会破坏对话连贯，模型会失忆，还容易删错。</li>
-<li>D 错：prompt 层的"请忽略"约束不可靠，那些 token 照样占着窗口、照样计费，rot 一点没解决。</li>
+<li><strong>A.</strong> A larger window postpones the problem. Stale tool output still accumulates and competes for attention, and each request costs more.</li>
+<li><strong>B.</strong> Correct. This strategy clears the oldest tool results once input tokens pass the threshold, keeps the most recent ones, and leaves placeholder text so the model knows something was removed.</li>
+<li><strong>C.</strong> Hand-deleting messages risks removing a tool call without its result, or a fact that is still needed, and it has to be maintained in your own code.</li>
+<li><strong>D.</strong> The old results stay in the window and are still billed. An instruction to ignore them is not reliably followed.</li>
 </ul>
-<h3>Q2.（生产里用得上，考试不考缓存细节）给留学生做的求职工具，system prompt 里有一大段固定的岗位知识库 + 简历评分规则，每次请求还会附上用户当次的简历。想用 prompt caching 省钱，怎么摆内容和 breakpoint？</h3>
+
+<h3>第 2 题</h3>
+<p>(Useful in production; the exam does not test caching details.) A job-search tool has a long, fixed block of role knowledge and résumé scoring rules in its system prompt, and each request adds the user's résumé. To save cost with prompt caching, how should the content and the <code>cache_control</code> breakpoint be arranged?</p>
 <ul>
-<li>A. 固定的知识库 + 评分规则放前面，<code>cache_control</code> breakpoint 打在这段静态内容末尾，用户简历放后面</li>
-<li>B. 用户简历放最前面并加 breakpoint，因为它最重要</li>
-<li>C. 给每一条消息都加一个 breakpoint，命中率最高</li>
-<li>D. 所有内容都用 <code>ttl: "1h"</code>，因为缓存越久一定越省</li>
+<li>A. Put the fixed knowledge and scoring rules first, set the breakpoint at the end of that static block, and place the résumé after it.</li>
+<li>B. Put the résumé first with a breakpoint on it, because it is the most important content.</li>
+<li>C. Add a breakpoint to every message for the highest hit rate.</li>
+<li>D. Use <code>ttl: &quot;1h&quot;</code> on everything, because a longer cache lifetime always costs less.</li>
 </ul>
-<p><strong>正确答案：A。</strong></p>
+<p><strong>Answer: A.</strong></p>
 <ul>
-<li>A 对：缓存按 <code>tools</code>→<code>system</code>→<code>messages</code> 顺序逐前缀匹配，静态内容必须在前、breakpoint 打在静态块末尾，易变的用户输入在后，才稳定命中。</li>
-<li>B 错：把每次都变的简历放最前面，前缀每次都不同，后面的静态内容永远匹配不上，等于完全没缓存。</li>
-<li>C 错：最多只有 4 个 breakpoint，逐条加既超上限也没意义。</li>
-<li>D 诱人但错：1h 写入是 2x 基础价，5m 只要 1.25x。内容若不会隔那么久复用，1h 反而更贵。</li>
+<li><strong>A.</strong> Correct. The cache matches a prefix in the order <code>tools</code>, <code>system</code>, <code>messages</code>. Stable content has to come first with the breakpoint at its end, and content that changes per request goes after.</li>
+<li><strong>B.</strong> A résumé that differs on every request changes the prefix every time, so nothing after it can match.</li>
+<li><strong>C.</strong> A request allows at most four breakpoints, and breakpoints on changing content cache nothing useful.</li>
+<li><strong>D.</strong> A one-hour cache write costs 2x the base input price against 1.25x for five minutes. It pays off only if the content is reused across that longer gap.</li>
 </ul>
-<h3>Q3. 华人学员的 AI 产品要基于一本 500 页产品手册回答用户问题，手册偶尔更新。上下文该怎么设计？</h3>
+
+<h3>第 3 题</h3>
+<p>An AI product has to answer questions from a 500-page product manual that is updated occasionally. How should the context be designed?</p>
 <ul>
-<li>A. 把整本手册塞进 system prompt，配 prompt caching 缓存起来就不占成本了</li>
-<li>B. 直接上 1M 窗口的模型，一次把手册全塞进去让模型自己找</li>
-<li>C. 用 just-in-time 检索：存手册的索引/片段路径，运行时按当前问题动态拉相关几段进上下文</li>
-<li>D. 每次请求把手册切成小块轮流塞一部分，凑几轮把全书过一遍</li>
+<li>A. Put the whole manual in the system prompt and cache it, so it no longer adds cost.</li>
+<li>B. Use a model with a 1M-token window, load the whole manual in one go and let the model find what it needs.</li>
+<li>C. Retrieve just in time: keep an index or section paths, and load the few relevant sections for each question at run time.</li>
+<li>D. Split the manual into chunks and send a different chunk on each request, so the whole book is covered over several turns.</li>
 </ul>
-<p><strong>正确答案：C。</strong></p>
+<p><strong>Answer: C.</strong></p>
 <ul>
-<li>A 诱人但错：caching 只改计费，缓存的前缀<strong>照样占 context window</strong>，500 页全程在窗口里，context rot 照样发生。</li>
-<li>B 错：大窗口不解决 rot，token 越多召回越差，还慢还贵。</li>
-<li>C 对：官方推荐的按需检索——握轻量标识符、运行时动态载入相关片段，上下文保持精简、只放高信号 token。</li>
-<li>D 错：手动分块轮流塞既低效又容易丢上下文，不是官方倡导的按相关性检索。</li>
+<li><strong>A.</strong> Caching changes what the tokens cost. The cached manual still occupies the context window on every request and still dilutes attention.</li>
+<li><strong>B.</strong> Fitting in the window is not the same as being used well. Recall drops as irrelevant tokens grow, and each request is slower and more expensive.</li>
+<li><strong>C.</strong> Correct. Holding lightweight references and loading relevant passages on demand keeps the context small and high-signal, and an update to the manual only changes the retrieved source.</li>
+<li><strong>D.</strong> Rotation chooses chunks by position, not by relevance to the question, so the passage that answers it is usually not the one in context.</li>
 </ul>
-<h3>Q4. 一个帮学员分步骤搭简历网站的 agent 任务要跨好几天，中途 context 随时可能被重置。怎么保证下次会话能接着上次干，而不是从头开始？</h3>
+
+<h3>第 4 题</h3>
+<p>An agent helps a learner build a résumé website step by step over several days, and its context may be reset at any point. How do you make the next session continue where the last one stopped?</p>
 <ul>
-<li>A. 靠 prompt caching 把上一次的对话缓存下来，下次自动接上</li>
-<li>B. 每次新会话都把上一次的完整历史全部重新塞进请求</li>
-<li>C. 依赖 API 服务端记住这个 session 的进度</li>
-<li>D. 用 memory tool，把进度日志和功能清单写进 <code>/memories</code>，新会话先 <code>view</code> 恢复状态再继续</li>
+<li>A. Rely on prompt caching to keep the previous conversation available for the next session.</li>
+<li>B. Resend the complete history of every earlier session at the start of each new one.</li>
+<li>C. Pass the previous response's <code>id</code> in the next session so the Messages API reloads that conversation.</li>
+<li>D. Use the memory tool: write a progress log and feature checklist under <code>/memories</code>, and have each new session read them before continuing.</li>
 </ul>
-<p><strong>正确答案：D。</strong></p>
+<p><strong>Answer: D.</strong></p>
 <ul>
-<li>A 错：缓存是省钱机制，5m/1h 就过期，不是持久状态存储，跨天靠不住。</li>
-<li>B 诱人但错：历史会滚雪球撞窗口上限、又贵又慢，而且未必存着完整历史。</li>
-<li>C 错：Messages API 无状态，服务端不替你记 session。</li>
-<li>D 对：这正是 memory tool 的多会话模式——初始会话建 progress log + checklist，后续会话开场先 <code>view /memories</code> 恢复，结束前更新进度。官方注入的协议就一句核心："ASSUME INTERRUPTION"。</li>
+<li><strong>A.</strong> A cache entry lasts five minutes or an hour and exists to reduce cost. It is not durable state.</li>
+<li><strong>B.</strong> The history grows with every session until it no longer fits, and it gets slower and more expensive long before that.</li>
+<li><strong>C.</strong> The Messages API is stateless. Each request carries its own conversation, and a response id does not restore one.</li>
+<li><strong>D.</strong> Correct. This is the memory tool's multi-session pattern: record progress in files, read them at the start of the next session, update them before stopping. The Exam Guide describes the same idea as scratchpad files that persist key findings across context boundaries.</li>
 </ul>
-<h3>Q5. 一通双语客服对话特别长，input token 已逼近模型窗口上限，但用户还在继续问。既要让对话能接着走，又要尽量不丢前面的关键信息，最合适的机制是？</h3>
+
+<h3>第 5 题</h3>
+<p>A support conversation has become very long and its input tokens are near the model's window limit, but the user keeps asking questions. Which mechanism lets the conversation continue while keeping as much of the earlier key information as possible?</p>
 <ul>
-<li>A. 直接把最早的那批消息截掉腾空间</li>
-<li>B. 开 server-side compaction（<code>compact_20260112</code>），到阈值时服务端自动把早期对话总结成 summary 后继续</li>
-<li>C. 靠 context awareness 注入的 token budget 标签，模型看到剩余空间会自己压缩</li>
-<li>D. 什么都不做，等撞上限模型会自动优雅降级</li>
+<li>A. Drop the earliest messages to make room.</li>
+<li>B. Enable server-side compaction (<code>compact_20260112</code>), so that at the threshold the server summarises the earlier conversation and continues from the summary.</li>
+<li>C. Rely on context awareness: the model sees its remaining token budget and compresses the history itself.</li>
+<li>D. Raise <code>max_tokens</code> so the model has more room to keep answering.</li>
 </ul>
-<p><strong>正确答案：B。</strong></p>
+<p><strong>Answer: B.</strong></p>
 <ul>
-<li>A 错：粗暴截断最早消息，恰恰会丢掉早期的关键事实（学员报的课、争议起因）。</li>
-<li>B 对：compaction 就是为这个设计的——到 <code>trigger</code> 阈值（默认 input_tokens 150000）服务端总结早期对话进 <code>&lt;summary&gt;</code> 块，之后请求丢掉 compaction 块之前的内容，让对话越过窗口上限继续。</li>
-<li>C 诱人但错：context awareness 只是把剩余 token 预算<strong>告诉</strong>模型（如 <code>&lt;system_warning&gt;Token usage: 35000/200000&lt;/system_warning&gt;</code>），它自己不会去压缩历史。</li>
-<li>D 错：在 4.5+ 模型上撞上限是以 <code>stop_reason: "model_context_window_exceeded"</code> 停下，不是优雅降级；更早的模型直接报错。</li>
+<li><strong>A.</strong> Truncation discards early facts, such as which course the learner bought and how the dispute began.</li>
+<li><strong>B.</strong> Correct. At the <code>trigger</code> threshold (150,000 input tokens by default) the server writes a summary, and later requests continue from it. Summaries can blur exact numbers and dates, so keep those in a separate facts block as well.</li>
+<li><strong>C.</strong> Context awareness tells the model how much budget remains. It does not rewrite or shorten the history.</li>
+<li><strong>D.</strong> <code>max_tokens</code> caps the length of the output. It adds nothing to the context window.</li>
 </ul>
 
 <h2>官方文档引用</h2>

@@ -83,50 +83,85 @@
 
 <h2>自测 5 题</h2>
 
-<p><strong>Q1.</strong> 双语客服分类器上线后，team 发现约每 40 条工单就有 1 条输出不是合法 JSON，导致下游解析报错。有人提议在 system prompt 里用全大写加粗写 "You MUST ALWAYS return valid JSON, NO EXCEPTIONS"。最该做的是？</p>
+<h3>第 1 题</h3>
+<p>A bilingual ticket classifier returns invalid JSON for about one ticket in forty, and the downstream parser fails. A teammate proposes adding "You MUST ALWAYS return valid JSON, NO EXCEPTIONS" to the system prompt. What is the best action?</p>
 <ul>
-<li>A. 照做，把这条指令改成全大写加粗、措辞再强硬一点</li>
-<li>B. 把分类定义成工具，用 <code>input_schema</code> 约束字段，<code>tool_choice</code> 设 <code>any</code> 并给工具设 <code>strict: true</code></li>
-<li>C. 把 <code>temperature</code> 调成 0，保证输出稳定不再出错</li>
-<li>D. 在下游写一段正则后处理，把返回里多包的 markdown 代码块和多余逗号剥掉再 <code>JSON.parse</code></li>
+<li>A. Adopt the proposal and make the wording stronger still.</li>
+<li>B. Define the classification as a tool with an <code>input_schema</code>, set <code>tool_choice</code> to <code>any</code> and set <code>strict: true</code> on the tool.</li>
+<li>C. Lower <code>temperature</code> to 0 so the output is stable.</li>
+<li>D. Post-process the response with regular expressions that strip code fences and trailing commas before <code>JSON.parse</code>.</li>
 </ul>
-<p><strong>正确答案：B。</strong> 不合法 JSON 是语法层问题，<code>tool_use</code> + JSON Schema 从机制上消除它，<code>any</code> + <code>strict</code> 还保证入参严格符合 schema。A 是典型的"加强指令=确定性假象"，措辞救不了周期性解析失败。C 错在 temperature 0 也不保证确定性、更管不了 JSON 合法性。D 是工程里最常见的兜底——正则修补治标不治本，模型下次换个花样（漏个引号、字段名带空格、多包一层解释）正则又漏，等于永远在追着 breakage 打补丁，不如从机制上根除。</p>
+<p><strong>Answer: B.</strong></p>
+<ul>
+<li><strong>A.</strong> Emphasis lowers the error rate somewhat. A recurring parse failure needs a mechanism, and wording is not one.</li>
+<li><strong>B.</strong> Correct. Tool use with a JSON schema removes syntax errors by construction, and strict mode keeps the arguments conformant to the schema.</li>
+<li><strong>C.</strong> Lower temperature reduces variation in wording. It places no constraint on syntax.</li>
+<li><strong>D.</strong> Each pattern repairs one known breakage. The next variation, such as a missing quote, gets through, so the patching never ends.</li>
+</ul>
 
-<p><strong>Q2.</strong> 留学生简历字段抽取，指令已经写得很详细，但抽出来的"工作经历"格式在不同简历间飘——有的抽成 STAR 式成就句、有的并成一段自述、有的把几段经历挤成一行、有的干脆漏抽。最有效的改法是？</p>
+<h3>第 2 题</h3>
+<p>A résumé parser has detailed instructions, yet the extracted "work experience" varies between documents: achievement sentences in one, a single paragraph in another, several roles merged into one line, or nothing at all. What is the most effective change?</p>
 <ul>
-<li>A. 把 instructions 再写长一倍，把每种写法都用文字描述一遍</li>
-<li>B. 把 <code>temperature</code> 调到 0</li>
-<li>C. 加 3–5 个 few-shot 示例，覆盖简历里几种典型经历写法（倒序时间线、STAR 式成就句、一段式个人陈述），每个示例连同期望抽出的结构一起给</li>
-<li>D. 先加一步让模型把每份简历改写成统一模板，再从模板里抽字段</li>
+<li>A. Double the length of the instructions and describe each résumé style in prose.</li>
+<li>B. Lower <code>temperature</code> to 0.</li>
+<li>C. Add three to five few-shot examples covering the typical styles (reverse-chronological list, achievement sentences, one-paragraph summary), each paired with the expected structured output.</li>
+<li>D. Add a first step that rewrites each résumé into a uniform template, then extract from the template.</li>
 </ul>
-<p><strong>正确答案：C。</strong> 格式不一致的首选解是 few-shot，示例直接示范目标形态，比把所有情况用文字讲一遍可靠。A 是把已经失效的手段加倍，指令再详细也覆盖不全所有写法。B 管随机性不管格式一致性。D 看着聪明其实更糟——多插一次生成调用会引入新的不确定性、成本和延迟翻倍，而"改写成统一模板"这步本身照样会飘，等于把两层不稳定叠在一起。</p>
+<p><strong>Answer: C.</strong></p>
+<ul>
+<li><strong>A.</strong> This repeats the approach that is already failing. Prose cannot enumerate every layout.</li>
+<li><strong>B.</strong> Temperature affects randomness between runs. The inconsistency here is between different inputs.</li>
+<li><strong>C.</strong> Correct. The Exam Guide names few-shot examples as the most effective technique for consistently formatted output and for handling varied document structures.</li>
+<li><strong>D.</strong> The rewrite is another generation step with its own variability, and it doubles cost and latency.</li>
+</ul>
 
-<p><strong>Q3.</strong> 给澳洲小生意做的收据抽取工具，schema 把 <code>abn</code>（供应商的 11 位 Australian Business Number）设成 required 字段。很多手写小票、路边摊收据根本没印 ABN，模型于是每次都编一个看着合规的 11 位号码填进去。怎么修？</p>
+<h3>第 3 题</h3>
+<p>A receipt extraction tool for small businesses marks <code>abn</code>, the supplier's 11-digit Australian Business Number, as a required field. Many handwritten receipts carry no ABN, and the model fills in a plausible 11-digit number each time. How do you fix it?</p>
 <ul>
-<li>A. 把 <code>abn</code> 改成 nullable（<code>"type": ["string","null"]</code>）并从 <code>required</code> 移除，让模型能诚实返回 null</li>
-<li>B. 在 system prompt 里加一句"收据上没有 ABN 就留空"</li>
-<li>C. 加一次复核调用，让第二次调用检查第一次抽的 ABN 对不对</li>
-<li>D. 干脆把 <code>abn</code> 字段从 schema 里删掉</li>
+<li>A. Make <code>abn</code> nullable (<code>&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]</code>) and remove it from <code>required</code>, so the model can return null.</li>
+<li>B. Add "leave the ABN empty if the receipt does not show one" to the system prompt.</li>
+<li>C. Add a second call that checks whether the ABN from the first call is correct.</li>
+<li>D. Remove the <code>abn</code> field from the schema.</li>
 </ul>
-<p><strong>正确答案：A。</strong> required 字段本身在逼模型给缺失信息编值，nullable + 移出 required 才让它能诚实返回 null——修的是 schema 设计这个根因。B 又回到"靠 prompt 措辞兜底"，required 的结构性压力还在，照样编。C 治标又更贵，源头小票上没印的号码，复核也变不出来。D 因噎废食——正规税务发票依法必须印 ABN，删字段等于把本来能抽到的也一起丢了。</p>
+<p><strong>Answer: A.</strong></p>
+<ul>
+<li><strong>A.</strong> Correct. A required field pushes the model to supply a value. The Exam Guide lists optional, nullable fields as the way to prevent fabrication when the source may lack the information.</li>
+<li><strong>B.</strong> The schema still demands a string, so the structural pressure to produce one remains.</li>
+<li><strong>C.</strong> A checker has the same receipt to work from. It can doubt the number but cannot find one that was never printed, and it adds cost.</li>
+<li><strong>D.</strong> Tax invoices do carry an ABN, and removing the field discards the values that could have been extracted correctly.</li>
+</ul>
 
-<p><strong>Q4.</strong> 团队要把 5000 条课程描述批量翻成中文，隔夜出结果完全可以；同一套翻译 prompt 还被一个面向用户的实时聊天功能调用。经理说"两边都切 Message Batches API，省 50% 成本"。正确判断是？</p>
+<h3>第 4 题</h3>
+<p>A team translates 5,000 course descriptions overnight, where a next-morning result is fine. The same translation prompt also serves a user-facing live chat feature. A manager proposes moving both to the Message Batches API to save 50%. What is the right call?</p>
 <ul>
-<li>A. 两边都迁 Batch，成本最优</li>
-<li>B. 两边都留同步 API 最稳妥</li>
-<li>C. 两边都迁 Batch，给实时聊天的每条请求配一个 <code>custom_id</code> 标好顺序，结果就能按提交顺序即时取回</li>
-<li>D. 只把隔夜批量翻译迁到 Batch，实时聊天功能留同步 API</li>
+<li>A. Move both to the Batch API for the lowest cost.</li>
+<li>B. Keep both on the synchronous API to be safe.</li>
+<li>C. Move both to the Batch API and give each chat request a <code>custom_id</code> so its result can be fetched in order as soon as it is ready.</li>
+<li>D. Move only the overnight translation job to the Batch API and keep the live chat on the synchronous API.</li>
 </ul>
-<p><strong>正确答案：D。</strong> Batch 异步、没有延迟保证、最长可能到 24 小时才出结果（跑不完直接过期），只适合能容忍延迟的隔夜批量。实时聊天有用户在线等，必须留同步 API。A 会让实时功能可能干等到 24 小时，直接不可用。B 白白放弃隔夜任务能省的一半成本。C 是双重误解：<code>custom_id</code> 只是用来把乱序返回的结果对回原请求（官方明确 Batch 结果可能不按提交顺序回来），它既不能让 Batch 变成实时接口，也改变不了"要等整批结束或满 24 小时才能取"这个前提。</p>
+<p><strong>Answer: D.</strong></p>
+<ul>
+<li><strong>A.</strong> Batch processing can take up to 24 hours with no latency guarantee, which a waiting user cannot accept.</li>
+<li><strong>B.</strong> This gives up the saving on a workload that tolerates delay.</li>
+<li><strong>C.</strong> <code>custom_id</code> matches each result to its request. It does not make batch processing fast or ordered.</li>
+<li><strong>D.</strong> Correct. The Batch API suits non-blocking, latency-tolerant work, and blocking, user-facing calls stay synchronous.</li>
+</ul>
 
-<p><strong>Q5.</strong> 有人把双语客服分类器的 prompt 改了一版，手动挑了 3 条工单试了试，说"感觉比之前准多了"，想直接上线。更靠谱的做法是？</p>
+<h3>第 5 题</h3>
+<p>Someone revised the ticket classifier prompt, tried three tickets by hand, said it "feels much more accurate" and wants to ship. What is the more reliable approach?</p>
 <ul>
-<li>A. 3 条都对就说明改好了，直接上线</li>
-<li>B. 让另一个同事再手动看 20 条，两人都觉得没问题就上线</li>
-<li>C. 把 <code>temperature</code> 调到 0 让结果稳定，稳定了就不用测</li>
-<li>D. 攒一个 30–50 条带正确 <code>category</code> 标注的 eval 集（含歧义工单、超长工单、乱填的恶意输入等边界），改前改后各跑一遍精确匹配准确率，用数字对比</li>
+<li>A. Run the same three tickets ten times each and ship if all thirty runs are correct.</li>
+<li>B. Have a second colleague review twenty tickets by hand, and ship if both people are satisfied.</li>
+<li>C. Ask Claude to compare the two prompt versions and explain which is better, then ship the one it prefers.</li>
+<li>D. Build an evaluation set of 30 to 50 tickets with the correct <code>category</code> labelled, including ambiguous, very long and malformed inputs, run both prompt versions on it and compare exact-match accuracy.</li>
 </ul>
-<p><strong>正确答案：D。</strong> 官方评估原则就是"更多题 + 可自动打分，好过更少题 + 高质量人工手判"，且 eval 集要镜像真实分布并塞边界情况（不相关/不存在数据、超长输入、歧义样本）；分类任务能用精确匹配算准确率，改前改后跑同一套才知道到底动没动。A 的 3 条样本毫无统计意义。B 手动看 20 条既主观又样本太小，正好踩了"少量人工手判"这个次优做法。C 把"输出稳定"当成"分类正确"，是偷换概念——temperature 0 也不保证确定性，更管不了对错。</p>
+<p><strong>Answer: D.</strong></p>
+<ul>
+<li><strong>A.</strong> Repeating three tickets measures consistency on those three. It says nothing about the tickets that were not tried.</li>
+<li><strong>B.</strong> Hand review of a small sample is subjective, and it cannot be repeated identically for the next prompt change.</li>
+<li><strong>C.</strong> This compares the prompts as text. It does not measure what either one does on real tickets.</li>
+<li><strong>D.</strong> Correct. Anthropic's evaluation guidance favours more cases with automated grading over a few hand-graded ones, with edge cases included. Classification can be graded by exact match, so before and after are directly comparable.</li>
+</ul>
 
 <h2>官方文档引用</h2>
 <ul>

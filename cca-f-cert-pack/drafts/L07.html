@@ -114,83 +114,83 @@ user      | 你所有项目       | 否                    | ~/.claude.json</cod
 
 <h2>自测 5 题</h2>
 <h3>第 1 题</h3>
-<p>双语客服 agent 的 <code>query_member_profile</code> 和 <code>query_learning_progress</code>，两个工具的 description <strong>已经扩写过</strong>、边界写清了，绝大多数问法都路由对了。但学员问「我这个月的课上到哪了」偶尔还是被调去查会员资料。你翻 system prompt，发现里面有一句「回答任何问题前，先确认学员的账户与订阅状态」。<strong>最该先做</strong>的是？</p>
+<p>A bilingual support agent has two tools, <code>query_member_profile</code> and <code>query_learning_progress</code>. Both descriptions have already been expanded with clear boundaries, and most requests route correctly. Still, "how far am I in this month's course?" is sometimes sent to the member profile tool. The system prompt contains the line "Before answering any question, confirm the learner's account and subscription status." What should you do first?</p>
 <ul>
-<li>A. 再往两个工具的 description 里塞更多例子，把这类问法讲得更细</li>
-<li>B. 改 system prompt 那句全局指令，别让它在每次回答前都强制先查账户、跟工具描述抢路由</li>
-<li>C. 在两个工具前面加一个 routing 分类器，先判意图再分发</li>
-<li>D. 把两个工具合并成一个带 action 参数的大工具</li>
+<li>A. Add more examples of this kind of question to both tool descriptions.</li>
+<li>B. Revise that system prompt line so it no longer pushes an account lookup before every answer.</li>
+<li>C. Put a routing classifier in front of the two tools to decide intent before dispatch.</li>
+<li>D. Merge the two tools into one with an <code>action</code> parameter.</li>
 </ul>
-<p><strong>正确答案：B</strong></p>
+<p><strong>Answer: B.</strong></p>
 <ul>
-<li><strong>B 对</strong>：description 已经写对了，剩下的偶发翻车来自 system prompt——里面对关键词敏感的措辞（「先确认账户状态」）会盖过工具描述，把模型拽去查会员资料。描述改对后仍偶发翻车，下一步就是回头查 prompt 有没有反向拉扯，这一步竞品常被忽略。</li>
-<li><strong>A 错</strong>：描述已经清楚了，再堆例子只是往 prompt 塞 token，动不了真正的根因（system prompt 冲突）。</li>
-<li><strong>C 过度工程</strong>：分类器绕开模型自带的语言理解、平白加一层基础设施，而问题本是一句 prompt 冲突。</li>
-<li><strong>D 不是第一步</strong>：合并工具是架构层改动、工作量大；这里两个工具职责本就该分开，冲突根因在 prompt 不在工具数量。</li>
+<li><strong>A.</strong> The descriptions are already clear. More examples add tokens without touching the instruction that is pulling the model the other way.</li>
+<li><strong>B.</strong> Correct. The Exam Guide lists reviewing system prompts for keyword-sensitive instructions that override well-written tool descriptions. When descriptions are sound and misrouting persists, the prompt is the next place to look.</li>
+<li><strong>C.</strong> A classifier adds infrastructure and bypasses the model's own language understanding, for a fault that is one sentence in a prompt.</li>
+<li><strong>D.</strong> Merging is an interface redesign. The two tools have distinct purposes, and the conflict sits in the prompt.</li>
 </ul>
 
 <h3>第 2 题</h3>
-<p>双语客服 bot 每收到一条留言，必须建一张结构化工单，按类别分四个工具：<code>create_refund_ticket</code> / <code>create_tech_ticket</code> / <code>create_course_ticket</code> / <code>create_visa_ticket</code>，各自 schema 不同。要求：一定要建某张工单、绝不回聊天文本，但<strong>事先不知道</strong>该归哪一类。<code>tool_choice</code> 该设成什么？</p>
+<p>A support bot must create a structured ticket for every incoming message. There are four tools with different schemas: <code>create_refund_ticket</code>, <code>create_tech_ticket</code>, <code>create_course_ticket</code> and <code>create_visa_ticket</code>. A ticket must always be created, a conversational reply is never acceptable, and the category is not known in advance. How should <code>tool_choice</code> be set?</p>
 <ul>
-<li>A. <code>{"type": "auto"}</code></li>
-<li>B. <code>{"type": "none"}</code></li>
-<li>C. <code>{"type": "any"}</code></li>
-<li>D. <code>{"type": "tool", "name": "create_refund_ticket"}</code></li>
+<li>A. <code>{&quot;type&quot;: &quot;auto&quot;}</code>, with a system prompt instruction to always call one of the ticket tools.</li>
+<li>B. <code>{&quot;type&quot;: &quot;auto&quot;}</code>, and resend the request whenever the response contains no <code>tool_use</code> block.</li>
+<li>C. <code>{&quot;type&quot;: &quot;any&quot;}</code></li>
+<li>D. <code>{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;create_refund_ticket&quot;}</code></li>
 </ul>
-<p><strong>正确答案：C</strong></p>
+<p><strong>Answer: C.</strong></p>
 <ul>
-<li><strong>C 对</strong>：<code>any</code> 强制模型必须调某个工具、但由它自选哪个——正好对应「必须结构化输出、但不确定该用哪个 schema」。</li>
-<li><strong>A 错</strong>：<code>auto</code> 允许模型直接回自然语言，保证不了一定建工单。</li>
-<li><strong>B 错</strong>：<code>none</code> 禁止调任何工具，与需求相反。</li>
-<li><strong>D 诱人但错</strong>：<code>tool</code> 会锁死到 <code>create_refund_ticket</code> 一类 schema，来的是技术故障或签证问题就建错单了。</li>
+<li><strong>A.</strong> Under <code>auto</code> the model may answer in text. An instruction makes that rarer; it does not rule it out.</li>
+<li><strong>B.</strong> Resending usually works in the end, but it costs extra calls and has no bound on how many, and the setting that gives the guarantee is available.</li>
+<li><strong>C.</strong> Correct. <code>any</code> requires a tool call and leaves the choice of tool to the model, which fits "must produce structured output, schema not known in advance".</li>
+<li><strong>D.</strong> Forcing one named tool files every message as a refund ticket, including technical faults and visa questions.</li>
 </ul>
 
 <h3>第 3 题</h3>
-<p>多 agent 客服系统里，子 agent 的 <code>lookup_visa_rule</code> 查一个冷门签证类别，库里确实没有对应规则——查询本身成功、只是结果为空。但工具返回时设了 <code>"is_error": true</code>。上游的 coordinator agent 一看到 <code>is_error</code>，判定这条链路「坏了」，直接把整个会话标记为系统故障、跳过后续步骤、弹出「服务暂时不可用」。根因该怎么修？</p>
+<p>In a multi-agent support system, a subagent's <code>lookup_visa_rule</code> tool looks up a rare visa category. The query succeeds and the knowledge base has no matching rule, but the tool returns <code>&quot;is_error&quot;: true</code>. The coordinator treats the path as broken, marks the session as a system failure and shows "service temporarily unavailable". What is the root-cause fix?</p>
 <ul>
-<li>A. 工具不该给「查询成功但无匹配」设 <code>is_error</code>，应作为正常空结果返回（写明「no matching rule found」）；<code>is_error</code> 只留给真正够不到数据源的失败。coordinator 就不会把空结果误判成系统故障</li>
-<li>B. 让 coordinator 忽略所有 <code>is_error</code>，一律当成非致命继续往下</li>
-<li>C. 在 <code>lookup_visa_rule</code> 外面包一层 try/catch，把返回吞掉不上报</li>
-<li>D. 给 coordinator 加一张「系统故障」白名单，把 <code>lookup_visa_rule</code> 排除在外</li>
+<li>A. Return "no matching rule found" as a normal empty result, and keep <code>is_error</code> for cases where the data source could not be reached.</li>
+<li>B. Have the coordinator treat every <code>is_error</code> as non-fatal and continue.</li>
+<li>C. Wrap <code>lookup_visa_rule</code> so that error flags are removed before results reach the coordinator.</li>
+<li>D. Add <code>lookup_visa_rule</code> to a list of tools whose errors the coordinator does not treat as system failures.</li>
 </ul>
-<p><strong>正确答案：A</strong></p>
+<p><strong>Answer: A.</strong></p>
 <ul>
-<li><strong>A 对</strong>：「够不到数据源的失败」和「查成功但无匹配」是两回事。空结果不是错误，标了 <code>is_error</code> 就是在源头给出错误信号，下游怎么处理都是在给一个假故障打补丁。修响应结构、别乱标 <code>is_error</code> 才是根治。</li>
-<li><strong>B 错</strong>：一刀切忽略所有 <code>is_error</code>，会把真正够不到数据源的失败也当成功，掩盖真错，比原问题更危险。</li>
-<li><strong>C 错</strong>：空结果压根不是异常，try/catch 抓不到；吞返回还会把真异常一起吞掉，变静默失败。</li>
-<li><strong>D 治标</strong>：白名单绕过了症状，没改「把空结果标成错误」的根因，换个工具犯同样毛病还得再加一条白名单。</li>
+<li><strong>A.</strong> Correct. The Exam Guide separates access failures, which need a retry decision, from valid empty results, which are successful queries with no match. Fixing the signal at the source lets every consumer act correctly.</li>
+<li><strong>B.</strong> This also hides the failures that are real, such as an unreachable data source.</li>
+<li><strong>C.</strong> Stripping the flag removes genuine failures along with the false one, which makes them silent.</li>
+<li><strong>D.</strong> An exception list handles this one tool. The next tool that labels an empty result as an error needs another entry, and the wrong signal is still being sent.</li>
 </ul>
 
 <h3>第 4 题</h3>
-<p>关于 MCP 的 host / client / server 架构，下面哪条说法<strong>正确</strong>？</p>
+<p>Which statement about the MCP host, client and server architecture is correct?</p>
 <ul>
-<li>A. 一个 MCP client 可以同时维护到多个 server 的连接，一对多复用</li>
-<li>B. MCP server 主动发起连接、连到 host 上</li>
-<li>C. MCP 只支持 stdio transport，无法用于远程 server</li>
-<li>D. host 为每个 server 各创建一个 MCP client，每个 client 维护一条到对应 server 的专属连接</li>
+<li>A. One MCP client maintains connections to several servers and multiplexes requests across them.</li>
+<li>B. An MCP server opens the connection to the host when the server starts.</li>
+<li>C. The host talks to servers directly; clients are an optional layer used only for remote servers.</li>
+<li>D. The host creates one MCP client per server, and each client maintains a dedicated connection to its server.</li>
 </ul>
-<p><strong>正确答案：D</strong></p>
+<p><strong>Answer: D.</strong></p>
 <ul>
-<li><strong>D 对</strong>：官方定义就是 host 协调多个 client，每个 server 对应一个 client、一条专属连接，是一对一。</li>
-<li><strong>A 错</strong>：把关系说反了——是一个 host 管多个 client，不是一个 client 连多个 server。</li>
-<li><strong>B 错</strong>：是 host（通过 client）发起并维护到 server 的连接，不是 server 反过来连 host。</li>
-<li><strong>C 错</strong>：除了 stdio，还有 Streamable HTTP transport 专门用于远程通信。</li>
+<li><strong>A.</strong> The one-to-many relationship is between a host and its clients. Each client serves a single server.</li>
+<li><strong>B.</strong> Connections are initiated from the host side, through a client. Servers do not dial in.</li>
+<li><strong>C.</strong> Every server connection goes through a client, whether the server is a local process on stdio or a remote one on Streamable HTTP.</li>
+<li><strong>D.</strong> Correct. This is the definition in the MCP architecture documentation: the host coordinates several clients, one per server.</li>
 </ul>
 
 <h3>第 5 题</h3>
-<p>团队要给 Claude Code 接公司<strong>内部自建的 Confluence</strong>（内部知识库），要求：配置进版本控制、全队共享同一套、但 API token 绝不写进 repo。正确做法是？</p>
+<p>A team wants to connect Claude Code to its self-hosted Confluence. The configuration must be in version control and shared by the whole team, and the API token must never be committed. Which setup meets all three requirements?</p>
 <ul>
-<li>A. 放 user scope（<code>~/.claude.json</code>），把 token 明文写在配置里</li>
-<li>B. 放项目根 <code>.mcp.json</code>（project scope），token 用 <code>${CONFLUENCE_TOKEN}</code> 环境变量展开，各人本地设自己的值</li>
-<li>C. 每个成员各自在 local scope 配一遍，互不共享</li>
-<li>D. 放项目根 <code>.mcp.json</code> 但把 token 明文填进去，再用 <code>.gitignore</code> 忽略这个文件、不让它进版本控制</li>
+<li>A. Add the server at user scope with <code>${CONFLUENCE_TOKEN}</code> expansion, and have each teammate run the same command on their machine.</li>
+<li>B. Define the server in the project-root <code>.mcp.json</code> and reference the token as <code>${CONFLUENCE_TOKEN}</code>, which each person sets locally.</li>
+<li>C. Have each teammate add the server at local scope with their own token.</li>
+<li>D. Define the server in the project-root <code>.mcp.json</code> with the token written in the file, and list the file in <code>.gitignore</code>.</li>
 </ul>
-<p><strong>正确答案：B</strong></p>
+<p><strong>Answer: B.</strong></p>
 <ul>
-<li><strong>B 对</strong>：project scope 的 <code>.mcp.json</code> 设计上就是要 check 进版本控制、全队共享；<code>${VAR}</code> 展开让 config 只引用变量名、secrets 不进 repo，token 轮换也不用改 config。</li>
-<li><strong>A 错</strong>：user scope 存在 <code>~/.claude.json</code>、不进版本控制也不共享，且明文写 token 违反「secrets 不进配置」。</li>
-<li><strong>C 错</strong>：local scope 只对本人本项目可见、不共享，达不到「全队同一套」。</li>
-<li><strong>D 自相矛盾</strong>：把 <code>.mcp.json</code> 加进 <code>.gitignore</code>，它就不进版本控制、全队也拿不到，直接违背「配置进版本控制、全队共享」；明文写 token 也照样违规。</li>
+<li><strong>A.</strong> User scope lives in <code>~/.claude.json</code> on each machine. The token stays out of the repository, but the configuration is not versioned and can drift between teammates.</li>
+<li><strong>B.</strong> Correct. Project scope in <code>.mcp.json</code> is meant to be committed and shared, and environment variable expansion keeps the credential out of the file.</li>
+<li><strong>C.</strong> Local scope is private to one person in one project, so there is no shared, versioned configuration.</li>
+<li><strong>D.</strong> Ignoring the file takes it out of version control, so the team no longer shares it, and a plaintext token still sits in a project file.</li>
 </ul>
 
 <h2>官方文档引用</h2>
