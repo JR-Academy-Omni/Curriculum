@@ -6,7 +6,7 @@ const manifest = JSON.parse(readFileSync("dist/manifest.json", "utf8"));
 const narration = JSON.parse(readFileSync("narration/script.json", "utf8"));
 const expectedSegments = narration.sections.flatMap(section => section.segments);
 const releaseBaseUrl = new URL("./", manifest.entryUrl);
-const expectedVoice = { provider: "ElevenLabs", name: "Amy", voiceId: "bhJUNIXWQQ94l8eI2VUf", model: "eleven_multilingual_v2", stability: 0.82, similarityBoost: 0.85, style: 0, useSpeakerBoost: true, speed: 0.92, seed: 20260721, contextSegments: 1 };
+const expectedVoice = { provider: "Volcengine Doubao", name: "Vivi", voiceId: "multi_female_vv_xi_v3_uranus_bigtts", model: "doubao-seed-tts-3.0" };
 
 if (manifest.schemaVersion !== 1 || manifest.bridgeVersion !== 1) throw new Error("Unsupported Classroom contract");
 if (manifest.deckId !== "ccdv-f-security-safety") throw new Error(`Unexpected deckId: ${manifest.deckId}`);
@@ -14,8 +14,8 @@ if (manifest.slideCount !== narration.sections.length || manifest.slides.length 
 if (!/^[a-f0-9]{7,40}$/i.test(manifest.sourceCommit)) throw new Error("sourceCommit must be a git commit");
 if (!/^[a-f0-9]{64}$/i.test(manifest.checksum)) throw new Error("checksum must be SHA-256");
 if (!manifest.entryUrl.endsWith(manifest.entryPath)) throw new Error("entryUrl must end with entryPath");
-for (const [key, value] of Object.entries(expectedVoice)) if (narration.voice?.[key] !== value) throw new Error(`Unexpected Amy voice setting ${key}: ${narration.voice?.[key]}`);
-if (narration.generation?.postProcessing !== "none-preserve-natural-pauses" || narration.generation?.providerSpeed !== 0.92 || narration.generation?.deterministicSeed !== 20260721 || narration.generation?.contextSegments !== 1) throw new Error("Narration generation recipe is not the approved stable Amy configuration");
+for (const [key, value] of Object.entries(expectedVoice)) if (narration.voice?.[key] !== value) throw new Error(`Unexpected Vivi voice setting ${key}: ${narration.voice?.[key]}`);
+if (narration.generation?.postProcessing !== "atempo-to-median-rate+loudnorm-I-20-TP-2") throw new Error("Narration generation recipe is not the approved Vivi 3.0 configuration");
 
 const actions = manifest.slides.flatMap((slide, index) => {
   if (slide.index !== index || !slide.id || !slide.title || !slide.actions?.length) throw new Error(`Slide ${index + 1} is incomplete`);
@@ -36,4 +36,4 @@ for (const [index, action] of actions.entries()) {
   const durationMs = Math.round(Number(probe.format?.duration) * 1000);
   if (stream?.codec_name !== "mp3" || stream?.sample_rate !== "44100" || stream?.channels !== 1 || Math.abs(durationMs - segment.durationMs) > 100) throw new Error(`Narration media contract failed for ${action.id}`);
 }
-console.log(`Verified ${manifest.deckId}@${manifest.releaseId}: ${manifest.slideCount} slides / ${actions.length} Amy narration actions`);
+console.log(`Verified ${manifest.deckId}@${manifest.releaseId}: ${manifest.slideCount} slides / ${actions.length} Vivi narration actions`);

@@ -113,7 +113,7 @@ async function synthesize(apiKey, segment, context) {
   const outputPath = path.join(outputRoot, segment.audioPath);
   mkdirSync(path.dirname(outputPath), { recursive: true });
 
-  const shouldGenerate = force && (!onlyIds || onlyIds.has(segment.id));
+  const shouldGenerate = segment.audioStatus === "stale" || (force && (!onlyIds || onlyIds.has(segment.id)));
   if (!shouldGenerate && existsSync(outputPath)) {
     const durationSeconds = probeDuration(outputPath);
     console.log(`skip ${segment.id} (${durationSeconds.toFixed(2)}s)`);
@@ -185,6 +185,7 @@ try {
     console.log(`\n[${section.title}]`);
     for (const segment of section.segments) {
       segment.durationMs = await synthesize(apiKey, segment, contexts.get(segment.id));
+      delete segment.audioStatus;
       totalDurationMs += segment.durationMs;
       segmentCount += 1;
     }

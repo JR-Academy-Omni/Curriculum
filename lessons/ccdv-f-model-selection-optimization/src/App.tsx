@@ -96,7 +96,7 @@ function AudioReviewPanel() {
       <div className="review-bar">
         <div>
           <strong>CCDV-F 第六章 · 完整试听</strong>
-          <span>{narration.sections.length} 节 · {segments.length} 段 · {formatDuration(totalDurationMs)} · Amy · Local only</span>
+          <span>{narration.sections.length} 节 · {segments.length} 段 · {formatDuration(totalDurationMs)} · Vivi · Local only</span>
         </div>
         <button className="collapse-button" type="button" onClick={() => setExpanded((value) => !value)}>
           {expanded ? "收起" : "展开"}
