@@ -1,6 +1,6 @@
 import narration from "../narration/script.json";
 import { ChoiceQuestion, CopyBox, Frame, Highlighted, TaskChecklist, asset, inLang, show, usePractice, useTypewriter } from "./kit";
-import { useStep } from "./lessonContext";
+import { useLesson, useStep } from "./lessonContext";
 
 /* The lesson's own material (jr-ai-learning Day 2). */
 
@@ -175,13 +175,16 @@ const CHECKS = [
 
 function PracticeSlide() {
   const { revealed, outcome } = usePractice("notice-list");
+  const { isClassroom, phone } = useLesson();
+  // In the website classroom the 动手区 beside the slide sends to 匠人 AI; nothing to copy out.
+  const handsOn = isClassroom && !phone;
   return (
     <Frame slideId="practice" eyebrow="你来做">
       <div className="practice">
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>先发 ①，拿到回复后发 ② 追问一句，然后对照下面四条。</p>
+            <p>{handsOn ? "在右边动手区发 ①（已经帮你填好），拿到回复后再发 ② 追问一句，然后对照下面四条。" : "先发 ①，拿到回复后发 ② 追问一句，然后对照下面四条。"}</p>
           </div>
           <TaskChecklist practiceId="notice-list" checks={CHECKS} />
           {revealed && outcome !== "correct" && <p className="verdict right">右边是做好的清单，对照通知原文核对</p>}
@@ -191,8 +194,8 @@ function PracticeSlide() {
             <div className="result-wrap"><span className="result-label">做好的清单</span><ListTable /></div>
           ) : (
             <>
-              <CopyBox label="① 先发这段" text={ASK} />
-              <CopyBox label="② 拿到回复后，追问这句" text={FOLLOW_UP} />
+              <CopyBox label={handsOn ? "① 动手区里已经填好这段，直接发送" : "① 先发这段"} text={ASK} />
+              <CopyBox label={handsOn ? "② 拿到回复后，在动手区追问这句" : "② 拿到回复后，追问这句"} text={FOLLOW_UP} />
             </>
           )}
         </div>

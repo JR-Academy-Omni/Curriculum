@@ -290,7 +290,9 @@ const CHECKS = [
 ] as const;
 
 function PracticeSlide() {
-  const { isClassroom } = useLesson();
+  const { isClassroom, phone } = useLesson();
+  // In the website classroom the 动手区 beside the slide sends to 匠人 AI; nothing to copy out.
+  const handsOn = isClassroom && !phone;
   const { outcome, revealed, submit } = usePractice("dinner-plan");
   const [ticked, setTicked] = useState<string[]>([]);
   const [missed, setMissed] = useState<string | null>(null);
@@ -317,7 +319,7 @@ function PracticeSlide() {
         <div className="stack">
           <div className="task">
             <span className="task-label">做法</span>
-            <p>先发 ①，拿到回复后再发 ②，然后对照下面四条。</p>
+            <p>{handsOn ? "在右边动手区发 ①（已经帮你填好），拿到回复后再发 ②，然后对照下面四条。" : "先发 ①，拿到回复后再发 ②，然后对照下面四条。"}</p>
           </div>
           <ul className="checklist" aria-label="检查四条">
             {CHECKS.map((item) => {
@@ -345,8 +347,8 @@ function PracticeSlide() {
             </div>
           ) : (
             <>
-              <CopyBox label="① 先发这段" text={ASK_DRAFT} />
-              <CopyBox label="② 拿到回复后，再发这段" text={ASK_REVISE} />
+              <CopyBox label={handsOn ? "① 动手区里已经填好这段，直接发送" : "① 先发这段"} text={ASK_DRAFT} />
+              <CopyBox label={handsOn ? "② 拿到回复后，在动手区再发这段" : "② 拿到回复后，再发这段"} text={ASK_REVISE} />
             </>
           )}
         </div>
