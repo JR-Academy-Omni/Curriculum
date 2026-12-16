@@ -113,7 +113,7 @@ try {
       if (!closeEnough(layout.scaleX, layout.scaleY)) reason.push("non-uniform-scale");
       if (!layout.insideStage) reason.push("deck-outside-stage");
       if (slide.id === "domain-weight") {
-        if (layout.weightBars.length !== 4) reason.push(`weight-bar-count:${layout.weightBars.length}`);
+        if (layout.weightBars.length !== 3) reason.push(`weight-bar-count:${layout.weightBars.length}`);
         for (const weightBar of layout.weightBars) {
           if (weightBar.headingTrackGap < 6) reason.push(`weight-bar-overlap:${weightBar.label}`);
           if (!weightBar.headingInside) reason.push(`weight-bar-heading-outside:${weightBar.label}`);

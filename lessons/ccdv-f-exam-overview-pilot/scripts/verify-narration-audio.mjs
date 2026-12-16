@@ -8,10 +8,10 @@ const script = JSON.parse(readFileSync(path.resolve("narration/script.json"), "u
 const failures = [];
 
 const expectedVoice = {
-  name: "Amy",
-  voiceId: "bhJUNIXWQQ94l8eI2VUf",
-  model: "eleven_multilingual_v2",
-  seed: 20260720
+  provider: "Volcengine Doubao",
+  name: "Vivi",
+  voiceId: "multi_female_vv_xi_v3_uranus_bigtts",
+  model: "doubao-seed-tts-3.0"
 };
 
 for (const [key, expected] of Object.entries(expectedVoice)) {
@@ -20,14 +20,8 @@ for (const [key, expected] of Object.entries(expectedVoice)) {
   }
 }
 
-if (!(script.voice?.speed > 0 && script.voice.speed <= 0.95)) {
-  failures.push(`voice.speed must stay at or below 0.95; received ${script.voice?.speed}`);
-}
-if (!(script.voice?.stability >= 0.8)) {
-  failures.push(`voice.stability must stay at or above 0.8; received ${script.voice?.stability}`);
-}
-if (script.generation?.postProcessing !== "none-preserve-natural-pauses") {
-  failures.push("generation.postProcessing must preserve natural pauses");
+if (script.generation?.postProcessing !== "atempo-to-median-rate+loudnorm-I-20-TP-2") {
+  failures.push("generation.postProcessing must be the approved Vivi 3.0 rate and loudness recipe");
 }
 
 const segments = script.sections.flatMap((section) => section.segments);
@@ -83,6 +77,6 @@ if (failures.length) {
 }
 
 console.log(
-  `Narration QA passed: ${segments.length} Amy segments, ` +
+  `Narration QA passed: ${segments.length} Vivi segments, ` +
   `${(totalDurationSeconds / 60).toFixed(2)} min, ${aggregateUnitsPerSecond.toFixed(2)} units/s`
 );
