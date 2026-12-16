@@ -1,0 +1,845 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-claude-for-work-d26-classroom",
+  "course": "30 天用 Claude 做好你的工作",
+  "lesson": "Day 26 · 数据脱敏（PII Redaction）：这些东西别直接丢给 AI",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-ark-seed-audio",
+    "model": "doubao-seed-audio-1-5-261128",
+    "voice": "seed-audio-cast-1",
+    "note": "对话录制（Seed Audio 1.5）：小飞老师 zh_male_liufei_uranus_bigtts、小花老师 zh_female_vv_uranus_bigtts、小林 zh_female_xiaohe_uranus_bigtts；尚未录音"
+  },
+  "source": {
+    "series": "claude-for-work",
+    "day": 26,
+    "lessonId": "cfw-redact-clients",
+    "note": "依据 30 天用 Claude 做好你的工作 Day 26 课文（lessonId cfw-redact-clients）和课文自带的客户名单原件 client-list-raw.csv。课文以协调人真实运行 Claude 后更正的版本为准：脱敏一遍后，新开对话扮演想认出客户的人，指出 C1“发票由联络人单独接收”风险最高、C3“无台阶通道”和 C7“过敏”露出健康情况、C5“已取消、定金已退”是认得出来的事，改为“场地有设施要求”“有餐饮要求”“已取消”并把 C4 放宽成“社团”（示范页所写的改前改后据此）。名单已由本次制作核对：没有 04 开头的号码、没有 @、没有文件里的人名，金额区间与合同额逐行相符；没有另加数字、名字或故事。"
+  },
+  "summary": {
+    "takeaways": [
+      "先脱敏再交给 AI：删联系方式和编号，客户换代号，金额改成区间",
+      "备注逐句读，再搜 04 和 @ 复查；一个客户只用一个代号",
+      "对照表只放自己电脑里，再写一张自己的“绝不上传”清单"
+    ],
+    "quiz": [
+      {
+        "id": "q1-id-column",
+        "slideId": "idea",
+        "question": "Why is the ID column (E01 to E07) deleted from the client list?",
+        "questionZh": "为什么要把编号那一列（E01 到 E07）删掉？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It makes the file smaller",
+            "labelZh": "这样文件更小"
+          },
+          {
+            "id": "b",
+            "label": "The IDs match the sales table, so anyone holding that table can look up who each row is",
+            "labelZh": "编号和销售表对得上，手里有销售表就能查回是谁"
+          },
+          {
+            "id": "c",
+            "label": "IDs are passwords",
+            "labelZh": "编号就是密码"
+          },
+          {
+            "id": "d",
+            "label": "Claude cannot read IDs",
+            "labelZh": "Claude 读不了编号"
+          }
+        ],
+        "answer": "b",
+        "explanation": "编号和销售表里的编号一一对得上，手里有销售表的人就能把每一行查回具体客户，所以要删，只用代号。",
+        "explanationEn": "The IDs match the ones in the sales table, so anyone with that table can trace every row back to a client. Delete them and use codes only."
+      },
+      {
+        "id": "q2-codes-ranges",
+        "slideId": "idea",
+        "question": "How should client names and contract amounts be handled?",
+        "questionZh": "客户名和合同额该怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep the names, delete the amounts",
+            "labelZh": "留着客户名，删掉金额"
+          },
+          {
+            "id": "b",
+            "label": "Give the same client a new code on every row",
+            "labelZh": "同一个客户每出现一次就换一个新代号"
+          },
+          {
+            "id": "c",
+            "label": "Keep exact amounts but delete the names",
+            "labelZh": "金额原样保留，只删客户名"
+          },
+          {
+            "id": "d",
+            "label": "Replace each client with one code used everywhere, and turn amounts into ranges",
+            "labelZh": "每个客户换成一个代号、全表通用，金额改成区间"
+          }
+        ],
+        "answer": "d",
+        "explanation": "客户换成代号，同一个客户全表只用一个代号；合同额改成“7 千以下 / 7 千到 1.5 万 / 1.5 万以上”这样的区间。",
+        "explanationEn": "Each client gets one code used throughout the table, and contract amounts become ranges such as under 7k, 7k to 15k, over 15k."
+      },
+      {
+        "id": "q3-notes-line",
+        "slideId": "notes",
+        "question": "A note says a person is 21, will go back overseas after graduating, and gives another person's mobile number. What do you do with it?",
+        "questionZh": "一条备注写了某人 21 岁、毕业后回国，还留着另一个人的手机号。怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Delete the mobile number and turn the rest into one short need, such as “the contact person will change”",
+            "labelZh": "删掉手机号，其余改成一句需求，比如“联系人将换人”"
+          },
+          {
+            "id": "b",
+            "label": "Keep it all, because there is no name",
+            "labelZh": "全留着，反正没有名字"
+          },
+          {
+            "id": "c",
+            "label": "Delete only the age",
+            "labelZh": "只删年龄"
+          },
+          {
+            "id": "d",
+            "label": "Move it to the code column",
+            "labelZh": "挪到代号那一列"
+          }
+        ],
+        "answer": "a",
+        "explanation": "备注里的手机号要去掉，年龄和去向这类个人情况改成一句需求。只留“联系人将换人”就够用了。",
+        "explanationEn": "Remove the mobile number and turn the personal details into one short need. “The contact person will change” is all the list needs."
+      },
+      {
+        "id": "q4-no-name",
+        "slideId": "verify",
+        "question": "A list has no names. Why can it still identify someone?",
+        "questionZh": "名单里没有名字，为什么还可能认出人？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It cannot, so no check is needed",
+            "labelZh": "认不出来，不用再检查"
+          },
+          {
+            "id": "b",
+            "label": "Codes are always easy to guess",
+            "labelZh": "代号总是很好猜"
+          },
+          {
+            "id": "c",
+            "label": "Type, month and amount together can point to one client, such as the only dental practice that month",
+            "labelZh": "类型、月份和金额加在一起能指向某个客户，比如那个月唯一的牙科"
+          },
+          {
+            "id": "d",
+            "label": "Claude remembers every list",
+            "labelZh": "Claude 会记住每一张名单"
+          }
+        ],
+        "answer": "c",
+        "explanation": "几样加在一起也能认出人，比如“只有一家牙科、11 月、6,200”。能改成区间、类型放宽的就放宽。",
+        "explanationEn": "Several details together can point to one client, such as the only dental practice in November at 6,200. Widen ranges and types where you can."
+      },
+      {
+        "id": "q5-key-table",
+        "slideId": "idea",
+        "question": "Where should the table that matches C1 to C7 with the real clients be kept?",
+        "questionZh": "把 C1 到 C7 和真实客户对起来的对照表，应该放在哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Pasted back into the chat with Claude",
+            "labelZh": "贴回和 Claude 的对话里"
+          },
+          {
+            "id": "b",
+            "label": "Only in a file on your own computer",
+            "labelZh": "只放在自己电脑的文件里"
+          },
+          {
+            "id": "c",
+            "label": "In the team group chat",
+            "labelZh": "发到团队群里"
+          },
+          {
+            "id": "d",
+            "label": "In the same message as the clean list",
+            "labelZh": "和脱敏名单放在同一条消息里"
+          }
+        ],
+        "answer": "b",
+        "explanation": "对照表是钥匙：C1 到 C7 和真实客户的对应关系，只放在自己电脑的文件里，不贴给 AI，不发群里。",
+        "explanationEn": "The key table is the way back to the real clients. Keep it only in a file on your own computer, not in the chat and not in a group."
+      }
+    ],
+    "next": "Day 27 · 插件、第三方 Skill 与 Prompt 注入：网上下的东西能不能装？"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "昨天那一页纸，每个数字我都回到了出处。好。今天讲另一头：把客户名单交给 AI 之前，先做什么。我是小飞老师，第二十六天。",
+          "lines": [
+            {
+              "who": "xiaolin",
+              "text": "昨天那一页纸，每个数字我都回到了出处。",
+              "tone": "有点得意"
+            },
+            {
+              "who": "xiaofei",
+              "text": "好。今天讲另一头：把客户名单交给 AI 之前，先做什么。我是小飞老师，第二十六天。",
+              "tone": "笑着接话"
+            }
+          ]
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天做出什么",
+          "text": "你看右边，今天做出一份脱敏后的名单，只剩代号、类型和金额区间。名字都没了，还能用吗？能。有素食、要设施，排活动够用了，只是看不出是谁。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "你看右边，今天做出一份脱敏后的名单，只剩代号、类型和金额区间。",
+              "tone": "指着右边"
+            },
+            {
+              "who": "xiaolin",
+              "text": "名字都没了，还能用吗？",
+              "tone": "有点担心"
+            },
+            {
+              "who": "xiaofei",
+              "text": "能。有素食、要设施，排活动够用了，只是看不出是谁。",
+              "tone": "笃定地"
+            }
+          ]
+        },
+        {
+          "id": "welcome-03",
+          "title": "今天要准备",
+          "text": "原件里有姓名、电话、邮箱、证件号、银行账号。今天是课程里的练习名单，可以直接用。真工作里，要先在自己电脑上删列，再进对话。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "原件里有姓名、电话、邮箱、证件号、银行账号。今天是课程里的练习名单，可以直接用。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaohua",
+              "text": "真工作里，要先在自己电脑上删列，再进对话。",
+              "tone": "认真提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "拿掉能认出人的部分，办法只有四种",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "删掉",
+          "text": "先看第一张卡：删掉。手机、邮箱、证件号、银行账号，还有联系人和编号，全删。编号也删？它又不是名字。编号和销售表对得上，手里有销售表就能查回是谁。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "先看第一张卡：删掉。手机、邮箱、证件号、银行账号，还有联系人和编号，全删。",
+              "tone": "指着第一张"
+            },
+            {
+              "who": "xiaolin",
+              "text": "编号也删？它又不是名字。",
+              "tone": "不太明白"
+            },
+            {
+              "who": "xiaofei",
+              "text": "编号和销售表对得上，手里有销售表就能查回是谁。",
+              "tone": "耐心地"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "换代号",
+          "text": "第二张：换代号。客户名换成 C1 到 C7，同一个客户，全表只用一个代号。谁是 C1，另做一张对照表，只放你自己电脑里。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第二张：换代号。客户名换成 C1 到 C7，同一个客户，全表只用一个代号。谁是 C1，另做一张对照表，只放你自己电脑里。",
+              "tone": "指着第二张"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "改区间和类型",
+          "text": "第三张：金额改成区间，比如 1.5 万以上。最后一张，类型可以留，只写社团、企业、个人。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第三张：金额改成区间，比如 1.5 万以上。最后一张，类型可以留，只写社团、企业、个人。",
+              "say": "第三张：金额改成区间，比如一万五以上。最后一张，类型可以留，只写社团、企业、个人。",
+              "tone": "指着后两张"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "最大的坑，是备注这一列",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "notes-01",
+          "title": "家人和手机",
+          "text": "最大的坑在备注这一列。你看这条：罗女士的女儿想找兼职，后面还留着一个私人手机。手机号我一眼就看到了。女儿那句呢？那是家人的情况，也要拿掉。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最大的坑在备注这一列。你看这条：罗女士的女儿想找兼职，后面还留着一个私人手机。",
+              "tone": "指着第一条"
+            },
+            {
+              "who": "xiaolin",
+              "text": "手机号我一眼就看到了。女儿那句呢？",
+              "tone": "凑近看"
+            },
+            {
+              "who": "xiaofei",
+              "text": "那是家人的情况，也要拿掉。",
+              "tone": "点头"
+            }
+          ]
+        },
+        {
+          "id": "notes-02",
+          "title": "年龄和去向",
+          "text": "再看这条，方同学二十一岁，毕业后回国，还留着学弟的手机。年龄、去向、别人的号码，全在一句话里。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再看这条，方同学二十一岁，毕业后回国，还留着学弟的手机。年龄、去向、别人的号码，全在一句话里。",
+              "tone": "指着第二条"
+            }
+          ]
+        },
+        {
+          "id": "notes-03",
+          "title": "逐句读",
+          "text": "所以备注要逐句读，改成一句需求。再搜零四、艾特符号和常见姓氏复查。另外五条，你自己找。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "所以备注要逐句读，改成一句需求。再搜零四、艾特符号和常见姓氏复查。另外五条，你自己找。",
+              "tone": "收尾地"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "title": "再写一张“绝不上传”清单",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "list-01",
+          "title": "清单长什么样",
+          "text": "再看这张清单：东西、为什么、不上传时怎么办。证件号丢了就是身份被冒用，所以删掉，需要时自己手查。密码和验证码，永远不贴。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再看这张清单：东西、为什么、不上传时怎么办。证件号丢了就是身份被冒用，所以删掉，需要时自己手查。",
+              "tone": "指着表格"
+            },
+            {
+              "who": "xiaohua",
+              "text": "密码和验证码，永远不贴。",
+              "tone": "加重语气"
+            }
+          ]
+        },
+        {
+          "id": "list-02",
+          "title": "每项都有办法",
+          "text": "每一项都要写办法，五分钟内在自己电脑上做得完。你的清单，写六到八行。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "每一项都要写办法，五分钟内在自己电脑上做得完。你的清单，写六到八行。",
+              "tone": "对听课的人说"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "我把手机、邮箱、联系人、证件号、银行账号五列都删了，名单干净了！先别庆祝。你看右边剩下的四列，哪一列最可能还藏着手机号和邮箱？在左边选。",
+          "lines": [
+            {
+              "who": "xiaolin",
+              "text": "我把手机、邮箱、联系人、证件号、银行账号五列都删了，名单干净了！",
+              "tone": "兴冲冲"
+            },
+            {
+              "who": "xiaofei",
+              "text": "先别庆祝。你看右边剩下的四列，哪一列最可能还藏着手机号和邮箱？在左边选。",
+              "tone": "转向听课的人"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "where-hides",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。备注是自由写字的地方，信息最爱藏在里面。要逐句读，不能只看列名。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。备注是自由写字的地方，信息最爱藏在里面。",
+                "tone": "肯定地"
+              },
+              {
+                "who": "xiaohua",
+                "text": "要逐句读，不能只看列名。",
+                "tone": "接着讲"
+              }
+            ]
+          },
+          "wrong:amount": {
+            "text": "合同额是数字，放不下手机号。找找哪一列能让人随便写话。再选一次。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "合同额是数字，放不下手机号。",
+                "tone": "耐心地"
+              },
+              {
+                "who": "xiaohua",
+                "text": "找找哪一列能让人随便写话。再选一次。",
+                "tone": "引导地"
+              }
+            ]
+          },
+          "wrong:id": {
+            "text": "编号会泄露是谁，可它放不下手机号。哪一列能随便写话？再选一次。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "编号会泄露是谁，可它放不下手机号。",
+                "tone": "平和地"
+              },
+              {
+                "who": "xiaohua",
+                "text": "哪一列能随便写话？再选一次。",
+                "tone": "引导地"
+              }
+            ]
+          },
+          "other": {
+            "text": "想一想：哪一列是自由写字的？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "想一想：哪一列是自由写字的？",
+                "tone": "启发地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是备注。自由写的字，什么都放得进去，所以每条都要读。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "答案是备注。",
+                "tone": "从容地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "自由写的字，什么都放得进去，所以每条都要读。",
+                "tone": "接着讲"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "新开一个对话，让它来挑毛病",
+      "phase": "示范",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "新对话挑第一处",
+          "text": "我来做一遍。名单脱完，我新开一个对话，只贴脱敏后的名单，请它当一个想认出客户的人。它能挑出什么？你看左边第一条：C1 风险最高，备注里有一句，发票由联络人单独接收。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "我来做一遍。名单脱完，我新开一个对话，只贴脱敏后的名单，请它当一个想认出客户的人。",
+              "tone": "边操作边讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "它能挑出什么？",
+              "tone": "好奇地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "你看左边第一条：C1 风险最高，备注里有一句，发票由联络人单独接收。",
+              "tone": "指着左边"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "健康情况",
+          "text": "这种安排少见，经手的人一看就知道是谁。再看，C3 的无台阶通道，C7 的过敏，会让人猜到健康情况。所以改成场地有设施要求，有餐饮要求。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这种安排少见，经手的人一看就知道是谁。再看，C3 的无台阶通道，C7 的过敏，会让人猜到健康情况。",
+              "tone": "接着讲"
+            },
+            {
+              "who": "xiaohua",
+              "text": "所以改成场地有设施要求，有餐饮要求。",
+              "tone": "指着右边"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "认得出的事",
+          "text": "C5 已取消、定金已退，是件认得出来的事，改成已取消。学生组织呢？我第一遍根本没留意。全表只有一个，认识他们的人一眼就猜到。C4 放宽成社团。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "C5 已取消、定金已退，是件认得出来的事，改成已取消。",
+              "tone": "一条一条数"
+            },
+            {
+              "who": "xiaolin",
+              "text": "学生组织呢？我第一遍根本没留意。",
+              "tone": "不好意思"
+            },
+            {
+              "who": "xiaofei",
+              "text": "全表只有一个，认识他们的人一眼就猜到。C4 放宽成社团。",
+              "tone": "笑着点头"
+            }
+          ],
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先自己圈",
+          "text": "轮到你了。先别问 Claude，自己对着名单，把备注逐句圈一遍。圈完我再发给它，对吗？对。你先圈，才知道它漏没漏。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。先别问 Claude，自己对着名单，把备注逐句圈一遍。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaolin",
+              "text": "圈完我再发给它，对吗？",
+              "tone": "举手问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对。你先圈，才知道它漏没漏。",
+              "tone": "点头"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "按规则做",
+          "text": "然后让它给规则，再按规则脱敏。名单里还剩号码或名字，就指出是哪一行，让它重做那一行。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "然后让它给规则，再按规则脱敏。名单里还剩号码或名字，就指出是哪一行，让它重做那一行。",
+              "tone": "交代步骤"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "再查和清单",
+          "text": "脱完，新开一个对话，只贴脱敏后的名单，问它还能认出谁。最后写你的清单。哪条没做到，点没做到，我来讲怎么补。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "脱完，新开一个对话，只贴脱敏后的名单，问它还能认出谁。最后写你的清单。哪条没做到，点没做到，我来讲怎么补。",
+              "tone": "鼓励地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "redact-check",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮，四条都做到了。名单能用，人认不出来。对照表放在哪，记在作业里。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "漂亮，四条都做到了。名单能用，人认不出来。",
+                "tone": "高兴地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "对照表放在哪，记在作业里。",
+                "tone": "补一句"
+              }
+            ]
+          },
+          "wrong:circle": {
+            "text": "你没有先自己圈，就不知道它漏了什么。回去把备注每条念出声，手机号和邮箱最容易漏。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "你没有先自己圈，就不知道它漏了什么。",
+                "tone": "冷静地"
+              },
+              {
+                "who": "xiaohua",
+                "text": "回去把备注每条念出声，手机号和邮箱最容易漏。",
+                "tone": "给个办法"
+              }
+            ]
+          },
+          "wrong:clean": {
+            "text": "名单里还剩号码或名字，直接指出是哪一行。让它重做那一行，别自己改一半。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "名单里还剩号码或名字，直接指出是哪一行。",
+                "tone": "指出来"
+              },
+              {
+                "who": "xiaohua",
+                "text": "让它重做那一行，别自己改一半。",
+                "tone": "教她怎么回"
+              }
+            ]
+          },
+          "wrong:second": {
+            "text": "它指出的每一行，你都要回到名单里看过。再模糊一点，还是可以保留，你来决定。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "它指出的每一行，你都要回到名单里看过。",
+                "tone": "认真地"
+              },
+              {
+                "who": "xiaohua",
+                "text": "再模糊一点，还是可以保留，你来决定。",
+                "tone": "补一句"
+              }
+            ]
+          },
+          "wrong:list": {
+            "text": "清单写成大道理，没人会照着做。要求它：每一项的办法，在你电脑上五分钟内做得完。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "清单写成大道理，没人会照着做。",
+                "tone": "平和地"
+              },
+              {
+                "who": "xiaohua",
+                "text": "要求它：每一项的办法，在你电脑上五分钟内做得完。",
+                "tone": "给个办法"
+              }
+            ]
+          },
+          "other": {
+            "text": "还差一点。对照左边四条，哪条没亮，先补哪条。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "还差一点。对照左边四条，哪条没亮，先补哪条。",
+                "tone": "鼓励地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "我们一起看答案。右边是做好的名单和清单节选。你对照看，差在哪一处。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "我们一起看答案。右边是做好的名单和清单节选。",
+                "tone": "从容地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "你对照看，差在哪一处。",
+                "tone": "接着讲"
+              }
+            ]
+          }
+        },
+        "spec": {
+          "version": 1,
+          "task": "先自己圈出名单里能认出人的东西，让 Claude 给规则并按规则脱敏，新开对话再查一次，最后写出你自己的“绝不上传”清单；对照表只留在自己电脑里。",
+          "prompt": "我要把一张客户名单交给你整理，但里面有隐私。这是它的表头：编号、客户、联系人、手机、邮箱、证件号、银行账号、合同额、备注。请逐列告诉我：删掉、换成代号、改成区间，还是可以保留，并说一句理由。再提醒我备注这种自由文字列有什么风险。",
+          "checks": [
+            {
+              "id": "circle",
+              "text": "你先自己圈过：备注里至少 3 个手机号或邮箱、1 处健康信息、1 处家人信息",
+              "good": "备注里的手机号和邮箱、健康信息、家人信息都被你找出来了"
+            },
+            {
+              "id": "clean",
+              "text": "脱敏后的名单搜不到“04”开头的号码、“@”和人名，一个客户一个代号",
+              "good": "名单里搜不到“04”和“@”，同一个客户全表只用一个代号"
+            },
+            {
+              "id": "second",
+              "text": "新对话指出的每一行，你都回去看过，决定放宽还是保留",
+              "good": "它指出的每一行，你都回到名单里看过，决定再模糊一点还是保留"
+            },
+            {
+              "id": "list",
+              "text": "“绝不上传”清单有 6 到 8 行，每项都写了不上传时怎么办",
+              "good": "清单里有证件号、银行账号、完整联系方式、健康和家人信息、未公开报价，每项都有办法"
+            }
+          ],
+          "reference": "# Day 26 作业\n\n## 我找出的敏感信息\n| 位置 | 是什么 | 怎么处理 |\n| --- | --- | --- |\n| 联系人、手机、邮箱列 | 能直接联系到人 | 删掉 |\n| 证件号列 | 护照、学生证、驾照号 | 删掉 |\n| 银行账号列 | E05 的退款账户 | 删掉 |\n| 编号列 | E01 到 E07 和销售表里的编号一一对得上，手里有销售表就能查回是谁 | 删掉，只用代号 |\n| 客户列 | 个人客户的名字、商会和公司的名字 | 换代号 C1 到 C7，同一个客户全表只用一个代号 |\n| 合同额 | 单个数字加类型，容易认出是谁 | 改成区间 |\n| 备注 | 藏着手机号、邮箱、年龄、健康和饮食、家人、毕业去向 | 手机邮箱删掉；健康和家人的细节改成一句话需求 |\n\n## 脱敏后的名单\n| 代号 | 类型 | 合同额区间 | 备注 |\n| --- | --- | --- | --- |\n| C1 | 社团 | 1.5 万以上 | 有素食需求 |\n| C2 | 企业 | 7 千以下 | 无 |\n| C3 | 个人 | 7 千到 1.5 万 | 场地有设施要求 |\n| C4 | 社团 | 7 千到 1.5 万 | 对接人将更换 |\n| C5 | 社团 | 7 千以下 | 已取消 |\n| C6 | 企业 | 1.5 万以上 | 对接人将更换 |\n| C7 | 个人 | 7 千以下 | 有餐饮要求 |\n\n## 我自己留的“对照表”放在哪里\nC1 到 C7 和真实客户的对应关系，只放在我自己电脑的文件里，不贴给 AI，不发群里。\n\n## 绝不上传清单\n| 东西 | 为什么 | 不上传时我怎么办 |\n| --- | --- | --- |\n| 证件号、护照、驾照 | 丢了就是身份被冒用 | 删掉，需要时自己手查 |\n| 银行账号、BSB、卡号 | 直接关系到钱 | 删掉，退款自己在银行里操作 |\n| 完整的手机号和邮箱 | 能直接找到本人 | 换成“有联系方式”或删掉 |\n| 客户的健康、年龄、家人情况 | 敏感，客户没同意 | 改成一句需求，比如“需要无障碍通道” |\n| 没公开的报价和合同金额 | 商业机密 | 改成区间，或只给类型 |\n| 密码、验证码、API 密钥 | 一旦进对话就算泄露 | 永远不贴 |\n\n## 我核对的地方\n- 第一遍我把手机号和邮箱列都删了，却发现备注里还有 0400 000 112、0400 000 114、0400 000 116 和一个邮箱，补删了。\n- 编号 E01 到 E07 一开始留着，后来发现拿销售表一对就知道是谁，删掉了。\n- 第二个对话说风险最高的是 C1：备注里有一句“发票由联络人单独接收”，这种安排很少见，经手的人一看就知道是谁。我把这句删了。\n- 它还说 C3 的“无台阶通道”和 C7 的“过敏”会让人猜到健康情况，我改成“场地有设施要求”“有餐饮要求”，具体是什么，办活动时我自己查对照表。\n- “学生组织”全表只有一个，我把 C4 的类型放宽成“社团”。"
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，一句追问",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "只删列",
+          "text": "三个坑。第一，只删了手机和邮箱那几列，备注没看。备注里还留着号码和邮箱。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "三个坑。第一，只删了手机和邮箱那几列，备注没看。备注里还留着号码和邮箱。",
+              "tone": "指着第一张"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "两个代号",
+          "text": "我第一遍就是这样，备注里还剩好几个号码。第二个坑，同一个客户用了两个代号，后面做统计会错。",
+          "lines": [
+            {
+              "who": "xiaolin",
+              "text": "我第一遍就是这样，备注里还剩好几个号码。",
+              "tone": "不好意思"
+            },
+            {
+              "who": "xiaohua",
+              "text": "第二个坑，同一个客户用了两个代号，后面做统计会错。",
+              "tone": "接着说"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "没名字也能认出",
+          "text": "第三个，觉得没有名字就安全。只有一家牙科，11 月，6,200，认识他们的人一眼就猜到。每次都问一句：这份名单被转发出去，谁能被认出来？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第三个，觉得没有名字就安全。只有一家牙科，11 月，6,200，认识他们的人一眼就猜到。",
+              "say": "第三个，觉得没有名字就安全。只有一家牙科，十一月，六千二，认识他们的人一眼就猜到。",
+              "tone": "举例子"
+            },
+            {
+              "who": "xiaofei",
+              "text": "每次都问一句：这份名单被转发出去，谁能被认出来？",
+              "tone": "看着右边"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "小结",
+          "text": "小结一下。先脱敏再交给 AI：删、换代号、改区间，备注逐句读，对照表只放自己电脑里。回想你这周碰过的一张表，里面有没有能认出人的东西？按今天的做法脱一次。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "小结一下。先脱敏再交给 AI：删、换代号、改区间，备注逐句读，对照表只放自己电脑里。",
+              "tone": "总结地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "回想你这周碰过的一张表，里面有没有能认出人的东西？按今天的做法脱一次。",
+              "tone": "递给你一个办法"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "下课前",
+          "text": "下课前有五道小题，你做完再走。明天第二十七天：插件、第三方 Skill 和 Prompt 注入，网上下的东西能不能装。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "下课前有五道小题，你做完再走。明天第二十七天：插件、第三方 Skill 和 Prompt 注入，网上下的东西能不能装。",
+              "tone": "轻快地"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
