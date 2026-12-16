@@ -1,6 +1,6 @@
 ## 2026-12-16 · Claude 课 Day 4–30 课堂
 
-- 「30 天用 Claude 做好你的工作」其余 27 节课堂课：课件、三人对话讲稿、课堂提问、练习讲评和小测，内容按真实跑 Claude 的结果写。分批录音，语速约 280 字/分；已录好：Day 4–26、28。`record-dialogue.py` 遇到识别工具崩溃会换个留白长度重试。未开售，未部署。（`thirtydays-claude-for-work-dNN-classroom`）
+- 「30 天用 Claude 做好你的工作」其余 27 节课堂课：课件、三人对话讲稿、课堂提问、练习讲评和小测，内容按真实跑 Claude 的结果写。分批录音，语速约 280 字/分；已录好：Day 4–30。`record-dialogue.py` 遇到识别工具崩溃会换个留白长度重试。未开售，未部署。（`thirtydays-claude-for-work-dNN-classroom`）
 
 ## 2026-12-16 · CCAR-F 课程包按现行文档改了几处技术说法
 
