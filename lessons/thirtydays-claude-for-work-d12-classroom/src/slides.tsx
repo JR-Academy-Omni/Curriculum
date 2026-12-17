@@ -278,7 +278,7 @@ function DemoSlide() {
 /* ───────────── 7 · practice ───────────── */
 
 const CHECKS = [
-  { id: "formula", text: "G 列和合计都是公式：点开格子，公式栏里是等号开头" },
+  { id: "formula", text: "G 列和合计给的都是公式，等号开头，不是写死的数" },
   { id: "tax", text: "用含 GST 总额和上限比，比之前问清了“含不含税”" },
   { id: "match", text: "六个类别加起来等于合计，显示“对得上”" },
   { id: "change", text: "自己改了单价，总数跟着变，没有手改合计" }
@@ -297,7 +297,7 @@ function PracticeSlide() {
             <li>最后让它给两个压价办法，你自己改格子</li>
           </ol>
           <TaskChecklist practiceId="budget-check" checks={CHECKS} />
-          <p className="save-tip">没有加载项：把表粘到网页版，让它说每格写什么，你自己输入；或上传 CSV，让它生成带公式的文件。</p>
+          <p className="save-tip">动手区：第一条消息已贴好费用表，它会说每格写什么公式，你输进自己的表格里，点开格子看公式栏。</p>
         </div>
         <div className="stack">
           {showFinished ? (

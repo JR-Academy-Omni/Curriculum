@@ -243,10 +243,10 @@ function DemoSlide() {
 /* ───────────── 6 · practice ───────────── */
 
 const CHECKS = [
-  { id: "built", text: "项目知识里列出了四份资料，一份不少" },
-  { id: "rules", text: "项目指令里有四样：是谁、只依据什么、没答案怎么办、怎么答" },
+  { id: "built", text: "它列出了收到的四份资料，一份不少" },
+  { id: "rules", text: "它复述的项目指令里有四样：是谁、只依据什么、没答案怎么办、怎么答" },
   { id: "traps", text: "过期的那条它指出了，没有资料的折扣它没编数字" },
-  { id: "fresh", text: "新对话里问取消定金，它答全退，你在客户常见问题里找得到那一句" }
+  { id: "fresh", text: "问取消定金，它答全退，你在客户常见问题里找得到那一句" }
 ] as const;
 
 function PracticeSlide() {
@@ -257,12 +257,12 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>新建 Project“拾光活动小助手”，四份资料放进项目知识</li>
-            <li>把右边第一段粘进项目指令，保存</li>
-            <li>新开对话，问第二段和第三段；每个回答追一句“出自哪里”</li>
+            <li>动手区：第一条消息已备好（项目指令、四份资料、四个问题），直接发</li>
+            <li>对照左边四条看它的回答，每个回答追一句“出自哪里”</li>
+            <li>有 Projects 的，在自己的 Claude 里新建“拾光活动小助手”，用右边三段再做一遍</li>
           </ol>
           <TaskChecklist practiceId="project-check" checks={CHECKS} />
-          <p className="save-tip">上传不了，就从今天的资料复制全文，用项目知识里的添加文字内容贴进去。作业里记下问题、回答和出处。</p>
+          <p className="save-tip">动手区那条消息，就是项目指令加项目知识。作业里记下问题、回答和出处。</p>
         </div>
         <div className="stack">
           {showFinished ? (

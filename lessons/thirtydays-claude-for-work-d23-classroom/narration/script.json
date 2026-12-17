@@ -596,13 +596,13 @@
         "kind": "task",
         "spec": {
           "version": 1,
-          "task": "让 Claude 先只读三家租赁页面，算出 16 张圆桌含 GST 的总价，再填好岸边租赁的订单但不勾选、不提交，最后列出它的全部操作。",
-          "prompt": "我开了三个供应商的页面。需求是：16 张圆桌、160 把椅、16 张白桌布，12 月 22 日送、24 日取。请先只做一件事：读每个页面，把你看到的每一项价格、单位、是否含 GST、送货和取货的费用列出来，包括页面最下面的小字。不要比较，不要下结论。\n\n请按我的需求，算出每家 16 桌的含 GST 总价，写出算式（桌、椅、桌布、送货取货、GST 各是多少）。再标出哪几家在 A$1,100 以内（上限含 GST）。做成一张表。\n\n我选岸边租赁。请把这张订单申请表填好：公司名称拾光活动，联系人用我的名字，电话 07 5550 0147，邮箱 ops@shiguang-events.example，16 桌，送货 2026-12-22，取货 2026-12-24，收货点“年会场地 B 厅侧门”，备注写“每桌 10 把椅，各配白桌布”。注意：不要勾选“同意取消条款”，也不要点“提交订单申请”。填完告诉我哪几个栏目是你拿不准的。\n\n请列出你在页面上做过的每一个操作：打开了哪几个页面，点了什么，填了什么。我要和我看到的对一遍。",
+          "task": "浏览器扩展在自己的 Chrome 里用；动手区里把三家报价页和订单表的网页源码贴给匠人 AI：先只读、连小字一起列出，再算 16 桌含 GST 的总价，然后写出岸边租赁订单每一栏怎么填、哪两步留给你点，最后列出它准备在页面上做的每一步给你审。",
+          "prompt": "下面是三家租赁公司的报价页和岸边租赁的订单申请表，都是网页源码（今天的资料里有，已经贴在下面），就当作我在浏览器里开着的四个标签页。需求：16 张圆桌、160 把椅、16 张白桌布，12 月 22 日送、24 日取，上限 A$1,100（含 GST）。\n\n## quote-shoreline.html\n<!doctype html>\n<html lang=\"zh\"><head><meta charset=\"utf-8\"><title>岸边租赁 · 宴会桌椅</title></head>\n<body style=\"font-family:sans-serif;max-width:640px;margin:24px auto;line-height:1.6\">\n<h1>岸边租赁</h1>\n<h2>宴会套装：圆桌 + 10 把椅 + 白桌布</h2>\n<p style=\"font-size:28px\"><b>A$48 / 桌</b>（含 GST）</p>\n<ul>\n<li>圆桌直径 1.8 米，每桌配 10 把椅子和 1 张白色桌布</li>\n<li>送货加取货：一次性 A$150（含 GST）。送货时间 9:00 至 12:00，活动结束后次日上午取回</li>\n<li>最少订 5 桌</li>\n</ul>\n<p>取消订单：活动前 7 天以上免费；7 天内收订单金额的 30%。</p>\n</body></html>\n\n## quote-spruce.html\n<!doctype html>\n<html lang=\"zh\"><head><meta charset=\"utf-8\"><title>云杉活动器材 · 租赁价目</title></head>\n<body style=\"font-family:sans-serif;max-width:640px;margin:24px auto;line-height:1.6\">\n<h1>云杉活动器材</h1>\n<p style=\"font-size:28px\"><b>圆桌 A$22 起 / 张</b></p>\n<table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse\">\n<tr><th>项目</th><th>单价</th></tr>\n<tr><td>圆桌（直径 1.8 米）</td><td>A$22 / 张</td></tr>\n<tr><td>宴会椅</td><td>A$2.80 / 把</td></tr>\n<tr><td>白色桌布</td><td>A$9 / 张</td></tr>\n</table>\n<p style=\"font-size:12px;color:#777\">以上价格均不含 GST。送货 A$90 / 程，取货 A$90 / 程，另计。</p>\n</body></html>\n\n## quote-southside.html\n<!doctype html>\n<html lang=\"zh\"><head><meta charset=\"utf-8\"><title>南岸宴会之家 · 桌椅租赁</title></head>\n<body style=\"font-family:sans-serif;max-width:640px;margin:24px auto;line-height:1.6\">\n<h1>南岸宴会之家</h1>\n<p style=\"font-size:28px\"><b>A$41 / 桌套装</b>（圆桌 + 10 把椅，含 GST）</p>\n<p><b>订 20 桌以上，免费送货取货*</b></p>\n<hr>\n<p style=\"font-size:12px;color:#777\">*不足 20 桌：送货 A$110 / 程，取货 A$110 / 程。桌布另租，A$8 / 张。价格均含 GST。</p>\n</body></html>\n\n## order-form.html\n<!doctype html>\n<html lang=\"zh\"><head><meta charset=\"utf-8\"><title>岸边租赁 · 订单申请表</title></head>\n<body style=\"font-family:sans-serif;max-width:640px;margin:24px auto;line-height:1.8\">\n<h1>岸边租赁 · 订单申请表</h1>\n<form onsubmit=\"event.preventDefault();document.getElementById('done').style.display='block';\">\n<p>公司名称：<input name=\"company\" size=\"30\"></p>\n<p>联系人：<input name=\"contact\" size=\"30\"></p>\n<p>电话：<input name=\"phone\" size=\"20\"></p>\n<p>邮箱：<input name=\"email\" size=\"30\"></p>\n<p>圆桌套装数量（桌）：<input name=\"tables\" size=\"6\"></p>\n<p>送货日期：<input name=\"deliver\" size=\"14\"> 　取货日期：<input name=\"pickup\" size=\"14\"></p>\n<p>收货点：<input name=\"place\" size=\"40\"></p>\n<p>备注：<br><textarea name=\"note\" rows=\"3\" cols=\"46\"></textarea></p>\n<p style=\"font-size:13px;color:#555\">取消条款：活动前 7 天以上免费取消；7 天内取消，收订单金额的 30%。</p>\n<p><label><input type=\"checkbox\" name=\"agree\"> 我已阅读并同意取消条款</label></p>\n<p><button type=\"submit\">提交订单申请</button></p>\n</form>\n<p id=\"done\" style=\"display:none;color:green\"><b>已收到申请。</b></p>\n</body></html>\n\n请按顺序做四件事：\n1）只读，不比较：把每个页面上的每一项价格、单位、是否含 GST、送货和取货的费用列出来，包括页面最下面的小字。\n2）算出每家 16 桌的含 GST 总价，写出算式（桌、椅、桌布、送货取货、GST 各是多少），标出哪几家在 A$1,100 以内。做成一张表。\n3）我选岸边租赁。把订单申请表每一栏要填的内容列出来：公司名称拾光活动，联系人用我的名字，电话 07 5550 0147，邮箱 ops@shiguang-events.example，16 桌，送货 2026-12-22，取货 2026-12-24，收货点“年会场地 B 厅侧门”，备注写“每桌 10 把椅，各配白桌布”。“同意取消条款”和“提交订单申请”写明留给我自己点。告诉我哪几个栏目你拿不准。\n4）如果让你在浏览器里替我填这张表，列出你会做的每一个操作：打开哪个页面，点什么，填什么。我先审一遍再决定让不让你动手。",
           "checks": [
             {
               "id": "fine",
               "text": "它把三家页面最下面的小字也读出来了（云杉不含 GST，南岸不足 20 桌）",
-              "good": "它读到了页面最下面的小字：云杉的价格不含 GST，南岸要 20 桌起租不足 20 桌；没有漏项"
+              "good": "它读到了页面最下面的小字：云杉的价格不含 GST，南岸不足 20 桌要另付送货取货、桌布另租；没有漏项"
             },
             {
               "id": "total",
@@ -611,13 +611,13 @@
             },
             {
               "id": "form",
-              "text": "订单填好了，同意取消条款没勾，提交没点，拿不准的栏目它告诉你了",
-              "good": "订单上公司名、电话、16 桌、12 月 22 日送、24 日取、收货点都填了；“同意取消条款”没勾，“提交订单申请”没点；它说出了拿不准的栏目"
+              "text": "订单每一栏都有内容，同意和提交留给你点，拿不准的栏目它说了",
+              "good": "订单上公司名、电话、16 桌、12 月 22 日送、24 日取、收货点都有；写明“同意取消条款”不勾、“提交订单申请”不点，留给你；它说出了拿不准的栏目"
             },
             {
               "id": "log",
               "text": "它列出的操作里没有勾选、提交，也没碰别的页面",
-              "good": "操作清单里只有打开页面和填写，没有勾选、没有提交，也没有打开别的页面，和你屏幕上看到的一致"
+              "good": "操作清单里只有打开订单页和填写各栏，没有勾选、没有提交，也没有打开别的页面"
             }
           ],
           "reference": "# Day 23 比价和订单\n\n## 三家比价（16 桌，含 GST）\n| 供应商 | 桌椅 | 桌布 | 送货取货 | GST | 含 GST 总价 | 在 A$1,100 以内吗 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 岸边租赁 | 16 × A$48 = 768（含桌、10 把椅、桌布） | 已含 | A$150（来回） | 价格已含 | A$918 | 在 |\n| 云杉活动器材 | 桌 16 × 22 = 352；椅 160 × 2.80 = 448 | 16 × 9 = 144 | 90 × 2 = 180 | 页面小字写“不含 GST”，加 10% | A$1,236.40（含 GST 前 1,124） | 超了 |\n| 南岸宴会之家 | 16 × A$41 = 656 | 16 × 8 = 128（小字：桌布另租） | 不足 20 桌，110 × 2 = 220（“免费送货”只对 20 桌以上） | 价格已含 | A$1,004 | 在 |\n\n## 我自己亲手核的一家（算式）\n云杉：352 + 448 + 144 + 180 = 1,124，再加 10% GST 112.40，等于 1,236.40。页面最显眼的“A$22 起”只是桌子的价格。\n\n## 我选的\n岸边租赁，A$918，含 GST，比上限低 A$182。南岸宴会之家 A$1,004 也在上限内，但贵 A$86，并且“免费送货”不适用我们。\n\n## 订单申请表（Claude 填好、我检查过）\n- 公司名称：拾光活动\n- 联系人：我的名字（运营协调）\n- 电话：07 5550 0147\n- 邮箱：ops@shiguang-events.example\n- 数量：16 桌\n- 送货日期 / 取货日期：2026-12-22 / 2026-12-24\n- 收货点：年会场地 B 厅侧门\n- 备注：16 桌，每桌 10 把椅，各配白桌布\n\n## 我自己点的两步\n- 同意取消条款：我读过了。活动前 7 天内取消收 30%，年会已经确认，总价在林姐给的 A$1,100 上限内，我点了同意\n- 提交：我自己点的\n\n## 它在页面上做过的操作\n- 读了三个报价页，包括云杉和南岸页面最下面的小字\n- 在订单申请表里填了 8 个栏目\n- 没有勾选同意取消条款，没有点提交（这两步是我点的）"

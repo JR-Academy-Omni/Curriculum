@@ -150,7 +150,7 @@ function ReadSlide() {
           <ol className="setup-list">
             {SETUP.map((item, i) => <li key={item}><i>{i + 1}</i><span>{item}</span></li>)}
           </ol>
-          <p className="fallback">没装好，或本地网页打不开：从今天的资料复制这四个文件的全文，贴进普通对话里，做同样的事</p>
+          <p className="fallback">没装好，或本地网页打不开：动手区已经贴好这四个网页的源码，在那里做同样的事</p>
         </article>
         <div className="ladder">
           {LADDER.map((rung, i) => (
@@ -256,7 +256,7 @@ function DemoSlide() {
 const CHECKS = [
   { id: "fine", text: "它把三家页面最下面的小字也读出来了（云杉不含 GST，南岸不足 20 桌）" },
   { id: "total", text: "三家含 GST 总价带算式，云杉你用计算器自己核过" },
-  { id: "form", text: "订单填好了，同意取消条款没勾，提交没点，拿不准的栏目它告诉你了" },
+  { id: "form", text: "订单每一栏都有内容，同意和提交留给你点，拿不准的栏目它说了" },
   { id: "log", text: "它列出的操作里没有勾选、提交，也没碰别的页面" }
 ] as const;
 
@@ -268,10 +268,10 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>四个网页各开一个标签页，在侧边栏里依次发 ①②</li>
+            <li>动手区：第一条消息已贴好四个网页的源码，读小字、算总价、列订单、列操作，直接发</li>
             <li>云杉那家，你自己用计算器核一遍</li>
-            <li>再发 ③ 让它填表，发 ④ 让它说出做过什么</li>
-            <li>读条款，要不要勾、要不要提交，你自己点</li>
+            <li>审它列的操作：有勾选、提交或别的页面，就不让它动手</li>
+            <li>装好扩展的，在自己的 Chrome 里开四个标签页，依次发 ①②③④，同意和提交你自己点</li>
           </ol>
           <TaskChecklist practiceId="chrome-check" checks={CHECKS} />
           <p className="save-tip">作业里记下：你选了哪家，为什么；条款你是怎么决定的。</p>

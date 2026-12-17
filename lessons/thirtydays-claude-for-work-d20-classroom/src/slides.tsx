@@ -228,9 +228,9 @@ function DemoSlide() {
 /* ───────────── 6 · practice ───────────── */
 
 const CHECKS = [
-  { id: "before", text: "“换之前”的 4 个回答原样抄进作业，没有改动" },
-  { id: "leftover", text: "只换报价单后，找到哪一问还在用旧的（A$130 或 14 天）" },
-  { id: "after", text: "换完重问：新价格对得上，每个差别都写了依据" },
+  { id: "before", text: "第一轮（换之前）的 4 个回答都在，用的是旧资料" },
+  { id: "leftover", text: "第二轮只换报价单，找到哪一问还在用旧的（A$130 或 14 天）" },
+  { id: "after", text: "第三轮重问：新价格对得上，每个差别都写了依据" },
   { id: "border", text: "交界问题，它先看签约日期，按旧规定答“退”" },
   { id: "list", text: "清单有：先删旧再传新、重问、搜老数字、写适用时间" }
 ] as const;
@@ -243,11 +243,11 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>先不上传新的：发 ①，记下 4 个回答</li>
-            <li>只换报价单，发 ① 加 ②，找旧信息</li>
-            <li>再换客户常见问题，发 ① 重问</li>
-            <li>发 ③，问新旧交界的情况</li>
-            <li>发 ④，写每月维护清单</li>
+            <li>动手区：第一条消息已贴好新旧四份资料，分三轮问同一组问题，直接发</li>
+            <li>看第二轮：只换报价单时，哪一问还在用旧信息</li>
+            <li>看第三轮和交界问题：新价格、21 天、按签约日期</li>
+            <li>最后的维护清单，对照左边五条</li>
+            <li>有 Projects 的，在自己的项目里按 ①②③④ 真换一次</li>
           </ol>
           <TaskChecklist practiceId="upkeep-check" checks={CHECKS} />
           <p className="save-tip">旧版两份另存在电脑上备查，不留在项目里。</p>

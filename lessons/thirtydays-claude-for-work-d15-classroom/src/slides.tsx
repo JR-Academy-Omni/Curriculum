@@ -253,6 +253,7 @@ function PracticeSlide() {
             <li>写下对比的三个模型：轻的、中间的、强的</li>
             <li>先自己算标准答案，再把三道题依次交给三个模型</li>
             <li>每次开新对话，发一样的话，用秒表测</li>
+            <li>换模型在自己的 Claude 里测；测完把擂台记录贴进动手区，让它整理成速查卡</li>
           </ol>
           <TaskChecklist practiceId="model-card" checks={CHECKS} />
         </div>

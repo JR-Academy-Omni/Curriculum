@@ -269,11 +269,11 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>在设置里找记忆页，抄下每一条（没有就用资料清单）</li>
-            <li>把规定和清单发给 Claude，发 ①，你来拍板</li>
-            <li>在设置里删该删的，清单上写下改了什么</li>
-            <li>在 Project 外开无痕对话（右上角幽灵图标），发 ②</li>
-            <li>发 ③，写四条规则</li>
+            <li>在自己 Claude 的设置里找记忆页，抄下每一条（没有就用资料清单）</li>
+            <li>动手区：第一条消息已贴好规定和资料清单，换成你的清单，你来拍板留、改、删</li>
+            <li>在设置里删该删的，处理结果写回动手区</li>
+            <li>在自己的 Claude 里、Project 外开无痕对话（右上角幽灵图标），发 ②，结果写回动手区</li>
+            <li>让它写四条规则</li>
           </ol>
           <TaskChecklist practiceId="memory-rules" checks={CHECKS} />
           <p className="save-tip">作业里记下：你差点留下哪一条，对着规定哪一条才改的。</p>

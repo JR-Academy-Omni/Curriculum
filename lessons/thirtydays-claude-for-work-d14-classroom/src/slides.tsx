@@ -247,7 +247,7 @@ function DemoSlide() {
 /* ───────────── 6 · practice：自己做，对照四条 ───────────── */
 
 const CHECKS = [
-  { id: "question", text: "问题里写明了范围、币种和年份，要求每条结论带能点开的链接" },
+  { id: "question", text: "调研问题写明了范围、币种和年份，要求每条结论带能点开的链接" },
   { id: "owndata", text: "内部数据单独成一块，只来自三份文件，合同额是 A$75,500" },
   { id: "opened", text: "外部结论的链接你至少点开了 3 个，价格类看了币种" },
   { id: "brief", text: "撑不住的结论删掉了，简报分三块，没查到的写明白" }
@@ -261,9 +261,9 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>把 ① 发给 Claude，开启 Research</li>
+            <li>在自己的 Claude 里发 ①，开启 Research</li>
             <li>报告回来，自己逐条点开链接，填核对表</li>
-            <li>撑不住的删掉，再发 ④，重写成三块</li>
+            <li>动手区：第一条消息已贴好三份内部文件，填上报告和核对表再发，它会单独写内部数据、删掉撑不住的、重写成三块</li>
           </ol>
           <TaskChecklist practiceId="brief-check" checks={CHECKS} />
           <ul className="file-chips" aria-label="今天的资料">

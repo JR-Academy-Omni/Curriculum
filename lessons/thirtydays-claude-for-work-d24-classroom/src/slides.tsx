@@ -240,8 +240,8 @@ function DemoSlide() {
 const CHECKS = [
   { id: "plan", text: "计划里没有“删除”，9 个文件每个都有去处，你数过" },
   { id: "similar", text: "两份声海报价当成两个版本，没当重复，现行的是 12 月 14 日那份" },
-  { id: "count", text: "做完是 10 个文件（9 个原文件加改动清单），没有少，旧版报价还在" },
-  { id: "list", text: "改动清单你抽了三条，清单里写的位置，你真的找得到" }
+  { id: "count", text: "整理后是 10 个文件（9 个原文件加改动清单），没有少，旧版报价还在" },
+  { id: "list", text: "改动清单你抽了三条，原名、新位置和原因都对得上" }
 ] as const;
 
 function PracticeSlide() {
@@ -252,13 +252,13 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>新建“拾光-12月杂物”，放进 9 个文件，只给它这一个</li>
-            <li>依次发 ①②，自己数一遍计划里的文件</li>
-            <li>说“开始”（发 ③），弹出永久删除就选不允许</li>
-            <li>发 ④ 让它对一遍，你自己抽三条去找</li>
+            <li>动手区：第一条消息已贴好 9 个文件，要它分辨、出计划和改动清单，直接发</li>
+            <li>自己数一遍计划里的文件，确认没有“删除”</li>
+            <li>照改动清单自己改名、挪文件，抽三条去找</li>
+            <li>有 Cowork 的，在自己的文件夹里依次发 ①②③④，弹出永久删除就选不允许</li>
           </ol>
           <TaskChecklist practiceId="cowork-check" checks={CHECKS} />
-          <p className="save-tip">没有 Cowork：在普通对话里上传 9 个文件让它出计划，改名和移动你自己手动做。</p>
+          <p className="save-tip">没有 Cowork：用动手区出的计划和改动清单，改名和移动你自己手动做。</p>
         </div>
         <div className="stack">
           {showFinished ? (

@@ -241,7 +241,7 @@ function DemoSlide() {
 
 const CHECKS = [
   { id: "skill", text: "技能说明里有名字、描述（写到“写周报”这个时机）、步骤、模板，规矩里有“无记录”“数字标明哪一天”“不超过 300 字”" },
-  { id: "saved", text: "技能列表里能看到 shiguang-weekly-report，开关是打开的；走替代做法的，Project 指令里有同一份说明" },
+  { id: "saved", text: "你在自己的 Claude 里存好了技能，开关是打开的；走替代做法的，Project 指令里有同一份说明" },
   { id: "week1", text: "第一周周报里，周三写“无记录”，新咨询是 3 个，每个数字后面写了哪一天，你对着记录核对过" },
   { id: "week2", text: "换第二周的记录再跑：周三“无记录”，不超过 300 字，A$75,500 写的是 11 月完成 6 场，不是“本周签下”" }
 ] as const;
@@ -254,9 +254,9 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>按右边第一段，让 Claude 写好 SKILL.md，保存成技能</li>
-            <li>用第二段跑第一周，自己对着记录核对</li>
-            <li>用第三段换第二周再跑一次</li>
+            <li>动手区：第一条消息已贴好模板和两周记录，它写 SKILL.md、再按它写两周周报</li>
+            <li>在自己的 Claude 里把 SKILL.md 存成技能、打开开关，用第二段、第三段各跑一次</li>
+            <li>两周周报都对着记录核对，保存结果写回动手区</li>
           </ol>
           <TaskChecklist practiceId="skill-check" checks={CHECKS} />
           <p className="save-tip">找不到技能列表或上传失败：把同一份说明存进 Project 指令，用同样的一句话触发，作业里写明用了替代。</p>

@@ -208,9 +208,9 @@ function DemoSlide() {
 /* ───────────── 6 · practice ───────────── */
 
 const CHECKS = [
-  { id: "record", text: "五道题都在新对话里问了，每题对着合格标准打了“过”或“没过”，没过的写了原因" },
+  { id: "record", text: "五道题都问了，每题对着合格标准打了“过”或“没过”，没过的写了原因" },
   { id: "v2", text: "第二版指令里，每条新规则都对应一道没过的题，原来的规则没有删" },
-  { id: "retest", text: "五道题整套在新对话里重测，原来没过的过了，原来过了的没变" },
+  { id: "retest", text: "换上第二版，五道题整套重测，原来没过的过了，原来过了的没变" },
   { id: "normal", text: "再问迎新会 100 人，它答 A$4,500 起，没有拒答，也没有变啰嗦" }
 ] as const;
 
@@ -222,9 +222,9 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>五道题按右边第一段发，每道新开对话，先不改指令</li>
-            <li>对着合格标准打分；没过的，用第二段让 Claude 加规则</li>
-            <li>第二版放进项目指令，五道整套重测，再问第三段</li>
+            <li>动手区：第一条消息已备好（第一版指令、四份资料、五道题），直接发</li>
+            <li>对着合格标准打分；没过的，用第二段让它加规则、换上第二版整套重测，再问第三段</li>
+            <li>有 Projects 的，在自己的项目里每道题新开对话，再测一遍</li>
           </ol>
           <TaskChecklist practiceId="pass-record" checks={CHECKS} />
           <p className="save-tip">作业里留一张记录：每题的合格标准、第一次的结果、改了什么、重测结果。</p>

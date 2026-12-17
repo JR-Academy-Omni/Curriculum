@@ -267,10 +267,10 @@ function DemoSlide() {
 /* ───────────── 6 · practice ───────────── */
 
 const CHECKS = [
-  { id: "scope", text: "四行权限都照页面抄，范围写的是整个账号" },
-  { id: "source", text: "答案有文件名和日期，点开出处都在“拾光练习”里" },
-  { id: "version", text: "最后采用 A$3,400、下午 2 点、16 桌，两份文件亲自核对过" },
-  { id: "revoke", text: "断开后新对话再问，它没列出文件名；写了你点到的位置" }
+  { id: "scope", text: "记录里四行权限都填了，范围写的是整个账号" },
+  { id: "source", text: "答案有文件名和日期，引用的都是“拾光练习”里的文件" },
+  { id: "version", text: "最后采用 A$3,400、下午 2 点、16 桌，旧版本指出已作废" },
+  { id: "revoke", text: "记录里写了在哪个页面断开、断开后再问的结果" }
 ] as const;
 
 function PracticeSlide() {
@@ -281,14 +281,13 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>建“拾光练习”，三份文档贴入练习文件内容</li>
-            <li>连接 Google Drive，读完授权页再点允许，抄权限</li>
-            <li>发 ①，核对文件名和日期</li>
-            <li>发 ②，追问版本，点开两份文件核对</li>
-            <li>断开连接，新开对话发 ③</li>
+            <li>自己的 Claude：建“拾光练习”，连接 Google Drive，读完授权页再点允许，抄下四行权限</li>
+            <li>在那边发 ①②，点开两份文件核对；用完断开，新开对话发 ③</li>
+            <li>动手区：第一条消息已贴好三份文件，填上你抄的权限和断开位置，发出去</li>
+            <li>对照左边四条，核对文件名、日期和版本</li>
           </ol>
           <TaskChecklist practiceId="drive-check" checks={CHECKS} />
-          <p className="save-tip">连不上：从今天的资料复制三份文件的全文贴进对话里，提问照做，记录写“未使用连接器”。</p>
+          <p className="save-tip">连不上也照样做动手区，记录第一行写“未使用连接器”。</p>
         </div>
         <div className="stack">
           {showFinished ? (

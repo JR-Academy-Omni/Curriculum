@@ -272,7 +272,7 @@ function DemoSlide() {
 
 const CHECKS = [
   { id: "four", text: "你用四句话写清了谁用、输入、输出、规则，Claude 复述对了" },
-  { id: "total", text: "12 行粘进去，数字和你手算的一致；不一致，就让它改到一致" },
+  { id: "total", text: "统计器显示的数字和标准答案一致；不一致，就让它改到一致" },
   { id: "three", text: "测了三种：正常的、有重复的、空白或乱写的，页面都没崩" },
   { id: "share", text: "给同事写了一句话说明；名单只在公司内部用" }
 ] as const;
@@ -285,9 +285,9 @@ function PracticeSlide() {
       <div className="practice">
         <div className="stack">
           <ol className="try-steps">
-            <li>发 ①，先让它复述，不要急着做</li>
-            <li>发 ②，做好后粘 12 行，对着手算的数字看</li>
-            <li>发 ③ 加分组名单，再测三种输入</li>
+            <li>在自己的 Claude 里发 ①②③ 做出统计器，粘 12 行，再测三种输入</li>
+            <li>动手区：第一条消息已贴好四句话和 12 行，填上统计器显示的数字和测试结果再发</li>
+            <li>它复述、出标准答案、逐项对一遍，再写一句给同事的说明</li>
           </ol>
           <TaskChecklist practiceId="tool-check" checks={CHECKS} />
           <p className="save-tip">12 行在 signup-raw.csv 里。练习只用练习数据，别放真实客人的名字。</p>
