@@ -46,6 +46,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A practice check without a recorded teacher reply makes the web classroom refuse the
+      # whole lesson ("教室暂时进不去"); fail here instead of publishing it.
+      - name: Check classroom practice specs
+        run: node scripts/check-classroom-practice.mjs
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -1899,6 +1904,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Same gate as the full job, on the selected lessons only (no arguments would check all).
+      - name: Check classroom practice specs of selected lessons
+        env:
+          DECKS_JSON: ${{ needs.scope.outputs.decks }}
+        run: |
+          set -euo pipefail
+          mapfile -t decks < <(jq -r '.[] | "lessons/" + .' <<<"$DECKS_JSON")
+          if [ "${#decks[@]}" -gt 0 ]; then
+            node scripts/check-classroom-practice.mjs "${decks[@]}"
+          fi
 
       - uses: oven-sh/setup-bun@v2
         with:
