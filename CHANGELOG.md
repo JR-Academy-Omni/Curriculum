@@ -1,3 +1,7 @@
+## 2026-12-17 · 30 天课堂动手区：不能上传就贴进来
+
+- 动手区不能上传文件，练习提示改成“从今天的资料复制、贴进来”：Claude 课 Day 2 第一句换成白板文字版（划掉的用 ~~ 包起来），课件提示加了“发不了照片就贴白板文字”；Day 5 第一句直接带上 sales-nov.csv 全文，课件改说复制粘贴；Day 16、19、23 课件里“上传到对话里”改为从今天的资料复制全文贴进去；SEO Day 3 和零基础编程 Day 18–21 的第一句写明自己贴上文件全文。只改了不配音的文字，讲稿配音没动。`check-classroom-practice.mjs` 检查 `spec.attachments`（只能是本课 `public/images/` 里的图）。未部署。（`thirtydays-claude-for-work-d02/d05/d16/d19/d23`、`thirtydays-seo-with-ai-d03`、`thirtydays-coding-from-zero-d18…d21`）
+
 ## 2026-12-17 · AI Engineer W12 精简为 17 页
 
 - AI Engineer W12 17 页精简版已部署并线上回读（课件与 PRD / 讲师流程 / 讲义 / 来源表 200，noindex）

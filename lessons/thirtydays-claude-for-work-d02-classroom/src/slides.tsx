@@ -288,7 +288,7 @@ function WalkSlide() {
 
 /* ───────────── 7 · practice：在自己的 Claude 里做，回来对照检查项 ───────────── */
 
-const DO_STEPS = ["上传照片，先让它照原样读，不整理", "问它哪几处没把握", "你对着白板核对，有读错的让它更正", "整理成已定、待办、待确认三块", "最后加一块“读图时出过的问题”"];
+const DO_STEPS = ["上传照片（发不了就贴白板文字），先让它照原样读，不整理", "问它哪几处没把握", "你对着白板核对，有读错的让它更正", "整理成已定、待办、待确认三块", "最后加一块“读图时出过的问题”"];
 
 function PracticeSlide() {
   const { revealed } = usePractice("whiteboard-notes");
@@ -302,7 +302,7 @@ function PracticeSlide() {
           ) : (
             <>
               <div className="copy-pair">
-                <span className="task-label">照这个抄在纸上拍一张；不方便拍，用 Day 页上现成的照片</span>
+                <span className="task-label">照这个抄在纸上拍一张，或用 Day 页上现成的照片；发不了照片，就从今天的资料复制白板文字贴进去，划掉的用 ~~ 包起来</span>
                 <Whiteboard size="small" />
               </div>
               <div className="tabs" role="tablist" aria-label="要发给 Claude 的话">

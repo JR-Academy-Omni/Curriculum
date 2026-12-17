@@ -150,7 +150,7 @@ function ReadSlide() {
           <ol className="setup-list">
             {SETUP.map((item, i) => <li key={item}><i>{i + 1}</i><span>{item}</span></li>)}
           </ol>
-          <p className="fallback">没装好，或本地网页打不开：在普通对话里上传这四个文件，做同样的事</p>
+          <p className="fallback">没装好，或本地网页打不开：从今天的资料复制这四个文件的全文，贴进普通对话里，做同样的事</p>
         </article>
         <div className="ladder">
           {LADDER.map((rung, i) => (

@@ -18,11 +18,14 @@ const CHECK_ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
 const MAX_CHECKS = 8;
 const MAX_PROMPT = 6000;
 const MAX_CHECK_TEXT = 300;
+/** 「用今天的照片」: lesson pictures a task attaches to the 动手区's first message. */
+const MAX_ATTACHMENTS = 4;
+const IMAGE_PATH = /^images\/[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.(png|jpe?g|webp)$/;
 
 const text = (line) => typeof line?.text === "string" && line.text.trim() !== "";
 
 /** Problems of one deck's narration script; an empty list means the deck passes. */
-export function practiceProblems(script) {
+export function practiceProblems(script, lessonDir = null) {
   const problems = [];
   for (const section of script.sections ?? []) {
     const practice = section.practice;
@@ -40,6 +43,19 @@ export function practiceProblems(script) {
     if (typeof spec.prompt !== "string" || !spec.prompt.trim()) problems.push(`${where}: spec.prompt is empty`);
     else if (spec.prompt.length > MAX_PROMPT) problems.push(`${where}: spec.prompt is over ${MAX_PROMPT} characters`);
     if (typeof spec.reference !== "string" || !spec.reference.trim()) problems.push(`${where}: spec.reference is empty`);
+    if (spec.attachments !== undefined) {
+      const paths = Array.isArray(spec.attachments) ? spec.attachments : [];
+      if (paths.length < 1 || paths.length > MAX_ATTACHMENTS) {
+        problems.push(`${where}: spec.attachments needs 1–${MAX_ATTACHMENTS} lesson pictures`);
+      }
+      for (const path of paths) {
+        if (typeof path !== "string" || !IMAGE_PATH.test(path)) {
+          problems.push(`${where}: attachment ${JSON.stringify(path)} is not a picture in images/`);
+        } else if (lessonDir && !existsSync(join(lessonDir, "public", path))) {
+          problems.push(`${where}: attachment ${path} is not in public/${path}`);
+        }
+      }
+    }
     if (!text(feedback.correct)) problems.push(`${where}: feedback needs a "correct" line`);
     const checks = Array.isArray(spec.checks) ? spec.checks : [];
     if (checks.length < 1 || checks.length > MAX_CHECKS) {
@@ -85,7 +101,7 @@ function main(args) {
     checked += 1;
     let problems;
     try {
-      problems = practiceProblems(JSON.parse(readFileSync(file, "utf8")));
+      problems = practiceProblems(JSON.parse(readFileSync(file, "utf8")), dir);
     } catch (error) {
       problems = [`narration/script.json is not valid JSON: ${error.message}`];
     }

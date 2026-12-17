@@ -262,7 +262,7 @@ function PracticeSlide() {
             <li>新开对话，问第二段和第三段；每个回答追一句“出自哪里”</li>
           </ol>
           <TaskChecklist practiceId="project-check" checks={CHECKS} />
-          <p className="save-tip">上传不了，就复制资料全文，用项目知识里的添加文字内容贴进去。作业里记下问题、回答和出处。</p>
+          <p className="save-tip">上传不了，就从今天的资料复制全文，用项目知识里的添加文字内容贴进去。作业里记下问题、回答和出处。</p>
         </div>
         <div className="stack">
           {showFinished ? (

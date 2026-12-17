@@ -91,7 +91,7 @@ function WelcomeSlide() {
         <div className={`need-card ${lift(step, 2)}`}>
           <span className="task-label">今天要准备</span>
           <p><b>个人 Google 账号</b>不用公司账号；只放三份练习文件</p>
-          <p><b>连不上</b>把三份文件直接上传到对话里，检查照做</p>
+          <p><b>连不上</b>从今天的资料复制三份文件的全文，贴进对话里，检查照做</p>
         </div>
         <div className="cover-result-phone"><ResultDoc /></div>
       </div>
@@ -288,7 +288,7 @@ function PracticeSlide() {
             <li>断开连接，新开对话发 ③</li>
           </ol>
           <TaskChecklist practiceId="drive-check" checks={CHECKS} />
-          <p className="save-tip">连不上：把三份文件上传到对话里，提问照做，记录写“未使用连接器”。</p>
+          <p className="save-tip">连不上：从今天的资料复制三份文件的全文贴进对话里，提问照做，记录写“未使用连接器”。</p>
         </div>
         <div className="stack">
           {showFinished ? (
