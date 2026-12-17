@@ -5,8 +5,8 @@
 import { INDEX_HTML } from "./trackerCode";
 import { type ConsoleLine, type Snapshot, TEST_EXPENSES, add, runScenario, snapshots } from "./trackerLab";
 
-export type CheckId = "emptyHint" | "six" | "afterDelete" | "allDeleted";
-export const CHECK_ORDER: CheckId[] = ["emptyHint", "six", "afterDelete", "allDeleted"];
+export type CheckId = "empty-hint" | "six" | "after-delete" | "all-deleted";
+export const CHECK_ORDER: CheckId[] = ["empty-hint", "six", "after-delete", "all-deleted"];
 
 export type DayResult =
   | { kind: "empty" }
@@ -35,10 +35,10 @@ export async function checkDay(code: string): Promise<DayResult> {
   ]);
   const [empty, six, afterTaxi, cleared] = snapshots(report);
   const ok: Record<CheckId, boolean> = {
-    emptyHint: empty?.emptyShown === true && empty.summary.length === 0 && quiet(empty),
+    "empty-hint": empty?.emptyShown === true && empty.summary.length === 0 && quiet(empty),
     six: shows(six, { 餐饮: "44.50", 交通: "29.50", 日用: "25.50" }) && six?.total === "99.50" && six.emptyShown === false && quiet(six),
-    afterDelete: shows(afterTaxi, { 餐饮: "44.50", 交通: "4.50", 日用: "25.50" }) && afterTaxi?.total === "74.50",
-    allDeleted: cleared?.emptyShown === true && cleared.items.length === 0 && cleared.summary.length === 0 && cleared.total === "0.00" && quiet(cleared)
+    "after-delete": shows(afterTaxi, { 餐饮: "44.50", 交通: "4.50", 日用: "25.50" }) && afterTaxi?.total === "74.50",
+    "all-deleted": cleared?.emptyShown === true && cleared.items.length === 0 && cleared.summary.length === 0 && cleared.total === "0.00" && quiet(cleared)
   };
   const passed = CHECK_ORDER.filter((id) => ok[id]);
   const broken = report.errors.length > 0 || report.timedOut;

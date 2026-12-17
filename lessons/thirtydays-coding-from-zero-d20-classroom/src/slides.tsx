@@ -215,10 +215,10 @@ function DemoSlide() {
 /* ───────────── 6 · practice：贴回 app.js，程序替你填六笔、删、清空 ───────────── */
 
 const CHECK_TEXT: Record<CheckId, string> = {
-  emptyHint: "一笔都没有时显示提示，没有 NaN 或 undefined",
+  "empty-hint": "一笔都没有时显示提示，没有 NaN 或 undefined",
   six: "填完 6 笔：餐饮 44.50、交通 29.50、日用 25.50，总支出 99.50",
-  afterDelete: "删掉打车：交通 4.50，总支出 74.50",
-  allDeleted: "全删完再刷新：提示又出现，总支出 0.00"
+  "after-delete": "删掉打车：交通 4.50，总支出 74.50",
+  "all-deleted": "全删完再刷新：提示又出现，总支出 0.00"
 };
 
 function PracticeSlide() {
