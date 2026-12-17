@@ -23,7 +23,7 @@ export default function S34_MockRound() {
 							<span style={{ fontSize: 27, fontWeight: 800 }}>{r}</span>
 						</motion.div>
 					))}
-					<div style={{ fontSize: 20, fontWeight: 700, color: muted }}>面试官可以挑任何一句：架构、routing、出故障、评测、为什么不微调。</div>
+					<div style={{ fontSize: 20, fontWeight: 700, color: muted }}>面试官可以挑任何一句：架构、routing、出故障、评测。</div>
 				</div>
 				<Side label="评分卡：每做到一项打一个勾" labelBg={colors.green} delay={0.3}>
 					<Checklist color={colors.green} fontSize={23} items={[

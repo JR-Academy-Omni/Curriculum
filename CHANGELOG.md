@@ -1,3 +1,7 @@
+## 2026-12-17 · AI Engineer W12 精简为 17 页
+
+- AI Engineer W12 课件精简为 17 页（约 45 分钟）：讲师反馈 36 页讲不完。删掉目录、七样证据清单与打勾页、两个角色、三级审核页、W11 复习、弱介绍、三组追问链与强回答、Router 位置图、capability matrix、五种失败、事故单 #16、routing decision 记录、第 4 段选择边界；三级审核、Router 位置、硬过滤改为在保留页的讲法里口头交代；同步 PRD / RUNSHEET / WORKSHEET / SOURCE_MAP / README / `lessons.html` / `deploy.yml` 注释
+
 ## 2026-12-16 · CCDV-F、CCAR-F 课堂换成 Vivi 3.0 新声音
 
 - CCDV-F 10 个课堂换回 v1.1 新考纲画面和讲稿，354 段全部用豆包 Vivi 3.0 重新配音，统一语速和音量；已从 main 发布并绑定到各章节。CCAR-F 7 个课堂（263 段）同样换声音，第 1 章和考前冲刺章用 v1.2 讲稿和画面。课件目录去掉 12 处“经典课堂”说明，CCDV-F 卡片的讲师和时长改为新值。（`ccdv-f-*`、`lessons.html`）
