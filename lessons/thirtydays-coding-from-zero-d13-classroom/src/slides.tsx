@@ -37,6 +37,12 @@ const FOURTH = `  {
 const WITH_FOURTH = SCRIPT_DAY13.replace(`    linkText: "第 26 天上线"\n  }\n];`, `    linkText: "第 26 天上线"\n  },\n${FOURTH}\n];`);
 /** The lesson's mistakes, made for real. */
 const NO_COMMA = WITH_FOURTH.replace(`    linkText: "第 26 天上线"\n  },`, `    linkText: "第 26 天上线"\n  }`);
+/**
+ * The page as the browser shows it when script.js has a syntax error: the script never runs.
+ * The script is kept but not executed, so the slide looks the same without throwing a real
+ * SyntaxError into the lesson (the release QA fails any page error).
+ */
+const stoppedPage = (script: string) => homepage(script).replace("<script>", '<script type="text/plain">');
 const OVERWRITE = SCRIPT_DAY13.replace("projectList.appendChild(card);", "projectList.innerHTML = card.outerHTML;");
 const NO_CLASS = SCRIPT_DAY13.replace('card.className = "card";', 'card.className = "item";');
 
@@ -191,7 +197,7 @@ function CheckSlide() {
         />
         <div className="check-art rise">
           <BrowserWindow tab="小飞的个人主页" address="homepage/index.html" tilt="right">
-            <LivePage html={homepage(NO_COMMA)} title="少了逗号的主页：做过的事下面是空的" setup={TO_WORK} zoom={0.85} />
+            <LivePage html={stoppedPage(NO_COMMA)}title="少了逗号的主页：做过的事下面是空的" setup={TO_WORK} zoom={0.85} />
           </BrowserWindow>
           <p className="art-caption">加了第 4 项以后，「做过的事」下面空了</p>
         </div>
