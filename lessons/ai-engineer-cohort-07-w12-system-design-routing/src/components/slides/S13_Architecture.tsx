@@ -22,7 +22,7 @@ const blocks = [
 // production architecture 总图：上面是 CareKind 流水线，下面是十一周学过的方块
 export default function S13_Architecture() {
 	return (
-		<PartFrame part="pitch" title="证据 ① 架构图：十一周的方块，拼成一张图" titleSize={48}>
+		<PartFrame part="pitch" title="架构图：十一周的方块，拼成一张图" titleSize={48}>
 			<motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.1 }}
 				style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'nowrap' }}>
 				{lane.map((l, i) => (

@@ -13,7 +13,7 @@ const items = [
 // Router 评测四件事
 export default function S29_RouterEval() {
 	return (
-		<PartFrame part="gate" title="证据 ③④ Router 本身也要评测" titleSize={52} subtitle="门槛在跑之前定好（W11）。">
+		<PartFrame part="gate" title="Router 本身也要评测" titleSize={52} subtitle="门槛在跑之前定好（W11）。">
 			<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
 				{items.map((it, i) => (
 					<motion.div key={it.t} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.15 + i * 0.12 }}
@@ -26,7 +26,7 @@ export default function S29_RouterEval() {
 					</motion.div>
 				))}
 			</div>
-			<Punch delay={0.9} size={27} mt={18}>#16 只要做了第 1 件，上线前就会被拦下。</Punch>
+			<Punch delay={0.9} size={27} mt={18}>平均分没变，不等于 Tier 3 没出错：一定按切片看。</Punch>
 		</PartFrame>
 	);
 }
