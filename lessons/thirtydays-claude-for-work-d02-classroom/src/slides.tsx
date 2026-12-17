@@ -302,7 +302,7 @@ function PracticeSlide() {
           ) : (
             <>
               <div className="copy-pair">
-                <span className="task-label">照这个抄在纸上拍一张，或用 Day 页上现成的照片；发不了照片，就从今天的资料复制白板文字贴进去，划掉的用 ~~ 包起来</span>
+                <span className="task-label">在右边动手区点「用今天的照片」，或照这个抄在纸上拍一张；发不了照片，就从今天的资料复制白板文字贴进去，划掉的用 ~~ 包起来</span>
                 <Whiteboard size="small" />
               </div>
               <div className="tabs" role="tablist" aria-label="要发给 Claude 的话">
