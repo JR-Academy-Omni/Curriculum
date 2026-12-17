@@ -1,5 +1,6 @@
 ## 2026-12-17 · AI Engineer W12 精简为 17 页
 
+- AI Engineer W12 17 页精简版已部署并线上回读（课件与 PRD / 讲师流程 / 讲义 / 来源表 200，noindex）
 - AI Engineer W12 课件精简为 17 页（约 45 分钟）：讲师反馈 36 页讲不完。删掉目录、七样证据清单与打勾页、两个角色、三级审核页、W11 复习、弱介绍、三组追问链与强回答、Router 位置图、capability matrix、五种失败、事故单 #16、routing decision 记录、第 4 段选择边界；三级审核、Router 位置、硬过滤改为在保留页的讲法里口头交代；同步 PRD / RUNSHEET / WORKSHEET / SOURCE_MAP / README / `lessons.html` / `deploy.yml` 注释
 
 ## 2026-12-16 · CCDV-F、CCAR-F 课堂换成 Vivi 3.0 新声音
