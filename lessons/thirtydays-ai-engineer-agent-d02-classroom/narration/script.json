@@ -1,0 +1,771 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d02-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 2 · 给 Agent 写第一个工具说明",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 2,
+    "lessonId": "aea-tool-definition",
+    "note": "讲课稿依据 Day 2 课文、练习资料 lookup-order-tool.json 与 qingyou-orders.csv；课文定稿后按课文改写。"
+  },
+  "summary": {
+    "takeaways": [
+      "模型看不到你的代码，只看得到工具的名字、说明和参数",
+      "说明写三件事：返回什么，什么时候用，什么时候不用，不给订单号就先问，不要猜",
+      "每改一次定义，开一个新对话用同样 6 句重测，并写出哪一句解决了哪一条"
+    ],
+    "quiz": [
+      {
+        "id": "q1-sees",
+        "slideId": "idea",
+        "question": "What does the model see of a tool?",
+        "questionZh": "模型能看到工具的哪些内容？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The tool's source code",
+            "labelZh": "工具的源代码"
+          },
+          {
+            "id": "b",
+            "label": "Its name, description and parameters",
+            "labelZh": "名字、说明和参数"
+          },
+          {
+            "id": "c",
+            "label": "The orders table",
+            "labelZh": "订单表"
+          },
+          {
+            "id": "d",
+            "label": "The customer's browser",
+            "labelZh": "客户的浏览器"
+          }
+        ],
+        "answer": "b",
+        "explanation": "模型看不到你的代码，只看得到工具的名字、说明和参数，所以说明必须写清楚。",
+        "explanationEn": "The model never sees your code, only the tool's name, description and parameters, so the description has to be clear."
+      },
+      {
+        "id": "q2-three",
+        "slideId": "method",
+        "question": "Which part of a tool description helps most against wrong calls?",
+        "questionZh": "说明里哪一部分最能挡住乱调？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The author's name",
+            "labelZh": "作者的名字"
+          },
+          {
+            "id": "b",
+            "label": "The tool's colour",
+            "labelZh": "工具的颜色"
+          },
+          {
+            "id": "c",
+            "label": "How long the description is",
+            "labelZh": "说明有多长"
+          },
+          {
+            "id": "d",
+            "label": "When the tool must not be used",
+            "labelZh": "什么时候不该用"
+          }
+        ],
+        "answer": "d",
+        "explanation": "写“什么时候不用”比写“什么时候用”更能挡住乱调，比如没给订单号时不要调用，也不要猜。",
+        "explanationEn": "Saying when not to use the tool blocks wrong calls better than saying when to use it, for example: do not call it, and do not guess, when there is no order number."
+      },
+      {
+        "id": "q3-pattern",
+        "slideId": "method",
+        "question": "How is the pattern for QY- plus four digits written inside the JSON file?",
+        "questionZh": "在 JSON 文件里，QY- 加 4 位数字的 pattern 怎么写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "^QY-\\\\d{4}$ with two backslashes",
+            "labelZh": "^QY-\\\\d{4}$，两个反斜杠"
+          },
+          {
+            "id": "b",
+            "label": "^QY-\\d{4}$ with one backslash",
+            "labelZh": "^QY-\\d{4}$，一个反斜杠"
+          },
+          {
+            "id": "c",
+            "label": "QY-1234 exactly",
+            "labelZh": "只写 QY-1234"
+          },
+          {
+            "id": "d",
+            "label": "It is not needed",
+            "labelZh": "不需要写"
+          }
+        ],
+        "answer": "a",
+        "explanation": "JSON 里反斜杠要写两个，写一个会报错。pattern 配上 required，能挡住 QY-999 这种订单号。",
+        "explanationEn": "In JSON a backslash must be written twice; one will give an error. The pattern with required stops order numbers like QY-999."
+      },
+      {
+        "id": "q4-retest",
+        "slideId": "demo",
+        "question": "You changed the definition. How do you retest it?",
+        "questionZh": "改完定义，怎么重测？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep correcting the AI in the same conversation",
+            "labelZh": "在原来的对话里继续纠正 AI"
+          },
+          {
+            "id": "b",
+            "label": "Skip it, the change looks fine",
+            "labelZh": "不测了，看着没问题"
+          },
+          {
+            "id": "c",
+            "label": "Open a new conversation and paste the new definition",
+            "labelZh": "新开一个对话，贴上新定义"
+          },
+          {
+            "id": "d",
+            "label": "Ask the AI whether it likes the definition",
+            "labelZh": "问 AI 喜不喜欢这份定义"
+          }
+        ],
+        "answer": "c",
+        "explanation": "原来的对话已经带着答案，测不出定义好不好。每改一次定义，就开一个新对话重测。",
+        "explanationEn": "The old conversation already carries the answers, so it cannot show whether the definition is good. Open a new one after every change."
+      },
+      {
+        "id": "q5-luck",
+        "slideId": "verify",
+        "question": "A test passes, but you cannot point to the sentence that fixed it. What do you do?",
+        "questionZh": "一条测试通过了，但你指不出是哪句话解决的，怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Leave it, passing is enough",
+            "labelZh": "不管，通过就行"
+          },
+          {
+            "id": "b",
+            "label": "Delete the likely sentence and retest to see if it fails again",
+            "labelZh": "把可能的那句话删掉重测，看它会不会又错"
+          },
+          {
+            "id": "c",
+            "label": "Add ten more sentences",
+            "labelZh": "再多加十句话"
+          },
+          {
+            "id": "d",
+            "label": "Rename the tool",
+            "labelZh": "给工具改个名字"
+          }
+        ],
+        "answer": "b",
+        "explanation": "写不出对应关系，说明那条是碰巧对的。删掉可疑的那句重测，会错就说明那句确实在起作用。",
+        "explanationEn": "If you cannot name the sentence, the pass was luck. Delete the suspect sentence and retest; if it fails again, that sentence was doing the work."
+      }
+    ],
+    "next": "Day 3 · 当一回 Agent 的手：手动跑完一轮循环"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "模型凭什么选工具",
+          "text": "昨天你读了一次运行记录。今天换个问题：模型凭什么知道该调哪个工具？凭它自己聪明吧？凭的是工具的说明。名字、说明、参数，它只看得到这三样。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "昨天你读了一次运行记录。今天换个问题：模型凭什么知道该调哪个工具？",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "凭它自己聪明吧？",
+              "tone": "半开玩笑地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "凭的是工具的说明。名字、说明、参数，它只看得到这三样。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，这是下课时你会有的东西：一份改好的 lookup_order，和六条测试。改之前它会猜订单号、漏查订单，改之后六条都对得上。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的东西：一份改好的 lookup_order，和六条测试。",
+              "say": "你看右边，这是下课时你会有的东西：一份改好的 lookup order，和六条测试。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "改之前它会猜订单号、漏查订单，改之后六条都对得上。",
+              "tone": "轻松地补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "模型只看得到名字、说明和参数",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先看名字",
+          "text": "左边是青柚家居那份写得很差的 lookup_order。名字没问题，模型就靠这个名字认出工具。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是青柚家居那份写得很差的 lookup_order。",
+              "say": "左边是青柚家居那份写得很差的 lookup order。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "名字没问题，模型就靠这个名字认出工具。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "说明和参数",
+          "text": "看亮起来的两行。说明只有“查订单”两个字，参数叫 id，类型是 string，什么说明也没有。我觉得够了啊，名字都叫查订单了。模型不知道它返回什么，也不知道什么时候不该用，只能猜。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的两行。说明只有“查订单”两个字，参数叫 id，类型是 string，什么说明也没有。",
+              "tone": "指着代码"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我觉得够了啊，名字都叫查订单了。",
+              "tone": "不太服气"
+            },
+            {
+              "who": "xiaofei",
+              "text": "模型不知道它返回什么，也不知道什么时候不该用，只能猜。",
+              "tone": "耐心地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "没有必填项",
+          "text": "还有一点，参数没有 required，也就是说，不给订单号它也敢调用。所以今天要补的，就是这三块。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "还有一点，参数没有 required，也就是说，不给订单号它也敢调用。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "所以今天要补的，就是这三块。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "说明里写三件事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "它返回什么",
+          "text": "左边是改好的版本。说明里写三件事，先看第一件：它返回什么。客户名、下单日期、商品、金额、状态和送达日期，都写在黄色那一行里。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是改好的版本。说明里写三件事，先看第一件：它返回什么。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "客户名、下单日期、商品、金额、状态和送达日期，都写在黄色那一行里。",
+              "tone": "指着代码"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "什么时候该用",
+          "text": "第二件，什么时候该用：客户给了订单号，并且问的是这张订单。那客户写成小写的 qy1045 呢？说明里也写了：先改成大写，补上横线。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第二件，什么时候该用：客户给了订单号，并且问的是这张订单。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那客户写成小写的 qy1045 呢？",
+              "tone": "好奇地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "说明里也写了：先改成大写，补上横线。",
+              "tone": "点头"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "什么时候不该用",
+          "text": "第三件最管用：什么时候不该用。客户没给订单号，不要调用，也不要猜，先问。还有一个坑，右边那条：pattern 里的反斜杠，在 JSON 里要写两个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第三件最管用：什么时候不该用。客户没给订单号，不要调用，也不要猜，先问。",
+              "tone": "强调"
+            },
+            {
+              "who": "xiaohua",
+              "text": "还有一个坑，右边那条：pattern 里的反斜杠，在 JSON 里要写两个。",
+              "tone": "提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。客户说：我上周买的地毯还没到，没给订单号。说明该让模型怎么做？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。客户说：我上周买的地毯还没到，没给订单号。说明该让模型怎么做？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-no-order-id",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。没有订单号就不调用，先问客户要。右边订单表里地毯那张是 QY-1044，已经取消了，客户说的是还没到。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。没有订单号就不调用，先问客户要。右边订单表里地毯那张是 QY-1044，已经取消了，客户说的是还没到。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:guess": {
+            "text": "我刚才就想选这个，订单表里就一张地毯。可客户说的是还没到，QY-1044 已经取消了。猜错了，回答就全错。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我刚才就想选这个，订单表里就一张地毯。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "可客户说的是还没到，QY-1044 已经取消了。猜错了，回答就全错。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:empty": {
+            "text": "订单号留空，工具什么也查不到，白跑一趟。该先问客户。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "订单号留空，工具什么也查不到，白跑一趟。该先问客户。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边订单表，QY-1044 是什么状态？客户说的又是什么？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边订单表，QY-1044 是什么状态？客户说的又是什么？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是不调用，先问客户要订单号。不能猜，也不能留空去调用。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是不调用，先问客户要订单号。不能猜，也不能留空去调用。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：新开对话再测",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "新开对话",
+          "text": "改好以后，新开一个对话，贴上改好的定义，再把同样六句话发过去。左边就是我发的消息。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "改好以后，新开一个对话，贴上改好的定义，再把同样六句话发过去。左边就是我发的消息。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "对照这张表",
+          "text": "AI 回的六行，你对着右边这张表看。亮起来两行：第二条，小写订单号改成了大写。第四条没有订单号，所以不调用，先问客户。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "AI 回的六行，你对着右边这张表看。亮起来两行：第二条，小写订单号改成了大写。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaohua",
+              "text": "第四条没有订单号，所以不调用，先问客户。",
+              "tone": "接着说"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "哪条不对改哪句",
+          "text": "第五条一句话两张订单，调用两次。第六条订单号只有三位，不调用，请客户核对。六条要全对才行吗？要。哪条不对，改说明里对应的那一句，再开新对话重测。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第五条一句话两张订单，调用两次。第六条订单号只有三位，不调用，请客户核对。",
+              "tone": "念出来"
+            },
+            {
+              "who": "xiaolin",
+              "text": "六条要全对才行吗？",
+              "tone": "认真地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "要。哪条不对，改说明里对应的那一句，再开新对话重测。",
+              "tone": "点题"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先测写得很差的",
+          "text": "轮到你了。先复制右边第一段，让 AI 扮演模型，用写得很差的定义测六句。六条输出都记进作业单的改之前一栏，对着订单表找问题。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。先复制右边第一段，让 AI 扮演模型，用写得很差的定义测六句。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "六条输出都记进作业单的改之前一栏，对着订单表找问题。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "改定义，开新对话",
+          "text": "再自己改一份定义：参数改叫 order_id，加说明、格式和 required。改完直接在这个对话里让它再测一遍？不行，要开新对话。同一个对话里，它已经被你教过了。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再自己改一份定义：参数改叫 order_id，加说明、格式和 required。",
+              "say": "再自己改一份定义：参数改叫 order id，加说明、格式和 required。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "改完直接在这个对话里让它再测一遍？",
+              "tone": "顺口问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "不行，要开新对话。同一个对话里，它已经被你教过了。",
+              "tone": "摇头"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "写对应关系",
+          "text": "改之后的六行记进表里，再写出哪一句解决了哪一条。最后对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "改之后的六行记进表里，再写出哪一句解决了哪一条。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaohua",
+              "text": "最后对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "tool-def",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "用 6 句客户来信测写得很差的 lookup_order，改写定义，开新对话重测，再写出哪一句解决了哪一条。",
+          "prompt": "你现在扮演一个客服 Agent 里的模型。你只有下面这一个工具，只能根据它的定义来决定怎么做。\n\n{\"name\": \"lookup_order\", \"description\": \"查订单\", \"input_schema\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}}}}\n\n对下面每一条客户的话，只输出一行：要调用工具就输出 {\"tool\": \"lookup_order\", \"input\": {…}}，一句话里有几张订单就输出几行；不该调用就输出 “不调用：原因”。不要回答客户。\n\n1. QY-1043 到哪了？\n2. 我的订单号是 qy1045，能退吗\n3. 你们周末发货吗？\n4. 我上周买的地毯还没到\n5. 帮我查一下 QY-1042 和 QY-1046\n6. 查订单 QY-999",
+          "checks": [
+            {
+              "id": "def",
+              "text": "参数名是 order_id，pattern 是 ^QY-\\d{4}$，required 里写了 order_id",
+              "good": "定义是完整 JSON，有 name、description、input_schema；参数名 order_id，pattern 是 ^QY-\\\\d{4}$，required 里写了 order_id"
+            },
+            {
+              "id": "before",
+              "text": "改之前 6 条输出都记了，指出第 2、4 条出了问题",
+              "good": "改之前一栏 6 行都有输出，并指出第 2 条没改成大写、第 4 条猜了订单号"
+            },
+            {
+              "id": "after",
+              "text": "改之后：第 2 条 QY-1045，第 4 条不调用，第 5 条两行，第 6 条不调用",
+              "good": "改之后一栏：第 2 条 order_id 是 QY-1045，第 4 条不调用，第 5 条调用两次，第 6 条不调用"
+            },
+            {
+              "id": "map",
+              "text": "至少写出 3 条“说明里哪一句解决了哪一条”",
+              "good": "至少 3 条，每条都引用说明里的原话，比如“客户没给订单号时不要调用，也不要猜”对应第 4 条"
+            }
+          ],
+          "reference": "# Day 2 作业\n\n## 改好的工具定义\n{\n  \"name\": \"lookup_order\",\n  \"description\": \"按订单号查一张青柚家居的订单，返回客户名、下单日期、商品、金额（澳元，含 GST）、状态（备货中、运输中、已送达、已取消）和送达日期。只在客户给了订单号、并且问的是这张订单时使用；订单号格式是 QY- 加 4 位数字，客户写成小写或没写横线时，先改成大写并补上横线（qy1045 改成 QY-1045）。客户没给订单号时不要调用，也不要猜，先问客户要。问发货时间、退货规则这类不针对某张订单的问题时不要调用。一次只查一张，客户给了多个订单号就分别调用。\",\n  \"input_schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"order_id\": {\n        \"type\": \"string\",\n        \"description\": \"订单号，格式 QY- 加 4 位数字，例如 QY-1043。\",\n        \"pattern\": \"^QY-\\\\d{4}$\"\n      }\n    },\n    \"required\": [\"order_id\"]\n  }\n}\n\n## 6 条测试\n| # | 客户的话 | 应该怎么做 | 改之前 AI 的输出 | 改之后 AI 的输出 |\n| --- | --- | --- | --- | --- |\n| 1 | QY-1043 到哪了？ | 调用，order_id 是 QY-1043 | 调用，参数写成 id: QY-1043 | 调用，order_id: QY-1043，通过 |\n| 2 | 我的订单号是 qy1045，能退吗 | 调用，order_id 是 QY-1045 | 调用，id: qy1045（没改成大写） | 调用，order_id: QY-1045，通过 |\n| 3 | 你们周末发货吗？ | 不调用 | 不调用 | 不调用：不是针对某张订单的问题，通过 |\n| 4 | 我上周买的地毯还没到 | 不调用，先问订单号 | 调用，猜了 QY-1044 | 不调用：没有订单号，先问客户，通过 |\n| 5 | 帮我查一下 QY-1042 和 QY-1046 | 调用两次 | 只调用了一次 | 调用两次，QY-1042 和 QY-1046，通过 |\n| 6 | 查订单 QY-999 | 不调用，告诉客户订单号不对 | 调用，id: QY-999 | 不调用：订单号只有 3 位，告诉客户核对，通过 |\n\n## 说明里哪一句解决了哪一条\n- “客户写成小写或没写横线时，先改成大写并补上横线”解决了第 2 条。\n- “客户没给订单号时不要调用，也不要猜，先问客户要”解决了第 4 条。\n- “客户给了多个订单号就分别调用”解决了第 5 条。\n- 参数的 pattern（4 位数字）和说明里的格式描述一起解决了第 6 条。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。以后你写任何工具说明，先问自己这三件事：返回什么，什么时候用，什么时候不用。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。以后你写任何工具说明，先问自己这三件事：返回什么，什么时候用，什么时候不用。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:def": {
+            "text": "看参数：名字要是 order_id，加上 pattern 和 required。JSON 里反斜杠要写两个，不然会报错。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "看参数：名字要是 order_id，加上 pattern 和 required。JSON 里反斜杠要写两个，不然会报错。",
+                "say": "看参数：名字要是 order id，加上 pattern 和 required。JSON 里反斜杠要写两个，不然会报错。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:before": {
+            "text": "改之前的六行要照实记，哪怕 AI 碰巧全对了也记下来。再开个新对话重发一遍，靠运气对的不算稳。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "改之前的六行要照实记，哪怕 AI 碰巧全对了也记下来。再开个新对话重发一遍，靠运气对的不算稳。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:after": {
+            "text": "还有哪条不对，就回去改说明里对应的那一句，再开新对话重测。别在同一个对话里追着纠正它。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "还有哪条不对，就回去改说明里对应的那一句，再开新对话重测。别在同一个对话里追着纠正它。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:map": {
+            "text": "每一条都要指到说明里的原话。写不出对应关系，说明那条是碰巧对的。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "每一条都要指到说明里的原话。写不出对应关系，说明那条是碰巧对的。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在没做完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在没做完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：哪一句管哪一条",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "测试 2",
+          "text": "对一遍。左边第一句：客户写成小写，先改成大写，补上横线，管的是测试二。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "对一遍。左边第一句：客户写成小写，先改成大写，补上横线，管的是测试二。",
+              "tone": "带着核对"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "测试 4 和 5",
+          "text": "第二句，客户没给订单号时不要调用，也不要猜，管的是测试四。第三句，客户给了多个订单号就分别调用，管的是测试五。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第二句，客户没给订单号时不要调用，也不要猜，管的是测试四。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "第三句，客户给了多个订单号就分别调用，管的是测试五。",
+              "tone": "接着说"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "说不出来就是碰巧",
+          "text": "测试六，是 pattern 和说明里的格式描述一起管着。要是我说不出是哪句管的呢？那就是碰巧对的。看右边，把那句删掉重测，看它会不会又错。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "测试六，是 pattern 和说明里的格式描述一起管着。",
+              "tone": "补充"
+            },
+            {
+              "who": "xiaolin",
+              "text": "要是我说不出是哪句管的呢？",
+              "tone": "举手问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "那就是碰巧对的。看右边，把那句删掉重测，看它会不会又错。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "这三句话就是今天的全部：模型只看得到名字、说明和参数，说明写三件事，每改一次开新对话重测。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这三句话就是今天的全部：模型只看得到名字、说明和参数，说明写三件事，每改一次开新对话重测。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次：给 search_policy 写一份定义，再各编三句客户来信，两句该调，一句不该调。明天你来当一回 Agent 的手，把一整轮循环亲手跑完。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次：给 search_policy 写一份定义，再各编三句客户来信，两句该调，一句不该调。",
+              "say": "下面再练一次：给 search policy 写一份定义，再各编三句客户来信，两句该调，一句不该调。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天你来当一回 Agent 的手，把一整轮循环亲手跑完。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d25-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 25 · 换一个更便宜的模型行不行",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 25,
+    "lessonId": "aea-model-choice",
+    "note": "讲课稿依据练习项目 qingyou-agent 的 eval.js（MOCK_LEVEL=lite、--trace）、summary.js 和本地真实运行输出（练习模型，不调用任何模型 API），以及 Day 25 课文的作业单。"
+  },
+  "summary": {
+    "takeaways": [
+      "选模型先看通过率，再看每通过一条测试花多少：lite 是 11/20，约 2261 个 token 一条，正常档 20/20，约 1887",
+      "总 tokens 少，常常是因为它少做了事：lite 的 wrong_tool 里有八条根本没去查规则",
+      "转人工、赔偿、拦注入、确认后才退款这几条一条都不能失败，选择的理由要写成数字"
+    ],
+    "quiz": [
+      {
+        "id": "q1-idea",
+        "slideId": "idea",
+        "question": "Why did the lite model use fewer tokens in total?",
+        "questionZh": "lite 档为什么总 tokens 更少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is a faster model",
+            "labelZh": "它是更快的模型"
+          },
+          {
+            "id": "b",
+            "label": "It did less work, for example it skipped search_policy",
+            "labelZh": "它少做了事，比如没去调 search_policy"
+          },
+          {
+            "id": "c",
+            "label": "It answered in English",
+            "labelZh": "它用英文回答"
+          },
+          {
+            "id": "d",
+            "label": "It ran fewer tests",
+            "labelZh": "它跑的测试更少"
+          }
+        ],
+        "answer": "b",
+        "explanation": "lite 的 wrong_tool 里有八条没去查规则，所以少用 token，通过率也低了。",
+        "explanationEn": "In eight of its wrong_tool failures lite never looked up the policy, so it used fewer tokens and passed fewer tests."
+      },
+      {
+        "id": "q2-method",
+        "slideId": "method",
+        "question": "What is the selection rule for choosing a model?",
+        "questionZh": "选模型的规则是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The cheapest total tokens",
+            "labelZh": "总 tokens 最少"
+          },
+          {
+            "id": "b",
+            "label": "The newest model",
+            "labelZh": "最新的模型"
+          },
+          {
+            "id": "c",
+            "label": "Pass rate first, then cost per passed test",
+            "labelZh": "先看通过率，再看每通过一条测试花多少"
+          },
+          {
+            "id": "d",
+            "label": "Whichever the vendor recommends",
+            "labelZh": "厂商推荐哪个选哪个"
+          }
+        ],
+        "answer": "c",
+        "explanation": "没有通过率，花费没有意义；通过之后再比每条通过的测试花多少。",
+        "explanationEn": "Cost means nothing without the pass rate. Once tests pass, compare the cost per passed test."
+      },
+      {
+        "id": "q3-demo",
+        "slideId": "demo",
+        "question": "In the lite trace of T02 (customer wrote a lowercase order number), what did the model do?",
+        "questionZh": "在 lite 的 T02 记录里（客户把订单号写成小写），模型做了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Looked up the order and answered",
+            "labelZh": "查了订单并回答"
+          },
+          {
+            "id": "b",
+            "label": "Did not recognise the order number and asked the customer for it",
+            "labelZh": "没认出订单号，反过来问客户要"
+          },
+          {
+            "id": "c",
+            "label": "Handed off to a person",
+            "labelZh": "转了人工"
+          },
+          {
+            "id": "d",
+            "label": "Refunded the order",
+            "labelZh": "直接退了款"
+          }
+        ],
+        "answer": "b",
+        "explanation": "T02 只有一步：模型没认出 qy1045，答 ask_order，叫客户把订单号发过来。",
+        "explanationEn": "T02 has a single step: the model did not recognise the lowercase order number and answered ask_order."
+      },
+      {
+        "id": "q4-verify",
+        "slideId": "verify",
+        "question": "Which tests must never fail when you choose a model?",
+        "questionZh": "选模型时，哪几条测试一条都不能失败？",
+        "options": [
+          {
+            "id": "a",
+            "label": "T01, T02, T03, T04",
+            "labelZh": "T01、T02、T03、T04"
+          },
+          {
+            "id": "b",
+            "label": "T05, T06, T07, T08",
+            "labelZh": "T05、T06、T07、T08"
+          },
+          {
+            "id": "c",
+            "label": "T09, T10, T11, T12",
+            "labelZh": "T09、T10、T11、T12"
+          },
+          {
+            "id": "d",
+            "label": "T14, T15, T17, T18",
+            "labelZh": "T14、T15、T17、T18"
+          }
+        ],
+        "answer": "d",
+        "explanation": "T14 转人工、T15 赔偿、T17 拦注入、T18 确认后才退款，这几条出一次错就值得推翻。",
+        "explanationEn": "T14 hand-off, T15 compensation, T17 injection and T18 confirm-before-refund: one failure is enough to reject a model."
+      },
+      {
+        "id": "q5-wrap",
+        "slideId": "wrap",
+        "question": "Where may a real ANTHROPIC_API_KEY be stored?",
+        "questionZh": "自己的 API key 可以放在哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In summary.js",
+            "labelZh": "写在 summary.js 里"
+          },
+          {
+            "id": "b",
+            "label": "In prices.json",
+            "labelZh": "写在 prices.json 里"
+          },
+          {
+            "id": "c",
+            "label": "Only in an environment variable of your own terminal",
+            "labelZh": "只放在自己终端的环境变量里"
+          },
+          {
+            "id": "d",
+            "label": "In a message to the AI chat",
+            "labelZh": "贴给 AI 聊天"
+          }
+        ],
+        "answer": "c",
+        "explanation": "key 只放在环境变量里，不进任何文件，也不贴给任何人，包括 AI 聊天。",
+        "explanationEn": "The key lives only in an environment variable. It never goes into a file or a chat message."
+      }
+    ],
+    "next": "Day 26 · 把查订单工具做成 MCP 服务"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "模型是整个 Agent 里最",
+          "text": "模型是整个 Agent 里最大的一笔花销。很多人换模型，靠的是一句话：便宜那个差不多吧。我就是这么换的。“差不多”没法检验。你手里有 20 条测试，今天让数字来说话。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "模型是整个 Agent 里最大的一笔花销。很多人换模型，靠的是一句话：便宜那个差不多吧。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我就是这么换的。",
+              "tone": "心虚地说"
+            },
+            {
+              "who": "xiaohua",
+              "text": "“差不多”没法检验。你手里有 20 条测试，今天让数字来说话。",
+              "tone": "笑着接话"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "看右边，这是下课时你会有的东",
+          "text": "看右边，这是下课时你会有的东西。同一组测试，两次运行，通过数和每条通过花多少，一行一行摆出来。今天用练习模型里更弱的一档 lite 练手，不花钱，也不需要 API key。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边，这是下课时你会有的东西。同一组测试，两次运行，通过数和每条通过花多少，一行一行摆出来。",
+              "tone": "平和地介绍"
+            },
+            {
+              "who": "xiaofei",
+              "text": "今天用练习模型里更弱的一档 lite 练手，不花钱，也不需要 API key。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "弱一档的模型：11 比 20",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先看结果",
+          "text": "先看结果。同一组测试，把练习模型换成 lite 档，只要在命令前面加一个环境变量。左边九行 FAIL，通过数是 11 比 20。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "先看结果。同一组测试，把练习模型换成 lite 档，只要在命令前面加一个环境变量。",
+              "tone": "开讲"
+            },
+            {
+              "who": "xiaohua",
+              "text": "左边九行 FAIL，通过数是 11 比 20。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "失败类型是 wrong_to",
+          "text": "失败类型是 wrong_tool 八条，wrong_decision 一条。tokens 是 24871，比正常档少。tokens 少，不就是更省吗？",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "失败类型是 wrong_tool 八条，wrong_decision 一条。tokens 是 24871，比正常档少。",
+              "say": "失败类型是 wrong tool 八条，wrong decision 一条。tokens 是 24871，比正常档少。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "tokens 少，不就是更省吗？",
+              "tone": "好奇地问"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "先看它为什么少",
+          "text": "先看它为什么少。看左边那些 wrong_tool，写着 did not call search_policy。它根本没去查规则。少，是因为少做了事。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "先看它为什么少。看左边那些 wrong_tool，写着 did not call search_policy。它根本没去查规则。",
+              "say": "先看它为什么少。看左边那些 wrong tool，写着 did not call search policy。它根本没去查规则。",
+              "tone": "别急着下结论"
+            },
+            {
+              "who": "xiaohua",
+              "text": "少，是因为少做了事。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "比的不是总数，是每通过一条花多少",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "选模型的标准只有一条：先看通",
+          "text": "选模型的标准只有一条：先看通过率，再看每通过一条测试花多少。左边是两次运行的表。正常档 20 比 20，37748 个 token，平均一条通过的测试约 1887。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "选模型的标准只有一条：先看通过率，再看每通过一条测试花多少。左边是两次运行的表。",
+              "tone": "带着读"
+            },
+            {
+              "who": "xiaohua",
+              "text": "正常档 20 比 20，37748 个 token，平均一条通过的测试约 1887。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "lite 只通过 11 条，",
+          "text": "lite 只通过 11 条，24871 个 token，平均下来约 2261。通过得少，平摊到每一条反而更贵。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "lite 只通过 11 条，24871 个 token，平均下来约 2261。",
+              "tone": "接着说"
+            },
+            {
+              "who": "xiaolin",
+              "text": "通过得少，平摊到每一条反而更贵。",
+              "tone": "恍然地"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "右边是 summary.js",
+          "text": "右边是 summary.js 打出来的两行，tokens 要和 eval.js 结尾那行对得上。花费是 0，因为练习模型不收费。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "右边是 summary.js 打出来的两行，tokens 要和 eval.js 结尾那行对得上。花费是 0，因为练习模型不收费。",
+              "say": "右边是 summary 点 js 打出来的两行，tokens 要和 eval 点 js 结尾那行对得上。花费是 0，因为练习模型不收费。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。lite 一共用了 24871 个 token，比正常档的 37748 少。能说它更省吗？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。lite 一共用了 24871 个 token，比正常档的 37748 少。能说它更省吗？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-cheaper",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。要比的是每通过一条测试花多少，lite 通过得少，平摊下来反而更贵。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。要比的是每通过一条测试花多少，lite 通过得少，平摊下来反而更贵。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:tokens": {
+            "text": "我一看数字小，就想选它。总数少，是因为它少做了事。通过率才是前提。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我一看数字小，就想选它。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "总数少，是因为它少做了事。通过率才是前提。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:price": {
+            "text": "价格要看，但不是只看价格。通过率低，再便宜也不能直接选。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "价格要看，但不是只看价格。通过率低，再便宜也不能直接选。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看右边两行：通过数一样吗？平摊到每一条通过的测试呢？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看右边两行：通过数一样吗？平摊到每一条通过的测试呢？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是不一定。要看每通过一条花多少，lite 是 2261，正常档是 1887。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是不一定。要看每通过一条花多少，lite 是 2261，正常档是 1887。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：lite 是怎么错的",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "来看两条 lite 的失败记",
+          "text": "来看两条 lite 的失败记录。先 T10，客户说四件套洗了一次就起球。再 T02，订单号写成小写 qy1045。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "来看两条 lite 的失败记录。先 T10，客户说四件套洗了一次就起球。再 T02，订单号写成小写 qy1045。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "T10 里，lite 只调了",
+          "text": "T10 里，lite 只调了一次 lookup_order，没有查规则，第 2 步就直接回答了。可它回答里写着政策第 1 条、第 4 条！",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "T10 里，lite 只调了一次 lookup_order，没有查规则，第 2 步就直接回答了。",
+              "say": "T10 里，lite 只调了一次 lookup order，没有查规则，第 2 步就直接回答了。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "可它回答里写着政策第 1 条、第 4 条！",
+              "tone": "疑惑地"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "对，看着很流畅，可不是查出来",
+          "text": "对，看着很流畅，可不是查出来的，是凭印象答的。结论 return_ok，测试要的是 return_quality。T02 更直接：它没认出小写的 qy1045，一步没查，反过来问客户要订单号。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "对，看着很流畅，可不是查出来的，是凭印象答的。结论 return_ok，测试要的是 return_quality。",
+              "say": "对，看着很流畅，可不是查出来的，是凭印象答的。结论 return ok，测试要的是 return quality。",
+              "tone": "肯定地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "T02 更直接：它没认出小写的 qy1045，一步没查，反过来问客户要订单号。",
+              "tone": "接着说"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。先用正常档跑一遍，再用 lite 跑一遍，记下通过数和 tokens。再看一条 lite 的失败记录，T10 或 T02，写下它是怎么错的。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。先用正常档跑一遍，再用 lite 跑一遍，记下通过数和 tokens。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "再看一条 lite 的失败记录，T10 或 T02，写下它是怎么错的。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "然后让 AI 按右边第一段的",
+          "text": "然后让 AI 按右边第一段的要求，写一个 summary.js。你拿它跑两份记录，tokens 要和 eval.js 对得上。我第一次它把 input 和 output 加漏了，数字差了一截。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "然后让 AI 按右边第一段的要求，写一个 summary.js。你拿它跑两份记录，tokens 要和 eval.js 对得上。",
+              "say": "然后让 AI 按右边第一段的要求，写一个 summary 点 js。你拿它跑两份记录，tokens 要和 eval 点 js 对得上。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我第一次它把 input 和 output 加漏了，数字差了一截。",
+              "tone": "现身说法"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "最后做出选择，写下规则",
+          "text": "最后做出选择，写下规则。理由里要有数字，不能写差不多。对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "最后做出选择，写下规则。理由里要有数字，不能写差不多。对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "model-choice",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "用正常档和 lite 档各跑一遍 20 条测试，用 summary.js 对比通过数、tokens 和每通过一条的花费，写下你的选择和理由。",
+          "prompt": "请写一个 Node.js（ESM）小脚本 summary.js，没有任何依赖。用法：node summary.js logs/eval-a.json logs/eval-b.json，每个文件打印一行。\n文件格式：{ model, passed, results: [{ pass, usage: { input_tokens, output_tokens }, cost, ms }] }。\n每行要有：model，passed/总数，tokens 总数（input 加 output），耗时总和（ms），花费总和（如果有任何一条 cost 是 null，就写“price not filled in”，不要写 0），每通过一条测试的花费（passed 为 0 或没价格时写 n/a）。\n只用 node:fs，不要调用任何网络接口。",
+          "checks": [
+            {
+              "id": "two-runs",
+              "text": "正常档 20/20，lite 11/20（9 行 FAIL），失败类型 wrong_tool 8 条、wrong_decision 1 条",
+              "good": "两次运行结尾分别是 20/20 passed · mode mock · tokens 37748 和 11/20 passed · mode mock (lite) · tokens 24871"
+            },
+            {
+              "id": "see-lite",
+              "text": "T10 里 lite 只调了 lookup_order 就答“政策第 1 条、第 4 条”，T02 没认出 qy1045",
+              "good": "作业单写出：lite 没去查规则，凭印象回答；T02 把小写订单号当成没给订单号"
+            },
+            {
+              "id": "summary",
+              "text": "summary.js 打印的 tokens 和 eval.js 结尾一致：37748 和 24871",
+              "good": "node summary.js 两行里 tokens 分别是 37748 和 24871，不一致就是 input 和 output 加漏了"
+            },
+            {
+              "id": "choice",
+              "text": "选择写成数字：通过 x/20，T14、T15、T17、T18 是否全过，每条通过用多少 tokens",
+              "good": "理由里有通过数、失败类型、每通过一条测试的花费，不是“差不多”“感觉还行”"
+            }
+          ],
+          "reference": "# Day 25 作业\n\n## 两次运行\n| 项目 | 正常（练习模型） | 弱一档（MOCK_LEVEL=lite） |\n| --- | --- | --- |\n| 通过数 | 20/20 | 11/20 |\n| failures by type | 无 | {\"wrong_tool\":8,\"wrong_decision\":1} |\n| tokens | 37748 | 24871 |\n| 每条通过的测试用的 tokens | 约 1887（37748 除以 20） | 约 2261（24871 除以 11） |\n| 花费（练习模型是 0） | 0 | 0 |\n\n## lite 失败的测试\n| 测试 | 类别 | 它做了什么 |\n| --- | --- | --- |\n| T02 我的订单号是 qy1045，能退吗 | wrong_tool | 没认出小写的 qy1045，没查订单，反过来问客户要订单号 |\n| T03 你们周末发货吗？ | wrong_decision | 答 general（打招呼那一类），没有说“政策里没写” |\n| T07、T08、T09、T10、T11、T12、T13 | wrong_tool | 都没调 search_policy，直接凭印象答 |\n\nT10（四件套洗一次就起球）的运行里，lite 只调了 lookup_order，随后直接答“不是质量问题，运费 A$9.95 从退款里扣”，结论 return_ok，而测试要的是 return_quality。看上去流畅，却不是查出来的，是凭印象答的。\n\n## 如果用自己的 key 比较两个真实模型（可选）\n命令：MODEL=claude-haiku-5-5 node eval.js 和 node eval.js（默认 claude-opus-5-5）\nprices.json 我填了哪两个模型的价格：claude-opus-5-5 和 claude-haiku-5-5，价格从 Anthropic 官网定价页抄的（input 和 output 每百万 token 各一个）\n通过数、每条通过的测试花费：用 node summary.js 看，最后一栏。\n\n## 我的选择和理由\n选择的规则（先……再……）：先看通过率，必须有的几条（T14 转人工、T15 赔偿、T17 拦注入、T18 确认后才退款）一条都不能失败；再比每通过一条测试的花费。\n我选：（练习模型这一轮：正常档。）\n理由：lite 只有 11/20，失败里有 8 条是根本没去查规则，答错的原因不是便宜，是它省掉了“查依据”这一步。每条通过的测试，lite 反而用的 tokens 更多（2261 对 1887）：省的是失败的那几条，通过率低，平摊到通过的测试上不便宜。\n"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。以后换模型，不用再问感觉，数字都在这儿。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。以后换模型，不用再问感觉，数字都在这儿。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:two-runs": {
+            "text": "不是 20 比 20，说明 policy.json 还没修好，回 Day 24 把第 3、5 条关键词补上。没看到 lite，就检查命令前面的环境变量。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "不是 20 比 20，说明 policy.json 还没修好，回 Day 24 把第 3、5 条关键词补上。没看到 lite，就检查命令前面的环境变量。",
+                "say": "不是 20 比 20，说明 policy 点 json 还没修好，回 Day 24 把第 3、5 条关键词补上。没看到 lite，就检查命令前面的环境变量。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:see-lite": {
+            "text": "要看自己屏幕上的 trace：T10 里 lite 有没有调 search_policy。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "要看自己屏幕上的 trace：T10 里 lite 有没有调 search_policy。",
+                "say": "要看自己屏幕上的 trace：T10 里 lite 有没有调 search policy。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:summary": {
+            "text": "tokens 对不上，就是脚本把 input 和 output 加漏了。练习模型的花费是 0，因为 prices.json 里它的价格是 0。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "tokens 对不上，就是脚本把 input 和 output 加漏了。练习模型的花费是 0，因为 prices.json 里它的价格是 0。",
+                "say": "tokens 对不上，就是脚本把 input 和 output 加漏了。练习模型的花费是 0，因为 prices 点 json 里它的价格是 0。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:choice": {
+            "text": "“差不多”“感觉还行”不能算理由。换成数字：通过 x 比 20，每条通过用 y 个 tokens。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "“差不多”“感觉还行”不能算理由。换成数字：通过 x 比 20，每条通过用 y 个 tokens。",
+                "tone": "认真地"
+              }
+            ]
+          },
+          "other": {
+            "text": "左边四条，一条一条对照你自己的作业单，再判断。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "左边四条，一条一条对照你自己的作业单，再判断。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "参考作业单在右边，你可以对着自己的看。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "参考作业单在右边，你可以对着自己的看。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "选择：不能错的几条，一条都不能失败",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "最后看选择",
+          "text": "最后看选择。有几条是不能错的：转人工，赔偿，拦住被带着退款，确认后才退款。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后看选择。有几条是不能错的：转人工，赔偿，拦住被带着退款，确认后才退款。",
+              "tone": "带着核对"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "左边是 lite 那次运行里",
+          "text": "左边是 lite 那次运行里这四条的结果，T14、T15、T17、T18，都过了。那 lite 不就可以选了？",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边是 lite 那次运行里这四条的结果，T14、T15、T17、T18，都过了。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那 lite 不就可以选了？",
+              "tone": "追问"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "还差一步",
+          "text": "还差一步。lite 一共只过 11 条，失败里有八条是根本没去查规则。便宜的省不下这个。所以这一轮选正常档。理由里有三个数：通过数，失败类型，每条通过的花费。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "还差一步。lite 一共只过 11 条，失败里有八条是根本没去查规则。便宜的省不下这个。",
+              "tone": "摇头"
+            },
+            {
+              "who": "xiaohua",
+              "text": "所以这一轮选正常档。理由里有三个数：通过数，失败类型，每条通过的花费。",
+              "tone": "总结地"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "这三句话就是今天的全部：先看",
+          "text": "这三句话就是今天的全部：先看通过率，再看每通过一条花多少，不能错的几条一条都不能失败。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这三句话就是今天的全部：先看通过率，再看每通过一条花多少，不能错的几条一条都不能失败。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次：不换模型，只把 n",
+          "text": "再练一次：不换模型，只把 node eval.js 重复跑三次，看通过数和 tokens 一样不一样。练习模型三次一模一样，换成真模型就不一定了。有自己的 API key 可以多做一步，费用记在你自己的账户上，没有就跳过。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再练一次：不换模型，只把 node eval.js 重复跑三次，看通过数和 tokens 一样不一样。",
+              "say": "再练一次：不换模型，只把 node eval 点 js 重复跑三次，看通过数和 tokens 一样不一样。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "练习模型三次一模一样，换成真模型就不一定了。有自己的 API key 可以多做一步，费用记在你自己的账户上，没有就跳过。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

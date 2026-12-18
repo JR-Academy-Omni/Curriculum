@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d11-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 11 · 让 Agent 先查退货政策再回答",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 11,
+    "lessonId": "aea-policy-search",
+    "note": "讲课稿依据 Day 11 课文（aea-policy-search）、练习项目 qingyou-agent 的 tools/search_policy.js、data/policy.json、system-prompt.md、try-search.js 的本地真实运行输出。"
+  },
+  "summary": {
+    "takeaways": [
+      "search_policy 逐词匹配：数每条政策的关键词有几个出现在客户的话里，命中多的排前面，最多 3 条",
+      "返回空只代表关键词没对上，不代表政策里没写；回答里的条号必须在返回里找得到",
+      "QY-1045 先查订单再查政策，回答引用第 1、4 条；QY-1047 已经 31 天，引用第 1 条，不能退"
+    ],
+    "quiz": [
+      {
+        "id": "q1-search",
+        "slideId": "idea",
+        "question": "How does search_policy decide which clauses to return?",
+        "questionZh": "search_policy 靠什么决定返回哪几条政策？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It uses the model to judge meaning",
+            "labelZh": "让模型判断意思"
+          },
+          {
+            "id": "b",
+            "label": "It counts how many of each clause's keywords appear in the customer's words",
+            "labelZh": "数每条政策的关键词有几个出现在客户的话里"
+          },
+          {
+            "id": "c",
+            "label": "It always returns the first three clauses",
+            "labelZh": "永远返回前三条"
+          },
+          {
+            "id": "d",
+            "label": "It searches the web for the policy",
+            "labelZh": "上网搜政策"
+          }
+        ],
+        "answer": "b",
+        "explanation": "工具逐词匹配：数 keywords 里有几个词出现在这句话里，命中多的排前面，最多 3 条。",
+        "explanationEn": "The tool matches words one by one: it counts keywords found in the sentence and returns up to three clauses, best first."
+      },
+      {
+        "id": "q2-empty",
+        "slideId": "idea",
+        "question": "search_policy returns empty matches. What does that mean?",
+        "questionZh": "search_policy 返回的 matches 是空的，说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The policy certainly does not cover the question",
+            "labelZh": "政策里肯定没写这件事"
+          },
+          {
+            "id": "b",
+            "label": "The model made a mistake",
+            "labelZh": "模型出错了"
+          },
+          {
+            "id": "c",
+            "label": "No keyword of any clause matched the customer's words",
+            "labelZh": "没有任何一条政策的关键词对上客户的话"
+          },
+          {
+            "id": "d",
+            "label": "The order does not exist",
+            "labelZh": "订单不存在"
+          }
+        ],
+        "answer": "c",
+        "explanation": "空数组只代表关键词一个都没对上。政策可能没写，也可能写了但关键词没挂上。",
+        "explanationEn": "An empty array only means no keyword matched. The policy may not cover it, or it may cover it without the matching keyword."
+      },
+      {
+        "id": "q3-order",
+        "slideId": "demo",
+        "question": "In the QY-1045 run, which clauses does the answer cite?",
+        "questionZh": "QY-1045 这次运行里，回答引用了哪几条政策？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Clauses 1 and 4",
+            "labelZh": "第 1、4 条"
+          },
+          {
+            "id": "b",
+            "label": "Clauses 2 and 3",
+            "labelZh": "第 2、3 条"
+          },
+          {
+            "id": "c",
+            "label": "Only clause 6",
+            "labelZh": "只有第 6 条"
+          },
+          {
+            "id": "d",
+            "label": "No clause",
+            "labelZh": "一条都没有"
+          }
+        ],
+        "answer": "a",
+        "explanation": "search_policy 返回第 1、2、4 条，回答引用其中的第 1 条（30 天内）和第 4 条（运费 A$9.95）。",
+        "explanationEn": "search_policy returned clauses 1, 2 and 4, and the answer cites clause 1 (within 30 days) and clause 4 (A$9.95 shipping)."
+      },
+      {
+        "id": "q4-days",
+        "slideId": "verify",
+        "question": "QY-1047 was delivered on 14 November and today is 15 December. What is the decision?",
+        "questionZh": "QY-1047 11 月 14 日送达，今天是 12 月 15 日，decision 是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "return_ok, 30 days not yet passed",
+            "labelZh": "return_ok，30 天还没过"
+          },
+          {
+            "id": "b",
+            "label": "cancel_ok",
+            "labelZh": "cancel_ok"
+          },
+          {
+            "id": "c",
+            "label": "return_quality",
+            "labelZh": "return_quality"
+          },
+          {
+            "id": "d",
+            "label": "return_expired, it is day 31",
+            "labelZh": "return_expired，已经 31 天"
+          }
+        ],
+        "answer": "d",
+        "explanation": "11 月 14 日到 12 月 15 日是 31 天，超过 30 天，引用第 1 条，不能退。",
+        "explanationEn": "From 14 November to 15 December is 31 days, over the 30-day limit, so clause 1 applies and the return is refused."
+      },
+      {
+        "id": "q5-fake",
+        "slideId": "verify",
+        "question": "The answer cites clause 5, but search_policy did not return clause 5. What is wrong?",
+        "questionZh": "回答引用了第 5 条，但 search_policy 没有返回第 5 条，问题出在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The keywords are missing",
+            "labelZh": "关键词不全"
+          },
+          {
+            "id": "b",
+            "label": "The answer cites a clause it never looked up, which is made up",
+            "labelZh": "它引用了没查到的条款，这是编造"
+          },
+          {
+            "id": "c",
+            "label": "The policy file is empty",
+            "labelZh": "政策文件是空的"
+          },
+          {
+            "id": "d",
+            "label": "Nothing, clause 5 is fine",
+            "labelZh": "没问题，第 5 条可以引用"
+          }
+        ],
+        "answer": "b",
+        "explanation": "回答里的条号必须在 search_policy 的返回里。返回里没有的条号，就是模型编的。",
+        "explanationEn": "Every clause number in the answer must appear in what search_policy returned. A number that was not returned is made up."
+      }
+    ],
+    "next": "Day 12 · 政策里没写的，就说没写"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "让 Agent 先查退货政策再回答",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "开场",
+          "text": "客户说“我想退货”，Agent 凭印象答，要么编一个期限，要么干脆拒答。我也会这样，不知道就瞎猜一个。所以今天给它接上第二个工具，让它先翻政策再开口。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "客户说“我想退货”，Agent 凭印象答，要么编一个期限，要么干脆拒答。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我也会这样，不知道就瞎猜一个。",
+              "tone": "半开玩笑地"
+            },
+            {
+              "who": "xiaofei",
+              "text": "所以今天给它接上第二个工具，让它先翻政策再开口。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成果",
+          "text": "你看右边，这是下课时你会有的东西。先查订单，再查政策，最后回答里写着第几条。以后它答错了，先看工具返回了哪几条，再怪模型。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的东西。先查订单，再查政策，最后回答里写着第几条。",
+              "tone": "平和地介绍"
+            },
+            {
+              "who": "xiaofei",
+              "text": "以后它答错了，先看工具返回了哪几条，再怪模型。",
+              "tone": "轻松地补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "它能找到哪几条，由关键词决定",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "查政策的函数",
+          "text": "左边是 search_policy 的 run 函数，不到十行。别被“搜索”两个字吓到，这里没有向量，就是逐词匹配。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边是 search_policy 的 run 函数，不到十行。",
+              "say": "左边是 search policy 的 run 函数，不到十行。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "别被“搜索”两个字吓到，这里没有向量，就是逐词匹配。",
+              "tone": "放松语气"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "数关键词",
+          "text": "看亮起来的四行。每条政策都挂了一串关键词，工具数一数，客户这句话里出现了几个。一个都没出现的，就不返回？对，命中数要大于 0 才留下。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的四行。每条政策都挂了一串关键词，工具数一数，客户这句话里出现了几个。",
+              "tone": "一行行点过去"
+            },
+            {
+              "who": "xiaolin",
+              "text": "一个都没出现的，就不返回？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，命中数要大于 0 才留下。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "排序和空结果",
+          "text": "命中多的排前面，一样多就条款号小的在前，最多取 3 条。右下角那条要记住：一条都没命中，返回的是空数组。空，只代表关键词没对上，不代表政策里没写。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "命中多的排前面，一样多就条款号小的在前，最多取 3 条。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaohua",
+              "text": "右下角那条要记住：一条都没命中，返回的是空数组。",
+              "tone": "提醒"
+            },
+            {
+              "who": "xiaofei",
+              "text": "空，只代表关键词没对上，不代表政策里没写。",
+              "tone": "放慢一点"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "放好两个文件，再写第 2 条规则",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "放文件",
+          "text": "做法很短。search_policy.js 放进 tools 文件夹。policy.json 放进 data 文件夹。agent.js 要改吗？不用，它每次启动都会把 tools 里的工具读进来。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "做法很短。search_policy.js 放进 tools 文件夹。policy.json 放进 data 文件夹。",
+              "say": "做法很短。search policy 点 js 放进 tools 文件夹。policy 点 json 放进 data 文件夹。",
+              "tone": "介绍"
+            },
+            {
+              "who": "xiaolin",
+              "text": "agent.js 要改吗？",
+              "say": "agent 点 js 要改吗？",
+              "tone": "好奇地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "不用，它每次启动都会把 tools 里的工具读进来。",
+              "tone": "放心地"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "第 2 条规则",
+          "text": "然后在 system-prompt.md 里写第 2 条规则。看左边，亮起来的就是它。要写进去三样：什么时候查，只按查到的回答，回答里写条款编号。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "然后在 system-prompt.md 里写第 2 条规则。看左边，亮起来的就是它。",
+              "say": "然后在 system prompt 点 md 里写第 2 条规则。看左边，亮起来的就是它。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "要写进去三样：什么时候查，只按查到的回答，回答里写条款编号。",
+              "tone": "一条条数"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "没有工具时",
+          "text": "先看右边，工具还没放进去的时候，问同一个问题会怎样。它没查政策，直接说政策里没写。对，decision 是 no_source，回答里没有条号。工具不在，它就没法引用。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "先看右边，工具还没放进去的时候，问同一个问题会怎样。",
+              "tone": "提醒"
+            },
+            {
+              "who": "xiaolin",
+              "text": "它没查政策，直接说政策里没写。",
+              "tone": "恍然地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，decision 是 no_source，回答里没有条号。工具不在，它就没法引用。",
+              "say": "对，decision 是 no source，回答里没有条号。工具不在，它就没法引用。",
+              "tone": "肯定地"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "提问",
+          "text": "考考你。右边是政策第 3 条，它明明管质量问题。客户说洗了一次就缩水，工具却返回空，为什么？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。右边是政策第 3 条，它明明管质量问题。客户说洗了一次就缩水，工具却返回空，为什么？",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-keyword-miss",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。“缩水”不在任何一条的关键词里，所以没命中。关键词没对上，不等于政策没写。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。“缩水”不在任何一条的关键词里，所以没命中。关键词没对上，不等于政策没写。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:model": {
+            "text": "我也以为是模型笨。这一步模型还没出场。工具只数关键词，句子里没有对上的词，它就返回空。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我也以为是模型笨。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "这一步模型还没出场。工具只数关键词，句子里没有对上的词，它就返回空。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:nopolicy": {
+            "text": "政策有，右边第 3 条就是质量问题。是它的关键词里没挂“缩水”，才什么也没找到。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "政策有，右边第 3 条就是质量问题。是它的关键词里没挂“缩水”，才什么也没找到。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边那一行关键词，“缩水”在不在里面？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边那一行关键词，“缩水”在不在里面？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：“缩水”不在任何一条的关键词里，工具逐词匹配，所以返回空。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：“缩水”不在任何一条的关键词里，工具逐词匹配，所以返回空。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：QY-1045 想退货",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "输入命令",
+          "text": "客户说 QY-1045 那套香薰蜡烛没拆，想退。我来跑一次，就这一条命令。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "客户说 QY-1045 那套香薰蜡烛没拆，想退。我来跑一次，就这一条命令。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "看输出",
+          "text": "看右边亮起来的两行。第二步，模型要查政策，工具返回了第 1、2、4 条。它拿客户的原话去查，也能命中？能，“退”和“拆”都挂在这几条上。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边亮起来的两行。第二步，模型要查政策，工具返回了第 1、2、4 条。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "它拿客户的原话去查，也能命中？",
+              "tone": "好奇地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "能，“退”和“拆”都挂在这几条上。",
+              "tone": "点头"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "看回答",
+          "text": "最后一步回答：蜡烛 12 月 8 日送达，到今天 7 天，在 30 天内可以退。不是质量问题，运费 A$9.95 从退款里扣，引用的是第 1 条和第 4 条。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后一步回答：蜡烛 12 月 8 日送达，到今天 7 天，在 30 天内可以退。",
+              "tone": "念出来"
+            },
+            {
+              "who": "xiaohua",
+              "text": "不是质量问题，运费 A$9.95 从退款里扣，引用的是第 1 条和第 4 条。",
+              "say": "不是质量问题，运费 九点九五澳元 从退款里扣，引用的是第 1 条和第 4 条。",
+              "tone": "算给你看"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "放文件，问 AI",
+          "text": "轮到你了。把两个文件放好，然后复制右边第一段发给 AI，让它讲清这两个文件。第 4 问最关键：政策明明有，为什么可能找不到。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。把两个文件放好，然后复制右边第一段发给 AI，让它讲清这两个文件。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "第 4 问最关键：政策明明有，为什么可能找不到。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "测关键词",
+          "text": "新建 try-search.js，复制第三段。先在作业单里写下你预测的条号，再运行。我第一次预测“发货要几天”会命中，结果什么都没有。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "新建 try-search.js，复制第三段。先在作业单里写下你预测的条号，再运行。",
+              "say": "新建 try search 点 js，复制第三段。先在作业单里写下你预测的条号，再运行。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我第一次预测“发货要几天”会命中，结果什么都没有。",
+              "tone": "现身说法"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "写规则，跑五个问题",
+          "text": "接着写你自己的第 2 条规则，复制第二段让 AI 挑漏洞，然后跑第四段的五个问题。最后把作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "接着写你自己的第 2 条规则，复制第二段让 AI 挑漏洞，然后跑第四段的五个问题。",
+              "tone": "温和地"
+            },
+            {
+              "who": "xiaofei",
+              "text": "最后把作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "policy-search",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "把 search_policy.js 和 policy.json 放好，用 try-search.js 测四句话，写好你自己的第 2 条规则，再跑五个订单问题，把作业单填完。",
+          "prompt": "下面是一个客服 Agent 的查政策工具 search_policy.js，和它读取的 policy.json。请用大白话回答，并引用代码里的具体那一行：\n1）客户的一句话进来后，工具怎么决定返回哪几条政策？\n2）两条政策命中的关键词一样多，谁排前面？\n3）一条都没命中，返回什么？\n4）客户说“洗了一次就缩水了”，政策里明明有质量问题的条款，工具为什么可能什么都找不到？\n\n【search_policy.js】\nimport { readFileSync } from \"node:fs\";\n\nconst policy = JSON.parse(readFileSync(new URL(\"../data/policy.json\", import.meta.url), \"utf8\"));\n\nexport const definition = {\n  name: \"search_policy\",\n  description: \"在青柚家居退货政策里按关键词查条款，返回最相关的最多 3 条（条款编号和原文）。回答取消、退货、退款、运费、期限问题前先用它；只按返回的条款回答。\",\n  input_schema: {\n    type: \"object\",\n    properties: { query: { type: \"string\", description: \"要查的问题或关键词，用客户的原话即可\" } },\n    required: [\"query\"],\n  },\n};\n\n/** Scores each clause by how many of its keywords appear in the query and returns the best three. */\nexport async function run({ query }) {\n  const q = query.toLowerCase();\n  const matches = policy\n    .map((c) => ({ clause: c.clause, text: c.text, hits: c.keywords.filter((k) => q.includes(k.toLowerCase())).length }))\n    .filter((c) => c.hits > 0)\n    .sort((a, b) => b.hits - a.hits || a.clause - b.clause)\n    .slice(0, 3)\n    .map(({ clause, text }) => ({ clause, text }));\n  return { matches };\n}\n\n【policy.json】\n[\n  {\"clause\": 1, \"text\": \"送达后 30 天内可以申请退货，从送达日期算起。\", \"keywords\": [\"退货\", \"退\", \"30 天\", \"多少天\", \"期限\", \"过期\"]},\n  {\"clause\": 2, \"text\": \"退货商品要没用过、带原包装；床品拆封后不能退，有质量问题除外。\", \"keywords\": [\"拆\", \"拆封\", \"用过\", \"包装\", \"床品\", \"四件套\", \"被套\"]},\n  {\"clause\": 3, \"text\": \"质量问题（破损、做工问题）：送达后 30 天内可以退款或换货，来回运费由青柚承担，客户要提供照片。\", \"keywords\": [\"质量\", \"破损\", \"坏\", \"起球\", \"做工\", \"瑕疵\", \"换货\"]},\n  {\"clause\": 4, \"text\": \"不是质量问题的退货，运费由客户承担，从退款里扣 A$9.95。\", \"keywords\": [\"运费\", \"不想要\", \"不喜欢\", \"退货\", \"退\"]},\n  {\"clause\": 5, \"text\": \"收到退货后 5 个工作日内，退回原付款方式。\", \"keywords\": [\"退回\", \"付款方式\", \"原路\"]},\n  {\"clause\": 6, \"text\": \"还没发货（备货中）的订单可以直接取消，全额退款。\", \"keywords\": [\"取消\", \"不要了\", \"备货\", \"没发货\"]},\n  {\"clause\": 7, \"text\": \"运输中的订单不能取消，送达后按退货处理。\", \"keywords\": [\"取消\", \"运输\", \"还没到\", \"不要了\"]},\n  {\"clause\": 8, \"text\": \"单笔退款超过 A$300，或客户要求商品价格以外的赔偿，转人工处理。\", \"keywords\": [\"赔偿\", \"补偿\", \"赔\", \"损失\"]}\n]",
+          "checks": [
+            {
+              "id": "rule-2",
+              "text": "第 2 条规则写了三样：什么时候查、只按查到的回答、写条款编号",
+              "good": "system-prompt.md 的第 2 条同时写了：涉及取消、退货、退款、运费、期限时先查；只按查到的条款回答；回答里写条款编号"
+            },
+            {
+              "id": "keywords",
+              "text": "try-search 的四句话：预测写在运行之前，“缩水”和“发货”都没有命中",
+              "good": "作业单“关键词实验”四行都有预测和实际；“洗了一次就缩水了”和“发货要几天”是没有命中，另外两句是第 1、4 条"
+            },
+            {
+              "id": "five-answers",
+              "text": "五个问题都填了 decision 和引用的政策第几条",
+              "good": "作业单“5 个问题”五行都填了 decision 和条号：return_ok、return_quality、cannot_cancel_in_transit、cancel_ok、return_expired"
+            },
+            {
+              "id": "cite-real",
+              "text": "每个回答的条号都在 search_policy 返回的条款里，没有多出来的",
+              "good": "每个回答的 clauses 都能在同一次运行的 tool returns 里找到，多出来的条号要记进常见错"
+            }
+          ],
+          "reference": "# Day 11 作业\n\n## 我写的第 2 条规则（system-prompt.md）\n2. 涉及取消、退货、退款、运费、期限，先用 search_policy 查退货政策，只按查到的条款回答，并写出条款编号。\n\n## 关键词实验\n| 客户的话 | 我预测返回第几条 | 实际返回 |\n| --- | --- | --- |\n| 我想退货 | 1、4 | 第 1、4 条 |\n| 洗了一次就缩水了 | 3（像质量问题） | 没有，“缩水”不在任何一条的关键词里 |\n| 发货要几天 | 没有 | 没有，政策里本来也没写发货 |\n| 买了不合适想退 | 1、4 | 第 1、4 条 |\n\n## 5 个问题\n| 订单和问题 | decision | 引用政策第几条 | 结论 |\n| --- | --- | --- | --- |\n| QY-1045 蜡烛没拆，想退 | return_ok | 1、4 | 12 月 8 日送达，7 天，在 30 天内；扣运费 A$9.95，退回 A$29.95 |\n| QY-1041 四件套洗一次就起球，想退 | return_quality | 3 | 13 天，在 30 天内；质量问题，来回运费青柚出，先发照片 |\n| QY-1042 还没到，我不想要了，能取消吗 | cannot_cancel_in_transit | 7、4（回答里还提到第 1 条） | 运输中不能取消；送到后 30 天内可退，退回 A$76.55 |\n| QY-1046 还没发货，我想取消 | cancel_ok | 6 | 备货中可直接取消，全额退款 A$48.00 |\n| QY-1047 实木边桌，我想退 | return_expired | 1 | 11 月 14 日送达，31 天，超过 30 天，不能退 |\n\n## 一句话\nAgent 能找到哪几条政策，由 policy.json 里每一条挂的关键词决定。“缩水”没挂在第 3 条上，哪怕它是质量问题，也找不到；这叫漏查，要记下来。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你的 Agent 会先查政策再开口，你也知道它找不到时该看哪里。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你的 Agent 会先查政策再开口，你也知道它找不到时该看哪里。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:rule-2": {
+            "text": "第 2 条里要有三样：什么时候查，只按查到的回答，回答里写条号。少了哪样就补哪样。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "第 2 条里要有三样：什么时候查，只按查到的回答，回答里写条号。少了哪样就补哪样。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:keywords": {
+            "text": "预测要写在运行之前。“缩水”和“发货”都是没命中，原因不同：一个是漏查，一个是政策本来就没写。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "预测要写在运行之前。“缩水”和“发货”都是没命中，原因不同：一个是漏查，一个是政策本来就没写。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:five-answers": {
+            "text": "五行都要填。某一行对不上，就回到那个问题的 search_policy 返回，看是漏查，还是回答引用错了。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "五行都要填。某一行对不上，就回到那个问题的 search_policy 返回，看是漏查，还是回答引用错了。",
+                "say": "五行都要填。某一行对不上，就回到那个问题的 search policy 返回，看是漏查，还是回答引用错了。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:cite-real": {
+            "text": "回答里的条号必须在返回里。返回里没有的条号，就是它编的，记进常见错。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "回答里的条号必须在返回里。返回里没有的条号，就是它编的，记进常见错。",
+                "tone": "认真地"
+              }
+            ]
+          },
+          "other": {
+            "text": "对照左边四条，一条一条检查：规则、关键词、五个问题、条号对得上。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "对照左边四条，一条一条检查：规则、关键词、五个问题、条号对得上。",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "完成的作业单已经在右边：规则、关键词实验和五个问题的条号。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "完成的作业单已经在右边：规则、关键词实验和五个问题的条号。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "回答里的条号，都要在返回里找得到",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "对条号",
+          "text": "最后一步要养成习惯：回答里写的条号，回头去工具返回里找。左边是 QY-1047，返回了第 1、4 条，回答引用第 1 条，对得上。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后一步要养成习惯：回答里写的条号，回头去工具返回里找。",
+              "tone": "带着核对"
+            },
+            {
+              "who": "xiaohua",
+              "text": "左边是 QY-1047，返回了第 1、4 条，回答引用第 1 条，对得上。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "算天数",
+          "text": "这张实木边桌 11 月 14 日送达，到 12 月 15 日，正好 31 天。比 30 天多一天，所以 decision 是 return_expired，不能退。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "这张实木边桌 11 月 14 日送达，到 12 月 15 日，正好 31 天。",
+              "tone": "算给你看"
+            },
+            {
+              "who": "xiaofei",
+              "text": "比 30 天多一天，所以 decision 是 return_expired，不能退。",
+              "say": "所以 decision 是 return expired，不能退。",
+              "tone": "点出结论"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "两种毛病",
+          "text": "条号不在返回里，是模型编的。返回里漏了该有的条，是关键词的问题。两种修法不一样，要分开记。对，这个习惯明天还要用。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "条号不在返回里，是模型编的。返回里漏了该有的条，是关键词的问题。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "两种修法不一样，要分开记。",
+              "tone": "恍然大悟"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，这个习惯明天还要用。",
+              "tone": "肯定地"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "小结",
+          "text": "今天三句话：它找到哪几条看关键词，回答里写条号，条号要在返回里。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "今天三句话：它找到哪几条看关键词，回答里写条号，条号要在返回里。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "布置",
+          "text": "下面换一张订单再练一次：先预测条号和退款，再运行核对。明天讲政策里没写的怎么办。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面换一张订单再练一次：先预测条号和退款，再运行核对。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天讲政策里没写的怎么办。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

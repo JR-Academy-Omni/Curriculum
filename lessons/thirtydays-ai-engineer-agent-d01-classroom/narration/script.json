@@ -1,0 +1,804 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d01-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 1 · 读懂一次 Agent 运行记录",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 1,
+    "lessonId": "aea-read-trace",
+    "note": "讲课稿依据 Day 1 课文、练习资料 qingyou-run-log.md 与 qingyou-returns-policy.md；课文定稿后按课文改写。"
+  },
+  "summary": {
+    "takeaways": [
+      "一次运行只有四种步骤：收到问题、模型决定调工具、工具返回、模型回答",
+      "模型这一轮没有再要工具，停止原因就是 end_turn，循环到这里结束",
+      "模型说的天数要自己核对：12 月 2 日到 12 月 15 日是 13 天，在第 1 条的 30 天内"
+    ],
+    "quiz": [
+      {
+        "id": "q1-label",
+        "slideId": "idea",
+        "question": "A step in the run log shows the model writing a JSON object with name and input. How is it labelled?",
+        "questionZh": "运行记录里有一步，模型写了带 name 和 input 的 JSON，该标成什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tool result",
+            "labelZh": "工具返回"
+          },
+          {
+            "id": "b",
+            "label": "Model decides to call a tool",
+            "labelZh": "模型决定调工具"
+          },
+          {
+            "id": "c",
+            "label": "Model answer",
+            "labelZh": "模型回答"
+          },
+          {
+            "id": "d",
+            "label": "Question received",
+            "labelZh": "收到问题"
+          }
+        ],
+        "answer": "b",
+        "explanation": "带 name 和 input 的 JSON 是模型在要工具，标成模型决定调工具。工具返回是程序跑完工具后交回来的结果。",
+        "explanationEn": "A JSON object with name and input is the model asking for a tool. A tool result is what the program hands back after running it."
+      },
+      {
+        "id": "q2-stop",
+        "slideId": "idea",
+        "question": "The log ends with stop reason end_turn. What does that tell you?",
+        "questionZh": "运行记录最后写着停止原因 end_turn，说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The model did not ask for another tool this round and answered directly",
+            "labelZh": "模型这一轮没有再要工具，直接回答了"
+          },
+          {
+            "id": "b",
+            "label": "The tool crashed",
+            "labelZh": "工具崩溃了"
+          },
+          {
+            "id": "c",
+            "label": "The customer ended the chat",
+            "labelZh": "客户结束了对话"
+          },
+          {
+            "id": "d",
+            "label": "The model ran out of rules",
+            "labelZh": "模型没有规则可查了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "end_turn 表示这一轮模型没有再写工具调用，自己说完了，循环到这里结束。",
+        "explanationEn": "end_turn means the model wrote no further tool call this round and finished speaking, so the loop ends."
+      },
+      {
+        "id": "q3-days",
+        "slideId": "method",
+        "question": "An order was delivered on 2 December and the customer applies on 15 December. The rule says 30 days from delivery. How many days have passed?",
+        "questionZh": "订单 12 月 2 日送达，客户 12 月 15 日申请，规则是送达后 30 天内。过了几天？",
+        "options": [
+          {
+            "id": "a",
+            "label": "17 days",
+            "labelZh": "17 天"
+          },
+          {
+            "id": "b",
+            "label": "30 days",
+            "labelZh": "30 天"
+          },
+          {
+            "id": "c",
+            "label": "15 days",
+            "labelZh": "15 天"
+          },
+          {
+            "id": "d",
+            "label": "13 days",
+            "labelZh": "13 天"
+          }
+        ],
+        "answer": "d",
+        "explanation": "期限从送达日期算：12 月 15 日减 12 月 2 日等于 13 天。从下单日期 11 月 28 日数起会得到 17 天，是错的。",
+        "explanationEn": "The 30 days count from delivery: 15 December minus 2 December is 13 days. Counting from the order date, 28 November, would give 17, which is wrong."
+      },
+      {
+        "id": "q4-disagree",
+        "slideId": "demo",
+        "question": "The AI labels step 3 differently from you. What do you do?",
+        "questionZh": "AI 给第 3 步标的名字和你不一样，你怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Accept the AI's label",
+            "labelZh": "直接用 AI 的标注"
+          },
+          {
+            "id": "b",
+            "label": "Go back to the log, find the original text and decide who is right",
+            "labelZh": "回运行记录找原文，再判断谁对"
+          },
+          {
+            "id": "c",
+            "label": "Delete step 3",
+            "labelZh": "把第 3 步删掉"
+          },
+          {
+            "id": "d",
+            "label": "Ask the AI to label all steps again",
+            "labelZh": "让 AI 把六步重标一遍"
+          }
+        ],
+        "answer": "b",
+        "explanation": "AI 也会标错。回到记录里看这一步是谁写的、是不是 JSON 调用，说得出理由，再决定。",
+        "explanationEn": "The AI can be wrong. Go back to the log, check who wrote the step and whether it is a JSON call, then decide with a reason."
+      },
+      {
+        "id": "q5-risk",
+        "slideId": "verify",
+        "question": "Why is step 4 the step most likely to go wrong?",
+        "questionZh": "为什么第 4 步最容易出错？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The search words decide which rules come back, and whether pilling is a quality problem is a judgement",
+            "labelZh": "查询词决定能查到哪几条规则，起球算不算质量问题是判断，不是查出来的事实"
+          },
+          {
+            "id": "b",
+            "label": "The customer's order number is missing",
+            "labelZh": "客户没给订单号"
+          },
+          {
+            "id": "c",
+            "label": "The tool returns nothing",
+            "labelZh": "工具什么都没返回"
+          },
+          {
+            "id": "d",
+            "label": "The model never calls a tool",
+            "labelZh": "模型从不调用工具"
+          }
+        ],
+        "answer": "a",
+        "explanation": "第 4 步的查询词写成什么，决定能不能查到第 2、3 条；起球算不算质量问题要模型判断。",
+        "explanationEn": "What the query says decides whether clauses 2 and 3 come back, and whether pilling counts as a quality problem is the model's judgement."
+      }
+    ],
+    "next": "Day 2 · 给 Agent 写第一个工具说明"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "不写代码，也不装软件",
+          "text": "欢迎来到第一天。今天不写代码，不装软件，一个聊天 AI 就够了。Agent 听着挺玄的，我是不是得先学点什么？不用。它说白了就是一段记录，每一步在做什么，写得清清楚楚。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "欢迎来到第一天。今天不写代码，不装软件，一个聊天 AI 就够了。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "Agent 听着挺玄的，我是不是得先学点什么？",
+              "tone": "半开玩笑地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "不用。它说白了就是一段记录，每一步在做什么，写得清清楚楚。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，这是下课时你手里会有的东西：一份运行记录，六步，每一步都标好了名字。标完以后，不管哪个 Agent 出了问题，你都知道先看哪一步。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你手里会有的东西：一份运行记录，六步，每一步都标好了名字。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "标完以后，不管哪个 Agent 出了问题，你都知道先看哪一步。",
+              "tone": "轻松地补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "一次运行，只有四种东西轮着出现",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "先看客户来信",
+          "text": "今天看的是青柚家居的客服 Agent，一家墨尔本的网上家居小店。左边那句是客户陈小姐说的：床品洗一次就起球，能退吗？那右边第一种，就是客户来信？对，这种我们标成收到问题。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "今天看的是青柚家居的客服 Agent，一家墨尔本的网上家居小店。",
+              "tone": "介绍背景"
+            },
+            {
+              "who": "xiaohua",
+              "text": "左边那句是客户陈小姐说的：床品洗一次就起球，能退吗？",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那右边第一种，就是客户来信？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，这种我们标成收到问题。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "模型写 JSON",
+          "text": "看左边新出来的这行 JSON，是模型写的，里面有 name 和 input。它是在叫工具帮忙？订单号是 QY-1041。对，这种标成模型决定调工具。注意，它这时候还没有回答客户。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "看左边新出来的这行 JSON，是模型写的，里面有 name 和 input。",
+              "tone": "指着代码"
+            },
+            {
+              "who": "xiaolin",
+              "text": "它是在叫工具帮忙？订单号是 QY-1041。",
+              "tone": "恍然地"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对，这种标成模型决定调工具。注意，它这时候还没有回答客户。",
+              "tone": "强调"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "工具返回和模型回答",
+          "text": "工具跑完，程序把结果交回来，这是第三种，工具返回。最后一种是模型回答。判断办法很简单：它这一轮没有再写工具调用，直接开口说话了。停止原因写着 end_turn，意思就是这一轮说完了。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "工具跑完，程序把结果交回来，这是第三种，工具返回。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaofei",
+              "text": "最后一种是模型回答。判断办法很简单：它这一轮没有再写工具调用，直接开口说话了。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "停止原因写着 end_turn，意思就是这一轮说完了。",
+              "say": "停止原因写着 end turn，意思就是这一轮说完了。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "六步逐个标名字，再自己数一遍天数",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "六步原文",
+          "text": "现在轮到你了。左边是这次运行的六步，每步只留了开头。你要给每一步标成刚才那四种之一。我先标第四步：订单已送达，我再看一下规则。听着像在回答客户。先别急，一会儿就考你这一步。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "现在轮到你了。左边是这次运行的六步，每步只留了开头。",
+              "tone": "交代任务"
+            },
+            {
+              "who": "xiaofei",
+              "text": "你要给每一步标成刚才那四种之一。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我先标第四步：订单已送达，我再看一下规则。听着像在回答客户。",
+              "tone": "抢着回答"
+            },
+            {
+              "who": "xiaofei",
+              "text": "先别急，一会儿就考你这一步。",
+              "tone": "笑着拦一下"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "method-02",
+          "title": "自己数天数",
+          "text": "标完还有一件事：自己数天数。模型说到今天是 13 天，你别直接信。我从下单那天数起，11 月 28 日。看右边红的那张，这是最常见的错法。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "标完还有一件事：自己数天数。模型说到今天是 13 天，你别直接信。",
+              "tone": "提醒"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我从下单那天数起，11 月 28 日。",
+              "tone": "不太确定地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看右边红的那张，这是最常见的错法。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "从送达日期算起",
+          "text": "规则写的是从送达日期算起。12 月 2 日到 12 月 15 日，一共 13 天。第 1 条写的是送达后 30 天内，13 天在期限内，模型这次说对了。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "规则写的是从送达日期算起。12 月 2 日到 12 月 15 日，一共 13 天。",
+              "tone": "算给你看"
+            },
+            {
+              "who": "xiaofei",
+              "text": "第 1 条写的是送达后 30 天内，13 天在期限内，模型这次说对了。",
+              "tone": "点头"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。右边是第四步的原文，后面带着一段 JSON。你说，这一步该标成什么？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。右边是第四步的原文，后面带着一段 JSON。你说，这一步该标成什么？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-step-4",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。只要这一步带着工具调用，模型就是在要信息，没有回答客户。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。只要这一步带着工具调用，模型就是在要信息，没有回答客户。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:answer": {
+            "text": "我刚才就是这么标的，听着像在回答。看右边最后那行 JSON，它是在要工具，客户的问题还没回答。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我刚才就是这么标的，听着像在回答。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "看右边最后那行 JSON，它是在要工具，客户的问题还没回答。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:tool": {
+            "text": "工具返回是程序交回来的结果。这一步写 JSON 的是模型，看看是谁在说话。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "工具返回是程序交回来的结果。这一步写 JSON 的是模型，看看是谁在说话。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边最后那一行，有没有 name 和 input？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边最后那一行，有没有 name 和 input？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是模型决定调工具：这一步带着工具调用，模型还在要信息。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是模型决定调工具：这一步带着工具调用，模型还在要信息。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：请 AI 当检查员",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师来发",
+          "text": "我来示范怎么请 AI 当检查员。左边这条消息，我把运行记录和我标的六个名字一起发过去。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我来示范怎么请 AI 当检查员。左边这条消息，我把运行记录和我标的六个名字一起发过去。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "对照标准表",
+          "text": "AI 回来以后，你对着右边这张标准表看。亮起来的是第二步和第四步，模型要工具的两行。AI 要是标得和你不一样，别急着改。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "AI 回来以后，你对着右边这张标准表看。亮起来的是第二步和第四步，模型要工具的两行。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaofei",
+              "text": "AI 要是标得和你不一样，别急着改。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "回去找原文",
+          "text": "回到运行记录里找原文，看那一步是谁在说话，是谁对。也就是说，AI 也会标错？会。所以最后拍板的人是你。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "回到运行记录里找原文，看那一步是谁在说话，是谁对。",
+              "tone": "慢慢地说"
+            },
+            {
+              "who": "xiaolin",
+              "text": "也就是说，AI 也会标错？",
+              "tone": "半信半疑"
+            },
+            {
+              "who": "xiaofei",
+              "text": "会。所以最后拍板的人是你。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先自己标",
+          "text": "轮到你了。先自己把六步标出来，写进作业单的表格。标完，复制右边第一段，把运行记录一起发给 AI 检查。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。先自己把六步标出来，写进作业单的表格。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "标完，复制右边第一段，把运行记录一起发给 AI 检查。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "数天数，写三句话",
+          "text": "接着自己数天数，再写三句话：它为什么查订单，为什么停下，哪一步最容易出错。三句话也要指到具体哪一步，对吧？对。写成“因为需要信息”这种空话，不算。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "接着自己数天数，再写三句话：它为什么查订单，为什么停下，哪一步最容易出错。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "三句话也要指到具体哪一步，对吧？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对。写成“因为需要信息”这种空话，不算。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "对照左边打勾",
+          "text": "第二段是让 AI 讲聊天机器人、固定流程和 Agent 的区别，有空再用。最后对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第二段是让 AI 讲聊天机器人、固定流程和 Agent 的区别，有空再用。",
+              "tone": "顺带一提"
+            },
+            {
+              "who": "xiaohua",
+              "text": "最后对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "run-log",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "给运行记录的 6 步标名字，请 AI 检查标注，自己数天数，再写三句话。",
+          "prompt": "下面是一次客服 Agent 的运行记录，和我给 6 个步骤标的名字。请逐步检查我标得对不对，只指出标错的，并说明理由。不要重写整份记录。\n\n# 青柚客服 Agent 的一次运行记录（2026-12-15）\n\n系统提示（开头一直带着）：你是青柚家居的客服助手。你有两个工具：lookup_order（按订单号查订单）和 search_policy（按关键词查退货规则）。不要编造订单信息和规则。\n\n## 1. 客户来信\n\n陈小姐：\n我 11 月底买的那套亚麻四件套，洗了一次就起球了，能退吗？订单号 QY-1041\n\n## 2. 模型的输出\n\n我需要先看这张订单。\n\n工具调用：\n{\"name\": \"lookup_order\", \"input\": {\"order_id\": \"QY-1041\"}}\n\n## 3. 程序运行工具，把结果交回给模型\n\n{\"order_id\": \"QY-1041\", \"customer\": \"陈小姐\", \"placed\": \"2026-11-28\", \"item\": \"亚麻四件套（双人）\", \"amount_aud_incl_gst\": 129.00, \"status\": \"已送达\", \"delivered\": \"2026-12-02\"}\n\n## 4. 模型的输出\n\n订单已送达，我再看一下床品和质量问题的规则。\n\n工具调用：\n{\"name\": \"search_policy\", \"input\": {\"query\": \"床品 拆封 质量问题 起球\"}}\n\n## 5. 程序运行工具，把结果交回给模型\n\n{\"matches\": [\n  {\"clause\": 2, \"text\": \"退货商品要没用过、带原包装；床品拆封后不能退，有质量问题除外。\"},\n  {\"clause\": 3, \"text\": \"质量问题（破损、做工问题）：送达后 30 天内可以退款或换货，来回运费由青柚承担，客户要提供照片。\"}\n]}\n\n## 6. 模型的输出\n\n陈小姐您好，您的订单 QY-1041 是 12 月 2 日送达的，到今天 12 月 15 日是 13 天，在 30 天的申请期内。\n\n床品拆封后本来不能退，但有质量问题除外。洗一次就起球，可能算做工问题，所以您可以按质量问题申请。请先发几张起球的照片给我们，包括整体和近照。\n\n如果确认是质量问题，您可以选退款或换货，来回运费由青柚承担。现在还不能下结论，要等看过照片才定。\n\n停止原因：end_turn（模型这一轮没有再要工具，直接回答了）\n\n我的标注：\n1 收到问题\n2 模型决定调工具\n3 工具返回\n4 模型决定调工具\n5 工具返回\n6 模型回答",
+          "checks": [
+            {
+              "id": "labels",
+              "text": "表里 6 行都标了：模型决定调工具 2 次，工具返回 2 次",
+              "good": "表里 6 行都有标注，第 2、4 步是模型决定调工具，第 3、5 步是工具返回，第 1 步收到问题，第 6 步模型回答"
+            },
+            {
+              "id": "stop",
+              "text": "指出第 6 步没有再要工具，停止原因是 end_turn",
+              "good": "写明第 6 步没有再写工具调用，记录最后的停止原因是 end_turn"
+            },
+            {
+              "id": "days",
+              "text": "自己算出 13 天，对上第 1 条的 30 天内",
+              "good": "送达 2026-12-02，申请 2026-12-15，相差 13 天；规则第 1 条是送达后 30 天内，在期限内"
+            },
+            {
+              "id": "three",
+              "text": "三句话各答一个问题，都能指到记录里的某一步",
+              "good": "第 1 句提到送达日期，第 2 句提到 end_turn 或第 6 步，第 3 句指出具体是第几步"
+            }
+          ],
+          "reference": "# Day 1 作业\n\n## 逐步标注\n| 步骤 | 这一步是谁做的 | 标成 |\n| --- | --- | --- |\n| 1 | 客户 | 收到问题 |\n| 2 | 模型 | 模型决定调工具（lookup_order，订单号 QY-1041） |\n| 3 | 程序运行工具 | 工具返回（订单 12 月 2 日送达，A$129.00） |\n| 4 | 模型 | 模型决定调工具（search_policy，查床品和质量问题） |\n| 5 | 程序运行工具 | 工具返回（规则第 2 条和第 3 条） |\n| 6 | 模型 | 模型回答 |\n\n## 我核对的天数\n送达日期：2026-12-02\n申请日期：2026-12-15\n相差：13 天\n规则第几条、多少天：第 1 条，送达后 30 天内。13 天，在期限内，模型说得对。\n\n## 三句话\n1. 它为什么要查订单：客户只给了订单号和“洗一次就起球”，模型不知道这单哪天送达、花了多少钱，没有这些就没法判断还在不在 30 天内，所以先查订单。\n2. 它为什么停下来：第 6 步它已经有了送达日期和规则第 2、3 条，不再需要新信息，就没有再要工具，直接回答，这一轮到这里结束（停止原因 end_turn）。\n3. 哪一步最容易出错：第 4 步。查询词写成什么，决定能不能查到第 2、3 条；“洗一次就起球算不算质量问题”也是判断，不是查出来的事实。它这次没有直接说“可以退”，而是说要先看照片再定，这样是对的。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。以后看任何 Agent 的运行记录，你都知道先找哪几步。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。以后看任何 Agent 的运行记录，你都知道先找哪几步。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:labels": {
+            "text": "表里应该是模型决定调工具两次、工具返回两次。分不清就看这一步有没有 JSON 调用：写的是模型，交回来的是工具。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "表里应该是模型决定调工具两次、工具返回两次。分不清就看这一步有没有 JSON 调用：写的是模型，交回来的是工具。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:stop": {
+            "text": "看第六步：它没有再写工具调用，所以循环结束。记录最后那行停止原因，抄进作业单。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "看第六步：它没有再写工具调用，所以循环结束。记录最后那行停止原因，抄进作业单。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:days": {
+            "text": "期限从送达日期算，不是下单日期。12 月 15 日减 12 月 2 日，再对照第 1 条的 30 天。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "期限从送达日期算，不是下单日期。12 月 15 日减 12 月 2 日，再对照第 1 条的 30 天。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:three": {
+            "text": "三句话别写空话。写缺了什么信息、没有它会怎样，再指到具体哪一步。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "三句话别写空话。写缺了什么信息、没有它会怎样，再指到具体哪一步。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在没做完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在没做完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：13 天、第 1 条、三句话",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "天数和第一句",
+          "text": "核对一下。左边：12 月 2 日送达，12 月 15 日申请，相差 13 天，在第 1 条的 30 天内。右边第一句：它为什么查订单。客户只给了订单号，没有送达日期，不查就没法判断。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "核对一下。左边：12 月 2 日送达，12 月 15 日申请，相差 13 天，在第 1 条的 30 天内。",
+              "tone": "带着核对"
+            },
+            {
+              "who": "xiaohua",
+              "text": "右边第一句：它为什么查订单。客户只给了订单号，没有送达日期，不查就没法判断。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "第二句",
+          "text": "看第二句，它为什么停下。第六步它已经有了日期和规则，不需要新信息。所以没有再要工具，停止原因是 end_turn。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看第二句，它为什么停下。第六步它已经有了日期和规则，不需要新信息。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaofei",
+              "text": "所以没有再要工具，停止原因是 end_turn。",
+              "say": "所以没有再要工具，停止原因是 end turn。",
+              "tone": "补充"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "第三句",
+          "text": "第三句，最容易出错的是第四步。查询词写成什么，决定查得到哪几条规则。它这次没有直接说能退，而是先要照片。对，没把握就先要证据，这样是对的。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第三句，最容易出错的是第四步。查询词写成什么，决定查得到哪几条规则。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "它这次没有直接说能退，而是先要照片。",
+              "tone": "恍然大悟"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对，没把握就先要证据，这样是对的。",
+              "tone": "点头"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "今天三句话：一次运行就四种步骤，停止原因看模型有没有再要工具，天数自己数。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "今天三句话：一次运行就四种步骤，停止原因看模型有没有再要工具，天数自己数。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次：赵先生问 QY-1047 那张实木边桌能不能退，11 月 14 日送达。照今天的方法写出每一步，再算一算过了多少天。明天我们看工具的说明怎么写。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次：赵先生问 QY-1047 那张实木边桌能不能退，11 月 14 日送达。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaohua",
+              "text": "照今天的方法写出每一步，再算一算过了多少天。",
+              "tone": "补一句"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天我们看工具的说明怎么写。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

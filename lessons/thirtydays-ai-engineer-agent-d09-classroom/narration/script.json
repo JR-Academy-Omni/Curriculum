@@ -1,0 +1,769 @@
+{
+ "schemaVersion": 1,
+ "deckId": "thirtydays-ai-engineer-agent-d09-classroom",
+ "course": "30 天入门 AI Engineer / Agent",
+ "lesson": "Day 9 · 工具出错时不让 Agent 乱编",
+ "teacher": "xiaofei",
+ "cast": [
+  "xiaofei",
+  "xiaohua",
+  "xiaolin"
+ ],
+ "durationMin": 15,
+ "voiceStatus": "script-only",
+ "voice": {
+  "provider": "volcengine-doubao-tts-2",
+  "model": "jiangren-voice-doubao2",
+  "voice": "liufei-2",
+  "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+ },
+ "source": {
+  "repo": "jr-ai-learning",
+  "day": 9,
+  "lessonId": "aea-tool-errors",
+  "note": "讲课稿依据练习项目 qingyou-agent 的 safe-tools.js、tools/lookup_order.js（FAKE_TIMEOUT 开关）和本地练习模型的真实运行输出。"
+ },
+ "summary": {
+  "takeaways": [
+   "工具出错也要把结果交回去：error 说发生了什么，message 写给模型看",
+   "safe-tools.js 给工具设等待上限，超时或抛错都变成模型读得懂的错误结果",
+   "message 里没有“不要重试”，模型会把同一个调用再发一次，最后以 repeat_call 结束"
+  ],
+  "quiz": [
+   {
+    "id": "q1-limit",
+    "slideId": "method",
+    "question": "What does TOOL_TIMEOUT_MS control in safe-tools.js?",
+    "questionZh": "safe-tools.js 里的 TOOL_TIMEOUT_MS 管什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "How many tools the model may call",
+      "labelZh": "模型最多能调几个工具"
+     },
+     {
+      "id": "b",
+      "label": "How long the customer waits before the page reloads",
+      "labelZh": "客户等多久页面刷新"
+     },
+     {
+      "id": "c",
+      "label": "How long it waits for a tool before giving up; the default is 5000 ms",
+      "labelZh": "最多等工具多久再放弃，默认 5000 毫秒"
+     },
+     {
+      "id": "d",
+      "label": "How many times the tool is retried",
+      "labelZh": "工具重试几次"
+     }
+    ],
+    "answer": "c",
+    "explanation": "TOOL_TIMEOUT_MS 是等待上限，默认 5000 毫秒；超过就交回 timeout 错误结果。",
+    "explanationEn": "TOOL_TIMEOUT_MS is the wait limit, 5000 ms by default; past it the tool result becomes a timeout error."
+   },
+   {
+    "id": "q2-race",
+    "slideId": "method",
+    "question": "What does Promise.race do here?",
+    "questionZh": "这里的 Promise.race 做什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The tool and a timer race, and whichever finishes first is used",
+      "labelZh": "工具和计时器赛跑，谁先完成用谁的结果"
+     },
+     {
+      "id": "b",
+      "label": "It runs the tool twice and compares the results",
+      "labelZh": "把工具跑两次再比较"
+     },
+     {
+      "id": "c",
+      "label": "It picks the cheapest model",
+      "labelZh": "挑最便宜的模型"
+     },
+     {
+      "id": "d",
+      "label": "It makes the tool faster",
+      "labelZh": "让工具跑得更快"
+     }
+    ],
+    "answer": "a",
+    "explanation": "计时器先到，就算超时；工具先到，就用工具的结果。",
+    "explanationEn": "If the timer finishes first it counts as a timeout; if the tool finishes first its result is used."
+   },
+   {
+    "id": "q3-notfound",
+    "slideId": "demo",
+    "question": "Order QY-1099 does not exist. Which decision does the run end with?",
+    "questionZh": "订单 QY-1099 不存在，这次运行以哪个 decision 结束？",
+    "options": [
+     {
+      "id": "a",
+      "label": "where_is",
+      "labelZh": "where_is"
+     },
+     {
+      "id": "b",
+      "label": "tool_failed",
+      "labelZh": "tool_failed"
+     },
+     {
+      "id": "c",
+      "label": "unreadable",
+      "labelZh": "unreadable"
+     },
+     {
+      "id": "d",
+      "label": "not_found",
+      "labelZh": "not_found"
+     }
+    ],
+    "answer": "d",
+    "explanation": "查不到时工具交回 not_found，回答让客户核对订单号，decision 是 not_found。",
+    "explanationEn": "The tool returns not_found, the answer asks the customer to check the number, and the decision is not_found."
+   },
+   {
+    "id": "q4-repeat",
+    "slideId": "verify",
+    "question": "You cut the message to just say the tool returned nothing. What happened?",
+    "questionZh": "把 message 里的“不要重试”删掉后，发生了什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The customer received an error page",
+      "labelZh": "客户看到了报错页面"
+     },
+     {
+      "id": "b",
+      "label": "The model sent the same call again and the run stopped with repeat_call",
+      "labelZh": "模型把同一个调用又发了一次，运行以 repeat_call 结束"
+     },
+     {
+      "id": "c",
+      "label": "The tool ran faster",
+      "labelZh": "工具变快了"
+     },
+     {
+      "id": "d",
+      "label": "Nothing changed",
+      "labelZh": "什么都没变"
+     }
+    ],
+    "answer": "b",
+    "explanation": "没有“不要重试”，模型又要了同一个工具，agent.js 发现重复调用，stop 是 repeat_call。",
+    "explanationEn": "Without the do-not-retry hint the model asked for the same tool again; agent.js caught the repeat and stopped with repeat_call."
+   },
+   {
+    "id": "q5-env",
+    "slideId": "practice",
+    "question": "After testing the timeout, FAKE_TIMEOUT is still set in your terminal. What happens?",
+    "questionZh": "测完超时，FAKE_TIMEOUT 还留在终端里，会怎样？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Nothing, it resets itself",
+      "labelZh": "没事，它会自己清除"
+     },
+     {
+      "id": "b",
+      "label": "Every lookup of that order pretends to hang, so unset it or open a new terminal",
+      "labelZh": "每次查这张订单都会假装卡住，用完要删掉或新开终端"
+     },
+     {
+      "id": "c",
+      "label": "The model gets cheaper",
+      "labelZh": "模型变便宜"
+     },
+     {
+      "id": "d",
+      "label": "safe-tools.js is deleted",
+      "labelZh": "safe-tools.js 被删掉"
+     }
+    ],
+    "answer": "b",
+    "explanation": "FAKE_TIMEOUT 开着，查 QY-1043 就一直假装卡住；测完删掉，或者新开一个终端。",
+    "explanationEn": "While FAKE_TIMEOUT is set, every lookup of QY-1043 pretends to hang; unset it or open a new terminal."
+   }
+  ],
+  "next": "Day 10 · 记下每次运行花了多少"
+ },
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "开场",
+   "phase": "开场",
+   "segments": [
+    {
+     "id": "welcome-01",
+     "title": "客户看着空白",
+     "text": "查订单的系统也会卡。程序一直等，客户看着空白的屏幕，你说尴尬不尴尬？那我让 Agent 自己估一个状态，说“应该快到了”？那更糟，客户会按一句编出来的话去行事。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "查订单的系统也会卡。程序一直等，客户看着空白的屏幕，你说尴尬不尴尬？",
+       "tone": "半开玩笑"
+      },
+      {
+       "who": "xiaolin",
+       "text": "那我让 Agent 自己估一个状态，说“应该快到了”？",
+       "tone": "想当然地说"
+      },
+      {
+       "who": "xiaofei",
+       "text": "那更糟，客户会按一句编出来的话去行事。",
+       "tone": "摇头"
+      }
+     ],
+     "tone": "humor"
+    },
+    {
+     "id": "welcome-02",
+     "title": "你看右边",
+     "text": "你看右边，今天的结果。工具超时，Agent 老老实实说，我先记下来，同事会跟进。最后一行 decision 是 tool_failed，程序知道这次没查到。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "你看右边，今天的结果。工具超时，Agent 老老实实说，我先记下来，同事会跟进。",
+       "tone": "指着右边"
+      },
+      {
+       "who": "xiaofei",
+       "text": "最后一行 decision 是 tool_failed，程序知道这次没查到。",
+       "say": "最后一行 decision 是 tool failed，程序知道这次没查到。",
+       "tone": "指一下"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "title": "错误也是结果",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "idea-01",
+     "title": "两种错",
+     "text": "先看左边，两次出错，工具交回的结果。第一行，订单不存在，error 是 not_found。第二行，超时，除了 error，后面还有一句 message。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "先看左边，两次出错，工具交回的结果。第一行，订单不存在，error 是 not_found。",
+       "say": "先看左边，两次出错，工具交回的结果。第一行，订单不存在，error 是 not found。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaohua",
+       "text": "第二行，超时，除了 error，后面还有一句 message。",
+       "tone": "接着指"
+      }
+     ]
+    },
+    {
+     "id": "idea-02",
+     "title": "有和没有",
+     "text": "看右边。没有 safe-tools.js，程序只能一直等，自己没办法放弃。有了它，到点就交回 error 和 message，模型照着做。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边。没有 safe-tools.js，程序只能一直等，自己没办法放弃。",
+       "say": "看右边。没有 safe-tools 点 js，程序只能一直等，自己没办法放弃。",
+       "tone": "对比着讲"
+      },
+      {
+       "who": "xiaofei",
+       "text": "有了它，到点就交回 error 和 message，模型照着做。",
+       "tone": "接一句"
+      }
+     ]
+    },
+    {
+     "id": "idea-03",
+     "title": "message 是给谁的",
+     "text": "message 是写给客户的吗？不是，是写给模型的。告诉它下一步怎么做，别重试，告诉客户稍后跟进。",
+     "lines": [
+      {
+       "who": "xiaolin",
+       "text": "message 是写给客户的吗？",
+       "tone": "举手问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "不是，是写给模型的。告诉它下一步怎么做，别重试，告诉客户稍后跟进。",
+       "tone": "纠正"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "safe-tools.js",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "method-01",
+     "title": "十六行",
+     "text": "左边是 safe-tools.js，十六行。它的活就一件：给每次工具调用设一个等待上限。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "左边是 safe-tools.js，十六行。它的活就一件：给每次工具调用设一个等待上限。",
+       "say": "左边是 safe-tools 点 js，十六行。它的活就一件：给每次工具调用设一个等待上限。",
+       "tone": "指着代码"
+      }
+     ]
+    },
+    {
+     "id": "method-02",
+     "title": "赛跑",
+     "text": "第二行是上限，默认五千毫秒。第八行的 Promise.race，让工具和计时器赛跑。谁先完成就用谁的结果，计时器先到，就算超时。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "第二行是上限，默认五千毫秒。第八行的 Promise.race，让工具和计时器赛跑。",
+       "say": "第二行是上限，默认五千毫秒。第八行的 Promise 点 race，让工具和计时器赛跑。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaohua",
+       "text": "谁先完成就用谁的结果，计时器先到，就算超时。",
+       "tone": "接着讲"
+      }
+     ]
+    },
+    {
+     "id": "method-03",
+     "title": "错误结果",
+     "text": "超时，或者工具抛错，第十二行都不让程序崩，而是交回一个错误结果。那这个结果带着那句 message 交给模型。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "超时，或者工具抛错，第十二行都不让程序崩，而是交回一个错误结果。",
+       "tone": "指着第十二行"
+      },
+      {
+       "who": "xiaolin",
+       "text": "那这个结果带着那句 message 交给模型。",
+       "tone": "跟着说"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "课堂提问",
+   "phase": "提问",
+   "segments": [
+    {
+     "id": "check-01",
+     "title": "考考你",
+     "text": "考考你。工具超时了，错误结果里为什么要写，不要重试，告诉客户稍后会有同事跟进？",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "考考你。工具超时了，错误结果里为什么要写，不要重试，告诉客户稍后会有同事跟进？",
+       "tone": "抛出问题"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "check-message",
+    "kind": "choice",
+    "feedback": {
+     "correct": {
+      "text": "对。message 是写给模型的指示，不写的话，它会把同一个调用再发一次。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "对。message 是写给模型的指示，不写的话，它会把同一个调用再发一次。",
+        "tone": "肯定地"
+       }
+      ]
+     },
+     "wrong:customer": {
+      "text": "我以为这句话会直接发给客户。客户看到的是模型回答里的话。这句 message 是模型读的。",
+      "lines": [
+       {
+        "who": "xiaolin",
+        "text": "我以为这句话会直接发给客户。",
+        "tone": "不好意思"
+       },
+       {
+        "who": "xiaofei",
+        "text": "客户看到的是模型回答里的话。这句 message 是模型读的。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "wrong:log": {
+      "text": "它有作用。模型靠它决定下一步，不写，它多半会重试。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "它有作用。模型靠它决定下一步，不写，它多半会重试。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "other": {
+      "text": "再想想：错误结果是交给程序的哪一边读的？",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "再想想：错误结果是交给程序的哪一边读的？",
+        "tone": "轻声引导"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "答案是第二个。message 是写给模型的指示，没有它，模型会重复同一个调用。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "答案是第二个。message 是写给模型的指示，没有它，模型会重复同一个调用。",
+        "tone": "平稳地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo",
+   "title": "老师来试两种错",
+   "phase": "演示",
+   "segments": [
+    {
+     "id": "demo-01",
+     "title": "两条命令",
+     "text": "我来试两种错。第一条查一个不存在的订单，第二条让 QY-1043 假装卡住，等待上限设成半秒。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "我来试两种错。第一条查一个不存在的订单，第二条让 QY-1043 假装卡住，等待上限设成半秒。",
+       "tone": "边打字边说"
+      }
+     ]
+    },
+    {
+     "id": "demo-02",
+     "title": "看输出",
+     "text": "看右边。第一次，tool returns 是 not_found，回答让客户核对订单号。第二次，tool returns 是 timeout，回答是，订单系统暂时查不到，稍后会有同事跟进。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边。第一次，tool returns 是 not_found，回答让客户核对订单号。",
+       "say": "看右边。第一次，tool returns 是 not found，回答让客户核对订单号。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaohua",
+       "text": "第二次，tool returns 是 timeout，回答是，订单系统暂时查不到，稍后会有同事跟进。",
+       "tone": "接着指"
+      }
+     ]
+    },
+    {
+     "id": "demo-03",
+     "title": "没有编",
+     "text": "两次的回答里，都没有编出来的订单状态。decision 是 not_found 和 tool_failed。第二条命令跑完，终端怎么半天不回来？假装卡住的那次查询有自己的六十秒计时。等它走完，或者按 Ctrl+C，都行。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "两次的回答里，都没有编出来的订单状态。decision 是 not_found 和 tool_failed。",
+       "say": "两次的回答里，都没有编出来的订单状态。decision 是 not found 和 tool failed。",
+       "tone": "核对"
+      },
+      {
+       "who": "xiaolin",
+       "text": "第二条命令跑完，终端怎么半天不回来？",
+       "tone": "好奇地问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "假装卡住的那次查询有自己的六十秒计时。等它走完，或者按 Ctrl+C，都行。",
+       "tone": "解释"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "你来做",
+   "phase": "你来做",
+   "segments": [
+    {
+     "id": "practice-01",
+     "title": "放文件，跑两次",
+     "text": "轮到你了。safe-tools.js 放进 qingyou-agent，右边第二段的两条命令，各跑一次。看不懂 safe-tools.js，复制第一段发给 AI，让它讲。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "轮到你了。safe-tools.js 放进 qingyou-agent，右边第二段的两条命令，各跑一次。",
+       "say": "轮到你了。safe-tools 点 js 放进 qingyou-agent，右边第二段的两条命令，各跑一次。",
+       "tone": "把机会交给听课的人"
+      },
+      {
+       "who": "xiaohua",
+       "text": "看不懂 safe-tools.js，复制第一段发给 AI，让它讲。",
+       "say": "看不懂 safe-tools 点 js，复制第一段发给 AI，让它讲。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "practice-02",
+     "title": "去掉，再改短",
+     "text": "然后做两个实验。把 safe-tools.js 改名成加 off 的，再跑超时那条，看屏幕等多久。再把 message 改短，看模型怎么变。每个实验做完，都要还原。FAKE_TIMEOUT 测完记得删，不然每次都假装卡住。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "然后做两个实验。把 safe-tools.js 改名成加 off 的，再跑超时那条，看屏幕等多久。",
+       "say": "然后做两个实验。把 safe-tools 点 js 改名成加 off 的，再跑超时那条，看屏幕等多久。",
+       "tone": "交代清楚"
+      },
+      {
+       "who": "xiaofei",
+       "text": "再把 message 改短，看模型怎么变。每个实验做完，都要还原。",
+       "tone": "补一句"
+      },
+      {
+       "who": "xiaolin",
+       "text": "FAKE_TIMEOUT 测完记得删，不然每次都假装卡住。",
+       "say": "FAKE TIMEOUT 测完记得删，不然每次都假装卡住。",
+       "tone": "提醒自己"
+      }
+     ]
+    },
+    {
+     "id": "practice-03",
+     "title": "对照左边打勾",
+     "text": "对照左边四条打勾，没做到的点“没做到”。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "对照左边四条打勾，没做到的点“没做到”。",
+       "tone": "温和地"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "tool-error-run",
+    "kind": "task",
+    "spec": {
+     "version": 1,
+     "task": "把 safe-tools.js 放进 qingyou-agent，跑订单不存在和超时两次，再去掉 safe-tools.js 对比，最后改一次 message，把作业单填完。",
+     "prompt": "下面是 safe-tools.js。请用大白话讲：1）它怎么给工具设一个等待上限？2）超时或抛错之后，返回给模型的结果里有什么？3）为什么 message 里要写“不要重试，告诉客户稍后会有同事跟进”？不要改代码。\n\n【safe-tools.js】\n// Day 9: a tool that throws or hangs becomes an error result the model can read, instead of crashing the run.\nconst TIMEOUT_MS = Number(process.env.TOOL_TIMEOUT_MS ?? 5000);\n\nexport async function runToolSafely(tool, input, ctx) {\n  let timer;\n  const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(\"timeout\")), TIMEOUT_MS); });\n  try {\n    const result = await Promise.race([tool.run(input, ctx), timeout]);\n    return { result, isError: Boolean(result?.error) };\n  } catch (error) {\n    const kind = error.message === \"timeout\" ? \"timeout\" : \"tool_failed\";\n    return { result: { error: kind, message: \"工具这次没有返回结果，不要重试，告诉客户稍后会有同事跟进。\" }, isError: true };\n  } finally {\n    clearTimeout(timer);\n  }\n}",
+     "checks": [
+      {
+       "id": "two-errors",
+       "text": "查不到得到 not_found，超时得到 tool_failed，回答里都没有编订单状态",
+       "good": "两次运行最后一行 decision 分别是 not_found 和 tool_failed，回答里没有出现订单状态"
+      },
+      {
+       "id": "timeout-return",
+       "text": "超时那次 tool returns 是 error: timeout 加 message“不要重试，告诉客户稍后会有同事跟进”",
+       "good": "[1] tool returns 是 {\"error\":\"timeout\",\"message\":\"工具这次没有返回结果，不要重试，告诉客户稍后会有同事跟进。\"}"
+      },
+      {
+       "id": "no-safe",
+       "text": "去掉 safe-tools.js 后屏幕约 60 秒没有输出，才出现完整记录，然后已把文件名改回来",
+       "good": "作业单写了约 60 秒没输出，之后查到订单，decision 是 where_is，并已把 safe-tools.js.off 改回 safe-tools.js"
+      },
+      {
+       "id": "message-test",
+       "text": "message 改短后出现 repeat_call 和 decision: unreadable，然后已还原",
+       "good": "改短后 [2] 又出现 model asks，最后一行是 stop: repeat_call · steps: 2 和 decision: unreadable，safe-tools.js 已还原"
+      }
+     ],
+     "reference": "# Day 9 作业\n\n## safe-tools.js 做了什么\n给每次工具调用设一个等待上限（TOOL_TIMEOUT_MS，默认 5000 毫秒）。超时，或者工具抛错，就不让程序崩，而是返回一个错误结果：error 写 timeout 或 tool_failed，message 里写“工具这次没有返回结果，不要重试，告诉客户稍后会有同事跟进。”这个结果带 is_error 交回给模型，模型照着做。\n\n## 超时\n命令：FAKE_TIMEOUT=QY-1043 TOOL_TIMEOUT_MS=500 node run.js \"QY-1043 到哪了？\"\n模型收到的工具结果：{\"error\":\"timeout\",\"message\":\"工具这次没有返回结果，不要重试，告诉客户稍后会有同事跟进。\"}\n最后的 decision：tool_failed（tokens in/out: 464/53）\n回答：订单系统暂时查不到，我先帮你记下来，稍后会有同事跟进。\n说明：结果半秒左右就出来了，但终端要再等约 60 秒才回到命令行，因为假装卡住的那次查询自己的 60 秒计时还没走完。这时按 Ctrl+C 退出也可以。\n\n## 订单不存在\n命令：node run.js \"查一下 QY-1099\"\ndecision：not_found，回答“我查不到订单 QY-1099，麻烦核对一下订单号，或者发一下下单时用的邮箱。”\n\n## 去掉 safe-tools.js\n我做了：把 safe-tools.js 改名成 safe-tools.js.off，再运行同样的命令。\n屏幕上看到了：什么都没有出现，等了约 60 秒，然后才出现完整的运行记录，查到了订单，回答“订单 QY-1043（落地灯）已经在 2026-12-05 送达。”，decision: where_is。\n这次是怎么结束的：假装卡住的查询 60 秒后自己返回了。真正一直不回答的工具，这里会永远没有输出，只能 Ctrl+C。\n\n## 提示语的作用\n我把 message 改成：工具这次没有返回结果。（删掉“不要重试，告诉客户稍后会有同事跟进”）\n结果：模型又问了一遍同样的 lookup_order，程序发现是同一个调用，stop: repeat_call，decision: unreadable，客户收到的是一句通用的失败话。提示语写不写“不要重试”，决定了模型怎么处理。\n\n## 迁移题：工具抛错\n| 有没有 safe-tools.js | stop | decision |\n| --- | --- | --- |\n| 有 | end_turn（2 步） | tool_failed |\n| 没有 | tool_error（1 步） | unreadable |\n"
+    },
+    "feedback": {
+     "correct": {
+      "text": "四条都过了。工具出错，你的 Agent 不再乱编，也不再空等。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "四条都过了。工具出错，你的 Agent 不再乱编，也不再空等。",
+        "tone": "高兴地"
+       }
+      ]
+     },
+     "wrong:two-errors": {
+      "text": "两次最后一行的 decision 要分别是 not_found 和 tool_failed。回答里出现订单状态，就是编的。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "两次最后一行的 decision 要分别是 not_found 和 tool_failed。回答里出现订单状态，就是编的。",
+        "say": "两次最后一行的 decision 要分别是 not found 和 tool failed。回答里出现订单状态，就是编的。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:timeout-return": {
+      "text": "超时那次的 tool returns，要有 error 是 timeout，后面跟着那句 message。命令里别漏了 FAKE_TIMEOUT。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "超时那次的 tool returns，要有 error 是 timeout，后面跟着那句 message。命令里别漏了 FAKE_TIMEOUT。",
+        "say": "超时那次的 tool returns，要有 error 是 timeout，后面跟着那句 message。命令里别漏了 FAKE TIMEOUT。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "wrong:no-safe": {
+      "text": "没有 safe-tools.js，屏幕大约六十秒什么都没有，然后才出现完整记录。别忘了把文件名改回来。我等了十秒就以为卡死了。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "没有 safe-tools.js，屏幕大约六十秒什么都没有，然后才出现完整记录。别忘了把文件名改回来。",
+        "say": "没有 safe-tools 点 js，屏幕大约六十秒什么都没有，然后才出现完整记录。别忘了把文件名改回来。",
+        "tone": "清楚地"
+       },
+       {
+        "who": "xiaolin",
+        "text": "我等了十秒就以为卡死了。",
+        "tone": "不好意思地"
+       }
+      ]
+     },
+     "wrong:message-test": {
+      "text": "message 改短之后，模型会又发一次同样的调用，被拦下来，stop 是 repeat_call。做完记得还原。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "message 改短之后，模型会又发一次同样的调用，被拦下来，stop 是 repeat_call。做完记得还原。",
+        "say": "message 改短之后，模型会又发一次同样的调用，被拦下来，stop 是 repeat call。做完记得还原。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "other": {
+      "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+        "tone": "宽慰地"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+        "tone": "宽慰地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "verify",
+   "title": "对着结果核对",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "verify-01",
+     "title": "改短 message",
+     "text": "看左边，message 改成只剩，工具这次没有返回结果。会发生什么？",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "看左边，message 改成只剩，工具这次没有返回结果。会发生什么？",
+       "tone": "带着核对"
+      }
+     ]
+    },
+    {
+     "id": "verify-02",
+     "title": "又发一次",
+     "text": "亮起来的两行。模型把同一个调用，又发了一次。agent.js 发现是同一个调用，拦下来。stop 是 repeat_call，decision 变成 unreadable。所以那半句提示，真的有用。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "亮起来的两行。模型把同一个调用，又发了一次。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaohua",
+       "text": "agent.js 发现是同一个调用，拦下来。stop 是 repeat_call，decision 变成 unreadable。",
+       "say": "agent 点 js 发现是同一个调用，拦下来。stop 是 repeat call，decision 变成 unreadable。",
+       "tone": "接着指"
+      },
+      {
+       "who": "xiaolin",
+       "text": "所以那半句提示，真的有用。",
+       "tone": "恍然大悟"
+      }
+     ]
+    },
+    {
+     "id": "verify-03",
+     "title": "抛错的对比",
+     "text": "右下角是迁移题的结果。工具抛错，有 safe-tools.js，正常走完，decision 是 tool_failed。没有它，一步就报 tool_error，decision 是 unreadable。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "右下角是迁移题的结果。工具抛错，有 safe-tools.js，正常走完，decision 是 tool_failed。",
+       "say": "右下角是迁移题的结果。工具抛错，有 safe-tools 点 js，正常走完，decision 是 tool failed。",
+       "tone": "核对数字"
+      },
+      {
+       "who": "xiaohua",
+       "text": "没有它，一步就报 tool_error，decision 是 unreadable。",
+       "say": "没有它，一步就报 tool error，decision 是 unreadable。",
+       "tone": "补一句"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "title": "小结",
+   "phase": "小结",
+   "segments": [
+    {
+     "id": "wrap-01",
+     "title": "三句话",
+     "text": "今天三句话，你记下来：错误也要交回去，写给模型看；给工具设等待上限；没查到，就如实说，不编。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "今天三句话，你记下来：错误也要交回去，写给模型看；给工具设等待上限；没查到，就如实说，不编。",
+       "tone": "总结"
+      }
+     ]
+    },
+    {
+     "id": "wrap-02",
+     "title": "再练一次",
+     "text": "迁移题：让工具抛错，分别在有和没有 safe-tools.js 时问一次，记下最后一行。明天开始给 Agent 加知识：先查退货政策再回答。先做完五道小测。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "迁移题：让工具抛错，分别在有和没有 safe-tools.js 时问一次，记下最后一行。",
+       "say": "迁移题：让工具抛错，分别在有和没有 safe-tools 点 js 时问一次，记下最后一行。",
+       "tone": "布置"
+      },
+      {
+       "who": "xiaofei",
+       "text": "明天开始给 Agent 加知识：先查退货政策再回答。先做完五道小测。",
+       "tone": "预告"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

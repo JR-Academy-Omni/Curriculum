@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d15-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 15 · 跨会话记住客户的偏好",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 15,
+    "lessonId": "aea-customer-notes",
+    "note": "讲课稿依据 Day 15 课文、练习项目 qingyou-agent 的 save_customer_note.js、agent.js 和本地真实运行输出。"
+  },
+  "summary": {
+    "takeaways": [
+      "备注记在谁名下由程序定：CUSTOMER 到 ctx.customer，模型的参数里只有 note",
+      "判断它记没记，看工具那一行和备注文件，不看回答",
+      "工具描述只是写给模型看的话，订单号和长数字可以用代码拦，没有数字的地址拦不住"
+    ],
+    "quiz": [
+      {
+        "id": "q1-who",
+        "slideId": "idea",
+        "question": "Where does ctx.customer come from?",
+        "questionZh": "ctx.customer 从哪里来？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The model chooses it in the tool call",
+            "labelZh": "模型在调用工具时自己选"
+          },
+          {
+            "id": "b",
+            "label": "chat.js reads it from the CUSTOMER variable",
+            "labelZh": "chat.js 从 CUSTOMER 读出"
+          },
+          {
+            "id": "c",
+            "label": "The customer notes file",
+            "labelZh": "备注文件"
+          },
+          {
+            "id": "d",
+            "label": "The system prompt",
+            "labelZh": "system prompt"
+          }
+        ],
+        "answer": "b",
+        "explanation": "客户由程序给：chat.js 读 CUSTOMER，传给 runTurn，再到 ctx.customer，工具参数里只有 note。",
+        "explanationEn": "The program supplies it: chat.js reads CUSTOMER and passes it down; the tool's only parameter is note."
+      },
+      {
+        "id": "q2-read",
+        "slideId": "method",
+        "question": "How does a saved note get back in front of the model on the next run?",
+        "questionZh": "下次运行时，备注怎么回到模型眼前？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is appended to the end of the system prompt",
+            "labelZh": "接在 system prompt 末尾"
+          },
+          {
+            "id": "b",
+            "label": "The old conversation is replayed",
+            "labelZh": "重放旧对话"
+          },
+          {
+            "id": "c",
+            "label": "The model remembers it itself",
+            "labelZh": "模型自己记得"
+          },
+          {
+            "id": "d",
+            "label": "It is sent as a tool_result",
+            "labelZh": "作为 tool_result 发回"
+          }
+        ],
+        "answer": "a",
+        "explanation": "runTurn 先 readNotes(customer)，有备注就逐行接在 system prompt 末尾。",
+        "explanationEn": "runTurn first calls readNotes(customer) and appends each note to the system prompt."
+      },
+      {
+        "id": "q3-nocust",
+        "slideId": "demo",
+        "question": "Run without CUSTOMER. What does the tool return?",
+        "questionZh": "不带 CUSTOMER 运行，工具返回什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "saved",
+            "labelZh": "saved"
+          },
+          {
+            "id": "b",
+            "label": "not_allowed",
+            "labelZh": "not_allowed"
+          },
+          {
+            "id": "c",
+            "label": "no_customer",
+            "labelZh": "no_customer"
+          },
+          {
+            "id": "d",
+            "label": "Nothing",
+            "labelZh": "什么都没有"
+          }
+        ],
+        "answer": "c",
+        "explanation": "没有 customer，工具拒绝写入，返回 {\"error\":\"no_customer\"}。",
+        "explanationEn": "With no customer the tool refuses and returns no_customer."
+      },
+      {
+        "id": "q4-gate",
+        "slideId": "verify",
+        "question": "Which note does the not_allowed gate let through?",
+        "questionZh": "not_allowed 这道门会放过哪条备注？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A note with a phone number: 0412345678",
+            "labelZh": "带手机号的备注：0412345678"
+          },
+          {
+            "id": "b",
+            "label": "A note with order number QY-1042 and a street address",
+            "labelZh": "带订单号 QY-1042 和街道地址的备注"
+          },
+          {
+            "id": "c",
+            "label": "An address note with no digits, such as Georgestreet",
+            "labelZh": "没有数字的地址备注，例如“地址：乔治街”"
+          },
+          {
+            "id": "d",
+            "label": "A note containing an @ email address",
+            "labelZh": "带 @ 的邮箱备注"
+          }
+        ],
+        "answer": "c",
+        "explanation": "地址没有订单号、长数字和 @，正则看不出来，所以照样存进去。",
+        "explanationEn": "The address has no order number, long number or @, so the regex cannot see it."
+      },
+      {
+        "id": "q5-where",
+        "slideId": "wrap",
+        "question": "Why is the tool description alone not enough to keep order numbers out of notes?",
+        "questionZh": "只靠工具描述，为什么拦不住订单号？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The description is only text for the model, and the program does not enforce it",
+            "labelZh": "描述只是写给模型看的话，程序不强制"
+          },
+          {
+            "id": "b",
+            "label": "Descriptions are never read",
+            "labelZh": "描述从来不会被读"
+          },
+          {
+            "id": "c",
+            "label": "The notes file is read-only",
+            "labelZh": "备注文件只读"
+          },
+          {
+            "id": "d",
+            "label": "Order numbers cannot be stored",
+            "labelZh": "订单号存不了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "能用代码拦的加一道，拦不住的靠抽查备注文件。",
+        "explanationEn": "Block what code can catch and spot-check the notes file for the rest."
+      }
+    ],
+    "next": "Day 16 · 分清哪些工具能自己用、哪些要人批"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "跨会话记住客户的偏好",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "开场",
+          "text": "昨天它的记忆，关掉 chat.js 就全忘了。可客户说过“叫我 Tom 就好”，下次还得再说一遍？所以今天，让它把这句话写进文件。",
+          "tone": "humor",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "昨天它的记忆，关掉 chat.js 就全忘了。",
+              "say": "昨天它的记忆，关掉 chat 点 js 就全忘了。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "可客户说过“叫我 Tom 就好”，下次还得再说一遍？",
+              "tone": "有点替客户着急"
+            },
+            {
+              "who": "xiaofei",
+              "text": "所以今天，让它把这句话写进文件。",
+              "tone": "笑着"
+            }
+          ]
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成果",
+          "text": "你看右边，新开了一次运行，它开口就叫 Tom。称呼不是记在对话里，是从文件里读回来的。下课前你还要给它加一道门：有些话，客户说了也不能存。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，新开了一次运行，它开口就叫 Tom。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "称呼不是记在对话里，是从文件里读回来的。",
+              "tone": "点题"
+            },
+            {
+              "who": "xiaohua",
+              "text": "下课前你还要给它加一道门：有些话，客户说了也不能存。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "备注记在谁名下，由程序定，不由模型定",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "工具的参数",
+          "text": "左边是保存备注的工具。它的参数只有一个，note，一条简短的偏好。注意，参数里没有“这是谁的”这一项。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边是保存备注的工具。它的参数只有一个，note，一条简短的偏好。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "注意，参数里没有“这是谁的”这一项。",
+              "tone": "强调"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "客户从哪来",
+          "text": "看亮起来的两行。客户是谁，来自 ctx.customer，没有它，工具直接拒绝。那 customer 是谁填的？模型吗？不是。chat.js 从命令前面的 CUSTOMER 读出来，模型碰不到。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的两行。客户是谁，来自 ctx.customer，没有它，工具直接拒绝。",
+              "say": "看亮起来的两行。客户是谁，来自 ctx 点 customer，没有它，工具直接拒绝。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那 customer 是谁填的？模型吗？",
+              "tone": "认真地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "不是。chat.js 从命令前面的 CUSTOMER 读出来，模型碰不到。",
+              "say": "不是。chat 点 js 从命令前面的 CUSTOMER 读出来，模型碰不到。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "写进文件",
+          "text": "右边最后一条：备注写进 data 里的 customer-notes.json。每位客户最多留 5 条，同样的话不会重复存。为什么不让模型选名字？一个被骗的模型，会把 A 的话写到 B 名下。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "右边最后一条：备注写进 data 里的 customer-notes.json。",
+              "say": "右边最后一条：备注写进 data 里的 customer notes 点 json。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "每位客户最多留 5 条，同样的话不会重复存。",
+              "tone": "补充"
+            },
+            {
+              "who": "xiaofei",
+              "text": "为什么不让模型选名字？一个被骗的模型，会把 A 的话写到 B 名下。",
+              "tone": "提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "写进文件，下次开口前先读出来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "怎么写",
+          "text": "流程只有两步。客户说“叫我 Tom”，模型调用保存备注的工具，写进 Tom 名下。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "流程只有两步。客户说“叫我 Tom”，模型调用保存备注的工具，写进 Tom 名下。",
+              "tone": "介绍"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "怎么读",
+          "text": "左边是 agent.js 里读备注的几行，看亮起来的两行。下次先按客户名读备注，有的话，一行一行接在 system prompt 末尾。所以新开的运行，什么都不记得，也能叫出 Tom。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边是 agent.js 里读备注的几行，看亮起来的两行。",
+              "say": "左边是 agent 点 js 里读备注的几行，看亮起来的两行。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "下次先按客户名读备注，有的话，一行一行接在 system prompt 末尾。",
+              "tone": "一步步讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "所以新开的运行，什么都不记得，也能叫出 Tom。",
+              "tone": "恍然地"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "一个提醒",
+          "text": "看右边橙色那句。工具描述里写“不存订单号、地址”，是写给模型看的话。程序并不拦。模型不听，它照样会存。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "看右边橙色那句。工具描述里写“不存订单号、地址”，是写给模型看的话。",
+              "tone": "提醒"
+            },
+            {
+              "who": "xiaohua",
+              "text": "程序并不拦。模型不听，它照样会存。",
+              "tone": "平静地"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "提问",
+          "text": "考考你。右边，没带 CUSTOMER，工具返回了 no_customer，回答却说记下了。怎么判断它到底记没记？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。右边，没带 CUSTOMER，工具返回了 no_customer，回答却说记下了。",
+              "say": "考考你。右边，没带 CUSTOMER，工具返回了 no customer，回答却说记下了。",
+              "tone": "抛出问题"
+            },
+            {
+              "who": "xiaofei",
+              "text": "怎么判断它到底记没记？选一个。",
+              "tone": "等你选"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-recorded",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。回答是模型说的话，工具那一行和备注文件，才是真正发生的事。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。回答是模型说的话，工具那一行和备注文件，才是真正发生的事。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:answer": {
+            "text": "我也差点信了，它说得那么肯定。工具那一行写着 no_customer，什么都没写。看工具，不看回答。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我也差点信了，它说得那么肯定。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "工具那一行写着 no_customer，什么都没写。看工具，不看回答。",
+                "say": "工具那一行写着 no customer，什么都没写。看工具，不看回答。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:decision": {
+            "text": "decision 是练习模型看到它调了工具就给的，没有检查结果。去看工具返回了什么。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "decision 是练习模型看到它调了工具就给的，没有检查结果。去看工具返回了什么。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边亮起来那一行，工具到底返回了什么？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边亮起来那一行，工具到底返回了什么？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：看工具那一行和备注文件，不看回答。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：看工具那一行和备注文件，不看回答。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：说一次“叫我 Tom”，再开一次新运行",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "敲命令",
+          "text": "我来跑。第一条，带上 CUSTOMER=Tom，说“以后叫我 Tom 就好”。再用 cat 打开备注文件，最后开一次新运行，问 QY-1042。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我来跑。第一条，带上 CUSTOMER=Tom，说“以后叫我 Tom 就好”。",
+              "say": "我来跑。第一条，带上 CUSTOMER 等于 Tom，说“以后叫我 Tom 就好”。",
+              "tone": "边打字边说"
+            },
+            {
+              "who": "xiaofei",
+              "text": "再用 cat 打开备注文件，最后开一次新运行，问 QY-1042。",
+              "tone": "继续敲"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "看输出",
+          "text": "看右边。用了保存备注的工具，decision 是 noted。文件里是 Tom 名下的一条，称呼 Tom，只有称呼，没有别的。这才是真的记下了。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边。用了保存备注的工具，decision 是 noted。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaohua",
+              "text": "文件里是 Tom 名下的一条，称呼 Tom，只有称呼，没有别的。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "这才是真的记下了。",
+              "tone": "点点头"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "新运行",
+          "text": "下面那一行，新开的运行，回答以 Tom 开头。上一轮对话早就没了，这个称呼是从文件里读回来的。不带 CUSTOMER，或者换成 Priya 再问，回答里就没有 Tom。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "下面那一行，新开的运行，回答以 Tom 开头。",
+              "tone": "念出来"
+            },
+            {
+              "who": "xiaohua",
+              "text": "上一轮对话早就没了，这个称呼是从文件里读回来的。",
+              "tone": "解释"
+            },
+            {
+              "who": "xiaofei",
+              "text": "不带 CUSTOMER，或者换成 Priya 再问，回答里就没有 Tom。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "放工具",
+          "text": "轮到你了。把保存备注的工具放进 tools 文件夹，不用改 agent.js。看不懂这个工具，就复制右边第一段发给 AI，让它带你读。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。把保存备注的工具放进 tools 文件夹，不用改 agent.js。",
+              "say": "轮到你了。把保存备注的工具放进 tools 文件夹，不用改 agent 点 js。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看不懂这个工具，就复制右边第一段发给 AI，让它带你读。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "运行",
+          "text": "第二段是五条命令。先让 Tom 记住称呼，再新开运行核对。最后一条不带 CUSTOMER，我上次就是看回答以为记住了。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第二段是五条命令。先让 Tom 记住称呼，再新开运行核对。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "最后一条不带 CUSTOMER，我上次就是看回答以为记住了。",
+              "tone": "现身说法"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "加一道门",
+          "text": "第三段，是那一行不许存的门，和用来试它的 try-note.js。试一遍，再把作业单填完，对照左边四条打勾。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第三段，是那一行不许存的门，和用来试它的 try-note.js。",
+              "say": "第三段，是那一行不许存的门，和用来试它的 try note 点 js。",
+              "tone": "温和地"
+            },
+            {
+              "who": "xiaofei",
+              "text": "试一遍，再把作业单填完，对照左边四条打勾。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "notes-run",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "让它用 CUSTOMER=Tom 记住称呼，新开一次运行核对，再给工具加不许存的门，用 try-note.js 试一遍，填完作业单。",
+          "prompt": "下面是客服 Agent 的 save_customer_note.js，和 agent.js 里 runTurn 开头处理客户备注的几行。请用大白话回答，并指出代码行：\n1）备注存在哪个文件、什么结构？\n2）工具的参数里有“客户是谁”吗？这个信息从哪里来？\n3）下次这位客户来，备注是怎么回到模型眼前的？\n4）工具描述里写了哪些“不能存”的内容？这道限制是程序强制的，还是只是写给模型看的话？\n\n【save_customer_note.js 第 21–29 行】\nexport async function run({ note }, ctx = {}) {\n  if (!ctx.customer) return { error: \"no_customer\" };\n  const all = existsSync(FILE) ? JSON.parse(readFileSync(FILE, \"utf8\")) : {};\n  const notes = all[ctx.customer] ?? [];\n  if (!notes.includes(note)) notes.push(note);\n  all[ctx.customer] = notes.slice(-5);\n  writeFileSync(FILE, JSON.stringify(all, null, 2) + \"\\n\");\n  return { status: \"saved\", customer: ctx.customer, note };\n}",
+          "checks": [
+            {
+              "id": "saved",
+              "text": "备注文件里 Tom 名下只有一条：称呼：Tom",
+              "good": "data/customer-notes.json 里是 {\"Tom\": [\"称呼：Tom\"]}，那次运行用了 save_customer_note，decision 是 noted"
+            },
+            {
+              "id": "recalled",
+              "text": "只有 CUSTOMER=Tom 那次回答以 “Tom，” 开头，不带 CUSTOMER 和 Priya 都没有",
+              "good": "CUSTOMER=Tom 问 QY-1042 的回答以 Tom， 开头；不带 CUSTOMER、换成 Priya 的回答都没有称呼"
+            },
+            {
+              "id": "gate",
+              "text": "加了那道门：带订单号、长数字的被拒绝，称呼和联系时间照常存",
+              "good": "try-note.js 里带 QY-1042 和 0412345678 的两条返回 not_allowed，称呼和联系时间返回 saved"
+            },
+            {
+              "id": "doc",
+              "text": "作业单写清存什么、不存什么，以及备注记在谁名下是程序定的",
+              "good": "作业单写了：存偏好；不存订单号、地址、手机、邮箱、付款信息；记在谁名下由程序（CUSTOMER 到 ctx.customer）决定"
+            }
+          ],
+          "reference": "# Day 15 作业\n\n## 存什么、不存什么\n存：客户明确要求记住的偏好，比如称呼、最方便联系的时间、语言。\n不存：订单号、收货地址、手机、邮箱、付款信息，以及客户没有要求记住的任何事。\n最多存几条：5 条（代码里 slice(-5)，同样的话不重复存）。\n\n## 谁决定这条备注记在哪位客户名下\n程序。chat.js 从环境变量 CUSTOMER 读出客户，传给 runTurn，再传给工具的 ctx.customer；工具的参数里只有 note，模型没有办法选“记在谁名下”。\n\n## 运行记录\n1. 第一次运行（CUSTOMER=Tom，说“以后叫我 Tom 就好，记住哦”）：用了 save_customer_note，decision 是 noted。\n2. 备注文件里的内容：{\"Tom\": [\"称呼：Tom\"]}\n3. 新开一次运行（CUSTOMER=Tom，问 QY-1042 到哪了）的回答：Tom，订单 QY-1042（陶瓷餐盘 6 件套）现在是运输中。\n4. 不带 CUSTOMER 时的回答：订单 QY-1042（陶瓷餐盘 6 件套）现在是运输中。没有 “Tom，”。\n\n## 我加的那道门\n加在 save_customer_note.js 哪里：if (!ctx.customer) 那一行的后面，加一行 if (/QY-\\d{4}|\\d{6,}|@/.test(note)) return { error: \"not_allowed\" };\n挡住了：带订单号的备注、连续 6 位以上数字（手机、卡号）、带 @ 的邮箱。\n没挡住：没有数字的地址，比如“地址：乔治街”照样存进去了。所以这道门只是最后一层，前面还要有工具描述里那句“只保存客户明确要求记住的事，不保存订单号、地址、付款信息”，和人工抽查备注文件。\n\n## 一句话\n会读写文件的 Agent，先要有“不许存”的清单，再谈记住。记在谁名下，由程序定，不让模型定。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。它现在会记，也知道哪些不该记。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。它现在会记，也知道哪些不该记。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:saved": {
+            "text": "没有文件，先确认工具在 tools 里，命令前面带了 CUSTOMER=Tom。没带就不会写。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "没有文件，先确认工具在 tools 里，命令前面带了 CUSTOMER=Tom。没带就不会写。",
+                "say": "没有文件，先确认工具在 tools 里，命令前面带了 CUSTOMER 等于 Tom。没带就不会写。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:recalled": {
+            "text": "三次都没有称呼的话，先看备注文件里有没有 Tom。有，再看工具是不是在 tools 里。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "三次都没有称呼的话，先看备注文件里有没有 Tom。有，再看工具是不是在 tools 里。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:gate": {
+            "text": "全被拒绝，多半是正则里的 d 少了反斜杠。都没拒绝，就看那一行加在 customer 判断后面了吗。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "全被拒绝，多半是正则里的 d 少了反斜杠。都没拒绝，就看那一行加在 customer 判断后面了吗。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:doc": {
+            "text": "作业单要写三件事：存什么，不存什么，谁决定记在谁名下。答案是程序，不是模型。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "作业单要写三件事：存什么，不存什么，谁决定记在谁名下。答案是程序，不是模型。",
+                "tone": "温和地"
+              }
+            ]
+          },
+          "other": {
+            "text": "对照左边四条，一条一条过，哪条没做到，点“没做到”。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对照左边四条，一条一条过，哪条没做到，点“没做到”。",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案在右边，作业单就是这样，对照你自己的看差在哪。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "答案在右边，作业单就是这样，对照你自己的看差在哪。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "加了门之后：该存的存，不该存的挡",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "那道门",
+          "text": "左边是加了门的工具，看亮起来那一行。带订单号、六位以上数字、带 @ 的，直接拒绝。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是加了门的工具，看亮起来那一行。带订单号、六位以上数字、带 @ 的，直接拒绝。",
+              "tone": "带着核对"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "试一遍",
+          "text": "右边是 try note 的结果。带订单号的、手机号，都是 not_allowed。称呼和联系时间照常存。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "右边是 try note 的结果。带订单号的、手机号，都是 not_allowed。",
+              "say": "右边是 try note 的结果。带订单号的、手机号，都是 not allowed。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "称呼和联系时间照常存。",
+              "tone": "确认"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "挡不住的",
+          "text": "但看橙色那句，地址乔治街存进去了。地址没有数字，正则看不出来。所以工具描述和定期抽查，一个都不能省。这道门只是最后一层。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "但看橙色那句，地址乔治街存进去了。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "地址没有数字，正则看不出来。所以工具描述和定期抽查，一个都不能省。",
+              "tone": "强调"
+            },
+            {
+              "who": "xiaolin",
+              "text": "这道门只是最后一层。",
+              "tone": "恍然大悟"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "小结",
+          "text": "三句话：备注记在谁名下，程序定；判断记没记，看工具和文件；门只是最后一层。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "三句话：备注记在谁名下，程序定；判断记没记，看工具和文件；门只是最后一层。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "布置",
+          "text": "下面换一位客户，Priya，让她说叫我 Pri，再自己预测称呼出现在哪。明天我们给工具分权限：查询自动，退款要人批。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面换一位客户，Priya，让她说叫我 Pri，再自己预测称呼出现在哪。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天我们给工具分权限：查询自动，退款要人批。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

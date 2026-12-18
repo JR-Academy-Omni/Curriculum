@@ -1,0 +1,758 @@
+{
+ "schemaVersion": 1,
+ "deckId": "thirtydays-ai-engineer-agent-d06-classroom",
+ "course": "30 天入门 AI Engineer / Agent",
+ "lesson": "Day 6 · 发出第一次模型 API 调用",
+ "teacher": "xiaofei",
+ "cast": [
+  "xiaofei",
+  "xiaohua",
+  "xiaolin"
+ ],
+ "durationMin": 15,
+ "voiceStatus": "script-only",
+ "voice": {
+  "provider": "volcengine-doubao-tts-2",
+  "model": "jiangren-voice-doubao2",
+  "voice": "liufei-2",
+  "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+ },
+ "source": {
+  "repo": "jr-ai-learning",
+  "day": 6,
+  "lessonId": "aea-first-api-call",
+  "note": "讲课稿依据练习项目 qingyou-agent 的 first-call.js、model.js 和本地练习模型的真实运行输出。"
+ },
+ "summary": {
+  "takeaways": [
+   "一次调用发出去两样：system 和 messages；回来三样：content、stop_reason、usage",
+   "没有 key 就走练习模型：免费、不联网，它的 token 数是估算值",
+   "第一次调用 usage 是 28 / 18，换一句话变成 23 / 15，system 一字没变"
+  ],
+  "quiz": [
+   {
+    "id": "q1-request",
+    "slideId": "idea",
+    "question": "Which two parts does the request in first-call.js carry?",
+    "questionZh": "first-call.js 发出去的请求里有哪两样？",
+    "options": [
+     {
+      "id": "a",
+      "label": "system and messages",
+      "labelZh": "system 和 messages"
+     },
+     {
+      "id": "b",
+      "label": "content and usage",
+      "labelZh": "content 和 usage"
+     },
+     {
+      "id": "c",
+      "label": "stop_reason and text",
+      "labelZh": "stop_reason 和 text"
+     },
+     {
+      "id": "d",
+      "label": "model and price",
+      "labelZh": "模型和价格"
+     }
+    ],
+    "answer": "a",
+    "explanation": "发出去两样：system 是给模型的身份和规矩，messages 是对话记录。content、stop_reason、usage 是回来的。",
+    "explanationEn": "A request carries system (identity and rules) and messages (the conversation). content, stop_reason and usage come back."
+   },
+   {
+    "id": "q2-mode",
+    "slideId": "method",
+    "question": "With no ANTHROPIC_API_KEY set, what does callModel use?",
+    "questionZh": "没设 ANTHROPIC_API_KEY 时，callModel 用什么来答？",
+    "options": [
+     {
+      "id": "a",
+      "label": "A real model, billed to you",
+      "labelZh": "真模型，费用记在你账上"
+     },
+     {
+      "id": "b",
+      "label": "The built-in practice model, free and offline",
+      "labelZh": "内置的练习模型，免费、不联网"
+     },
+     {
+      "id": "c",
+      "label": "It stops with an error",
+      "labelZh": "直接报错停下"
+     },
+     {
+      "id": "d",
+      "label": "A saved replay file",
+      "labelZh": "录好的回放文件"
+     }
+    ],
+    "answer": "b",
+    "explanation": "没有 key，或设了 MODEL_MODE=mock，就用 mock-model.js 里的练习模型。",
+    "explanationEn": "Without a key, or with MODEL_MODE=mock, callModel hands the request to the practice model in mock-model.js."
+   },
+   {
+    "id": "q3-usage",
+    "slideId": "demo",
+    "question": "In the first run, what does usage show?",
+    "questionZh": "第一次运行里，usage 显示什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The price of the call",
+      "labelZh": "这次调用的价格"
+     },
+     {
+      "id": "b",
+      "label": "How many replies came back",
+      "labelZh": "回来了几条回复"
+     },
+     {
+      "id": "c",
+      "label": "28 input tokens and 18 output tokens",
+      "labelZh": "输入 28 个、输出 18 个 token"
+     },
+     {
+      "id": "d",
+      "label": "How long the call took",
+      "labelZh": "调用花了多久"
+     }
+    ],
+    "answer": "c",
+    "explanation": "usage 是 {\"input_tokens\":28,\"output_tokens\":18}：输入 28 个 token，输出 18 个。",
+    "explanationEn": "usage is {\"input_tokens\":28,\"output_tokens\":18}: 28 tokens in, 18 tokens out."
+   },
+   {
+    "id": "q4-estimate",
+    "slideId": "demo",
+    "question": "How does the practice model get its token numbers?",
+    "questionZh": "练习模型的 token 数是怎么来的？",
+    "options": [
+     {
+      "id": "a",
+      "label": "From the billing system",
+      "labelZh": "从账单系统读的"
+     },
+     {
+      "id": "b",
+      "label": "It counts characters and divides by 4, so it is an estimate",
+      "labelZh": "按字符数除以 4 估出来的，是估算值"
+     },
+     {
+      "id": "c",
+      "label": "The same fixed numbers every time",
+      "labelZh": "每次都是固定的数"
+     },
+     {
+      "id": "d",
+      "label": "It asks the real model",
+      "labelZh": "去问真模型"
+     }
+    ],
+    "answer": "b",
+    "explanation": "练习模型按字符数除以 4 估算，不是账单数字；真模型回复里自带的 usage 才是计费依据。",
+    "explanationEn": "The practice model divides the character count by 4, so the numbers are estimates. Only a real model's own usage is the billing number."
+   },
+   {
+    "id": "q5-fee",
+    "slideId": "practice",
+    "question": "What do you write in the fee cell when you use the practice model?",
+    "questionZh": "用练习模型时，作业单的费用一格写什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "A price copied from a website",
+      "labelZh": "从网上抄来的价格"
+     },
+     {
+      "id": "b",
+      "label": "The input tokens divided by 4",
+      "labelZh": "输入 token 除以 4"
+     },
+     {
+      "id": "c",
+      "label": "Leave it empty",
+      "labelZh": "留空"
+     },
+     {
+      "id": "d",
+      "label": "0, because the practice model is free",
+      "labelZh": "0，因为练习模型不收费"
+     }
+    ],
+    "answer": "d",
+    "explanation": "练习模型不收费，费用写 0；不要自己去找一个价格填进去。",
+    "explanationEn": "The practice model is free, so the fee is 0. Do not invent a price."
+   }
+  ],
+  "next": "Day 7 · 让真模型调用你的工具"
+ },
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "开场",
+   "phase": "开场",
+   "segments": [
+    {
+     "id": "welcome-01",
+     "title": "录音带和现场",
+     "text": "前五天，模型的回答都是录好的，我们一直在跟录音带打交道。那今天呢？总不会是真的去问吧，我还没准备好。放心，今天问的是练习模型，免费，也不联网。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "前五天，模型的回答都是录好的，我们一直在跟录音带打交道。",
+       "tone": "轻松地开场"
+      },
+      {
+       "who": "xiaolin",
+       "text": "那今天呢？总不会是真的去问吧，我还没准备好。",
+       "tone": "有点紧张"
+      },
+      {
+       "who": "xiaofei",
+       "text": "放心，今天问的是练习模型，免费，也不联网。",
+       "tone": "笑着安抚"
+      }
+     ],
+     "tone": "humor"
+    },
+    {
+     "id": "welcome-02",
+     "title": "你看右边",
+     "text": "你看右边，这是下课时屏幕上会出现的东西：发出去什么，回来什么，最后一行是用了多少 token。以后不管换哪家模型，请求里该放什么、回复里该看什么，你都认得出来。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "你看右边，这是下课时屏幕上会出现的东西：发出去什么，回来什么，最后一行是用了多少 token。",
+       "tone": "指着右边"
+      },
+      {
+       "who": "xiaofei",
+       "text": "以后不管换哪家模型，请求里该放什么、回复里该看什么，你都认得出来。",
+       "tone": "说清价值"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "title": "一次调用，发出去什么",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "idea-01",
+     "title": "发出去两样",
+     "text": "先看左边发出去的请求。一次调用，只发两样东西。一样是 system，是给模型的身份和规矩。一样是 messages，是对话记录。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "先看左边发出去的请求。一次调用，只发两样东西。",
+       "tone": "带着看"
+      },
+      {
+       "who": "xiaohua",
+       "text": "一样是 system，是给模型的身份和规矩。一样是 messages，是对话记录。",
+       "tone": "指着屏幕"
+      }
+     ]
+    },
+    {
+     "id": "idea-02",
+     "title": "回来三样",
+     "text": "回来的也是三样。content 是模型说的话，stop_reason 是它为什么停，usage 是用了多少 token。token 数我先记下来，以后算账用得上。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "回来的也是三样。content 是模型说的话，stop_reason 是它为什么停，usage 是用了多少 token。",
+       "say": "回来的也是三样。content 是模型说的话，stop reason 是它为什么停，usage 是用了多少 token。",
+       "tone": "一样一样数"
+      },
+      {
+       "who": "xiaolin",
+       "text": "token 数我先记下来，以后算账用得上。",
+       "tone": "认真记笔记"
+      }
+     ]
+    },
+    {
+     "id": "idea-03",
+     "title": "为什么是数组",
+     "text": "messages 为什么是个数组？一句话不行吗？对话是一条一条记的，后面工具的结果也要接在后面，所以是数组。",
+     "lines": [
+      {
+       "who": "xiaolin",
+       "text": "messages 为什么是个数组？一句话不行吗？",
+       "tone": "举手提问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "对话是一条一条记的，后面工具的结果也要接在后面，所以是数组。",
+       "tone": "耐心解释"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "没有 key 怎么办",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "method-01",
+     "title": "同一个函数",
+     "text": "每次调用都经过同一个函数，叫 callModel。看左边，它先问一句：现在用练习模型，还是真模型？",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "每次调用都经过同一个函数，叫 callModel。看左边，它先问一句：现在用练习模型，还是真模型？",
+       "tone": "指着代码"
+      }
+     ]
+    },
+    {
+     "id": "method-02",
+     "title": "两条规矩",
+     "text": "规矩很简单。没设 ANTHROPIC_API_KEY，就用练习模型。设了 MODEL_MODE=mock，哪怕终端里有 key，也走练习模型。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "规矩很简单。没设 ANTHROPIC_API_KEY，就用练习模型。",
+       "say": "规矩很简单。没设 ANTHROPIC API KEY，就用练习模型。",
+       "tone": "平和地讲"
+      },
+      {
+       "who": "xiaohua",
+       "text": "设了 MODEL_MODE=mock，哪怕终端里有 key，也走练习模型。",
+       "say": "设了 MODEL MODE 等于 mock，哪怕终端里有 key，也走练习模型。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "method-03",
+     "title": "有 key 的话",
+     "text": "你自己有 key 的话，同一条命令会去问真模型，费用记在你自己的 Anthropic 账户上。没有 key 呢？照样学完这三十天，key 只是让你多一次对比。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "你自己有 key 的话，同一条命令会去问真模型，费用记在你自己的 Anthropic 账户上。",
+       "tone": "交代清楚"
+      },
+      {
+       "who": "xiaolin",
+       "text": "没有 key 呢？",
+       "tone": "小声问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "照样学完这三十天，key 只是让你多一次对比。",
+       "tone": "放心地说"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "课堂提问",
+   "phase": "提问",
+   "segments": [
+    {
+     "id": "check-01",
+     "title": "考考你",
+     "text": "考考你。换一句“你们周末发货吗？”再调一次，右边是两次的回答，哪一样一个字都不会变？",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "考考你。换一句“你们周末发货吗？”再调一次，右边是两次的回答，哪一样一个字都不会变？",
+       "tone": "抛出问题"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "check-same",
+    "kind": "choice",
+    "feedback": {
+     "correct": {
+      "text": "对，system 一字没变。变的是 messages，所以 text 和 usage 跟着变。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "对，system 一字没变。变的是 messages，所以 text 和 usage 跟着变。",
+        "tone": "肯定地"
+       }
+      ]
+     },
+     "wrong:text": {
+      "text": "我以为回答会一样。问题换了，练习模型走了另一条规则，回答就不一样了。",
+      "lines": [
+       {
+        "who": "xiaolin",
+        "text": "我以为回答会一样。",
+        "tone": "不好意思"
+       },
+       {
+        "who": "xiaofei",
+        "text": "问题换了，练习模型走了另一条规则，回答就不一样了。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "wrong:usage": {
+      "text": "usage 跟着请求和回复的长短走，两次问题不同，数字也不同。再看右边两次的 usage。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "usage 跟着请求和回复的长短走，两次问题不同，数字也不同。再看右边两次的 usage。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "other": {
+      "text": "再看右边两次运行，对比一下，哪一样没变？",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "再看右边两次运行，对比一下，哪一样没变？",
+        "tone": "轻声引导"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "答案是 system。每次调用都一样，变的只有 messages。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "答案是 system。每次调用都一样，变的只有 messages。",
+        "tone": "平稳地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo",
+   "title": "老师来调一次",
+   "phase": "演示",
+   "segments": [
+    {
+     "id": "demo-01",
+     "title": "一条命令",
+     "text": "我来调一次。左边终端里就一条命令，什么参数都不带。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "我来调一次。左边终端里就一条命令，什么参数都不带。",
+       "tone": "边打字边说"
+      }
+     ]
+    },
+    {
+     "id": "demo-02",
+     "title": "发出去和回来",
+     "text": "看右边。第一行 mode 是 mock，用的是练习模型。下面是发出去的请求，system 和 messages 都在。最后三行就是回来的？对，stop_reason 是 end_turn，它说完了。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边。第一行 mode 是 mock，用的是练习模型。下面是发出去的请求，system 和 messages 都在。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaolin",
+       "text": "最后三行就是回来的？",
+       "tone": "确认一下"
+      },
+      {
+       "who": "xiaofei",
+       "text": "对，stop_reason 是 end_turn，它说完了。",
+       "say": "对，stop reason 是 end turn，它说完了。",
+       "tone": "点头"
+      }
+     ]
+    },
+    {
+     "id": "demo-03",
+     "title": "usage",
+     "text": "usage 是 28 和 18：输入 28 个 token，输出 18 个。注意，练习模型的 token 是按字符数除以 4 估的，只是估算。真模型给的数才是账单依据。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "usage 是 28 和 18：输入 28 个 token，输出 18 个。",
+       "tone": "念出来"
+      },
+      {
+       "who": "xiaohua",
+       "text": "注意，练习模型的 token 是按字符数除以 4 估的，只是估算。真模型给的数才是账单依据。",
+       "tone": "提醒一句"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "你来做",
+   "phase": "你来做",
+   "segments": [
+    {
+     "id": "practice-01",
+     "title": "轮到你了",
+     "text": "轮到你了。到 qingyou-agent 文件夹里运行 first-call.js，再换一句话调一次。看不懂的地方，复制右边第一段发给 AI，让它拆开讲。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "轮到你了。到 qingyou-agent 文件夹里运行 first-call.js，再换一句话调一次。",
+       "say": "轮到你了。到 qingyou-agent 文件夹里运行 first-call 点 js，再换一句话调一次。",
+       "tone": "把机会交给听课的人"
+      },
+      {
+       "who": "xiaohua",
+       "text": "看不懂的地方，复制右边第一段发给 AI，让它拆开讲。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "practice-02",
+     "title": "两条命令",
+     "text": "第二段是两条命令，第二条换了一句话。你自己看 text 和 usage 怎么变。我上次想换成别的话，它回的还是一句问候。练习模型只认订单、退货、取消这类话，别的话它回问候。这是它的规则，不是你的程序坏了。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "第二段是两条命令，第二条换了一句话。你自己看 text 和 usage 怎么变。",
+       "tone": "交代清楚"
+      },
+      {
+       "who": "xiaolin",
+       "text": "我上次想换成别的话，它回的还是一句问候。",
+       "tone": "现身说法"
+      },
+      {
+       "who": "xiaohua",
+       "text": "练习模型只认订单、退货、取消这类话，别的话它回问候。这是它的规则，不是你的程序坏了。",
+       "tone": "安慰地"
+      }
+     ]
+    },
+    {
+     "id": "practice-03",
+     "title": "对照左边打勾",
+     "text": "作业单里费用那一格写 0。最后对照左边四条打勾，没做到的点“没做到”。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "作业单里费用那一格写 0。最后对照左边四条打勾，没做到的点“没做到”。",
+       "tone": "温和地"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "first-call-run",
+    "kind": "task",
+    "spec": {
+     "version": 1,
+     "task": "在 qingyou-agent 文件夹里运行 first-call.js，再换一句话调一次，把作业单填完。",
+     "prompt": "我在学 AI Agent。下面是一个 Node.js 文件 first-call.js 和它的运行输出。请用大白话回答：1）发给模型的请求里有哪几个部分，各是干什么的？2）回来的内容里 stop_reason 和 usage 分别说明什么？3）为什么 messages 是一个数组而不是一句话？先别改代码，只讲解。\n\n【first-call.js】\n// Day 6: one request to a model, nothing else. Prints what was sent, what came back and the tokens used.\nimport { callModel, MODEL, modelMode } from \"./model.js\";\n\nconst question = process.argv.slice(2).join(\" \") || \"青柚家居的客户问：我买的落地灯能退吗？请用一句话回答。\";\nconst request = { system: \"你是青柚家居的客服助手，回答要简短。\", messages: [{ role: \"user\", content: question }] };\nconsole.log(`mode: ${modelMode()}${modelMode() === \"real\" ? ` · model: ${MODEL}` : \"\"}`);\nconsole.log(\"sent:\", JSON.stringify(request, null, 2));\nconst reply = await callModel(request);\nconsole.log(\"stop_reason:\", reply.stop_reason);\nconsole.log(\"text:\", reply.content.filter((b) => b.type === \"text\").map((b) => b.text).join(\"\\n\"));\nconsole.log(\"usage:\", JSON.stringify(reply.usage));\n\n【运行输出】\nmode: mock\nsent: {\n  \"system\": \"你是青柚家居的客服助手，回答要简短。\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"青柚家居的客户问：我买的落地灯能退吗？请用一句话回答。\"\n    }\n  ]\n}\nstop_reason: end_turn\ntext: 麻烦把订单号发给我（格式是 QY- 加 4 位数字，比如 QY-1043），我帮你查。\nusage: {\"input_tokens\":28,\"output_tokens\":18}",
+     "checks": [
+      {
+       "id": "mock-mode",
+       "text": "第一次运行第一行是 mode: mock，stop_reason 是 end_turn",
+       "good": "终端第一行是 mode: mock，stop_reason 那行是 end_turn"
+      },
+      {
+       "id": "usage-first",
+       "text": "usage 写成 28 / 18，并写明这是估算值",
+       "good": "作业单里 usage 写 28 / 18，旁边写了“练习模型按字符数除以 4 估出来的，是估算值”"
+      },
+      {
+       "id": "second-call",
+       "text": "换一句话后 text 和 usage 都变了（23 / 15），system 一字没变",
+       "good": "第二次 usage 是 23 / 15，text 是问候语，system 和第一次一样"
+      },
+      {
+       "id": "fee-zero",
+       "text": "费用一格写 0，因为练习模型不收费，没有自己写价格",
+       "good": "费用一格写的是 0（练习模型不收费）"
+      }
+     ],
+     "reference": "# Day 6 作业\n\n## 第一次调用\n命令：node first-call.js\n模式（mode 那一行）：mock（练习模型）\n发出去的 system：你是青柚家居的客服助手，回答要简短。\n发出去的 messages：一条 user，内容是“青柚家居的客户问：我买的落地灯能退吗？请用一句话回答。”\n回来的 stop_reason：end_turn\n回来的文字：麻烦把订单号发给我（格式是 QY- 加 4 位数字，比如 QY-1043），我帮你查。\nusage（输入 / 输出）：28 / 18（练习模型按字符数除以 4 估出来的，是估算值）\n费用：0（练习模型不收费）\n\n## 换一句话再调\n命令：node first-call.js \"你们周末发货吗？\"\n文字：你好，我是青柚家居的客服助手。问订单、退货、取消都可以找我。\nusage：23 / 15\n和第一次比，哪个数变了：输入和输出都变了。问题不同，练习模型走了另一条规则，回答的长短也不同。\n\n## model.js 的两种模式\n没有 key 时：没设置 ANTHROPIC_API_KEY，callModel 直接交给 mock-model.js，免费、不联网。\n有 key 时：同一条命令会通过 Messages API 去问真模型（默认 claude-opus-5-5，可以用 MODEL=... 换），费用记在你自己的 Anthropic 账户上。\n想强制用练习模型：MODEL_MODE=mock node first-call.js，哪怕终端里已经有 key，也走练习模型。\n\n## 一句话\n发出去两样：system（给模型的身份和规矩）和 messages（对话）；回来三样：content（内容块）、stop_reason（为什么停）、usage（用了多少 token）。\n"
+    },
+    "feedback": {
+     "correct": {
+      "text": "四条都过了。你已经能说出一次调用发什么、回什么、用了多少。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "四条都过了。你已经能说出一次调用发什么、回什么、用了多少。",
+        "tone": "高兴地"
+       }
+      ]
+     },
+     "wrong:mock-mode": {
+      "text": "第一行没有 mode: mock 的话，先确认在 qingyou-agent 里运行，四个文件都在同一层。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "第一行没有 mode: mock 的话，先确认在 qingyou-agent 里运行，四个文件都在同一层。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:usage-first": {
+      "text": "usage 要抄你屏幕上的 28 和 18，再补一句：这是练习模型估的。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "usage 要抄你屏幕上的 28 和 18，再补一句：这是练习模型估的。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "wrong:second-call": {
+      "text": "换了话之后，system 一字没变，text 和 usage 都变了，数字是 23 和 15。我第一次忘了加引号，话被拆开了。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "换了话之后，system 一字没变，text 和 usage 都变了，数字是 23 和 15。",
+        "tone": "清楚地"
+       },
+       {
+        "who": "xiaolin",
+        "text": "我第一次忘了加引号，话被拆开了。",
+        "tone": "不好意思地"
+       }
+      ]
+     },
+     "wrong:fee-zero": {
+      "text": "练习模型不收费，这一格写 0，别自己去网上找个价格填进去。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "练习模型不收费，这一格写 0，别自己去网上找个价格填进去。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "other": {
+      "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+        "tone": "宽慰地"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+        "tone": "宽慰地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "verify",
+   "title": "对着代码核对",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "verify-01",
+     "title": "十一行",
+     "text": "回到代码。左边的 first-call.js 一共十一行，发出去的请求在第五行。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "回到代码。左边的 first-call.js 一共十一行，发出去的请求在第五行。",
+       "say": "回到代码。左边的 first-call 点 js 一共十一行，发出去的请求在第五行。",
+       "tone": "带着核对"
+      }
+     ]
+    },
+    {
+     "id": "verify-02",
+     "title": "回来三行",
+     "text": "第八行调用 callModel，等回复。第九、十、十一行，把 stop_reason、text、usage 打印出来。三样回来，三行打印，对得上。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "第八行调用 callModel，等回复。第九、十、十一行，把 stop_reason、text、usage 打印出来。",
+       "say": "第八行调用 callModel，等回复。第九、十、十一行，把 stop reason、text、usage 打印出来。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaolin",
+       "text": "三样回来，三行打印，对得上。",
+       "tone": "恍然大悟"
+      }
+     ]
+    },
+    {
+     "id": "verify-03",
+     "title": "换一句话",
+     "text": "看右下角，换一句话之后，system 一字没变，text 变了，usage 变成 23 和 15。这就是你作业单里要比的那一格。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "看右下角，换一句话之后，system 一字没变，text 变了，usage 变成 23 和 15。",
+       "tone": "核对数字"
+      },
+      {
+       "who": "xiaohua",
+       "text": "这就是你作业单里要比的那一格。",
+       "tone": "点一下"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "title": "小结",
+   "phase": "小结",
+   "segments": [
+    {
+     "id": "wrap-01",
+     "title": "三句话",
+     "text": "今天三句话：发出去两样，回来三样；没有 key 就走练习模型；练习模型不收费，费用写 0。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "今天三句话：发出去两样，回来三样；没有 key 就走练习模型；练习模型不收费，费用写 0。",
+       "tone": "总结"
+      }
+     ]
+    },
+    {
+     "id": "wrap-02",
+     "title": "再练一次",
+     "text": "下面是迁移题。换一封更长的客户来信再调一次，看 input_tokens 和 output_tokens 哪个变了。明天让模型自己决定要不要查订单，没有 key 也能跑。先做完五道小测。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "下面是迁移题。换一封更长的客户来信再调一次，看 input_tokens 和 output_tokens 哪个变了。",
+       "say": "下面是迁移题。换一封更长的客户来信再调一次，看 input tokens 和 output tokens 哪个变了。",
+       "tone": "布置"
+      },
+      {
+       "who": "xiaofei",
+       "text": "明天让模型自己决定要不要查订单，没有 key 也能跑。先做完五道小测。",
+       "tone": "预告"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

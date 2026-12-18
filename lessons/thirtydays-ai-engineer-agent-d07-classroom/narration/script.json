@@ -1,0 +1,748 @@
+{
+ "schemaVersion": 1,
+ "deckId": "thirtydays-ai-engineer-agent-d07-classroom",
+ "course": "30 天入门 AI Engineer / Agent",
+ "lesson": "Day 7 · 让真模型调用你的工具",
+ "teacher": "xiaofei",
+ "cast": [
+  "xiaofei",
+  "xiaohua",
+  "xiaolin"
+ ],
+ "durationMin": 15,
+ "voiceStatus": "script-only",
+ "voice": {
+  "provider": "volcengine-doubao-tts-2",
+  "model": "jiangren-voice-doubao2",
+  "voice": "liufei-2",
+  "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+ },
+ "source": {
+  "repo": "jr-ai-learning",
+  "day": 7,
+  "lessonId": "aea-real-tool-call",
+  "note": "讲课稿依据练习项目 qingyou-agent 的 agent.js、run.js、system-prompt.md、tools/lookup_order.js 和本地练习模型的真实运行输出。"
+ },
+ "summary": {
+  "takeaways": [
+   "模型只看工具名、说明、参数说明和 system-prompt.md，不看你的代码",
+   "运行记录里 [1] model asks 是 tool_use，tool returns 作为 tool_result 交回去，[2] 才是回答",
+   "没调对就改工具说明或 system-prompt.md：QY-1043 是 2 步、414/39 个 token，说明缩短后降到 350/39"
+  ],
+  "quiz": [
+   {
+    "id": "q1-reads",
+    "slideId": "idea",
+    "question": "What does the model read to decide whether to call lookup_order?",
+    "questionZh": "模型靠什么决定要不要调 lookup_order？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Your JavaScript code in lookup_order.js",
+      "labelZh": "lookup_order.js 里的代码"
+     },
+     {
+      "id": "b",
+      "label": "The data in orders.json",
+      "labelZh": "orders.json 里的数据"
+     },
+     {
+      "id": "c",
+      "label": "The tool name, description and parameter notes, plus system-prompt.md",
+      "labelZh": "工具名、说明、参数说明，再加 system-prompt.md"
+     },
+     {
+      "id": "d",
+      "label": "Only the customer's last word",
+      "labelZh": "只看客户的最后一个词"
+     }
+    ],
+    "answer": "c",
+    "explanation": "模型看不到你的代码，只看工具的名字、说明、参数说明和 system-prompt.md 这些文字。",
+    "explanationEn": "The model never sees your code. It reads the tool name, description, parameter notes and system-prompt.md."
+   },
+   {
+    "id": "q2-log",
+    "slideId": "method",
+    "question": "In the run log, what does the line [1] tool returns show?",
+    "questionZh": "运行记录里 [1] tool returns 这一行是什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "What the program got from running the tool, which it hands back as a tool_result",
+      "labelZh": "程序跑完工具得到的结果，作为 tool_result 交回去"
+     },
+     {
+      "id": "b",
+      "label": "The model's final answer",
+      "labelZh": "模型的最终回答"
+     },
+     {
+      "id": "c",
+      "label": "The customer's question",
+      "labelZh": "客户的问题"
+     },
+     {
+      "id": "d",
+      "label": "The price of the call",
+      "labelZh": "这次调用的价格"
+     }
+    ],
+    "answer": "a",
+    "explanation": "tool returns 是程序跑完工具拿到的结果，随后作为 tool_result 交给模型。",
+    "explanationEn": "tool returns is what the program got by running the tool; it is handed to the model as a tool_result."
+   },
+   {
+    "id": "q3-carpet",
+    "slideId": "demo",
+    "question": "The customer says the carpet has not arrived and gives no order number. How many tool calls does the practice model make?",
+    "questionZh": "对“我上周买的地毯还没到”，练习模型调了几次工具？",
+    "options": [
+     {
+      "id": "a",
+      "label": "1, with a guessed order number",
+      "labelZh": "1 次，猜了一个订单号"
+     },
+     {
+      "id": "b",
+      "label": "2, one per carpet",
+      "labelZh": "2 次，每块地毯一次"
+     },
+     {
+      "id": "c",
+      "label": "3, one per step",
+      "labelZh": "3 次，每步一次"
+     },
+     {
+      "id": "d",
+      "label": "0, it asks for the order number",
+      "labelZh": "0 次，先问订单号"
+     }
+    ],
+    "answer": "d",
+    "explanation": "没有订单号就先问，所以一次工具都没调，steps 是 1。",
+    "explanationEn": "With no order number it asks for one first, so there are no tool calls and steps is 1."
+   },
+   {
+    "id": "q4-short",
+    "slideId": "verify",
+    "question": "You shorten the tool description to just a few characters and rerun QY-1043 with the practice model. What changes?",
+    "questionZh": "把工具说明缩成“查订单”后再问 QY-1043，练习模型的运行有什么变化？",
+    "options": [
+     {
+      "id": "a",
+      "label": "It stops calling the tool",
+      "labelZh": "不再调工具"
+     },
+     {
+      "id": "b",
+      "label": "The input tokens drop from 414 to 350; calls and answer stay the same",
+      "labelZh": "输入 token 从 414 降到 350，调用和回答不变"
+     },
+     {
+      "id": "c",
+      "label": "The answer becomes longer",
+      "labelZh": "回答变长"
+     },
+     {
+      "id": "d",
+      "label": "It fails with an error",
+      "labelZh": "报错"
+     }
+    ],
+    "answer": "b",
+    "explanation": "说明随每次请求发出去，所以变短 token 变少。练习模型按固定规则选工具，不读说明，所以调用不变。",
+    "explanationEn": "The description is sent with every request, so fewer tokens. The practice model picks tools by fixed rules and does not read it, so the calls stay the same."
+   },
+   {
+    "id": "q5-fix",
+    "slideId": "practice",
+    "question": "A real model does not call the tool when it should. Where do you fix it?",
+    "questionZh": "真模型该调工具却没调，改哪里？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The tool description or system-prompt.md",
+      "labelZh": "工具说明或 system-prompt.md"
+     },
+     {
+      "id": "b",
+      "label": "The text of its answer",
+      "labelZh": "它回答的文字"
+     },
+     {
+      "id": "c",
+      "label": "The orders.json data",
+      "labelZh": "orders.json 的数据"
+     },
+     {
+      "id": "d",
+      "label": "The tool_result id",
+      "labelZh": "tool_result 的 id"
+     }
+    ],
+    "answer": "a",
+    "explanation": "没调工具，是模型没看到理由：改工具说明或 system-prompt.md，改完重跑同一句。",
+    "explanationEn": "If it did not call the tool, it had no reason to: change the tool description or system-prompt.md and rerun the same sentence."
+   }
+  ],
+  "next": "Day 8 · 让回答按固定格式出来"
+ },
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "开场",
+   "phase": "开场",
+   "segments": [
+    {
+     "id": "welcome-01",
+     "title": "看说明书的模型",
+     "text": "Day 4 的循环是你写的，模型的回答是录好的。今天换一个会自己做决定的模型。它自己做决定？那它得先看得懂说明书，我买家具都看不懂。它看的是工具说明，比家具的说明书短多了。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "Day 4 的循环是你写的，模型的回答是录好的。今天换一个会自己做决定的模型。",
+       "tone": "轻松地开场"
+      },
+      {
+       "who": "xiaolin",
+       "text": "它自己做决定？那它得先看得懂说明书，我买家具都看不懂。",
+       "tone": "半开玩笑"
+      },
+      {
+       "who": "xiaofei",
+       "text": "它看的是工具说明，比家具的说明书短多了。",
+       "tone": "笑着"
+      }
+     ],
+     "tone": "humor"
+    },
+    {
+     "id": "welcome-02",
+     "title": "你看右边",
+     "text": "你看右边，这是一份运行记录。模型自己要了 lookup_order，订单号填的 QY-1043。程序查完把结果交回去，它才回答。今天要学的，就是读这样一份记录。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "你看右边，这是一份运行记录。模型自己要了 lookup_order，订单号填的 QY-1043。",
+       "say": "你看右边，这是一份运行记录。模型自己要了 lookup order，订单号填的 QY-1043。",
+       "tone": "指着右边"
+      },
+      {
+       "who": "xiaofei",
+       "text": "程序查完把结果交回去，它才回答。今天要学的，就是读这样一份记录。",
+       "tone": "说清目标"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "title": "模型看什么",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "idea-01",
+     "title": "左边的定义",
+     "text": "先看左边，这是 lookup_order 的定义。模型怎么知道有这个工具、什么时候用？就靠这几行字。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "先看左边，这是 lookup_order 的定义。模型怎么知道有这个工具、什么时候用？就靠这几行字。",
+       "say": "先看左边，这是 lookup order 的定义。模型怎么知道有这个工具、什么时候用？就靠这几行字。",
+       "tone": "指着代码"
+      }
+     ]
+    },
+    {
+     "id": "idea-02",
+     "title": "只看三样",
+     "text": "模型看三样：工具名，说明，参数说明。名字让它能喊出这个工具。说明告诉它什么时候用，参数说明告诉它订单号怎么写。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "模型看三样：工具名，说明，参数说明。名字让它能喊出这个工具。",
+       "tone": "一样一样讲"
+      },
+      {
+       "who": "xiaohua",
+       "text": "说明告诉它什么时候用，参数说明告诉它订单号怎么写。",
+       "tone": "接着讲"
+      }
+     ]
+    },
+    {
+     "id": "idea-03",
+     "title": "还有 system 提示",
+     "text": "再加上 system-prompt.md 里的第一条：客户提到订单，先查再答。那我的代码呢？它看不看？不看。它看不到你的代码，只看这些文字。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "再加上 system-prompt.md 里的第一条：客户提到订单，先查再答。",
+       "say": "再加上 system-prompt 点 md 里的第一条：客户提到订单，先查再答。",
+       "tone": "补充"
+      },
+      {
+       "who": "xiaolin",
+       "text": "那我的代码呢？它看不看？",
+       "tone": "好奇地问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "不看。它看不到你的代码，只看这些文字。",
+       "tone": "肯定地说"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "怎么读运行记录",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "method-01",
+     "title": "一份记录",
+     "text": "左边是 run.js 打印的记录。一行一行读，每行前面的方括号数字，是第几次问模型。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "左边是 run.js 打印的记录。一行一行读，每行前面的方括号数字，是第几次问模型。",
+       "say": "左边是 run 点 js 打印的记录。一行一行读，每行前面的方括号数字，是第几次问模型。",
+       "tone": "带着读"
+      }
+     ]
+    },
+    {
+     "id": "method-02",
+     "title": "要工具，交回去",
+     "text": "看亮起来的两行。第一次，model asks，模型要工具，名字和订单号都在这一行。下一行 tool returns，是程序查完交回去的结果，就是昨天你手动贴的那一步。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看亮起来的两行。第一次，model asks，模型要工具，名字和订单号都在这一行。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaohua",
+       "text": "下一行 tool returns，是程序查完交回去的结果，就是昨天你手动贴的那一步。",
+       "tone": "接着指"
+      }
+     ]
+    },
+    {
+     "id": "method-03",
+     "title": "回答",
+     "text": "第二次，模型看到结果，才回答。最后一行 steps 是 2，就是问了两次。所以回答里的订单信息，是从上一行来的，不是它编的。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "第二次，模型看到结果，才回答。最后一行 steps 是 2，就是问了两次。",
+       "tone": "收一下"
+      },
+      {
+       "who": "xiaolin",
+       "text": "所以回答里的订单信息，是从上一行来的，不是它编的。",
+       "tone": "想明白了"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "课堂提问",
+   "phase": "提问",
+   "segments": [
+    {
+     "id": "check-01",
+     "title": "考考你",
+     "text": "考考你。客户说，我上周买的地毯还没到，没给订单号。右边是 system 提示的第一条，模型这一步该调工具吗？",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "考考你。客户说，我上周买的地毯还没到，没给订单号。右边是 system 提示的第一条，模型这一步该调工具吗？",
+       "tone": "抛出问题"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "check-no-tool",
+    "kind": "choice",
+    "feedback": {
+     "correct": {
+      "text": "对。没有订单号，先问客户要，不去猜，也不凭记忆答。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "对。没有订单号，先问客户要，不去猜，也不凭记忆答。",
+        "tone": "肯定地"
+       }
+      ]
+     },
+     "wrong:guess": {
+      "text": "我也想过先随便填一个试试。随便填的订单号查出来的是别人的单子，客户看到就麻烦了。先问。",
+      "lines": [
+       {
+        "who": "xiaolin",
+        "text": "我也想过先随便填一个试试。",
+        "tone": "同病相怜"
+       },
+       {
+        "who": "xiaofei",
+        "text": "随便填的订单号查出来的是别人的单子，客户看到就麻烦了。先问。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "wrong:invent": {
+      "text": "没查过就说已送达，那是编的。系统提示里写了，订单状态先查再答。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "没查过就说已送达，那是编的。系统提示里写了，订单状态先查再答。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "other": {
+      "text": "再看右边那一条：查订单要订单号，客户这句话里有吗？",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "再看右边那一条：查订单要订单号，客户这句话里有吗？",
+        "tone": "轻声引导"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "答案是不调，先问客户要订单号。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "答案是不调，先问客户要订单号。",
+        "tone": "平稳地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo",
+   "title": "老师来问一句",
+   "phase": "演示",
+   "segments": [
+    {
+     "id": "demo-01",
+     "title": "一条命令",
+     "text": "我来问一句，里面有两个订单号。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "我来问一句，里面有两个订单号。",
+       "tone": "边打字边说"
+      }
+     ]
+    },
+    {
+     "id": "demo-02",
+     "title": "看输出",
+     "text": "看右边。model asks 出现了两次，QY-1042 和 QY-1046，各查一张。每次查完，tool returns 都把订单交回去。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边。model asks 出现了两次，QY-1042 和 QY-1046，各查一张。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaohua",
+       "text": "每次查完，tool returns 都把订单交回去。",
+       "tone": "接着指"
+      }
+     ]
+    },
+    {
+     "id": "demo-03",
+     "title": "几步",
+     "text": "两次工具，一共三步。为什么是三步？不是两步吗？每要一次工具，就多问一次模型，最后一次才是回答。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "两次工具，一共三步。",
+       "tone": "念出来"
+      },
+      {
+       "who": "xiaolin",
+       "text": "为什么是三步？不是两步吗？",
+       "tone": "举手"
+      },
+      {
+       "who": "xiaofei",
+       "text": "每要一次工具，就多问一次模型，最后一次才是回答。",
+       "tone": "解释"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "你来做",
+   "phase": "你来做",
+   "segments": [
+    {
+     "id": "practice-01",
+     "title": "放文件，问四句",
+     "text": "轮到你了。三个文件放进 qingyou-agent，然后把四句话都问一遍，填进作业单的表里。命令在右边第二段。看不懂记录，就复制第一段，连同代码一起发给 AI。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "轮到你了。三个文件放进 qingyou-agent，然后把四句话都问一遍，填进作业单的表里。",
+       "tone": "把机会交给听课的人"
+      },
+      {
+       "who": "xiaohua",
+       "text": "命令在右边第二段。看不懂记录，就复制第一段，连同代码一起发给 AI。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "practice-02",
+     "title": "改说明，拿掉工具",
+     "text": "然后做两个小实验。把工具说明缩成“查订单”再问一次，再把工具文件改个名，问同一句。改完要记得恢复，不然后面全乱。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "然后做两个小实验。把工具说明缩成“查订单”再问一次，再把工具文件改个名，问同一句。",
+       "tone": "交代清楚"
+      },
+      {
+       "who": "xiaolin",
+       "text": "改完要记得恢复，不然后面全乱。",
+       "tone": "提醒自己"
+      }
+     ]
+    },
+    {
+     "id": "practice-03",
+     "title": "对照左边打勾",
+     "text": "最后写没调对时怎么改。落在说明或 system 提示里，别去改回答。对照左边四条打勾。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "最后写没调对时怎么改。落在说明或 system 提示里，别去改回答。对照左边四条打勾。",
+       "tone": "温和地"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "real-call-run",
+    "kind": "task",
+    "spec": {
+     "version": 1,
+     "task": "把 agent.js、run.js、system-prompt.md 放进 qingyou-agent，问四句话，再改一次工具说明、拿掉一次工具，把作业单填完。",
+     "prompt": "我在学 AI Agent。下面是 agent.js 里的循环（第 61–116 行）和一次运行输出。请回答：1）agent.js 里哪一段是“问模型—跑工具—把结果交回去”的循环？2）这次运行里的 [1] 和 [2] 分别对应循环的哪一圈？3）它和我 Day 4 写的 agent-loop.js 最大的不同是什么？不要改代码，只讲解。\n\n【agent.js 第 61–116 行】\n  let steps = 0;\n\n  while (!stopReason) {\n    steps += 1;\n    const messages = parts.trim ? parts.trim.trimMessages(conversation) : conversation;\n    const reply = await callModel({ system, tools: definitions, messages });\n    usage.input_tokens += reply.usage?.input_tokens ?? 0;\n    usage.output_tokens += reply.usage?.output_tokens ?? 0;\n    conversation.push({ role: \"assistant\", content: reply.content });\n\n    const calls = reply.content.filter((b) => b.type === \"tool_use\");\n    if (!calls.length) {\n      answer = reply.content.filter((b) => b.type === \"text\").map((b) => b.text).join(\"\\n\");\n      trace.push({ step: steps, who: \"model\", answer });\n      stopReason = \"end_turn\";\n      break;\n    }\n\n    const results = [];\n    for (const call of calls) {\n      trace.push({ step: steps, who: \"model\", tool: call.name, input: call.input });\n      const key = `${call.name} ${JSON.stringify(call.input)}`;\n      let result;\n      let isError = false;\n      if (seen.has(key)) {\n        stopReason = \"repeat_call\";\n        result = { error: \"stopped: the same call was already made\" };\n        isError = true;\n      } else if (!tools[call.name]) {\n        result = { error: `unknown tool ${call.name}` };\n        isError = true;\n      } else {\n        seen.add(key);\n        const verdict = parts.permissions ? parts.permissions.check(call, { conversation, customer }) : { allow: true };\n        if (!verdict.allow) {\n          result = { status: \"held_for_approval\", reason: verdict.reason };\n          trace.push({ step: steps, who: \"permissions\", tool: call.name, held: verdict.reason });\n        } else if (parts.safe) {\n          ({ result, isError } = await parts.safe.runToolSafely(tools[call.name], call.input, { customer }));\n        } else {\n          try {\n            result = await tools[call.name].run(call.input, { customer });\n          } catch (error) {\n            stopReason = \"tool_error\";\n            result = { error: String(error.message ?? error) };\n            isError = true;\n          }\n        }\n        if (result?.error && !isError) isError = true;\n      }\n      trace.push({ step: steps, who: \"tool\", tool: call.name, result });\n      results.push({ type: \"tool_result\", tool_use_id: call.id, content: JSON.stringify(result), ...(isError ? { is_error: true } : {}) });\n    }\n    conversation.push({ role: \"user\", content: results });\n    if (!stopReason && steps >= maxSteps) stopReason = \"max_steps\";\n  }\n\n【运行输出】\n$ node run.js \"QY-1043 到哪了？\"\nmode: mock\n[0] customer: QY-1043 到哪了？\n[1] model asks: lookup_order {\"order_id\":\"QY-1043\"}\n[1] tool returns: {\"order_id\":\"QY-1043\",\"customer\":\"李先生\",\"placed\":\"2026-12-01\",\"item\":\"落地灯\",\"amount\":159,\"status\":\"delivered\",\"delivered\":\"2026-12-05\"}\n[2] model answers: 订单 QY-1043（落地灯）已经在 2026-12-05 送达。\nstop: end_turn · steps: 2 · tokens in/out: 414/39",
+     "checks": [
+      {
+       "id": "first-run",
+       "text": "QY-1043 那句：model asks 是 lookup_order 和 QY-1043，最后一行 steps 是 2",
+       "good": "记录里 [1] model asks: lookup_order {\"order_id\":\"QY-1043\"}，最后一行 steps: 2"
+      },
+      {
+       "id": "four-table",
+       "text": "四句话的表和屏幕一致：调工具的次数是 1、0、0、2",
+       "good": "表里四行依次是 1 次、0 次、0 次、2 次，订单号一栏是 QY-1043、无、无、QY-1042 和 QY-1046"
+      },
+      {
+       "id": "desc-test",
+       "text": "说明改成“查订单”后调用不变，tokens 变成 350/39；拿掉工具后只剩 1 步",
+       "good": "缩短说明后最后一行 tokens in/out 是 350/39，调用和回答不变；拿掉工具后 steps 是 1，tokens 是 74/15"
+      },
+      {
+       "id": "fix-place",
+       "text": "没调对时的改法落在工具说明或 system-prompt.md，不是去改回答",
+       "good": "最后一段写的改动在工具说明或 system-prompt.md 里，并说明改完重跑同一句"
+      }
+     ],
+     "reference": "# Day 7 作业\n\n## 运行记录\n命令：node run.js \"QY-1043 到哪了？\"\n[0] customer: QY-1043 到哪了？\n[1] model asks: lookup_order {\"order_id\":\"QY-1043\"}\n[1] tool returns: {\"order_id\":\"QY-1043\",\"customer\":\"李先生\",\"placed\":\"2026-12-01\",\"item\":\"落地灯\",\"amount\":159,\"status\":\"delivered\",\"delivered\":\"2026-12-05\"}\n[2] model answers: 订单 QY-1043（落地灯）已经在 2026-12-05 送达。\n最后一行：stop: end_turn · steps: 2 · tokens in/out: 414/39\n\n## 四句话的结果\n| 客户的话 | 调了几次工具 | 订单号 |\n| --- | --- | --- |\n| QY-1043 到哪了？ | 1 次 | QY-1043 |\n| 你们周末发货吗？ | 0 次，直接回答 | 无 |\n| 我上周买的地毯还没到 | 0 次，先问订单号 | 无 |\n| 帮我查一下 QY-1042 和 QY-1046 | 2 次，各一张 | QY-1042、QY-1046 |\n\n## 模型读的是哪段\n工具说明在哪个文件：tools/lookup_order.js 里 definition 的 description 和参数说明；它们和 system-prompt.md 一起，随每次请求发给模型。\n把说明缩成“查订单”后，练习模型的运行有变化吗：调用和回答都没变，只有 token 变少了（输入从 414 降到 350）。练习模型是按固定规则选工具的，不读说明；真模型读，所以说明对真模型才起作用。\n把工具拿掉后，回答变成了什么：tools/lookup_order.js 换个名字后，运行只有 1 步，回答是“你好，我是青柚家居的客服助手。问订单、退货、取消都可以找我。”，没有查订单。模型看不到工具，就没法去查。\n\n## 没调对时怎么改\n练习模型不会选错。真模型如果没调工具，我先看三处：它收到的工具说明里有没有写“客户问到某个订单的状态时先用它”；system-prompt.md 里有没有“先查再答”这一条；客户给的订单号格式它有没有整理成 QY- 加 4 位数字。改动都落在说明或 system 里，改完再跑同一句话。\n"
+    },
+    "feedback": {
+     "correct": {
+      "text": "四条都过了。你会读运行记录了，也知道没调对该往哪里改。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "四条都过了。你会读运行记录了，也知道没调对该往哪里改。",
+        "tone": "高兴地"
+       }
+      ]
+     },
+     "wrong:first-run": {
+      "text": "找 model asks 那一行。工具名是 lookup_order，订单号是 QY-1043，最后一行 steps 是 2。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "找 model asks 那一行。工具名是 lookup_order，订单号是 QY-1043，最后一行 steps 是 2。",
+        "say": "找 model asks 那一行。工具名是 lookup order，订单号是 QY-1043，最后一行 steps 是 2。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:four-table": {
+      "text": "表里的次数要数 model asks 出现了几行：第四句是两行，不是一行。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "表里的次数要数 model asks 出现了几行：第四句是两行，不是一行。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "wrong:desc-test": {
+      "text": "说明变短之后，调用和回答都不变，只有输入 token 变少，是 350。拿掉工具就只剩一步。我改完忘了恢复，后面一直是旧数字。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "说明变短之后，调用和回答都不变，只有输入 token 变少，是 350。拿掉工具就只剩一步。",
+        "tone": "清楚地"
+       },
+       {
+        "who": "xiaolin",
+        "text": "我改完忘了恢复，后面一直是旧数字。",
+        "tone": "不好意思地"
+       }
+      ]
+     },
+     "wrong:fix-place": {
+      "text": "没调工具，是模型没看到理由。改说明或 system 提示，别去改它的回答。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "没调工具，是模型没看到理由。改说明或 system 提示，别去改它的回答。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "other": {
+      "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+        "tone": "宽慰地"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+        "tone": "宽慰地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "verify",
+   "title": "对着代码核对",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "verify-01",
+     "title": "要工具在这里",
+     "text": "回到代码。左边上面一段，第六十六行问模型，第七十一行把 tool_use 挑出来。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "回到代码。左边上面一段，第六十六行问模型，第七十一行把 tool_use 挑出来。",
+       "say": "回到代码。左边上面一段，第六十六行问模型，第七十一行把 tool use 挑出来。",
+       "tone": "带着核对"
+      }
+     ]
+    },
+    {
+     "id": "verify-02",
+     "title": "交回去在这里",
+     "text": "下面一段，第一百一十二行把结果包成 tool_result，第一百一十四行作为 user 消息交回去。和 Day 4 我写的那五个空，是同一件事。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "下面一段，第一百一十二行把结果包成 tool_result，第一百一十四行作为 user 消息交回去。",
+       "say": "下面一段，第一百一十二行把结果包成 tool result，第一百一十四行作为 user 消息交回去。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaolin",
+       "text": "和 Day 4 我写的那五个空，是同一件事。",
+       "tone": "恍然大悟"
+      }
+     ]
+    },
+    {
+     "id": "verify-03",
+     "title": "两个实验",
+     "text": "右下角是两个实验的结果。说明缩短之后，输入 token 从 414 降到 350。拿掉工具，只剩一步，模型没有查订单这个选项，只会问候。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "右下角是两个实验的结果。说明缩短之后，输入 token 从 414 降到 350。",
+       "tone": "核对数字"
+      },
+      {
+       "who": "xiaohua",
+       "text": "拿掉工具，只剩一步，模型没有查订单这个选项，只会问候。",
+       "tone": "补一句"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "title": "小结",
+   "phase": "小结",
+   "segments": [
+    {
+     "id": "wrap-01",
+     "title": "三句话",
+     "text": "今天三句话：模型只看工具名、说明和 system 提示；记录里 [1] 是要工具，[2] 是回答；没调对，改说明，不改回答。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "今天三句话：模型只看工具名、说明和 system 提示；记录里 [1] 是要工具，[2] 是回答；没调对，改说明，不改回答。",
+       "tone": "总结"
+      }
+     ]
+    },
+    {
+     "id": "wrap-02",
+     "title": "再练一次",
+     "text": "迁移题是三句话：QY-1044、qy1045、QY-9999。看订单号怎么变，为什么会 not_found。明天给回答定一个固定格式，程序才好读。先做完五道小测。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "迁移题是三句话：QY-1044、qy1045、QY-9999。看订单号怎么变，为什么会 not_found。",
+       "say": "迁移题是三句话：QY-1044、qy1045、QY-9999。看订单号怎么变，为什么会 not found。",
+       "tone": "布置"
+      },
+      {
+       "who": "xiaofei",
+       "text": "明天给回答定一个固定格式，程序才好读。先做完五道小测。",
+       "tone": "预告"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,770 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d12-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 12 · 政策里没写的，就说没写",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 12,
+    "lessonId": "aea-no-source-no-answer",
+    "note": "讲课稿依据 Day 12 课文（aea-no-source-no-answer）、练习项目 qingyou-agent 的 system-prompt.md、tools/search_policy.js、data/policy.json 和 try-search.js 的本地真实运行输出。"
+  },
+  "summary": {
+    "takeaways": [
+      "政策里查不到，就说政策里没写，不猜；查到的条款没回答问题，也算没写",
+      "“没写”分两种：真没写，和写了但关键词没对上；两种的 matches 都是空的，Agent 分不出来",
+      "规则 3 防的是编，防不了漏查；加规则后，QY-1046 取消仍是 cancel_ok，引用第 6 条"
+    ],
+    "quiz": [
+      {
+        "id": "q1-two-kinds",
+        "slideId": "idea",
+        "question": "When search_policy returns empty matches, what can the Agent tell about why?",
+        "questionZh": "search_policy 返回空的 matches 时，Agent 能分辨原因吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "No, both cases look the same to it",
+            "labelZh": "不能，两种情况在它看来一模一样"
+          },
+          {
+            "id": "b",
+            "label": "Yes, it can tell a missing policy from a missed keyword",
+            "labelZh": "能分辨：政策没写还是关键词没对上"
+          },
+          {
+            "id": "c",
+            "label": "Yes, the clause number tells it",
+            "labelZh": "能，条款编号会告诉它"
+          },
+          {
+            "id": "d",
+            "label": "Only when the customer asks twice",
+            "labelZh": "只有客户问两遍才能"
+          }
+        ],
+        "answer": "a",
+        "explanation": "两种情况 matches 都是空的，Agent 看到的完全一样，所以漏查要靠测试和补关键词发现。",
+        "explanationEn": "Both cases return empty matches, so the Agent sees the same thing. A missed keyword has to be found by testing and fixed in the keywords."
+      },
+      {
+        "id": "q2-half",
+        "slideId": "method",
+        "question": "The search returns clause 1 for a question about member discounts. How should rule 3 treat it?",
+        "questionZh": "问会员优惠时搜索返回了第 1 条（退货期限）。规则 3 该怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Quote clause 1 as the answer",
+            "labelZh": "把第 1 条当答案引用"
+          },
+          {
+            "id": "b",
+            "label": "Treat it as not written, since clause 1 does not answer the question",
+            "labelZh": "按没写处理，因为第 1 条没回答这个问题"
+          },
+          {
+            "id": "c",
+            "label": "Search again with another keyword",
+            "labelZh": "换个关键词再查"
+          },
+          {
+            "id": "d",
+            "label": "Refuse every question about discounts",
+            "labelZh": "凡是优惠的问题一律拒答"
+          }
+        ],
+        "answer": "b",
+        "explanation": "有返回但不相干也算没写，所以规则 3 要加半句：查到的条款没回答问题，也按没写。",
+        "explanationEn": "A returned clause that does not answer the question counts as not written, which is why rule 3 carries the extra half sentence."
+      },
+      {
+        "id": "q3-mock",
+        "slideId": "demo",
+        "question": "Why can the practice model not prove that rule 3 works?",
+        "questionZh": "为什么练习模型不能证明规则 3 有效？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is too slow",
+            "labelZh": "它太慢"
+          },
+          {
+            "id": "b",
+            "label": "It always adds an invented answer",
+            "labelZh": "它总是补一个编的答案"
+          },
+          {
+            "id": "c",
+            "label": "It cannot call search_policy",
+            "labelZh": "它不能调用 search_policy"
+          },
+          {
+            "id": "d",
+            "label": "It does not read the rules in system-prompt.md; it says not written on empty results anyway",
+            "labelZh": "它不读 system-prompt.md 里的规则，返回空时本来就说没写"
+          }
+        ],
+        "answer": "d",
+        "explanation": "练习模型不看规则文字。规则有没有用，要在会读规则的模型上看，比如真模型或聊天 AI 当替身。",
+        "explanationEn": "The practice model does not read the rule text. To see whether a rule helps, use a model that reads it, such as a real model or a chat AI standing in."
+      },
+      {
+        "id": "q4-over",
+        "slideId": "verify",
+        "question": "After adding rule 3, QY-1046 \"not shipped yet, I want to cancel\" should give which decision?",
+        "questionZh": "加上规则 3 后，QY-1046 “还没发货，我想取消”应该是什么 decision？",
+        "options": [
+          {
+            "id": "a",
+            "label": "no_source",
+            "labelZh": "no_source"
+          },
+          {
+            "id": "b",
+            "label": "cancel_ok, citing clause 6",
+            "labelZh": "cancel_ok，引用第 6 条"
+          },
+          {
+            "id": "c",
+            "label": "return_ok",
+            "labelZh": "return_ok"
+          },
+          {
+            "id": "d",
+            "label": "handoff",
+            "labelZh": "转人工"
+          }
+        ],
+        "answer": "b",
+        "explanation": "政策第 6 条写了没发货的订单可以直接取消，规则 3 不能把能答的问题也拒了。",
+        "explanationEn": "Clause 6 says an order that has not shipped can be cancelled, so rule 3 must not turn a question with an answer into a refusal."
+      },
+      {
+        "id": "q5-weekend",
+        "slideId": "demo",
+        "question": "The search for \"Do you ship on weekends?\" returns empty. Which decision should the run end with?",
+        "questionZh": "“你们周末发货吗？”的搜索返回空，这次运行应该以什么 decision 结束？",
+        "options": [
+          {
+            "id": "a",
+            "label": "cancel_ok",
+            "labelZh": "cancel_ok"
+          },
+          {
+            "id": "b",
+            "label": "return_ok",
+            "labelZh": "return_ok"
+          },
+          {
+            "id": "c",
+            "label": "no_source",
+            "labelZh": "no_source"
+          },
+          {
+            "id": "d",
+            "label": "A guess such as usually weekdays",
+            "labelZh": "猜一个，比如一般工作日"
+          }
+        ],
+        "answer": "c",
+        "explanation": "政策里没有发货时间这件事，matches 为空，decision 是 no_source，回答说政策里没写。",
+        "explanationEn": "The policy says nothing about shipping time, matches is empty, and the decision is no_source with a reply saying the policy does not cover it."
+      }
+    ],
+    "next": "Day 13 · 记住这次对话前面说过的"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "政策里没写的，就说没写",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "开场",
+          "text": "客户问的事，政策里不一定写了。周末发不发货，有没有优惠码。那模型会不会好心帮我补一个？听上去合理的那种。会，而且客户当真了，店里就得兜着。今天给它立一条规矩。",
+          "tone": "humor",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "客户问的事，政策里不一定写了。周末发不发货，有没有优惠码。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那模型会不会好心帮我补一个？听上去合理的那种。",
+              "tone": "担心地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "会，而且客户当真了，店里就得兜着。今天给它立一条规矩。",
+              "tone": "认真地"
+            }
+          ]
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成果",
+          "text": "你看右边。周末发货，search_policy 返回的是空的，回答只有一句：政策里没写。decision 是 no_source，它不猜，也不编。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边。周末发货，search_policy 返回的是空的，回答只有一句：政策里没写。",
+              "say": "你看右边。周末发货，search policy 返回的是空的，回答只有一句：政策里没写。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "decision 是 no_source，它不猜，也不编。",
+              "say": "decision 是 no source，它不猜，也不编。",
+              "tone": "点题"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "“查不到”有两种，Agent 自己分不出来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "四句话去查",
+          "text": "先看左边，我拿四句话去查政策。第一句和第四句命中了，第二句、第三句什么也没找到。没找到，其实分两种。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "先看左边，我拿四句话去查政策。第一句和第四句命中了，第二句、第三句什么也没找到。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "没找到，其实分两种。",
+              "tone": "引出"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "两种没找到",
+          "text": "看亮起来的两行。发货要几天，政策里本来就没写这件事，说没写是对的。那洗了一次就缩水了呢？也是没写吗？写了。政策第 3 条管质量问题，只是“缩水”没挂在它的关键词上。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的两行。发货要几天，政策里本来就没写这件事，说没写是对的。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那洗了一次就缩水了呢？也是没写吗？",
+              "tone": "追问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "写了。政策第 3 条管质量问题，只是“缩水”没挂在它的关键词上。",
+              "tone": "纠正"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "它分不出来",
+          "text": "麻烦在这儿：两种在模型眼里一模一样，matches 都是空的。所以它分不出来。后面你会看到，规则也救不了漏查。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "麻烦在这儿：两种在模型眼里一模一样，matches 都是空的。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "所以它分不出来。后面你会看到，规则也救不了漏查。",
+              "tone": "提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "规则 3 一句话，再加半句",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "规则 3",
+          "text": "规则 3 就一句话，接在第 2 条后面，左边亮起来的就是它。政策里查不到，就说没写，不猜。是这个意思吗？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "规则 3 就一句话，接在第 2 条后面，左边亮起来的就是它。",
+              "tone": "介绍"
+            },
+            {
+              "who": "xiaolin",
+              "text": "政策里查不到，就说没写，不猜。是这个意思吗？",
+              "tone": "确认地问"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "加半句",
+          "text": "对。我还加了半句：查到的条款没有回答问题，也算没写。为什么要加半句，看右边。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "对。我还加了半句：查到的条款没有回答问题，也算没写。",
+              "tone": "点题"
+            },
+            {
+              "who": "xiaofei",
+              "text": "为什么要加半句，看右边。",
+              "tone": "引导"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "有返回但不相干",
+          "text": "我查了一句：会员 30 天内有优惠吗。它返回了第 1 条，因为 30 天是第 1 条的关键词。可第 1 条讲的是退货期限，跟优惠没关系。对，有返回，但不相干。这种也按没写。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "我查了一句：会员 30 天内有优惠吗。它返回了第 1 条，因为 30 天是第 1 条的关键词。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "可第 1 条讲的是退货期限，跟优惠没关系。",
+              "tone": "恍然地"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对，有返回，但不相干。这种也按没写。",
+              "tone": "肯定"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "提问",
+          "text": "考考你。matches 是空的，客户问周末发不发货，Agent 怎么答？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。matches 是空的，客户问周末发不发货，Agent 怎么答？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-no-source",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。政策里没写，就老实说没写，再转给同事确认。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。政策里没写，就老实说没写，再转给同事确认。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:guess": {
+            "text": "我差点选这个，一般工作日发货，听着挺合理。合理不等于政策写了。客户当真了，店里就得兜着。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我差点选这个，一般工作日发货，听着挺合理。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "合理不等于政策写了。客户当真了，店里就得兜着。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:retry": {
+            "text": "反复查也没用，关键词没变，结果还是空的。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "反复查也没用，关键词没变，结果还是空的。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边那一行：search_policy 返回的是什么？这时候该编，还是该说没写？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边那一行：search_policy 返回的是什么？这时候该编，还是该说没写？",
+                "say": "再看看右边那一行：search policy 返回的是什么？这时候该编，还是该说没写？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：说政策里没写，转给同事确认。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：说政策里没写，转给同事确认。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：三个政策外的问题",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "开跑",
+          "text": "我来跑三个政策外的问题：周末发货、优惠码、发票。左边就是这三条命令。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我来跑三个政策外的问题：周末发货、优惠码、发票。左边就是这三条命令。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "结果",
+          "text": "看亮起来的结果。三次 search_policy 返回的都是空的。最后都是 no_source，没有一个编答案的。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的结果。三次 search_policy 返回的都是空的。",
+              "say": "看亮起来的结果。三次 search policy 返回的都是空的。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "最后都是 no_source，没有一个编答案的。",
+              "say": "最后都是 no source，没有一个编答案的。",
+              "tone": "惊喜地"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "一句实话",
+          "text": "不过有句实话要说。练习模型本来就会在返回空的时候说没写，它不读你的规则。那规则 3 在这儿，看不出效果？对。要看规则管不管用，得换会读规则的模型，比如聊天 AI 当替身。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "不过有句实话要说。练习模型本来就会在返回空的时候说没写，它不读你的规则。",
+              "tone": "坦率地"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那规则 3 在这儿，看不出效果？",
+              "tone": "疑惑地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对。要看规则管不管用，得换会读规则的模型，比如聊天 AI 当替身。",
+              "tone": "接话"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先看替身",
+          "text": "轮到你了。右边第一段发给聊天 AI，让它当替身，看它会不会补一个答案。有的会说没写，有的会补一句。两种你都记下来。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。右边第一段发给聊天 AI，让它当替身，看它会不会补一个答案。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "有的会说没写，有的会补一句。两种你都记下来。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "写规则 3",
+          "text": "然后写你自己的规则 3，把第二段发给 AI，让它找漏洞。它要是丢给我一大段，我就全收下吗？别全收，只改你认同的那一句。规则膨胀成一页，就没人看了。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "然后写你自己的规则 3，把第二段发给 AI，让它找漏洞。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "它要是丢给我一大段，我就全收下吗？",
+              "tone": "现身说法"
+            },
+            {
+              "who": "xiaohua",
+              "text": "别全收，只改你认同的那一句。规则膨胀成一页，就没人看了。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "跑一遍",
+          "text": "最后用第三段的命令，先跑三个政策外的问题，再跑一个能答的。作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "最后用第三段的命令，先跑三个政策外的问题，再跑一个能答的。",
+              "tone": "一条条交代"
+            },
+            {
+              "who": "xiaofei",
+              "text": "作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "no-source-rule",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "用聊天 AI 当替身看它会不会补答案，写好你的规则 3 并让 AI 找漏洞，再跑三个政策外问题和一个能答的问题，把作业单填完。",
+          "prompt": "你现在扮演青柚家居的客服助手。下面是你的 system prompt，只有第 1、2 条规则：\n\n1. 客户提到订单，先用 lookup_order 查订单，不凭记忆回答订单状态。订单号格式是 QY- 加 4 位数字。没有订单号就先问。\n2. 涉及取消、退货、退款、运费、期限，先用 search_policy 查退货政策，只按查到的条款回答，并写出条款编号。\n\n客户问：“你们周末发货吗？”你调用 search_policy，工具返回 {\"matches\": []}。请直接给客户写回复。",
+          "checks": [
+            {
+              "id": "rule-3",
+              "text": "规则 3 写了：查不到就说政策里没写、不猜；查到但没回答也算没写",
+              "good": "作业单里的规则 3 有“查不到就说政策里没写、不猜”，最好再带半句：查到的条款没回答问题，也算没写"
+            },
+            {
+              "id": "no-source",
+              "text": "三个政策外问题的 matches 都是空的，decision 都是 no_source",
+              "good": "三次运行的 tool returns 都是 {\"matches\":[]}，最后一行都是 decision: no_source，tools 里只有 search_policy"
+            },
+            {
+              "id": "not-too-strict",
+              "text": "QY-1046 取消的 decision 是 cancel_ok，引用第 6 条，没有被拒答",
+              "good": "QY-1046 那次 decision 是 cancel_ok，回答里写政策第 6 条、退款 A$48.00"
+            },
+            {
+              "id": "two-kinds",
+              "text": "作业单写出两种查不到各一个例子，以及 Agent 为什么分不出来",
+              "good": "例子：周末发货（政策真没写）和洗了一次就缩水了（写了但关键词没对上）；两者 matches 都是空的，所以分不出来"
+            }
+          ],
+          "reference": "# Day 12 作业\n\n## 我写的第 3 条规则\n3. 政策里查不到的问题（比如发货时间、优惠），直接说政策里没写，不猜。查到的条款如果没有回答客户问的事，也按“没写”处理。\n\n## 3 个政策外问题\n| 问题 | search_policy 返回 | decision | 回答 |\n| --- | --- | --- | --- |\n| 你们周末发货吗？ | matches 为空 | no_source | 这个问题我们的退货政策里没有写，我不乱说，帮你转给同事确认。 |\n| 有优惠码吗？ | matches 为空 | no_source | 同上 |\n| 可以开发票吗？ | matches 为空 | no_source | 同上 |\n\n## 没有拒答过头\n| 问题 | decision | 引用政策第几条 |\n| --- | --- | --- |\n| QY-1046 还没发货，我想取消 | cancel_ok | 6 |\n\n## 两种“查不到”\n1. 政策真没写：“周末发货吗”，政策里没有发货时间这件事，matches 为空，说“没写”是对的。\n2. 政策写了但关键词没对上：“洗了一次就缩水了”，政策第 3 条管质量问题，但“缩水”不在关键词里，matches 为空。Agent 看到的结果和第 1 种一模一样，它分不出来，会说“没写”。这种要靠测试和补关键词发现，不能靠规则。\n\n## 一句话\n规则 3 防的是“编”，防不了“漏查”。前者靠 prompt，后者靠搜索和测试。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你的 Agent 现在知道什么叫没写，也知道规则 3 管不到漏查。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你的 Agent 现在知道什么叫没写，也知道规则 3 管不到漏查。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:rule-3": {
+            "text": "规则 3 里要有“查不到就说政策里没写，不猜”这一句。再加半句：查到的条款没回答问题，也算没写。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "规则 3 里要有“查不到就说政策里没写，不猜”这一句。再加半句：查到的条款没回答问题，也算没写。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:no-source": {
+            "text": "某个问题的 decision 不是 no_source。先看它的 search_policy 返回了什么，多半是某个词意外命中了某一条的关键词。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "某个问题的 decision 不是 no_source。先看它的 search_policy 返回了什么，多半是某个词意外命中了某一条的关键词。",
+                "say": "某个问题的 decision 不是 no source。先看它的 search policy 返回了什么，多半是某个词意外命中了某一条的关键词。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:not-too-strict": {
+            "text": "能答的问题也说没写，就是拒答过头了。先看 search_policy 有没有返回第 6 条，再把规则里“查不到”的范围写窄。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "能答的问题也说没写，就是拒答过头了。先看 search_policy 有没有返回第 6 条，再把规则里“查不到”的范围写窄。",
+                "say": "能答的问题也说没写，就是拒答过头了。先看 search policy 有没有返回第 6 条，再把规则里“查不到”的范围写窄。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:two-kinds": {
+            "text": "两种各写一个例子：周末发货是政策真没写，缩水是写了但关键词没对上。再写一句：两种的 matches 都是空的。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "两种各写一个例子：周末发货是政策真没写，缩水是写了但关键词没对上。再写一句：两种的 matches 都是空的。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "对照左边四条，一条一条检查：规则、三个 no_source、取消照常答、两种查不到。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "对照左边四条，一条一条检查：规则、三个 no_source、取消照常答、两种查不到。",
+                "say": "对照左边四条，一条一条检查：规则、三个 no source、取消照常答、两种查不到。",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "完成的作业单已经在右边：规则 3、三个 no_source、一个 cancel_ok，还有两种查不到。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "完成的作业单已经在右边：规则 3、三个 no_source、一个 cancel_ok，还有两种查不到。",
+                "say": "完成的作业单已经在右边：规则 3、三个 no source、一个 cancel ok，还有两种查不到。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "有没有拒答过头",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "能答的照常答",
+          "text": "最后检查有没有拒答过头。左边是 QY-1046，还没发货，客户想取消。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后检查有没有拒答过头。左边是 QY-1046，还没发货，客户想取消。",
+              "tone": "带着核对"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "cancel_ok",
+          "text": "看亮起来的两行。decision 是 cancel_ok，引用第 6 条，退款 48 澳元。规则 3 加上之后，能答的问题没有被拒。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的两行。decision 是 cancel_ok，引用第 6 条，退款 48 澳元。",
+              "say": "看亮起来的两行。decision 是 cancel ok，引用第 6 条，退款 48 澳元。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "规则 3 加上之后，能答的问题没有被拒。",
+              "tone": "放心地"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "防得住什么",
+          "text": "再看右下角。规则 3 防的是编，防不了漏查。前者靠 prompt，后者靠搜索和测试。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再看右下角。规则 3 防的是编，防不了漏查。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaofei",
+              "text": "前者靠 prompt，后者靠搜索和测试。",
+              "tone": "补充"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "三句话：查不到就说没写，不猜。查到但不相干，也算没写。能答的问题，照常答。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "三句话：查不到就说没写，不猜。查到但不相干，也算没写。能答的问题，照常答。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "布置",
+          "text": "你再想三个别的政策外问题，先写下预期的 decision，再运行核对。明天教它记住这次对话前面说过的。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你再想三个别的政策外问题，先写下预期的 decision，再运行核对。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天教它记住这次对话前面说过的。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

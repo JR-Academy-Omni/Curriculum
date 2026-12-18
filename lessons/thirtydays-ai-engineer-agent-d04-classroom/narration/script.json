@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d04-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 4 · 把循环写成 30 行代码",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 4,
+    "lessonId": "aea-loop-in-code",
+    "note": "讲课稿依据 Day 4 课文、练习项目 qingyou-agent 的 agent-loop.js（填空版与完成版）、replays/where-1043.json、replays/two-orders.json、replays/where-9999.json 和本地真实运行输出。"
+  },
+  "summary": {
+    "takeaways": [
+      "模型每条回复都带结束原因：tool_use 就去跑工具，end_turn 就打印回答停下",
+      "工具结果包成 tool_result，tool_use_id 对上 call.id，一条回复里的几个结果合成一条 user 消息贴回",
+      "where-1043 和 two-orders 都跑到 stop: end_turn · steps: 2 · messages: 4"
+    ],
+    "quiz": [
+      {
+        "id": "q1-replay",
+        "slideId": "idea",
+        "question": "In a replay file, what does stop_reason \"end_turn\" tell the loop?",
+        "questionZh": "回放文件里，stop_reason 是 \"end_turn\" 告诉循环什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run the tool again",
+            "labelZh": "再跑一次工具"
+          },
+          {
+            "id": "b",
+            "label": "The model has finished; print the answer and stop",
+            "labelZh": "模型说完了，打印回答然后停"
+          },
+          {
+            "id": "c",
+            "label": "The replay file is broken",
+            "labelZh": "回放文件坏了"
+          },
+          {
+            "id": "d",
+            "label": "Ask the customer a question",
+            "labelZh": "反问客户"
+          }
+        ],
+        "answer": "b",
+        "explanation": "end_turn 表示这条回复是最终回答，里面没有工具请求，循环打印回答后停下。",
+        "explanationEn": "end_turn means this reply is the final answer with no tool request, so the loop prints it and stops."
+      },
+      {
+        "id": "q2-staged",
+        "slideId": "method",
+        "question": "You have written only the first three blanks. What is the last line of the run?",
+        "questionZh": "只写了前三个空，运行的最后一行是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "stop: end_turn · steps: 2 · messages: 4",
+            "labelZh": "stop: end_turn · steps: 2 · messages: 4"
+          },
+          {
+            "id": "b",
+            "label": "An error about a missing tool",
+            "labelZh": "报错说找不到工具"
+          },
+          {
+            "id": "c",
+            "label": "stop: not_written_yet · steps: 1 · messages: 2",
+            "labelZh": "stop: not_written_yet · steps: 1 · messages: 2"
+          },
+          {
+            "id": "d",
+            "label": "Nothing is printed",
+            "labelZh": "什么都不打印"
+          }
+        ],
+        "answer": "c",
+        "explanation": "前三件写完，回复已经记进 messages（客户 1 条加模型 1 条），steps 是 1；后两件没写，停在 not_written_yet。",
+        "explanationEn": "After the first three blanks the reply is in messages (customer plus one reply) and steps is 1; the last two are missing, so it stops at not_written_yet."
+      },
+      {
+        "id": "q3-count",
+        "slideId": "demo",
+        "question": "In two-orders, one reply asks for two tools. Why does messages still hold 4 entries?",
+        "questionZh": "two-orders 里一条回复要了两个工具，messages 为什么还是 4 条？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The two tool_results go back together in one user message",
+            "labelZh": "两个 tool_result 合成一条 user 消息贴回去"
+          },
+          {
+            "id": "b",
+            "label": "Four tools were called",
+            "labelZh": "调用了四次工具"
+          },
+          {
+            "id": "c",
+            "label": "The replay file has four replies",
+            "labelZh": "回放文件里有四条回复"
+          },
+          {
+            "id": "d",
+            "label": "The loop ran four steps",
+            "labelZh": "循环走了四步"
+          }
+        ],
+        "answer": "a",
+        "explanation": "客户的问题 1 条，模型回复 2 条，两个工具结果装在 1 条 user 消息里，一共 4 条，不是 6。",
+        "explanationEn": "One customer message, two model replies and one user message carrying both tool results: 4 in total, not 6."
+      },
+      {
+        "id": "q4-id",
+        "slideId": "verify",
+        "question": "What must the tool_use_id of each tool_result be?",
+        "questionZh": "每个 tool_result 的 tool_use_id 该是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A fixed string such as \"1\"",
+            "labelZh": "一个固定字符串，比如 \"1\""
+          },
+          {
+            "id": "b",
+            "label": "The tool's name",
+            "labelZh": "工具的名字"
+          },
+          {
+            "id": "c",
+            "label": "The step number",
+            "labelZh": "第几步"
+          },
+          {
+            "id": "d",
+            "label": "The id of the tool_use call it answers (call.id)",
+            "labelZh": "它回答的那次 tool_use 的 id（call.id）"
+          }
+        ],
+        "answer": "d",
+        "explanation": "一次调用对一个结果：tool_use_id 必须是那次调用的 call.id，换成别的，真模型就认不出这是它哪次调用的结果。",
+        "explanationEn": "One call, one result: tool_use_id must be that call's id, otherwise a real model cannot tell which call the result answers."
+      },
+      {
+        "id": "q5-9999",
+        "slideId": "wrap",
+        "question": "With QY-9999 the tool returns not_found, yet the recorded reply says the lamp was delivered. Why?",
+        "questionZh": "订单号换成 QY-9999，工具返回 not_found，录好的回答却说落地灯已送达。为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The tool lied",
+            "labelZh": "工具撒谎了"
+          },
+          {
+            "id": "b",
+            "label": "The recorded reply is fixed and cannot read the tool result",
+            "labelZh": "录好的回复是固定的，不会读工具结果"
+          },
+          {
+            "id": "c",
+            "label": "The loop changed the answer",
+            "labelZh": "循环改了回答"
+          },
+          {
+            "id": "d",
+            "label": "The order file is empty",
+            "labelZh": "订单文件是空的"
+          }
+        ],
+        "answer": "b",
+        "explanation": "循环忠实地把结果交回去了，但“读懂结果”是模型的事，录好的回复不会读。这就是后面要给循环加规矩的原因。",
+        "explanationEn": "The loop handed the result back faithfully, but reading it is the model's job and a recorded reply cannot. That is why the loop needs rules later."
+      }
+    ],
+    "next": "Day 5 · 给循环加上步数上限和停下的规矩"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "昨天你当了一回手",
+          "text": "昨天你当了一回 Agent 的手：AI 说要查订单，你去查，再贴回去。贴了好几轮，我手都酸了。今天能让程序替我贴吗？能，今天就干这个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "昨天你当了一回 Agent 的手：AI 说要查订单，你去查，再贴回去。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "贴了好几轮，我手都酸了。今天能让程序替我贴吗？",
+              "tone": "半开玩笑地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "能，今天就干这个。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，这是下课时你会有的东西。一个程序，自己读模型的回复，自己查订单，最后打印出答案。整个循环，大约三十行。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的东西。一个程序，自己读模型的回复，自己查订单，最后打印出答案。",
+              "tone": "平和地介绍"
+            },
+            {
+              "who": "xiaofei",
+              "text": "整个循环，大约三十行。",
+              "tone": "轻松地补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "模型每次回复都说一句：接着干，还是说完了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "左边是录好的回复",
+          "text": "左边这个文件，是模型对“QY-1043 到哪了”的两条回复，按顺序录好。程序一条一条读它。模型是录的，查订单的工具可是真的在跑。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边这个文件，是模型对“QY-1043 到哪了”的两条回复，按顺序录好。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "程序一条一条读它。模型是录的，查订单的工具可是真的在跑。",
+              "tone": "强调"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "看黄色那两行",
+          "text": "看黄色那两行。第一条回复的结束原因写着 tool_use，意思是我要用工具。那程序就去运行 lookup_order，查 QY-1043？对，右边前两步。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看黄色那两行。第一条回复的结束原因写着 tool_use，意思是我要用工具。",
+              "say": "看黄色那两行。第一条回复的结束原因写着 tool use，意思是我要用工具。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那程序就去运行 lookup_order，查 QY-1043？",
+              "say": "那程序就去运行 lookup order，查 QY-1043？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，右边前两步。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "贴回去和停下",
+          "text": "查到的结果，包成 tool_result 贴回去，这就是昨天你手动贴的那一步。第二条回复写着 end_turn，它说完了，程序打印回答就停。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "查到的结果，包成 tool_result 贴回去，这就是昨天你手动贴的那一步。",
+              "say": "查到的结果，包成 tool result 贴回去，这就是昨天你手动贴的那一步。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "第二条回复写着 end_turn，它说完了，程序打印回答就停。",
+              "say": "第二条回复写着 end turn，它说完了，程序打印回答就停。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "五个空，就是昨天你手上的五个动作",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "这是你拿到的文件",
+          "text": "这是你今天拿到的 agent-loop.js，循环已经搭好架子。中间这五行都是中文说明，这就是要填的地方？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这是你今天拿到的 agent-loop.js，循环已经搭好架子。",
+              "say": "这是你今天拿到的 agent loop 点 js，循环已经搭好架子。",
+              "tone": "介绍"
+            },
+            {
+              "who": "xiaolin",
+              "text": "中间这五行都是中文说明，这就是要填的地方？",
+              "tone": "好奇地问"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "五行说明，先跑一次",
+          "text": "对，看亮起来的五行：取回复，记下来，看它要不要工具，运行工具，把结果贴回去。一个空都没填，先跑一次。右边最后一行，steps 是 0，messages 只有客户那一句。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "对，看亮起来的五行：取回复，记下来，看它要不要工具，运行工具，把结果贴回去。",
+              "tone": "一条条点过去"
+            },
+            {
+              "who": "xiaohua",
+              "text": "一个空都没填，先跑一次。右边最后一行，steps 是 0，messages 只有客户那一句。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "先写前三件",
+          "text": "别五行写完才跑。先写前三件：取回复，记进去，看有没有工具请求，再跑。看右边，steps 是 1，messages 是 2。回复记进去了，工具还没跑。所以它停在这儿，后两件写完才会转起来。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "别五行写完才跑。先写前三件：取回复，记进去，看有没有工具请求，再跑。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看右边，steps 是 1，messages 是 2。回复记进去了，工具还没跑。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "所以它停在这儿，后两件写完才会转起来。",
+              "tone": "恍然地"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。右边这条回复，结束原因是 tool_use，程序下一步该做什么？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。右边这条回复，结束原因是 tool_use，程序下一步该做什么？选一个。",
+              "say": "考考你。右边这条回复，结束原因是 tool use，程序下一步该做什么？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-tool-use",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。先运行它要的工具，再把结果作为 tool_result 贴回去，循环接着转。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。先运行它要的工具，再把结果作为 tool_result 贴回去，循环接着转。",
+                "say": "对。先运行它要的工具，再把结果作为 tool result 贴回去，循环接着转。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:answer": {
+            "text": "我也想过直接回客户。这条回复里一个字的答案都没有，只有一个查订单的请求。先查，再贴回去。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我也想过直接回客户。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "这条回复里一个字的答案都没有，只有一个查订单的请求。先查，再贴回去。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:stop": {
+            "text": "停早了。tool_use 是它还没说完，等 end_turn 才停。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "停早了。tool_use 是它还没说完，等 end_turn 才停。",
+                "say": "停早了。tool use 是它还没说完，等 end turn 才停。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边那一行结束原因，它是在要工具，还是说完了？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边那一行结束原因，它是在要工具，还是说完了？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：运行它要的工具，把结果作为 tool_result 加回对话，然后继续循环。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：运行它要的工具，把结果作为 tool_result 加回对话，然后继续循环。",
+                "say": "答案是：运行它要的工具，把结果作为 tool result 加回对话，然后继续循环。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：跑 two-orders",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师来跑",
+          "text": "后两件我也写完了，来跑两个订单的那个回放。左边终端里，就这一条命令。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "后两件我也写完了，来跑两个订单的那个回放。左边终端里，就这一条命令。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "看右边的输出",
+          "text": "看右边亮起来的两行。模型在同一条回复里，要了两次工具：QY-1042 和 QY-1046。两次都是真的去查了？对，每次都有工具返回，不是录好的。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边亮起来的两行。模型在同一条回复里，要了两次工具：QY-1042 和 QY-1046。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "两次都是真的去查了？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，每次都有工具返回，不是录好的。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "最后一行",
+          "text": "最后一行，stop 是 end_turn，steps 是 2，messages 是 4。两个结果，怎么只算一条？它们装在同一条 user 消息里，一起贴回去。四条是：客户一条，模型回复两条，工具结果一条。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后一行，stop 是 end_turn，steps 是 2，messages 是 4。",
+              "say": "最后一行，stop 是 end turn，steps 是 2，messages 是 4。",
+              "tone": "念出来"
+            },
+            {
+              "who": "xiaolin",
+              "text": "两个结果，怎么只算一条？",
+              "tone": "不解地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "它们装在同一条 user 消息里，一起贴回去。四条是：客户一条，模型回复两条，工具结果一条。",
+              "tone": "算给你看"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先写前三件",
+          "text": "轮到你了。在 qingyou-agent 文件夹里，先写前三件，跑出 steps 是 1，messages 是 2。再写后两件，删掉最后那行 stop。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。在 qingyou-agent 文件夹里，先写前三件，跑出 steps 是 1，messages 是 2。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "再写后两件，删掉最后那行 stop。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "两个回放",
+          "text": "复制右边第二段，跑两个回放。最后一行都要是：stop 是 end_turn，steps 是 2，messages 是 4。我第一次忘了写 step 加一，终端一直刷同一行。那就按 Ctrl 加 C 停掉，看日志里的 [0] 是不是一直重复。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "复制右边第二段，跑两个回放。最后一行都要是：stop 是 end_turn，steps 是 2，messages 是 4。",
+              "say": "复制右边第二段，跑两个回放。最后一行都要是：stop 是 end turn，steps 是 2，messages 是 4。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我第一次忘了写 step 加一，终端一直刷同一行。",
+              "tone": "不好意思地"
+            },
+            {
+              "who": "xiaofei",
+              "text": "那就按 Ctrl 加 C 停掉，看日志里的 [0] 是不是一直重复。",
+              "tone": "耐心地"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "请 AI 核对",
+          "text": "跑通以后，复制右边第三段，请 AI 核对你的循环体。它说有问题，先别改，自己打印出来看实际值。最后把作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "跑通以后，复制右边第三段，请 AI 核对你的循环体。它说有问题，先别改，自己打印出来看实际值。",
+              "tone": "提醒"
+            },
+            {
+              "who": "xiaofei",
+              "text": "最后把作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "loop-run",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "在 qingyou-agent 文件夹里补完 agent-loop.js 的循环体，分两步写，运行 where-1043 和 two-orders 两个回放，再把作业单填完。",
+          "prompt": "下面是我今天要补完的 agent-loop.js。请只解释 while 循环之前的部分：1）tools 这个对象是怎么从 tools/ 文件夹里装出来的；2）messages 里现在有什么，之后会往里加什么；3）replay 文件是什么，为什么今天不用真的模型。每一点两三句，不要改代码。\n\n// Day 4: the agent loop, with the model's replies replayed from a file instead of a live model.\n//   node agent-loop.js replays/where-1043.json\n// A replay file is a list of model replies in the Messages API shape. The tools really run.\nimport { readFileSync, readdirSync } from \"node:fs\";\n\nconst file = process.argv[2] ?? \"replays/where-1043.json\";\nconst replay = JSON.parse(readFileSync(new URL(`./${file}`, import.meta.url), \"utf8\"));\nconst tools = {};\nfor (const name of readdirSync(new URL(\"./tools/\", import.meta.url)).filter((f) => f.endsWith(\".js\"))) {\n  const tool = await import(new URL(`./tools/${name}`, import.meta.url).href);\n  tools[tool.definition.name] = tool;\n}\nconst messages = [{ role: \"user\", content: replay.customer }];\nlet step = 0;\nlet stop = null;\n\nconsole.log(`customer: ${replay.customer}`);\nwhile (!stop) {\n  // 在这里写：从 replay.replies 取出第 step 条回复，step 加 1；取不到就把 stop 设成 \"replay_ended\" 并结束循环\n  // 在这里写：把这条回复作为 assistant 消息加进 messages\n  // 在这里写：从回复里找出所有 type 为 tool_use 的块；没有的话打印模型的回答，把 stop 设成 \"end_turn\"\n  // 在这里写：逐个运行工具 tools[call.name].run(call.input, {})，把结果包成 tool_result（tool_use_id 对上 call.id）\n  // 在这里写：把所有 tool_result 作为一条 user 消息加进 messages，然后删掉下面这行 stop = ...\n  stop = \"not_written_yet\";\n}\nconsole.log(`stop: ${stop} · steps: ${step} · messages: ${messages.length}`);",
+          "checks": [
+            {
+              "id": "stage",
+              "text": "只写前三件时，两个回放都是 steps: 1 · messages: 2",
+              "good": "先写前三件再跑，两个回放最后一行都是 stop: not_written_yet · steps: 1 · messages: 2"
+            },
+            {
+              "id": "runs",
+              "text": "where-1043 和 two-orders 最后一行都是 stop: end_turn · steps: 2 · messages: 4",
+              "good": "两个回放的终端最后一行原样是 stop: end_turn · steps: 2 · messages: 4"
+            },
+            {
+              "id": "real-tool",
+              "text": "tool returns 是 data/orders.json 里的真数据：落地灯，2026-12-05 送达",
+              "good": "where-1043 的 [1] tool returns 有 \"item\":\"落地灯\" 和 \"delivered\":\"2026-12-05\"，和 data/orders.json 里 QY-1043 一致"
+            },
+            {
+              "id": "why-four",
+              "text": "作业单写清 two-orders 为什么 messages 还是 4，不是 6",
+              "good": "作业单写明四条：客户的问题、模型第 1 条回复（含两个工具调用）、一条装着两个 tool_result 的 user 消息、模型第 2 条回复"
+            }
+          ],
+          "reference": "# Day 4 作业\n\n## 我的环境\nnode --version 打印：v26.15.0（20 或更高都行）\nqingyou-agent 文件夹放在：文档（Documents）下面\n文件夹里现在有哪些东西：package.json、agent-loop.js、tools/lookup_order.js、data/orders.json、replays/where-1043.json、replays/two-orders.json\n\n## 循环里那五件事，我写的代码\n```js\nwhile (!stop) {\n  const reply = replay.replies[step];\n  step += 1;\n  if (!reply) { stop = \"replay_ended\"; break; }\n  messages.push({ role: \"assistant\", content: reply.content });\n  const calls = reply.content.filter((b) => b.type === \"tool_use\");\n  if (reply.stop_reason === \"end_turn\" || !calls.length) {\n    console.log(`[${step}] model answers: ${reply.content.filter((b) => b.type === \"text\").map((b) => b.text).join(\"\")}`);\n    stop = \"end_turn\";\n    break;\n  }\n  const results = [];\n  for (const call of calls) {\n    console.log(`[${step}] model asks: ${call.name} ${JSON.stringify(call.input)}`);\n    const result = await tools[call.name].run(call.input, {});\n    console.log(`[${step}] tool returns: ${JSON.stringify(result)}`);\n    results.push({ type: \"tool_result\", tool_use_id: call.id, content: JSON.stringify(result) });\n  }\n  messages.push({ role: \"user\", content: results });\n}\n```\n\n## 运行结果\nnode agent-loop.js replays/where-1043.json 最后一行：stop: end_turn · steps: 2 · messages: 4\nnode agent-loop.js replays/two-orders.json 最后一行：stop: end_turn · steps: 2 · messages: 4\n\n## 我的解释\ntwo-orders 里模型一次要了两个工具，为什么 messages 还是 4 条：messages 的四条是：客户的问题、模型的第 1 条回复（里面有两个工具调用）、一条 user 消息（装着两个 tool_result）、模型的第 2 条回复。两个结果放进同一条消息里，所以不是 6 条。\n\n## 换个条件\nreplays/where-9999.json 跑出来，工具返回了什么：{\"error\":\"not_found\",\"order_id\":\"QY-9999\"}\n模型那条回答和工具结果对得上吗？为什么：对不上。它说 QY-9999 已送达，可是工具说没有这张订单。录好的回复是固定的，不会读工具结果；换成真模型，才会看到 not_found 然后换个说法。这也是 Day 5 要给循环加规矩的原因：循环自己不判断模型说得对不对。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你的程序已经能自己跑完一轮，昨天的手可以歇了。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你的程序已经能自己跑完一轮，昨天的手可以歇了。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:stage": {
+            "text": "只写前三件时，两个回放都该停在 steps 是 1，messages 是 2。steps 是 0，就是取回复那一行没写对。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "只写前三件时，两个回放都该停在 steps 是 1，messages 是 2。steps 是 0，就是取回复那一行没写对。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:runs": {
+            "text": "最后一行还是 not_written_yet，就是那行旧的 stop 没删。报 tool_use_id 的错，就检查 results 里写的是 call.id。run 前面还要有 await。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "最后一行还是 not_written_yet，就是那行旧的 stop 没删。报 tool_use_id 的错，就检查 results 里写的是 call.id。run 前面还要有 await。",
+                "say": "最后一行还是 not written yet，就是那行旧的 stop 没删。报 tool use id 的错，就检查 results 里写的是 call 点 id。run 前面还要有 await。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:real-tool": {
+            "text": "工具那行应该是 orders.json 里的原样数据。命令要在 qingyou-agent 文件夹里跑，tools 和 data 两个文件夹都得在。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "工具那行应该是 orders.json 里的原样数据。命令要在 qingyou-agent 文件夹里跑，tools 和 data 两个文件夹都得在。",
+                "say": "工具那行应该是 orders 点 json 里的原样数据。命令要在 qingyou-agent 文件夹里跑，tools 和 data 两个文件夹都得在。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:why-four": {
+            "text": "两次调用在同一条回复里，结果要先攒在一起，作为一条消息贴回去。我就是每查一个贴一次，才变成五条的。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "两次调用在同一条回复里，结果要先攒在一起，作为一条消息贴回去。",
+                "tone": "清楚地"
+              },
+              {
+                "who": "xiaolin",
+                "text": "我就是每查一个贴一次，才变成五条的。",
+                "tone": "不好意思地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在跑不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在跑不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "填好的循环：20 行，五个动作",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "左边是填好的",
+          "text": "左边是填好的循环。第一个空：取一条回复，step 加一，取不到就停。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是填好的循环。第一个空：取一条回复，step 加一，取不到就停。",
+              "tone": "带着核对"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "两次记录",
+          "text": "看亮起来的两行。模型的回复记一次，工具的结果再记一次，对话就是这么一条条长出来的。中间没有工具请求，就打印回答，结束。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的两行。模型的回复记一次，工具的结果再记一次，对话就是这么一条条长出来的。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "中间没有工具请求，就打印回答，结束。",
+              "tone": "补充"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "运行工具，贴回去",
+          "text": "后面是运行工具：包成 tool_result，id 对上，一次要几个，结果都合成一条消息贴回去。所以两个回放，最后都是 steps 2，messages 4。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "后面是运行工具：包成 tool_result，id 对上，一次要几个，结果都合成一条消息贴回去。",
+              "say": "后面是运行工具：包成 tool result，id 对上，一次要几个，结果都合成一条消息贴回去。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "所以两个回放，最后都是 steps 2，messages 4。",
+              "tone": "恍然大悟"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "这三句话就是今天的全部：读回复，要工具就去跑，说完了就停。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这三句话就是今天的全部：读回复，要工具就去跑，说完了就停。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次。把 where-1043 复制成 where-9999，里面的订单号都换成 QY-9999，再运行。看工具返回了什么，再想想，录好的回答为什么没有跟着变。明天我们给它装上刹车：步数上限，重复调用，工具出错就停。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次。把 where-1043 复制成 where-9999，里面的订单号都换成 QY-9999，再运行。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看工具返回了什么，再想想，录好的回答为什么没有跟着变。",
+              "tone": "补一句"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天我们给它装上刹车：步数上限，重复调用，工具出错就停。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

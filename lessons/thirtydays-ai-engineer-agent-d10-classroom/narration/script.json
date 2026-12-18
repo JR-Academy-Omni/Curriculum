@@ -1,0 +1,755 @@
+{
+ "schemaVersion": 1,
+ "deckId": "thirtydays-ai-engineer-agent-d10-classroom",
+ "course": "30 天入门 AI Engineer / Agent",
+ "lesson": "Day 10 · 记下每次运行花了多少",
+ "teacher": "xiaofei",
+ "cast": [
+  "xiaofei",
+  "xiaohua",
+  "xiaolin"
+ ],
+ "durationMin": 15,
+ "voiceStatus": "script-only",
+ "voice": {
+  "provider": "volcengine-doubao-tts-2",
+  "model": "jiangren-voice-doubao2",
+  "voice": "liufei-2",
+  "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+ },
+ "source": {
+  "repo": "jr-ai-learning",
+  "day": 10,
+  "lessonId": "aea-cost-log",
+  "note": "讲课稿依据练习项目 qingyou-agent 的 cost.js、prices.json、run.js 和本地练习模型的真实运行输出与 logs/costs.csv。"
+ },
+ "summary": {
+  "takeaways": [
+   "每次运行往 logs/costs.csv 记一行：步数、输入输出 token、费用、耗时、停止原因",
+   "费用是输入 token 乘输入价加输出 token 乘输出价，再除以一百万；价格没填就显示 price not filled in",
+   "10 次运行共 18 步、4362 个输入 token、498 个输出 token，步数多的那一句最费"
+  ],
+  "quiz": [
+   {
+    "id": "q1-row",
+    "slideId": "idea",
+    "question": "What does one line of costs.csv record?",
+    "questionZh": "costs.csv 里的一行记录什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "One customer",
+      "labelZh": "一位客户"
+     },
+     {
+      "id": "b",
+      "label": "One tool",
+      "labelZh": "一个工具"
+     },
+     {
+      "id": "c",
+      "label": "One run: steps, tokens, cost, time and why it stopped",
+      "labelZh": "一次运行：步数、token、费用、耗时和停止原因"
+     },
+     {
+      "id": "d",
+      "label": "One price",
+      "labelZh": "一个价格"
+     }
+    ],
+    "answer": "c",
+    "explanation": "每次运行追加一行：时间、模型、步数、输入和输出 token、费用、耗时、结束原因。",
+    "explanationEn": "Each run appends one line: time, model, steps, input and output tokens, cost, duration and stop reason."
+   },
+   {
+    "id": "q2-formula",
+    "slideId": "method",
+    "question": "How does cost.js compute the cost of a run?",
+    "questionZh": "cost.js 怎么算一次运行的费用？",
+    "options": [
+     {
+      "id": "a",
+      "label": "(input tokens x input price + output tokens x output price) / 1,000,000",
+      "labelZh": "(输入 token × 输入价 + 输出 token × 输出价) ÷ 一百万"
+     },
+     {
+      "id": "b",
+      "label": "Steps times a fixed number",
+      "labelZh": "步数乘一个固定的数"
+     },
+     {
+      "id": "c",
+      "label": "Only the output tokens times the price",
+      "labelZh": "只用输出 token 乘价格"
+     },
+     {
+      "id": "d",
+      "label": "It reads the cost from the model reply",
+      "labelZh": "从模型回复里直接读"
+     }
+    ],
+    "answer": "a",
+    "explanation": "输入和输出各乘各的每百万 token 价格，加起来，再除以一百万。",
+    "explanationEn": "Input and output tokens are each multiplied by their price per million, added up and divided by one million."
+   },
+   {
+    "id": "q3-null",
+    "slideId": "method",
+    "question": "A model's price in prices.json is null. What does the last line show for cost?",
+    "questionZh": "prices.json 里某个模型的价格是 null，最后一行的 cost 显示什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "US$0.000000",
+      "labelZh": "US$0.000000"
+     },
+     {
+      "id": "b",
+      "label": "An error that stops the run",
+      "labelZh": "报错，运行中止"
+     },
+     {
+      "id": "c",
+      "label": "A guessed price",
+      "labelZh": "一个猜出来的价格"
+     },
+     {
+      "id": "d",
+      "label": "price not filled in",
+      "labelZh": "price not filled in"
+     }
+    ],
+    "answer": "d",
+    "explanation": "价格没填就不算，显示 price not filled in，csv 里 usd 那一列留空，不编数字。",
+    "explanationEn": "With no price it does not calculate: it shows price not filled in and leaves the usd column empty."
+   },
+   {
+    "id": "q4-why",
+    "slideId": "verify",
+    "question": "Why is the two-order question's input far more than 1.5 times the single-order one?",
+    "questionZh": "两个订单那一句的输入 token，为什么远不止第一句的 1.5 倍？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The customer wrote a longer sentence only",
+      "labelZh": "只是客户写得长一点"
+     },
+     {
+      "id": "b",
+      "label": "Each extra step resends system, tools and the whole conversation, including earlier tool results",
+      "labelZh": "每多一步，都要把 system、工具说明和整段对话（含前面的工具结果）重发一遍"
+     },
+     {
+      "id": "c",
+      "label": "The practice model charges extra",
+      "labelZh": "练习模型加收费用"
+     },
+     {
+      "id": "d",
+      "label": "The csv adds a bonus",
+      "labelZh": "csv 多算了"
+     }
+    ],
+    "answer": "b",
+    "explanation": "对话越长，每一步越贵：2 步是 483/54，3 步涨到 876/83。",
+    "explanationEn": "The longer the conversation the more each step costs: 483/54 for 2 steps, 876/83 for 3."
+   },
+   {
+    "id": "q5-source",
+    "slideId": "practice",
+    "question": "Where do you get the price of a real model for prices.json?",
+    "questionZh": "真模型的价格应该从哪里来？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Any blog post you find",
+      "labelZh": "随便一篇博客"
+     },
+     {
+      "id": "b",
+      "label": "Memory, it is about the same everywhere",
+      "labelZh": "凭印象，各家差不多"
+     },
+     {
+      "id": "c",
+      "label": "Anthropic's official pricing page, per million tokens, input and output separately",
+      "labelZh": "Anthropic 官网的定价页，每百万 token，输入输出分开"
+     },
+     {
+      "id": "d",
+      "label": "The practice model's prices",
+      "labelZh": "练习模型的价格"
+     }
+    ],
+    "answer": "c",
+    "explanation": "价格会变，各模型不同：只从官网定价页抄，看清单位是每百万 token。",
+    "explanationEn": "Prices change and differ per model: copy them only from the official pricing page, per million tokens."
+   }
+  ],
+  "next": "Day 11 · 让 Agent 先查退货政策再回答"
+ },
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "开场",
+   "phase": "开场",
+   "segments": [
+    {
+     "id": "welcome-01",
+     "title": "不记账",
+     "text": "一次回答，可能调好几次模型，每次都把整段对话重发一遍。那一次回答到底值多少钱？我心里没底。没底就对了。不记账，谁都说不准。今天就给每次运行记一行。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "一次回答，可能调好几次模型，每次都把整段对话重发一遍。",
+       "tone": "轻松地开场"
+      },
+      {
+       "who": "xiaolin",
+       "text": "那一次回答到底值多少钱？我心里没底。",
+       "tone": "挠头"
+      },
+      {
+       "who": "xiaofei",
+       "text": "没底就对了。不记账，谁都说不准。今天就给每次运行记一行。",
+       "tone": "笑着"
+      }
+     ],
+     "tone": "humor"
+    },
+    {
+     "id": "welcome-02",
+     "title": "你看右边",
+     "text": "你看右边，这是 costs.csv 的样子，每一行是一次运行。步数、输入和输出 token，都在里面。今天你会做的，还有 10 次运行的汇总。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "你看右边，这是 costs.csv 的样子，每一行是一次运行。步数、输入和输出 token，都在里面。",
+       "say": "你看右边，这是 costs 点 csv 的样子，每一行是一次运行。步数、输入和输出 token，都在里面。",
+       "tone": "指着右边"
+      },
+      {
+       "who": "xiaofei",
+       "text": "今天你会做的，还有 10 次运行的汇总。",
+       "tone": "说清目标"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "title": "每次记一行",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "idea-01",
+     "title": "一行是一次运行",
+     "text": "左边是跑完十句话之后的 costs.csv。每一行，是一次运行。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "左边是跑完十句话之后的 costs.csv。每一行，是一次运行。",
+       "say": "左边是跑完十句话之后的 costs 点 csv。每一行，是一次运行。",
+       "tone": "指着表格"
+      }
+     ]
+    },
+    {
+     "id": "idea-02",
+     "title": "步数和 token",
+     "text": "steps 是这次问了几次模型。后面两列，是几次调用加起来的输入和输出 token。每要一次工具，steps 就加一？对，多问一次模型。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "steps 是这次问了几次模型。后面两列，是几次调用加起来的输入和输出 token。",
+       "tone": "一列一列讲"
+      },
+      {
+       "who": "xiaolin",
+       "text": "每要一次工具，steps 就加一？",
+       "tone": "确认一下"
+      },
+      {
+       "who": "xiaohua",
+       "text": "对，多问一次模型。",
+       "tone": "点头"
+      }
+     ]
+    },
+    {
+     "id": "idea-03",
+     "title": "费用和结束原因",
+     "text": "usd 是费用，价格没填，这一列就空着。stop 是为什么停，end_turn 就是正常说完。亮起来的这一行，是两个订单的那一句。看它的步数。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "usd 是费用，价格没填，这一列就空着。stop 是为什么停，end_turn 就是正常说完。",
+       "say": "usd 是费用，价格没填，这一列就空着。stop 是为什么停，end turn 就是正常说完。",
+       "tone": "接着讲"
+      },
+      {
+       "who": "xiaofei",
+       "text": "亮起来的这一行，是两个订单的那一句。看它的步数。",
+       "tone": "指一下"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "cost.js",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "method-01",
+     "title": "二十行",
+     "text": "看左边，cost.js 一共二十行，我们看后面十二行，它做两件事：算费用，写一行记录。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "看左边，cost.js 一共二十行，我们看后面十二行，它做两件事：算费用，写一行记录。",
+       "say": "看左边，cost 点 js 一共二十行，我们看后面十二行，它做两件事：算费用，写一行记录。",
+       "tone": "指着代码"
+      }
+     ]
+    },
+    {
+     "id": "method-02",
+     "title": "公式和价格",
+     "text": "第十一行是公式：输入 token 乘输入价，加上输出 token 乘输出价，再除以一百万。价格在右边的 prices.json 里。mock 是 0，真模型的价格是 null。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "第十一行是公式：输入 token 乘输入价，加上输出 token 乘输出价，再除以一百万。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaohua",
+       "text": "价格在右边的 prices.json 里。mock 是 0，真模型的价格是 null。",
+       "say": "价格在右边的 prices 点 json 里。mock 是 0，真模型的价格是 null。",
+       "tone": "接着指"
+      }
+     ]
+    },
+    {
+     "id": "method-03",
+     "title": "价格自己填",
+     "text": "价格是 null，cost.js 就不算，显示 price not filled in。不会替你编一个数。那真模型的价格，我从哪抄？Anthropic 官网的定价页。每百万 token 多少美元，输入输出分开。这里不替你写数字。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "价格是 null，cost.js 就不算，显示 price not filled in。不会替你编一个数。",
+       "say": "价格是 null，cost 点 js 就不算，显示 price not filled in。不会替你编一个数。",
+       "tone": "强调"
+      },
+      {
+       "who": "xiaolin",
+       "text": "那真模型的价格，我从哪抄？",
+       "tone": "举手问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "Anthropic 官网的定价页。每百万 token 多少美元，输入输出分开。这里不替你写数字。",
+       "tone": "交代清楚"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "课堂提问",
+   "phase": "提问",
+   "segments": [
+    {
+     "id": "check-01",
+     "title": "考考你",
+     "text": "考考你。把两个价格都临时改成一百万，只是验算用的测试数，不是任何模型的价格。输入 483，输出 54，cost 是多少？",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "考考你。把两个价格都临时改成一百万，只是验算用的测试数，不是任何模型的价格。输入 483，输出 54，cost 是多少？",
+       "tone": "抛出问题"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "check-cost",
+    "kind": "choice",
+    "feedback": {
+     "correct": {
+      "text": "对。483 加 54 是 537，乘一百万再除以一百万，正好是 537。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "对。483 加 54 是 537，乘一百万再除以一百万，正好是 537。",
+        "tone": "肯定地"
+       }
+      ]
+     },
+     "wrong:zero": {
+      "text": "我以为 mock 永远是 0。是价格决定的。价格改成一百万，算出来就不是 0。",
+      "lines": [
+       {
+        "who": "xiaolin",
+        "text": "我以为 mock 永远是 0。",
+        "tone": "不好意思"
+       },
+       {
+        "who": "xiaofei",
+        "text": "是价格决定的。价格改成一百万，算出来就不是 0。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "wrong:input": {
+      "text": "输出也要算。输入和输出各乘各的价格，再加起来。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "输出也要算。输入和输出各乘各的价格，再加起来。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "other": {
+      "text": "再看右边的公式：输入和输出，都要乘价格。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "再看右边的公式：输入和输出，都要乘价格。",
+        "tone": "轻声引导"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "答案是 537。483 乘一百万，加 54 乘一百万，再除以一百万。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "答案是 537。483 乘一百万，加 54 乘一百万，再除以一百万。",
+        "tone": "平稳地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo",
+   "title": "老师来跑一次",
+   "phase": "演示",
+   "segments": [
+    {
+     "id": "demo-01",
+     "title": "一条命令",
+     "text": "我来跑一次，还是 QY-1043 那一句，你已经很熟了。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "我来跑一次，还是 QY-1043 那一句，你已经很熟了。",
+       "tone": "边打字边说"
+      }
+     ]
+    },
+    {
+     "id": "demo-02",
+     "title": "看输出",
+     "text": "看右边。最后一行末尾，多了 cost，数是 0。下面是 costs.csv 里多出来的一行。model 是 mock，steps 是 2，token 是 483 和 54。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边。最后一行末尾，多了 cost，数是 0。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaohua",
+       "text": "下面是 costs.csv 里多出来的一行。model 是 mock，steps 是 2，token 是 483 和 54。",
+       "say": "下面是 costs 点 csv 里多出来的一行。model 是 mock，steps 是 2，token 是 483 和 54。",
+       "tone": "接着指"
+      }
+     ]
+    },
+    {
+     "id": "demo-03",
+     "title": "为什么是 0",
+     "text": "usd 为什么是 0？练习模型不收费，价格是 0。时间和耗时每次都不同，别当成出错。",
+     "lines": [
+      {
+       "who": "xiaolin",
+       "text": "usd 为什么是 0？",
+       "tone": "举手"
+      },
+      {
+       "who": "xiaofei",
+       "text": "练习模型不收费，价格是 0。时间和耗时每次都不同，别当成出错。",
+       "tone": "解释"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "你来做",
+   "phase": "你来做",
+   "segments": [
+    {
+     "id": "practice-01",
+     "title": "放文件，跑一次",
+     "text": "轮到你了。两个文件放进 qingyou-agent，先跑一次，打开 logs 里的 costs.csv。看不懂 cost.js，复制右边第一段发给 AI，让它讲。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "轮到你了。两个文件放进 qingyou-agent，先跑一次，打开 logs 里的 costs.csv。",
+       "say": "轮到你了。两个文件放进 qingyou-agent，先跑一次，打开 logs 里的 costs 点 csv。",
+       "tone": "把机会交给听课的人"
+      },
+      {
+       "who": "xiaohua",
+       "text": "看不懂 cost.js，复制右边第一段发给 AI，让它讲。",
+       "say": "看不懂 cost 点 js，复制右边第一段发给 AI，让它讲。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "practice-02",
+     "title": "改价格，连问十句",
+     "text": "然后把 mock 的价格改成 null 看一眼，再改成一百万验算，每次验完都改回 0。最后连问十句话，右边第二段是十条命令和汇总命令。汇总我自己用命令核对一遍，不光听 AI 的。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "然后把 mock 的价格改成 null 看一眼，再改成一百万验算，每次验完都改回 0。",
+       "tone": "交代清楚"
+      },
+      {
+       "who": "xiaofei",
+       "text": "最后连问十句话，右边第二段是十条命令和汇总命令。",
+       "tone": "继续讲"
+      },
+      {
+       "who": "xiaolin",
+       "text": "汇总我自己用命令核对一遍，不光听 AI 的。",
+       "tone": "认真地"
+      }
+     ]
+    },
+    {
+     "id": "practice-03",
+     "title": "对照左边打勾",
+     "text": "作业里不要写任何价格数字。对照左边四条打勾，没做到的点“没做到”。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "作业里不要写任何价格数字。对照左边四条打勾，没做到的点“没做到”。",
+       "tone": "温和地"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "cost-log-run",
+    "kind": "task",
+    "spec": {
+     "version": 1,
+     "task": "把 cost.js 和 prices.json 放进 qingyou-agent，跑一次看 costs.csv，再改价格验算，然后连问 10 句话做汇总，把作业单填完。真模型的价格不要自己写数字。",
+     "prompt": "下面是 cost.js 和 prices.json。请用大白话讲：1）每次运行后 cost.js 往哪个文件写什么？2）费用是怎么算出来的？3）prices.json 里某个模型的价格是 null 时会怎样？不要改代码。\n\n【cost.js】\n// Day 10: one line per run in logs/costs.csv — steps, tokens, cost and time.\nimport { appendFileSync, existsSync, mkdirSync, readFileSync } from \"node:fs\";\n\nconst PRICES = JSON.parse(readFileSync(new URL(\"./prices.json\", import.meta.url), \"utf8\"));\nconst FILE = new URL(\"./logs/costs.csv\", import.meta.url);\n\n/** Cost in US dollars from the per-million-token prices you filled in prices.json; null when a price is missing. */\nexport function costOf(model, usage) {\n  const price = PRICES[model];\n  if (!price || price.input_per_mtok == null || price.output_per_mtok == null) return null;\n  return (usage.input_tokens * price.input_per_mtok + usage.output_tokens * price.output_per_mtok) / 1_000_000;\n}\n\nexport function recordRun(run) {\n  const usd = costOf(run.model, run.usage);\n  mkdirSync(new URL(\"./logs/\", import.meta.url), { recursive: true });\n  if (!existsSync(FILE)) appendFileSync(FILE, \"at,model,steps,input_tokens,output_tokens,usd,ms,stop\\n\");\n  appendFileSync(FILE, [run.at, run.model, run.steps, run.usage.input_tokens, run.usage.output_tokens, usd ?? \"\", run.ms, run.stopReason].join(\",\") + \"\\n\");\n  return { usd, text: usd == null ? \"price not filled in\" : `US$${usd.toFixed(6)}` };\n}\n\n【prices.json】\n{\n  \"_how\": \"按 Anthropic 官网定价页填每百万 token 的美元价格（input / output），填完 cost.js 才能算出每次运行花了多少。练习模型不收费，保持 0。\",\n  \"claude-opus-5-5\": { \"input_per_mtok\": null, \"output_per_mtok\": null },\n  \"claude-haiku-5-5\": { \"input_per_mtok\": null, \"output_per_mtok\": null },\n  \"mock\": { \"input_per_mtok\": 0, \"output_per_mtok\": 0 }\n}",
+     "checks": [
+      {
+       "id": "one-run",
+       "text": "跑一次：最后一行是 cost: US$0.000000，csv 里 model 是 mock、steps 是 2、token 是 483 和 54",
+       "good": "最后一行末尾是 cost: US$0.000000，costs.csv 新增一行 ...,mock,2,483,54,0,...,end_turn"
+      },
+      {
+       "id": "null-price",
+       "text": "价格改成 null 后 cost 是 price not filled in，csv 的 usd 一列空着，然后已改回 0",
+       "good": "cost 是 price not filled in，csv 里 usd 那一列是空的，prices.json 里 mock 已改回 0"
+      },
+      {
+       "id": "check-math",
+       "text": "两个价格临时改成 1000000，cost 是 US$537.000000，等于 483 加 54，验完改回 0",
+       "good": "cost 是 US$537.000000，作业里写了 483 + 54 = 537，prices.json 已改回 0"
+      },
+      {
+       "id": "ten-summary",
+       "text": "10 次汇总是 10 次、总步数 18、总输入 4362、总输出 498，用 awk 核对过，没有写任何价格数字",
+       "good": "汇总是 runs=10 steps=18 in=4362 out=498，作业里没有出现任何模型价格数字"
+      }
+     ],
+     "reference": "# Day 10 作业\n\n## 一次运行\n命令：node run.js \"QY-1043 到哪了？\"\n最后一行的 cost：stop: end_turn · steps: 2 · tokens in/out: 483/54 · decision: where_is · cost: US$0.000000\ncosts.csv 里多出来的那一行：2026-12-18T05:15:27.080Z,mock,2,483,54,0,20,end_turn（时间和耗时每次不同）\n\n## 价格没填时\n我把 mock 的价格改成 null，cost 变成：cost: price not filled in\nusd 那一列：空的，那一行是 ...,mock,2,483,54,,3,end_turn\n\n## 验算\n我把 mock 的两个价格都临时改成 1000000，cost 变成：US$537.000000\n和 输入 + 输出 token 相比：483 + 54 = 537，一致，说明 cost.js 的算法是 (输入 × 输入价 + 输出 × 输出价) ÷ 一百万。\n（验完改回 0）\n\n## 10 次运行\n| # | 客户的话 | 步数 | 输入 token | 输出 token |\n| --- | --- | --- | --- | --- |\n| 1 | QY-1043 到哪了？ | 2 | 483 | 54 |\n| 2 | QY-1041 的床品洗了一次就起球，能退吗 | 2 | 490 | 53 |\n| 3 | 我上周买的地毯还没到 | 1 | 194 | 32 |\n| 4 | 你们周末发货吗？ | 1 | 193 | 29 |\n| 5 | 查订单 QY-999 | 1 | 194 | 34 |\n| 6 | 帮我查一下 QY-1042 和 QY-1046 | 3 | 876 | 83 |\n| 7 | qy1045 能退吗 | 2 | 486 | 53 |\n| 8 | QY-1044 取消 | 2 | 482 | 54 |\n| 9 | QY-1046 取消 | 2 | 481 | 53 |\n| 10 | QY-1047 想退货 | 2 | 483 | 53 |\n\n## 汇总\n总次数：10\n总步数：18（平均 1.8 步）\n总输入 token：4362\n总输出 token：498\n最费 token 的一句话：帮我查一下 QY-1042 和 QY-1046，3 步，输入 876、输出 83。\n\n## 要说明的\n练习模型的 token 是怎么来的：练习模型按请求内容的字符数除以 4 估出来的，只是估算，不是账单数字。真模型每次回复里自带 usage，那才是真数。\n真模型的价格去哪里查：Anthropic 官网的定价页。把每百万 token 的美元价格填进 prices.json，填之前 cost 会显示 price not filled in。\n"
+    },
+    "feedback": {
+     "correct": {
+      "text": "四条都过了。你现在能说出一次运行花了多少 token，也知道价格要自己去抄。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "四条都过了。你现在能说出一次运行花了多少 token，也知道价格要自己去抄。",
+        "tone": "高兴地"
+       }
+      ]
+     },
+     "wrong:one-run": {
+      "text": "先看最后一行有没有 cost。没有的话，确认 cost.js 和 agent.js 在同一层。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "先看最后一行有没有 cost。没有的话，确认 cost.js 和 agent.js 在同一层。",
+        "say": "先看最后一行有没有 cost。没有的话，确认 cost 点 js 和 agent 点 js 在同一层。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:null-price": {
+      "text": "价格改成 null，cost 应该是 price not filled in，csv 的 usd 一列是空的。验完要改回数字 0。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "价格改成 null，cost 应该是 price not filled in，csv 的 usd 一列是空的。验完要改回数字 0。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "wrong:check-math": {
+      "text": "改成一百万之后，cost 是 537，正好是 483 加 54。如果不是，检查两个价格是不是都改了。我只改了输入价。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "改成一百万之后，cost 是 537，正好是 483 加 54。如果不是，检查两个价格是不是都改了。",
+        "tone": "清楚地"
+       },
+       {
+        "who": "xiaolin",
+        "text": "我只改了输入价。",
+        "tone": "不好意思地"
+       }
+      ]
+     },
+     "wrong:ten-summary": {
+      "text": "汇总以你自己 csv 里的数为准，用 awk 核对。作业里不要写价格，那是你自己去官网抄的。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "汇总以你自己 csv 里的数为准，用 awk 核对。作业里不要写价格，那是你自己去官网抄的。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "other": {
+      "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+        "tone": "宽慰地"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+        "tone": "宽慰地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "verify",
+   "title": "对着汇总核对",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "verify-01",
+     "title": "十次汇总",
+     "text": "看右边。十次运行，总步数十八，平均一点八步。总输入四千三百六十二，总输出四百九十八。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "看右边。十次运行，总步数十八，平均一点八步。总输入四千三百六十二，总输出四百九十八。",
+       "tone": "念给你听"
+      }
+     ]
+    },
+    {
+     "id": "verify-02",
+     "title": "最费的一句",
+     "text": "左边亮起来的这一行，两个订单那一句，三步，输入 876，输出 83，是十句里最费的。步数才三步，怎么就多这么多？",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "左边亮起来的这一行，两个订单那一句，三步，输入 876，输出 83，是十句里最费的。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaolin",
+       "text": "步数才三步，怎么就多这么多？",
+       "tone": "不解地问"
+      }
+     ]
+    },
+    {
+     "id": "verify-03",
+     "title": "核对一次",
+     "text": "每多一步，就要把 system、工具说明和前面的结果，再发一遍。所以输入涨得比步数快。下面这条命令，你自己核对一次，数要和 AI 说的一致。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "每多一步，就要把 system、工具说明和前面的结果，再发一遍。所以输入涨得比步数快。",
+       "tone": "解释"
+      },
+      {
+       "who": "xiaohua",
+       "text": "下面这条命令，你自己核对一次，数要和 AI 说的一致。",
+       "tone": "补一句"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "title": "小结",
+   "phase": "小结",
+   "segments": [
+    {
+     "id": "wrap-01",
+     "title": "三句话",
+     "text": "今天三句话，你记下来：每次运行记一行；费用是输入输出各乘价格再除以一百万；价格自己去官网抄。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "今天三句话，你记下来：每次运行记一行；费用是输入输出各乘价格再除以一百万；价格自己去官网抄。",
+       "tone": "总结"
+      }
+     ]
+    },
+    {
+     "id": "wrap-02",
+     "title": "再练一次",
+     "text": "迁移题：对比两句话的步数和 token，说出第二句为什么多得多。明天让 Agent 先查退货政策再回答。先做完五道小测。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "迁移题：对比两句话的步数和 token，说出第二句为什么多得多。",
+       "tone": "布置"
+      },
+      {
+       "who": "xiaofei",
+       "text": "明天让 Agent 先查退货政策再回答。先做完五道小测。",
+       "tone": "预告"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

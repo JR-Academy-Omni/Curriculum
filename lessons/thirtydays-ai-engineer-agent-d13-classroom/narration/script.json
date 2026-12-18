@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d13-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 13 · 记住这次对话前面说过的",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 13,
+    "lessonId": "aea-conversation-memory",
+    "note": "依据 Day 13 课文、练习项目 qingyou-agent 的 chat.js 与 agent.js 的 runTurn，以及练习模型的真实运行输出。"
+  },
+  "summary": {
+    "takeaways": [
+      "模型接口不保存任何东西，“记得”是程序每次把前面的对话再发一遍",
+      "chat.js 里 const conversation 在循环外面只建一次，每句话都传给 runTurn",
+      "把它换成空数组，第 2 句就变回 ask_order，记忆没了；订单状态每轮仍要重新查"
+    ],
+    "quiz": [
+      {
+        "id": "q1-memory",
+        "slideId": "idea",
+        "question": "Where does a conversation's memory live in this agent?",
+        "questionZh": "这个 Agent 里，对话的记忆存在哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In the model API between requests",
+            "labelZh": "模型接口里，两次请求之间"
+          },
+          {
+            "id": "b",
+            "label": "In the messages array the program sends each time",
+            "labelZh": "程序每次发出去的 messages 数组里"
+          },
+          {
+            "id": "c",
+            "label": "In the system prompt file",
+            "labelZh": "system-prompt.md 文件里"
+          },
+          {
+            "id": "d",
+            "label": "In the tool results folder",
+            "labelZh": "工具结果文件夹里"
+          }
+        ],
+        "answer": "b",
+        "explanation": "接口不保存任何东西，记忆就是程序每次重发的对话数组。",
+        "explanationEn": "The API stores nothing; memory is the conversation array the program resends."
+      },
+      {
+        "id": "q2-run",
+        "slideId": "idea",
+        "question": "Why does running the follow-up question alone with node run.js ask for the order number?",
+        "questionZh": "为什么单独运行 node run.js \"那我能取消吗？\" 会问订单号？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The tool is missing",
+            "labelZh": "工具丢了"
+          },
+          {
+            "id": "b",
+            "label": "The policy file is empty",
+            "labelZh": "政策文件是空的"
+          },
+          {
+            "id": "c",
+            "label": "Each run.js starts from an empty conversation",
+            "labelZh": "每次运行 run.js 都从空对话开始"
+          },
+          {
+            "id": "d",
+            "label": "The model refuses short messages",
+            "labelZh": "模型不接短句"
+          }
+        ],
+        "answer": "c",
+        "explanation": "run.js 每次从空对话开始，这一轮里没出现过订单号，decision 是 ask_order。",
+        "explanationEn": "Each run.js run starts with an empty conversation, so there is no order number and the decision is ask_order."
+      },
+      {
+        "id": "q3-line",
+        "slideId": "method",
+        "question": "In chat.js, why is const conversation created outside the loop?",
+        "questionZh": "chat.js 里 conversation 为什么建在循环外面？",
+        "options": [
+          {
+            "id": "a",
+            "label": "So it is created once and every turn adds to the same array",
+            "labelZh": "只建一次，每一轮都往同一个数组里加"
+          },
+          {
+            "id": "b",
+            "label": "So the loop runs faster",
+            "labelZh": "让循环跑得更快"
+          },
+          {
+            "id": "c",
+            "label": "So the tools load earlier",
+            "labelZh": "让工具更早加载"
+          },
+          {
+            "id": "d",
+            "label": "So the answer is shorter",
+            "labelZh": "让回答更短"
+          }
+        ],
+        "answer": "a",
+        "explanation": "放在循环里面，每句话都会新建一个空数组，记忆就没了。",
+        "explanationEn": "Inside the loop, every turn would get a new empty array and the memory would be lost."
+      },
+      {
+        "id": "q4-lost",
+        "slideId": "verify",
+        "question": "After replacing conversation with an empty array in both runTurn calls, what is the second reply's decision?",
+        "questionZh": "把两处 runTurn 的 conversation 都换成空数组后，第二句的 decision 是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "cannot_cancel_in_transit",
+            "labelZh": "cannot_cancel_in_transit"
+          },
+          {
+            "id": "b",
+            "label": "where_is",
+            "labelZh": "where_is"
+          },
+          {
+            "id": "c",
+            "label": "return_ok",
+            "labelZh": "return_ok"
+          },
+          {
+            "id": "d",
+            "label": "ask_order",
+            "labelZh": "ask_order"
+          }
+        ],
+        "answer": "d",
+        "explanation": "没有记忆，第二句又变回 ask_order，和分两次跑 run.js 一样。",
+        "explanationEn": "Without memory the second turn is ask_order again, like two separate run.js runs."
+      },
+      {
+        "id": "q5-status",
+        "slideId": "verify",
+        "question": "In the third turn the agent called lookup_order again. Why?",
+        "questionZh": "第三轮 Agent 又调了 lookup_order，为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It forgot the order number",
+            "labelZh": "它忘了订单号"
+          },
+          {
+            "id": "b",
+            "label": "It remembers which order, but the status can change so it checks again",
+            "labelZh": "记得是哪张订单，但状态会变，所以重新查"
+          },
+          {
+            "id": "c",
+            "label": "The policy tool failed",
+            "labelZh": "政策工具出错了"
+          },
+          {
+            "id": "d",
+            "label": "The loop repeated by mistake",
+            "labelZh": "循环重复了"
+          }
+        ],
+        "answer": "b",
+        "explanation": "记住的是哪张订单，不是它的状态。",
+        "explanationEn": "It remembers which order, not its status, which can change."
+      }
+    ],
+    "next": "Day 14 · 对话太长时决定留什么"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "记住这次对话前面说过的",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "开场",
+          "text": "客户很少把每句话都说全。先问“QY-1042 到哪了”，下一句多半就是“那我能取消吗”。我以前就这么问，从来不会再报一遍订单号。可 Agent 如果每句话都当第一次见面，就只会回：请把订单号发给我。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "客户很少把每句话都说全。先问“QY-1042 到哪了”，下一句多半就是“那我能取消吗”。",
+              "tone": "自然地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我以前就这么问，从来不会再报一遍订单号。",
+              "tone": "笑着说"
+            },
+            {
+              "who": "xiaofei",
+              "text": "可 Agent 如果每句话都当第一次见面，就只会回：请把订单号发给我。",
+              "tone": "学机器人腔"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成果",
+          "text": "你看右边，这是下课时你会有的东西。三句话，后两句都没带订单号，每一轮查的都是 QY-1042。还有一次“把记忆去掉”的对照，让你看见记忆到底藏在哪一行。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的东西。三句话，后两句都没带订单号，每一轮查的都是 QY-1042。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "还有一次“把记忆去掉”的对照，让你看见记忆到底藏在哪一行。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "模型没有记忆，是程序每次把前面的再发一遍",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "单独运行",
+          "text": "先看左边。“那我能取消吗”单独运行 run.js，没有任何订单号。它回的是 ask_order：麻烦把订单号发给我。没调任何工具。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "先看左边。“那我能取消吗”单独运行 run.js，没有任何订单号。",
+              "say": "先看左边。“那我能取消吗”单独运行 run 点 js，没有任何订单号。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "它回的是 ask_order：麻烦把订单号发给我。没调任何工具。",
+              "say": "它回的是 ask order：麻烦把订单号发给我。没调任何工具。",
+              "tone": "读给你听"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "为什么问",
+          "text": "可它刚才不是查过 QY-1042 了吗？那是上一次运行。run.js 每次都从一个空对话开始，这一轮里没出现过 QY-1042。“那”指哪张单，它没处知道，只好问你。",
+          "lines": [
+            {
+              "who": "xiaolin",
+              "text": "可它刚才不是查过 QY-1042 了吗？",
+              "tone": "疑惑地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "那是上一次运行。run.js 每次都从一个空对话开始，这一轮里没出现过 QY-1042。",
+              "say": "那是上一次运行。run 点 js 每次都从一个空对话开始，这一轮里没出现过 QY-1042。",
+              "tone": "耐心解释"
+            },
+            {
+              "who": "xiaofei",
+              "text": "“那”指哪张单，它没处知道，只好问你。",
+              "tone": "点题"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "记忆是哪来的",
+          "text": "很多人以为模型自己记着上一句。其实接口不保存任何东西。每次请求收到的，都是一份完整的对话记录。“记得”，是程序每次把前面的对话原样再发一遍。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "很多人以为模型自己记着上一句。其实接口不保存任何东西。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "每次请求收到的，都是一份完整的对话记录。“记得”，是程序每次把前面的对话原样再发一遍。",
+              "tone": "清楚地讲"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "记忆就是循环外面的一个数组",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "conversation",
+          "text": "看左边 chat.js。亮起来的第一行，const conversation，一个空数组。就这么一行？对，它在循环外面，整个程序只建一次。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "看左边 chat.js。亮起来的第一行，const conversation，一个空数组。",
+              "say": "看左边 chat 点 js。亮起来的第一行，const conversation，一个空数组。",
+              "tone": "指着代码"
+            },
+            {
+              "who": "xiaolin",
+              "text": "就这么一行？",
+              "tone": "惊讶地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，它在循环外面，整个程序只建一次。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "每句都传它",
+          "text": "再看循环里，每一句话都是 runTurn conversation，把同一个数组传进去。客户的话和模型的回复，都被 runTurn 记进这个数组里。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再看循环里，每一句话都是 runTurn conversation，把同一个数组传进去。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "客户的话和模型的回复，都被 runTurn 记进这个数组里。",
+              "tone": "补充"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "整个再发",
+          "text": "下一句来了，runTurn 把整个数组再发给模型。这就是“记得”。那把它放到循环里面，每句都新建一个，记忆就没了？一会儿我们就亲手试这个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "下一句来了，runTurn 把整个数组再发给模型。这就是“记得”。",
+              "tone": "总结"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那把它放到循环里面，每句都新建一个，记忆就没了？",
+              "tone": "抢着问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "一会儿我们就亲手试这个。",
+              "tone": "留个悬念"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "提问",
+          "text": "考考你。第三句“那它现在到哪了”，也没带订单号。Agent 怎么知道是 QY-1042？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。第三句“那它现在到哪了”，也没带订单号。Agent 怎么知道是 QY-1042？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-memory",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。接口什么都不存，是程序每次把前面的对话整个再发一遍。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。接口什么都不存，是程序每次把前面的对话整个再发一遍。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:api": {
+            "text": "我一开始也这么想。接口两次请求之间什么都不保存。记忆在你自己的程序里，就是那个数组。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我一开始也这么想。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "接口两次请求之间什么都不保存。记忆在你自己的程序里，就是那个数组。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:guess": {
+            "text": "不是猜。猜的话，换一张订单就会猜错。看看左边那个数组里存了什么。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "不是猜。猜的话，换一张订单就会猜错。看看左边那个数组里存了什么。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边那段代码，conversation 是谁在保存，又是谁在重发？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边那段代码，conversation 是谁在保存，又是谁在重发？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：程序每次把前面的对话整个再发一遍，记忆就在那个数组里。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：程序每次把前面的对话整个再发一遍，记忆就在那个数组里。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：把两句话放进同一段对话",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "运行",
+          "text": "同样两句话，这次用 chat.js 放进同一段对话。左边就这一条命令。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "同样两句话，这次用 chat.js 放进同一段对话。左边就这一条命令。",
+              "say": "同样两句话，这次用 chat 点 js 放进同一段对话。左边就这一条命令。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "结果",
+          "text": "看右边亮起来的几行。第二句没有订单号，括号里却是 lookup_order，再 search_policy。它自己知道是 QY-1042。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边亮起来的几行。第二句没有订单号，括号里却是 lookup_order，再 search_policy。",
+              "say": "看右边亮起来的几行。第二句没有订单号，括号里却是 lookup order，再 search policy。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "它自己知道是 QY-1042。",
+              "tone": "惊喜地"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "解读",
+          "text": "decision 是 cannot_cancel_in_transit。运输中的订单不能取消，引用的是第 7 条。还告诉你包裹到了以后，三十天内可以申请退货。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "decision 是 cannot_cancel_in_transit。运输中的订单不能取消，引用的是第 7 条。",
+              "say": "decision 是 cannot cancel in transit。运输中的订单不能取消，引用的是第 7 条。",
+              "tone": "念出来"
+            },
+            {
+              "who": "xiaohua",
+              "text": "还告诉你包裹到了以后，三十天内可以申请退货。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先读懂",
+          "text": "轮到你了。第一段，把 chat.js 那几行发给 AI，让它指出记忆在哪一行。不用急着改代码，先能指着那一行说出来。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。第一段，把 chat.js 那几行发给 AI，让它指出记忆在哪一行。",
+              "say": "轮到你了。第一段，把 chat 点 js 那几行发给 AI，让它指出记忆在哪一行。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "不用急着改代码，先能指着那一行说出来。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "跑三条命令",
+          "text": "第二段是三条命令。先分两次跑 run.js，看第二句问你订单号。再跑三句的 chat.js，作业单第二、三轮的客户话里都没有订单号。我第一次想用 run.js 测记忆，怎么测都测不出来。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第二段是三条命令。先分两次跑 run.js，看第二句问你订单号。",
+              "say": "第二段是三条命令。先分两次跑 run 点 js，看第二句问你订单号。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaohua",
+              "text": "再跑三句的 chat.js，作业单第二、三轮的客户话里都没有订单号。",
+              "say": "再跑三句的 chat 点 js，作业单第二、三轮的客户话里都没有订单号。",
+              "tone": "补一句"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我第一次想用 run.js 测记忆，怎么测都测不出来。",
+              "say": "我第一次想用 run 点 js 测记忆，怎么测都测不出来。",
+              "tone": "现身说法"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "亲手弄丢",
+          "text": "最后一步：临时把 conversation 换成空数组再跑，第二句会变回 ask_order。看完马上改回去，再把作业单填完，对照左边四条打勾。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "最后一步：临时把 conversation 换成空数组再跑，第二句会变回 ask_order。",
+              "say": "最后一步：临时把 conversation 换成空数组再跑，第二句会变回 ask order。",
+              "tone": "温和地"
+            },
+            {
+              "who": "xiaofei",
+              "text": "看完马上改回去，再把作业单填完，对照左边四条打勾。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "memory-run",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "在 qingyou-agent 文件夹里先分两次运行 run.js，再用 chat.js 跑三轮对话，临时把 conversation 换成空数组看记忆消失，改回去，并填完作业单。",
+          "prompt": "下面是客服 Agent 的 chat.js 和 agent.js 里的 runTurn 函数。请用大白话回答，并指出具体代码行：\n1）conversation 这个数组在哪里创建、创建几次？\n2）runTurn 每次调模型时，发出去的 messages 里有什么？\n3）如果每句话都传一个新的空数组 []，会发生什么？\n4）模型的接口自己会记得上一次请求吗？\n\n【chat.js 第 8–17 行】\nconst conversation = [];\nconst customer = process.env.CUSTOMER ?? null;\nconst show = (run) => console.log(`agent: ${run.answer}\\n  (${run.tools.join(\" → \") || \"no tools\"} · stop: ${run.stopReason}${run.decision ? ` · ${run.decision}` : \"\"})`);\n\nconst scripted = process.argv.slice(2);\nif (scripted.length) {\n  for (const text of scripted) {\n    console.log(`you: ${text}`);\n    show(await runTurn(conversation, text, { customer }));\n  }",
+          "checks": [
+            {
+              "id": "no-memory",
+              "text": "单独运行 run.js，第 2 句 decision 是 ask_order，没调任何工具",
+              "good": "node run.js \"那我能取消吗？\" 的最后一行是 … decision: ask_order，中间没有 model asks"
+            },
+            {
+              "id": "three-turns",
+              "text": "chat.js 三轮里，第 2、3 轮客户话里没有订单号，查的仍是 QY-1042",
+              "good": "三轮的括号依次是 where_is、cannot_cancel_in_transit、where_is，第 2、3 轮你的话里没有订单号"
+            },
+            {
+              "id": "which-line",
+              "text": "作业单写出记忆在 chat.js 的 const conversation 那一行，只建一次",
+              "good": "“记忆在哪一行”写的是 chat.js 里 conversation 这个数组，在循环外面创建一次，每句都传进 runTurn"
+            },
+            {
+              "id": "lost-memory",
+              "text": "把 conversation 换成空数组后，第 2 句变回 ask_order，并且已经改回去",
+              "good": "作业单写了换成空数组后第 2 句变成 ask_order，chat.js 里已经恢复成 runTurn(conversation, …)"
+            }
+          ],
+          "reference": "# Day 13 作业\n\n## 没有记忆（每句话单独运行 run.js）\n第 1 句：QY-1042 到哪了？  → decision：where_is\n第 2 句：那我能取消吗？  → decision：ask_order\n为什么第 2 句问我订单号：每次运行 run.js 都从一个空对话开始（runTurn([], …）。这一轮里没有任何地方出现过 QY-1042，模型没法知道“那”指哪张单。\n\n## 有记忆（chat.js，三轮）\n| 轮 | 客户说 | 调了哪些工具 | decision |\n| --- | --- | --- | --- |\n| 1 | QY-1042 到哪了？ | lookup_order | where_is |\n| 2 | 那我能取消吗？ | lookup_order → search_policy | cannot_cancel_in_transit |\n| 3 | 好吧，那它现在到哪了？ | lookup_order | where_is |\n\n第 2、3 轮客户都没有再说订单号，Agent 仍然查的是 QY-1042。第 3 轮它又调了一次 lookup_order：记住的是订单号，状态每次都重新查，因为状态会变。\n\n## 记忆在哪一行\nchat.js 里：const conversation = []; 只建一次，每句话都 runTurn(conversation, text, …)，runTurn 把客户的话和模型的回复都 push 进这个数组，下一句再整个发给模型。\n把它改成什么，记忆就没了：把 runTurn(conversation, text, …) 里的 conversation 换成 []，每句话都从空对话开始。改完第 2 句就变成 ask_order。\n\n## 一句话\n模型没有记忆，记忆是程序每次把前面的对话再发一遍。对话越长，每次发的越多，明天（Day 14）要处理的就是这个。\n"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你看清了：记忆不在模型里，在你程序的那个数组里。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你看清了：记忆不在模型里，在你程序的那个数组里。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:no-memory": {
+            "text": "第 2 句如果答对了订单，看看你是不是把两句话写进了同一条 run.js 命令。每条命令只放一句话。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "第 2 句如果答对了订单，看看你是不是把两句话写进了同一条 run.js 命令。每条命令只放一句话。",
+                "say": "第 2 句如果答对了订单，看看你是不是把两句话写进了同一条 run 点 js 命令。每条命令只放一句话。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:three-turns": {
+            "text": "第 2 轮还问订单号的话，先看你运行的是不是 node chat.js。再看 chat.js 在不在根目录。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "第 2 轮还问订单号的话，先看你运行的是不是 node chat.js。再看 chat.js 在不在根目录。",
+                "say": "第 2 轮还问订单号的话，先看你运行的是不是 node chat 点 js。再看 chat 点 js 在不在根目录。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:which-line": {
+            "text": "作业单要写具体。写 chat.js 里 conversation 那一行，在循环外面只建一次。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "作业单要写具体。写 chat.js 里 conversation 那一行，在循环外面只建一次。",
+                "say": "作业单要写具体。写 chat 点 js 里 conversation 那一行，在循环外面只建一次。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:lost-memory": {
+            "text": "chat.js 里有批量和交互两处 runTurn，两处都要换。换完看第 2 句是不是 ask_order，再记得改回去。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "chat.js 里有批量和交互两处 runTurn，两处都要换。换完看第 2 句是不是 ask_order，再记得改回去。",
+                "say": "chat 点 js 里有批量和交互两处 runTurn，两处都要换。换完看第 2 句是不是 ask order，再记得改回去。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "别急，把四条一条一条对着你的终端看，哪条没做到就补上。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "别急，把四条一条一条对着你的终端看，哪条没做到就补上。",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案已经放在右边了，对照着看自己的作业单少了哪一块。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案已经放在右边了，对照着看自己的作业单少了哪一块。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "把记忆弄丢之后",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "改两处",
+          "text": "这是临时改的版本。chat.js 里两处 runTurn 的第一个参数，换成了空数组。批量和交互两个分支，都得改。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这是临时改的版本。chat.js 里两处 runTurn 的第一个参数，换成了空数组。",
+              "say": "这是临时改的版本。chat 点 js 里两处 runTurn 的第一个参数，换成了空数组。",
+              "tone": "带着核对"
+            },
+            {
+              "who": "xiaohua",
+              "text": "批量和交互两个分支，都得改。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "结果",
+          "text": "看左边亮起来的两行。第二句又变回 ask_order，和分两次跑 run.js 一模一样。所以记忆就是那个数组，没有别的地方。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看左边亮起来的两行。第二句又变回 ask_order，和分两次跑 run.js 一模一样。",
+              "say": "看左边亮起来的两行。第二句又变回 ask order，和分两次跑 run 点 js 一模一样。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "所以记忆就是那个数组，没有别的地方。",
+              "tone": "恍然大悟"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "改回去",
+          "text": "看完马上改回去。还有一点：第三轮它又调了 lookup_order。记住的是哪张订单，状态每次重新查，因为状态会变。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "看完马上改回去。还有一点：第三轮它又调了 lookup_order。",
+              "say": "看完马上改回去。还有一点：第三轮它又调了 lookup order。",
+              "tone": "提醒"
+            },
+            {
+              "who": "xiaohua",
+              "text": "记住的是哪张订单，状态每次重新查，因为状态会变。",
+              "tone": "补充"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "今天三句话：模型没有记忆，记忆是程序重发的对话，去掉那个数组，记忆就没了。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "今天三句话：模型没有记忆，记忆是程序重发的对话，去掉那个数组，记忆就没了。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "布置",
+          "text": "下面换一位客户再练一次，看右边那张卡。先预测，再运行。明天的问题是：对话越长，每次发的越多，该留什么。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面换一位客户再练一次，看右边那张卡。先预测，再运行。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天的问题是：对话越长，每次发的越多，该留什么。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

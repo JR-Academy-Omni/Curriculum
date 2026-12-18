@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d28-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 28 · 上线以后每天看什么",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 28,
+    "lessonId": "aea-monitoring",
+    "note": "讲课稿依据练习项目 qingyou-agent 的 log.js、stats.js、tests/cases.json 和 Day 28 文件夹里 node eval.js、node run.js、node stats.js 的本地真实运行输出（练习模型）。"
+  },
+  "summary": {
+    "takeaways": [
+      "每次运行往 logs/runs.jsonl 追加一行，写之前去掉 trace，要看完整过程再重跑",
+      "每天看 4 个数：完成率、转人工率、平均费用、提前停下的次数，每个数动了都先查具体的文件或字段",
+      "completed 100% 不等于答对：工具超时也算 completed，要配合 decision 的分布看"
+    ],
+    "quiz": [
+      {
+        "id": "q1-trace",
+        "slideId": "idea",
+        "question": "Why does log.js remove trace before writing a line?",
+        "questionZh": "log.js 写之前为什么先去掉 trace？",
+        "options": [
+          {
+            "id": "a",
+            "label": "trace is a secret key",
+            "labelZh": "trace 是密钥"
+          },
+          {
+            "id": "b",
+            "label": "trace has the full tool returns; the log keeps only what stats and debugging need",
+            "labelZh": "trace 里是完整的工具返回，日志只留统计和排查够用的部分"
+          },
+          {
+            "id": "c",
+            "label": "trace makes the model slower",
+            "labelZh": "trace 会让模型变慢"
+          },
+          {
+            "id": "d",
+            "label": "JSON cannot hold trace",
+            "labelZh": "JSON 放不下 trace"
+          }
+        ],
+        "answer": "b",
+        "explanation": "trace 里有完整的工具返回，比如订单内容；日志每次运行一行，只留够统计和排查用的字段。",
+        "explanationEn": "The trace holds full tool returns such as order contents. The log keeps one line per run with just what counting and debugging need."
+      },
+      {
+        "id": "q2-early",
+        "slideId": "method",
+        "question": "Which runs does stats.js count as stopped early?",
+        "questionZh": "stats.js 把哪些运行算作提前停下？",
+        "options": [
+          {
+            "id": "a",
+            "label": "stopReason is not end_turn",
+            "labelZh": "stopReason 不是 end_turn 的运行"
+          },
+          {
+            "id": "b",
+            "label": "Runs that handed over to a person",
+            "labelZh": "转人工的运行"
+          },
+          {
+            "id": "c",
+            "label": "Runs that took more than 2 steps",
+            "labelZh": "超过 2 步的运行"
+          },
+          {
+            "id": "d",
+            "label": "Runs with cost above zero",
+            "labelZh": "费用大于零的运行"
+          }
+        ],
+        "answer": "a",
+        "explanation": "errors 就是 stopReason 不等于 end_turn 的运行，也就是出错、重复调用或到了步数上限。",
+        "explanationEn": "It counts runs whose stopReason is not end_turn: errors, repeated calls or hitting the step limit."
+      },
+      {
+        "id": "q3-twentytwo",
+        "slideId": "demo",
+        "question": "node eval.js passes 20 tests, but node stats.js shows 22 runs. Why?",
+        "questionZh": "node eval.js 跑了 20 条测试，node stats.js 却是 22 次运行，为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Two tests ran twice by mistake",
+            "labelZh": "有两条测试误跑了两次"
+          },
+          {
+            "id": "b",
+            "label": "Two runs came from the handover",
+            "labelZh": "转人工多出了两次"
+          },
+          {
+            "id": "c",
+            "label": "T18 and T19 each have two turns, and each turn is one run",
+            "labelZh": "T18 和 T19 各有两轮对话，每一轮是一次运行"
+          },
+          {
+            "id": "d",
+            "label": "The log counts tools, not runs",
+            "labelZh": "日志数的是工具，不是运行"
+          }
+        ],
+        "answer": "c",
+        "explanation": "一条测试里有两轮对话，就是两次运行；T18 和 T19 各多一次，20 加 2 等于 22。",
+        "explanationEn": "A test with two turns makes two runs. T18 and T19 each add one, so 20 plus 2 is 22."
+      },
+      {
+        "id": "q4-blind",
+        "slideId": "verify",
+        "question": "A tool timeout still counts as completed. What shows the problem?",
+        "questionZh": "工具超时仍算 completed，用什么能看出问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The average cost",
+            "labelZh": "平均费用"
+          },
+          {
+            "id": "b",
+            "label": "The number of runs",
+            "labelZh": "运行总数"
+          },
+          {
+            "id": "c",
+            "label": "The mode field",
+            "labelZh": "mode 字段"
+          },
+          {
+            "id": "d",
+            "label": "The decision distribution: tool_failed goes up",
+            "labelZh": "decision 的分布：tool_failed 变多"
+          }
+        ],
+        "answer": "d",
+        "explanation": "completed 只说明走到了结尾，不说明答对；decision 分布里 tool_failed 变多才是工具有问题的信号。",
+        "explanationEn": "Completed only means the run reached the end, not that the answer was right. A rising tool_failed count in the decision distribution is the signal."
+      },
+      {
+        "id": "q5-nan",
+        "slideId": "wrap",
+        "question": "node stats.js for a day with no runs prints NaN%. What does it mean?",
+        "questionZh": "查没有运行的日子，node stats.js 打印 NaN%，是什么意思？",
+        "options": [
+          {
+            "id": "a",
+            "label": "0 divided by 0: there were no runs that day",
+            "labelZh": "零除以零：那天没有运行"
+          },
+          {
+            "id": "b",
+            "label": "The agent crashed",
+            "labelZh": "Agent 崩溃了"
+          },
+          {
+            "id": "c",
+            "label": "The log file is broken",
+            "labelZh": "日志文件坏了"
+          },
+          {
+            "id": "d",
+            "label": "Every run failed",
+            "labelZh": "所有运行都失败了"
+          }
+        ],
+        "answer": "a",
+        "explanation": "NaN% 是 0 除以 0，只表示那天没有运行；at 字段按 UTC 记，本地的今天可能差一天。",
+        "explanationEn": "NaN% is 0 divided by 0: no runs that day. The at field is in UTC, so your local today can differ by a day."
+      }
+    ],
+    "next": "Day 29 · 写一份别人能接手的说明"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "坏了照样回答",
+          "text": "Agent 坏的时候，往往照样回答你，只是答错了，或者每次多花了钱。那我怎么知道它坏了？等客户来投诉？不等。今天给每次运行留一行记录，每天看 4 个数。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "Agent 坏的时候，往往照样回答你，只是答错了，或者每次多花了钱。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那我怎么知道它坏了？等客户来投诉？",
+              "tone": "半开玩笑地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "不等。今天给每次运行留一行记录，每天看 4 个数。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，这是下课时你会有的东西。25 次运行，完成率，转人工率，平均费用，提前停下的次数。但重点不是会算，是知道哪个数动了，该去查什么。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的东西。25 次运行，完成率，转人工率，平均费用，提前停下的次数。",
+              "tone": "平和地介绍"
+            },
+            {
+              "who": "xiaofei",
+              "text": "但重点不是会算，是知道哪个数动了，该去查什么。",
+              "tone": "放慢一点"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "每次运行留一行，不留 trace",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "左边是 log.js",
+          "text": "左边是 log.js，一共几行。每次运行结束，往 logs 文件夹的 runs.jsonl 追加一行。不用任何设置，agent.js 里早就留了位置，文件在，就记。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边是 log.js，一共几行。每次运行结束，往 logs 文件夹的 runs.jsonl 追加一行。",
+              "say": "左边是 log 点 js，一共几行。每次运行结束，往 logs 文件夹的 runs 点 jsonl 追加一行。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "不用任何设置，agent.js 里早就留了位置，文件在，就记。",
+              "say": "不用任何设置，agent 点 js 里早就留了位置，文件在，就记。",
+              "tone": "强调"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "为什么去掉 trace",
+          "text": "看黄色那一行，写之前先把 trace 去掉。trace 里是完整的工具返回，订单内容都在里面。日志里不要订单内容？日志只留统计和排查够用的部分，文件也不会膨胀。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "看黄色那一行，写之前先把 trace 去掉。trace 里是完整的工具返回，订单内容都在里面。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "日志里不要订单内容？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "日志只留统计和排查够用的部分，文件也不会膨胀。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "一行记录",
+          "text": "右边就是真实的一行。时间、模型、客户说的话、回答，还有 decision 和 stopReason。要看完整过程，用 node run.js 重跑一次就行。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "右边就是真实的一行。时间、模型、客户说的话、回答，还有 decision 和 stopReason。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "要看完整过程，用 node run.js 重跑一次就行。",
+              "say": "要看完整过程，用 node run 点 js 重跑一次就行。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "4 个数是怎么数出来的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "stats.js 的核心",
+          "text": "再看 stats.js 的核心几行。completed 数的是 stopReason 等于 end_turn 的运行。转人工呢？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "再看 stats.js 的核心几行。completed 数的是 stopReason 等于 end_turn 的运行。",
+              "say": "再看 stats 点 js 的核心几行。completed 数的是 stopReason 等于 end turn 的运行。",
+              "tone": "介绍"
+            },
+            {
+              "who": "xiaolin",
+              "text": "转人工呢？",
+              "tone": "好奇地问"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "转人工和提前停下",
+          "text": "转人工数的是 handedOff 为 true 的。提前停下，是 stopReason 不等于 end_turn 的。它们是同一个字段的正反两面，所以 completed 变低，提前停下就会变高。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "转人工数的是 handedOff 为 true 的。提前停下，是 stopReason 不等于 end_turn 的。",
+              "say": "转人工数的是 handedOff 为 true 的。提前停下，是 stopReason 不等于 end turn 的。",
+              "tone": "一条条点过去"
+            },
+            {
+              "who": "xiaofei",
+              "text": "它们是同一个字段的正反两面，所以 completed 变低，提前停下就会变高。",
+              "tone": "点题"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "费用",
+          "text": "平均费用只算填了价格的运行。练习模型的价格是 0，所以今天显示零美元。用自己的 key 时，它才会动。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "平均费用只算填了价格的运行。练习模型的价格是 0，所以今天显示零美元。",
+              "tone": "提醒"
+            },
+            {
+              "who": "xiaofei",
+              "text": "用自己的 key 时，它才会动。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。工具超时了一次，Agent 回答“暂时查不到”。4 个数里，completed 会怎么变？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。工具超时了一次，Agent 回答“暂时查不到”。4 个数里，completed 会怎么变？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-timeout",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。Agent 老实说了“暂时查不到”，这次运行照样走到结尾，所以 completed 不动。这就是 4 个数的盲区。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。Agent 老实说了“暂时查不到”，这次运行照样走到结尾，所以 completed 不动。这就是 4 个数的盲区。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:error": {
+            "text": "我以为工具出错，就算出错。它算的是有没有走到结尾。Agent 回答了，stopReason 还是 end_turn。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我以为工具出错，就算出错。",
+                "tone": "不好意思地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "它算的是有没有走到结尾。Agent 回答了，stopReason 还是 end_turn。",
+                "say": "它算的是有没有走到结尾。Agent 回答了，stopReason 还是 end turn。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:early": {
+            "text": "提前停下数的是 stopReason 不是 end_turn 的。这次是 end_turn，所以还是 0。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "提前停下数的是 stopReason 不是 end_turn 的。这次是 end_turn，所以还是 0。",
+                "say": "提前停下数的是 stopReason 不是 end turn 的。这次是 end turn，所以还是 0。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看右边那一行：它最后的 stopReason 是什么？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看右边那一行：它最后的 stopReason 是什么？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：仍算 completed。要靠 decision 的分布才能看到 tool_failed。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：仍算 completed。要靠 decision 的分布才能看到 tool_failed。",
+                "say": "答案是：仍算 completed。要靠 decision 的分布才能看到 tool failed。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：跑一天的测试，再看数字",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师来跑",
+          "text": "我先跑全部测试，再跑一次 stats。两条命令，都在左边。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我先跑全部测试，再跑一次 stats。两条命令，都在左边。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "看右边的输出",
+          "text": "看右边。20 条测试全过，不过 stats 里是 22 次运行。多了两次？T18 和 T19 各有两轮对话，每一轮都是一次运行。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边。20 条测试全过，不过 stats 里是 22 次运行。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "多了两次？",
+              "tone": "疑惑地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "T18 和 T19 各有两轮对话，每一轮都是一次运行。",
+              "tone": "解释"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "转人工",
+          "text": "再看转人工，2 次，是 T14 和 T15 两条测试。completed 是 100%，平均费用是零。没有一次提前停下。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "再看转人工，2 次，是 T14 和 T15 两条测试。completed 是 100%，平均费用是零。",
+              "tone": "念出来"
+            },
+            {
+              "who": "xiaohua",
+              "text": "没有一次提前停下。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。把 log.js 和 stats.js 放进 qingyou-agent 最外层，不需要 API key。先复制右边第一段让 AI 讲一遍，再用第二段的命令造一天的运行。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。把 log.js 和 stats.js 放进 qingyou-agent 最外层，不需要 API key。",
+              "say": "轮到你了。把 log 点 js 和 stats 点 js 放进 qingyou agent 最外层，不需要 API key。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "先复制右边第一段让 AI 讲一遍，再用第二段的命令造一天的运行。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "造几种运行",
+          "text": "命令里有正常问、工具超时、需要转人工三种。跑完看 stats，应该是 25 次运行。要是不是 25 呢？检查 log.js 在不在 agent.js 旁边，它不在，运行不会报错，只是不记。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "命令里有正常问、工具超时、需要转人工三种。跑完看 stats，应该是 25 次运行。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "要是不是 25 呢？",
+              "tone": "现身说法"
+            },
+            {
+              "who": "xiaohua",
+              "text": "检查 log.js 在不在 agent.js 旁边，它不在，运行不会报错，只是不记。",
+              "say": "检查 log 点 js 在不在 agent 点 js 旁边，它不在，运行不会报错，只是不记。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "对照左边打勾",
+          "text": "最后填作业单：一行记录，4 个数，读数表。对照左边四条打勾。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "最后填作业单：一行记录，4 个数，读数表。对照左边四条打勾。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "stats-run",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "把 log.js 和 stats.js 放好，跑全部测试，再造几种运行看 node stats.js，最后写出一行记录的含义和每个数动了先查什么。",
+          "prompt": "我在做青柚家居客服 Agent 的运行日志。下面是 log.js 和 stats.js。请用不超过 8 句话讲清：1. log.js 往哪个文件写，每次写几行，为什么写之前要去掉 trace；2. stats.js 里 completed、handed to a person、stopped early 各是怎么数出来的。不要改代码。\n\n【log.js 和 stats.js】\n// Day 28: one line per run in logs/runs.jsonl, the file stats.js reads.\nimport { appendFileSync, mkdirSync } from \"node:fs\";\n\nexport function writeRun(run) {\n  mkdirSync(new URL(\"./logs/\", import.meta.url), { recursive: true });\n  const { trace, ...line } = run;\n  appendFileSync(new URL(\"./logs/runs.jsonl\", import.meta.url), JSON.stringify(line) + \"\\n\");\n}\n\n// Day 28: the four numbers to check every day, from logs/runs.jsonl.\n//   node stats.js            all runs\n//   node stats.js 2026-12-15 runs on that day only\nimport { existsSync, readFileSync } from \"node:fs\";\n\nconst FILE = new URL(\"./logs/runs.jsonl\", import.meta.url);\nif (!existsSync(FILE)) {\n  console.log(\"logs/runs.jsonl is empty: run the agent first.\");\n  process.exit(0);\n}\nconst day = process.argv[2];\nconst runs = readFileSync(FILE, \"utf8\").trim().split(\"\\n\").map((l) => JSON.parse(l)).filter((r) => !day || r.at.startsWith(day));\nconst pct = (n) => `${((n / runs.length) * 100).toFixed(1)}%`;\nconst completed = runs.filter((r) => r.stopReason === \"end_turn\").length;\nconst handedOff = runs.filter((r) => r.handedOff).length;\nconst errors = runs.filter((r) => r.stopReason !== \"end_turn\").length;\nconst priced = runs.filter((r) => r.cost?.usd != null);\nconsole.log(`runs: ${runs.length}`);\nconsole.log(`completed: ${completed} (${pct(completed)})`);\nconsole.log(`handed to a person: ${handedOff} (${pct(handedOff)})`);\nconsole.log(`average cost: ${priced.length ? `US$${(priced.reduce((s, r) => s + r.cost.usd, 0) / priced.length).toFixed(6)}` : \"no prices filled in\"}`);\nconsole.log(`stopped early (error, repeat or step limit): ${errors}`);",
+          "checks": [
+            {
+              "id": "stats-runs",
+              "text": "跑完测试再手动跑 3 次：node stats.js 是 runs: 25，转人工 3",
+              "good": "node stats.js 打印 runs: 25、completed: 25 (100.0%)、handed to a person: 3 (12.0%)、stopped early: 0"
+            },
+            {
+              "id": "blind-spot",
+              "text": "工具超时那次仍算 completed，作业单写明 100% 不等于答对",
+              "good": "作业单“它看不出来的事”写了：工具超时也算 completed，decision 变成 tool_failed，要看 decision 分布"
+            },
+            {
+              "id": "read-table",
+              "text": "读数表里每个数都对应一个具体文件或字段",
+              "good": "表里写的是 stopReason、handoffs.jsonl、steps 和 usage、model 字段等，不是“检查一下”"
+            },
+            {
+              "id": "log-fields",
+              "text": "作业单写出一行记录每个字段的含义，并说明为什么没有 trace",
+              "good": "作业单每个字段一句话，并写：log.js 写之前去掉了 trace，因为 trace 里有完整的工具返回"
+            }
+          ],
+          "reference": "# Day 28 作业\n\n## 一行记录里有什么\nat：运行时间，UTC（世界协调时间）的 ISO 格式，stats.js 按它分日期\nmode / model：用的是练习模型（mock）还是真模型，以及哪个模型\ncustomerText / answer：客户说的话，和 Agent 最后回的话\ndecision：Agent 自己给这次回答起的决定名，例如 where_is、handoff、tool_failed\nstopReason：为什么停下：end_turn 是正常说完，repeat_call、max_steps、tool_error 是被拦下的\nsteps / usage：模型来回了几步，用了多少 token\ntools：这次调用了哪些工具，按顺序\nhandedOff：有没有调用 handoff_to_human\ncost：这次花了多少美元（没填价格时是 null）\n没有 trace，是因为：log.js 写之前把 trace 去掉了。trace 里有完整的工具返回（订单内容等），日志只留够统计和排查用的部分，文件也不会很大。要看某一次的完整过程，用 node run.js 重跑，或 node eval.js --only T12 --trace。\n\n## 今天的 4 个数（先 node eval.js，再跑几次别的问题）\nruns：25（eval 20 条测试里 T18、T19 各有两轮，所以是 22 次运行，再加我手动跑的 3 次）\ncompleted：25 (100.0%)\nhanded to a person：3 (12.0%)\naverage cost：US$0.000000（练习模型价格填的是 0）\nstopped early：0\n\n## 每个数动了，我先查什么\n| 数 | 变高或变低意味着什么 | 我先查 |\n| --- | --- | --- |\n| completed | 变低：有运行被拦下或出错 | 看 runs.jsonl 里 stopReason 不是 end_turn 的那几行，是 repeat_call、max_steps 还是 tool_error |\n| handed to a person | 突然变高：政策缺条款，或提示词改坏了，Agent 遇事就转；变成 0：该转的没转 | 对照 T14、T15 两条转人工的测试，再看 logs/handoffs.jsonl 里的原因 |\n| average cost | 变高：对话变长、工具来回多、换了更贵的模型 | 看 steps 和 usage 哪个涨了，再看 model 字段 |\n| stopped early | 应该是 0，出现一次就要看 | 找到那一行，用 customerText 重跑 node run.js |\n\n## 它看不出来的事\ncompleted 100% 不等于答对了。我把工具超时调到 300 毫秒再问 QY-1043，这次运行照样算 completed，因为 Agent 老实回答了“订单系统暂时查不到”，只是 decision 变成了 tool_failed。所以除了这 4 个数，还要数一数 decision 的分布，tool_failed 多了就是工具有问题。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你有了一份能翻的日志，也知道每个数动了先查什么。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你有了一份能翻的日志，也知道每个数动了先查什么。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:stats-runs": {
+            "text": "跑完测试再手动跑 3 次，node stats.js 应该是 25 次，转人工 3 次。要是还是 0 次，检查 log.js 是不是在 agent.js 旁边。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "跑完测试再手动跑 3 次，node stats.js 应该是 25 次，转人工 3 次。要是还是 0 次，检查 log.js 是不是在 agent.js 旁边。",
+                "say": "跑完测试再手动跑 3 次，node stats 点 js 应该是 25 次，转人工 3 次。要是还是 0 次，检查 log 点 js 是不是在 agent 点 js 旁边。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:blind-spot": {
+            "text": "作业单要写明：工具超时那次照样算 completed，因为 Agent 老实回答了。所以 completed 100% 不等于答对了。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "作业单要写明：工具超时那次照样算 completed，因为 Agent 老实回答了。所以 completed 100% 不等于答对了。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:read-table": {
+            "text": "读数表里每个数都要对应具体的文件或字段，比如 stopReason。只写“检查一下”不算。我就写了“看看日志”。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "读数表里每个数都要对应具体的文件或字段，比如 stopReason。只写“检查一下”不算。",
+                "tone": "提醒"
+              },
+              {
+                "who": "xiaolin",
+                "text": "我就写了“看看日志”。",
+                "tone": "不好意思地"
+              }
+            ]
+          },
+          "wrong:log-fields": {
+            "text": "一行记录里的每个字段都要写一句含义，还要写清：为什么没有 trace。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "一行记录里的每个字段都要写一句含义，还要写清：为什么没有 trace。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在做不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在做不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "补上盲区：看 decision 的分布",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "分布",
+          "text": "左边是 25 次运行的 decision 分布。where_is 4 次，handoff 3 次，tool_failed 1 次。合起来正好 25？对。合不上，就是你多跑或少跑了几次。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是 25 次运行的 decision 分布。where_is 4 次，handoff 3 次，tool_failed 1 次。",
+              "say": "左边是 25 次运行的 decision 分布。where is 4 次，handoff 3 次，tool failed 1 次。",
+              "tone": "带着核对"
+            },
+            {
+              "who": "xiaolin",
+              "text": "合起来正好 25？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对。合不上，就是你多跑或少跑了几次。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "读数表",
+          "text": "右边是读数表。每个数动了，先查什么，都落在具体的文件或字段上。转人工突然变高，先对照 T14 和 T15，再看 handoffs.jsonl。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "右边是读数表。每个数动了，先查什么，都落在具体的文件或字段上。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "转人工突然变高，先对照 T14 和 T15，再看 handoffs.jsonl。",
+              "say": "转人工突然变高，先对照 T14 和 T15，再看 handoffs 点 jsonl。",
+              "tone": "举例"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "没有记录的一天",
+          "text": "最后一个细节。查一个没有运行的日子，会看到 NaN%。那只是零除以零，意思是那天没有运行，不是出错。日期按 UTC 算。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后一个细节。查一个没有运行的日子，会看到 NaN%。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "那只是零除以零，意思是那天没有运行，不是出错。日期按 UTC 算。",
+              "tone": "讲清楚"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "三句话就是今天的全部：每次运行一行记录，4 个数看完成、转人工、费用、提前停下，100% 不等于答对。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "三句话就是今天的全部：每次运行一行记录，4 个数看完成、转人工、费用、提前停下，100% 不等于答对。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次：10 次运行里转人工从 1 次变成 3 次，你先查什么，什么情况算正常。明天写一份别人能接手的说明。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次：10 次运行里转人工从 1 次变成 3 次，你先查什么，什么情况算正常。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天写一份别人能接手的说明。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

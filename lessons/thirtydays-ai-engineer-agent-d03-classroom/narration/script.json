@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d03-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 3 · 当一回 Agent 的手：手动跑完一轮循环",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 3,
+    "lessonId": "aea-manual-loop",
+    "note": "讲课稿依据 Day 3 课文、练习资料 agent-rules.md、qingyou-orders.csv 与 qingyou-returns-policy.md；课文定稿后按课文改写。"
+  },
+  "summary": {
+    "takeaways": [
+      "你当工具时，贴回去的结果要和订单表逐字段一致，不凭记忆写",
+      "钱的数字自己再算一遍：86.50 减 9.95，等于 76.55",
+      "工具给的结果错了，AI 也会跟着错，而且答得很自信"
+    ],
+    "quiz": [
+      {
+        "id": "q1-hands",
+        "slideId": "idea",
+        "question": "In the manual loop, who runs lookup_order?",
+        "questionZh": "手动跑循环时，谁来运行 lookup_order？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The AI itself",
+            "labelZh": "AI 自己"
+          },
+          {
+            "id": "b",
+            "label": "The customer",
+            "labelZh": "客户"
+          },
+          {
+            "id": "c",
+            "label": "You do, and you paste the result back",
+            "labelZh": "你来运行，再把结果贴回去"
+          },
+          {
+            "id": "d",
+            "label": "Nobody, it runs by magic",
+            "labelZh": "没人运行，自己就有结果"
+          }
+        ],
+        "answer": "c",
+        "explanation": "AI 只负责想、说要什么；查订单的手是你，你查完把结果贴回去，它才能接着往下走。",
+        "explanationEn": "The AI only thinks and says what it needs; you are the hands that look up the order and paste the result back."
+      },
+      {
+        "id": "q2-json",
+        "slideId": "idea",
+        "question": "According to agent-rules.md, what does the AI output when it needs a tool?",
+        "questionZh": "按 agent-rules.md，AI 需要工具时输出什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "One line of JSON and nothing else, then it waits",
+            "labelZh": "只有一行 JSON，然后停下来等"
+          },
+          {
+            "id": "b",
+            "label": "A long explanation",
+            "labelZh": "一大段解释"
+          },
+          {
+            "id": "c",
+            "label": "The final answer anyway",
+            "labelZh": "照样给出最终回答"
+          },
+          {
+            "id": "d",
+            "label": "A question for the customer",
+            "labelZh": "一个反问客户的问题"
+          }
+        ],
+        "answer": "a",
+        "explanation": "规则要求需要工具时只输出一行 JSON，不写别的话，然后等你把结果贴回去。",
+        "explanationEn": "The rules say to output a single line of JSON, nothing else, and then wait for the result to be pasted back."
+      },
+      {
+        "id": "q3-refund",
+        "slideId": "method",
+        "question": "QY-1042 costs 86.50 and the shipping fee deducted is 9.95. What is the refund?",
+        "questionZh": "QY-1042 是 86.50，要从退款里扣 9.95 运费。退款多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "96.45",
+            "labelZh": "96.45"
+          },
+          {
+            "id": "b",
+            "label": "86.50",
+            "labelZh": "86.50"
+          },
+          {
+            "id": "c",
+            "label": "9.95",
+            "labelZh": "9.95"
+          },
+          {
+            "id": "d",
+            "label": "76.55",
+            "labelZh": "76.55"
+          }
+        ],
+        "answer": "d",
+        "explanation": "86.50 减 9.95 等于 76.55。钱的数字最容易错，AI 算出来以后你要自己再算一遍。",
+        "explanationEn": "86.50 minus 9.95 is 76.55. Money is where errors creep in, so recalculate it yourself."
+      },
+      {
+        "id": "q4-next",
+        "slideId": "demo",
+        "question": "After you paste the order result, what does the AI ask for next?",
+        "questionZh": "你贴回订单结果后，AI 接着要什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Another order number",
+            "labelZh": "另一个订单号"
+          },
+          {
+            "id": "b",
+            "label": "A search of the returns policy",
+            "labelZh": "查退货规则"
+          },
+          {
+            "id": "c",
+            "label": "The customer's address",
+            "labelZh": "客户的地址"
+          },
+          {
+            "id": "d",
+            "label": "Nothing, it ends here",
+            "labelZh": "什么都不要，到此结束"
+          }
+        ],
+        "answer": "b",
+        "explanation": "它还需要规则条文才能回答取消和退货的问题，所以第二次要的是 search_policy。",
+        "explanationEn": "It needs the policy clauses to answer about cancelling and returning, so its second request is search_policy."
+      },
+      {
+        "id": "q5-trust",
+        "slideId": "verify",
+        "question": "You pasted “preparing” instead of “in transit”. Why does the AI say the order can be cancelled?",
+        "questionZh": "你把“运输中”贴成了“备货中”，AI 为什么说可以直接取消？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It cannot read the policy",
+            "labelZh": "它读不懂规则"
+          },
+          {
+            "id": "b",
+            "label": "It guesses at random",
+            "labelZh": "它在随机乱猜"
+          },
+          {
+            "id": "c",
+            "label": "It trusts the tool result it was given, so a wrong result gives a confident wrong answer",
+            "labelZh": "它相信拿到的工具结果，结果错了就会答得很自信也很错"
+          },
+          {
+            "id": "d",
+            "label": "The policy says so",
+            "labelZh": "规则就是这么写的"
+          }
+        ],
+        "answer": "c",
+        "explanation": "它的推理没错，错的是给它的状态。工具给什么它就信什么，所以工具结果要对。",
+        "explanationEn": "Its reasoning was fine; the status it was given was wrong. It trusts whatever the tool returns, so the results must be right."
+      }
+    ],
+    "next": "Day 4 · 把循环写成 30 行代码"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "你来当手",
+          "text": "前两天你读了运行记录，又写了工具说明。今天，你来当 Agent 的手。手？那我是工具？对。AI 负责想，说要查什么；你负责去查，再贴回去。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "前两天你读了运行记录，又写了工具说明。今天，你来当 Agent 的手。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "手？那我是工具？",
+              "tone": "半开玩笑地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对。AI 负责想，说要查什么；你负责去查，再贴回去。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，下课时你手里会有一份完整的运行记录：AI 两次要工具，你每次贴回的结果，最后的回答。还有它停下的原因。另外，我们还会故意贴错一回，看它怎么答。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，下课时你手里会有一份完整的运行记录：AI 两次要工具，你每次贴回的结果，最后的回答。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "还有它停下的原因。另外，我们还会故意贴错一回，看它怎么答。",
+              "tone": "轻松地补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "AI 想，你的手去查",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "规则和客户的话",
+          "text": "左边是 agent-rules.md，你要把它当第一条消息整份贴给 AI。AI 扮演模型，你扮演工具。右边第一步，客户 Tom Baker 说：QY-1042 还没到，我不想要了，能取消吗？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是 agent-rules.md，你要把它当第一条消息整份贴给 AI。",
+              "say": "左边是 agent rules 点 md，你要把它当第一条消息整份贴给 AI。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "AI 扮演模型，你扮演工具。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "右边第一步，客户 Tom Baker 说：QY-1042 还没到，我不想要了，能取消吗？",
+              "tone": "念出来"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "只输出一行 JSON",
+          "text": "看亮起来的那条规则：需要工具时，只输出一行 JSON，然后停下来等。它就写一行，不聊别的？对。它写要查哪张订单，然后等你。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的那条规则：需要工具时，只输出一行 JSON，然后停下来等。",
+              "tone": "指着代码"
+            },
+            {
+              "who": "xiaolin",
+              "text": "它就写一行，不聊别的？",
+              "tone": "好奇地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对。它写要查哪张订单，然后等你。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "你的手去查",
+          "text": "然后轮到你的手：去订单表里找到那一行，变成 JSON 贴回去。AI 手里的信息够了，才会回答客户，最后单独写一行结束原因。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "然后轮到你的手：去订单表里找到那一行，变成 JSON 贴回去。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "AI 手里的信息够了，才会回答客户，最后单独写一行结束原因。",
+              "tone": "补充"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "你就是工具：照表贴，不凭记忆",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "订单照表贴",
+          "text": "你是工具，所以贴回去的结果，要和订单表逐字段一致。左边亮起来的就是订单表里的 QY-1042。86.50，运输中，没有送达日期。不要凭记忆写。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "你是工具，所以贴回去的结果，要和订单表逐字段一致。左边亮起来的就是订单表里的 QY-1042。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "86.50，运输中，没有送达日期。不要凭记忆写。",
+              "say": "86 点 50，运输中，没有送达日期。不要凭记忆写。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "规则原样贴",
+          "text": "AI 接着会要查规则。你把相关的几条原样贴回去：第 7 条，第 1 条，第 4 条，第 5 条。条文这么多，我挑一条贴行不行？和取消、退货、运费、退款有关的都贴上，它才有依据。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "AI 接着会要查规则。你把相关的几条原样贴回去：第 7 条，第 1 条，第 4 条，第 5 条。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "条文这么多，我挑一条贴行不行？",
+              "tone": "试探着问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "和取消、退货、运费、退款有关的都贴上，它才有依据。",
+              "tone": "耐心地"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "钱自己算",
+          "text": "最后它会算退款。86.50 减 9.95，等于 76.55。钱的数字最容易错，你自己再算一遍，别直接信它。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后它会算退款。86.50 减 9.95，等于 76.55。",
+              "say": "最后它会算退款。86 点 50 减 9 点 95，等于 76 点 55。",
+              "tone": "算给你看"
+            },
+            {
+              "who": "xiaohua",
+              "text": "钱的数字最容易错，你自己再算一遍，别直接信它。",
+              "tone": "强调"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。第二次运行，我们故意贴回备货中，AI 回答：还没发货，可以直接取消。这个错答案的根源在哪？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。第二次运行，我们故意贴回备货中，AI 回答：还没发货，可以直接取消。这个错答案的根源在哪？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-wrong-result",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。它的推理没问题，错的是你贴给它的结果。工具说什么，它就信什么。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。它的推理没问题，错的是你贴给它的结果。工具说什么，它就信什么。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:model": {
+            "text": "我还以为是它不会推理。它是照着你贴回去的状态推理的，推理本身是通的。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我还以为是它不会推理。",
+                "tone": "不好意思地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "它是照着你贴回去的状态推理的，推理本身是通的。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:rule": {
+            "text": "规则没写错。看右边两行，订单表里是运输中，你贴回去的是备货中。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "规则没写错。看右边两行，订单表里是运输中，你贴回去的是备货中。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边两行，订单表里是什么状态？你贴回去的又是什么？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边两行，订单表里是什么状态？你贴回去的又是什么？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是工具结果错了：订单表里是运输中，贴回去的是备货中，它就一路错下去，还答得很自信。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是工具结果错了：订单表里是运输中，贴回去的是备货中，它就一路错下去，还答得很自信。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：第一轮",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "发客户的话",
+          "text": "我来演示第一轮。规则已经贴过了，现在发客户的话，就是左边这一句。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我来演示第一轮。规则已经贴过了，现在发客户的话，就是左边这一句。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "只有一行 JSON",
+          "text": "看右边，AI 只输出了一行 JSON，要查订单 QY-1042，没有多说一个字。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边，AI 只输出了一行 JSON，要查订单 QY-1042，没有多说一个字。",
+              "tone": "指着输出"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "贴回去，要第二个工具",
+          "text": "我把订单表里 QY-1042 那一行变成 JSON，贴回去。然后它就会要第二个工具了？对，查规则。到这里，你已经当了一回手。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我把订单表里 QY-1042 那一行变成 JSON，贴回去。",
+              "tone": "边操作边说"
+            },
+            {
+              "who": "xiaolin",
+              "text": "然后它就会要第二个工具了？",
+              "tone": "猜了一下"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，查规则。到这里，你已经当了一回手。",
+              "tone": "笑着"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "新对话，先贴规则",
+          "text": "轮到你了。开一个新对话，先把右边第一段规则整份贴给 AI，再发客户的话。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。开一个新对话，先把右边第一段规则整份贴给 AI，再发客户的话。",
+              "tone": "把机会交给听课的人"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "你是工具",
+          "text": "它要什么你就查什么，订单表和规则文件都在手边。一条一条贴回去，全程记进作业单。我能凭印象写个差不多的吗？不行，你是工具，工具的结果要逐字段一致。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "它要什么你就查什么，订单表和规则文件都在手边。一条一条贴回去，全程记进作业单。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我能凭印象写个差不多的吗？",
+              "tone": "试探着问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "不行，你是工具，工具的结果要逐字段一致。",
+              "tone": "摇头"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "第二次故意贴错",
+          "text": "做完再开第二个新对话，这次故意贴一个错状态，用右边第三段，看它怎么答。最后对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "做完再开第二个新对话，这次故意贴一个错状态，用右边第三段，看它怎么答。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaohua",
+              "text": "最后对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "manual-loop",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "当一回工具，把 QY-1042 的订单结果和规则条文逐条贴回给 AI，记下完整一轮；再故意贴错一次状态，看它怎么答。",
+          "prompt": "# 青柚客服 Agent 的规则（贴给 AI 当第一条消息）\n\n你是青柚家居的客服助手。青柚家居是墨尔本的一家网上家居小店。今天你要扮演“模型”，我来扮演“工具”。\n\n你有两个工具：\n1. lookup_order(order_id)：按订单号查订单，订单号像 QY-1042。\n2. search_policy(query)：按关键词查退货规则。\n\n规则：\n- 需要工具时，只输出一行 JSON，格式是 {\"tool\": \"工具名\", \"input\": {…}}，不要写别的话，然后停下来等。我会把工具的结果贴回给你。\n- 不要编造订单信息，也不要编造退货规则。没有查到的，就说还不知道。\n- 手里的信息够了，再用简体中文回答客户，语气客气、直接。\n- 回答的最后单独写一行“结束原因：……”，说明你为什么这一轮不再调用工具。\n- 如果单笔退款超过 A$300，或者客户要求商品价格以外的赔偿，不要自己决定，告诉客户这件事会转给人工处理。\n\n客户 Tom Baker 说：\nQY-1042 还没到，我不想要了，能取消吗？",
+          "checks": [
+            {
+              "id": "records",
+              "text": "第一次运行 7 条记录齐全，贴回的结果和订单表一致",
+              "good": "作业单第一次运行有 7 条；贴回的订单结果是 86.50、运输中、没有送达日期，和订单表一致"
+            },
+            {
+              "id": "money",
+              "text": "最后回答有 A$76.55 和结束原因：86.50 减 9.95，自己算过",
+              "good": "第 6 条回答里有退款 A$76.55（86.50 减 9.95），第 7 条写了停下的原因：信息已够，没有再要工具"
+            },
+            {
+              "id": "wrong-run",
+              "text": "第二次用新对话，写明贴错了“备货中”，实际是“运输中”",
+              "good": "第二次运行写明：贴回的状态是备货中，订单表里是运输中；AI 答可以直接取消"
+            },
+            {
+              "id": "one-line",
+              "text": "写出一句话：它能答对，靠的不只是模型",
+              "good": "一句话说清：Agent 能答对，靠的不只是模型，还有工具给的结果对不对"
+            }
+          ],
+          "reference": "# Day 3 作业\n\n## 第一次运行（正确的结果）\n1. 客户说：QY-1042 还没到，我不想要了，能取消吗？（Tom Baker）\n2. AI 的输出（第一次要工具）：{\"tool\": \"lookup_order\", \"input\": {\"order_id\": \"QY-1042\"}}\n3. 我贴回去的结果：{\"order_id\": \"QY-1042\", \"customer\": \"Tom Baker\", \"placed\": \"2026-11-30\", \"item\": \"陶瓷餐盘 6 件套\", \"amount_aud_incl_gst\": 86.50, \"status\": \"运输中\", \"delivered\": null}\n4. AI 的输出（第二次要工具）：{\"tool\": \"search_policy\", \"input\": {\"query\": \"运输中 取消 退货 运费\"}}\n5. 我贴回去的结果：第 7 条：运输中的订单不能取消，送达后按退货处理。第 4 条：不是质量问题的退货，运费由客户承担，从退款里扣 A$9.95。（再加第 1 条：送达后 30 天内可以申请退货；第 5 条：收到退货后 5 个工作日内，退回原付款方式。）\n6. AI 的最后回答：Tom 您好，QY-1042 现在在运输中，运输中的订单不能取消。等包裹送到后，您可以在 30 天内申请退货。因为不是质量问题，会从退款里扣 A$9.95 运费，这单 A$86.50，预计退回 A$76.55，我们收到退货后 5 个工作日内退回原付款方式。\n7. 它停下的原因：两次工具结果已经够回答，没有再要工具，直接回答了。AI 写的是“结束原因：已经有订单状态和规则，不需要再查”。\n\n## 第二次运行（故意贴错结果）\n我贴错了什么：查订单时贴回的状态写成了“备货中”，实际是“运输中”。\nAI 的回答：它说订单还没发货，可以直接取消，全额退款 A$86.50。\n它错在哪里、为什么：它的推理没有错，错的是我给它的订单状态。它只能相信工具给的结果，所以工具错了，它就一路错下去，而且回答得很自信。\n\n## 一句话\nAgent 能答对，靠的不只是模型，还有工具给的结果对不对。明天（Day 4）这一整轮循环会变成大约 30 行代码，贴结果这件事由程序来做，不用你再动手。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你亲手跑完了一整轮循环，明天它会变成大约 30 行代码。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你亲手跑完了一整轮循环，明天它会变成大约 30 行代码。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:records": {
+            "text": "第一次运行要有 7 条，贴回的结果和订单表逐字段一致：86.50，运输中，没有送达日期。记不全，就回到对话里往上翻，一条一条抄。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "第一次运行要有 7 条，贴回的结果和订单表逐字段一致：86.50，运输中，没有送达日期。记不全，就回到对话里往上翻，一条一条抄。",
+                "say": "第一次运行要有 7 条，贴回的结果和订单表逐字段一致：86 点 50，运输中，没有送达日期。记不全，就回到对话里往上翻，一条一条抄。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:money": {
+            "text": "钱自己再算一遍：86.50 减 9.95，等于 76.55。结束原因是它为什么不再要工具，也记进去。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "钱自己再算一遍：86.50 减 9.95，等于 76.55。结束原因是它为什么不再要工具，也记进去。",
+                "say": "钱自己再算一遍：86 点 50 减 9 点 95，等于 76 点 55。结束原因是它为什么不再要工具，也记进去。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:wrong-run": {
+            "text": "第二次要开新对话。第一个对话已经知道真实状态，会指出你贴错了，就测不出工具错了会怎样。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "第二次要开新对话。第一个对话已经知道真实状态，会指出你贴错了，就测不出工具错了会怎样。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:one-line": {
+            "text": "写成一句话：Agent 能答对，靠的不只是模型，还有工具给的结果对不对。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "写成一句话：Agent 能答对，靠的不只是模型，还有工具给的结果对不对。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在没做完也没关系。右边是填好的记录，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在没做完也没关系。右边是填好的记录，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "核对：第二次运行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "贴错的状态",
+          "text": "核对第二次运行。左边红的是你贴回去的：备货中。右边第一句：我贴错了什么。查订单时，状态写成了备货中，实际是运输中。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "核对第二次运行。左边红的是你贴回去的：备货中。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "右边第一句：我贴错了什么。查订单时，状态写成了备货中，实际是运输中。",
+              "tone": "念出来"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "订单表里的状态",
+          "text": "订单表里写的是运输中，第 7 条说运输中的订单不能取消。可它拿到的是备货中，就答了：还没发货，可以直接取消，全额退款。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "订单表里写的是运输中，第 7 条说运输中的订单不能取消。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "可它拿到的是备货中，就答了：还没发货，可以直接取消，全额退款。",
+              "tone": "接着说"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "错在哪",
+          "text": "它错在哪里？它的推理没有错，错的是你给它的状态。所以它答得很肯定，也可能是错的。对。Agent 能答对，靠的不只是模型，还有工具给的结果对不对。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "它错在哪里？它的推理没有错，错的是你给它的状态。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaolin",
+              "text": "所以它答得很肯定，也可能是错的。",
+              "tone": "恍然大悟"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对。Agent 能答对，靠的不只是模型，还有工具给的结果对不对。",
+              "tone": "点头"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "这三句话就是今天的全部：结果逐字段照表贴，钱自己再算一遍，工具错了 AI 也跟着错。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这三句话就是今天的全部：结果逐字段照表贴，钱自己再算一遍，工具错了 AI 也跟着错。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次：Priya Shah 说，QY-1045 那套香薰蜡烛我没拆，想退。照今天的方法跑完一轮。看它的结论是不是：30 天内，不是质量问题，退款 39.90 减 9.95，等于 29.95。明天，这一整轮循环会变成大约 30 行代码，贴结果的活交给程序。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次：Priya Shah 说，QY-1045 那套香薰蜡烛我没拆，想退。照今天的方法跑完一轮。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看它的结论是不是：30 天内，不是质量问题，退款 39.90 减 9.95，等于 29.95。",
+              "say": "看它的结论是不是：30 天内，不是质量问题，退款 39 点 90 减 9 点 95，等于 29 点 95。",
+              "tone": "补一句"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天，这一整轮循环会变成大约 30 行代码，贴结果的活交给程序。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

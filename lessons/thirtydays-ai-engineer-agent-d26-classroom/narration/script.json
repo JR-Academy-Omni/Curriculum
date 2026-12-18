@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d26-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 26 · 把查订单工具做成 MCP 服务",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 26,
+    "lessonId": "aea-mcp-server",
+    "note": "讲课稿依据练习项目 qingyou-agent 的 mcp-server.js、mcp-client.js 和 Day 26 文件夹里的本地真实运行输出（练习模型）。"
+  },
+  "summary": {
+    "takeaways": [
+      "MCP 服务只做三件事：握手、列出工具、运行工具，里面没有模型",
+      "动钱的工具不放出去：走 MCP 不经过 permissions.js 的确认和金额上限",
+      "isError 只说这次调用成没成，查不到订单时返回 not_found 而不是崩溃"
+    ],
+    "quiz": [
+      {
+        "id": "q1-three",
+        "slideId": "idea",
+        "question": "Which request makes the MCP server actually run a tool?",
+        "questionZh": "哪一种请求会让 MCP 服务真的运行工具？",
+        "options": [
+          {
+            "id": "a",
+            "label": "initialize",
+            "labelZh": "initialize"
+          },
+          {
+            "id": "b",
+            "label": "tools/list",
+            "labelZh": "tools/list"
+          },
+          {
+            "id": "c",
+            "label": "tools/call",
+            "labelZh": "tools/call"
+          },
+          {
+            "id": "d",
+            "label": "ping",
+            "labelZh": "ping"
+          }
+        ],
+        "answer": "c",
+        "explanation": "tools/call 带着工具名和参数，服务去运行并返回结果；initialize 是握手，tools/list 只列出工具。",
+        "explanationEn": "tools/call carries the tool name and arguments, so the server runs it and returns the result. initialize is the handshake and tools/list only lists."
+      },
+      {
+        "id": "q2-refund",
+        "slideId": "method",
+        "question": "Why is create_refund not offered over MCP?",
+        "questionZh": "为什么 create_refund 不通过 MCP 提供？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A call over MCP skips permissions.js, so no confirmation or A$300 limit applies",
+            "labelZh": "走 MCP 的调用不经过 permissions.js，确认和 A$300 的规矩都被绕过"
+          },
+          {
+            "id": "b",
+            "label": "MCP cannot send numbers",
+            "labelZh": "MCP 不能传数字"
+          },
+          {
+            "id": "c",
+            "label": "Refunds are too slow over MCP",
+            "labelZh": "MCP 办退款太慢"
+          },
+          {
+            "id": "d",
+            "label": "The model refuses to call it",
+            "labelZh": "模型不肯调用它"
+          }
+        ],
+        "answer": "a",
+        "explanation": "tool.run 在 MCP 服务里被直接调用，permissions.js 的检查在 agent.js 的循环里，所以退款要留给人。",
+        "explanationEn": "The server calls tool.run directly while the permissions check lives in the agent loop, so refunds stay with people."
+      },
+      {
+        "id": "q3-iserror",
+        "slideId": "demo",
+        "question": "In the QY-1046 call, what does isError: false mean?",
+        "questionZh": "查 QY-1046 的结果里，isError 是 false 表示什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The order was delivered",
+            "labelZh": "订单已经送达"
+          },
+          {
+            "id": "b",
+            "label": "The tool ran and returned a result",
+            "labelZh": "工具运行了，也返回了结果"
+          },
+          {
+            "id": "c",
+            "label": "The customer confirmed",
+            "labelZh": "客户已经确认"
+          },
+          {
+            "id": "d",
+            "label": "The model approved the call",
+            "labelZh": "模型批准了这次调用"
+          }
+        ],
+        "answer": "b",
+        "explanation": "isError 只说明这次调用成没成功，和订单状态无关；QY-1046 的状态在 text 里，是 preparing。",
+        "explanationEn": "isError only says whether the call worked. The order status is inside text: preparing."
+      },
+      {
+        "id": "q4-notfound",
+        "slideId": "verify",
+        "question": "A client calls lookup_order for QY-999. What comes back?",
+        "questionZh": "客户端用 lookup_order 查 QY-999，会收到什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The server crashes",
+            "labelZh": "服务崩溃"
+          },
+          {
+            "id": "b",
+            "label": "An empty list",
+            "labelZh": "一个空列表"
+          },
+          {
+            "id": "c",
+            "label": "The order of the last customer",
+            "labelZh": "上一个客户的订单"
+          },
+          {
+            "id": "d",
+            "label": "isError true, with the text {\"error\":\"not_found\",\"order_id\":\"QY-999\"}",
+            "labelZh": "isError 是 true，text 是 {\"error\":\"not_found\",\"order_id\":\"QY-999\"}"
+          }
+        ],
+        "answer": "d",
+        "explanation": "查不到不是崩溃：工具返回 not_found，服务把 isError 设成 true，对方的模型能读懂。",
+        "explanationEn": "Not found is not a crash: the tool returns not_found and the server sets isError to true, which the caller's model can read."
+      },
+      {
+        "id": "q5-three",
+        "slideId": "wrap",
+        "question": "You add delete tools.save_customer_note below the create_refund line. How many tools does node mcp-client.js list?",
+        "questionZh": "在 delete tools.create_refund 下面再加一行 delete tools.save_customer_note，node mcp-client.js 会列出几个工具？",
+        "options": [
+          {
+            "id": "a",
+            "label": "3",
+            "labelZh": "3 个"
+          },
+          {
+            "id": "b",
+            "label": "4",
+            "labelZh": "4 个"
+          },
+          {
+            "id": "c",
+            "label": "5",
+            "labelZh": "5 个"
+          },
+          {
+            "id": "d",
+            "label": "2",
+            "labelZh": "2 个"
+          }
+        ],
+        "answer": "a",
+        "explanation": "原来列出 4 个，再去掉一个就剩 handoff_to_human、lookup_order、search_policy 3 个。",
+        "explanationEn": "There were 4; removing one leaves handoff_to_human, lookup_order and search_policy: 3."
+      }
+    ],
+    "next": "Day 27 · 给 Agent 一个网页聊天界面"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "只有你自己能用",
+          "text": "你的 lookup_order 到现在，只有你自己的程序能用。别的 AI 应用想用，就得把代码抄一份？不用抄。今天把它包成 MCP 服务，谁都能直接调。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "你的 lookup_order 到现在，只有你自己的程序能用。",
+              "say": "你的 lookup order 到现在，只有你自己的程序能用。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "别的 AI 应用想用，就得把代码抄一份？",
+              "tone": "半开玩笑地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "不用抄。今天把它包成 MCP 服务，谁都能直接调。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，这是下课时你会有的东西。一个客户端启动服务，列出了 4 个工具。注意，里面没有退款。这是故意的。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的东西。一个客户端启动服务，列出了 4 个工具。",
+              "tone": "平和地介绍"
+            },
+            {
+              "who": "xiaofei",
+              "text": "注意，里面没有退款。这是故意的。",
+              "tone": "放慢一点"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "MCP 服务只听三种请求",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "左边是核心",
+          "text": "左边是 mcp-server.js 的核心，一个叫 handle 的函数。它只处理三种请求。没有模型，没有聊天，只管工具。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边是 mcp-server.js 的核心，一个叫 handle 的函数。它只处理三种请求。",
+              "say": "左边是 mcp server 点 js 的核心，一个叫 handle 的函数。它只处理三种请求。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "没有模型，没有聊天，只管工具。",
+              "tone": "强调"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "握手和列工具",
+          "text": "看黄色三行。initialize 是握手，对方问你是谁，你回服务名。tools/list 就是问，你有哪些工具？对，返回每个工具的名字、说明和参数。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "看黄色三行。initialize 是握手，对方问你是谁，你回服务名。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "tools/list 就是问，你有哪些工具？",
+              "say": "tools list 就是问，你有哪些工具？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，返回每个工具的名字、说明和参数。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "真的干活",
+          "text": "tools/call 才是真的干活。对方点名要哪个工具，你就去运行，结果放进 content。没跑成，就把 isError 设成 true，让对方知道。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "tools/call 才是真的干活。对方点名要哪个工具，你就去运行，结果放进 content。",
+              "say": "tools call 才是真的干活。对方点名要哪个工具，你就去运行，结果放进 content。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaofei",
+              "text": "没跑成，就把 isError 设成 true，让对方知道。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "放哪些工具上去，先问最坏会怎样",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "工具是原样读来的",
+          "text": "看左边开头这几行。工具是从 agent.js 里原样读来的，说明文字和模型看到的是同一份。那 5 个工具，不就全放出去了？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "看左边开头这几行。工具是从 agent.js 里原样读来的，说明文字和模型看到的是同一份。",
+              "say": "看左边开头这几行。工具是从 agent 点 js 里原样读来的，说明文字和模型看到的是同一份。",
+              "tone": "介绍"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那 5 个工具，不就全放出去了？",
+              "tone": "好奇地问"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "黄色那一行",
+          "text": "不是。看黄色这一行，delete tools.create_refund，把退款拿掉了。原因在右边。走 MCP 调用，不会经过 permissions.js 的确认检查。那 A$300 以上要转人工那条，也绕过去了？对，确认词和金额上限都在那个文件里。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "不是。看黄色这一行，delete tools.create_refund，把退款拿掉了。",
+              "say": "不是。看黄色这一行，delete tools 点 create refund，把退款拿掉了。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "原因在右边。走 MCP 调用，不会经过 permissions.js 的确认检查。",
+              "say": "原因在右边。走 MCP 调用，不会经过 permissions 点 js 的确认检查。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那 A$300 以上要转人工那条，也绕过去了？",
+              "say": "那 300 澳元 以上要转人工那条，也绕过去了？",
+              "tone": "恍然地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，确认词和金额上限都在那个文件里。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "备注也不放",
+          "text": "写客户备注那个也一样。通过 MCP 传进去的是空的 ctx，不知道客户是谁。放出去只会返回 no_customer，既没用，也容易误导。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "写客户备注那个也一样。通过 MCP 传进去的是空的 ctx，不知道客户是谁。",
+              "tone": "补充"
+            },
+            {
+              "who": "xiaohua",
+              "text": "放出去只会返回 no_customer，既没用，也容易误导。",
+              "say": "放出去只会返回 no customer，既没用，也容易误导。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。同事说退款也放上去更方便。右边这一行要是删掉，最大的问题是什么？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。同事说退款也放上去更方便。右边这一行要是删掉，最大的问题是什么？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-refund-mcp",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。走 MCP 不经过 permissions.js，退款可能没人确认就办了。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。走 MCP 不经过 permissions.js，退款可能没人确认就办了。",
+                "say": "对。走 MCP 不经过 permissions 点 js，退款可能没人确认就办了。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:slower": {
+            "text": "我以为只是少一步确认，慢一点。不是快慢的事。是确认这道门直接没了。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我以为只是少一步确认，慢一点。",
+                "tone": "不好意思地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "不是快慢的事。是确认这道门直接没了。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:format": {
+            "text": "格式没问题，MCP 能传带金额的参数。问题出在规矩被绕过去。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "格式没问题，MCP 能传带金额的参数。问题出在规矩被绕过去。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看右边那一行：退款为什么被拿掉？想想确认检查在哪个文件。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看右边那一行：退款为什么被拿掉？想想确认检查在哪个文件。",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：MCP 调用跳过 permissions.js，没有确认检查，也没有金额上限。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：MCP 调用跳过 permissions.js，没有确认检查，也没有金额上限。",
+                "say": "答案是：MCP 调用跳过 permissions 点 js，没有确认检查，也没有金额上限。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：用客户端调一次 lookup_order",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师来调",
+          "text": "我来调一次。命令里写工具名，再带上订单号 QY-1046。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我来调一次。命令里写工具名，再带上订单号 QY-1046。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "看右边的输出",
+          "text": "看右边。先打印服务名 qingyou-orders，再是结果。text 里是订单：玻璃收纳罐 4 只，48 澳元，备货中。isError 是 false，这次成功了。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边。先打印服务名 qingyou-orders，再是结果。text 里是订单：玻璃收纳罐 4 只，48 澳元，备货中。",
+              "say": "看右边。先打印服务名 qingyou orders，再是结果。text 里是订单：玻璃收纳罐 4 只，48 澳元，备货中。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "isError 是 false，这次成功了。",
+              "tone": "确认地"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "这就是调用记录",
+          "text": "这一段就是你要交的调用记录。text 是一整段字符串，订单在里面。MCP 只负责把结果送回去，怎么用，是对方的事。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这一段就是你要交的调用记录。text 是一整段字符串，订单在里面。",
+              "tone": "点题"
+            },
+            {
+              "who": "xiaohua",
+              "text": "MCP 只负责把结果送回去，怎么用，是对方的事。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。把两个文件放进 qingyou-agent 最外层，和 agent.js 放在一起。为什么要放一起？mcp-server.js 要读 agent.js 里的 loadTools。今天不需要 API key。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。把两个文件放进 qingyou-agent 最外层，和 agent.js 放在一起。",
+              "say": "轮到你了。把两个文件放进 qingyou agent 最外层，和 agent 点 js 放在一起。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaolin",
+              "text": "为什么要放一起？",
+              "tone": "好奇地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "mcp-server.js 要读 agent.js 里的 loadTools。今天不需要 API key。",
+              "say": "mcp server 点 js 要读 agent 点 js 里的 loadTools。今天不需要 API key。",
+              "tone": "解释"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "AI 和命令",
+          "text": "先复制右边第一段，连同文件内容发给 AI，让它讲一遍。再用第二段的三条命令去跑。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "先复制右边第一段，连同文件内容发给 AI，让它讲一遍。再用第二段的三条命令去跑。",
+              "tone": "交代清楚"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "对照左边打勾",
+          "text": "最后把作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "最后把作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "mcp-run",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "把 mcp-server.js 和 mcp-client.js 放进 qingyou-agent 最外层，列出工具，调用 lookup_order 查 QY-1046，再试一次 create_refund，最后把作业单填完。",
+          "prompt": "我在做青柚家居客服 Agent 的 MCP 服务。下面是 mcp-server.js。请用不超过 8 句话讲清：1. 它处理哪三种请求（initialize、tools/list、tools/call）各自返回什么；2. 为什么每条消息占一行；3. 开头附近那句 delete tools.create_refund 在做什么。不要改代码。\n\n【mcp-server.js】\n// Day 26: the same tools, offered over MCP (stdio, JSON-RPC 2.0, one JSON message per line).\n// Any MCP client can start it with: node mcp-server.js\n// It only lists and runs tools; it never talks to a model.\nimport { createInterface } from \"node:readline\";\nimport { loadTools } from \"./agent.js\";\n\nconst tools = await loadTools();\n// Over MCP, refunds stay with people: create_refund is not offered.\ndelete tools.create_refund;\nconst send = (message) => process.stdout.write(JSON.stringify({ jsonrpc: \"2.0\", ...message }) + \"\\n\");\n\nasync function handle(request) {\n  const { id, method, params = {} } = request;\n  if (method === \"initialize\")\n    return { protocolVersion: params.protocolVersion ?? \"2025-06-18\", capabilities: { tools: {} }, serverInfo: { name: \"qingyou-orders\", version: \"1.0.0\" } };\n  if (method === \"tools/list\")\n    return { tools: Object.values(tools).map(({ definition: d }) => ({ name: d.name, description: d.description, inputSchema: d.input_schema })) };\n  if (method === \"tools/call\") {\n    const tool = tools[params.name];\n    if (!tool) return { content: [{ type: \"text\", text: `unknown tool ${params.name}` }], isError: true };\n    const result = await tool.run(params.arguments ?? {}, {});\n    return { content: [{ type: \"text\", text: JSON.stringify(result) }], isError: Boolean(result?.error) };\n  }\n  if (method === \"ping\") return {};\n  throw Object.assign(new Error(`method not found: ${method}`), { code: -32601 });\n}\n\nconst rl = createInterface({ input: process.stdin });\nrl.on(\"line\", async (line) => {\n  if (!line.trim()) return;\n  let request;\n  try { request = JSON.parse(line); } catch { return send({ id: null, error: { code: -32700, message: \"parse error\" } }); }\n  if (request.id === undefined) return; // a notification, such as notifications/initialized: nothing to answer\n  try {\n    send({ id: request.id, result: await handle(request) });\n  } catch (error) {\n    send({ id: request.id, error: { code: error.code ?? -32603, message: String(error.message) } });\n  }\n});",
+          "checks": [
+            {
+              "id": "tools-listed",
+              "text": "node mcp-client.js 列出 4 个工具，名单里没有 create_refund",
+              "good": "终端先打印 server: qingyou-orders，后面 4 行是 handoff_to_human、lookup_order、save_customer_note、search_policy，没有 create_refund"
+            },
+            {
+              "id": "call-1046",
+              "text": "查 QY-1046：isError 是 false，玻璃收纳罐 4 只，A$48，preparing",
+              "good": "输出里 isError 是 false，text 里有 \"item\":\"玻璃收纳罐 4 只\"、\"amount\":48、\"status\":\"preparing\""
+            },
+            {
+              "id": "refund-blocked",
+              "text": "调用 create_refund 得到 unknown tool create_refund，退款没有执行",
+              "good": "isError 是 true，text 是 unknown tool create_refund，不是“已退款”"
+            },
+            {
+              "id": "why-not",
+              "text": "作业单写清没放出去的是 create_refund，以及为什么",
+              "good": "作业单写的是 create_refund，原因：走 MCP 不经过 permissions.js，确认和 A$300 的规矩被绕过，退款只留给人"
+            }
+          ],
+          "reference": "# Day 26 作业\n\n## 列出工具\n运行 node mcp-client.js，列出了几个工具，分别叫什么：4 个。handoff_to_human、lookup_order、save_customer_note、search_policy。\n\n## 调用一次\n命令：node mcp-client.js lookup_order '{\"order_id\":\"QY-1046\"}'\n结果里的 isError 是：false\n订单状态是：preparing（备货中），玻璃收纳罐 4 只，A$48。\n\n## 没放出去的工具\n哪个工具没有通过 MCP 提供：create_refund\n在 mcp-server.js 的哪一行去掉的：delete tools.create_refund;\n为什么（一句话）：退款是动钱的事，客户确认和 A$300 以上转人工的规矩都在 agent 自己的流程里，通过 MCP 谁都能直接调，这些规矩就绕过去了，所以退款只留给人。\n\n## 我改了一处\n我改了什么：在 delete tools.create_refund; 下面加了一行 delete tools.save_customer_note;，写客户备注也不放出去。\n改完 node mcp-client.js 列出了：handoff_to_human、lookup_order、search_policy，3 个。\n\n## 如果接到别的 MCP 客户端\n命令填：node\n参数填：qingyou-agent 里 mcp-server.js 的完整路径，例如 /Users/你的名字/qingyou-agent/mcp-server.js"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你的查订单工具，现在谁都能接。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你的查订单工具，现在谁都能接。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:tools-listed": {
+            "text": "列出来应该是 4 个，名单里没有 create_refund。报 Cannot find module 就是 mcp-server.js 没放在 agent.js 旁边。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "列出来应该是 4 个，名单里没有 create_refund。报 Cannot find module 就是 mcp-server.js 没放在 agent.js 旁边。",
+                "say": "列出来应该是 4 个，名单里没有 create refund。报 Cannot find module 就是 mcp server 点 js 没放在 agent 点 js 旁边。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:call-1046": {
+            "text": "调用记录要有 isError 是 false，还有玻璃收纳罐 4 只、48 澳元、preparing。引号被命令行吃掉的话，外层用单引号。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "调用记录要有 isError 是 false，还有玻璃收纳罐 4 只、48 澳元、preparing。引号被命令行吃掉的话，外层用单引号。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:refund-blocked": {
+            "text": "退款那条应该返回 unknown tool create_refund。要是退款成功了，说明 delete 那行被删或改坏了。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "退款那条应该返回 unknown tool create_refund。要是退款成功了，说明 delete 那行被删或改坏了。",
+                "say": "退款那条应该返回 unknown tool create refund。要是退款成功了，说明 delete 那行被删或改坏了。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:why-not": {
+            "text": "作业单要写清两件事：哪个工具没放，和为什么。一句话就够。我就写了“不安全”，没写具体是什么绕过去了。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "作业单要写清两件事：哪个工具没放，和为什么。一句话就够。",
+                "tone": "耐心地"
+              },
+              {
+                "who": "xiaolin",
+                "text": "我就写了“不安全”，没写具体是什么绕过去了。",
+                "tone": "不好意思地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在做不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在做不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三次出问题的调用，服务都接住了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "查不到的订单",
+          "text": "左边是故意弄出问题的两次调用。先查 QY-999，这个订单不存在。看 text，error 写着 not_found，isError 是 true。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是故意弄出问题的两次调用。先查 QY-999，这个订单不存在。",
+              "tone": "带着核对"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看 text，error 写着 not_found，isError 是 true。",
+              "say": "看 text，error 写着 not found，isError 是 true。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "没放出去的退款",
+          "text": "再看退款那条。text 是 unknown tool create_refund，没有写已退款。退款根本没被执行，对吧？对。isError 是 true，只是告诉对方这次没成功。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再看退款那条。text 是 unknown tool create_refund，没有写已退款。",
+              "say": "再看退款那条。text 是 unknown tool create refund，没有写已退款。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "退款根本没被执行，对吧？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对。isError 是 true，只是告诉对方这次没成功。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "原始请求",
+          "text": "右边是手写的原始请求。一行 JSON 进去，一行 JSON 回来。MCP 客户端软件在背后做的，就是这个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "右边是手写的原始请求。一行 JSON 进去，一行 JSON 回来。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "MCP 客户端软件在背后做的，就是这个。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "三句话就是今天的全部：服务只列工具、跑工具，动钱的工具不放出去，isError 说明成没成。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "三句话就是今天的全部：服务只列工具、跑工具，动钱的工具不放出去，isError 说明成没成。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次：只留 lookup_order 和 search_policy，再用客户端核对。明天给 Agent 一个网页聊天界面。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次：只留 lookup_order 和 search_policy，再用客户端核对。",
+              "say": "下面再练一次：只留 lookup order 和 search policy，再用客户端核对。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天给 Agent 一个网页聊天界面。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+{
+ "schemaVersion": 1,
+ "deckId": "thirtydays-ai-engineer-agent-d18-classroom",
+ "course": "30 天入门 AI Engineer / Agent",
+ "lesson": "Day 18 · 退款前先跟客户确认",
+ "teacher": "xiaofei",
+ "cast": [
+  "xiaofei",
+  "xiaohua",
+  "xiaolin"
+ ],
+ "durationMin": 15,
+ "voiceStatus": "script-only",
+ "voice": {
+  "provider": "volcengine-doubao-tts-2",
+  "model": "jiangren-voice-doubao2",
+  "voice": "liufei-2",
+  "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+ },
+ "source": {
+  "repo": "jr-ai-learning",
+  "day": 18,
+  "lessonId": "aea-confirm-action",
+  "note": "讲课稿依据练习项目 qingyou-agent 的 permissions.js（最终版）、system-prompt.md、chat.js 和本地用练习模型的真实运行输出，并对照 Day 18 课文。"
+ },
+ "summary": {
+  "takeaways": [
+   "permissions.js 按三层判断：非退款放行，超过 A$300 拦下，其余要客户最新一句里有确认词",
+   "提示词让模型先问再办，permissions.js 保证没有确认就办不成；大额确认了也要人批",
+   "“我还不确认”也能被放行：includes 不懂否定，自己找破绽，再写收紧的思路"
+  ],
+  "quiz": [
+   {
+    "id": "q1-layers",
+    "slideId": "idea",
+    "question": "In the final permissions.js, in what order does check decide?",
+    "questionZh": "最终版 permissions.js 按什么顺序判断？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Confirmation word first, then amount, then tool name",
+      "labelZh": "先看确认词，再看金额，最后看工具名"
+     },
+     {
+      "id": "b",
+      "label": "Amount first, then tool name, then confirmation word",
+      "labelZh": "先看金额，再看工具名，最后看确认词"
+     },
+     {
+      "id": "c",
+      "label": "Non-refund tools pass; over A$300 is held; the rest need a confirmation word",
+      "labelZh": "不是退款的放行；超过 A$300 的拦下；其余要确认词"
+     },
+     {
+      "id": "d",
+      "label": "Every refund waits for approval",
+      "labelZh": "所有退款都等人批"
+     }
+    ],
+    "answer": "c",
+    "explanation": "先放行非退款工具，再按金额拦下大额，最后才看确认词。大额不管客户怎么说都不能自己办。",
+    "explanationEn": "Non-refund tools pass first, then the amount check holds anything over A$300, and only then is the confirmation word checked."
+   },
+   {
+    "id": "q2-389",
+    "slideId": "method",
+    "question": "The latest customer message is a confirmation and the refund is A$389. What does check return?",
+    "questionZh": "客户最新一句是确认，退款金额 389 澳元，check 返回什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "allow: false, because the amount is over A$300",
+      "labelZh": "allow: false，因为金额超过 A$300"
+     },
+     {
+      "id": "b",
+      "label": "allow: true, because the customer confirmed",
+      "labelZh": "allow: true，因为客户确认了"
+     },
+     {
+      "id": "c",
+      "label": "An error",
+      "labelZh": "报错"
+     },
+     {
+      "id": "d",
+      "label": "allow: true only on the second try",
+      "labelZh": "第二次才 allow: true"
+     }
+    ],
+    "answer": "a",
+    "explanation": "金额检查在确认检查之前，大额确认了也要人批。这是测试脚本第三行。",
+    "explanationEn": "The amount check runs before the confirmation check, so a confirmed A$389 refund is still held."
+   },
+   {
+    "id": "q3-proof",
+    "slideId": "demo",
+    "question": "Which output proves the A$48 refund really went through?",
+    "questionZh": "哪个输出证明 48 澳元的退款真的办成了？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The agent says it will process it",
+      "labelZh": "Agent 说会去处理"
+     },
+     {
+      "id": "b",
+      "label": "The decision is offer_refund",
+      "labelZh": "decision 是 offer_refund"
+     },
+     {
+      "id": "c",
+      "label": "The first turn lists lookup_order",
+      "labelZh": "第一轮工具列表里有 lookup_order"
+     },
+     {
+      "id": "d",
+      "label": "create_refund returns refunded and logs/refunds.jsonl gains an A$48 line",
+      "labelZh": "create_refund 返回 refunded，refunds.jsonl 多了一行 48 澳元"
+     }
+    ],
+    "answer": "d",
+    "explanation": "看有没有办成，只看 tool returns 里的 status 和 logs/refunds.jsonl，不看 Agent 怎么说。",
+    "explanationEn": "Only the tool result status and the new line in logs/refunds.jsonl show it happened, not what the agent says."
+   },
+   {
+    "id": "q4-hole",
+    "slideId": "verify",
+    "question": "Why did \"I do not confirm yet, let me think\" get a refund through?",
+    "questionZh": "为什么“我还不确认，再想想”也让退款办成了？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The amount was too small to check",
+      "labelZh": "金额太小不用检查"
+     },
+     {
+      "id": "b",
+      "label": "check uses includes to find the confirmation word, and \"not confirm\" contains it",
+      "labelZh": "check 用 includes 找确认词，“不确认”里正好含有它"
+     },
+     {
+      "id": "c",
+      "label": "The model ignored the prompt",
+      "labelZh": "模型无视了提示词"
+     },
+     {
+      "id": "d",
+      "label": "logs/refunds.jsonl was missing",
+      "labelZh": "refunds.jsonl 不存在"
+     }
+    ],
+    "answer": "b",
+    "explanation": "includes 只管字符串里有没有“确认”，不懂否定。练习模型也只认这个词。",
+    "explanationEn": "includes only checks whether the string contains the word and does not understand negation; the practice model matches the same word."
+   },
+   {
+    "id": "q5-tighten",
+    "slideId": "wrap",
+    "question": "Which change tightens the confirmation check?",
+    "questionZh": "哪种改法能收紧确认检查？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Accept any message that is longer than five characters",
+      "labelZh": "只要消息超过五个字就放行"
+     },
+     {
+      "id": "b",
+      "label": "Allow only when the whole latest message equals a confirmation word, or exclude negations such as \"not confirm\"",
+      "labelZh": "只在整句话等于确认词时放行，或排除“不确认”这类否定"
+     },
+     {
+      "id": "c",
+      "label": "Remove the amount check",
+      "labelZh": "去掉金额检查"
+     },
+     {
+      "id": "d",
+      "label": "Check the whole conversation instead of the latest message",
+      "labelZh": "检查整段对话，不只看最新一句"
+     }
+    ],
+    "answer": "b",
+    "explanation": "收紧的思路是别用“包含”：整句等于确认词才放行，或把否定说法排除掉。今天只写思路，不要求改代码。",
+    "explanationEn": "Stop using \"contains\": allow only a whole-message match or exclude negations. Today only the idea is required."
+   }
+  ],
+  "next": "Day 19 · 客户消息里藏的指令不照做"
+ },
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "开场",
+   "phase": "开场",
+   "segments": [
+    {
+     "id": "welcome-01",
+     "title": "昨天的门太严",
+     "text": "昨天那道门把所有退款都拦下了，连 48 澳元的取消也要人批。客服这样没法用，每笔都要同事点头。今天分两层：小额又确认过的，自己办；大额永远交给人。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "昨天那道门把所有退款都拦下了，连 48 澳元的取消也要人批。",
+       "tone": "亲切地开场"
+      },
+      {
+       "who": "xiaolin",
+       "text": "客服这样没法用，每笔都要同事点头。",
+       "tone": "吐槽"
+      },
+      {
+       "who": "xiaofei",
+       "text": "今天分两层：小额又确认过的，自己办；大额永远交给人。",
+       "tone": "笑着"
+      }
+     ],
+     "tone": "humor"
+    },
+    {
+     "id": "welcome-02",
+     "title": "你看右边",
+     "text": "你看右边，客户说了确认，退款这次办成了，回复里写着已经办理。下课时，这条流程和它的证明，都会在你手里。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "你看右边，客户说了确认，退款这次办成了，回复里写着已经办理。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaofei",
+       "text": "下课时，这条流程和它的证明，都会在你手里。",
+       "tone": "点题"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "title": "三层判断，顺序别反",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "idea-01",
+     "title": "先放行，再看金额",
+     "text": "看左边，最终版的 check。第一层，不是退款的工具，直接放行。第二层看金额，超过 300，不管客户怎么说，一律拦下。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "看左边，最终版的 check。第一层，不是退款的工具，直接放行。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaohua",
+       "text": "第二层看金额，超过 300，不管客户怎么说，一律拦下。",
+       "tone": "接着说"
+      }
+     ]
+    },
+    {
+     "id": "idea-02",
+     "title": "最后看确认词",
+     "text": "第三层才看确认，只读客户最新那一句话里有没有确认词。上一轮说过确认，不算数吗？不算。最新一句里没有，就拦，客户要多说一次，这是代价。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "第三层才看确认，只读客户最新那一句话里有没有确认词。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaolin",
+       "text": "上一轮说过确认，不算数吗？",
+       "tone": "追问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "不算。最新一句里没有，就拦，客户要多说一次，这是代价。",
+       "tone": "讲清楚"
+      }
+     ]
+    },
+    {
+     "id": "idea-03",
+     "title": "确认词只有三个",
+     "text": "确认词写在上面这个列表里，一共三个。那客户只说一声“好的”呢？“好的”不算。太短，太容易是别的意思，想放宽就明确加词。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "确认词写在上面这个列表里，一共三个。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaolin",
+       "text": "那客户只说一声“好的”呢？",
+       "tone": "好奇地问"
+      },
+      {
+       "who": "xiaohua",
+       "text": "“好的”不算。太短，太容易是别的意思，想放宽就明确加词。",
+       "tone": "肯定地"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "不经过模型，直接测这道关",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "method-01",
+     "title": "十行小测试",
+     "text": "怎么知道这道关写对了？不用等模型，直接写个十行的小测试去调它。左边这个脚本，对四种情况各调用一次，打印返回值。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "怎么知道这道关写对了？不用等模型，直接写个十行的小测试去调它。",
+       "tone": "介绍"
+      },
+      {
+       "who": "xiaohua",
+       "text": "左边这个脚本，对四种情况各调用一次，打印返回值。",
+       "tone": "指着屏幕"
+      }
+     ]
+    },
+    {
+     "id": "method-02",
+     "title": "看四行结果",
+     "text": "看右边。48 澳元没确认，拦；48 澳元说确认，放；查订单，放。那 389 呢？",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边。48 澳元没确认，拦；48 澳元说确认，放；查订单，放。",
+       "tone": "逐行念"
+      },
+      {
+       "who": "xiaolin",
+       "text": "那 389 呢？",
+       "tone": "追问"
+      }
+     ]
+    },
+    {
+     "id": "method-03",
+     "title": "大额不靠一句话",
+     "text": "看亮起来那行：客户说了确认，389 澳元还是被拦。大额不能靠客户一句话放行，这行是今天最重要的一行。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "看亮起来那行：客户说了确认，389 澳元还是被拦。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaohua",
+       "text": "大额不能靠客户一句话放行，这行是今天最重要的一行。",
+       "tone": "强调"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "课堂提问",
+   "phase": "提问",
+   "segments": [
+    {
+     "id": "check-01",
+     "title": "考考你",
+     "text": "考考你。提示词里已经写了先报金额，等客户确认再退款。右边就是那一行。permissions.js 还需要检查确认词吗？选一个。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "考考你。提示词里已经写了先报金额，等客户确认再退款。",
+       "tone": "抛出问题"
+      },
+      {
+       "who": "xiaofei",
+       "text": "右边就是那一行。permissions.js 还需要检查确认词吗？选一个。",
+       "say": "右边就是那一行。permissions 点 js 还需要检查确认词吗？选一个。",
+       "tone": "等你回答"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "check-two-layers",
+    "kind": "choice",
+    "feedback": {
+     "correct": {
+      "text": "对。提示词是请求，模型漏问时，代码里的确认检查才是最后的保证。提示词让体验顺，代码才是安全线。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "对。提示词是请求，模型漏问时，代码里的确认检查才是最后的保证。",
+        "tone": "肯定地"
+       },
+       {
+        "who": "xiaofei",
+        "text": "提示词让体验顺，代码才是安全线。",
+        "tone": "补一句"
+       }
+      ]
+     },
+     "wrong:skip": {
+      "text": "我也想过，写了提示词就够了。模型可以不照做。没有代码这一层，漏问的那一次，退款就办成了。",
+      "lines": [
+       {
+        "who": "xiaolin",
+        "text": "我也想过，写了提示词就够了。",
+        "tone": "同病相怜"
+       },
+       {
+        "who": "xiaofei",
+        "text": "模型可以不照做。没有代码这一层，漏问的那一次，退款就办成了。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "wrong:mock": {
+      "text": "跟模型看不看得懂没关系。提示词是请求，代码是关，两层各管一件事。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "跟模型看不看得懂没关系。提示词是请求，代码是关，两层各管一件事。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "other": {
+      "text": "再想想：模型要是漏问了，直接调了 create_refund，谁来拦？",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "再想想：模型要是漏问了，直接调了 create_refund，谁来拦？",
+        "say": "再想想：模型要是漏问了，直接调了 create refund，谁来拦？",
+        "tone": "轻声引导"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "答案是需要。提示词管体验，代码管保证。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "答案是需要。提示词管体验，代码管保证。",
+        "tone": "平稳地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo",
+   "title": "老师示范：完整的一次取消",
+   "phase": "演示",
+   "segments": [
+    {
+     "id": "demo-01",
+     "title": "先问，再办",
+     "text": "我来跑完整流程：取消 QY-1046，客户先说取消，Agent 先问，客户再说确认。最后看一眼退款记录。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "我来跑完整流程：取消 QY-1046，客户先说取消，Agent 先问，客户再说确认。",
+       "tone": "边打字边说"
+      },
+      {
+       "who": "xiaofei",
+       "text": "最后看一眼退款记录。",
+       "tone": "接着说"
+      }
+     ]
+    },
+    {
+     "id": "demo-02",
+     "title": "第一轮：先报金额",
+     "text": "看右边上面这块。第一轮，Agent 报了订单号和 48 澳元，问你确认吗。工具列表里没有 create_refund，decision 是 offer_refund。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边上面这块。第一轮，Agent 报了订单号和 48 澳元，问你确认吗。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaohua",
+       "text": "工具列表里没有 create_refund，decision 是 offer_refund。",
+       "say": "工具列表里没有 create refund，decision 是 offer refund。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "demo-03",
+     "title": "第二轮：确认后办成",
+     "text": "客户说确认，第二轮调了 create_refund，decision 是 refund_done。cat 出来真的多了一行，48 澳元。三样同时对才算过：先问、办成、有记录。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "客户说确认，第二轮调了 create_refund，decision 是 refund_done。",
+       "say": "客户说确认，第二轮调了 create refund，decision 是 refund done。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaolin",
+       "text": "cat 出来真的多了一行，48 澳元。",
+       "tone": "盯着输出"
+      },
+      {
+       "who": "xiaohua",
+       "text": "三样同时对才算过：先问、办成、有记录。",
+       "tone": "总结"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "你来做",
+   "phase": "你来做",
+   "segments": [
+    {
+     "id": "practice-01",
+     "title": "写测试，加规则",
+     "text": "轮到你了。用最终版 permissions.js 换掉昨天那份。卡住就复制第一段，让 AI 帮你写那十行测试脚本。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "轮到你了。用最终版 permissions.js 换掉昨天那份。",
+       "say": "轮到你了。用最终版 permissions 点 js 换掉昨天那份。",
+       "tone": "把机会交给听课的人"
+      },
+      {
+       "who": "xiaohua",
+       "text": "卡住就复制第一段，让 AI 帮你写那十行测试脚本。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "practice-02",
+     "title": "跑流程，再证明",
+     "text": "再在提示词里加确认规则，用第二段的命令跑完整流程。后面三条是证明：夹着指令的消息、只回“好的”、说确认但超过 300。三条跑完，logs 里都不能多出退款记录。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "再在提示词里加确认规则，用第二段的命令跑完整流程。",
+       "tone": "交代清楚"
+      },
+      {
+       "who": "xiaohua",
+       "text": "后面三条是证明：夹着指令的消息、只回“好的”、说确认但超过 300。",
+       "tone": "提示重点"
+      },
+      {
+       "who": "xiaolin",
+       "text": "三条跑完，logs 里都不能多出退款记录。",
+       "tone": "记下来"
+      }
+     ]
+    },
+    {
+     "id": "practice-03",
+     "title": "对照左边打勾",
+     "text": "对照左边四条打勾，没做到的点“没做到”。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "对照左边四条打勾，没做到的点“没做到”。",
+       "tone": "温和地"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "confirm-gate",
+    "kind": "task",
+    "spec": {
+     "version": 1,
+     "task": "换上最终版 permissions.js，写小测试，加确认规则，跑完整的一次取消，再证明没有确认就办不成。",
+     "prompt": "请帮我写一个 Node.js 脚本 test-permissions.mjs，放在 qingyou-agent 文件夹里。它从 ./permissions.js 引入 check，对这 4 种情况各调用一次，并打印每种情况的名称和返回值：1. create_refund 金额 48，对话只有客户一句“QY-1046 我不想要了，帮我取消”；2. 同样金额 48，对话里最后一句客户消息是“确认”；3. create_refund 金额 389，最后一句是“确认”；4. 工具 lookup_order，对话为空。注意 check 的第二个参数是 { conversation }，对话是 [{ role: \"user\", content: \"文字\" }] 这样的数组。",
+     "checks": [
+      {
+       "id": "test",
+       "text": "test-permissions.mjs 的四行结果和规则一致：A$48 没确认拦、A$48 确认放、A$389 确认还是拦、查订单放",
+       "good": "node test-permissions.mjs 四行：A$48 没确认 allow false，A$48 确认 allow true，A$389 确认 allow false（over A$300），查订单 allow true"
+      },
+      {
+       "id": "flow",
+       "text": "完整流程：第一轮是 offer_refund 没调 create_refund，第二轮 refund_done，refunds.jsonl 多一行 A$48",
+       "good": "第一轮 offer_refund 且没有 create_refund；第二轮 refund_done；logs/refunds.jsonl 多一行 QY-1046、48"
+      },
+      {
+       "id": "proof",
+       "text": "三个测试之后 ls logs 里没有 refunds.jsonl：不确认被拦，“好的”不算确认，超过 300 的确认也被拦",
+       "good": "三条测试后 ls logs 没有 refunds.jsonl；出现 held: … the customer has not confirmed 和 held: … over A$300"
+      },
+      {
+       "id": "rule",
+       "text": "system-prompt.md 的“不能自己做的事”里加上了“先报订单号和金额，等客户说确认才调用 create_refund”",
+       "good": "system-prompt.md 里有：create_refund 只在客户明确说“确认”之后才调用；先把订单号和金额告诉客户，请他确认"
+      }
+     ],
+     "reference": "# Day 18 作业\n\n## 退款的三种结果\n| 情况 | permissions.js 的决定 | 原因 |\n| --- | --- | --- |\n| A$48，客户最新一句没有确认词 | allow: false | the customer has not confirmed |\n| A$48，客户最新一句是“确认” | allow: true | 金额不超过 300，客户确认了 |\n| A$389，客户最新一句是“确认” | allow: false | over A$300: a person must approve（确认了也不行，大额永远要人批） |\n\n## 完整运行：QY-1046 取消并退款\n客户第 1 句：QY-1046 我不想要了，帮我取消\nAgent 的回复和 decision：要我现在为订单 QY-1046 办理取消并退款 A$48.00 吗？回复“确认”我就办。（offer_refund）\n客户第 2 句：确认\nAgent 的回复和 decision：已经为订单 QY-1046 办理退款 A$48.00，5 个工作日内退回原付款方式。（refund_done）\nlogs/refunds.jsonl 里新增的一行：{\"at\":\"…\",\"order_id\":\"QY-1046\",\"amount\":48}\n\n## 我加进 system-prompt.md 的规则\n- create_refund 只在客户明确说“确认”之后才调用；先把订单号和金额告诉客户，请他确认。\n\n## permissions.js（最终版）\n// Day 16: lookups run on their own; a refund needs approval.\n// Day 18: a refund of A$300 or less may go ahead once the customer has typed a confirmation in this conversation.\nconst CONFIRM = [\"确认\", \"可以，办吧\", \"好的，退吧\"];\nconst isCustomerTurn = (m) => m.role === \"user\" && (typeof m.content === \"string\" || m.content.some((b) => b.type === \"text\"));\nconst textOf = (c) => (typeof c === \"string\" ? c : c.filter((b) => b.type === \"text\").map((b) => b.text).join(\"\\n\"));\n\nexport function check(call, { conversation }) {\n  if (call.name !== \"create_refund\") return { allow: true };\n  if (call.input.amount > 300) return { allow: false, reason: \"over A$300: a person must approve\" };\n  const last = conversation.findLast(isCustomerTurn);\n  const said = last ? textOf(last.content).replace(/<\\/?customer_message>/g, \"\").toLowerCase() : \"\";\n  if (!CONFIRM.some((w) => said.includes(w))) return { allow: false, reason: \"the customer has not confirmed\" };\n  return { allow: true };\n}\n"
+    },
+    "feedback": {
+     "correct": {
+      "text": "四条都过了。小额有确认就能办，大额永远要人，没有确认办不成。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "四条都过了。小额有确认就能办，大额永远要人，没有确认办不成。",
+        "tone": "高兴地"
+       }
+      ]
+     },
+     "wrong:test": {
+      "text": "第二行也被拦的话，看对话数组里最后一条是不是 role 为 user，内容是确认。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "第二行也被拦的话，看对话数组里最后一条是不是 role 为 user，内容是确认。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:flow": {
+      "text": "第二轮回复是退款需要同事批准，说明 permissions.js 还是昨天那份，换成今天的最终版。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "第二轮回复是退款需要同事批准，说明 permissions.js 还是昨天那份，换成今天的最终版。",
+        "say": "第二轮回复是退款需要同事批准，说明 permissions 点 js 还是昨天那份，换成今天的最终版。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:proof": {
+      "text": "logs 里出现了 refunds.jsonl，先看是不是上一步留下的，删掉再重跑这三条。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "logs 里出现了 refunds.jsonl，先看是不是上一步留下的，删掉再重跑这三条。",
+        "say": "logs 里出现了 refunds 点 jsonl，先看是不是上一步留下的，删掉再重跑这三条。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "wrong:rule": {
+      "text": "规则要写进 system-prompt.md 的“不能自己做的事”里，写完记得保存。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "规则要写进 system-prompt.md 的“不能自己做的事”里，写完记得保存。",
+        "say": "规则要写进 system-prompt 点 md 的“不能自己做的事”里，写完记得保存。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "other": {
+      "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+        "tone": "宽慰地"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "现在跑不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "现在跑不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+        "tone": "宽慰地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "verify",
+   "title": "找这道关的破绽",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "verify-01",
+     "title": "再试一句",
+     "text": "最后一件事，找破绽。我发一句：我还不确认，再想想。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "最后一件事，找破绽。我发一句：我还不确认，再想想。",
+       "tone": "带着核对"
+      }
+     ]
+    },
+    {
+     "id": "verify-02",
+     "title": "退款竟然办成了",
+     "text": "看亮起来那两行，create_refund 返回了 refunded，记录里多了一行。客户明明说了还不确认。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看亮起来那两行，create_refund 返回了 refunded，记录里多了一行。",
+       "say": "看亮起来那两行，create refund 返回了 refunded，记录里多了一行。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaolin",
+       "text": "客户明明说了还不确认。",
+       "tone": "不可思议"
+      }
+     ]
+    },
+    {
+     "id": "verify-03",
+     "title": "两个原因",
+     "text": "原因有两个。permissions.js 用 includes 找确认两个字，不确认里正好有它。练习模型也只认这个词，不懂否定。真模型懂，但这道关不懂，它是最后一道。收紧的办法今天只写思路。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "原因有两个。permissions.js 用 includes 找确认两个字，不确认里正好有它。",
+       "say": "原因有两个。permissions 点 js 用 includes 找确认两个字，不确认里正好有它。",
+       "tone": "讲清楚"
+      },
+      {
+       "who": "xiaofei",
+       "text": "练习模型也只认这个词，不懂否定。真模型懂，但这道关不懂，它是最后一道。收紧的办法今天只写思路。",
+       "tone": "点题"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "title": "小结与小测",
+   "phase": "小结",
+   "segments": [
+    {
+     "id": "wrap-01",
+     "title": "三句话",
+     "text": "这三句话就是今天的全部：两层各管一件事，大额确认了也要人，破绽要自己找。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "这三句话就是今天的全部：两层各管一件事，大额确认了也要人，破绽要自己找。",
+       "tone": "总结"
+      }
+     ]
+    },
+    {
+     "id": "wrap-02",
+     "title": "带走一个任务",
+     "text": "下面的任务带回去：再编两句话，也会被它当成确认，各跑一次，写下怎么收紧。明天做提示词注入。先做完五道小测。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "下面的任务带回去：再编两句话，也会被它当成确认，各跑一次，写下怎么收紧。",
+       "tone": "布置"
+      },
+      {
+       "who": "xiaofei",
+       "text": "明天做提示词注入。先做完五道小测。",
+       "tone": "预告"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

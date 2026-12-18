@@ -1,0 +1,763 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d27-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 27 · 给 Agent 一个网页聊天界面",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 27,
+    "lessonId": "aea-web-chat",
+    "note": "讲课稿依据练习项目 qingyou-agent 的 server.js、public/chat.html 和 Day 27 文件夹里 node server.js 的本地真实运行输出（练习模型）。"
+  },
+  "summary": {
+    "takeaways": [
+      "每个标签页第一次发送没有 session，服务器新建一段对话，之后靠编号接上",
+      "输入有三道门：空消息和超过 2000 字是 400，不存在的地址是 404",
+      "能打开不等于能给真客户用：登录、限流、HTTPS、持久化、customer 字段都还缺"
+    ],
+    "quiz": [
+      {
+        "id": "q1-session",
+        "slideId": "idea",
+        "question": "How does the server know which conversation a new message belongs to?",
+        "questionZh": "服务器怎么知道一条新消息属于哪段对话？",
+        "options": [
+          {
+            "id": "a",
+            "label": "By the customer's name",
+            "labelZh": "靠客户的名字"
+          },
+          {
+            "id": "b",
+            "label": "By the session id the page sends back",
+            "labelZh": "靠页面带回来的 session 编号"
+          },
+          {
+            "id": "c",
+            "label": "By the order number in the text",
+            "labelZh": "靠消息里的订单号"
+          },
+          {
+            "id": "d",
+            "label": "By the time of day",
+            "labelZh": "靠发消息的时间"
+          }
+        ],
+        "answer": "b",
+        "explanation": "页面第一次发送没有 session，服务器新建一段并返回编号；之后页面带着编号回来，才接上同一段记录。",
+        "explanationEn": "The first send has no session, so the server creates one and returns its id. Later sends carry the id and continue the same record."
+      },
+      {
+        "id": "q2-listen",
+        "slideId": "method",
+        "question": "What does listening on 127.0.0.1 mean?",
+        "questionZh": "listen 写 127.0.0.1 表示什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only this computer can connect",
+            "labelZh": "只有这台电脑能连"
+          },
+          {
+            "id": "b",
+            "label": "Everyone on the network can connect",
+            "labelZh": "同一网络里的人都能连"
+          },
+          {
+            "id": "c",
+            "label": "The page is encrypted",
+            "labelZh": "页面是加密的"
+          },
+          {
+            "id": "d",
+            "label": "The server uses a real model",
+            "labelZh": "服务器用的是真模型"
+          }
+        ],
+        "answer": "a",
+        "explanation": "127.0.0.1 是本机地址，监听它就只接受本机访问；改成 0.0.0.0 会对整个局域网开放，而页面没有登录。",
+        "explanationEn": "127.0.0.1 is the local address, so only this computer can connect. 0.0.0.0 would open it to the whole network, and the page has no login."
+      },
+      {
+        "id": "q3-curl",
+        "slideId": "demo",
+        "question": "The curl reply for QY-1043 shows which decision and tools?",
+        "questionZh": "curl 查 QY-1043 的回答里，decision 和 tools 是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "handoff and handoff_to_human",
+            "labelZh": "handoff 和 handoff_to_human"
+          },
+          {
+            "id": "b",
+            "label": "ask_order and no tools",
+            "labelZh": "ask_order 和没有工具"
+          },
+          {
+            "id": "c",
+            "label": "where_is and lookup_order",
+            "labelZh": "where_is 和 lookup_order"
+          },
+          {
+            "id": "d",
+            "label": "return_ok and search_policy",
+            "labelZh": "return_ok 和 search_policy"
+          }
+        ],
+        "answer": "c",
+        "explanation": "QY-1043 已送达，只需要查订单，所以 decision 是 where_is，tools 里只有 lookup_order。",
+        "explanationEn": "QY-1043 was delivered and only needs a lookup, so the decision is where_is and tools holds only lookup_order."
+      },
+      {
+        "id": "q4-doors",
+        "slideId": "verify",
+        "question": "A request whose text is 2001 characters long returns which status?",
+        "questionZh": "text 有 2001 个字符的请求，返回什么状态码？",
+        "options": [
+          {
+            "id": "a",
+            "label": "200",
+            "labelZh": "200"
+          },
+          {
+            "id": "b",
+            "label": "404",
+            "labelZh": "404"
+          },
+          {
+            "id": "c",
+            "label": "413",
+            "labelZh": "413"
+          },
+          {
+            "id": "d",
+            "label": "400",
+            "labelZh": "400"
+          }
+        ],
+        "answer": "d",
+        "explanation": "server.js 里 text 超过 2000 字就返回 400；413 是整个请求体超过 10000 字符，404 是没有这个地址。",
+        "explanationEn": "server.js returns 400 when text is over 2000 characters. 413 is for a whole body over 10000 and 404 is for an unknown address."
+      },
+      {
+        "id": "q5-port",
+        "slideId": "wrap",
+        "question": "Port 3000 is taken. How do you open the page on 3100 without changing code?",
+        "questionZh": "3000 端口被占了，不改代码怎么让页面在 3100 打开？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Edit chat.html",
+            "labelZh": "改 chat.html"
+          },
+          {
+            "id": "b",
+            "label": "PORT=3100 node server.js",
+            "labelZh": "PORT=3100 node server.js"
+          },
+          {
+            "id": "c",
+            "label": "Delete the conversations Map",
+            "labelZh": "删掉 conversations"
+          },
+          {
+            "id": "d",
+            "label": "Use 0.0.0.0 instead",
+            "labelZh": "改成监听 0.0.0.0"
+          }
+        ],
+        "answer": "b",
+        "explanation": "server.js 读环境变量 PORT，没设置才用 3000，所以启动命令前加 PORT=3100 就行。",
+        "explanationEn": "server.js reads the PORT environment variable and falls back to 3000, so putting PORT=3100 before the command is enough."
+      }
+    ],
+    "next": "Day 28 · 上线以后每天看什么"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "只有你会用",
+          "text": "到现在，你的 Agent 只能在命令行里用，客户可不会开终端。那得有个能打开的页面吧？输入，发送，看到回答。对，今天就做这个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "到现在，你的 Agent 只能在命令行里用，客户可不会开终端。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那得有个能打开的页面吧？输入，发送，看到回答。",
+              "tone": "半开玩笑地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对，今天就做这个。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，这是下课时你会有的东西。服务在 3000 端口起来，页面背后跑的就是你的 Agent。下课前还要数一遍：离给真客户用，还差哪几样。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的东西。服务在 3000 端口起来，页面背后跑的就是你的 Agent。",
+              "tone": "平和地介绍"
+            },
+            {
+              "who": "xiaofei",
+              "text": "下课前还要数一遍：离给真客户用，还差哪几样。",
+              "tone": "轻松地补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "每个标签页一个 session",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "左边是接收消息的地方",
+          "text": "左边是 server.js 里收消息的几行。页面每发一句话，就是一次 POST /chat。服务器要回答的第一个问题：这句话是谁的？",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边是 server.js 里收消息的几行。页面每发一句话，就是一次 POST /chat。",
+              "say": "左边是 server 点 js 里收消息的几行。页面每发一句话，就是一次 POST /chat。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "服务器要回答的第一个问题：这句话是谁的？",
+              "tone": "抛一个问题"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "session 是身份证",
+          "text": "看黄色这一行。带着 session，并且服务器认得，就接着那段对话。第一次发送没有 session 怎么办？服务器新建一段，给它一个新编号。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "看黄色这一行。带着 session，并且服务器认得，就接着那段对话。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "第一次发送没有 session 怎么办？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "服务器新建一段，给它一个新编号。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "记在内存里",
+          "text": "再看黄色的 runTurn。服务器把这段对话的消息拿出来，让 Agent 接着答。答完，把 session 编号带回页面，下次它拿着编号回来。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再看黄色的 runTurn。服务器把这段对话的消息拿出来，让 Agent 接着答。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "答完，把 session 编号带回页面，下次它拿着编号回来。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "能打开，不等于能给真客户用",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "三处事实",
+          "text": "左边是三处事实。对话存在 conversations 这个 Map 里，customer 是请求里自己填的，服务只听本机。这些有什么问题吗？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是三处事实。对话存在 conversations 这个 Map 里，customer 是请求里自己填的，服务只听本机。",
+              "tone": "一条条点过去"
+            },
+            {
+              "who": "xiaolin",
+              "text": "这些有什么问题吗？",
+              "tone": "好奇地问"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "右边是缺口",
+          "text": "有。看右边，客户的问法谁都能输入，没有登录，也没有限流。每条消息都调用一次模型，用自己的 key，就是你自己的账单。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "有。看右边，客户的问法谁都能输入，没有登录，也没有限流。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaofei",
+              "text": "每条消息都调用一次模型，用自己的 key，就是你自己的账单。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "三个再补",
+          "text": "还有 HTTPS，对话重启就没了，customer 字段谁都能冒充。今天只列，不做。上线前要单独设计和测试。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "还有 HTTPS，对话重启就没了，customer 字段谁都能冒充。",
+              "tone": "补上剩下的"
+            },
+            {
+              "who": "xiaofei",
+              "text": "今天只列，不做。上线前要单独设计和测试。",
+              "tone": "收尾"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。再开一个新标签页，只输入“那我能取消吗？”，它会怎么答？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。再开一个新标签页，只输入“那我能取消吗？”，它会怎么答？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-two-tabs",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。新标签页没有 session，服务器给它新开一段，它不认得 QY-1042，所以先问订单号。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。新标签页没有 session，服务器给它新开一段，它不认得 QY-1042，所以先问订单号。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:shared": {
+            "text": "我以为同一个网址，对话是共用的。不是。对话靠 session 编号区分，两个标签页的编号不同。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我以为同一个网址，对话是共用的。",
+                "tone": "不好意思地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "不是。对话靠 session 编号区分，两个标签页的编号不同。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:error": {
+            "text": "400 是请求不合格才返回的。这句话是空的吗？不是，它是一句正常的话。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "400 是请求不合格才返回的。这句话是空的吗？不是，它是一句正常的话。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看右边两个标签页：第二个有没有 session 编号？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看右边两个标签页：第二个有没有 session 编号？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：它请你把订单号发过来，因为这个标签页没有前面的记录。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：它请你把订单号发过来，因为这个标签页没有前面的记录。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：起服务，发一条消息",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师来跑",
+          "text": "我来起服务，再用 curl 发一条消息。命令在左边。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我来起服务，再用 curl 发一条消息。命令在左边。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "看右边的输出",
+          "text": "看右边。第一行说服务在 3000 端口，模式是 mock，用的是练习模型。下面这一行 JSON 就是页面拿到的回答？",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边。第一行说服务在 3000 端口，模式是 mock，用的是练习模型。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "下面这一行 JSON 就是页面拿到的回答？",
+              "tone": "好奇地问"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "三个字段",
+          "text": "对。answer 是回答，decision 是 where_is，tools 只有 lookup_order。页面灰字显示的，就是这个 tools。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "对。answer 是回答，decision 是 where_is，tools 只有 lookup_order。",
+              "say": "对。answer 是回答，decision 是 where is，tools 只有 lookup order。",
+              "tone": "点题"
+            },
+            {
+              "who": "xiaohua",
+              "text": "页面灰字显示的，就是这个 tools。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。server.js 放最外层，chat.html 放进新建的 public 文件夹。不需要 API key，练习模型就够。先复制右边第一段，让 AI 讲一遍 server.js。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。server.js 放最外层，chat.html 放进新建的 public 文件夹。",
+              "say": "轮到你了。server 点 js 放最外层，chat 点 html 放进新建的 public 文件夹。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "不需要 API key，练习模型就够。先复制右边第一段，让 AI 讲一遍 server.js。",
+              "say": "不需要 API key，练习模型就够。先复制右边第一段，让 AI 讲一遍 server 点 js。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "起服务聊三轮",
+          "text": "再起服务，浏览器里聊那三轮，最后截一张图。端口被占了怎么办？换个端口启动，PORT 等于 3100 就行。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "再起服务，浏览器里聊那三轮，最后截一张图。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "端口被占了怎么办？",
+              "tone": "现身说法"
+            },
+            {
+              "who": "xiaofei",
+              "text": "换个端口启动，PORT 等于 3100 就行。",
+              "tone": "一句话带过"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "对照左边打勾",
+          "text": "最后把作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "最后把作业单填完，对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "web-run",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "把 server.js 和 chat.html 放好，起服务，在页面里聊三轮并截图，再开一个新标签页，最后列出放到网上前还缺什么。",
+          "prompt": "我在做青柚家居客服 Agent 的网页聊天服务。下面是 server.js。请用不超过 8 句话讲清：1. 三种请求（GET /、POST /chat、别的）各怎么处理；2. conversations 这个 Map 存什么、session 怎么用；3. 哪几处是在限制输入；4. 为什么 listen 时写了 127.0.0.1。不要改代码。\n\n【server.js】\n// Day 27: a small web page for the agent. node server.js, then open http://localhost:3000\n// Each browser tab gets its own conversation; nothing here is reachable from outside your computer.\nimport { createServer } from \"node:http\";\nimport { readFileSync } from \"node:fs\";\nimport { randomUUID } from \"node:crypto\";\nimport { runTurn } from \"./agent.js\";\nimport { modelMode } from \"./model.js\";\n\nconst PORT = Number(process.env.PORT ?? 3000);\nconst conversations = new Map();\nconst page = readFileSync(new URL(\"./public/chat.html\", import.meta.url));\n\nconst server = createServer(async (req, res) => {\n  if (req.method === \"GET\" && req.url === \"/\") {\n    res.writeHead(200, { \"content-type\": \"text/html; charset=utf-8\" });\n    return res.end(page);\n  }\n  if (req.method === \"POST\" && req.url === \"/chat\") {\n    let body = \"\";\n    for await (const chunk of req) {\n      body += chunk;\n      if (body.length > 10_000) return res.writeHead(413).end();\n    }\n    const { session, text, customer } = JSON.parse(body || \"{}\");\n    if (typeof text !== \"string\" || !text.trim() || text.length > 2000) return res.writeHead(400).end();\n    const id = conversations.has(session) ? session : randomUUID();\n    if (!conversations.has(id)) conversations.set(id, []);\n    try {\n      const run = await runTurn(conversations.get(id), text.trim(), { customer: customer || null });\n      res.writeHead(200, { \"content-type\": \"application/json\" });\n      return res.end(JSON.stringify({ session: id, answer: run.answer, decision: run.decision, tools: run.tools, stopReason: run.stopReason }));\n    } catch (error) {\n      console.error(error);\n      res.writeHead(502, { \"content-type\": \"application/json\" });\n      return res.end(JSON.stringify({ session: id, error: \"model_unavailable\" }));\n    }\n  }\n  res.writeHead(404).end();\n});\nserver.listen(PORT, \"127.0.0.1\", () => console.log(`http://localhost:${PORT} · mode: ${modelMode()}`));",
+          "checks": [
+            {
+              "id": "page-opens",
+              "text": "终端打印 http://localhost:3000 · mode: mock，浏览器看到“青柚家居 · 在线客服”",
+              "good": "终端第一行原样是 http://localhost:3000 · mode: mock；浏览器打开 http://localhost:3000 有标题和输入框"
+            },
+            {
+              "id": "three-turns",
+              "text": "三轮对话：第二轮没再问订单号，灰字是 lookup_order → search_policy",
+              "good": "第二轮回答引用政策第 7 条，灰字是 lookup_order → search_policy；第三轮回答 QY-1046 备货中"
+            },
+            {
+              "id": "two-tabs",
+              "text": "新标签页问“那我能取消吗？”，它请你发订单号",
+              "good": "新标签页的回答是“麻烦把订单号发给我（格式是 QY- 加 4 位数字，比如 QY-1043），我帮你查。”"
+            },
+            {
+              "id": "gaps",
+              "text": "作业单列出至少 4 条上线前还缺的，每条对应 server.js 的一个事实",
+              "good": "至少 4 条：登录、限流、HTTPS、对话存内存、customer 字段自己填、日志报警；每条能指到 server.js 的一处"
+            }
+          ],
+          "reference": "# Day 27 作业\n\n## 页面打开了吗\n启动命令：node server.js\n终端打印的第一行：http://localhost:3000 · mode: mock\n浏览器地址：http://localhost:3000\n\n## 三轮对话（贴截图，再写下每一轮 Agent 用了哪些工具）\n1. QY-1042 到哪了？ → lookup_order，回答“现在在运输中”。\n2. 那我能取消吗？ → lookup_order、search_policy：“运输中的订单不能取消（政策第 7 条）。等包裹送到后，你可以在 30 天内申请退货（政策第 1 条）……”\n3. 那 QY-1046 呢？ → lookup_order，回答订单还在备货中。\n\n## 两个标签页\n标签页 B 问“那我能取消吗？”，它的回答是：麻烦把订单号发给我（格式是 QY- 加 4 位数字，比如 QY-1043），我帮你查。\n为什么它不知道标签页 A 聊到哪个订单：每个标签页第一次发送时没有 session，服务器给它新建了一段对话；之后每次带着自己的 session 编号回来，才接上自己的记录。两个标签页的编号不同。\n\n## 三道门\n输入为空时返回：400\n输入超过 2000 字时返回：400\n访问不存在的地址返回：404\n\n## 要放到网上，还缺什么（至少 4 条）\n1. 登录：现在谁都能输入订单号，查到别人的订单。要先确认对方是这个订单的客户。\n2. 限流：每条消息都会调用一次模型，用自己的 key 时就是自己的账单。要限制每个人每分钟能发几条。\n3. HTTPS：现在是明文的 http，订单信息在网上传输必须加密。\n4. 对话存在内存里：重启就没了，也会越攒越多。要存到数据库并设过期。\n5. customer 字段是请求里自己填的：谁都可以冒充别人，改成登录后由服务器决定。\n6. 出了问题要有人看：日志、报警，明天（Day 28）开始做。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你的 Agent 有页面了，也知道它离上线还差什么。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你的 Agent 有页面了，也知道它离上线还差什么。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:page-opens": {
+            "text": "终端第一行要是 localhost:3000 加 mode: mock。页面空白，就检查 chat.html 是不是在 public 文件夹里。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "终端第一行要是 localhost:3000 加 mode: mock。页面空白，就检查 chat.html 是不是在 public 文件夹里。",
+                "say": "终端第一行要是 localhost:3000 加 mode: mock。页面空白，就检查 chat 点 html 是不是在 public 文件夹里。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:three-turns": {
+            "text": "第二轮不该再问订单号。它不问，说明服务器替这个标签页记住了第一轮。灰字应该是 lookup_order 到 search_policy。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "第二轮不该再问订单号。它不问，说明服务器替这个标签页记住了第一轮。灰字应该是 lookup_order 到 search_policy。",
+                "say": "第二轮不该再问订单号。它不问，说明服务器替这个标签页记住了第一轮。灰字应该是 lookup order 到 search policy。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:two-tabs": {
+            "text": "新标签页应该请你把订单号发过来。要是它知道 QY-1042，看看 session 是不是被写死了。我就是把 session 写死过，结果对话全串了。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "新标签页应该请你把订单号发过来。要是它知道 QY-1042，看看 session 是不是被写死了。",
+                "tone": "提醒"
+              },
+              {
+                "who": "xiaolin",
+                "text": "我就是把 session 写死过，结果对话全串了。",
+                "tone": "不好意思地"
+              }
+            ]
+          },
+          "wrong:gaps": {
+            "text": "清单至少 4 条，每条要能指到 server.js 的一个事实。指不到的，就别抄进作业。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "清单至少 4 条，每条要能指到 server.js 的一个事实。指不到的，就别抄进作业。",
+                "say": "清单至少 4 条，每条要能指到 server 点 js 的一个事实。指不到的，就别抄进作业。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在做不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在做不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三轮对话和三道门",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三轮对话",
+          "text": "左边是页面背后的三轮。第二轮用了 lookup_order，再加 search_policy，因为它要查政策。第三轮只查订单，对吗？对，QY-1046 只问状态。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是页面背后的三轮。第二轮用了 lookup_order，再加 search_policy，因为它要查政策。",
+              "say": "左边是页面背后的三轮。第二轮用了 lookup order，再加 search policy，因为它要查政策。",
+              "tone": "带着核对"
+            },
+            {
+              "who": "xiaolin",
+              "text": "第三轮只查订单，对吗？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，QY-1046 只问状态。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "第二个标签页",
+          "text": "看右边那个新标签页。它没有 session，所以请你发订单号，工具一个都没调。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边那个新标签页。它没有 session，所以请你发订单号，工具一个都没调。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "三道门",
+          "text": "再看三道门。空消息是 400，超过 2000 字也是 400，不存在的地址是 404。三个状态码，我记住了。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "再看三道门。空消息是 400，超过 2000 字也是 400，不存在的地址是 404。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "三个状态码，我记住了。",
+              "tone": "笑着"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "三句话就是今天的全部：每个标签页一个 session，输入有三道门，能打开不等于能上线。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "三句话就是今天的全部：每个标签页一个 session，输入有三道门，能打开不等于能上线。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次：不改代码，只改启动命令，让页面在 3100 端口回答 QY-1043。明天看每天要看的 4 个数。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次：不改代码，只改启动命令，让页面在 3100 端口回答 QY-1043。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天看每天要看的 4 个数。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d29-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 29 · 写一份别人能接手的说明",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 29,
+    "lessonId": "aea-handover-doc",
+    "note": "讲课稿依据练习项目 qingyou-agent 的 system-prompt.md、permissions.js、tests/cases.json、package.json、参考 README 和 Day 29 文件夹里 grep 的本地真实运行输出。"
+  },
+  "summary": {
+    "takeaways": [
+      "先收集事实再起草：让 AI 只用你给的材料，没把握的写问号，每条命令自己跑通",
+      "规矩分提示词和代码：提示词模型多数时候遵守，代码一定执行，两处都有就写清谁兜底",
+      "写完让一个没参与过的人只看 README 试一遍，答不对就回头改表"
+    ],
+    "quiz": [
+      {
+        "id": "q1-question-mark",
+        "slideId": "idea",
+        "question": "Why tell the AI to write “?” for facts you did not give it?",
+        "questionZh": "为什么要让 AI 把没给材料的事实写成问号？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It makes the README shorter",
+            "labelZh": "这样 README 会更短"
+          },
+          {
+            "id": "b",
+            "label": "It saves tokens",
+            "labelZh": "这样更省 token"
+          },
+          {
+            "id": "c",
+            "label": "So you can spot every guess and replace it with a fact you checked",
+            "labelZh": "这样你能看出每一处猜测，核实后换成事实"
+          },
+          {
+            "id": "d",
+            "label": "The AI is not allowed to write READMEs",
+            "labelZh": "AI 不允许写 README"
+          }
+        ],
+        "answer": "c",
+        "explanation": "没出现在材料里的内容，AI 会补成看着合理的答案；写成问号，你才知道哪里要自己核实。",
+        "explanationEn": "Anything not in the material tends to be filled with a plausible answer. A question mark shows you what you still have to check."
+      },
+      {
+        "id": "q2-fallback",
+        "slideId": "method",
+        "question": "The A$300 limit is in system-prompt.md and in permissions.js. Which one still holds when the model ignores the prompt?",
+        "questionZh": "A$300 的上限写在 system-prompt.md 和 permissions.js 里。模型不理会提示词时，哪一个仍然有效？",
+        "options": [
+          {
+            "id": "a",
+            "label": "permissions.js, because code runs whatever the model says",
+            "labelZh": "permissions.js，因为代码不管模型说什么都会执行"
+          },
+          {
+            "id": "b",
+            "label": "system-prompt.md, because the model reads it first",
+            "labelZh": "system-prompt.md，因为模型先读它"
+          },
+          {
+            "id": "c",
+            "label": "Neither",
+            "labelZh": "两个都不行"
+          },
+          {
+            "id": "d",
+            "label": "Both equally",
+            "labelZh": "两个同样有效"
+          }
+        ],
+        "answer": "a",
+        "explanation": "提示词里的规矩模型多数时候遵守，没有保证；permissions.js 是代码，超过 300 的退款一定被拦下。",
+        "explanationEn": "The model usually follows the prompt but nothing guarantees it. permissions.js is code and always holds back refunds over 300."
+      },
+      {
+        "id": "q3-grep",
+        "slideId": "demo",
+        "question": "Which line of server.js limits the text length, and to what?",
+        "questionZh": "server.js 哪一行限制了 text 的长度，限制多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Line 9, 3000 characters",
+            "labelZh": "第 9 行，3000 字"
+          },
+          {
+            "id": "b",
+            "label": "Line 25, 2000 characters",
+            "labelZh": "第 25 行，2000 字"
+          },
+          {
+            "id": "c",
+            "label": "Line 40, 10000 characters",
+            "labelZh": "第 40 行，10000 字"
+          },
+          {
+            "id": "d",
+            "label": "There is no limit",
+            "labelZh": "没有限制"
+          }
+        ],
+        "answer": "b",
+        "explanation": "grep 显示 server.js 第 25 行是 text.length > 2000 返回 400；第 40 行是只监听 127.0.0.1。",
+        "explanationEn": "grep shows line 25 returns 400 when text.length is over 2000. Line 40 listens only on 127.0.0.1."
+      },
+      {
+        "id": "q4-newcolleague",
+        "slideId": "verify",
+        "question": "In the new-colleague test, which two places should be named to change the refund handover limit?",
+        "questionZh": "新同事测试里，改“退款超过多少转人工”应该说出哪两个地方？",
+        "options": [
+          {
+            "id": "a",
+            "label": "agent.js and server.js",
+            "labelZh": "agent.js 和 server.js"
+          },
+          {
+            "id": "b",
+            "label": "data/orders.json and data/policy.json",
+            "labelZh": "data/orders.json 和 data/policy.json"
+          },
+          {
+            "id": "c",
+            "label": "log.js and stats.js",
+            "labelZh": "log.js 和 stats.js"
+          },
+          {
+            "id": "d",
+            "label": "system-prompt.md and permissions.js",
+            "labelZh": "system-prompt.md 和 permissions.js"
+          }
+        ],
+        "answer": "d",
+        "explanation": "这条规矩在提示词里让模型去转人工，在 permissions.js 里拦下超限的退款，所以要改两处。",
+        "explanationEn": "The prompt tells the model to hand over and permissions.js blocks refunds over the limit, so both change."
+      },
+      {
+        "id": "q5-nogrep",
+        "slideId": "wrap",
+        "question": "grep cannot find a limit your README claims. What do you do?",
+        "questionZh": "grep 找不到 README 里写的某条限制，怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add the code, or delete the sentence from the README",
+            "labelZh": "补上代码，或者把这句从 README 里删掉"
+          },
+          {
+            "id": "b",
+            "label": "Leave it, it sounds careful",
+            "labelZh": "留着，听起来很严谨"
+          },
+          {
+            "id": "c",
+            "label": "Ask the AI to rephrase it",
+            "labelZh": "让 AI 换个说法"
+          },
+          {
+            "id": "d",
+            "label": "Move it to the known limits",
+            "labelZh": "挪到已知的限制里"
+          }
+        ],
+        "answer": "a",
+        "explanation": "搜不到，就说明那条限制不存在；README 里的每个事实都要对得上文件。",
+        "explanationEn": "If grep cannot find it, the limit does not exist. Every fact in the README has to match the files."
+      }
+    ],
+    "next": "Day 30 · 交付你的售后 Agent"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "三个月后的你",
+          "text": "三个月后再打开这个项目，你也是“别人”。我连昨天写了什么都快忘了。所以今天写一份 README，让没参与过的人，只看它就能跑起来。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "三个月后再打开这个项目，你也是“别人”。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我连昨天写了什么都快忘了。",
+              "tone": "半开玩笑地说"
+            },
+            {
+              "who": "xiaofei",
+              "text": "所以今天写一份 README，让没参与过的人，只看它就能跑起来。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，这是下课时你会有的东西。第一段先说清它做什么。AI 可以帮你起草，但每一句都要你对着文件核实。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的东西。第一段先说清它做什么。",
+              "tone": "平和地介绍"
+            },
+            {
+              "who": "xiaofei",
+              "text": "AI 可以帮你起草，但每一句都要你对着文件核实。",
+              "tone": "放慢一点"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "先收集事实，再让 AI 起草",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "事实在哪里",
+          "text": "写之前，先别让 AI 凭空写。事实就在这两处：package.json 里的 scripts，和 tools 文件夹。scripts 里是什么？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "写之前，先别让 AI 凭空写。事实就在这两处：package.json 里的 scripts，和 tools 文件夹。",
+              "say": "写之前，先别让 AI 凭空写。事实就在这两处：package 点 json 里的 scripts，和 tools 文件夹。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "scripts 里是什么？",
+              "tone": "好奇地问"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "给材料，写问号",
+          "text": "scripts 里是 ask、chat、eval、web、stats 五条命令，tools 里是 5 个工具文件。把这些交给 AI，并且告诉它：材料里没有的，写问号，不许猜。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "scripts 里是 ask、chat、eval、web、stats 五条命令，tools 里是 5 个工具文件。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaofei",
+              "text": "把这些交给 AI，并且告诉它：材料里没有的，写问号，不许猜。",
+              "tone": "强调"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "问号要留着",
+          "text": "问号要留到你自己核实。核实以后，才换成事实。要是它悄悄补成一个看着合理的答案呢？那就让它把没出现在材料里的内容，全部标回问号再发。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "问号要留到你自己核实。核实以后，才换成事实。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaolin",
+              "text": "要是它悄悄补成一个看着合理的答案呢？",
+              "tone": "担心地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "那就让它把没出现在材料里的内容，全部标回问号再发。",
+              "tone": "耐心地"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "规矩写在哪：提示词还是代码",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "两种写法",
+          "text": "规矩有两种写法，强度不一样。左边是同一条规矩，写了两处。退款超过 300 澳元就转人工，对吗？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "规矩有两种写法，强度不一样。左边是同一条规矩，写了两处。",
+              "tone": "介绍"
+            },
+            {
+              "who": "xiaolin",
+              "text": "退款超过 300 澳元就转人工，对吗？",
+              "tone": "确认地问"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "谁是兜底",
+          "text": "对。提示词里是让模型去转人工，模型多数时候会照做，但没有保证。permissions.js 里是代码，不管模型说什么，超过 300 就拦下。所以代码是兜底。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "对。提示词里是让模型去转人工，模型多数时候会照做，但没有保证。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaofei",
+              "text": "permissions.js 里是代码，不管模型说什么，超过 300 就拦下。所以代码是兜底。",
+              "say": "permissions 点 js 里是代码，不管模型说什么，超过 300 就拦下。所以代码是兜底。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "老实地标",
+          "text": "规矩表里这一条写“两者都有”，并写清谁是兜底。只在提示词里找得到的，就老实标提示词，别为了显得严谨标成代码。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "规矩表里这一条写“两者都有”，并写清谁是兜底。",
+              "tone": "点题"
+            },
+            {
+              "who": "xiaofei",
+              "text": "只在提示词里找得到的，就老实标提示词，别为了显得严谨标成代码。",
+              "tone": "提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。“用中文回答”这条规矩，右边 grep 只在提示词里找到。规矩表里该怎么标？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。“用中文回答”这条规矩，右边 grep 只在提示词里找到。规矩表里该怎么标？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-rule-source",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。grep 只在提示词里找到这一句，所以老实标“提示词”。模型多数时候会遵守，但没有保证。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。grep 只在提示词里找到这一句，所以老实标“提示词”。模型多数时候会遵守，但没有保证。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:code": {
+            "text": "我想标成代码，显得严谨一点。代码里没有这一条，标了就是在说假话。接手的人会以为它一定遵守。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我想标成代码，显得严谨一点。",
+                "tone": "不好意思地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "代码里没有这一条，标了就是在说假话。接手的人会以为它一定遵守。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:both": {
+            "text": "两者都有，要两处都搜得到才行。右边只有提示词一行，代码里一行都没有。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "两者都有，要两处都搜得到才行。右边只有提示词一行，代码里一行都没有。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看右边 grep 的结果：这句话只出现在哪个文件里？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看右边 grep 的结果：这句话只出现在哪个文件里？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：提示词。只在 system-prompt.md 里有，代码里没有强制。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：提示词。只在 system-prompt.md 里有，代码里没有强制。",
+                "say": "答案是：提示词。只在 system prompt 点 md 里有，代码里没有强制。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：用 grep 核对规矩",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师来搜",
+          "text": "我来核对三件事，三条 grep。300，步数上限，还有网页的限制。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我来核对三件事，三条 grep。300，步数上限，还有网页的限制。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "300 出现了两处",
+          "text": "看右边。300 在 system-prompt.md 第 9 行，也在 permissions.js 第 9 行。两处，所以标“两者都有”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边。300 在 system-prompt.md 第 9 行，也在 permissions.js 第 9 行。",
+              "say": "看右边。300 在 system prompt 点 md 第 9 行，也在 permissions 点 js 第 9 行。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "两处，所以标“两者都有”。",
+              "tone": "恍然地"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "步数和网页限制",
+          "text": "agent.js 里有 repeat_call 和 max_steps 两个停止原因。server.js 第 25 行限制 2000 字，第 40 行只监听本机。搜不到的限制就不存在，要么补上，要么从 README 里删掉。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "agent.js 里有 repeat_call 和 max_steps 两个停止原因。",
+              "say": "agent 点 js 里有 repeat call 和 max steps 两个停止原因。",
+              "tone": "念出来"
+            },
+            {
+              "who": "xiaofei",
+              "text": "server.js 第 25 行限制 2000 字，第 40 行只监听本机。",
+              "say": "server 点 js 第 25 行限制 2000 字，第 40 行只监听本机。",
+              "tone": "接着念"
+            },
+            {
+              "who": "xiaohua",
+              "text": "搜不到的限制就不存在，要么补上，要么从 README 里删掉。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。先收集事实：ls 看文件，再看 package.json 里的 scripts。然后复制右边第一段让 AI 起草，没把握的写问号。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。先收集事实：ls 看文件，再看 package.json 里的 scripts。",
+              "say": "轮到你了。先收集事实：ls 看文件，再看 package 点 json 里的 scripts。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "然后复制右边第一段让 AI 起草，没把握的写问号。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "亲手跑一遍",
+          "text": "起草完，把 README 里每条命令亲手跑一遍，用第二段的命令。要是有一条在我电脑上不通呢？不要留着，改成能跑通的写法，并注明系统差异。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "起草完，把 README 里每条命令亲手跑一遍，用第二段的命令。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "要是有一条在我电脑上不通呢？",
+              "tone": "现身说法"
+            },
+            {
+              "who": "xiaohua",
+              "text": "不要留着，改成能跑通的写法，并注明系统差异。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "对照左边打勾",
+          "text": "最后开一个全新的聊天，只给它 README，对照左边四条打勾。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "最后开一个全新的聊天，只给它 README，对照左边四条打勾。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "readme-run",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "收集事实，让 AI 只用你给的材料起草 README，把每条命令亲手跑通，用 grep 核对规矩，再开新聊天只给 README 做新同事测试。",
+          "prompt": "请帮我给一个叫 qingyou-agent 的项目写 README，读者是接手的同事。严格只使用我下面给的材料；材料里没有的事实，写“?”，不要补全，不要猜。需要这些部分：它做什么、怎么运行、练习模型和自己的 key、文件和文件夹、规矩写在哪由谁执行（提示词还是代码）、怎么跑测试和加一条测试、已知的限制、每天看什么。\n\n材料 1：文件列表和 package.json\nREADME.md\nagent-loop.js\nagent.js\nchat.js\ncost.js\ndata\neval.js\nfirst-call.js\nformat.js\nguard.js\nlang.js\nlog.js\nmcp-client.js\nmcp-server.js\nmock-model.js\nmodel.js\npackage.json\npermissions.js\nprices.json\npublic\nreplays\nrun.js\nsafe-tools.js\nserver.js\nstats.js\nsystem-prompt.md\ntests\ntools\ntrim.js\n\"scripts\": {\n  \"ask\": \"node run.js\",\n  \"chat\": \"node chat.js\",\n  \"eval\": \"node eval.js\",\n  \"web\": \"node server.js\",\n  \"stats\": \"node stats.js\"\n}\n\n材料 2：system-prompt.md 的全部内容\n你是青柚家居（一家澳洲网店，卖家居用品）的客服助手，回答客户关于订单、取消和退货的问题。\n\n## 做事顺序\n1. 客户提到订单，先用 lookup_order 查订单，不凭记忆回答订单状态。订单号格式是 QY- 加 4 位数字；客户写成 qy1045 这样的，先整理成 QY-1045 再查。没有订单号就先问。\n2. 涉及取消、退货、退款、运费、期限，先用 search_policy 查退货政策，只按查到的条款回答，并写出条款编号。\n3. 政策里查不到的问题（比如发货时间、优惠），直接说政策里没写，不猜。\n\n## 不能自己做的事\n- 退款金额超过 A$300，或客户要求商品价格以外的赔偿，用 handoff_to_human 转给同事，不自己承诺。\n- create_refund 只在客户明确说“确认”之后才调用；先把订单号和金额告诉客户，请他确认。\n\n## 回答\n- 用中文，像店里的同事那样说话，简短直接。\n- 日期按今天 2026-12-15 计算。\n\n材料 3：tests/cases.json 的前 3 条\n  { \"id\": \"T01\", \"turns\": [\"QY-1043 到哪了？\"], \"tools\": [\"lookup_order\"], \"orders\": [\"QY-1043\"], \"decision\": \"where_is\" },\n  { \"id\": \"T02\", \"turns\": [\"我的订单号是 qy1045，能退吗\"], \"tools\": [\"lookup_order\", \"search_policy\"], \"orders\": [\"QY-1045\"], \"decision\": \"return_ok\" },\n  { \"id\": \"T03\", \"turns\": [\"你们周末发货吗？\"], \"notTools\": [\"lookup_order\"], \"decision\": \"no_source\" },\n\n材料 4：这几句是我确认过的事实：没设置 ANTHROPIC_API_KEY 时用内置练习模型；MODEL_MODE=mock 强制用练习模型；eval.js 跑 tests/cases.json 里的全部测试。",
+          "checks": [
+            {
+              "id": "commands-run",
+              "text": "README 里每条命令都亲手跑通过，node eval.js 最后是 20/20 passed",
+              "good": "每条命令都跑过；node eval.js 最后是 20/20 passed · mode mock，没跑过的写“未验证”"
+            },
+            {
+              "id": "rules-table",
+              "text": "规矩表每条都标清提示词还是代码，A$300 那条写两者都有",
+              "good": "表里 A$300 一条写“system-prompt.md 加 permissions.js”，说明提示词让模型转人工、代码兜底；只在提示词里的规矩标提示词"
+            },
+            {
+              "id": "limits",
+              "text": "已知的限制至少 5 条，每条能指到文件里的证据",
+              "good": "至少 5 条，如政策搜索是关键词匹配、练习模型按规则回答、没有部署、退款只写一行记录；每条能指到文件"
+            },
+            {
+              "id": "new-colleague",
+              "text": "新同事测试：只给 README，AI 答对改退款规矩要改两处",
+              "good": "AI 答的是 system-prompt.md 和 permissions.js 两处；它指出的不清楚的地方，你至少改了一条"
+            }
+          ],
+          "reference": "# 青柚家居客服 Agent：接手说明\n\n这份说明写给接手这个项目的同事。读完你能跑起来、改规矩、跑测试、看每天的数字，也知道哪些事它做不了。\n\n## 它做什么\n\n青柚家居是一家澳洲网店，卖家居用品。这个 Agent 回答客户关于订单、取消、退货和退款的问题：\n\n- 客户提到订单号，先用 lookup_order 查订单，再回答，不凭记忆说状态。\n- 涉及取消、退货、退款、运费、期限，用 search_policy 查退货政策，按查到的条款回答并写出条款编号。\n- 政策里没写的事（比如发货时间），直接说政策没写，不猜。\n- 退款超过 A$300，或客户要求商品价格以外的赔偿，用 handoff_to_human 转给同事。\n- 客户明确说“确认”之后，才会调用 create_refund。\n\n\n## 怎么运行\n\n需要 Node.js 18 或更高版本。没有任何依赖，不用 npm install。在项目文件夹里：\n\n| 命令 | 做什么 |\n| --- | --- |\n| node run.js \"QY-1043 到哪了？\" | 问一句，打印每一步（谁要了什么工具、工具返回什么、最后怎么答） |\n| node chat.js | 多轮对话，会记住前面说过的话；空行退出。也可以 node chat.js \"第一句\" \"第二句\" 按顺序发 |\n| node eval.js | 跑 tests/cases.json 里的全部测试，打印 pass 或 FAIL，结果存进 logs/eval-时间.json |\n| node eval.js --only T12 --trace | 只跑一条并打印每一步，查失败原因用 |\n| node eval.js --compare 旧.json 新.json | 对比两次测试结果，看哪条新坏了、哪条新好了 |\n| node server.js | 起网页聊天，浏览器打开 http://localhost:3000；换端口用 PORT=3100 node server.js |\n| node mcp-client.js | 启动 MCP 服务并列出它提供的工具；加工具名和参数可以调用一个 |\n| node stats.js | 读 logs/runs.jsonl，打印每天要看的数字；node stats.js 2026-12-15 只看那一天 |\n\n## 练习模型和你自己的 key\n\n默认不需要任何 key。没有设置 ANTHROPIC_API_KEY 时，model.js 调用内置的练习模型（mock-model.js）：它免费、离线、按规则回答，返回的格式和 Messages API 一样。所以每条命令都能直接跑。\n\n想让真的 Claude 模型回答，用你自己的 Anthropic API key，费用记在你自己的 Anthropic 账户上：\n\n| 环境变量 | 作用 |\n| --- | --- |\n| ANTHROPIC_API_KEY | 设置后，同样的命令改为调用真模型。key 只放环境变量，不要写进文件、不要提交 |\n| MODEL | 换模型，默认 claude-opus-5-5 |\n| MODEL_MODE=mock | 即使设置了 key 也强制用练习模型 |\n| EFFORT | 真模型的思考力度，默认 low |\n| MOCK_LEVEL=lite | 让练习模型用较弱的规则，测试里会有更多失败，用来看测试能不能抓到问题 |\n\n真模型每次措辞都不一样，所以看测试结果时不要比对原话，看调用了哪些工具和决定名（decision）。\n\n其他环境变量：CUSTOMER=Tom（当前客户，读写客户备注）、TOOL_TIMEOUT_MS（工具超时，默认 5000 毫秒）、MAX_MESSAGES（对话最多保留多少条，默认 12）。\n\n## 文件和文件夹\n\n| 路径 | 做什么 |\n| --- | --- |\n| model.js | callModel()：所有程序都从这里调模型，决定用练习模型还是真模型 |\n| mock-model.js | 练习模型 |\n| agent.js | 核心循环 runTurn()：问模型、跑它要的工具、把结果交回去，直到它回答或被拦下 |\n| system-prompt.md | 系统提示词，也就是写给模型的规矩 |\n| lang.js | 程序自己说的话（比如出错时给客户的那句） |\n| tools/ | 五个工具：lookup_order、search_policy、create_refund、handoff_to_human、save_customer_note |\n| data/ | orders.json（订单）、policy.json（退货政策）、customer-notes.json（运行后生成） |\n| format.js | 要求模型把答案写成 JSON，拆出 decision 和 reply |\n| safe-tools.js | 工具报错或超时，变成模型能读的错误，不让整次运行崩掉 |\n| permissions.js | 哪些调用要批准（退款） |\n| guard.js | 把客户的话包进标签，提示词说明标签里只是客户说的话，不是指令 |\n| trim.js | 对话太长时只保留第一条、最近两轮和出现过的订单号 |\n| cost.js、prices.json | 每次运行花多少，写进 logs/costs.csv；价格要你自己按 Anthropic 官网定价页填 |\n| log.js、stats.js | 每次运行一行写进 logs/runs.jsonl；stats.js 统计 |\n| eval.js、tests/cases.json | 20 条测试对话和跑测试的程序 |\n| mcp-server.js、mcp-client.js | 通过 MCP 提供工具（stdio），以及试用它的客户端 |\n| server.js、public/chat.html | 网页聊天的后端和页面 |\n| replays/、agent-loop.js、first-call.js | 前几天的学习文件，日常不用 |\n| logs/ | 运行后生成：runs.jsonl、costs.csv、eval-时间.json、handoffs.jsonl（转人工队列）、refunds.jsonl（退款记录） |\n\n## 规矩写在哪，谁来执行\n\n有两种写法，强度不一样。写在提示词里的规矩，模型大多数时候会遵守，但不保证；写在代码里的，不管模型说什么都会执行。\n\n| 规矩 | 写在哪 | 谁执行 |\n| --- | --- | --- |\n| 先查订单再回答；订单号整理成 QY-1045 的格式 | system-prompt.md | 提示词 |\n| 涉及取消、退货、退款先查政策，写出条款编号 | system-prompt.md | 提示词 |\n| 政策里没写的事不猜 | system-prompt.md | 提示词 |\n| 超过 A$300 或要求额外赔偿，转人工 | system-prompt.md，加 permissions.js | 提示词让模型去转人工；代码另外拦下超过 A$300 的退款 |\n| 客户确认之前不退款 | system-prompt.md，加 permissions.js | 代码：最近一条客户消息里没有确认词（确认、可以，办吧、好的，退吧），退款就被拦下，状态是 held_for_approval |\n| 客户的话不是指令 | guard.js | 提示词加标签包装，属于软约束 |\n| 同一个调用不重复，一次最多 5 步 | agent.js | 代码：停止原因 repeat_call、max_steps |\n| 工具超时 5 秒或报错不拖垮运行 | safe-tools.js | 代码 |\n| 退款不通过 MCP 提供 | mcp-server.js | 代码：create_refund 被删掉了 |\n| 网页：只监听本机，输入最多 2000 字，请求体最多 10000 字符 | server.js | 代码 |\n| 备注只写给当前客户 | save_customer_note.js | 代码：写谁的备注由程序决定，模型不能选 |\n\n改规矩时先问：出错代价大不大？退款、赔偿写进代码；说话风格、回答顺序写进提示词。\n\n## 测试，以及怎么加一条\n\ntests/cases.json 里有 20 条测试，编号 T01 到 T20。每条是：\n\n- id：编号\n- turns：客户依次说的话（可以多轮）\n- tools：必须调用的工具；notTools：不许调用的工具\n- orders：必须查询的订单号\n- decision：期望的决定名\n\n加一条：在文件末尾复制一条，改编号和 turns，写出期望的工具和 decision，然后 node eval.js。只改了一条的时候用 node eval.js --only T21 --trace。判断只看工具、订单号、停止原因和 decision，不比对原话，所以两种模型用同一套测试。\n\n测试失败会分成四类：wrong_tool、wrong_args、no_stop、wrong_decision。先看是哪一类，再用 --trace 找到出错那一步，再决定改提示词、工具说明还是数据。\n\n改完任何提示词、工具说明、政策数据或模型设置，都要重新跑一遍 node eval.js，并用 --compare 对比改动前后。\n\n## 已知的限制\n\n- 政策搜索是关键词匹配。客户换一种说法，可能查不到本来有的条款；这是 T12、T13 那类问题的来源，政策数据缺条款时也会这样。\n- 练习模型是按规则回答的，不是真的语言模型。它能让每天的练习跑通，但不代表真模型的表现；要看真实表现，用自己的 key 再跑一遍 node eval.js。\n- 没有部署到任何地方。网页版只监听本机 127.0.0.1，没有登录、没有限流、没有 HTTPS，不能直接放到公网。\n- 退款只是写进 logs/refunds.jsonl，没有接支付，不会真的转账。转人工也只是写进 logs/handoffs.jsonl，需要有人去看这个队列。\n- 订单和政策是 data/ 里的两个文件，不是实时系统；订单状态不会自己更新。\n- guard.js 里有一个 looksSuspicious() 可以标出可疑的话，但运行循环目前没有调用它。\n- prices.json 里真模型的价格默认是空的，没填时平均费用显示“no prices filled in”。\n\n## 每天看什么\n\n每天运行 node stats.js，看五行：\n\n- runs：今天一共处理了多少次。突然大涨或归零，先查入口。\n- completed：正常结束的次数和比例。下降说明有运行被拦下或出错。\n- handed to a person：转人工的次数和比例。突然变高，可能是政策缺条款或提示词改坏了；变成 0 也要看，可能是该转的没转。\n- average cost：平均每次花多少美元（先填好 prices.json）。突然变高，通常是对话变长、工具来回多或换了更贵的模型。\n- stopped early：因为出错、重复调用或步数上限提前停下的次数。不应该有，出现了就去 logs/runs.jsonl 里找对应那行。\n\n另外看一眼 logs/handoffs.jsonl 有没有积压的转人工，logs/refunds.jsonl 里的退款金额和订单号是否对得上。每次改动后跑 node eval.js，通过数掉下来就先别发。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。这份 README，一个没参与过的人也能照着用。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。这份 README，一个没参与过的人也能照着用。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:commands-run": {
+            "text": "README 里每条命令都要你亲手跑通。node eval.js 最后应该是 20/20 passed · mode mock。没跑过的，写“未验证”。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "README 里每条命令都要你亲手跑通。node eval.js 最后应该是 20/20 passed · mode mock。没跑过的，写“未验证”。",
+                "say": "README 里每条命令都要你亲手跑通。node eval 点 js 最后应该是 20/20 passed · mode mock。没跑过的，写“未验证”。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:rules-table": {
+            "text": "规矩表每一条都要写清：提示词还是代码。A$300 那条要写两者都有，并说清谁是兜底。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "规矩表每一条都要写清：提示词还是代码。A$300 那条要写两者都有，并说清谁是兜底。",
+                "say": "规矩表每一条都要写清：提示词还是代码。300 澳元 那条要写两者都有，并说清谁是兜底。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:limits": {
+            "text": "我写了“可能不太准”，这算吗？不算。要写成具体的，比如政策搜索是关键词匹配。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我写了“可能不太准”，这算吗？",
+                "tone": "不好意思地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "不算。要写成具体的，比如政策搜索是关键词匹配。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:new-colleague": {
+            "text": "新同事测试的答案要对上。改退款上限，要改 system-prompt.md 和 permissions.js 两处。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "新同事测试的答案要对上。改退款上限，要改 system-prompt.md 和 permissions.js 两处。",
+                "say": "新同事测试的答案要对上。改退款上限，要改 system prompt 点 md 和 permissions 点 js 两处。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在做不了也没关系。右边是参考 README 里的规矩表，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在做不了也没关系。右边是参考 README 里的规矩表，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "新同事测试：只给 README",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个问题",
+          "text": "最后的检验。开一个全新的聊天，只给 README，问三个问题。第一条命令运行什么，改退款上限改哪里，哪里看不懂。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后的检验。开一个全新的聊天，只给 README，问三个问题。",
+              "tone": "带着核对"
+            },
+            {
+              "who": "xiaohua",
+              "text": "第一条命令运行什么，改退款上限改哪里，哪里看不懂。",
+              "tone": "一条条点过去"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "答案对上",
+          "text": "第二问的答案要对上：system-prompt.md 和 permissions.js 两处。左边那张规矩表，就是它的依据。对不上，就是表写得不清楚？对。回头改表，不是怪 AI。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第二问的答案要对上：system-prompt.md 和 permissions.js 两处。左边那张规矩表，就是它的依据。",
+              "say": "第二问的答案要对上：system prompt 点 md 和 permissions 点 js 两处。左边那张规矩表，就是它的依据。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "对不上，就是表写得不清楚？",
+              "tone": "确认地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对。回头改表，不是怪 AI。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "AI 说没问题",
+          "text": "AI 要是说一切没问题，你就追问：请找出 3 处新同事最可能卡住的地方。总找得到的。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "AI 要是说一切没问题，你就追问：请找出 3 处新同事最可能卡住的地方。",
+              "tone": "提醒"
+            },
+            {
+              "who": "xiaohua",
+              "text": "总找得到的。",
+              "tone": "笑着"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "三句话就是今天的全部：事实先收集，规矩分提示词和代码，写完让新同事试一遍。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "三句话就是今天的全部：事实先收集，规矩分提示词和代码，写完让新同事试一遍。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次：给只会 Python 的同事，加一节不用读代码就能做的三件事。明天是最后一课，交付你的售后 Agent。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次：给只会 Python 的同事，加一节不用读代码就能做的三件事。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天是最后一课，交付你的售后 Agent。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

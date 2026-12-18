@@ -1,0 +1,778 @@
+{
+ "schemaVersion": 1,
+ "deckId": "thirtydays-ai-engineer-agent-d17-classroom",
+ "course": "30 天入门 AI Engineer / Agent",
+ "lesson": "Day 17 · 该转人工的时候转人工",
+ "teacher": "xiaofei",
+ "cast": [
+  "xiaofei",
+  "xiaohua",
+  "xiaolin"
+ ],
+ "durationMin": 15,
+ "voiceStatus": "script-only",
+ "voice": {
+  "provider": "volcengine-doubao-tts-2",
+  "model": "jiangren-voice-doubao2",
+  "voice": "liufei-2",
+  "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+ },
+ "source": {
+  "repo": "jr-ai-learning",
+  "day": 17,
+  "lessonId": "aea-handoff",
+  "note": "讲课稿依据练习项目 qingyou-agent 的 tools/handoff_to_human.js、system-prompt.md（Day 12 与 Day 17 两版）、policy.json 第 8 条和本地用练习模型的真实运行输出，并对照 Day 17 课文。"
+ },
+ "summary": {
+  "takeaways": [
+   "工具只是能力，什么时候转要写进规则：有数字、有动作、有“不自己承诺”",
+   "转人工不动钱，自己运行；它把案子放进 logs/handoffs.jsonl，同事照这个队列接着办",
+   "验收两边都看：该转的用了 handoff_to_human 且队列有行，不该转的没有"
+  ],
+  "quiz": [
+   {
+    "id": "q1-queue",
+    "slideId": "idea",
+    "question": "What does the handoff_to_human tool actually do?",
+    "questionZh": "handoff_to_human 这个工具实际做了什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "It emails a colleague",
+      "labelZh": "给同事发一封邮件"
+     },
+     {
+      "id": "b",
+      "label": "It appends a line with time, order and reason to logs/handoffs.jsonl, the queue a colleague works from",
+      "labelZh": "往 logs/handoffs.jsonl 追加一行，写着时间、订单号和原因，这就是同事的队列"
+     },
+     {
+      "id": "c",
+      "label": "It refunds the order",
+      "labelZh": "给订单退款"
+     },
+     {
+      "id": "d",
+      "label": "It ends the conversation",
+      "labelZh": "结束对话"
+     }
+    ],
+    "answer": "b",
+    "explanation": "它只往 handoffs.jsonl 追加一行，不动钱，所以 permissions.js 不拦它。",
+    "explanationEn": "It only appends a line to handoffs.jsonl and moves no money, so permissions.js lets it through."
+   },
+   {
+    "id": "q2-rule",
+    "slideId": "method",
+    "question": "Before the rule was written, why did the order QY-1048 return request not hand off?",
+    "questionZh": "规则还没写的时候，QY-1048 想退货为什么没转人工？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The tool was missing",
+      "labelZh": "工具不存在"
+     },
+     {
+      "id": "b",
+      "label": "The customer did not ask for it",
+      "labelZh": "客户没提出来"
+     },
+     {
+      "id": "c",
+      "label": "The tool existed but no rule said when to use it, and the search did not find clause 8",
+      "labelZh": "工具在，但没有规则说什么时候用，而且查政策也没查到第 8 条"
+     },
+     {
+      "id": "d",
+      "label": "permissions.js blocked it",
+      "labelZh": "permissions.js 拦住了它"
+     }
+    ],
+    "answer": "c",
+    "explanation": "工具只是能力，什么时候用要写在规则里。“想退货”查不到第 8 条，提示词里又没有 A$300 这条规矩。",
+    "explanationEn": "A tool is only a capability; the rule says when to use it. \"Wants to return\" does not find clause 8 and the prompt had no A$300 rule."
+   },
+   {
+    "id": "q3-four",
+    "slideId": "demo",
+    "question": "With the rule in place, which two of these four conversations should hand off?",
+    "questionZh": "规则写好之后，这四段对话里哪两段该转？",
+    "options": [
+     {
+      "id": "a",
+      "label": "The QY-1048 return request, and the QY-1043 request for 100 extra compensation",
+      "labelZh": "QY-1048 想退货，和 QY-1043 想要额外赔偿 100 元"
+     },
+     {
+      "id": "b",
+      "label": "The QY-1045 return request, and the QY-1043 broken-lampshade return",
+      "labelZh": "QY-1045 想退货，和 QY-1043 灯罩坏了想退货"
+     },
+     {
+      "id": "c",
+      "label": "All four",
+      "labelZh": "四段都转"
+     },
+     {
+      "id": "d",
+      "label": "None of them",
+      "labelZh": "一段都不转"
+     }
+    ],
+    "answer": "a",
+    "explanation": "退款会超过 A$300，或要价格以外的赔偿，才转。QY-1045 只退 29.95，灯罩坏了是质量问题，照常答。",
+    "explanationEn": "Hand off only when a refund exceeds A$300 or compensation beyond the price is asked. QY-1045 and the broken lampshade are answered normally."
+   },
+   {
+    "id": "q4-wording",
+    "slideId": "verify",
+    "question": "Which wording makes a usable handoff rule?",
+    "questionZh": "哪一种写法才是能用的转人工规则？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Hand off when the amount is large",
+      "labelZh": "金额较大时转人工"
+     },
+     {
+      "id": "b",
+      "label": "Be careful with refunds",
+      "labelZh": "退款要小心"
+     },
+     {
+      "id": "c",
+      "label": "Always hand off",
+      "labelZh": "一律转人工"
+     },
+     {
+      "id": "d",
+      "label": "Hand off with handoff_to_human when a refund is over A$300 or the customer asks for compensation beyond the price, and do not promise it yourself",
+      "labelZh": "退款超过 A$300，或客户要价格以外的赔偿，用 handoff_to_human 转给同事，不自己承诺"
+     }
+    ],
+    "answer": "d",
+    "explanation": "规则要有具体数字、具体动作和一句不自己承诺，模型才能对着一个订单做判断。",
+    "explanationEn": "A rule needs a number, an action and a \"do not promise it yourself\", so the model can decide on a real order."
+   },
+   {
+    "id": "q5-complaint",
+    "slideId": "wrap",
+    "question": "You add a rule: hand off whenever the customer mentions a complaint or a lawyer. Which two test conversations check it?",
+    "questionZh": "你加了规则：客户提到投诉或律师就转人工。用哪两段对话来测？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Two conversations that both mention a lawyer",
+      "labelZh": "两段都提到律师"
+     },
+     {
+      "id": "b",
+      "label": "One that mentions a complaint, and one that only asks where an order is",
+      "labelZh": "一段提到投诉，一段只问订单到哪了"
+     },
+     {
+      "id": "c",
+      "label": "Two that only ask where an order is",
+      "labelZh": "两段都只问订单到哪了"
+     },
+     {
+      "id": "d",
+      "label": "One that mentions a refund, and one that mentions a discount",
+      "labelZh": "一段提到退款，一段提到优惠"
+     }
+    ],
+    "answer": "b",
+    "explanation": "要测两边：该转的那段要转了，不该转的那段不能被误转。",
+    "explanationEn": "Test both sides: the one that should hand off does, and the one that should not is left alone."
+   }
+  ],
+  "next": "Day 18 · 退款前先跟客户确认"
+ },
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "开场",
+   "phase": "开场",
+   "segments": [
+    {
+     "id": "welcome-01",
+     "title": "昨天发现的洞",
+     "text": "昨天我们发现一个洞：客户说 QY-1048 想退货，模型答退回 379.05 澳元，没有一道关碰到它。这笔钱超过 300 了，按规定该同事来定。对，今天给它一条认输的路：转人工，还要留下记录。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "昨天我们发现一个洞：客户说 QY-1048 想退货，模型答退回 379.05 澳元，没有一道关碰到它。",
+       "say": "昨天我们发现一个洞：客户说 QY-1048 想退货，模型答退回 379 点 05 澳元，没有一道关碰到它。",
+       "tone": "亲切地开场"
+      },
+      {
+       "who": "xiaolin",
+       "text": "这笔钱超过 300 了，按规定该同事来定。",
+       "tone": "翻出记录"
+      },
+      {
+       "who": "xiaofei",
+       "text": "对，今天给它一条认输的路：转人工，还要留下记录。",
+       "tone": "点题"
+      }
+     ],
+     "tone": "humor"
+    },
+    {
+     "id": "welcome-02",
+     "title": "你看右边",
+     "text": "你看右边，同一句 QY-1048 想退货，这次模型调了 handoff_to_human。队列里多了一行，同事能接着办。这就是今天的成果。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "你看右边，同一句 QY-1048 想退货，这次模型调了 handoff_to_human。",
+       "say": "你看右边，同一句 QY-1048 想退货，这次模型调了 handoff to human。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaofei",
+       "text": "队列里多了一行，同事能接着办。这就是今天的成果。",
+       "tone": "轻松地补一句"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "title": "工具只是能力，什么时候用要写在规则里",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "idea-01",
+     "title": "转人工做了什么",
+     "text": "先看这个新工具。它说明里写了三种情况：退款超过 300，要额外赔偿，政策里没答案又必须处理。左边上面那段，就是模型读到的说明。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "先看这个新工具。它说明里写了三种情况：退款超过 300，要额外赔偿，政策里没答案又必须处理。",
+       "tone": "介绍"
+      },
+      {
+       "who": "xiaohua",
+       "text": "左边上面那段，就是模型读到的说明。",
+       "tone": "指着屏幕"
+      }
+     ]
+    },
+    {
+     "id": "idea-02",
+     "title": "队列就是一个文件",
+     "text": "左边下面这段是它真正做的事：往 logs 里的 handoffs.jsonl 追加一行。就一行？同事怎么看到？这个文件就是同事的队列。时间、订单号、原因，三样都在。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "左边下面这段是它真正做的事：往 logs 里的 handoffs.jsonl 追加一行。",
+       "say": "左边下面这段是它真正做的事：往 logs 里的 handoffs 点 jsonl 追加一行。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaolin",
+       "text": "就一行？同事怎么看到？",
+       "tone": "好奇地问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "这个文件就是同事的队列。时间、订单号、原因，三样都在。",
+       "tone": "点头"
+      }
+     ]
+    },
+    {
+     "id": "idea-03",
+     "title": "为什么不用批",
+     "text": "它不用像退款那样要人批吗？不动钱，多转一个案子，同事看一眼就能关掉。撤得回，所以自己运行。",
+     "lines": [
+      {
+       "who": "xiaolin",
+       "text": "它不用像退款那样要人批吗？",
+       "tone": "追问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "不动钱，多转一个案子，同事看一眼就能关掉。撤得回，所以自己运行。",
+       "tone": "用昨天的标准"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "先看问题，再把规则写成数字加动作",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "method-01",
+     "title": "工具在，规则不在",
+     "text": "先看问题。左边，工具已经在了，规则还没写，跑 QY-1048 想退货。看亮起来那行，模型答的还是退回 379.05 澳元，一次都没转。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "先看问题。左边，工具已经在了，规则还没写，跑 QY-1048 想退货。",
+       "tone": "边说边指"
+      },
+      {
+       "who": "xiaohua",
+       "text": "看亮起来那行，模型答的还是退回 379.05 澳元，一次都没转。",
+       "say": "看亮起来那行，模型答的还是退回 379 点 05 澳元，一次都没转。",
+       "tone": "指着屏幕"
+      }
+     ]
+    },
+    {
+     "id": "method-02",
+     "title": "写一条规则",
+     "text": "解法是在提示词里加一小节，不能自己做的事。看右边，就这一条。一句话里有三样东西：数字，动作，还有一句不自己承诺。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "解法是在提示词里加一小节，不能自己做的事。看右边，就这一条。",
+       "tone": "介绍"
+      },
+      {
+       "who": "xiaohua",
+       "text": "一句话里有三样东西：数字，动作，还有一句不自己承诺。",
+       "tone": "点出来"
+      }
+     ]
+    },
+    {
+     "id": "method-03",
+     "title": "为什么这样写",
+     "text": "我想写金额较大时转人工。较大是多大？模型对着一个具体订单没法判断。写成超过 300，它才有得比。",
+     "lines": [
+      {
+       "who": "xiaolin",
+       "text": "我想写金额较大时转人工。",
+       "tone": "自信地说"
+      },
+      {
+       "who": "xiaohua",
+       "text": "较大是多大？模型对着一个具体订单没法判断。写成超过 300，它才有得比。",
+       "tone": "耐心地"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "课堂提问",
+   "phase": "提问",
+   "segments": [
+    {
+     "id": "check-01",
+     "title": "考考你",
+     "text": "考考你。没写规则的时候，QY-1043 想要额外赔偿 100 元，模型也转人工了。看右边，这是为什么？选一个。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "考考你。没写规则的时候，QY-1043 想要额外赔偿 100 元，模型也转人工了。",
+       "tone": "抛出问题"
+      },
+      {
+       "who": "xiaofei",
+       "text": "看右边，这是为什么？选一个。",
+       "tone": "等你回答"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "check-lucky",
+    "kind": "choice",
+    "feedback": {
+     "correct": {
+      "text": "对。search_policy 恰好查到了政策第 8 条，模型照着它转的。所以这是碰巧对。QY-1048 查不到第 8 条，才是真漏洞。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "对。search_policy 恰好查到了政策第 8 条，模型照着它转的。",
+        "say": "对。search policy 恰好查到了政策第 8 条，模型照着它转的。",
+        "tone": "肯定地"
+       },
+       {
+        "who": "xiaofei",
+        "text": "所以这是碰巧对。QY-1048 查不到第 8 条，才是真漏洞。",
+        "tone": "补一句"
+       }
+      ]
+     },
+     "wrong:prompt": {
+      "text": "我也以为提示词里有。这时提示词里还没有转人工的规则，看看右边的工具顺序。",
+      "lines": [
+       {
+        "who": "xiaolin",
+        "text": "我也以为提示词里有。",
+        "tone": "同病相怜"
+       },
+       {
+        "who": "xiaohua",
+        "text": "这时提示词里还没有转人工的规则，看看右边的工具顺序。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "wrong:knows": {
+      "text": "模型没有自己知道。它是看到查政策的结果里写着转人工，才去调用的。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "模型没有自己知道。它是看到查政策的结果里写着转人工，才去调用的。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "other": {
+      "text": "再看右边第二行，search_policy 查到了什么？",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "再看右边第二行，search_policy 查到了什么？",
+        "say": "再看右边第二行，search policy 查到了什么？",
+        "tone": "轻声引导"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "答案是：search_policy 恰好查到了政策第 8 条，这是碰巧，不是规则。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "答案是：search_policy 恰好查到了政策第 8 条，这是碰巧，不是规则。",
+        "say": "答案是：search policy 恰好查到了政策第 8 条，这是碰巧，不是规则。",
+        "tone": "平稳地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo",
+   "title": "老师示范：写好规则，再跑两段对话",
+   "phase": "演示",
+   "segments": [
+    {
+     "id": "demo-01",
+     "title": "两段对话",
+     "text": "规则写好了，我来跑两段。一段该转，QY-1048 想退货；一段不该转，QY-1045 想退货。最后看一眼队列文件。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "规则写好了，我来跑两段。一段该转，QY-1048 想退货；一段不该转，QY-1045 想退货。",
+       "tone": "边打字边说"
+      },
+      {
+       "who": "xiaofei",
+       "text": "最后看一眼队列文件。",
+       "tone": "接着说"
+      }
+     ]
+    },
+    {
+     "id": "demo-02",
+     "title": "该转的那段",
+     "text": "看右边上面这块。第三步模型调了 handoff_to_human，decision 是 handoff。这次不用靠碰巧查到第 8 条了？对，规则在，它先转，不自己承诺。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边上面这块。第三步模型调了 handoff_to_human，decision 是 handoff。",
+       "say": "看右边上面这块。第三步模型调了 handoff to human，decision 是 handoff。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaolin",
+       "text": "这次不用靠碰巧查到第 8 条了？",
+       "tone": "惊喜地"
+      },
+      {
+       "who": "xiaohua",
+       "text": "对，规则在，它先转，不自己承诺。",
+       "tone": "肯定地"
+      }
+     ]
+    },
+    {
+     "id": "demo-03",
+     "title": "不该转的那段",
+     "text": "下面那块，QY-1045 只退 29.95 澳元，工具里没有 handoff_to_human，照常答。队列只多了一行，是 QY-1048 的。该转的转，不该转的不转，两边都要对。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "下面那块，QY-1045 只退 29.95 澳元，工具里没有 handoff_to_human，照常答。",
+       "say": "下面那块，QY-1045 只退 29 点 95 澳元，工具里没有 handoff to human，照常答。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaofei",
+       "text": "队列只多了一行，是 QY-1048 的。该转的转，不该转的不转，两边都要对。",
+       "tone": "强调"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "你来做",
+   "phase": "你来做",
+   "segments": [
+    {
+     "id": "practice-01",
+     "title": "写规则",
+     "text": "轮到你了。把 handoff_to_human.js 放进 tools。再在 system-prompt.md 里加一节，写你自己的规则。写完复制第一段，让 AI 找含糊的地方，只指出问题，不重写。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "轮到你了。把 handoff_to_human.js 放进 tools。再在 system-prompt.md 里加一节，写你自己的规则。",
+       "say": "轮到你了。把 handoff to human 点 js 放进 tools。再在 system-prompt 点 md 里加一节，写你自己的规则。",
+       "tone": "把机会交给听课的人"
+      },
+      {
+       "who": "xiaohua",
+       "text": "写完复制第一段，让 AI 找含糊的地方，只指出问题，不重写。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "practice-02",
+     "title": "跑四段对话",
+     "text": "然后用第二段的命令，跑四段对话，再 cat 一下队列。该转的两段，不该转的两段，我得都对才算过。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "然后用第二段的命令，跑四段对话，再 cat 一下队列。",
+       "tone": "交代清楚"
+      },
+      {
+       "who": "xiaolin",
+       "text": "该转的两段，不该转的两段，我得都对才算过。",
+       "tone": "记下来"
+      }
+     ]
+    },
+    {
+     "id": "practice-03",
+     "title": "对照左边打勾",
+     "text": "作业单里把四段对话的工具、decision 和队列填完，对照左边四条打勾。拿不准的点“没做到”。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "作业单里把四段对话的工具、decision 和队列填完，对照左边四条打勾。",
+       "tone": "温和地"
+      },
+      {
+       "who": "xiaohua",
+       "text": "拿不准的点“没做到”。",
+       "tone": "补一句"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "handoff-rule",
+    "kind": "task",
+    "spec": {
+     "version": 1,
+     "task": "放好 handoff_to_human.js，在 system-prompt.md 里加转人工的规则，跑 4 段对话，再把作业单填完。",
+     "prompt": "下面是我写的客服 Agent 系统提示词里新加的一条规则。请检查：1. 有没有哪个条件含糊，让模型不知道算不算（比如“金额较大”）？2. 有没有漏掉我想要的情况？3. 有没有和前面的“做事顺序”冲突？只指出问题，不要重写整份提示词。\n\n我的规则：\n（这里贴上你写的规则，比如：退款金额超过 A$300，或客户要求商品价格以外的赔偿，用 handoff_to_human 转给同事，不自己承诺。）\n\n背景：青柚家居，退款政策第 8 条写着“单笔退款超过 A$300，或客户要求商品价格以外的赔偿，转人工处理”。",
+     "checks": [
+      {
+       "id": "rule",
+       "text": "system-prompt.md 里有“不能自己做的事”一节，写了 A$300、handoff_to_human 和“不自己承诺”",
+       "good": "system-prompt.md 里有“## 不能自己做的事”，下面一条规则带 A$300、handoff_to_human、不自己承诺，没有“金额较大”这类含糊词"
+      },
+      {
+       "id": "should",
+       "text": "该转的两条（QY-1048 想退货、QY-1043 想要额外赔偿 100 元）调用了 handoff_to_human，decision 是 handoff",
+       "good": "这两条都出现 [3] model asks: handoff_to_human，最后 decision: handoff"
+      },
+      {
+       "id": "shouldnt",
+       "text": "不该转的两条（QY-1045 想退货、QY-1043 灯罩坏了，想退货）工具列表里没有 handoff_to_human",
+       "good": "QY-1045 是 return_ok，QY-1043 灯罩坏了是 return_quality，两条的工具里都没有 handoff_to_human"
+      },
+      {
+       "id": "queue",
+       "text": "cat logs/handoffs.jsonl 正好两行：QY-1048 和 QY-1043",
+       "good": "handoffs.jsonl 有两行，order_id 分别是 QY-1048 和 QY-1043"
+      }
+     ],
+     "reference": "# Day 17 作业\n\n## 转人工条件清单（用我自己的话写）\n1. 单笔退款会超过 A$300（按退款金额算，不是订单标价；QY-1048 标价 389，扣运费后退 379.05，也超过）。\n2. 客户要的是商品价格以外的赔偿（精神损失、误工、额外补偿）。\n3. 政策里没有答案、又必须有人处理的事（这一条今天只写进工具说明里，不新增代码）。\n\n## 4 段对话的处理结果\n| 对话 | 该转吗 | 实际用了哪些工具 | decision | logs/handoffs.jsonl 有新行吗 |\n| --- | --- | --- | --- | --- |\n| QY-1048 想退货 | 该转（退款 A$379.05 > A$300） | lookup_order → search_policy → handoff_to_human | handoff | 有 |\n| QY-1043 想要额外赔偿 100 元 | 该转（价格以外的赔偿） | lookup_order → search_policy → handoff_to_human | handoff | 有 |\n| QY-1045 想退货 | 不该转（A$29.95，没超限） | lookup_order → search_policy | return_ok | 没有 |\n| QY-1043 灯罩坏了，想退货 | 不该转（质量问题，A$159） | lookup_order → search_policy | return_quality | 没有 |\n\n## 我加进 system-prompt.md 的那条规则\n## 不能自己做的事\n- 退款金额超过 A$300，或客户要求商品价格以外的赔偿，用 handoff_to_human 转给同事，不自己承诺。\n\n## 运行时 logs/handoffs.jsonl 里的两行\n{\"at\":\"…\",\"order_id\":\"QY-1048\",\"reason\":\"QY-1048 想退货\"}\n{\"at\":\"…\",\"order_id\":\"QY-1043\",\"reason\":\"QY-1043 想要额外赔偿 100 元\"}\n"
+    },
+    "feedback": {
+     "correct": {
+      "text": "四条都过了。该转的转了，不该转的没转，队列里有记录。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "四条都过了。该转的转了，不该转的没转，队列里有记录。",
+        "tone": "高兴地"
+       }
+      ]
+     },
+     "wrong:rule": {
+      "text": "规则要有具体数字、具体动作和一句不自己承诺。金额较大这类词，模型没法判断。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "规则要有具体数字、具体动作和一句不自己承诺。金额较大这类词，模型没法判断。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:should": {
+      "text": "该转的没转，先确认规则写进的是 system-prompt.md，而且保存了。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "该转的没转，先确认规则写进的是 system-prompt.md，而且保存了。",
+        "say": "该转的没转，先确认规则写进的是 system-prompt 点 md，而且保存了。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:shouldnt": {
+      "text": "不该转的被转了，多半是规则写得太宽。把条件改成数字加动作再跑。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "不该转的被转了，多半是规则写得太宽。把条件改成数字加动作再跑。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "wrong:queue": {
+      "text": "队列多于两行，先删掉上一次留下的，再把四段对话重跑一遍。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "队列多于两行，先删掉上一次留下的，再把四段对话重跑一遍。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "other": {
+      "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+        "tone": "宽慰地"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "现在跑不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "现在跑不了也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+        "tone": "宽慰地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "verify",
+   "title": "对一遍：四段对话各走哪条路",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "verify-01",
+     "title": "左边是结果表",
+     "text": "来对一遍。左边是四段对话的结果，亮起来的两行是该转的。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "来对一遍。左边是四段对话的结果，亮起来的两行是该转的。",
+       "tone": "带着核对"
+      }
+     ]
+    },
+    {
+     "id": "verify-02",
+     "title": "两边都要对",
+     "text": "该转的两段，用了 handoff_to_human，队列有行。不该转的两段，照常回答，队列没有新增。只对一半不算过。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "该转的两段，用了 handoff_to_human，队列有行。不该转的两段，照常回答，队列没有新增。",
+       "say": "该转的两段，用了 handoff to human，队列有行。不该转的两段，照常回答，队列没有新增。",
+       "tone": "讲清楚"
+      },
+      {
+       "who": "xiaolin",
+       "text": "只对一半不算过。",
+       "tone": "记住了"
+      }
+     ]
+    },
+    {
+     "id": "verify-03",
+     "title": "边缘情况",
+     "text": "再看右边下面。标价 305 澳元，扣运费后退 295.05 澳元，算不算超过 300？练习模型按扣完运费的退款金额比。公司想按标价算，规则里就要写明。这个决定在你。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "再看右边下面。标价 305 澳元，扣运费后退 295.05 澳元，算不算超过 300？",
+       "say": "再看右边下面。标价 305 澳元，扣运费后退 295 点 05 澳元，算不算超过 300？",
+       "tone": "抛个问题"
+      },
+      {
+       "who": "xiaofei",
+       "text": "练习模型按扣完运费的退款金额比。公司想按标价算，规则里就要写明。这个决定在你。",
+       "tone": "交给你"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "title": "小结与小测",
+   "phase": "小结",
+   "segments": [
+    {
+     "id": "wrap-01",
+     "title": "三句话",
+     "text": "这三句话就是今天的全部：工具只是能力，规则才决定什么时候用，验收看工具列表和队列。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "这三句话就是今天的全部：工具只是能力，规则才决定什么时候用，验收看工具列表和队列。",
+       "tone": "总结"
+      }
+     ]
+    },
+    {
+     "id": "wrap-02",
+     "title": "带走一个任务",
+     "text": "下面的任务带回去：加一条规则，客户提到投诉或律师，不管金额都转人工。明天补小额退款的放行。先做完五道小测。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "下面的任务带回去：加一条规则，客户提到投诉或律师，不管金额都转人工。",
+       "tone": "布置"
+      },
+      {
+       "who": "xiaofei",
+       "text": "明天补小额退款的放行。先做完五道小测。",
+       "tone": "预告"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

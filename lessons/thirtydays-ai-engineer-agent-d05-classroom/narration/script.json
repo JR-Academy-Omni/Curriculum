@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d05-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 5 · 给循环加上步数上限和停下的规矩",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 5,
+    "lessonId": "aea-stop-rules",
+    "note": "讲课稿依据 Day 5 课文、练习项目 qingyou-agent 的 agent-loop.js（Day 5 完成版）、replays/repeat.json、wander.json、broken-tool.json 和本地真实运行输出。"
+  },
+  "summary": {
+    "takeaways": [
+      "循环要有自己的出口：最多 5 步，同一个调用不问第二次，工具出错就停",
+      "只有 end_turn 是模型自己决定停的，max_steps、repeat_call、tool_error 都是程序决定的",
+      "每改一条规矩，五个回放都跑一遍，where-1043 和 two-orders 仍然是 stop: end_turn · steps: 2 · messages: 4"
+    ],
+    "quiz": [
+      {
+        "id": "q1-exit",
+        "slideId": "idea",
+        "question": "Why can the Day 4 loop run too long?",
+        "questionZh": "为什么 Day 4 的循环可能跑得太久？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Its only exit is the model no longer asking for a tool",
+            "labelZh": "它唯一的出口是模型不再要工具"
+          },
+          {
+            "id": "b",
+            "label": "It has no tools",
+            "labelZh": "它没有任何工具"
+          },
+          {
+            "id": "c",
+            "label": "It reads the replay twice",
+            "labelZh": "它把回放读了两遍"
+          },
+          {
+            "id": "d",
+            "label": "The orders file is too large",
+            "labelZh": "订单文件太大"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Day 4 的循环只有一个出口：模型不再要工具。模型重复问或一路查下去时，循环自己停不下来。",
+        "explanationEn": "The Day 4 loop has a single exit: the model stops asking for tools. If the model repeats itself or wanders, the loop cannot stop on its own."
+      },
+      {
+        "id": "q2-wander",
+        "slideId": "demo",
+        "question": "With the rules in place, what is the last line of wander.json?",
+        "questionZh": "加上规矩后，wander.json 的最后一行是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "stop: end_turn · steps: 8 · messages: 16",
+            "labelZh": "stop: end_turn · steps: 8 · messages: 16"
+          },
+          {
+            "id": "b",
+            "label": "stop: tool_error · steps: 1 · messages: 2",
+            "labelZh": "stop: tool_error · steps: 1 · messages: 2"
+          },
+          {
+            "id": "c",
+            "label": "stop: repeat_call · steps: 2 · messages: 4",
+            "labelZh": "stop: repeat_call · steps: 2 · messages: 4"
+          },
+          {
+            "id": "d",
+            "label": "stop: max_steps · steps: 5 · messages: 11",
+            "labelZh": "stop: max_steps · steps: 5 · messages: 11"
+          }
+        ],
+        "answer": "d",
+        "explanation": "wander 一路查订单，走到第 5 步被步数上限叫停：messages 是 1 加 5 乘 2，等于 11。",
+        "explanationEn": "wander keeps looking up orders and is stopped by the step limit at step 5: messages is 1 plus 5 times 2, which is 11."
+      },
+      {
+        "id": "q3-key",
+        "slideId": "method",
+        "question": "What goes into the key for the repeat rule?",
+        "questionZh": "重复调用的 key 里要放什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The tool name only",
+            "labelZh": "只放工具名"
+          },
+          {
+            "id": "b",
+            "label": "The tool name and its parameters",
+            "labelZh": "工具名加参数"
+          },
+          {
+            "id": "c",
+            "label": "The step number",
+            "labelZh": "第几步"
+          },
+          {
+            "id": "d",
+            "label": "The customer's name",
+            "labelZh": "客户的名字"
+          }
+        ],
+        "answer": "b",
+        "explanation": "key 要同时包含工具名和参数：查 QY-1041 和查 QY-1042 是两次不同的调用。只用工具名，wander 第 2 步就会被误判。",
+        "explanationEn": "The key needs both the tool name and the parameters: looking up QY-1041 and QY-1042 are different calls. With only the name, wander would be stopped at step 2."
+      },
+      {
+        "id": "q4-who",
+        "slideId": "verify",
+        "question": "Which stop reason is decided by the model itself?",
+        "questionZh": "哪个 stop 是模型自己决定的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "max_steps",
+            "labelZh": "max_steps"
+          },
+          {
+            "id": "b",
+            "label": "repeat_call",
+            "labelZh": "repeat_call"
+          },
+          {
+            "id": "c",
+            "label": "end_turn",
+            "labelZh": "end_turn"
+          },
+          {
+            "id": "d",
+            "label": "tool_error",
+            "labelZh": "tool_error"
+          }
+        ],
+        "answer": "c",
+        "explanation": "只有 end_turn 是模型自己说完。max_steps、repeat_call、tool_error 都是程序叫的停，因为模型出问题时没办法让自己停。",
+        "explanationEn": "Only end_turn is the model finishing on its own. The other three are the program stopping the loop, because a model in trouble cannot stop itself."
+      },
+      {
+        "id": "q5-predict",
+        "slideId": "wrap",
+        "question": "You set MAX_STEPS to 3 and run wander. How many messages at the end?",
+        "questionZh": "把 MAX_STEPS 改成 3 再跑 wander，最后 messages 是多少条？",
+        "options": [
+          {
+            "id": "a",
+            "label": "7",
+            "labelZh": "7"
+          },
+          {
+            "id": "b",
+            "label": "11",
+            "labelZh": "11"
+          },
+          {
+            "id": "c",
+            "label": "3",
+            "labelZh": "3"
+          },
+          {
+            "id": "d",
+            "label": "6",
+            "labelZh": "6"
+          }
+        ],
+        "answer": "a",
+        "explanation": "messages 等于客户的 1 条，加上 3 步每步 2 条（模型的要求和工具结果），一共 7 条。",
+        "explanationEn": "One customer message plus 3 steps of 2 messages each (the model's request and the tool result) makes 7."
+      }
+    ],
+    "next": "Day 6 · 发出第一次模型 API 调用"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "只有一个出口",
+          "text": "Day 4 的循环只有一个出口：模型不再要工具，它才停。那模型要是一直要呢？问得好，今天就给它装刹车。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "Day 4 的循环只有一个出口：模型不再要工具，它才停。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那模型要是一直要呢？",
+              "tone": "半开玩笑地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "问得好，今天就给它装刹车。",
+              "tone": "笑着"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "你看右边",
+          "text": "你看右边，这是下课时你会有的结果：五个回放，每一个都停在该停的地方。三条规矩：最多五步，同一个调用不问第二次，工具出错就停。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，这是下课时你会有的结果：五个回放，每一个都停在该停的地方。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "三条规矩：最多五步，同一个调用不问第二次，工具出错就停。",
+              "tone": "轻松地补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "没有规矩时，循环会怎样",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "repeat",
+          "text": "先看没有规矩会怎样。左边是 Day 4 循环里运行工具的那一段：没数步数，没记问过什么，也没拦错误。右边第一个回放叫 repeat。模型把同一个 lookup_order QY-1043 问了三次，第四步才回答。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "先看没有规矩会怎样。左边是 Day 4 循环里运行工具的那一段：没数步数，没记问过什么，也没拦错误。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaohua",
+              "text": "右边第一个回放叫 repeat。模型把同一个 lookup_order QY-1043 问了三次，第四步才回答。",
+              "say": "右边第一个回放叫 repeat。模型把同一个 lookup order QY-1043 问了三次，第四步才回答。",
+              "tone": "清楚地讲"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "wander",
+          "text": "第二个叫 wander。客户问的是我最近买过什么，模型却从 QY-1041 一路查到 QY-1047，别人的订单也翻出来了。八步，十六条消息。每多一步，模型都要把前面所有消息再读一遍，调用次数和等待时间都在涨。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第二个叫 wander。客户问的是我最近买过什么，模型却从 QY-1041 一路查到 QY-1047，别人的订单也翻出来了。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "八步，十六条消息。",
+              "tone": "吐了吐舌头"
+            },
+            {
+              "who": "xiaofei",
+              "text": "每多一步，模型都要把前面所有消息再读一遍，调用次数和等待时间都在涨。",
+              "tone": "强调"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "broken-tool",
+          "text": "第三个叫 broken-tool。模型要了一个叫 track_parcel 的工具，我们根本没有。看左边亮起来那一行，tools 里找不到它，程序直接崩了，客户什么回答都没拿到。前两个恰好最后给了回答，真模型可不保证。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第三个叫 broken-tool。模型要了一个叫 track_parcel 的工具，我们根本没有。",
+              "say": "第三个叫 broken-tool。模型要了一个叫 track parcel 的工具，我们根本没有。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaofei",
+              "text": "看左边亮起来那一行，tools 里找不到它，程序直接崩了，客户什么回答都没拿到。",
+              "tone": "指着代码"
+            },
+            {
+              "who": "xiaofei",
+              "text": "前两个恰好最后给了回答，真模型可不保证。",
+              "tone": "提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "三条规矩，加一条，跑一次",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "步数上限",
+          "text": "规矩一，步数上限。顶部写 MAX_STEPS 等于 5，每轮把结果放进 messages 之后，数一下步数。跑 wander，看右边最后一行。stop 是 max_steps，steps 是 5，messages 是 11。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "规矩一，步数上限。顶部写 MAX_STEPS 等于 5，每轮把结果放进 messages 之后，数一下步数。",
+              "say": "规矩一，步数上限。顶部写 MAX STEPS 等于 5，每轮把结果放进 messages 之后，数一下步数。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "跑 wander，看右边最后一行。stop 是 max_steps，steps 是 5，messages 是 11。",
+              "say": "跑 wander，看右边最后一行。stop 是 max steps，steps 是 5，messages 是 11。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "重复调用",
+          "text": "规矩二，重复调用。把工具名和参数拼成一个 key，记进 seen，再见到同一个 key 就停。只用工具名行不行？不行。查 QY-1041 和查 QY-1042 是两次不同的调用。只用工具名，wander 第二步就被误判了。跑 repeat，最后一行是 repeat_call。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "规矩二，重复调用。把工具名和参数拼成一个 key，记进 seen，再见到同一个 key 就停。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "只用工具名行不行？",
+              "tone": "试探着问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "不行。查 QY-1041 和查 QY-1042 是两次不同的调用。只用工具名，wander 第二步就被误判了。",
+              "tone": "耐心地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "跑 repeat，最后一行是 repeat_call。",
+              "say": "跑 repeat，最后一行是 repeat call。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "工具出错",
+          "text": "规矩三，工具出错就停。把运行工具包进 try catch，先看工具存不存在。跑 broken-tool：stop 是 tool_error，steps 是 1，messages 是 2。程序没有崩，是干净地停下。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "规矩三，工具出错就停。把运行工具包进 try catch，先看工具存不存在。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "跑 broken-tool：stop 是 tool_error，steps 是 1，messages 是 2。程序没有崩，是干净地停下。",
+              "say": "跑 broken-tool：stop 是 tool error，steps 是 1，messages 是 2。程序没有崩，是干净地停下。",
+              "tone": "指着输出"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。repeat 里，模型第二次问了同样的 lookup_order QY-1043。哪一条规矩会拦下它？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。repeat 里，模型第二次问了同样的 lookup_order QY-1043。哪一条规矩会拦下它？选一个。",
+              "say": "考考你。repeat 里，模型第二次问了同样的 lookup order QY-1043。哪一条规矩会拦下它？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-repeat",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。工具名加参数一样，就是同一个调用，第二次就被拦下，不用等到第五步。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。工具名加参数一样，就是同一个调用，第二次就被拦下，不用等到第五步。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:max": {
+            "text": "我选的步数上限。步数上限要走满五步才叫停。repeat 在第二步就重复了，重复调用那条更早。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我选的步数上限。",
+                "tone": "不好意思地"
+              },
+              {
+                "who": "xiaofei",
+                "text": "步数上限要走满五步才叫停。repeat 在第二步就重复了，重复调用那条更早。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:error": {
+            "text": "工具出错，是工具不存在或者抛错才触发。这里 lookup_order 是好的，只是被问了第二次。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "工具出错，是工具不存在或者抛错才触发。这里 lookup_order 是好的，只是被问了第二次。",
+                "say": "工具出错，是工具不存在或者抛错才触发。这里 lookup order 是好的，只是被问了第二次。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看看右边，三次 model asks 是不是一模一样？拦它的是哪一条？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看看右边，三次 model asks 是不是一模一样？拦它的是哪一条？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是重复调用：工具名和参数都一样，第二次就叫停，stop 是 repeat_call。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是重复调用：工具名和参数都一样，第二次就叫停，stop 是 repeat_call。",
+                "say": "答案是重复调用：工具名和参数都一样，第二次就叫停，stop 是 repeat call。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：跑 wander",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师来跑",
+          "text": "我来跑 wander，看步数上限。左边终端里，就这一条命令。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我来跑 wander，看步数上限。左边终端里，就这一条命令。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "到第五步停下",
+          "text": "看右边，从 QY-1041 开始，一个一个往下查，到第五步停下。最后一行：stop 是 max_steps，steps 是 5，messages 是 11。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边，从 QY-1041 开始，一个一个往下查，到第五步停下。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaohua",
+              "text": "最后一行：stop 是 max_steps，steps 是 5，messages 是 11。",
+              "say": "最后一行：stop 是 max steps，steps 是 5，messages 是 11。",
+              "tone": "念出来"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "对比没有规矩",
+          "text": "没有规矩的时候，它一路走到第八步，messages 是 16。现在查到第五个订单就停了。messages 是 1 加上 5 乘 2，一共 11。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "没有规矩的时候，它一路走到第八步，messages 是 16。",
+              "tone": "对比着说"
+            },
+            {
+              "who": "xiaolin",
+              "text": "现在查到第五个订单就停了。",
+              "tone": "点头"
+            },
+            {
+              "who": "xiaohua",
+              "text": "messages 是 1 加上 5 乘 2，一共 11。",
+              "tone": "算给你看"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先让旧循环出丑",
+          "text": "轮到你了。先用 Day 4 的旧循环，把 repeat、wander、broken-tool 各跑一遍，看它们怎么出丑。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。先用 Day 4 的旧循环，把 repeat、wander、broken-tool 各跑一遍，看它们怎么出丑。",
+              "tone": "把机会交给听课的人"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "一条一条加",
+          "text": "再一条一条加规矩，每加一条，就跑对应的回放。我会不会加了一条，顺手把另一条弄坏？会。所以每次改完，五个回放都跑一遍，命令在右边第二段。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再一条一条加规矩，每加一条，就跑对应的回放。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我会不会加了一条，顺手把另一条弄坏？",
+              "tone": "担心地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "会。所以每次改完，五个回放都跑一遍，命令在右边第二段。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "预测再运行",
+          "text": "想让 AI 看看步数上限放得对不对，就复制右边第一段。最后把 MAX_STEPS 改成 3，先在作业单里预测，再运行，改回 5。对照左边四条打勾。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "想让 AI 看看步数上限放得对不对，就复制右边第一段。",
+              "tone": "补一句"
+            },
+            {
+              "who": "xiaohua",
+              "text": "最后把 MAX_STEPS 改成 3，先在作业单里预测，再运行，改回 5。对照左边四条打勾。",
+              "say": "最后把 MAX STEPS 改成 3，先在作业单里预测，再运行，改回 5。对照左边四条打勾。",
+              "tone": "布置"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "stop-rules",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "给 agent-loop.js 加步数上限、重复调用和工具出错三条规矩，跑五个回放，填作业单。",
+          "prompt": "我给 agent loop 加了步数上限：顶部 const MAX_STEPS = 5，在把工具结果放进 messages 之后检查 step >= MAX_STEPS，满足就把 stop 设成 \"max_steps\"。请回答：1）如果模型恰好在第 5 步给出回答（没有再要工具），会不会被误判成 max_steps？2）为什么检查要放在把结果放进 messages 之后，而不是之前？请结合下面的代码回答，每个问题三句话以内。\n\n// Days 4 and 5: the agent loop, with the model's replies replayed from a file instead of a live model.\n//   node agent-loop.js replays/where-1043.json\n// A replay file is a list of model replies in the Messages API shape. The tools really run.\nimport { readFileSync, readdirSync } from \"node:fs\";\n\nconst MAX_STEPS = 5;\nconst file = process.argv[2] ?? \"replays/where-1043.json\";\nconst replay = JSON.parse(readFileSync(new URL(`./${file}`, import.meta.url), \"utf8\"));\nconst tools = {};\nfor (const name of readdirSync(new URL(\"./tools/\", import.meta.url)).filter((f) => f.endsWith(\".js\"))) {\n  const tool = await import(new URL(`./tools/${name}`, import.meta.url).href);\n  tools[tool.definition.name] = tool;\n}\nconst messages = [{ role: \"user\", content: replay.customer }];\nconst seen = new Set();\nlet step = 0;\nlet stop = null;\n\nconsole.log(`customer: ${replay.customer}`);\nwhile (!stop) {\n  const reply = replay.replies[step];\n  step += 1;\n  if (!reply) { stop = \"replay_ended\"; break; }\n  messages.push({ role: \"assistant\", content: reply.content });\n  const calls = reply.content.filter((b) => b.type === \"tool_use\");\n  if (reply.stop_reason === \"end_turn\" || !calls.length) {\n    console.log(`[${step}] model answers: ${reply.content.filter((b) => b.type === \"text\").map((b) => b.text).join(\"\")}`);\n    stop = \"end_turn\";\n    break;\n  }\n  const results = [];\n  for (const call of calls) {\n    const key = `${call.name} ${JSON.stringify(call.input)}`;\n    console.log(`[${step}] model asks: ${key}`);\n    if (seen.has(key)) { stop = \"repeat_call\"; break; }\n    seen.add(key);\n    let result;\n    try {\n      if (!tools[call.name]) throw new Error(`unknown tool ${call.name}`);\n      result = await tools[call.name].run(call.input, {});\n    } catch (error) {\n      console.log(`[${step}] tool failed: ${error.message}`);\n      stop = \"tool_error\";\n      break;\n    }\n    console.log(`[${step}] tool returns: ${JSON.stringify(result)}`);\n    results.push({ type: \"tool_result\", tool_use_id: call.id, content: JSON.stringify(result) });\n  }\n  if (stop) break;\n  messages.push({ role: \"user\", content: results });\n  if (step >= MAX_STEPS) stop = \"max_steps\";\n}\nconsole.log(`stop: ${stop} · steps: ${step} · messages: ${messages.length}`);",
+          "checks": [
+            {
+              "id": "three",
+              "text": "repeat 是 repeat_call，wander 是 max_steps，broken-tool 是 tool_error",
+              "good": "repeat 最后一行 stop: repeat_call · steps: 2 · messages: 4；wander 是 stop: max_steps · steps: 5 · messages: 11；broken-tool 是 stop: tool_error · steps: 1 · messages: 2"
+            },
+            {
+              "id": "unaffected",
+              "text": "where-1043 和 two-orders 仍是 stop: end_turn · steps: 2 · messages: 4",
+              "good": "加了三条规矩以后，where-1043 和 two-orders 最后一行仍然是 stop: end_turn · steps: 2 · messages: 4"
+            },
+            {
+              "id": "who",
+              "text": "作业单“谁决定停的”：只有 end_turn 是模型，其余三个是程序",
+              "good": "作业单表里 end_turn 写模型，max_steps、repeat_call、tool_error 都写程序"
+            },
+            {
+              "id": "predict",
+              "text": "MAX_STEPS 改成 3：先预测 wander，再运行，最后改回 5",
+              "good": "预测写 messages 是 1 + 3×2 = 7；实际运行是 stop: max_steps · steps: 3 · messages: 7；已改回 5"
+            }
+          ],
+          "reference": "# Day 5 作业\n\n## 没有规矩时的样子\nnode agent-loop.js replays/repeat.json（用 Day 4 的循环）最后一行：stop: end_turn · steps: 4 · messages: 8\n这一次它白白多问了几次：2 次（同一个 lookup_order QY-1043 一共问了 3 次，只有第 1 次有用）\nnode agent-loop.js replays/wander.json（用 Day 4 的循环）最后一行：stop: end_turn · steps: 8 · messages: 16\nbroken-tool（用 Day 4 的循环）发生了什么：程序崩溃，TypeError: Cannot read properties of undefined (reading 'run')，因为模型要的 track_parcel 不在 tools 里。\n如果这是一个真模型，每多一步要多花什么：每多一步，模型要把前面所有 messages 再读一遍，调用次数和费用都跟着涨；而且用户一直在等。\n\n## 我加的三条规矩\n规矩 1（步数上限）：const MAX_STEPS = 5; 和 每轮把结果放进 messages 之后检查 if (step >= MAX_STEPS) stop = \"max_steps\";\n规矩 2（重复调用）：把“工具名 + JSON.stringify(参数)”拼成一个 key，放进 seen 这个 Set；再看到同一个 key 就 stop = \"repeat_call\"，并且不运行这次工具\n规矩 3（工具出错）：把运行工具包进 try/catch；先检查 tools[call.name] 存在，不存在就 throw new Error(`unknown tool ...`)；catch 里打印 tool failed、stop = \"tool_error\" 并 break\n\n## 完成后的循环\n```js\nwhile (!stop) {\n  const reply = replay.replies[step];\n  step += 1;\n  if (!reply) { stop = \"replay_ended\"; break; }\n  messages.push({ role: \"assistant\", content: reply.content });\n  const calls = reply.content.filter((b) => b.type === \"tool_use\");\n  if (reply.stop_reason === \"end_turn\" || !calls.length) {\n    console.log(`[${step}] model answers: ${reply.content.filter((b) => b.type === \"text\").map((b) => b.text).join(\"\")}`);\n    stop = \"end_turn\";\n    break;\n  }\n  const results = [];\n  for (const call of calls) {\n    const key = `${call.name} ${JSON.stringify(call.input)}`;\n    console.log(`[${step}] model asks: ${key}`);\n    if (seen.has(key)) { stop = \"repeat_call\"; break; }\n    seen.add(key);\n    let result;\n    try {\n      if (!tools[call.name]) throw new Error(`unknown tool ${call.name}`);\n      result = await tools[call.name].run(call.input, {});\n    } catch (error) {\n      console.log(`[${step}] tool failed: ${error.message}`);\n      stop = \"tool_error\";\n      break;\n    }\n    console.log(`[${step}] tool returns: ${JSON.stringify(result)}`);\n    results.push({ type: \"tool_result\", tool_use_id: call.id, content: JSON.stringify(result) });\n  }\n  if (stop) break;\n  messages.push({ role: \"user\", content: results });\n  if (step >= MAX_STEPS) stop = \"max_steps\";\n}\n```\n\n## 跑五个 replay\n| replay | 最后一行 | 谁决定停的（模型 / 程序） |\n| --- | --- | --- |\n| where-1043 | stop: end_turn · steps: 2 · messages: 4 | 模型（它给出了回答） |\n| two-orders | stop: end_turn · steps: 2 · messages: 4 | 模型 |\n| repeat | stop: repeat_call · steps: 2 · messages: 4 | 程序 |\n| wander | stop: max_steps · steps: 5 · messages: 11 | 程序 |\n| broken-tool | stop: tool_error · steps: 1 · messages: 2 | 程序 |\n\n## 换个条件\nMAX_STEPS 改成 3，wander 的最后一行（先预测，再运行）：\n预测：停在第 3 步，messages 是 1 + 3×2 = 7\n实际：stop: max_steps · steps: 3 · messages: 7"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你的循环有了刹车，不用再指望模型自己停。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你的循环有了刹车，不用再指望模型自己停。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:three": {
+            "text": "三个 stop 对不上，就单独跑 repeat 和 wander，看是哪条规矩没生效。broken-tool 还是崩，就检查 unknown tool 那行有没有放在 try 里面。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "三个 stop 对不上，就单独跑 repeat 和 wander，看是哪条规矩没生效。broken-tool 还是崩，就检查 unknown tool 那行有没有放在 try 里面。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:unaffected": {
+            "text": "where-1043 被截断，先看 MAX_STEPS 是不是写成了 1。每改一条，五个回放都要跑一遍。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "where-1043 被截断，先看 MAX_STEPS 是不是写成了 1。每改一条，五个回放都要跑一遍。",
+                "say": "where-1043 被截断，先看 MAX STEPS 是不是写成了 1。每改一条，五个回放都要跑一遍。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:who": {
+            "text": "只有 end_turn 是模型自己说完的。max_steps，repeat_call，tool_error 都是程序叫的停。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "只有 end_turn 是模型自己说完的。max_steps，repeat_call，tool_error 都是程序叫的停。",
+                "say": "只有 end turn 是模型自己说完的。max steps，repeat call，tool error 都是程序叫的停。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:predict": {
+            "text": "messages 等于 1 加步数乘 2。MAX_STEPS 是 3，wander 就是 7。别把步数和 messages 条数弄混。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "messages 等于 1 加步数乘 2。MAX_STEPS 是 3，wander 就是 7。别把步数和 messages 条数弄混。",
+                "say": "messages 等于 1 加步数乘 2。MAX STEPS 是 3，wander 就是 7。别把步数和 messages 条数弄混。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+                "tone": "宽慰地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "现在跑不了也没关系。右边是填好的结果，你对照四条看看差在哪。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "现在跑不了也没关系。右边是填好的结果，你对照四条看看差在哪。",
+                "tone": "宽慰地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "完成后的循环：规矩落在哪几行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "重复调用",
+          "text": "左边是完成后的循环，我们只看新加的部分。第一条，重复调用：先算 key，见过就停。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是完成后的循环，我们只看新加的部分。第一条，重复调用：先算 key，见过就停。",
+              "tone": "带着核对"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "try catch 和 break",
+          "text": "看亮起来的几行。运行工具包进了 try catch，工具不存在，或者运行出错，就是 tool_error。还有一个坑：break 只跳出 for。所以 for 后面要有一行，if stop 就 break。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的几行。运行工具包进了 try catch，工具不存在，或者运行出错，就是 tool_error。",
+              "say": "看亮起来的几行。运行工具包进了 try catch，工具不存在，或者运行出错，就是 tool error。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "还有一个坑：break 只跳出 for。所以 for 后面要有一行，if stop 就 break。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "数步数",
+          "text": "最后数步数：结果放进 messages 之后，step 到了 MAX_STEPS，就是 max_steps。所以这三种停，都是程序决定的。对。模型出了问题，它自己没办法让自己停。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "最后数步数：结果放进 messages 之后，step 到了 MAX_STEPS，就是 max_steps。",
+              "say": "最后数步数：结果放进 messages 之后，step 到了 MAX STEPS，就是 max steps。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "所以这三种停，都是程序决定的。",
+              "tone": "恍然大悟"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对。模型出了问题，它自己没办法让自己停。",
+              "tone": "点头"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "这三句话就是今天的全部：循环要有自己的出口，三条规矩由程序来定，每改一条，五个回放都跑一遍。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这三句话就是今天的全部：循环要有自己的出口，三条规矩由程序来定，每改一条，五个回放都跑一遍。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次",
+          "text": "下面再练一次：把 MAX_STEPS 改成 3，先预测 wander 的最后一行，再运行，最后改回 5。明天，模型的回答不再是录好的，程序自己去问练习模型。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面再练一次：把 MAX_STEPS 改成 3，先预测 wander 的最后一行，再运行，最后改回 5。",
+              "say": "下面再练一次：把 MAX STEPS 改成 3，先预测 wander 的最后一行，再运行，最后改回 5。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天，模型的回答不再是录好的，程序自己去问练习模型。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

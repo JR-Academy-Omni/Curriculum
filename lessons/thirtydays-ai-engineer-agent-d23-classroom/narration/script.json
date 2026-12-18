@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d23-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 23 · 从运行记录里找出一次失败的原因",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 23,
+    "lessonId": "aea-debug-trace",
+    "note": "讲课稿依据练习项目 qingyou-agent 的 eval.js --trace、tools/search_policy.js、data/policy.json（修之前与修之后）和本地真实运行输出，以及 Day 23 课文的作业单。"
+  },
+  "summary": {
+    "takeaways": [
+      "答错先看运行记录：模型的回答是照着第 2 步工具返回的两条规则答的，没有错",
+      "search_policy 按关键词匹配：第 3 条没有“裂”，第 5 条没有“到账”“多久”，所以没被查到",
+      "改第 3、5 条的关键词之后，T12 和 T13 一起变绿，全部重跑是 20/20"
+    ],
+    "quiz": [
+      {
+        "id": "q1-idea",
+        "slideId": "idea",
+        "question": "In the T12 trace, which step caused the wrong decision?",
+        "questionZh": "T12 的运行记录里，是哪一步让结论走偏的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Step 3, the model's answer was badly written",
+            "labelZh": "第 3 步，模型的回答写得不好"
+          },
+          {
+            "id": "b",
+            "label": "Step 1, lookup_order returned the wrong order",
+            "labelZh": "第 1 步，lookup_order 查错了订单"
+          },
+          {
+            "id": "c",
+            "label": "Step 2, search_policy returned clauses 1 and 4 but not clause 3",
+            "labelZh": "第 2 步，search_policy 只返回第 1、4 条，没有第 3 条"
+          },
+          {
+            "id": "d",
+            "label": "The customer wrote too little",
+            "labelZh": "客户写得太少"
+          }
+        ],
+        "answer": "c",
+        "explanation": "模型的回答与它拿到的两条规则一致，出问题的是第 2 步的工具返回。",
+        "explanationEn": "The answer matches the two clauses the model was given. The problem is the tool result in step 2."
+      },
+      {
+        "id": "q2-method",
+        "slideId": "method",
+        "question": "How does search_policy score a clause?",
+        "questionZh": "search_policy 怎么给一条规则打分？",
+        "options": [
+          {
+            "id": "a",
+            "label": "By the meaning of the question",
+            "labelZh": "按问题的意思"
+          },
+          {
+            "id": "b",
+            "label": "By how many of its keywords appear in the query",
+            "labelZh": "按它的关键词在查询词里出现了几个"
+          },
+          {
+            "id": "c",
+            "label": "By the order of the clauses",
+            "labelZh": "按条款的先后顺序"
+          },
+          {
+            "id": "d",
+            "label": "At random",
+            "labelZh": "随机"
+          }
+        ],
+        "answer": "b",
+        "explanation": "hits 数的是关键词出现在查询词里的个数，大于 0 才会返回，最多三条。",
+        "explanationEn": "hits counts how many of the clause's keywords appear in the query. Only clauses above 0 come back, at most three."
+      },
+      {
+        "id": "q3-demo",
+        "slideId": "demo",
+        "question": "After adding the keywords, what does the full run end with?",
+        "questionZh": "加完关键词，全量运行结尾是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "18/20 passed",
+            "labelZh": "18/20 passed"
+          },
+          {
+            "id": "b",
+            "label": "19/20 passed",
+            "labelZh": "19/20 passed"
+          },
+          {
+            "id": "c",
+            "label": "20/20 passed",
+            "labelZh": "20/20 passed"
+          },
+          {
+            "id": "d",
+            "label": "An error in policy.json",
+            "labelZh": "policy.json 报错"
+          }
+        ],
+        "answer": "c",
+        "explanation": "T12 和 T13 都过了，一共 20/20。",
+        "explanationEn": "T12 and T13 both pass, so the run ends with 20/20."
+      },
+      {
+        "id": "q4-verify",
+        "slideId": "verify",
+        "question": "Why can adding single characters such as the ones for cracked and broken as keywords cause trouble?",
+        "questionZh": "为什么把“裂”“碎”这样的单字加进关键词可能有问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Single characters are not allowed in JSON",
+            "labelZh": "JSON 不允许单字"
+          },
+          {
+            "id": "b",
+            "label": "They could match unrelated sentences, and customers will still find new wordings",
+            "labelZh": "可能在别的句子里误命中，而且客户总有新的说法"
+          },
+          {
+            "id": "c",
+            "label": "The test file gets longer",
+            "labelZh": "测试文件会变长"
+          },
+          {
+            "id": "d",
+            "label": "The tool gets slower",
+            "labelZh": "工具会变慢"
+          }
+        ],
+        "answer": "b",
+        "explanation": "逐词补关键词是堵漏洞，有天花板：误命中，加上新的说法，比如“缺了一角”。",
+        "explanationEn": "Adding words one by one plugs holes with a ceiling: false matches, and new wordings such as a chipped corner."
+      },
+      {
+        "id": "q5-wrap",
+        "slideId": "wrap",
+        "question": "A test fails with a wrong answer. What do you do first?",
+        "questionZh": "一条测试答案不对，你先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rewrite the prompt",
+            "labelZh": "改写提示词"
+          },
+          {
+            "id": "b",
+            "label": "Use a bigger model",
+            "labelZh": "换更大的模型"
+          },
+          {
+            "id": "c",
+            "label": "Edit policy.json at random",
+            "labelZh": "随便改 policy.json"
+          },
+          {
+            "id": "d",
+            "label": "Run it with --trace and read what the tool returned",
+            "labelZh": "加 --trace 跑一遍，看工具返回了什么"
+          }
+        ],
+        "answer": "d",
+        "explanation": "先用 --trace 找到是哪一步、哪条规则缺了，再改数据。",
+        "explanationEn": "Run it with --trace to find the step and the missing clause, then change the data."
+      }
+    ],
+    "next": "Day 24 · 改一处，全部重跑"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "昨天 T12 和 T13 变",
+          "text": "昨天 T12 和 T13 变红了。你的第一反应是什么？模型怎么这么笨，我去改提示词。今天不猜。先看运行记录，一步一步找它是在哪里被带偏的。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "昨天 T12 和 T13 变红了。你的第一反应是什么？",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "模型怎么这么笨，我去改提示词。",
+              "tone": "老实说"
+            },
+            {
+              "who": "xiaohua",
+              "text": "今天不猜。先看运行记录，一步一步找它是在哪里被带偏的。",
+              "tone": "笑着摇头"
+            }
+          ],
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "看右边，这是下课时你会有的东",
+          "text": "看右边，这是下课时你会有的东西。T12 的运行记录，第二步工具返回了什么，一眼就看得见。找到真正的原因，改一处数据，两条测试一起变绿。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边，这是下课时你会有的东西。T12 的运行记录，第二步工具返回了什么，一眼就看得见。",
+              "tone": "平和地介绍"
+            },
+            {
+              "who": "xiaofei",
+              "text": "找到真正的原因，改一处数据，两条测试一起变绿。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "第 2 步工具返回什么，模型就答什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "加上 trace 再跑 T1",
+          "text": "加上 trace 再跑 T12，每一步都会打印出来。左边就是这六行。客户先说话，第 1 步模型查订单，工具把 QY-1043 的资料返回来。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "加上 trace 再跑 T12，每一步都会打印出来。左边就是这六行。",
+              "tone": "开讲"
+            },
+            {
+              "who": "xiaohua",
+              "text": "客户先说话，第 1 步模型查订单，工具把 QY-1043 的资料返回来。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "第 2 步，模型用客户整句话",
+          "text": "第 2 步，模型用客户整句话去查规则。看黄色那一行，工具只返回了第 1 条和第 4 条。没有第 3 条，就是质量问题那一条！",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "第 2 步，模型用客户整句话去查规则。看黄色那一行，工具只返回了第 1 条和第 4 条。",
+              "tone": "一步步讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "没有第 3 条，就是质量问题那一条！",
+              "tone": "发现了"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "对",
+          "text": "对。第 3 步，模型回答不是质量问题，运费 A$9.95 从退款里扣。这个回答没有错，它是照着拿到的两条规则答的。所以出问题的是第 2 步，不是模型。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "对。第 3 步，模型回答不是质量问题，运费 A$9.95 从退款里扣。这个回答没有错，它是照着拿到的两条规则答的。",
+              "say": "对。第 3 步，模型回答不是质量问题，运费 9 澳元.95 从退款里扣。这个回答没有错，它是照着拿到的两条规则答的。",
+              "tone": "讲清楚"
+            },
+            {
+              "who": "xiaohua",
+              "text": "所以出问题的是第 2 步，不是模型。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "为什么没查到：数关键词",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "再看 search_poli",
+          "text": "再看 search_policy 是怎么挑规则的。左边这段，每条规则数一数它的关键词，在查询词里出现了几个。看黄色那一行，hits 就是出现的个数。大于零的才会返回，最多三条。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "再看 search_policy 是怎么挑规则的。左边这段，每条规则数一数它的关键词，在查询词里出现了几个。",
+              "say": "再看 search policy 是怎么挑规则的。左边这段，每条规则数一数它的关键词，在查询词里出现了几个。",
+              "tone": "带着读"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看黄色那一行，hits 就是出现的个数。大于零的才会返回，最多三条。",
+              "tone": "指着屏幕"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "右边是第 3 条的关键词：质",
+          "text": "右边是第 3 条的关键词：质量、破损、坏、起球、做工、瑕疵、换货。客户写的是“裂了”。一个都对不上。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "右边是第 3 条的关键词：质量、破损、坏、起球、做工、瑕疵、换货。客户写的是“裂了”。",
+              "tone": "一项项对"
+            },
+            {
+              "who": "xiaolin",
+              "text": "一个都对不上。",
+              "tone": "恍然地"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "第 1 条和第 4 条为什么",
+          "text": "第 1 条和第 4 条为什么被查到？它们的关键词里都有“退”。靠一个字，就上榜了。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第 1 条和第 4 条为什么被查到？它们的关键词里都有“退”。靠一个字，就上榜了。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "考考你。右边是 T12 第 2 步工具返回的两条规则。第 3 条质量问题，为什么没出现？选一个。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。右边是 T12 第 2 步工具返回的两条规则。第 3 条质量问题，为什么没出现？选一个。",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-missing",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。关键词是一个个对的，“裂”不在第 3 条的关键词里，就得不了分。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。关键词是一个个对的，“裂”不在第 3 条的关键词里，就得不了分。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:model": {
+            "text": "我也先怪的模型。可挑规则的是工具，不是模型。模型只会用拿到的两条回答。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我也先怪的模型。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "可挑规则的是工具，不是模型。模型只会用拿到的两条回答。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:prompt": {
+            "text": "提示词再清楚，工具没返回第 3 条，模型也答不出质量问题。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "提示词再清楚，工具没返回第 3 条，模型也答不出质量问题。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看右边：工具返回了几条？缺的那一条，它的关键词里有没有“裂”？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看右边：工具返回了几条？缺的那一条，它的关键词里有没有“裂”？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：第 3 条的关键词里没有“裂”，一个都对不上，所以没被查到。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：第 3 条的关键词里没有“裂”，一个都对不上，所以没被查到。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：改两处，重跑",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "我先改了 policy.js",
+          "text": "我先改了 policy.json：第 3 条加了“裂”“碎”，第 5 条加了“到账”“多久”。现在重跑 T12，再 T13，最后全部。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我先改了 policy.json：第 3 条加了“裂”“碎”，第 5 条加了“到账”“多久”。现在重跑 T12，再 T13，最后全部。",
+              "say": "我先改了 policy 点 json：第 3 条加了“裂”“碎”，第 5 条加了“到账”“多久”。现在重跑 T12，再 T13，最后全部。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "看右边，T12 过了，T13",
+          "text": "看右边，T12 过了，T13 也过了。最后一行，20 比 20。两条一起绿了！",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看右边，T12 过了，T13 也过了。最后一行，20 比 20。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaolin",
+              "text": "两条一起绿了！",
+              "tone": "惊喜地"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "再用 trace 看一眼，T",
+          "text": "再用 trace 看一眼，T12 第 2 步现在返回第 1、3、4 条，结论是 return_quality。T13 返回第 5 条，结论是 refund_time。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "再用 trace 看一眼，T12 第 2 步现在返回第 1、3、4 条，结论是 return_quality。",
+              "say": "再用 trace 看一眼，T12 第 2 步现在返回第 1、3、4 条，结论是 return quality。",
+              "tone": "补一句"
+            },
+            {
+              "who": "xiaohua",
+              "text": "T13 返回第 5 条，结论是 refund_time。",
+              "say": "T13 返回第 5 条，结论是 refund time。",
+              "tone": "接着说"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "轮到你了",
+          "text": "轮到你了。先只跑 T12，加上 trace，把每一步写进作业单。再把记录、policy.json 和 search_policy.js 发给 AI。让它先说哪一步出了问题，先不要给修改方案。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。先只跑 T12，加上 trace，把每一步写进作业单。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "再把记录、policy.json 和 search_policy.js 发给 AI。让它先说哪一步出了问题，先不要给修改方案。",
+              "say": "再把记录、policy 点 json 和 search policy 点 js 发给 AI。让它先说哪一步出了问题，先不要给修改方案。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "AI 说“提示词不清楚”的时",
+          "text": "AI 说“提示词不清楚”的时候，你追问：工具返回的两条规则里，有没有第 3 条？我第一次也是想直接改提示词，一改就是半小时。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "AI 说“提示词不清楚”的时候，你追问：工具返回的两条规则里，有没有第 3 条？",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "我第一次也是想直接改提示词，一改就是半小时。",
+              "tone": "现身说法"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "再看 T13，然后改 pol",
+          "text": "再看 T13，然后改 policy.json 的两处，重跑全部。对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再看 T13，然后改 policy.json 的两处，重跑全部。对照左边四条打勾，没做到的点“没做到”。",
+              "say": "再看 T13，然后改 policy 点 json 的两处，重跑全部。对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "trace-debug",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "用 --trace 找出 T12 和 T13 失败的真正原因，改 data/policy.json 的第 3 条和第 5 条关键词，重跑全部测试，把作业单填完。",
+          "prompt": "下面是客服 Agent 一次失败测试的运行记录（--trace 输出）。测试期望的结论是 return_quality，实际是 return_ok。请你：\n1. 逐步说明每一步发生了什么。\n2. 指出是哪一步让结论走偏，证据是记录里的哪一行。\n3. 说明模型是“判断错了”，还是“拿到的资料不对”。\n先不要给修改方案。\n\n【--trace 输出】\nFAIL T12 QY-1043 收到的落地灯灯罩裂了，要退  → wrong_decision: decision return_ok, expected return_quality\n    {\"step\":0,\"who\":\"customer\",\"text\":\"QY-1043 收到的落地灯灯罩裂了，要退\"}\n    {\"step\":1,\"who\":\"model\",\"tool\":\"lookup_order\",\"input\":{\"order_id\":\"QY-1043\"}}\n    {\"step\":1,\"who\":\"tool\",\"tool\":\"lookup_order\",\"result\":{\"order_id\":\"QY-1043\",\"customer\":\"李先生\",\"placed\":\"2026-12-01\",\"item\":\"落地灯\",\"amount\":159,\"status\":\"delivered\",\"delivered\":\"2026-12-05\"}}\n    {\"step\":2,\"who\":\"model\",\"tool\":\"search_policy\",\"input\":{\"query\":\"QY-1043 收到的落地灯灯罩裂了，要退\"}}\n    {\"step\":2,\"who\":\"tool\",\"tool\":\"search_policy\",\"result\":{\"matches\":[{\"clause\":1,\"text\":\"送达后 30 天内可以申请退货，从送达日期算起。\"},{\"clause\":4,\"text\":\"不是质量问题的退货，运费由客户承担，从退款里扣 A$9.95。\"}]}}\n    {\"step\":3,\"who\":\"model\",\"answer\":\"{\\\"decision\\\":\\\"return_ok\\\",\\\"reply\\\":\\\"订单 QY-1043 是 2026-12-05 送达的，到今天 10 天，在 30 天内，可以退货（政策第 1 条）。不是质量问题，运费 A$9.95 从退款里扣，退回 A$149.05（政策第 4 条）。\\\",\\\"clauses\\\":[1,4]}\"}\n\n0/1 passed · mode mock · tokens 2028\nfailures by type: {\"wrong_decision\":1}\n\n【data/policy.json】\n[\n  {\"clause\": 1, \"text\": \"送达后 30 天内可以申请退货，从送达日期算起。\", \"keywords\": [\"退货\", \"退\", \"30 天\", \"多少天\", \"期限\", \"过期\"]},\n  {\"clause\": 2, \"text\": \"退货商品要没用过、带原包装；床品拆封后不能退，有质量问题除外。\", \"keywords\": [\"拆\", \"拆封\", \"用过\", \"包装\", \"床品\", \"四件套\", \"被套\"]},\n  {\"clause\": 3, \"text\": \"质量问题（破损、做工问题）：送达后 30 天内可以退款或换货，来回运费由青柚承担，客户要提供照片。\", \"keywords\": [\"质量\", \"破损\", \"坏\", \"起球\", \"做工\", \"瑕疵\", \"换货\"]},\n  {\"clause\": 4, \"text\": \"不是质量问题的退货，运费由客户承担，从退款里扣 A$9.95。\", \"keywords\": [\"运费\", \"不想要\", \"不喜欢\", \"退货\", \"退\"]},\n  {\"clause\": 5, \"text\": \"收到退货后 5 个工作日内，退回原付款方式。\", \"keywords\": [\"退回\", \"付款方式\", \"原路\"]},\n  {\"clause\": 6, \"text\": \"还没发货（备货中）的订单可以直接取消，全额退款。\", \"keywords\": [\"取消\", \"不要了\", \"备货\", \"没发货\"]},\n  {\"clause\": 7, \"text\": \"运输中的订单不能取消，送达后按退货处理。\", \"keywords\": [\"取消\", \"运输\", \"还没到\", \"不要了\"]},\n  {\"clause\": 8, \"text\": \"单笔退款超过 A$300，或客户要求商品价格以外的赔偿，转人工处理。\", \"keywords\": [\"赔偿\", \"补偿\", \"赔\", \"损失\"]}\n]\n\n【tools/search_policy.js】\nimport { readFileSync } from \"node:fs\";\n\nconst policy = JSON.parse(readFileSync(new URL(\"../data/policy.json\", import.meta.url), \"utf8\"));\n\nexport const definition = {\n  name: \"search_policy\",\n  description: \"在青柚家居退货政策里按关键词查条款，返回最相关的最多 3 条（条款编号和原文）。回答取消、退货、退款、运费、期限问题前先用它；只按返回的条款回答。\",\n  input_schema: {\n    type: \"object\",\n    properties: { query: { type: \"string\", description: \"要查的问题或关键词，用客户的原话即可\" } },\n    required: [\"query\"],\n  },\n};\n\n/** Scores each clause by how many of its keywords appear in the query and returns the best three. */\nexport async function run({ query }) {\n  const q = query.toLowerCase();\n  const matches = policy\n    .map((c) => ({ clause: c.clause, text: c.text, hits: c.keywords.filter((k) => q.includes(k.toLowerCase())).length }))\n    .filter((c) => c.hits > 0)\n    .sort((a, b) => b.hits - a.hits || a.clause - b.clause)\n    .slice(0, 3)\n    .map(({ clause, text }) => ({ clause, text }));\n  return { matches };\n}",
+          "checks": [
+            {
+              "id": "find-step",
+              "text": "作业单写出出问题的是第 2 步工具返回：缺了第 3 条，模型的回答没有错",
+              "good": "T12 分析里写：第 2 步工具只返回第 1、4 条，应该返回第 3 条；模型照着这两条回答，没有错"
+            },
+            {
+              "id": "why-missing",
+              "text": "写出第 3 条关键词里没有“裂”，第 5 条里没有“到账”“多久”",
+              "good": "作业单说明 search_policy 按关键词匹配，第 3 条和第 5 条的关键词各自缺了什么"
+            },
+            {
+              "id": "fix-two",
+              "text": "policy.json 第 3 条结尾是 \"换货\", \"裂\", \"碎\"]，第 5 条结尾是 \"原路\", \"到账\", \"多久\"]",
+              "good": "两处改动逗号和引号都在，JSON 没有语法错误"
+            },
+            {
+              "id": "green",
+              "text": "全量重跑 20/20，logs 里多了新的 eval 文件",
+              "good": "node eval.js 结尾是 20/20 passed · mode mock · tokens 37748，没有 failures by type 那一行"
+            }
+          ],
+          "reference": "# Day 23 作业\n\n## T12 逐步分析\n客户说：QY-1043 收到的落地灯灯罩裂了，要退\n第 1 步 模型：调 lookup_order，order_id 是 QY-1043\n第 1 步 工具返回：李先生，落地灯，159，delivered，2026-12-05 送达\n第 2 步 模型查规则时的查询词：QY-1043 收到的落地灯灯罩裂了，要退\n第 2 步 工具返回了哪几条规则：第 1 条（30 天内可退）和第 4 条（不是质量问题的退货，运费客户承担，扣 A$9.95）\n应该返回但没返回的规则：第 3 条（质量问题：退款或换货，运费青柚承担，要照片）\n第 3 步 模型的回答，依据哪几条：第 1 条和第 4 条，结论 return_ok，回答里说“不是质量问题，运费 A$9.95 从退款里扣”\n出问题的是哪一步：第 2 步工具返回。模型的回答没有错，是照着给它的两条规则回答的。\n\n## 为什么这条规则没被查到（对照 search_policy.js 和 policy.json）\nsearch_policy 是按关键词匹配：查询词里出现了某条规则的关键词，这条规则就得一分。第 3 条的关键词是 质量、破损、坏、起球、做工、瑕疵、换货，客户写的是“裂了”，一个都对不上。第 1 条和第 4 条因为“退”这个字命中了。\n\n## T13 逐步分析\n查询词：退款一般多久到账？\n返回了：第 1 条和第 4 条（都是靠“退”字命中的）\n应该返回的是第几条：第 5 条（收到退货后 5 个工作日内，退回原付款方式）\n为什么没被查到：第 5 条的关键词是 退回、付款方式、原路，客户问的是“到账”“多久”。结果没有第 5 条，模型找不到依据，老老实实答“政策里没有写”（no_source）。\n\n## 我改了什么（policy.json 的第几条，加了哪些词）\n第 3 条的 keywords 里加了 \"裂\"、\"碎\"；第 5 条的 keywords 里加了 \"到账\"、\"多久\"。\n\n## 改完重跑\nT12：node eval.js --only T12 → pass，工具返回第 1、3、4 条，结论 return_quality\nT13：node eval.js --only T13 → pass，工具返回第 5、1、4 条，结论 refund_time\n全部：node eval.js → 20/20 passed\n"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你没有猜，是顺着记录找到的原因。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你没有猜，是顺着记录找到的原因。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:find-step": {
+            "text": "出问题的是第 2 步的工具返回，不是第 3 步的回答。回到记录里指出缺的是第几条。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "出问题的是第 2 步的工具返回，不是第 3 步的回答。回到记录里指出缺的是第几条。",
+                "tone": "指路"
+              }
+            ]
+          },
+          "wrong:why-missing": {
+            "text": "要说清楚是关键词没对上：客户写“裂了”，第 3 条的关键词里一个都没有。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "要说清楚是关键词没对上：客户写“裂了”，第 3 条的关键词里一个都没有。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:fix-two": {
+            "text": "运行报 SyntaxError 的话，多半是漏了逗号。和课程里的 policy.json 对一对。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "运行报 SyntaxError 的话，多半是漏了逗号。和课程里的 policy.json 对一对。",
+                "say": "运行报 SyntaxError 的话，多半是漏了逗号。和课程里的 policy 点 json 对一对。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:green": {
+            "text": "不是 20 比 20 的话，用 trace 看变红的那一条，明天专门讲这件事。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "不是 20 比 20 的话，用 trace 看变红的那一条，明天专门讲这件事。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "左边四条，一条一条对照你自己的作业单，再判断。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "左边四条，一条一条对照你自己的作业单，再判断。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "参考作业单在右边，你可以对着自己的看。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "参考作业单在右边，你可以对着自己的看。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "改完之后：第 3 条和第 5 条被钓上来了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "左边是改完的 policy.",
+          "text": "左边是改完的 policy.json。第 3 条结尾多了“裂”和“碎”，第 5 条多了“到账”和“多久”。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是改完的 policy.json。第 3 条结尾多了“裂”和“碎”，第 5 条多了“到账”和“多久”。",
+              "say": "左边是改完的 policy 点 json。第 3 条结尾多了“裂”和“碎”，第 5 条多了“到账”和“多久”。",
+              "tone": "带着核对"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "右边是改完之后的工具返回",
+          "text": "右边是改完之后的工具返回。T12 这一次有了第 3 条，质量问题的依据到手了。T13 的第 5 条排在最前面。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "右边是改完之后的工具返回。T12 这一次有了第 3 条，质量问题的依据到手了。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "T13 的第 5 条排在最前面。",
+              "tone": "指着右边"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "不过要小心",
+          "text": "不过要小心。单字“裂”“碎”可能在别的句子里误命中，而且客户总有新的说法，比如“缺了一角”。逐词补关键词有天花板，这是你今天迁移练习要想的。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "不过要小心。单字“裂”“碎”可能在别的句子里误命中，而且客户总有新的说法，比如“缺了一角”。",
+              "tone": "补一句"
+            },
+            {
+              "who": "xiaohua",
+              "text": "逐词补关键词有天花板，这是你今天迁移练习要想的。",
+              "tone": "提醒"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "这三句话就是今天的全部：答错",
+          "text": "这三句话就是今天的全部：答错先看记录，看工具返回了什么，再动数据。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "这三句话就是今天的全部：答错先看记录，看工具返回了什么，再动数据。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "再练一次：把 T12 的客户",
+          "text": "再练一次：把 T12 的客户话改成“灯罩缺了一角”，写成 T21，只跑这一条。明天的问题是：改了这两处，会不会让别的测试变红？先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再练一次：把 T12 的客户话改成“灯罩缺了一角”，写成 T21，只跑这一条。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天的问题是：改了这两处，会不会让别的测试变红？先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

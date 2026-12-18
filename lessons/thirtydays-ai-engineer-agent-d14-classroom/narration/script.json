@@ -1,0 +1,783 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ai-engineer-agent-d14-classroom",
+  "course": "30 天入门 AI Engineer / Agent",
+  "lesson": "Day 14 · 对话太长时决定留什么",
+  "teacher": "xiaofei",
+  "cast": [
+    "xiaofei",
+    "xiaohua",
+    "xiaolin"
+  ],
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+  },
+  "source": {
+    "repo": "jr-ai-learning",
+    "day": 14,
+    "lessonId": "aea-context-budget",
+    "note": "依据 Day 14 课文、练习项目 qingyou-agent 的 trim.js、show-trim.js 和本地练习模型的真实运行输出。"
+  },
+  "summary": {
+    "takeaways": [
+      "条数超过 MAX_MESSAGES 才裁剪，只在客户的话开头切，工具调用和结果不会被拆开",
+      "裁剪是取舍：第 4 句输入从 2503 降到 1367，但备注不分先后会查错订单",
+      "备注里让最近的订单号排最前并写明，第 4 句回到 QY-1045，输入 1378"
+    ],
+    "quiz": [
+      {
+        "id": "q1-when",
+        "slideId": "idea",
+        "question": "When does trim.js trim the conversation?",
+        "questionZh": "trim.js 什么时候裁剪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "When the message count goes over MAX_MESSAGES",
+            "labelZh": "消息条数超过 MAX_MESSAGES 时"
+          },
+          {
+            "id": "b",
+            "label": "After every single turn",
+            "labelZh": "每一轮之后"
+          },
+          {
+            "id": "c",
+            "label": "When the system prompt gets too long",
+            "labelZh": "system prompt 太长时"
+          },
+          {
+            "id": "d",
+            "label": "Only when a tool fails",
+            "labelZh": "只有工具失败时"
+          }
+        ],
+        "answer": "a",
+        "explanation": "条数不超过 MAX_MESSAGES，函数原样返回，短对话不裁剪。",
+        "explanationEn": "If the count is within MAX_MESSAGES the function returns the messages unchanged."
+      },
+      {
+        "id": "q2-cut",
+        "slideId": "idea",
+        "question": "Why does trim.js cut only where a customer message starts?",
+        "questionZh": "为什么 trim.js 只在客户的话开头切？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is faster to compute",
+            "labelZh": "算起来更快"
+          },
+          {
+            "id": "b",
+            "label": "A tool result must never lose the tool call it answers",
+            "labelZh": "工具结果不能丢掉它对应的工具调用"
+          },
+          {
+            "id": "c",
+            "label": "The model ignores older replies",
+            "labelZh": "模型会忽略较早的回复"
+          },
+          {
+            "id": "d",
+            "label": "The system prompt would be cut otherwise",
+            "labelZh": "否则 system prompt 会被裁掉"
+          }
+        ],
+        "answer": "b",
+        "explanation": "从中间切会留下找不到调用的工具结果，接口会拒绝。",
+        "explanationEn": "Cutting in the middle leaves a tool result with no matching call, and the API rejects it."
+      },
+      {
+        "id": "q3-cost",
+        "slideId": "method",
+        "question": "With MAX_MESSAGES=4, turn 2 used 1662 input tokens against 1572 without trimming. Why?",
+        "questionZh": "MAX_MESSAGES=4 时第 2 句输入 1662，比不裁剪的 1572 还多，为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The model got slower",
+            "labelZh": "模型变慢了"
+          },
+          {
+            "id": "b",
+            "label": "Nothing could be dropped yet, but the note was added",
+            "labelZh": "还没有东西可丢，备注却加上了"
+          },
+          {
+            "id": "c",
+            "label": "The tool ran twice",
+            "labelZh": "工具跑了两次"
+          },
+          {
+            "id": "d",
+            "label": "The limit counts tokens",
+            "labelZh": "上限是按 token 数算的"
+          }
+        ],
+        "answer": "b",
+        "explanation": "那时只有两轮，裁剪后没少多少，却白加了一条备注。",
+        "explanationEn": "Only two turns existed, so little was dropped, yet the note was still added."
+      },
+      {
+        "id": "q4-fix",
+        "slideId": "demo",
+        "question": "What two changes fix the wrong order lookup in turn 4?",
+        "questionZh": "哪两处改动让第 4 句查回正确的订单？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Raise MAX_MESSAGES and keep more turns",
+            "labelZh": "调大 MAX_MESSAGES，多留几轮"
+          },
+          {
+            "id": "b",
+            "label": "Delete the note",
+            "labelZh": "删掉备注"
+          },
+          {
+            "id": "c",
+            "label": "Count tokens instead of messages",
+            "labelZh": "改成按 token 数裁剪"
+          },
+          {
+            "id": "d",
+            "label": "Add .reverse() to the ids and say the latest comes first in the note",
+            "labelZh": "ids 末尾加 .reverse()，备注里写明最近的在前"
+          }
+        ],
+        "answer": "d",
+        "explanation": "让最近提到的订单号排最前，并在备注里说明。",
+        "explanationEn": "Put the most recent order number first and say so in the note."
+      },
+      {
+        "id": "q5-rules",
+        "slideId": "verify",
+        "question": "Does trimming remove the system prompt?",
+        "questionZh": "裁剪会把 system prompt 裁掉吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, it is the oldest message",
+            "labelZh": "会，它是最早的消息"
+          },
+          {
+            "id": "b",
+            "label": "Only when the limit is 4",
+            "labelZh": "只有上限为 4 时会"
+          },
+          {
+            "id": "c",
+            "label": "No, it is passed separately from the messages array",
+            "labelZh": "不会，它和 messages 数组是分开传的"
+          },
+          {
+            "id": "d",
+            "label": "Only on the last turn",
+            "labelZh": "只在最后一轮会"
+          }
+        ],
+        "answer": "c",
+        "explanation": "规矩单独传，不在对话数组里，裁剪碰不到它。",
+        "explanationEn": "The rules are passed separately, outside the conversation array, so trimming cannot touch them."
+      }
+    ],
+    "next": "Day 15 · 跨会话记住客户的偏好"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "对话太长时决定留什么",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "开场",
+          "text": "昨天 Agent 有了记忆，可每多一轮，要发的对话就更长。那输入越来越长，钱和时间不就越花越多？对，所以今天要决定：哪些留，哪些丢。",
+          "tone": "humor",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "昨天 Agent 有了记忆，可每多一轮，要发的对话就更长。",
+              "tone": "亲切地开场"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那输入越来越长，钱和时间不就越花越多？",
+              "tone": "担心地问"
+            },
+            {
+              "who": "xiaofei",
+              "text": "对，所以今天要决定：哪些留，哪些丢。",
+              "tone": "点头"
+            }
+          ]
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天的成果",
+          "text": "你看右边，同样四句话，上限 100 和上限 4，第 4 句各是什么样。最后一行，是你改好 trim.js 之后的结果。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "你看右边，同样四句话，上限 100 和上限 4，第 4 句各是什么样。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "最后一行，是你改好 trim.js 之后的结果。",
+              "say": "最后一行，是你改好 trim 点 js 之后的结果。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "超过上限才动手，只在客户的话处切",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "idea-01",
+          "title": "trim.js",
+          "text": "左边是 trim.js，一个十几行的裁剪函数。规矩，也就是 system prompt，是单独传的，不在这个数组里，所以裁剪碰不到它。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "左边是 trim.js，一个十几行的裁剪函数。",
+              "say": "左边是 trim 点 js，一个十几行的裁剪函数。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "规矩，也就是 system prompt，是单独传的，不在这个数组里，所以裁剪碰不到它。",
+              "tone": "强调"
+            }
+          ]
+        },
+        {
+          "id": "idea-02",
+          "title": "什么时候切",
+          "text": "看亮起来的两行。条数超过 MAX_MESSAGES 才动手，默认是 12。那它从哪里切？直接留最后几条不行吗？不行，切口要落在客户的话开头。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "看亮起来的两行。条数超过 MAX_MESSAGES 才动手，默认是 12。",
+              "say": "看亮起来的两行。条数超过 max messages 才动手，默认是 12。",
+              "tone": "清楚地讲"
+            },
+            {
+              "who": "xiaolin",
+              "text": "那它从哪里切？直接留最后几条不行吗？",
+              "tone": "好奇地问"
+            },
+            {
+              "who": "xiaohua",
+              "text": "不行，切口要落在客户的话开头。",
+              "tone": "肯定地"
+            }
+          ]
+        },
+        {
+          "id": "idea-03",
+          "title": "备注",
+          "text": "因为中间有工具调用，和它的工具结果。从中间切，会留下一个找不到调用的结果，接口会报错。被丢掉的话里的订单号，收进一条备注，再跟一句确认。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "因为中间有工具调用，和它的工具结果。",
+              "tone": "举例"
+            },
+            {
+              "who": "xiaofei",
+              "text": "从中间切，会留下一个找不到调用的结果，接口会报错。",
+              "tone": "放慢一点"
+            },
+            {
+              "who": "xiaohua",
+              "text": "被丢掉的话里的订单号，收进一条备注，再跟一句确认。",
+              "tone": "点题"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "同样四句话，上限 100 和 4 各跑一次",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "method-01",
+          "title": "不裁剪",
+          "text": "我们用同一组四句话，先把上限设成 100，等于不裁剪。看左边，第 4 句输入 2503 个 token，对话一共 18 条。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "我们用同一组四句话，先把上限设成 100，等于不裁剪。",
+              "tone": "介绍"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看左边，第 4 句输入 2503 个 token，对话一共 18 条。",
+              "tone": "指着输出"
+            }
+          ]
+        },
+        {
+          "id": "method-02",
+          "title": "上限 4",
+          "text": "再把上限降到 4。右边，第 4 句输入掉到 1367。省了一大截！先别高兴，看第 4 句查的订单。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "再把上限降到 4。右边，第 4 句输入掉到 1367。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "省了一大截！",
+              "tone": "惊喜地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "先别高兴，看第 4 句查的订单。",
+              "tone": "提醒"
+            }
+          ]
+        },
+        {
+          "id": "method-03",
+          "title": "代价",
+          "text": "再看第 2 句，裁剪后是 1662，比不裁剪的 1572 还多。那时只有两轮，没东西可丢，备注却白加了一条。所以上限不是越小越好。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "再看第 2 句，裁剪后是 1662，比不裁剪的 1572 还多。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "那时只有两轮，没东西可丢，备注却白加了一条。",
+              "tone": "补充"
+            },
+            {
+              "who": "xiaofei",
+              "text": "所以上限不是越小越好。",
+              "tone": "总结"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "提问",
+          "text": "考考你。裁剪后第 4 句查成了 QY-1042，可客户说的“它”是 QY-1045。选一个，毛病在哪？",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "考考你。裁剪后第 4 句查成了 QY-1042，可客户说的“它”是 QY-1045。选一个，毛病在哪？",
+              "tone": "抛出问题"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "check-trim-bug",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。备注只是一个列表，按出现的先后排，模型看不出哪张是最近谈的。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "对。备注只是一个列表，按出现的先后排，模型看不出哪张是最近谈的。",
+                "tone": "肯定地"
+              }
+            ]
+          },
+          "wrong:limit": {
+            "text": "我也想先多留几轮。可那只是换个上限。备注不分先后的毛病还在，先改备注。",
+            "lines": [
+              {
+                "who": "xiaolin",
+                "text": "我也想先多留几轮。",
+                "tone": "同病相怜"
+              },
+              {
+                "who": "xiaofei",
+                "text": "可那只是换个上限。备注不分先后的毛病还在，先改备注。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "wrong:tool": {
+            "text": "工具结果还在，右边那一段里就有 lookup_order 和 search_policy。毛病在最前面那条备注。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "工具结果还在，右边那一段里就有 lookup_order 和 search_policy。毛病在最前面那条备注。",
+                "say": "工具结果还在，右边那一段里就有 lookup order 和 search policy。毛病在最前面那条备注。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "other": {
+            "text": "再看右边那条备注，它能告诉模型哪张订单最近谈的吗？",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "再看右边那条备注，它能告诉模型哪张订单最近谈的吗？",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "答案是：备注只列了订单号，没说哪张最近，所以模型取了排第一的 QY-1042。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "答案是：备注只列了订单号，没说哪张最近，所以模型取了排第一的 QY-1042。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师示范：改两处 trim.js，再跑一次",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "改两处",
+          "text": "毛病找到了，改两处。算订单号的那行，末尾加 reverse，让最近的排最前。备注的文字里，再加一句“最近的在前”。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "毛病找到了，改两处。算订单号的那行，末尾加 reverse，让最近的排最前。",
+              "tone": "边打字边说"
+            },
+            {
+              "who": "xiaofei",
+              "text": "备注的文字里，再加一句“最近的在前”。",
+              "tone": "边打字边说"
+            }
+          ]
+        },
+        {
+          "id": "demo-02",
+          "title": "运行",
+          "text": "改完同样跑上限 4。看右边亮起来的两行。第 4 句，查回了 QY-1045，输入是 1378。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "改完同样跑上限 4。看右边亮起来的两行。",
+              "tone": "指着输出"
+            },
+            {
+              "who": "xiaohua",
+              "text": "第 4 句，查回了 QY-1045，输入是 1378。",
+              "tone": "念出来"
+            }
+          ]
+        },
+        {
+          "id": "demo-03",
+          "title": "结果",
+          "text": "备注里变成 QY-1045 在前，QY-1042 在后。才改了两处，结果就对了。发出的消息还是 10 条，只是顺序对了。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "备注里变成 QY-1045 在前，QY-1042 在后。",
+              "tone": "指着备注"
+            },
+            {
+              "who": "xiaolin",
+              "text": "才改了两处，结果就对了。",
+              "tone": "恍然地"
+            },
+            {
+              "who": "xiaohua",
+              "text": "发出的消息还是 10 条，只是顺序对了。",
+              "tone": "补一句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "读 trim.js",
+          "text": "轮到你了。把 trim.js 和 show-trim.js 放进 qingyou-agent 文件夹。看不懂 trim.js，就复制右边第一段发给 AI，让它按四个问题带你读。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "轮到你了。把 trim.js 和 show-trim.js 放进 qingyou-agent 文件夹。",
+              "say": "轮到你了。把 trim 点 js 和 show trim 点 js 放进 qingyou-agent 文件夹。",
+              "tone": "把机会交给听课的人"
+            },
+            {
+              "who": "xiaohua",
+              "text": "看不懂 trim.js，就复制右边第一段发给 AI，让它按四个问题带你读。",
+              "say": "看不懂 trim 点 js，就复制右边第一段发给 AI，让它按四个问题带你读。",
+              "tone": "补一句"
+            }
+          ]
+        },
+        {
+          "id": "practice-02",
+          "title": "运行",
+          "text": "第二段是两条命令，上限 100 和 4。先跑，再改，再跑一次。Windows 的话，我要先单独设一下环境变量。对，PowerShell 要先单独设好 MAX_MESSAGES，再运行 node。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "第二段是两条命令，上限 100 和 4。先跑，再改，再跑一次。",
+              "tone": "交代清楚"
+            },
+            {
+              "who": "xiaolin",
+              "text": "Windows 的话，我要先单独设一下环境变量。",
+              "tone": "提醒自己"
+            },
+            {
+              "who": "xiaohua",
+              "text": "对，PowerShell 要先单独设好 MAX_MESSAGES，再运行 node。",
+              "say": "对，PowerShell 要先单独设好 max messages，再运行 node。",
+              "tone": "确认"
+            }
+          ]
+        },
+        {
+          "id": "practice-03",
+          "title": "作业表",
+          "text": "最后把作业表填完，对照左边四条打勾，没做到的点“没做到”。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "最后把作业表填完，对照左边四条打勾，没做到的点“没做到”。",
+              "tone": "温和地"
+            }
+          ]
+        }
+      ],
+      "practice": {
+        "id": "trim-run",
+        "kind": "task",
+        "spec": {
+          "version": 1,
+          "task": "把 trim.js 和 show-trim.js 放进 qingyou-agent 文件夹，运行上限 100 和 4 的对比，找出第 4 句查错订单的毛病，改 trim.js 两处再跑，把作业表填完。",
+          "prompt": "下面是客服 Agent 的裁剪函数 trim.js。请用大白话回答，并指出代码行：\n1）什么时候会裁剪？\n2）它保留哪些消息，丢掉哪些？\n3）为什么只在“客户的话”处切，不直接取最后 N 条消息？（提示：对话里有工具调用和工具结果。）\n4）那条备注和那条 assistant 的确认是干什么的？\n\n【trim.js】\n// Day 14: when the conversation gets long, keep the first message, the latest turns and the order numbers.\nconst MAX_MESSAGES = Number(process.env.MAX_MESSAGES ?? 12);\nconst KEEP_TURNS = 2;\n\nconst isCustomerTurn = (m) => m.role === \"user\" && (typeof m.content === \"string\" || m.content.some((b) => b.type === \"text\"));\nconst textOf = (c) => (typeof c === \"string\" ? c : c.filter((b) => b.type === \"text\").map((b) => b.text).join(\"\\n\"));\n\nexport function trimMessages(messages) {\n  if (messages.length <= MAX_MESSAGES) return messages;\n  // Cut only where a customer message starts, so a tool call is never separated from its result.\n  const starts = messages.map((m, i) => (isCustomerTurn(m) ? i : -1)).filter((i) => i >= 0);\n  const cut = starts[Math.max(0, starts.length - KEEP_TURNS)];\n  const dropped = messages.slice(0, cut);\n  const ids = [...new Set(dropped.flatMap((m) => (isCustomerTurn(m) ? textOf(m.content).match(/QY-\\d{4}/gi) ?? [] : [])))];\n  const note = { role: \"user\", content: `（较早的对话已省略。前面提到过的订单号：${ids.join(\", \") || \"-\"}` };\n  const ack = { role: \"assistant\", content: [{ type: \"text\", text: \"好的，我记得这些订单号。\" }] };\n  return [note, ack, ...messages.slice(cut)];\n}",
+          "checks": [
+            {
+              "id": "no-trim",
+              "text": "MAX_MESSAGES=100：第 4 句输入 2503，对话 18 条，查订单 QY-1045",
+              "good": "终端第 4 句一行是：查订单 QY-1045，决定 return_ok，输入 2503 tokens，对话共 18 条"
+            },
+            {
+              "id": "trimmed",
+              "text": "MAX_MESSAGES=4：第 4 句输入 1367，发出 10 条，但查成了 QY-1042",
+              "good": "第 4 句是：查订单 QY-1042，决定 no_source，输入 1367 tokens；下一次发给模型的内容是 10 条"
+            },
+            {
+              "id": "fixed",
+              "text": "改完：备注里 QY-1045 在前，第 4 句查回 QY-1045，输入 1378",
+              "good": "备注是“前面提到过的订单号（最近的在前）：QY-1045, QY-1042”，第 4 句查订单 QY-1045，输入 1378 tokens"
+            },
+            {
+              "id": "sheet",
+              "text": "作业表写清保留了什么、丢了什么、改了哪两处",
+              "good": "保留最近 2 轮客户的话和订单号备注；丢了前两轮的完整内容；改了 ids 末尾加 .reverse()，备注里加“（最近的在前）”"
+            }
+          ],
+          "reference": "# Day 14 作业\n\n## 裁剪前后对比（同样四句话）\n| | 不裁剪（MAX_MESSAGES=100） | 裁剪（MAX_MESSAGES=4） |\n| --- | --- | --- |\n| 第 4 句输入 token | 2503 | 1367 |\n| 第 4 句查了哪张订单 | QY-1045 | QY-1042（错了） |\n| 发给模型的消息条数 | 18 | 10 |\n\n（token 数是练习模型按长度估的，真模型会不同，趋势一样。）\n\n## 它保留了什么，丢了什么\n保留：最近 2 轮客户的话（“你好，在吗？”和“它能退回多少钱？”）连同它们的工具调用和结果；一条备注，列出更早提到过的订单号 QY-1042、QY-1045。\n丢了：前两轮的完整内容，包括 QY-1045 的订单信息、查到的政策、之前的回答。\n\n## 我发现的毛病和我的改法\n毛病：被丢的两轮里有 QY-1042 和 QY-1045，备注按出现的先后写成 “QY-1042, QY-1045”。客户第 4 句说“它能退回多少钱”，指的是最近谈的 QY-1045，练习模型却取了备注里排第一的 QY-1042，查错了订单。备注只说了“提到过哪些”，没说哪个最近。\n改法（trim.js 里改了哪两处）：1）ids 的数组末尾加 .reverse()，让最近提到的排在最前面；2）备注文字里加上“（最近的在前）”。\n改后第 4 句查的订单：QY-1045，decision 回到 return_ok。\n\n## 一句话\n裁剪是在“省钱”和“别丢掉要紧的事”之间做取舍，没有一个上限适合所有对话。裁掉的东西，要么留一条能帮模型找回来的备注，要么承认它真的不会再用到。"
+        },
+        "feedback": {
+          "correct": {
+            "text": "四条都过了。你不光看清了它省了多少，还找到并改掉了它的毛病。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "四条都过了。你不光看清了它省了多少，还找到并改掉了它的毛病。",
+                "tone": "高兴地"
+              }
+            ]
+          },
+          "wrong:no-trim": {
+            "text": "上限 100 就是不裁剪，第 4 句应该是 2503，对话 18 条。数字不对，先确认环境变量真的传进去了。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "上限 100 就是不裁剪，第 4 句应该是 2503，对话 18 条。数字不对，先确认环境变量真的传进去了。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:trimmed": {
+            "text": "上限 4 时，第 4 句输入是 1367，发出 10 条，查的是 QY-1042。两次数字一样的话，先看环境变量。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "上限 4 时，第 4 句输入是 1367，发出 10 条，查的是 QY-1042。两次数字一样的话，先看环境变量。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:fixed": {
+            "text": "改完还是 QY-1042？确认 reverse 放在 flatMap 的右括号之后，而且你保存了文件。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "改完还是 QY-1042？确认 reverse 放在 flatMap 的右括号之后，而且你保存了文件。",
+                "tone": "提醒"
+              }
+            ]
+          },
+          "wrong:sheet": {
+            "text": "作业表要写三件事：保留了什么，丢了什么，改了哪两处。缺哪个补哪个。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "作业表要写三件事：保留了什么，丢了什么，改了哪两处。缺哪个补哪个。",
+                "tone": "耐心地"
+              }
+            ]
+          },
+          "other": {
+            "text": "别急，对着左边四条，一条一条检查。",
+            "lines": [
+              {
+                "who": "xiaofei",
+                "text": "别急，对着左边四条，一条一条检查。",
+                "tone": "轻声引导"
+              }
+            ]
+          },
+          "revealed": {
+            "text": "参考答案已经在右边，对照看看你的数字和改动。",
+            "lines": [
+              {
+                "who": "xiaohua",
+                "text": "参考答案已经在右边，对照看看你的数字和改动。",
+                "tone": "平稳地"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "改的两处：reverse，加一句说明",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "两处改动",
+          "text": "左边是改后的 trim.js。看亮起来的两行，这就是改的两处。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "左边是改后的 trim.js。看亮起来的两行，这就是改的两处。",
+              "say": "左边是改后的 trim 点 js。看亮起来的两行，这就是改的两处。",
+              "tone": "带着核对"
+            }
+          ]
+        },
+        {
+          "id": "verify-02",
+          "title": "备注",
+          "text": "ids 末尾加了 reverse，备注里多了“最近的在前”。右边这条备注，QY-1045 排在最前面。所以先 reverse，再去重，最近的才排第一。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "ids 末尾加了 reverse，备注里多了“最近的在前”。右边这条备注，QY-1045 排在最前面。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaolin",
+              "text": "所以先 reverse，再去重，最近的才排第一。",
+              "tone": "自己想明白"
+            }
+          ]
+        },
+        {
+          "id": "verify-03",
+          "title": "三种结果",
+          "text": "右下角三行，是同一句话的三种结果。不裁剪 2503，查对。裁剪没改 1367，查错。改后 1378，查回 QY-1045。省了钱，也没丢掉要紧的事。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "右下角三行，是同一句话的三种结果。不裁剪 2503，查对。",
+              "tone": "一条条点过去"
+            },
+            {
+              "who": "xiaohua",
+              "text": "裁剪没改 1367，查错。改后 1378，查回 QY-1045。",
+              "tone": "指着屏幕"
+            },
+            {
+              "who": "xiaofei",
+              "text": "省了钱，也没丢掉要紧的事。",
+              "tone": "总结"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结与小测",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "今天三句话：超过上限才裁，只在客户的话处切，备注要说清哪张最近。",
+          "lines": [
+            {
+              "who": "xiaofei",
+              "text": "今天三句话：超过上限才裁，只在客户的话处切，备注要说清哪张最近。",
+              "tone": "总结"
+            }
+          ]
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天",
+          "text": "下面练习一次：上限改回默认值 12，再跑四句话，看裁剪从第几句开始。明天让 Agent 跨会话记住客户的偏好。先做完五道小测。",
+          "lines": [
+            {
+              "who": "xiaohua",
+              "text": "下面练习一次：上限改回默认值 12，再跑四句话，看裁剪从第几句开始。",
+              "tone": "布置"
+            },
+            {
+              "who": "xiaofei",
+              "text": "明天让 Agent 跨会话记住客户的偏好。先做完五道小测。",
+              "tone": "预告"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

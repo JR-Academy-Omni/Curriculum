@@ -1,0 +1,744 @@
+{
+ "schemaVersion": 1,
+ "deckId": "thirtydays-ai-engineer-agent-d08-classroom",
+ "course": "30 天入门 AI Engineer / Agent",
+ "lesson": "Day 8 · 让回答按固定格式出来",
+ "teacher": "xiaofei",
+ "cast": [
+  "xiaofei",
+  "xiaohua",
+  "xiaolin"
+ ],
+ "durationMin": 15,
+ "voiceStatus": "script-only",
+ "voice": {
+  "provider": "volcengine-doubao-tts-2",
+  "model": "jiangren-voice-doubao2",
+  "voice": "liufei-2",
+  "note": "30 days 系列统一用刘飞 2.0（小飞老师），同 30 天入门 AI"
+ },
+ "source": {
+  "repo": "jr-ai-learning",
+  "day": 8,
+  "lessonId": "aea-structured-output",
+  "note": "讲课稿依据练习项目 qingyou-agent 的 format.js、run.js 和本地练习模型的真实运行输出。"
+ },
+ "summary": {
+  "takeaways": [
+   "回答固定三个字段：decision 给程序读，reply 给客户看，clauses 引用规则编号",
+   "读不出来就如实报 unreadable，不去猜，也不硬抠",
+   "有了格式，QY-1043 的 tokens 从 414/39 变成 483/54，多花一点换来程序读得出决定"
+  ],
+  "quiz": [
+   {
+    "id": "q1-field",
+    "slideId": "idea",
+    "question": "Which field of the JSON answer is the text the customer reads?",
+    "questionZh": "JSON 回答里，哪个字段是给客户看的话？",
+    "options": [
+     {
+      "id": "a",
+      "label": "decision",
+      "labelZh": "decision"
+     },
+     {
+      "id": "b",
+      "label": "reply",
+      "labelZh": "reply"
+     },
+     {
+      "id": "c",
+      "label": "clauses",
+      "labelZh": "clauses"
+     },
+     {
+      "id": "d",
+      "label": "problem",
+      "labelZh": "problem"
+     }
+    ],
+    "answer": "b",
+    "explanation": "reply 是给客户看的话；decision 给程序读；clauses 是引用的政策条款编号。",
+    "explanationEn": "reply is what the customer reads; decision is for the program; clauses lists the policy clauses cited."
+   },
+   {
+    "id": "q2-unreadable",
+    "slideId": "method",
+    "question": "When does parseReply return the decision unreadable?",
+    "questionZh": "parseReply 什么时候返回 unreadable？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Only when the customer is angry",
+      "labelZh": "只有客户生气的时候"
+     },
+     {
+      "id": "b",
+      "label": "Whenever the answer is longer than one line",
+      "labelZh": "回答超过一行的时候"
+     },
+     {
+      "id": "c",
+      "label": "When the answer is not JSON, or decision or reply is missing",
+      "labelZh": "回答不是 JSON，或者缺 decision 或 reply"
+     },
+     {
+      "id": "d",
+      "label": "Whenever clauses is empty",
+      "labelZh": "clauses 是空的时候"
+     }
+    ],
+    "answer": "c",
+    "explanation": "不是 JSON、缺 decision 或缺 reply 都返回 unreadable，如实报告，不去猜。",
+    "explanationEn": "Not valid JSON, or a missing decision or reply, gives unreadable. It reports the problem instead of guessing."
+   },
+   {
+    "id": "q3-demo",
+    "slideId": "demo",
+    "question": "In the QY-1043 run with format.js, what does the last line end with?",
+    "questionZh": "装上 format.js 问 QY-1043，最后一行末尾是什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "decision: where_is",
+      "labelZh": "decision: where_is"
+     },
+     {
+      "id": "b",
+      "label": "decision: unreadable",
+      "labelZh": "decision: unreadable"
+     },
+     {
+      "id": "c",
+      "label": "decision: general",
+      "labelZh": "decision: general"
+     },
+     {
+      "id": "d",
+      "label": "No decision at all",
+      "labelZh": "没有 decision"
+     }
+    ],
+    "answer": "a",
+    "explanation": "完整的 JSON 读得出来，QY-1043 的 decision 是 where_is，tokens in/out 是 483/54。",
+    "explanationEn": "The JSON is readable, so QY-1043 gets where_is, with tokens in/out 483/54."
+   },
+   {
+    "id": "q4-why",
+    "slideId": "verify",
+    "question": "Why report unreadable instead of treating a non-JSON answer as a normal answer?",
+    "questionZh": "为什么读不出来要报 unreadable，而不是当成普通回答？",
+    "options": [
+     {
+      "id": "a",
+      "label": "It saves tokens",
+      "labelZh": "能省 token"
+     },
+     {
+      "id": "b",
+      "label": "The customer prefers JSON",
+      "labelZh": "客户更喜欢 JSON"
+     },
+     {
+      "id": "c",
+      "label": "The practice model requires it",
+      "labelZh": "练习模型要求这样"
+     },
+     {
+      "id": "d",
+      "label": "An unclear answer must not be taken as a decision; reporting it lets the program and you see the problem",
+      "labelZh": "没法判断的话不能当成决定，如实报告才能让程序和你知道出了问题"
+     }
+    ],
+    "answer": "d",
+    "explanation": "硬当成决定，错了没人知道。报 unreadable，程序可以停下来或转人工。",
+    "explanationEn": "Taking an unclear answer as a decision hides mistakes. Reporting unreadable lets the program stop or hand off to a person."
+   },
+   {
+    "id": "q5-cost",
+    "slideId": "idea",
+    "question": "Compared with Day 7 (tokens 414/39), what does the JSON format cost for QY-1043?",
+    "questionZh": "和 Day 7 的 414/39 相比，JSON 格式让 QY-1043 多花了什么？",
+    "options": [
+     {
+      "id": "a",
+      "label": "Nothing, the numbers are the same",
+      "labelZh": "什么都没多花，数字一样"
+     },
+     {
+      "id": "b",
+      "label": "A few more tokens: 483/54, for the instruction and the JSON fields",
+      "labelZh": "多一点 token：483/54，多的是 instruction 和 JSON 字段"
+     },
+     {
+      "id": "c",
+      "label": "Many times more tokens",
+      "labelZh": "好几倍的 token"
+     },
+     {
+      "id": "d",
+      "label": "Fewer tokens",
+      "labelZh": "更少的 token"
+     }
+    ],
+    "answer": "b",
+    "explanation": "输入多了 instruction，输出多了 JSON 的括号和字段名：483/54，比 414/39 多一点。",
+    "explanationEn": "The input carries the instruction and the output carries the braces and field names: 483/54 versus 414/39."
+   }
+  ],
+  "next": "Day 9 · 工具出错时不让 Agent 乱编"
+ },
+ "sections": [
+  {
+   "id": "welcome",
+   "title": "开场",
+   "phase": "开场",
+   "segments": [
+    {
+     "id": "welcome-01",
+     "title": "一句话没法判断",
+     "text": "模型回一句“订单 QY-1043 已经送达”，你的程序怎么知道，这是答完了，还是该转人工？我也不知道，我只会读它说了什么。程序更不会。所以今天让模型每次都回一个固定的格式。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "模型回一句“订单 QY-1043 已经送达”，你的程序怎么知道，这是答完了，还是该转人工？",
+       "tone": "抛个问题"
+      },
+      {
+       "who": "xiaolin",
+       "text": "我也不知道，我只会读它说了什么。",
+       "tone": "老实地说"
+      },
+      {
+       "who": "xiaofei",
+       "text": "程序更不会。所以今天让模型每次都回一个固定的格式。",
+       "tone": "笑着"
+      }
+     ],
+     "tone": "humor"
+    },
+    {
+     "id": "welcome-02",
+     "title": "你看右边",
+     "text": "你看右边，最后一行多了个 decision。这是程序从回答里读出来的决定。之后写测试、做统计、转人工，都靠它。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "你看右边，最后一行多了个 decision。这是程序从回答里读出来的决定。",
+       "tone": "指着右边"
+      },
+      {
+       "who": "xiaofei",
+       "text": "之后写测试、做统计、转人工，都靠它。",
+       "tone": "说清价值"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "title": "三个字段",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "idea-01",
+     "title": "一份 JSON",
+     "text": "左边是模型这次的回答，一个 JSON，里面只有三个字段。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "左边是模型这次的回答，一个 JSON，里面只有三个字段。",
+       "tone": "指着代码"
+      }
+     ]
+    },
+    {
+     "id": "idea-02",
+     "title": "给程序，给客户",
+     "text": "decision 是决定名，给程序读。reply 是给客户看的话，客户只会看到这一句。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "decision 是决定名，给程序读。reply 是给客户看的话，客户只会看到这一句。",
+       "tone": "一样一样讲"
+      }
+     ]
+    },
+    {
+     "id": "idea-03",
+     "title": "给规则",
+     "text": "clauses 是引用的政策条款编号，今天还没查规则，所以是空的。格式这么整齐，会不会更费 token？会，多一点。Day 7 是 414 和 39，今天是 483 和 54。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "clauses 是引用的政策条款编号，今天还没查规则，所以是空的。",
+       "tone": "接着讲"
+      },
+      {
+       "who": "xiaolin",
+       "text": "格式这么整齐，会不会更费 token？",
+       "tone": "举手问"
+      },
+      {
+       "who": "xiaofei",
+       "text": "会，多一点。Day 7 是 414 和 39，今天是 483 和 54。",
+       "tone": "核对数字"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "title": "format.js",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "method-01",
+     "title": "十三行",
+     "text": "看左边，format.js 一共十三行，只做两件事：要求格式，读回格式。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "看左边，format.js 一共十三行，只做两件事：要求格式，读回格式。",
+       "say": "看左边，format 点 js 一共十三行，只做两件事：要求格式，读回格式。",
+       "tone": "指着代码"
+      }
+     ]
+    },
+    {
+     "id": "method-02",
+     "title": "要求和读取",
+     "text": "第二行的 instruction，会接在 system 后面，要求模型只输出一个 JSON。第七行用 JSON.parse 去读，读得出来，就拿到三个字段。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "第二行的 instruction，会接在 system 后面，要求模型只输出一个 JSON。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaohua",
+       "text": "第七行用 JSON.parse 去读，读得出来，就拿到三个字段。",
+       "say": "第七行用 JSON 点 parse 去读，读得出来，就拿到三个字段。",
+       "tone": "接着指"
+      }
+     ]
+    },
+    {
+     "id": "method-03",
+     "title": "读不出来",
+     "text": "读不出来怎么办？不是 JSON，缺 decision，缺 reply，都如实报 unreadable。不能用正则硬抠出来吗？硬抠会把不确定的东西当成决定，错了没人知道。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "读不出来怎么办？不是 JSON，缺 decision，缺 reply，都如实报 unreadable。",
+       "tone": "强调"
+      },
+      {
+       "who": "xiaolin",
+       "text": "不能用正则硬抠出来吗？",
+       "tone": "举手"
+      },
+      {
+       "who": "xiaofei",
+       "text": "硬抠会把不确定的东西当成决定，错了没人知道。",
+       "tone": "摇头"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "title": "课堂提问",
+   "phase": "提问",
+   "segments": [
+    {
+     "id": "check-01",
+     "title": "考考你",
+     "text": "考考你。右边这样改 instruction，回答的内容还是对的，最后一行的 decision 会是什么？",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "考考你。右边这样改 instruction，回答的内容还是对的，最后一行的 decision 会是什么？",
+       "tone": "抛出问题"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "check-broken",
+    "kind": "choice",
+    "feedback": {
+     "correct": {
+      "text": "对。内容再对，不是 JSON，程序就读不出决定，只能报 unreadable。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "对。内容再对，不是 JSON，程序就读不出决定，只能报 unreadable。",
+        "tone": "肯定地"
+       }
+      ]
+     },
+     "wrong:content": {
+      "text": "我以为回答对就行。parseReply 读的是格式，不是对不对。不是 JSON 就读不出来。",
+      "lines": [
+       {
+        "who": "xiaolin",
+        "text": "我以为回答对就行。",
+        "tone": "不好意思"
+       },
+       {
+        "who": "xiaofei",
+        "text": "parseReply 读的是格式，不是对不对。不是 JSON 就读不出来。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "wrong:guess": {
+      "text": "程序不猜。猜了会把没法判断的话当成决定，所以如实报 unreadable。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "程序不猜。猜了会把没法判断的话当成决定，所以如实报 unreadable。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "other": {
+      "text": "再看右边，instruction 改完之后，还要求 JSON 吗？",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "再看右边，instruction 改完之后，还要求 JSON 吗？",
+        "tone": "轻声引导"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "答案是 unreadable。回答内容没变，但不是 JSON，程序读不出决定。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "答案是 unreadable。回答内容没变，但不是 JSON，程序读不出决定。",
+        "tone": "平稳地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "demo",
+   "title": "老师来问一句",
+   "phase": "演示",
+   "segments": [
+    {
+     "id": "demo-01",
+     "title": "一条命令",
+     "text": "我来问 QY-1043 到哪了，和 Day 7 同一句。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "我来问 QY-1043 到哪了，和 Day 7 同一句。",
+       "tone": "边打字边说"
+      }
+     ]
+    },
+    {
+     "id": "demo-02",
+     "title": "看输出",
+     "text": "看右边亮起来的两行。第一行，model answers 后面是一个 JSON，不再是一句话。最后一行，末尾多了 decision: where_is。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "看右边亮起来的两行。第一行，model answers 后面是一个 JSON，不再是一句话。",
+       "tone": "指着输出"
+      },
+      {
+       "who": "xiaohua",
+       "text": "最后一行，末尾多了 decision: where_is。",
+       "say": "最后一行，末尾多了 decision: where is。",
+       "tone": "接着指"
+      }
+     ]
+    },
+    {
+     "id": "demo-03",
+     "title": "token",
+     "text": "token 是 483 和 54，比 Day 7 多。多出来的是 instruction 和 JSON 的括号、字段名。要结构，就得多花一点。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "token 是 483 和 54，比 Day 7 多。多出来的是 instruction 和 JSON 的括号、字段名。",
+       "tone": "核对数字"
+      },
+      {
+       "who": "xiaolin",
+       "text": "要结构，就得多花一点。",
+       "tone": "总结一句"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "title": "你来做",
+   "phase": "你来做",
+   "segments": [
+    {
+     "id": "practice-01",
+     "title": "放文件，问五句",
+     "text": "轮到你了。format.js 放进 qingyou-agent，然后把右边第二段的五句话都问一遍。看不懂 format.js，就复制第一段发给 AI，让它讲。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "轮到你了。format.js 放进 qingyou-agent，然后把右边第二段的五句话都问一遍。",
+       "say": "轮到你了。format 点 js 放进 qingyou-agent，然后把右边第二段的五句话都问一遍。",
+       "tone": "把机会交给听课的人"
+      },
+      {
+       "who": "xiaohua",
+       "text": "看不懂 format.js，就复制第一段发给 AI，让它讲。",
+       "say": "看不懂 format 点 js，就复制第一段发给 AI，让它讲。",
+       "tone": "补一句"
+      }
+     ]
+    },
+    {
+     "id": "practice-02",
+     "title": "亲手弄坏",
+     "text": "然后弄坏一次。先备份 format.js，把 instruction 改成一句话，再问 QY-1043，最后用备份还原。忘了还原，后面几天全是 unreadable。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "然后弄坏一次。先备份 format.js，把 instruction 改成一句话，再问 QY-1043，最后用备份还原。",
+       "say": "然后弄坏一次。先备份 format 点 js，把 instruction 改成一句话，再问 QY-1043，最后用备份还原。",
+       "tone": "交代清楚"
+      },
+      {
+       "who": "xiaolin",
+       "text": "忘了还原，后面几天全是 unreadable。",
+       "tone": "现身说法"
+      }
+     ]
+    },
+    {
+     "id": "practice-03",
+     "title": "对照左边打勾",
+     "text": "最后测三种输入，对照左边四条打勾，没做到的点“没做到”。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "最后测三种输入，对照左边四条打勾，没做到的点“没做到”。",
+       "tone": "温和地"
+      }
+     ]
+    }
+   ],
+   "practice": {
+    "id": "format-run",
+    "kind": "task",
+    "spec": {
+     "version": 1,
+     "task": "把 format.js 放进 qingyou-agent，问 5 句话看 decision，再亲手弄坏一次，最后测 parseReply 的三种输入，把作业单填完。",
+     "prompt": "下面是 format.js。请用大白话讲：1）instruction 会被放到哪里、模型看到它会怎么做？2）parseReply 在什么情况下返回 unreadable？3）为什么“读不出来就报 unreadable”比“读不出来就当成普通回答”更好？不要改代码。\n\n【format.js】\n// Day 8: every answer is one JSON object a program can read.\nexport const instruction = \"只输出一个 JSON 对象，不要任何其他文字：{\\\"decision\\\": \\\"一个英文小写的决定名，例如 where_is、return_ok、handoff\\\", \\\"reply\\\": \\\"给客户的中文回复\\\", \\\"clauses\\\": [引用的政策条款编号]}\";\n\n/** Returns { decision, reply, clauses }; an answer that is not valid JSON is reported, not guessed. */\nexport function parseReply(text) {\n  try {\n    const data = JSON.parse(text);\n    if (typeof data.decision !== \"string\" || typeof data.reply !== \"string\") throw new Error(\"missing decision or reply\");\n    return { decision: data.decision, reply: data.reply, clauses: Array.isArray(data.clauses) ? data.clauses : [] };\n  } catch (error) {\n    return { decision: \"unreadable\", reply: text, clauses: [], problem: String(error.message) };\n  }\n}",
+     "checks": [
+      {
+       "id": "five-runs",
+       "text": "5 句话最后一行都有 decision，没有一次是 unreadable",
+       "good": "5 次运行的最后一行末尾都有 decision: 某个英文词，没有 unreadable"
+      },
+      {
+       "id": "decisions",
+       "text": "decision 依次是 where_is、no_source、ask_order、general、bad_order_id",
+       "good": "表里五行依次是 where_is、no_source、ask_order、general、bad_order_id"
+      },
+      {
+       "id": "break-once",
+       "text": "弄坏一次：decision 是 unreadable，回答内容没变，tokens 是 424/39，然后还原",
+       "good": "作业单写了改了什么、decision 是 unreadable、回答文字没变，并已把 format.js 还原"
+      },
+      {
+       "id": "parse-test",
+       "text": "parseReply 的三个测试是自己运行出来的，不是猜的",
+       "good": "三个输入的 decision 是 unreadable、unreadable、where_is，是 node -e 运行的结果"
+      }
+     ],
+     "reference": "# Day 8 作业\n\n## 固定格式\n有哪三个字段：decision、reply、clauses\n每个字段是干什么的：decision 是这次决定的英文名（where_is、no_source 这类），程序用它判断下一步；reply 是给客户看的话；clauses 是引用的政策条款编号数组（今天还没有查规则，所以是空的）。\n\n## 5 次运行\n| 客户的话 | decision | 能被程序读出来吗 |\n| --- | --- | --- |\n| QY-1043 到哪了？ | where_is | 能 |\n| QY-1041 的床品洗了一次就起球，能退吗 | no_source | 能：还没有退货规则可查，所以它说“政策里没有写”，转同事确认 |\n| 我上周买的地毯还没到 | ask_order | 能 |\n| 你们周末发货吗？ | general | 能 |\n| 查订单 QY-999 | bad_order_id | 能 |\n\n## 弄坏一次\n我改了：把 format.js 里的 instruction 改成“用一句话回答客户，不要用列表。”，不再要求 JSON。\n结果最后一行的 decision 是：unreadable，回答的文字本身没变（订单 QY-1043（落地灯）已经在 2026-12-05 送达。）。\n为什么：回答不是 JSON，parseReply 读不出 decision，就如实报 unreadable，不去猜。\n\n## parseReply 的三个测试\n| 输入 | 返回的 decision |\n| --- | --- |\n| 订单 QY-1043 已经送达。 | unreadable（整段文字当 reply 保留） |\n| {\"decision\":\"x\"} | unreadable（缺 reply，problem 里写 missing decision or reply） |\n| {\"decision\":\"where_is\",\"reply\":\"ok\"} | where_is，clauses 是 [] |\n"
+    },
+    "feedback": {
+     "correct": {
+      "text": "四条都过了。你的程序现在每次都读得出一个决定。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "四条都过了。你的程序现在每次都读得出一个决定。",
+        "tone": "高兴地"
+       }
+      ]
+     },
+     "wrong:five-runs": {
+      "text": "某一次是 unreadable：看那次 model answers 那一行，JSON 外面是不是多了字。先确认 format.js 没被改过。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "某一次是 unreadable：看那次 model answers 那一行，JSON 外面是不是多了字。先确认 format.js 没被改过。",
+        "say": "某一次是 unreadable：看那次 model answers 那一行，JSON 外面是不是多了字。先确认 format 点 js 没被改过。",
+        "tone": "指路"
+       }
+      ]
+     },
+     "wrong:decisions": {
+      "text": "五个 decision 按顺序抄屏幕上的，真模型的名字可能不同，今天用的练习模型是这五个。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "五个 decision 按顺序抄屏幕上的，真模型的名字可能不同，今天用的练习模型是这五个。",
+        "tone": "提醒"
+       }
+      ]
+     },
+     "wrong:break-once": {
+      "text": "改坏之后 decision 应该是 unreadable，回答文字不变。还原后再跑一次，应该回到 483/54。我第一次忘了还原。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "改坏之后 decision 应该是 unreadable，回答文字不变。还原后再跑一次，应该回到 483/54。",
+        "tone": "清楚地"
+       },
+       {
+        "who": "xiaolin",
+        "text": "我第一次忘了还原。",
+        "tone": "不好意思地"
+       }
+      ]
+     },
+     "wrong:parse-test": {
+      "text": "三个测试要真的运行：换三种输入，看返回的 decision，别凭感觉写。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "三个测试要真的运行：换三种输入，看返回的 decision，别凭感觉写。",
+        "tone": "耐心地"
+       }
+      ]
+     },
+     "other": {
+      "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+      "lines": [
+       {
+        "who": "xiaofei",
+        "text": "没关系，左边四条，一条一条对。哪条拿不准，就点那条的“没做到”。",
+        "tone": "宽慰地"
+       }
+      ]
+     },
+     "revealed": {
+      "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+      "lines": [
+       {
+        "who": "xiaohua",
+        "text": "现在做不完也没关系。右边是填好的作业单，你对照四条看看差在哪。",
+        "tone": "宽慰地"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "verify",
+   "title": "对着结果核对",
+   "phase": "讲解",
+   "segments": [
+    {
+     "id": "verify-01",
+     "title": "改坏的结果",
+     "text": "看左边，instruction 改成一句话之后，回答变成了普通的一句话，JSON.parse 读不了。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "看左边，instruction 改成一句话之后，回答变成了普通的一句话，JSON.parse 读不了。",
+       "say": "看左边，instruction 改成一句话之后，回答变成了普通的一句话，JSON 点 parse 读不了。",
+       "tone": "带着核对"
+      }
+     ]
+    },
+    {
+     "id": "verify-02",
+     "title": "unreadable",
+     "text": "最后一行 decision 是 unreadable。回答文字没变，但程序读不出决定。内容是对的，程序也不敢用，这才叫固定格式。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "最后一行 decision 是 unreadable。回答文字没变，但程序读不出决定。",
+       "tone": "指着屏幕"
+      },
+      {
+       "who": "xiaolin",
+       "text": "内容是对的，程序也不敢用，这才叫固定格式。",
+       "tone": "恍然大悟"
+      }
+     ]
+    },
+    {
+     "id": "verify-03",
+     "title": "三个测试",
+     "text": "下面是 parseReply 的三个测试。纯文字，unreadable。缺 reply 的 JSON，也是 unreadable。只有完整的 JSON 才读得出 where_is。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "下面是 parseReply 的三个测试。纯文字，unreadable。缺 reply 的 JSON，也是 unreadable。",
+       "tone": "核对数字"
+      },
+      {
+       "who": "xiaohua",
+       "text": "只有完整的 JSON 才读得出 where_is。",
+       "say": "只有完整的 JSON 才读得出 where is。",
+       "tone": "补一句"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "title": "小结",
+   "phase": "小结",
+   "segments": [
+    {
+     "id": "wrap-01",
+     "title": "三句话",
+     "text": "今天三句话，你记下来：固定三个字段，decision 给程序读；读不出来如实报 unreadable；要结构要多花一点 token。",
+     "lines": [
+      {
+       "who": "xiaofei",
+       "text": "今天三句话，你记下来：固定三个字段，decision 给程序读；读不出来如实报 unreadable；要结构要多花一点 token。",
+       "tone": "总结"
+      }
+     ]
+    },
+    {
+     "id": "wrap-02",
+     "title": "再练一次",
+     "text": "迁移题：只测 parseReply，读三种输入，写出三次的 decision。明天处理工具出错：超时、查不到，不让 Agent 乱编。先做完五道小测。",
+     "lines": [
+      {
+       "who": "xiaohua",
+       "text": "迁移题：只测 parseReply，读三种输入，写出三次的 decision。",
+       "tone": "布置"
+      },
+      {
+       "who": "xiaofei",
+       "text": "明天处理工具出错：超时、查不到，不让 Agent 乱编。先做完五道小测。",
+       "tone": "预告"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

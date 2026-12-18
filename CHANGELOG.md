@@ -1,3 +1,8 @@
+## 2026-12-18 · 30 天入门 AI Engineer / Agent：30 节课堂课件
+
+- 新增 30 节课堂课件（3D 版），每节 8 页，配三人对话讲稿、课堂提问、练习和 5 道小测。课件里的命令和输出都来自课程配套的售后 Agent 项目在练习模式下实际跑出的结果，没有调用模型。讲稿状态为 script-only，还没录音。lessons.html 只登记免费的 Day 1–3，Day 4–30 登录学习空间后才能打开。未部署。（`thirtydays-ai-engineer-agent-d01…d30-classroom`）
+- 重新生成 thirty-days-series 的 course-structure.md，这门课改为即将开课（upcoming）。
+
 ## 2026-12-18 · AI Engineer 第八期价格与开班日
 
 - owner 2026-12-18 定第八期：标准价 AUD $4,600，早鸟价 $3,800（截止 2027-01-10），2027-01-17 开班。PROMOTION_PLAN 写入已确认字段并把 T-42…D+14 换成具体日期；FUNNEL_PLAN、PERSONAS 的 $3,850 / $3,000 和产品目录的 $3,500+GST 标为历史价；COHORT_ECONOMICS 按新价补算开班人数。线上课程页未改。
