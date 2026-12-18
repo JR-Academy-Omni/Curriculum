@@ -170,3 +170,17 @@ teacher: 小飞老师
 - D. The Skill may use too many tokens; shorten it.
 
 答案：B。解析：第三方 Skill 带进来的是指令和可能被执行的脚本，属于供应链风险。只用可信来源、上线前审查、钉住版本、最小权限。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Indirect prompt injection」
+   - 为什么看：外来内容怎么摆进上下文才不会被当成命令，官方建议都在这一节。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Security](https://code.claude.com/docs/en/security)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Protect against prompt injection」
+   - 为什么看：再看一个真实产品自己是怎么防的。
+   - 打开方式：点链接到官网看，免费

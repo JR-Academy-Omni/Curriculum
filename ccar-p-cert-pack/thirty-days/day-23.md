@@ -166,3 +166,17 @@ P 的考题会给你一份风险清单，问你最优先处理哪一个。今天
 - D. Answers that users can easily verify and correct.
 
 答案：B。解析：隔离缺失和自动更新的第三方依赖平时不显眼，一出事就是数据泄露或供应链问题，常被低估。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment)**（Claude Code文档，预留 15 分钟）
+   - 看哪里：「Threat model」「Security principles」
+   - 为什么看：给风险排序之前，先照着它把攻击面列全。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 Notebook · Review your agents' sessions for security issues with Claude**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「What to do with a finding」「What this does and doesn't do」
+   - 为什么看：查出问题以后怎么分轻重，也看看这个办法的盲区。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_agent_security_review.ipynb`](../official/claude-cookbooks/managed_agents/CMA_agent_security_review.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_agent_security_review.ipynb>

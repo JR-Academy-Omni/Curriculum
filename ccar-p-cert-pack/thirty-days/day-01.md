@@ -162,3 +162,17 @@ Anthropic 的考试在 Partner Academy 报名。Partner Academy 不对个人开�
 - D. Registration succeeds only for the Foundations exam.
 
 答案：C。解析：Partner Academy 要求挂在 Claude Partner Network 组织上的公司域名邮箱，个人邮箱注册不了。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：谁能考、怎么报、证书管多久，先看官方原话。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [Claude 认证考试页（Pearson VUE）](https://www.pearsonvue.com/us/en/anthropic.html)**（预留 5 分钟）
+   - 看哪里：考试介绍、约考和改期几段
+   - 为什么看：约考和结账的入口，今天先认门。
+   - 打开方式：点链接到官网看

@@ -180,3 +180,22 @@ CI：每个 PR 由 headless Claude Code 做一次初审，权限只读，评论�
 - D. Skip review for AI-generated code to save time.
 
 答案：C。解析：代码谁提交谁负责。小 PR、提交人能解释、关键路径人工深度评审。AI 审查只是辅助。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Running an AI-native engineering org**（Anthropic 官方 YouTube，全长 26:38）
+   - 看哪段：全片
+   - 为什么看：全组织都用上之后，卡住的是流程。Claude Code 的负责人讲他们自己哪里先坏掉。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/IA5LWIGqnyM>，原视频：<https://www.youtube.com/watch?v=IA5LWIGqnyM>
+
+2. **官方文档 · [Set up Claude Code for your organization](https://code.claude.com/docs/en/admin-setup)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Decide what to enforce」
+   - 为什么看：哪些集中管、哪些放手，按这张表一项项定。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 代码 · plugin_example.py**（anthropics/claude-agent-sdk-python，MIT 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：打包给别的团队用，先看一个最小的 plugin 怎么加载。
+   - 放在哪：[`official/claude-agent-sdk-python/examples/plugin_example.py`](../official/claude-agent-sdk-python/examples/plugin_example.py)，原文件：<https://github.com/anthropics/claude-agent-sdk-python/blob/1988d83c66b805b6cb46e9745731fe487549d2a5/examples/plugin_example.py>

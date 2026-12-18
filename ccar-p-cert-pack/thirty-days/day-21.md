@@ -164,3 +164,17 @@ teacher: 小飞老师
 - D. Asking the model to rate its confidence.
 
 答案：B。解析：工具层的硬校验直接挡住超额退款，大额再加人工审批。prompt 叮嘱可以被绕过，事后审计来不及。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Gate: human-in-the-loop with custom tools**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「What custom tools are」
+   - 为什么看：审批卡在哪一步、怎么等人回来，代码很完整。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_gate_human_in_the_loop.ipynb`](../official/claude-cookbooks/managed_agents/CMA_gate_human_in_the_loop.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_gate_human_in_the_loop.ipynb>
+
+2. **视频 · How auto mode works with Claude Code**（Anthropic 官方 YouTube，全长 5:42）
+   - 看哪段：全片
+   - 为什么看：低风险的别拖慢、高风险的拦得住，看自动模式怎么分。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/b8SV4U6fEIc>，原视频：<https://www.youtube.com/watch?v=b8SV4U6fEIc>

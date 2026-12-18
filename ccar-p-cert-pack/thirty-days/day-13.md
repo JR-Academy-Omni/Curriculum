@@ -154,3 +154,22 @@ RAG 是一次性检索出几个相关片段。它可以帮你找到入口文件�
 - D. A static FAQ.
 
 答案：B。解析：代码变化快、问题需要多步探索，用带工具的 agentic search；设步数上限，到上限就交出已有线索。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Enhancing RAG with Contextual Retrieval**（anthropics/claude-cookbooks，MIT 许可，预留 25 分钟）
+   - 看哪里：「Contextual Embeddings」「Contextual BM25: Hybrid Search」「Reranking」
+   - 为什么看：一层层加上去，每层都量了效果。选架构时你也该这么问。
+   - 放在哪：[`official/claude-cookbooks/capabilities/contextual-embeddings/guide.ipynb`](../official/claude-cookbooks/capabilities/contextual-embeddings/guide.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/capabilities/contextual-embeddings/guide.ipynb>
+
+2. **官方文章 · [Introducing Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「A note on simply using a longer prompt」
+   - 为什么看：资料不多时干脆全放进去，官方也支持，这一节讲边界。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方文章 · [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Context retrieval and agentic search」
+   - 为什么看：让 agent 自己去找资料，什么时候比建索引划算。
+   - 打开方式：点链接到官网看，免费

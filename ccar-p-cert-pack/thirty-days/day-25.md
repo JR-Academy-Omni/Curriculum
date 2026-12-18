@@ -170,3 +170,17 @@ ADR，决定用某个云厂商的部署面。第一处：只写了功能和成�
 - D. Screenshots of the user interface.
 
 答案：B。解析：运维出事时需要的是 runbook、依赖和假设、回滚步骤，这些是交接包最常缺的。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [Requirements and design（The AI-native SDLC playbook）](https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整节
+   - 为什么看：需求怎么写，后面的人才接得住，五分钟。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方文档 · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「About rate limits」
+   - 为什么看：审 SLA 草稿前先看限额是怎么算的，别在合同里承诺一个自己拿不到的吞吐量。
+   - 打开方式：点链接到官网看，免费

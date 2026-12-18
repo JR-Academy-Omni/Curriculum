@@ -172,3 +172,17 @@ prompt caching 的原理，你要记住一个关键词：前缀。
 - D. Move the policy to the end of every request.
 
 答案：B。解析：用不上的大资料按需加载，省成本也减少对模型的干扰。缓存命中也要付费，并不免费。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Prompt caching with the Claude API**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Example 3: Explicit cache breakpoints」「Key details」
+   - 为什么看：断点放在哪，跑一遍看命中数字最直观。
+   - 放在哪：[`official/claude-cookbooks/misc/prompt_caching.ipynb`](../official/claude-cookbooks/misc/prompt_caching.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/prompt_caching.ipynb>
+
+2. **官方文档 · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Structuring your prompt」
+   - 为什么看：稳定的放前面、会变的放后面，官方怎么排看这里。
+   - 打开方式：点链接到官网看，免费

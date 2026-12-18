@@ -182,3 +182,22 @@ Domain 4 讲完了，第四段也结束了。明天进 Domain 5，治理、安�
 - D. Switch to a different vendor.
 
 答案：C。解析：针对退步的用例重调 prompt，重跑回归，重建基线，在下线日前完成迁移。下线日是硬约束，不能无限期推迟。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Usage & Cost Admin API Cookbook**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Grouping and Filtering」
+   - 为什么看：找成本大头，先学会分组查账。
+   - 放在哪：[`official/claude-cookbooks/observability/usage_cost_api.ipynb`](../official/claude-cookbooks/observability/usage_cost_api.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/observability/usage_cost_api.ipynb>
+
+2. **官方文档 · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)**（Claude 平台文档，预留 15 分钟）
+   - 看哪里：「Auditing model usage」「Best practices」
+   - 为什么看：模型要下线，先查谁还在用，再排迁移。
+   - 打开方式：点链接到官网看，免费
+
+3. **视频 · Architecting for model step-changes: A fireside with Vercel's Guillermo Rauch**（Anthropic 官方 YouTube，全长 27:15）
+   - 看哪段：全片
+   - 为什么看：Vercel 讲架构怎么设计，换模型时才不用推倒重来。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/bJKdXhnw7NU>，原视频：<https://www.youtube.com/watch?v=bJKdXhnw7NU>

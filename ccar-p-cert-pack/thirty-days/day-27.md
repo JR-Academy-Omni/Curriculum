@@ -125,3 +125,12 @@ teacher: 小飞老师
 读材料题四招：先看问什么；圈出决定性的约束；排除看起来在干活的干扰项；多选看清数量，不会就标记跳过。第 35 题左右看一次时间。
 
 今天的模考，不管考得怎样，都别灰心。这不是终点，是一张体检报告。明天，我们拿着这份报告，一项一项去补。加油，我等你明天回来。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Course quiz（Deploying Claude Enterprise with confidence: The five decisions that shape your rollout）](https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/certificate-quiz)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整份测验
+   - 为什么做：先按节奏考完第一套。组织落地那块没底，再做这份官方课程测验，它不是认证考题。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩

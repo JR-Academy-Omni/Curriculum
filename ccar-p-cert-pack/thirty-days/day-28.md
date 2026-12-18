@@ -121,3 +121,17 @@ teacher: 小飞老师
 复盘三步：分 domain 看答对率，结合权重定优先级；错题归三类，不会、读漏约束、被干扰项带走；三类各用各的办法补。
 
 明天考第二套整卷。今天把错题本和干扰项清单整理好，明天考的时候，你会感觉到不一样。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文章 · [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Summary」
+   - 为什么看：方案总选得太重？把这一节重读一遍，再看错题。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Cost optimization strategies」
+   - 为什么看：丢分在成本上，就回来补这一节。
+   - 打开方式：点链接到官网看，免费

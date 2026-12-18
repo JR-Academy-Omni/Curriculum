@@ -174,3 +174,22 @@ subagent 通常是干某一件具体的活，比如专门搜索文档、专门�
 - D. Give the subagent more tools so it can recover from errors.
 
 答案：B。解析：subagent 按自己的任务给最小工具集，做摘要只需要只读工具。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Configure permissions](https://code.claude.com/docs/en/agent-sdk/permissions)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Allow and deny rules」
+   - 为什么看：今天审工具清单，每个“收窄”最后都要写成这样的规则。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 代码 · tool_permission_callback.py**（anthropics/claude-agent-sdk-python，MIT 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：同一个工具，有的参数放行、有的拦下，代码里看得很清楚。
+   - 放在哪：[`official/claude-agent-sdk-python/examples/tool_permission_callback.py`](../official/claude-agent-sdk-python/examples/tool_permission_callback.py)，原文件：<https://github.com/anthropics/claude-agent-sdk-python/blob/1988d83c66b805b6cb46e9745731fe487549d2a5/examples/tool_permission_callback.py>
+
+3. **官方文档 · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「When to use tool search」
+   - 为什么看：工具太多又不想删，可以换成要用时再找。
+   - 打开方式：点链接到官网看，免费

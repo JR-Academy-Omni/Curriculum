@@ -174,3 +174,17 @@ teacher: 小飞老师
 - D. Retrieval depth is too low.
 
 答案：B。解析：工具把错误转成了正常的空结果，模型无从得知查询失败。修工具，让错误以明确的错误状态返回。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Hill climbing with Claude Code**（Anthropic 官方 YouTube，全长 5:58）
+   - 看哪段：全片
+   - 为什么看：五个会让分数骗人的坑，设计对比之前一定先看。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/rjI-Xieb9v8>，原视频：<https://www.youtube.com/watch?v=rjI-Xieb9v8>
+
+2. **官方 Notebook · Trace Claude API requests and Managed Agents sessions with OpenTelemetry**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「How to read this span」「How to read a session trace」
+   - 为什么看：trace 里每一段怎么读，跟着走一遍再去定位根因。
+   - 放在哪：[`official/claude-cookbooks/observability/opentelemetry_tracing.ipynb`](../official/claude-cookbooks/observability/opentelemetry_tracing.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/observability/opentelemetry_tracing.ipynb>

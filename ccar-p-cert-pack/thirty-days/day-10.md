@@ -166,3 +166,22 @@ Domain 2 讲完了，第二段也结束了。明天进入权重最高的 Domain 
 - D. Structured outputs.
 
 答案：A。解析：用完就没用的工具结果堆积，最直接的办法是用 context editing 清掉。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · The thinking lever**（Anthropic 官方 YouTube，全长 21:17）
+   - 看哪段：全片
+   - 为什么看：effort 怎么调、换来什么，一场专门讲这件事。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/T7KqH7kYnE4>，原视频：<https://www.youtube.com/watch?v=T7KqH7kYnE4>
+
+2. **官方 Notebook · Automatic Context Compaction**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「When NOT to Use Compaction」「When TO Use Compaction」
+   - 为什么看：什么时候别压缩，比怎么压缩更常考。
+   - 放在哪：[`official/claude-cookbooks/tool_use/automatic-context-compaction.ipynb`](../official/claude-cookbooks/tool_use/automatic-context-compaction.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/automatic-context-compaction.ipynb>
+
+3. **官方文档 · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Server-side strategies」
+   - 为什么看：清工具结果和清思考内容是两回事，看一眼区别。
+   - 打开方式：点链接到官网看，免费

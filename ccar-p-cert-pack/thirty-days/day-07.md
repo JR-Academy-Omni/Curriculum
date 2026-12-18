@@ -164,3 +164,23 @@ Claude 的模型有不同档位。大体上，更大的档位能力更强、能�
 - D. None; any tier is equivalent.
 
 答案：C。解析：漏掉冲突条款的代价远高于调用费，而且量小，成本可控，所以质量是最紧的约束。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Picking the right model**（Anthropic 官方 YouTube，全长 31:39）
+   - 看哪段：全片
+   - 为什么看：拿自己的用例测模型，一场讲透。时间紧先看下面那个短的。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/P0uMXS6emHA>，原视频：<https://www.youtube.com/watch?v=P0uMXS6emHA>
+
+2. **视频 · When to use what model**（Anthropic 官方 YouTube，全长 4:46）
+   - 看哪段：全片
+   - 为什么看：不到五分钟：先定底线，再比“每答对一题多少钱”。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/FWtxyIlkIGc>，原视频：<https://www.youtube.com/watch?v=FWtxyIlkIGc>
+   - 配套图文课：[When to use what model（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model)，官方标注 10 分钟
+
+3. **官方文档 · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Model selection matrix」
+   - 为什么看：排除其他档位时，可以引用这张表的理由。
+   - 打开方式：点链接到官网看，免费

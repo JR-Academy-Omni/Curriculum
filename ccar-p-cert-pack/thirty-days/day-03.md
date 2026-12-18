@@ -174,3 +174,17 @@ P 的考题很爱考这个场面。它不会问你 AI 厉不厉害，它问的�
 - D. Removing the post-audit to save cost.
 
 答案：B。解析：金额变大，单笔风险变高，原来适合全自动的步骤可能要挪到「人和 Claude 一起做」。条件变了，分工要重新量。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [A closer look at Delegation（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation)**（Claude Academy，整节官方标注 20 分钟）
+   - 看哪里：整节
+   - 为什么看：可逆不可逆、风险多大、谁负责。官方的分工框架可以和今天三把尺子对着用。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方文章 · [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「When (and when not) to use agents」
+   - 为什么看：先问值不值得用 agent，再谈哪些留给人。
+   - 打开方式：点链接到官网看，免费

@@ -168,3 +168,22 @@ teacher: 小飞老师
 - D. Idempotency keys only.
 
 答案：B。解析：长时间不可用，重试只会加重负担，应该降级。幂等防重复执行，但解决不了依赖不可用。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Claude API errors](https://platform.claude.com/docs/en/api/errors)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「HTTP errors」
+   - 为什么看：哪些能重试、哪些重试也没用，先按这张表分。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Response headers」
+   - 为什么看：限流处理要读的数字都在响应头里。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方文档 · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Picking a fallback approach」
+   - 为什么看：降级走哪条路，官方给了几种选法。
+   - 打开方式：点链接到官网看，免费

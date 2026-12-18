@@ -160,3 +160,22 @@ Claude 可以从几个地方用到。一个是 Anthropic 自己的 API，也就�
 - D. The exam fee becomes higher.
 
 答案：B。解析：为了驻留选云厂商部署面，常见代价是功能节奏跟着该部署面走、运行时要自己运维。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Enterprise deployment overview](https://code.claude.com/docs/en/third-party-integrations)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Compare deployment options」
+   - 为什么看：几种部署面放在一张表里比，今天的约束题照着找。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「When to use Claude Managed Agents」
+   - 为什么看：自己托管还是交给平台，看官方说什么情况适合。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 Notebook · Hosting your agent**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Choosing your tier」
+   - 为什么看：从一个容器到 Kubernetes，一层层往上加，代价也写清楚了。
+   - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/claude_agent_sdk/07_Hosting_the_agent.ipynb>

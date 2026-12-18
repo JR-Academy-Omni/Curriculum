@@ -107,3 +107,17 @@ Stakeholder，7%：需求里找做不到的承诺，ADR 里找漏掉的干系人
 七个 domain 的核心各一句，你今天已经听了一遍。考试时盯三件事：先看问什么，警惕干扰项的老长相，第 35 题看时间。考完按 domain 对比两次结果，定下明天的复习清单。
 
 明天是最后一天，我们讲考前 48 小时，还有考完以后的事。今天考完，好好吃顿饭，早点睡。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Course quiz（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/course-quiz)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整份测验
+   - 为什么做：第二套考完，评估还是弱项，就用它再练一轮。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩
+
+2. **官方测验 · [Final assessment on MCP（Introduction to Model Context Protocol）](https://academy.claude.com/courses/introduction-to-model-context-protocol/final-assessment-on-mcp)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整份测验
+   - 为什么做：Integration 权重最高，MCP 还不稳就做这份。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩

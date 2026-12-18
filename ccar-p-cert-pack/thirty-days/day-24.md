@@ -170,3 +170,22 @@ Domain 5 讲完了。明天讲 Domain 6：审需求、ADR 和交接包。做完�
 - D. The cache hit rate is low.
 
 答案：A。解析：prompt 措辞隐含了「都有工资单」的假设，自雇申请人只有其他收入证明。改措辞，去掉隐含假设。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency)**（Claude 平台文档，预留 15 分钟）
+   - 看哪里：「Inference geo」「Workspace geo」
+   - 为什么看：数据在哪处理、在哪存，是两个设置，别当成一个。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Feature eligibility」
+   - 为什么看：零数据保留之下哪些功能还能用，逐项查这里。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方教程 · [Why does bias exist in AI models?](https://academy.claude.com/tutorials/why-does-bias-exist-in-ai-models)**（Claude Academy，整节官方标注 4 分钟）
+   - 看哪里：整段短片
+   - 为什么看：四分钟短片，帮你想清楚偏差可能从哪一层进来。
+   - 打开方式：点链接到官网看，免费，不登录也能看

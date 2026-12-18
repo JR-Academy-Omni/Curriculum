@@ -166,3 +166,22 @@ CRM 那条线，用的是服务账号。合同库那条线，也是服务账号�
 - D. Log every query and review monthly.
 
 答案：B。解析：租户身份必须来自登录身份，由应用层强制注入。让模型填参数，用户就能在对话里诱导它查别人的数据。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Credential management」
+   - 为什么看：凭证别交到 agent 手里，官方讲了怎么用代理隔开。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Concepts」
+   - 为什么看：想彻底去掉静态密钥，就得认识这几个概念。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 Notebook · Operate: running Managed Agents in production**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「2. Attach an MCP credential」「4. Run a turn as the end user」
+   - 为什么看：代用户做事又不越权，看它怎么按用户存凭证。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_operate_in_production.ipynb`](../official/claude-cookbooks/managed_agents/CMA_operate_in_production.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_operate_in_production.ipynb>

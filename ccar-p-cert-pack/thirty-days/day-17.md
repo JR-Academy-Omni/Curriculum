@@ -194,3 +194,23 @@ security：合同是供应商提供的，可能带有隐藏的指令文本，要
 - D. Lower latency targets.
 
 答案：A。解析：这是 security 维度的事故，评估缺了带注入指令的对抗性测试集。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文章 · [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「The structure of an evaluation」
+   - 为什么看：先把任务、评分、结果这些词对齐，再从业务往回推。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 Notebook · Building Evals**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Parts of an Eval」「Eval Grading Methods」
+   - 为什么看：推出来的标准怎么变成能跑的评估，代码在这。
+   - 放在哪：[`official/claude-cookbooks/misc/building_evals.ipynb`](../official/claude-cookbooks/misc/building_evals.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/building_evals.ipynb>
+
+3. **视频 · Build a minimum viable eval**（Anthropic 官方 YouTube，全长 4:44）
+   - 看哪段：从 1:20「Four rules for eval cases」
+   - 为什么看：用例怎么挑，一分多钟讲四条。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/UiC4gbDGnoU?start=80>，原视频：<https://www.youtube.com/watch?v=UiC4gbDGnoU&t=80s>
+   - 配套图文课：[Build a minimum viable eval（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval)，官方标注 15 分钟

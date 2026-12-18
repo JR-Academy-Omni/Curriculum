@@ -160,3 +160,22 @@ workflow。步骤固定：抽取、比对、标红。每一步可以单独测试
 - D. Ask users to paste the guide into each conversation.
 
 答案：B。解析：Skill 按需加载，不用的时候不占上下文；全塞进 system prompt 会让每次调用都背着这 40 页。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Basic Multi-LLM Workflows**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：整份
+   - 为什么看：三种 workflow 的最小代码，读完你会发现不少需求到这一步就够了。
+   - 放在哪：[`official/claude-cookbooks/patterns/agents/basic_workflows.ipynb`](../official/claude-cookbooks/patterns/agents/basic_workflows.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/basic_workflows.ipynb>
+
+2. **官方文章 · [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Building blocks, workflows, and agents」
+   - 为什么看：今天要选的模式，名字和图都从这里来。
+   - 打开方式：点链接到官网看，免费
+
+3. **视频 · Tool, skill, or subagent? Decomposing an agent that outgrew its prompt**（Anthropic 官方 YouTube，全长 45:06）
+   - 看哪段：全片
+   - 为什么看：一个长胖了的 agent，怎么拆成工具、skill 和 subagent。想看现场取舍就看这场。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/mWvtOHlZM-I>，原视频：<https://www.youtube.com/watch?v=mWvtOHlZM-I>

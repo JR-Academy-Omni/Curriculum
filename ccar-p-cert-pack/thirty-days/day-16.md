@@ -176,3 +176,18 @@ Domain 3 讲完了，恭喜你，最重的一块拿下了。明天进 Domain 4�
 - D. Rate-limit error counts.
 
 答案：B。解析：系统指标都正常，异常发生在业务结果和回答质量上，只有业务和质量监控能及时发现。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Latency Optimization on the Claude API**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Measuring latency」「Takeaways and next steps」
+   - 为什么看：官方把两个产品一步步调快，最后的总结按“想要什么结果”列出该动哪一处，正好练“先砍哪刀”。
+   - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/latency_optimization/latency_optimization.ipynb>
+
+2. **视频 · Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
+   - 看哪段：从 1:57「Catching drift in production」
+   - 为什么看：从没人发现的事故往回推，缺的往往就是这种抽样检查。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/qpSyAg0_lHY?start=117>，原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY&t=117s>
+   - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟
