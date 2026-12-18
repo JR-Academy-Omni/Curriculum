@@ -20,9 +20,10 @@
 
 - 从 `lessons/_template/` 创建新课件，遵循 Skill 的 PRD、React SlideEngine、品牌和验证流程。
 - **[lessons.html](lessons.html) 是全部课件的默认总目录（Owner 2026-12-12）**：查课件先看它，`lessons/` 下每一份都必须记录在内。30 天系列用 `python3 scripts/build-lesson-series.py` 生成；提交前跑 `python3 scripts/check-talk-decks.py --coverage`，有漏登记就补齐。
+- 替换旧 deck 时旧登记卡先标 `Legacy`，用户明确要求才删；新 deck、单节课 deck、讲座和内训 deck 都要登记，登记卡写明 deck 形态和源码／PRD 链接。
 - 每份独立课件必须在同一次修改中登记 [lessons.html](lessons.html)，写清课次、标题、讲师、时长、页数、课程映射、入口和资料链接，同步 `CHANGELOG.md`。
 - 发布时同步课件与目录；发布后从 [线上 Lesson 列表](https://jracademy.ai/curriculum/lessons.html) 打开课件核验，再标记已部署。未发布修订写 Local / 待部署，旧版按实际状态保留。
-- 用户要求不部署时，只完成授权的更新、验证、commit / push；push 使用非 main 分支，因为 push main 会触发生产部署。不得自动合入 main 或调用发布。
+- 用户要求不部署时，只完成授权的更新、验证、commit / push；push / merge 直接进入 main（Owner 2026-10-29），但 push main 会触发生产部署，须先核实 CI 跳过机制，不得调用发布。
 - 所有 PPT、讲座、课程课件和演示稿必须先制作 HTML 在线版，统一使用 Talk Deck；禁止生成或交付 `.pptx`，不得推荐或转交 Canva 作为替代。PDF 仅从已验证的同一 HTML 打印生成。完整 Bootcamp 的大纲管理另用课程管理 Skills。
 
 
@@ -33,13 +34,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 核心定位：AI 驱动课程管理的内容创作区
 
 **curriculum/ 是所有 Bootcamp 课程内容的 source of truth。** Claude AI 是课程的主要创建者和管理者。
-
-### 为什么用 AI 管理课程
-
-1. **Production 数据质量差** — 之前人工创建的课程描述粗糙、内容不完整
-2. **人工调整大纲难度大** — 重新排列 lesson 顺序、拆分合并课时，人工操作复杂易错
-3. **AI 能整合平台资源** — Claude 自动匹配并绑定已有的 Lab、Wiki、Learn 章节、Roadmap 等，课程质量大幅提升
-4. **自动化全链路** — 从创建到同步全部由 AI 完成，人只做最终确认
 
 ### 完整工作流
 
@@ -154,7 +148,7 @@ curriculum/{slug}/agent-outputs/
 
 | 数据 | 位置 | 为什么 |
 |------|------|--------|
-| `STATE.json`（agent runtime 状态） | 父 monorepo `marketing-agents-runtime/{slug}/STATE.json` | Bitbucket private，**只 local dev 可见**，prod dashboard 显示"未生成" |
+| `STATE.json`（agent runtime 状态） | 父 monorepo `marketing-agents-runtime/{slug}/STATE.json` | GitHub private，**只 local dev 可见**，prod dashboard 显示"未生成" |
 | 提示词 prompts | 各 skill 自己的 `.claude/skills/{name}/SKILL.md` | skill 系统管，不在课程目录 |
 
 ### 一致性铁律
@@ -182,34 +176,6 @@ curriculum/{slug}/agent-outputs/
 - `lesson.steps[]` → 对应后端 `learningMaterial.content`（需要转成 Tiptap 格式上传）
 
 **绝对不要把这两个搞混。** description 写得再详细也不会出现在学生端教学页面。
-
----
-
-## 🚨 Lesson Deck / PPT 必须登记到 lessons.html
-
-每次新增、重做、迁移或显著更新单节课 deck / PPT，必须在同一次修改里更新：
-
-- `curriculum/lessons.html`
-
-适用范围：
-- `curriculum/lessons/{slug}/` 下的 React SlideEngine / Slidev / Static HTML deck
-- `{bootcamp}/public/lesson*.html` 这类单节课 deck
-- 公开讲座 deck、课程解读会 deck、内部培训 deck
-
-登记卡片必须包含：
-1. 标题与定位
-2. Deck 形态 / 技术栈
-3. 讲师、预计时长、slide 数
-4. 跨课复用映射
-5. 打开 slides 的入口链接
-6. 源码、PRD 或 runsheet 链接（如果存在）
-
-执行规则：
-- 新 deck 不允许只创建在目录里却不登记；否则之后根本找不到。
-- 替换旧 deck 时，旧卡片先标 `Legacy`，不要直接删除，除非用户明确要求清理。
-- 尚未部署也要登记，但状态必须标清楚（Draft / Local / 已部署）。
-- Final 前确认入口路径本地存在；React/Vite/Slidev deck 跑对应 `build`。
-- 有实际修改时同步更新根目录 `CHANGELOG.md`。
 
 ---
 
@@ -248,28 +214,7 @@ Each bootcamp has two parts:
 
 ### 🔴 禁止使用的技术
 
-| 禁止 | 原因 |
-|------|------|
-| **Next.js** | 过度复杂，这是纯静态站不需要 SSR/SSG 框架 |
-| **Nuxt / Remix / Astro** | 同上，不需要任何全栈框架 |
-| **React Router** | 不需要客户端路由，每个页面是独立 HTML 文件 |
-| **Redux / Zustand / Jotai** | 不需要状态管理，Slide Deck 状态在 SlideEngine 内部管理 |
-| **styled-components / Emotion** | Slide Deck 只用 inline style，HTML 页面用 plain CSS |
-| **Tailwind CSS** | 不用 utility class 方案，inline style 更直接 |
-| **CSS Modules** | 不需要 CSS 模块化 |
-| **Material UI / Ant Design / Chakra** | 不用任何 UI 组件库 |
-| **Axios / SWR / React Query** | 不需要数据请求库，这是纯静态内容 |
-| **任何 CSS-in-JS 库** | 只用 inline style |
-| **任何 ORM / 数据库** | 这是纯静态站 |
-| **任何 Node.js 服务端框架** | 这是纯静态站 |
-
-### 为什么这么严格？
-
-1. **纯静态输出** — 最终部署的是 HTML/CSS/JS 文件，nginx 直接 serve，没有任何服务端
-2. **最小依赖** — 每个 bootcamp 只有 5 个依赖（react, react-dom, framer-motion + 3 devDeps）
-3. **快速构建** — `bun run build` 几秒完成，没有复杂的打包配置
-4. **任何人都能维护** — 不需要理解框架概念（SSR、hydration、middleware 等）
-5. **零运行时成本** — 没有服务端开销，纯 CDN 可部署
+Next.js / Nuxt / Remix / Astro、React Router、Redux / Zustand / Jotai、styled-components / Emotion 及任何 CSS-in-JS 库、Tailwind、CSS Modules、MUI / Ant Design / Chakra、Axios / SWR / React Query、任何 ORM / 数据库 / Node.js 服务端框架。
 
 ---
 
@@ -356,7 +301,7 @@ To control which pages appear: edit `curriculumPages` in `outline.json`, not `pa
 ### Slide Deck (React)
 
 - **Stack**: React 19 + framer-motion + inline styles only (no CSS files, no styled-components, no UI libraries)
-- **Design system**: Neo-Brutalism — black 3px borders, offset `box-shadow: 6px 6px 0 #000`, hover removes shadow + translates
+- **Design system**: JR Craft — `jr-academy-brand/WEB_DESIGN.md`
 - **Shared UI**: `src/components/ui.tsx` — `Slide`, `Card`, `CardSm`, `Title`, `Highlight`, `Grid`, `Stagger`, etc.
 - **Theme**: `src/styles/theme.ts` — colors, fonts, shared constants
 - **Slide naming**: `S01_Cover.tsx`, `S02_Problem.tsx` — two-digit prefix + descriptive name
@@ -372,70 +317,7 @@ To control which pages appear: edit `curriculumPages` in `outline.json`, not `pa
 
 Static HTML 页面用**纯 HTML + CSS**，不用 React。这些是独立的 `.html` 文件，Vite build 时直接 copy 到 dist。
 
-### Package.json 标准模板
-
-每个 bootcamp 的 `package.json` 应该保持极简：
-
-```json
-{
-  "name": "bootcamp-name",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "framer-motion": "^12.x",
-    "react": "^19.x",
-    "react-dom": "^19.x"
-  },
-  "devDependencies": {
-    "@types/react": "^19.x",
-    "@types/react-dom": "^19.x",
-    "@vitejs/plugin-react": "^6.x",
-    "typescript": "~5.9.x",
-    "vite": "^8.x"
-  }
-}
-```
-
-不允许在此基础上添加额外的 npm 包，除非有充分理由并在 PR 中说明。
-
-### 文件结构标准
-
-```
-bootcamp-name/
-├── package.json
-├── index.html              # 入口 HTML，引入 Google Fonts
-├── vite.config.ts          # base: '/curriculum/bootcamp-name/'
-├── tsconfig.json
-├── tsconfig.app.json
-├── public/                 # 静态 HTML 页面（直接 copy，不经过 Vite 处理）
-│   ├── outline.json        # 🔑 课程唯一数据源（phases, lessons, steps）
-│   ├── pages.json          # ⚠️ 自动生成，不要手动编辑或提交
-│   ├── curriculum.html     # 课程概览
-│   ├── phase1.html         # Phase 详情
-│   ├── phase2.html
-│   ├── ...
-│   ├── styles.css          # 共享样式
-│   └── internal.html       # 内部资料
-├── src/
-│   ├── main.tsx            # React 入口
-│   ├── App.tsx             # SlideEngine + Slides 组装
-│   ├── styles/
-│   │   └── theme.ts        # 颜色、字体、常量
-│   └── components/
-│       ├── SlideEngine.tsx  # 翻页引擎
-│       ├── ui.tsx           # 共享 UI 组件
-│       └── slides/
-│           ├── S01_Cover.tsx
-│           ├── S02_xxx.tsx
-│           └── ...
-└── bun.lock
-```
+不允许在模板（react、react-dom、framer-motion + Vite / TypeScript 开发依赖）之外添加 npm 包，除非有充分理由并说明。
 
 ### Design Spec
 

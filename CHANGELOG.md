@@ -1,3 +1,7 @@
+## 2026-12-19 · 精简 AI 规则文件
+
+- `CLAUDE.md` 删除重复的 Lesson Deck 登记段、通用技术说明、package.json 和目录样板；旧 Neo-Brutalism 说明改为 JR Craft；push 说明与 Owner 2026-10-29 规则一致。
+
 ## 2026-12-19 · Claude 五门认证 30 天课：每天配官方免费内容
 
 - 新增 `CLAUDE_OFFICIAL_RESOURCES.md`：Claude Academy 30 门公开课、官方 YouTube、GitHub 教程和文档的目录，写明每类能下载、能嵌入还是只能放链接，以及依据原文。
