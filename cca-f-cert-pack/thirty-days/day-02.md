@@ -195,3 +195,22 @@ agent 的骨架，说穿了就是一个循环。每一轮做的事很固定：�
 - D. Besides `end_turn` and `tool_use`, there are other values such as `refusal` and `model_context_window_exceeded` that need separate handling.
 
 答案：D。`stop_reason` 有七个官方取值，除了驱动循环的 `end_turn` 和 `tool_use`，其余都是要单独处理的异常分支。A 记少了，B 是自然语言终止条件的老毛病，C 错在 `pause_turn` 指的是服务端工具循环到达迭代上限，不是用户手动暂停。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「The agentic loop (client tools)」
+   - 为什么看：今天的核心就是这一节：循环靠 `stop_reason` 往下走，不靠模型嘴上说“我做完了”。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 Notebook · Creating a Customer Service Agent with Client-Side Tools**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Step 4: Process tool calls and return results」
+   - 为什么看：一个完整的客服工具循环。对着代码找出哪一行决定继续、哪一行决定停，正好也是考试场景之一。
+   - 放在哪：[`official/claude-cookbooks/tool_use/customer_service_agent.ipynb`](../official/claude-cookbooks/tool_use/customer_service_agent.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/customer_service_agent.ipynb>
+
+3. **官方文档 · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Quick reference」
+   - 为什么看：各个 `stop_reason` 一张表看完，做小练习时放在旁边查。
+   - 打开方式：点链接到官网看，免费

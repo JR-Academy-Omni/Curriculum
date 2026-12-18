@@ -161,3 +161,17 @@ Artifact 看着高级，很多人看到它就想用。但一句话能说清的�
 - D. Use a Skill built for the company template to generate the document.
 
 **答案：D**。每月都要符合固定模板的文档，适合用对应的 Skill 生成。A 每次重新描述容易走样。B 每次手工排版费力。C 一句话摘要满足不了模板要求。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [Creating with artifacts（Claude 101）](https://academy.claude.com/courses/claude-101/creating-with-artifacts)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：「What are artifacts?」
+   - 为什么看：什么适合做成 artifact，什么直接回答就好，看完再做今天的配对练习。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方教程 · [Create and edit files with Claude to eliminate hours of busy work](https://academy.claude.com/tutorials/create-and-edit-files-with-claude-to-eliminate-hours-of-busy-work)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：「See file creation at work」
+   - 为什么看：表格、报告、批量改文件各走一遍，帮你对输出形态有个画面。
+   - 打开方式：点链接到官网看，免费，不登录也能看

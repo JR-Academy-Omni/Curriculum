@@ -158,3 +158,17 @@ Claude 复述完，我核对一遍，对上了，才往下做。你看，先复�
 - D. In an incognito chat so that it stays private.
 
 **答案：B**。每次都要用的某个客户的背景，放进该客户自己的 Project。A 靠手动复制，容易漏。C 个人偏好记忆跨所有工作，会串到别的客户。D 无痕聊天不会保存，下次用不上。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [Working Memory（AI capabilities and limitations）](https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory)**（Claude Academy，整节官方标注 25 分钟）
+   - 看哪里：「Key takeaways」
+   - 为什么看：长任务为什么会跑偏，答案在“工作记忆”里。时间紧就先看要点。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方课程 · [Hand Claude Cowork your first task（Introduction to Claude Cowork）](https://academy.claude.com/courses/introduction-to-claude-cowork/the-task-loop)**（Claude Academy，整节官方标注 25 分钟）
+   - 看哪里：「Steer mid-task」
+   - 为什么看：活干到一半发现方向歪了怎么拉回来，看这一节。
+   - 打开方式：点链接到官网看，免费，不登录也能看

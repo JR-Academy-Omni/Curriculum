@@ -188,3 +188,17 @@ D. It is valid for 24 months if the candidate passed on the first attempt.
 - Answer: A
 - Explanation: The credential is valid for 12 months from the award date. Before it expires, the holder can complete a free, non-proctored renewal assessment. If it lapses, the holder must certify again.
 - 解析：证书从授予日起 12 个月有效，到期前可以在 Partner Academy 完成免费、非监考的续证评估。如果过期，就要重新认证。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [Claude 认证考试页（Pearson VUE）](https://www.pearsonvue.com/us/en/anthropic.html)**（预留 5 分钟）
+   - 看哪里：考试介绍、约考和改期几段
+   - 为什么看：预约、时区、证件、线上环境，按官方页面最后核一遍。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：考完以后续证还是重考，规则在这里。
+   - 打开方式：点链接到官网看

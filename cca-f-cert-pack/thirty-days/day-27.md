@@ -195,3 +195,17 @@
 - D. At least two days later, after reviewing the table and working on your weakest domains.
 
 答案：D。至少隔两天，中间做回看、补动手任务、做弱域练习题。隔天就做，会因为记得题目而分数虚高。A、B 间隔太短，C 靠背题，都会让分数失真。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Extend Claude Code](https://code.claude.com/docs/en/features-overview)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Compare similar features」
+   - 为什么看：错题多半错在“两个东西分不清”。按这张对照，把混淆的那一对重新讲给自己听。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文章 · [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)**（Anthropic 工程博客，预留 25 分钟）
+   - 看哪里：通读
+   - 为什么看：第一域错得多，就把这篇通读一遍，权重最高的地方补起来最划算。
+   - 打开方式：点链接到官网看，免费

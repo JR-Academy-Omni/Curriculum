@@ -1,3 +1,9 @@
+## 2026-12-19 · Claude 五门认证 30 天课：每天配官方免费内容
+
+- 新增 `CLAUDE_OFFICIAL_RESOURCES.md`：Claude Academy 30 门公开课、官方 YouTube、GitHub 教程和文档的目录，写明每类能下载、能嵌入还是只能放链接，以及依据原文。
+- 五门课 `thirty-days/day-01…30.md` 末尾各加一节「今天配套的官方内容」，每天 1–3 项，共 340 项；旁白正文没动。可下载的开源文件放在各包 `official/`，带许可证和来源。未部署。（`cca-f`、`ccao-f`、`ccdv-f`、`ccdv-p`、`ccar-p` 的 `cert-pack`）
+- YouTube 政策不许收费才让看嵌入视频，网页上放播放器还是原视频链接待 owner 定。
+
 ## 2026-12-18 · 30 天入门 AI Engineer / Agent：30 节课堂课件
 
 - 新增 30 节课堂课件（3D 版），每节 8 页，配三人对话讲稿、课堂提问、练习和 5 道小测。课件里的命令和输出都来自课程配套的售后 Agent 项目在练习模式下实际跑出的结果，没有调用模型。讲稿状态为 script-only，还没录音。lessons.html 只登记免费的 Day 1–3，Day 4–30 登录学习空间后才能打开。未部署。（`thirtydays-ai-engineer-agent-d01…d30-classroom`）

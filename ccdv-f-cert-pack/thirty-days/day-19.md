@@ -161,3 +161,17 @@ grounding 三件事：只根据资料、标出处、找不到就说找不到。
 - D. When the cache hit rate is high.
 
 答案：C。解析：语料大、每次只用到一小部分时，检索才划算。小而常用的语料整份放进上下文更简单。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Citations**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Document Types」
+   - 为什么看：看返回里的出处怎么标，“只根据资料回答”才有据可查。
+   - 放在哪：[`official/claude-cookbooks/misc/using_citations.ipynb`](../official/claude-cookbooks/misc/using_citations.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/using_citations.ipynb>
+
+2. **官方文档 · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Basic hallucination minimization strategies」
+   - 为什么看：允许它说“不知道”、先引原文再回答，都在这几条里。
+   - 打开方式：点链接到官网看，免费

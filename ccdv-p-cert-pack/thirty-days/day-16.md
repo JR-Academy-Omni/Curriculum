@@ -190,3 +190,18 @@ E. Change the prompt and the model together to find the cause faster
 - Answer: A, D
 - Explanation: Slicing by dimension and lining up the timeline are the first two steps of the diagnosis order. Retrying refusals discards the clue about which inputs trigger them, one non-reproducing replay says little because outputs are random so the ratio over many runs matters, and changing two variables at once makes the result unreadable.
 - 解析：按维度切片、对时间线是诊断顺序的前两步。把拒绝重试掉会丢掉「什么输入触发」这条线索；输出有随机性，一次没复现说明不了什么，要看多次的比例；同时改两个变量会让结果无法解读。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
+   - 看哪段：全片
+   - 为什么看：三分钟讲完怎么发现质量在滑。返回全是 200 的时候，靠的就是这些。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/qpSyAg0_lHY>，原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY>
+   - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟
+
+2. **官方文档 · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「What a refusal looks like」
+   - 为什么看：拒绝也是一种“成功的失败”，先学会认它。
+   - 打开方式：点链接到官网看，免费

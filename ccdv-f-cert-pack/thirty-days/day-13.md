@@ -173,3 +173,22 @@ Effort 和档位要配得上任务难度：简单任务配低，难题配高。
 - D. Output tokens are billed as input.
 
 答案：B。解析：工具定义每轮都随请求发送，计入输入 token。挂的工具越多，每一轮的固定成本越高。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [Tokens: why some inputs cost more than others](https://academy.claude.com/tutorials/tokens-and-embeddings)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：「Tokens」
+   - 为什么看：先把 token 弄明白，窗口和费用才算得清。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方教程 · [What happens when you talk to AI?](https://academy.claude.com/tutorials/what-happens-when-you-talk-to-ai)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整段短片
+   - 为什么看：五分钟短片。它讲明白一件事：模型是在生成，不是去查一个存好的答案，所以“时过时不过”就不奇怪了。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+3. **官方文档 · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「How effort works」
+   - 为什么看：“简单题也要等”就和它有关。
+   - 打开方式：点链接到官网看，免费

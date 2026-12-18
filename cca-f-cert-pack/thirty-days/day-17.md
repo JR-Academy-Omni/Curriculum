@@ -185,3 +185,17 @@
 - D. The root cause is that the examples were not wrapped in tags.
 
 答案：B。编造值的根因是必填字段在逼模型给出一个值，要改字段设计，让它能返回 null。A 的例子教的是格式，不是“没有就留空”；C、D 与问题无关。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Use examples effectively」
+   - 为什么看：例子要几条、怎么挑、怎么包起来，写今天那三条之前先看。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方课程 · [Providing examples（Building with the Claude API）](https://academy.claude.com/courses/building-with-the-claude-api/providing-examples)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整节
+   - 为什么看：五分钟图文课，看加例子前后差在哪。
+   - 打开方式：点链接到官网看，免费，不登录也能看

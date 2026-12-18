@@ -203,3 +203,23 @@ none：禁止调任何工具。不提供工具时它是默认值。
 - D. Give the refund tool a longer description.
 
 答案：C。必须每次都成立、单次失败有后果的事，用 PreToolUse hook 在工具执行前拦住。A 是概率性的引导；B 的 PostToolUse 触发时动作已经发生，拦不住；D 的描述帮不上强制。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Tool choice**（anthropics/claude-cookbooks，MIT 许可，预留 25 分钟）
+   - 看哪里：「Auto」「Forcing a specific tool」「Any」
+   - 为什么看：三种取值各跑了一遍，看输出差别比背定义管用。
+   - 放在哪：[`official/claude-cookbooks/tool_use/tool_choice.ipynb`](../official/claude-cookbooks/tool_use/tool_choice.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/tool_choice.ipynb>
+
+2. **视频 · Strict tool use: Stop rejecting your own calls**（Anthropic 官方 YouTube，全长 4:33）
+   - 看哪段：从 1:07「Pairing strict with tool_choice」
+   - 为什么看：看 `strict` 和 `tool_choice` 搭在一起能保证什么。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/iX5OdlZnmec?start=67>，原视频：<https://www.youtube.com/watch?v=iX5OdlZnmec&t=67s>
+   - 配套图文课：[Strict tool use: Stop rejecting your own calls（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/strict-tool-use)，官方标注 10 分钟
+
+3. **官方文档 · [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Forcing tool use」
+   - 为什么看：做段测前看一眼各取值的限制。
+   - 打开方式：点链接到官网看，免费

@@ -202,3 +202,17 @@ D. Study all eight domains equally for the same amount of time.
 - Answer: B, C
 - Explanation: The gap should be used for targeted work on the weakest domains, and it should be long enough that remembering the questions does not inflate the second score. Retaking the next day inflates results, and equal effort across all domains ignores where the most points were lost.
 - 解析：两次模考之间，要针对最弱的域做回看、补动手任务和练习，而且至少隔两天，避免因为记得题目而让分数虚高。隔天重考会虚高，平均用力则忽略了丢分最多的地方。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Course quiz（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/course-quiz)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整份测验
+   - 为什么做：模考先做完。评估这块还虚，就用这份官方课程测验补一补，它不是认证考题。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩
+
+2. **官方测验 · [Course quiz（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/course-quiz)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整份测验
+   - 为什么做：工具这块还虚，就做这份。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩

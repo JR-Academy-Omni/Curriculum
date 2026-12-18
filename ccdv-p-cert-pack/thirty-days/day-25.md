@@ -203,3 +203,17 @@ E. Print the full key in logs to make debugging easier.
 - Answer: A and C
 - Explanation: Short-lived tokens limit the value of a stolen credential, and injecting secrets at the execution layer keeps them out of anything the model can read or repeat. Putting keys in prompts, sharing one key across environments, or logging keys in full all enlarge the blast radius.
 - 解析：短期令牌让被偷走的凭据价值有限；在执行层注入密钥，让模型读不到也说不出去。把 key 写进提示词、三个环境共用一个 key、在日志里打印完整 key，都会扩大出事时的影响范围。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「How it works」
+   - 为什么看：今天的主角就是它：不放静态 key，也能让工作负载证明自己是谁。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 工作流文件 · claude-wif.yml**（anthropics/claude-code-action，MIT 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：把上面那套落到 GitHub Actions 里长什么样，几十行看完。
+   - 放在哪：[`official/claude-code-action/claude-wif.yml`](../official/claude-code-action/claude-wif.yml)，原文件：<https://github.com/anthropics/claude-code-action/blob/1fc5034ff1e9c0c71974fbf7459e0f1b4e5f7ac2/examples/claude-wif.yml>

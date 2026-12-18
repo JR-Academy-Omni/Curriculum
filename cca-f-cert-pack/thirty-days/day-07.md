@@ -193,3 +193,23 @@
 - D. Avoid planning, because exploration pollutes the main context.
 
 答案：A。改动大、有多种做法、涉及架构、文件多，适合先用 plan mode 看清楚，再直接执行。B 容易返工，C 把 plan mode 用在了范围清楚的小改动上，D 的探索输出可以交给 Explore subagent 隔离，不是不做计划的理由。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Work with sessions](https://code.claude.com/docs/en/agent-sdk/sessions)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Continue, resume, and fork」
+   - 为什么看：接着用、恢复、分叉，三个词放在一起讲，直接对上今天的三选一。
+   - 打开方式：点链接到官网看，免费
+
+2. **视频 · Steering Claude Code Through Hours-Long Sessions: Plan Mode, Compact, Rewind, Goals**（Anthropic 官方 YouTube，全长 3:45）
+   - 看哪段：全片
+   - 为什么看：长会话怎么不跑偏：先出计划，再用压缩、回退和目标来掌舵。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/RWH3Z0ROCVc>，原视频：<https://www.youtube.com/watch?v=RWH3Z0ROCVc>
+   - 配套图文课：[Steering long sessions（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions)，官方标注 6 分钟
+
+3. **官方文档 · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Chain complex prompts」
+   - 为什么看：看官方现在怎么建议拆多步任务。
+   - 打开方式：点链接到官网看，免费

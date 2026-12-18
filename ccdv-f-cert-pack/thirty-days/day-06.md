@@ -149,3 +149,17 @@ Workflow 是代码决定下一步，agent 是模型决定下一步。
 - D. Use an agent but disable all of its tools.
 
 答案：A。解析：从简单往复杂选：一次调用能解决就不上 workflow，workflow 能解决就不上 agent。多出来的复杂度会带来成本、时延和排查难度。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [One request, a workflow, or an agent](https://academy.claude.com/tutorials/one-request-a-workflow-or-an-agent)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整节
+   - 为什么看：十分钟，用“下一步谁来定”这一个问题，把三种选择分开。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方 Notebook · Basic Multi-LLM Workflows**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：整份
+   - 为什么看：串行、并行、分流三种 workflow 的最小代码，读完就知道很多需求根本用不上 agent。
+   - 放在哪：[`official/claude-cookbooks/patterns/agents/basic_workflows.ipynb`](../official/claude-cookbooks/patterns/agents/basic_workflows.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/basic_workflows.ipynb>

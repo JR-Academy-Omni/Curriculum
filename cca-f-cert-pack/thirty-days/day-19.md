@@ -193,3 +193,17 @@
 - D. Agree: batch results always return within minutes.
 
 答案：A。批处理省 50%，但异步、可能要等到 24 小时、没有延迟保证，所以只迁能容忍延迟的部分。D 与事实不符；B 说成本一样，错；C 的工具条件与适合与否无关。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Batch Processing with Message Batches API**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Monitoring Batch Progress」「Retrieving Results」
+   - 为什么看：提交、查进度、按结果类型处理，一条批量任务走完。
+   - 放在哪：[`official/claude-cookbooks/misc/batch_processing.ipynb`](../official/claude-cookbooks/misc/batch_processing.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/batch_processing.ipynb>
+
+2. **官方文档 · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Batch limitations」
+   - 为什么看：题目爱考“这活能不能走批量”，限制都在这一节。
+   - 打开方式：点链接到官网看，免费

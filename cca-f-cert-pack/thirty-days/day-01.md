@@ -189,3 +189,23 @@ CCAR-F 的报名只走一个地方：Anthropic Partner Academy。这个平台不
 - D. Email support to extend it by another 12 months.
 
 答案：B。证书有效期 12 个月。到期前完成一次免费、非监考的续证评估就能续上；已经过期的，要全价重考。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：今天讲的报名资格、公司域名邮箱、续证，都能在这一页对到官方原话。报名前自己核一遍，别只信二手截图。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [Claude 认证考试页（Pearson VUE）](https://www.pearsonvue.com/us/en/anthropic.html)**（预留 5 分钟）
+   - 看哪里：考试介绍、约考和改期几段
+   - 为什么看：考试在 Pearson VUE 考，线上监考和考场的入口都从这里看。先认个门，不急着约。
+   - 打开方式：点链接到官网看
+
+3. **视频 · How Claude Code Works**（Anthropic 官方 YouTube，全长 2:50）
+   - 看哪段：全片
+   - 为什么看：还没开始学 agent 就先看这三分钟：收集上下文、动手、验证，后面 29 天都围着这个循环转。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/6bs5b4FltCU>，原视频：<https://www.youtube.com/watch?v=6bs5b4FltCU>
+   - 配套图文课：[How Claude Code works（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/how-claude-code-works)，官方标注 5 分钟

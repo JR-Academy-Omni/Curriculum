@@ -152,3 +152,17 @@ Claude 有时会附上看着很像样的网址。网址可能打不开，也可�
 - D. Keep it and add a footnote saying that Claude produced it.
 
 **答案：C**。查不到就是没有证据，该删掉或去掉数字改写，不能当成已核实。A 凭“可能对”留下。B 如果 Claude 给出的来源也是编的，就是循环。D 加一句说明并没有让数字变得可靠。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [Can you trust what AI tells you?](https://academy.claude.com/tutorials/can-you-trust-what-ai-tells-you)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整段短片
+   - 为什么看：讲怎么判断该信几分，和今天“让它自己再查一遍不算核实”是同一件事。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方 Skill 文件 · discernment-nudge**（anthropics/skills，Apache-2.0 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：官方写的一份“提醒人去核实”的 skill。看它会追问哪几类问题，抄成你的核实清单。
+   - 放在哪：[`official/anthropics-skills/skills/discernment-nudge/SKILL.md`](../official/anthropics-skills/skills/discernment-nudge/SKILL.md)，原文件：<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/discernment-nudge/SKILL.md>

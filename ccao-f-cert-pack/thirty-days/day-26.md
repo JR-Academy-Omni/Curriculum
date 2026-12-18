@@ -160,3 +160,17 @@ Claude 回来的建议大致是：姓名、身份证号、手机号删除；工�
 - D. Split the spreadsheet into small pieces so no single upload looks confidential.
 
 **答案：C**。分不清就按高的一级处理，并找负责的人确认，这是风险最小的做法。A 为了赶时间选宽松的解读，等于冒险。B 先传再问，顺序反了，而且分级不是 Claude 能替公司裁定的。D 拆开上传没有改变数据本身的级别，只是在绕规定。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [Claude for Nonprofits: Data handling and your AI use policy](https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy)**（Claude Academy，整节官方标注 25 分钟）
+   - 看哪里：「1. What data goes into Claude?」
+   - 为什么看：写给公益机构的，办法谁都能用：先分清哪些数据会进去，再谈脱敏。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方页面 · [Is my data used for model training?（Anthropic 隐私中心）](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)**（预留 5 分钟）
+   - 看哪里：整篇
+   - 为什么看：你的对话会不会拿去训练模型，个人版和公司版规则不一样，官方说明在这里，别靠猜。
+   - 打开方式：点链接到官网看

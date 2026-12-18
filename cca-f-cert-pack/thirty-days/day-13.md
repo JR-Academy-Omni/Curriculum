@@ -197,3 +197,23 @@ context，设成 fork：在一个分出去的 subagent 里跑，输出再多，�
 - D. Only for files in the same directory as the rules file.
 
 答案：A。没有 paths 的规则文件是无条件加载的，优先级和 .claude 下的 CLAUDE.md 相同。B、C、D 都不是它的行为。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · How skills compare to other Claude Code features**（Anthropic 官方 YouTube，全长 3:01）
+   - 看哪段：全片
+   - 为什么看：Skills、CLAUDE.md、subagent、hook、MCP 各管什么，三分钟帮你理清边界。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/IgNN4v0BJdU>，原视频：<https://www.youtube.com/watch?v=IgNN4v0BJdU>
+   - 配套图文课：[Skills vs. other Claude Code features（Introduction to agent skills）](https://academy.claude.com/courses/introduction-to-agent-skills/skills-vs-other-claude-code-features)，官方标注 6 分钟
+
+2. **官方文档 · [How Claude remembers your project](https://code.claude.com/docs/en/memory)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Organize rules with .claude/rules/」
+   - 为什么看：写“所有测试文件”那条路径规则，照这里的格式来。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 Skill 文件 · skill-creator**（anthropics/skills，Apache-2.0 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：官方用来写 skill 的 skill。看它的 frontmatter 和描述怎么写，再动手设计你的那一个。
+   - 放在哪：[`official/anthropics-skills/skills/skill-creator/SKILL.md`](../official/anthropics-skills/skills/skill-creator/SKILL.md)，原文件：<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md>

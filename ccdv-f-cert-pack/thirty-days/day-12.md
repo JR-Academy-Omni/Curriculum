@@ -165,3 +165,23 @@ CLAUDE.md 是叠加的说明；settings 有优先级，权限和 hook 是强制�
 - D. Asking users to report layout issues faster.
 
 答案：C。解析：代码没变、行为变了，原因是别名指向了新版本。生产锁定具体模型 ID、换版本前跑回归，就能在上线前发现。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Settings files and precedence](https://code.claude.com/docs/en/settings)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Settings precedence」
+   - 为什么看：一处改动影响谁，答案就是优先级。做今天那张表时开着它。
+   - 打开方式：点链接到官网看，免费
+
+2. **视频 · The CLAUDE.md file**（Anthropic 官方 YouTube，全长 3:01）
+   - 看哪段：全片
+   - 为什么看：CLAUDE.md 的层级三分钟讲完，和 settings 的规则分开记。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/O0FGCxkHM-U>，原视频：<https://www.youtube.com/watch?v=O0FGCxkHM-U>
+   - 配套图文课：[The CLAUDE.md file（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/the-claude-md-file)，官方标注 10 分钟
+
+3. **官方文档 · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Best practices」
+   - 为什么看：为什么要锁版本、怎么提前准备，官方给了做法。
+   - 打开方式：点链接到官网看，免费

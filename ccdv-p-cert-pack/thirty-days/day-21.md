@@ -184,3 +184,23 @@ E. Switch every route to a smaller model before checking quality on an evaluatio
 - Answer: B and C
 - Explanation: Per-task token and turn limits keep a runaway agent from burning the budget, and per-tenant usage tracking makes cost attributable and budgets enforceable. Sharing private documents in a common prefix crosses a trust boundary, waiting for the invoice finds problems too late, and switching models without evaluation trades quality for money without checking.
 - 解析：给每个 agent 任务设 token 和轮数上限，能防止跑飞的任务烧光预算；按租户单独统计用量，成本才算得到每家、预算才管得住。把租户私有文档放进共用前缀是跨信任边界共享；等月账单是事后才发现；不做评估就换小模型是拿质量换钱。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Usage & Cost Admin API Cookbook**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Grouping and Filtering」
+   - 为什么看：账单翻倍先分组看：哪个模型、哪个工作区。查询代码直接能改。
+   - 放在哪：[`official/claude-cookbooks/observability/usage_cost_api.ipynb`](../official/claude-cookbooks/observability/usage_cost_api.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/observability/usage_cost_api.ipynb>
+
+2. **官方 Notebook · Cost Optimization on the Claude API**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Before you start optimizing」「Putting it all together」
+   - 为什么看：官方一步步把一个理赔 agent 的成本降下来。先看“动手之前”那节，别乱砍。
+   - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/cost_optimization/cost_optimization.ipynb>
+
+3. **视频 · Cut the cost of tool-heavy workflows**（Anthropic 官方 YouTube，全长 3:45）
+   - 看哪段：全片
+   - 为什么看：工具多的流程怎么省钱，不到四分钟。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/gccCX7-qkvk>，原视频：<https://www.youtube.com/watch?v=gccCX7-qkvk>
+   - 配套图文课：[Cut the cost of tool-heavy workflows（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/cut-the-cost-of-tool-heavy-workflows)，官方标注 15 分钟

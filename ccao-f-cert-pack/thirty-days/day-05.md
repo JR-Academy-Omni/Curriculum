@@ -186,3 +186,17 @@ A，再改一轮，说清楚“请按第一版”。B，换成更强的模型继
 - D. Ask Claude each Monday to recall what was discussed last week.
 
 **答案：C**。每周重复的背景和格式，适合放进 Project 固定下来，换的是办法。A 缩短背景会丢信息。B 是手工的版本，每周仍要重复。D 靠 Claude 回忆上周的内容不可靠，该固定的背景要放在明确的位置。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Projects are now a conversation with Claude**（Anthropic 官方 YouTube，全长 1:23）
+   - 看哪段：全片
+   - 为什么看：现在的 Project 更像一场一直开着的对话。看完你会更清楚：什么活值得放进 Project，什么活新开一个对话就行。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/5qt_aGyAsKk>，原视频：<https://www.youtube.com/watch?v=5qt_aGyAsKk>
+
+2. **官方课程 · [Working Memory（AI capabilities and limitations）](https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory)**（Claude Academy，整节官方标注 25 分钟）
+   - 看哪里：整节
+   - 为什么看：为什么聊久了会忘前面说的？弄懂这个，就知道什么时候该重开。
+   - 打开方式：点链接到官网看，免费，不登录也能看

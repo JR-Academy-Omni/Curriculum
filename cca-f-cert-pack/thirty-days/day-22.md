@@ -187,3 +187,17 @@
 - D. Keep taking stratified samples of high-confidence items by document type and field, and track the error rate over time.
 
 答案：D。持续对高信心项做分层抽样，才能量出剩余错误率，并发现新的错法。A 会让新错法永远不被发现；B 只看低信心的会漏掉高信心的错；C 只盯一个类型，别的类型出问题就看不到了。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Handle approvals and user input](https://code.claude.com/docs/en/agent-sdk/user-input)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Detect when Claude needs input」
+   - 为什么看：agent 什么时候停下来问人，代码层面怎么接住，看这一节。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方课程 · [Hooks as approval gates（The AI-native SDLC playbook）](https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：整节
+   - 为什么看：把人工批准做成一道真的关卡，而不是写在文档里的愿望。
+   - 打开方式：点链接到官网看，免费，不登录也能看

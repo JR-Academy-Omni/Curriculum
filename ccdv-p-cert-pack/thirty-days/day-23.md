@@ -194,3 +194,17 @@ E. Switch the send tool to a different recipient list.
 - Answer: B and D
 - Explanation: Guardrails default to deny: when the check cannot run, a high-risk action should stop and wait rather than proceed. Recording the denied attempt is also useful, because blocked attempts are evidence. Sending anyway, auto-approving, or changing the recipient list all bypass the control.
 - 解析：护栏默认拒绝：检查跑不起来时，高风险动作应该停下来等，而不是放行。把被拒绝的尝试记下来也有用，被拦下的尝试本身就是线索。照发、自动批准、换收件人名单都等于绕过控制。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Gate: human-in-the-loop with custom tools**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：整份
+   - 为什么看：系统批准这一步怎么写成代码，开发时和上线后两种接法都有。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_gate_human_in_the_loop.ipynb`](../official/claude-cookbooks/managed_agents/CMA_gate_human_in_the_loop.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_gate_human_in_the_loop.ipynb>
+
+2. **官方文档 · [Configure permissions](https://code.claude.com/docs/en/agent-sdk/permissions)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「How permissions are evaluated」
+   - 为什么看：规则、模式、回调谁先谁后，顺序错了护栏就漏。
+   - 打开方式：点链接到官网看，免费

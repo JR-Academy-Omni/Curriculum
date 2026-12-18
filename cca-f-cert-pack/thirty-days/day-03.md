@@ -189,3 +189,22 @@ coordinator 先读学员的需求，把它拆成四路：Glassdoor 评价、公�
 - D. Ignore both names and detect subagents by the length of the prompt.
 
 答案：C。这个工具在 Claude Code v2.1.63 从 Task 改名为 Agent，但工具清单和权限拒绝记录里仍可能留着旧名，检测时两个名字都要认。A、B 各漏了一边，D 没有依据。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Building more effective AI agents**（Anthropic 官方 YouTube，全长 18:58）
+   - 看哪段：9:30–11:40「Building multi-agent systems: orchestrators, subagents, and tool calling」
+   - 为什么看：听 Anthropic 的人讲 orchestrator 和 subagent 怎么分工。前面 8:30 那段讲简单架构的价值，也值得一起听。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/uhJJgc-0iTQ?start=570>，原视频：<https://www.youtube.com/watch?v=uhJJgc-0iTQ&t=570s>
+
+2. **官方文章 · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Architecture overview for Research」
+   - 为什么看：考试六个场景里的“多 agent 研究系统”，官方自己就做过一个，看它为什么这么拆。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 Notebook · Orchestrator-Workers Workflow**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「When to use this workflow」
+   - 为什么看：代码很短，先读“什么时候用”，再看主控怎么把活分出去。
+   - 放在哪：[`official/claude-cookbooks/patterns/agents/orchestrator_workers.ipynb`](../official/claude-cookbooks/patterns/agents/orchestrator_workers.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/orchestrator_workers.ipynb>

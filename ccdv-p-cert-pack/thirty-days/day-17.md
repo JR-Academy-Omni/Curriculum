@@ -187,3 +187,17 @@ E. Write the review with a timeline
 - Answer: A, C
 - Explanation: Revoking credentials and freezing the agent's write permissions are the extra steps for security incidents. Fixed-interval updates, a single incident lead, and a timeline in the review apply to every incident, not just security ones.
 - 解析：撤销并轮换凭据、冻结受影响 agent 的写权限，是安全类事故额外要做的步骤。固定间隔更新状态、指定一个指挥、复盘里写时间线，是所有事故都要做的。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Hill climbing with Claude Code**（Anthropic 官方 YouTube，全长 5:58）
+   - 看哪段：全片
+   - 为什么看：坏例变成用例，分数一次往上爬一点。顺便提醒你五个会让分数骗人的坑。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/rjI-Xieb9v8>，原视频：<https://www.youtube.com/watch?v=rjI-Xieb9v8>
+
+2. **官方 Notebook · The SRE Incident Response Agent**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Step 5: Safety Hooks — Guardrails on Write Operations」
+   - 为什么看：事故里让 agent 动手前，先看它的护栏怎么装。
+   - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/claude_agent_sdk/03_The_site_reliability_agent.ipynb>

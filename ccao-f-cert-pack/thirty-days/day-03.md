@@ -156,3 +156,18 @@ Claude 回了一份五个部分的大纲。我看的第一件事：成本有没�
 - D. Only after the client has read the full proposal.
 
 **答案：A**。结构错了后面全白写，这里最早能发现、改动最便宜。B 格式问题改起来成本低，不是最高价值的检查点。C 标题可以随时改。D 让客户来发现问题，代价最高。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Chain complex prompts」
+   - 为什么看：大任务为什么要拆、什么时候才值得拆，官方说得很短。页面是给开发者写的，只看这一节就够。
+   - 打开方式：点链接到官网看，免费
+
+2. **视频 · Lesson 6: A closer look at Description · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 4:21）
+   - 看哪段：全片
+   - 为什么看：把要做什么、怎么做、怎么配合你都说清楚，拆完的每一步才接得上。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/DmgujoZ1mmk>，原视频：<https://www.youtube.com/watch?v=DmgujoZ1mmk>
+   - 配套图文课：[A closer look at Description（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description)，官方标注 15 分钟

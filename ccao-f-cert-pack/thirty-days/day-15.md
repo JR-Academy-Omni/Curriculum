@@ -254,3 +254,18 @@ Domain 3，先分清是规则、做法、还是计算，再分清是换档位还
 - D. Use a Skill to keep the discussion private.
 
 **答案：A**。不涉及公司数据、不想留痕也不想影响后续回答，无痕聊天正合适。B 事后清理多此一举。C 放进客户的 Project 会混进工作资料。D Skill 不是保密工具。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Course quiz（Claude 101）](https://academy.claude.com/courses/claude-101/certificate-of-completion)**（Claude Academy，整节官方标注 8 分钟）
+   - 看哪里：整份测验
+   - 为什么做：先做咱们的阶段测试。想再练练手，可以做 Claude 101 的官方课程测验，它不是认证考题。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩
+
+2. **视频 · Lesson 3B: Capabilities & limitations · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 7:20）
+   - 看哪段：全片
+   - 为什么看：域 2 错得多，就把“它擅长什么、不擅长什么”这段再看一遍。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/W5cga7xipRI>，原视频：<https://www.youtube.com/watch?v=W5cga7xipRI>
+   - 配套图文课：[Capabilities & limitations（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations)，官方标注 9 分钟

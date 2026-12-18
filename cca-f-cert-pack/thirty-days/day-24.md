@@ -197,3 +197,17 @@
 - D. Pick the longer option, since it is usually more complete.
 
 答案：B。官方的原则是先用最简单能解决的方案，简单的顶不住再加复杂度；前提是它仍然满足题干里的约束。A 和 D 都是在用复杂度和长度壮胆，C 与约束无关。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Creating a Customer Service Agent with Client-Side Tools**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：整份
+   - 为什么看：场景一的活教材。遮住说明，用四步法自己讲一遍它的架构，再对答案。
+   - 放在哪：[`official/claude-cookbooks/tool_use/customer_service_agent.ipynb`](../official/claude-cookbooks/tool_use/customer_service_agent.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/customer_service_agent.ipynb>
+
+2. **官方文章 · [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「When (and when not) to use agents」
+   - 为什么看：场景题最常见的陷阱是方案太重，这一节帮你校准手感。
+   - 打开方式：点链接到官网看，免费

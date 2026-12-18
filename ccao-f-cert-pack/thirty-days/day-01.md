@@ -160,3 +160,18 @@ Claude 很快回了一份条理清楚的建议：先补评估输出，再补 Pro
 - D. Leave it blank and return only if time remains at the end.
 
 **答案：C**。70 题 120 分钟，平均每题不到两分钟；不计分题不标明，所以不能靠题长去猜。先选最可能的、标记、继续，才是稳妥的时间管理。A 错：一道题吃掉太多时间，会挤压其他题。B 错：没有任何依据说长题是不计分题。D 错：留空等于放弃了一个选最可能答案的机会。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：报名要用公司域名邮箱、哪些组织能考，这里有官方原话。账号准备要时间，今天就核对。
+   - 打开方式：点链接到官网看
+
+2. **视频 · Lesson 2B: The 4D Framework · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 5:20）
+   - 看哪段：全片
+   - 为什么看：CCAO-F 很看重“怎么和 AI 分工”。先认识 Delegation、Description、Discernment、Diligence 这四个词，后面天天见。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/W4Ua6XFfX9w>，原视频：<https://www.youtube.com/watch?v=W4Ua6XFfX9w>
+   - 配套图文课：[The 4D Framework（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework)，官方标注 45 分钟

@@ -155,3 +155,17 @@ messages 先放一条 user：「明天去布里斯班出差，要不要带伞？
 - D. The result is ignored silently.
 
 答案：A。解析：上一条 assistant 消息要原样带回去。删掉 tool_use 块后，tool_result 找不到对应的调用，请求会被当作无效请求拒绝。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Creating a Customer Service Agent with Client-Side Tools**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Step 4: Process tool calls and return results」「Step 5: Interact with the chatbot」
+   - 为什么看：写循环卡住时打开它，重点看 `tool_use` 和 `tool_result` 怎么配对。
+   - 放在哪：[`official/claude-cookbooks/tool_use/customer_service_agent.ipynb`](../official/claude-cookbooks/tool_use/customer_service_agent.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/customer_service_agent.ipynb>
+
+2. **官方文档 · [How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「The agentic loop (client tools)」
+   - 为什么看：先读懂这张流程，再动手写，能少改好几遍。
+   - 打开方式：点链接到官网看，免费

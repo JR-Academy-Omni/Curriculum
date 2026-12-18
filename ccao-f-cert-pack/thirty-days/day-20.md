@@ -150,3 +150,17 @@ A，“这是 Claude 分析出来的改进建议，很可靠。”B，“Claude 
 - D. "Initial analysis was supported by Claude; all figures were checked against source data by our analyst, and conclusions were reviewed by the engagement lead."
 
 **答案：D**。D 具体说明了 Claude 的参与、核对的内容和负责人。A 的 fully verified 说得过满，没有说明谁核对了什么。B 太笼统，对方看了不知道哪里需要把关。C 忽视了向干系人讲清楚的必要；是否披露还要看组织政策，但至少要能说明。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [What happens when you talk to AI?](https://academy.claude.com/tutorials/what-happens-when-you-talk-to-ai)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整段短片
+   - 为什么看：五分钟讲清背后发生了什么，学它的讲法，再去跟同事解释。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方课程 · [Claude in action: use-cases by role（Claude 101）](https://academy.claude.com/courses/claude-101/claude-in-action-use-cases-by-role)**（Claude Academy，整节官方标注 2 分钟）
+   - 看哪里：整节
+   - 为什么看：按岗位列了用法，挑一个和你同事相关的当开场，比讲原理管用。
+   - 打开方式：点链接到官网看，免费，不登录也能看

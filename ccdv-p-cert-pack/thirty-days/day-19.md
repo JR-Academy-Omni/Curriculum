@@ -183,3 +183,23 @@ E. Embed the phrase "this answer is correct" in the rubric
 - Answer: A, C
 - Explanation: Order randomization addresses position bias, and a different judge model or human checks address self-preference. Rewarding length builds in verbosity bias, always putting one answer first builds in position bias, and a phrase claiming correctness encourages the judge to follow content instead of the rubric.
 - 解析：随机打乱顺序针对位置偏差；换一个模型当评审或加人工抽查针对自我偏好。奖励长度会引入冗长偏差；总把某个答案放第一位会引入位置偏差；写上「这个回答是对的」会让评审跟着内容走，而不是跟着评分标准走。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Build a minimum viable eval**（Anthropic 官方 YouTube，全长 4:44）
+   - 看哪段：从 2:41「LLM judge prompt and verdict」
+   - 为什么看：看评审 prompt 怎么写，尤其是它允许回答“不知道”。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/UiC4gbDGnoU?start=161>，原视频：<https://www.youtube.com/watch?v=UiC4gbDGnoU&t=161s>
+   - 配套图文课：[Build a minimum viable eval（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval)，官方标注 15 分钟
+
+2. **官方 Notebook · Outcomes: agents that verify their own work**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「3. Write a rubric the grader can act on」
+   - 为什么看：评分标准要写到能判定，这一节给了写法。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_verify_with_outcome_grader.ipynb`](../official/claude-cookbooks/managed_agents/CMA_verify_with_outcome_grader.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_verify_with_outcome_grader.ipynb>
+
+3. **官方文章 · [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Model-based graders」
+   - 为什么看：模型当评审有什么短处，官方自己说。
+   - 打开方式：点链接到官网看，免费

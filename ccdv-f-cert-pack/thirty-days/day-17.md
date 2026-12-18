@@ -149,3 +149,18 @@
 - D. Use structured output with a JSON schema.
 
 答案：D。解析：要固定结构时，用结构化输出约束形状，比在 prompt 里反复强调可靠得多。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Iterate the prompt before you upgrade the model**（Anthropic 官方 YouTube，全长 3:25）
+   - 看哪段：全片
+   - 为什么看：先看失败的用例，再加三行 prompt，然后重跑。和今天的练习步骤一模一样。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/4czF_ac02ic>，原视频：<https://www.youtube.com/watch?v=4czF_ac02ic>
+   - 配套图文课：[Iterate the prompt before you upgrade the model（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/iterate-the-prompt-before-you-upgrade-the-model)，官方标注 10 分钟
+
+2. **官方教程 · [Write a prompt your app can ship](https://academy.claude.com/tutorials/write-a-prompt-your-app-can-ship)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整节
+   - 为什么看：十分钟把一条含糊的 prompt 改到能上线，适合当热身。
+   - 打开方式：点链接到官网看，免费，不登录也能看

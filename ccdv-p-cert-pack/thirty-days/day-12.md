@@ -178,3 +178,17 @@ D. Returning a fixed opening-hours message
 - Answer: B
 - Explanation: Agent-style search lets the model decide what to search and search again after reading results, which suits tasks that span several sources. The other tasks have clear questions answered by one retrieval, where single-step retrieval is cheaper and more predictable.
 - 解析：agent 式搜索让模型自己决定搜什么、看完结果再搜，适合要跨多个来源拼答案的任务。其他三个问题明确，一次检索就能回答，单次检索更便宜、更可预测。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Enhancing RAG with Contextual Retrieval**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Contextual BM25: Hybrid Search」「Reranking」
+   - 为什么看：召回一步步变好，每一步都有评测数字。先看结果，再决定值不值得加。
+   - 放在哪：[`official/claude-cookbooks/capabilities/contextual-embeddings/guide.ipynb`](../official/claude-cookbooks/capabilities/contextual-embeddings/guide.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/capabilities/contextual-embeddings/guide.ipynb>
+
+2. **官方文章 · [Introducing Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Performance improvements」
+   - 为什么看：没时间跑代码，就看这一节的对比。
+   - 打开方式：点链接到官网看，免费

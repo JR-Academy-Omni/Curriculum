@@ -171,3 +171,22 @@ MCP server 提供 tools、resources、prompts：工具模型调，资源应用�
 - D. Adding the full method to every system prompt.
 
 答案：B。解析：「知道怎么做一类事」而且偶尔才用，适合打包成 Skill 按需加载。写进每次的 system prompt 会一直占上下文。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [Introducing MCP（Introduction to Model Context Protocol）](https://academy.claude.com/courses/introduction-to-model-context-protocol/introducing-mcp)**（Claude Academy，整节官方标注 2 分钟）
+   - 看哪里：整节
+   - 为什么看：两分钟先认清 MCP 到底省了什么事。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方课程 · [State and the StreamableHTTP transport（Model Context Protocol: Advanced topics）](https://academy.claude.com/courses/model-context-protocol-advanced-topics/state-and-the-streamablehttp-transport)**（Claude Academy，整节官方标注 2 分钟）
+   - 看哪里：整节
+   - 为什么看：stdio 还是 HTTP，多台机器部署时差别就出来了。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+3. **官方文档 · [Extend Claude Code](https://code.claude.com/docs/en/features-overview)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Compare similar features」
+   - 为什么看：内建工具、Skills、MCP 怎么选，看这张对照。
+   - 打开方式：点链接到官网看，免费

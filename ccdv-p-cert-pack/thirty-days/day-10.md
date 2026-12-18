@@ -219,3 +219,17 @@ D. Retry every 429 immediately, without waiting.
 - Answer: A, C
 - Explanation: Better cache hits mean fewer input tokens count toward the input limit for most current models, and a client-side token bucket smooths traffic so fewer requests hit the limit at all. Removing headers hides the problem, and immediate retries add load while the limit is exhausted.
 - 解析：缓存命中更高，对多数当前模型来说计入输入限额的 token 就更少；客户端令牌桶让流量更平滑，撞到限额的请求也更少。去掉响应头只会让问题看不见，立刻重试则会在额度耗尽时增加负载。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Cache-aware ITPM」
+   - 为什么看：缓存读取算不算进限额，今天最容易考的一点就在这。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Response headers」
+   - 为什么看：做背压要读的数字，都在响应头里。
+   - 打开方式：点链接到官网看，免费

@@ -155,3 +155,17 @@ key 不进客户端，也不进仓库；客户端请求你的服务端，由服�
 - D. A workspace API key can create other keys.
 
 答案：B。解析：workspace 的 API key 用来调用模型；Admin key 用来管理组织，权限大得多，不该出现在应用代码里。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「The proxy pattern」
+   - 为什么看：key 不给客户端也不给 agent，让代理去加。今天画架构就照它。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「API keys」
+   - 为什么看：分清普通 key 和管理用的权限，考题常拿这两样混你。
+   - 打开方式：点链接到官网看，免费

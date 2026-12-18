@@ -190,3 +190,17 @@ E. It replaces the need for evaluation sets
 - Answer: A and B
 - Explanation: Tagging failures yields a ranking by share and makes group comparison possible, which together point to the most valuable fix. It does not remove the need for instrumentation, does not change retry outcomes, and does not replace evaluation sets.
 - 解析：给失败归因打标签，能得到按占比排序的原因排行榜，也能比较不同群体，两者合起来指出最值得修的地方。它不能取代埋点，不会改变重试结果，也不能取代评估集。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · The SRE Incident Response Agent**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：整份
+   - 为什么看：让 agent 去查一次真实感很强的线上事故，看它先看哪些数据、后看哪些。
+   - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/claude_agent_sdk/03_The_site_reliability_agent.ipynb>
+
+2. **官方 Notebook · Trace Claude API requests and Managed Agents sessions with OpenTelemetry**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「How to read this span」「How to read a session trace」
+   - 为什么看：读一条 trace 的基本功，今天先把单条读顺，再谈聚合。
+   - 放在哪：[`official/claude-cookbooks/observability/opentelemetry_tracing.ipynb`](../official/claude-cookbooks/observability/opentelemetry_tracing.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/observability/opentelemetry_tracing.ipynb>

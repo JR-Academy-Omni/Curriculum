@@ -171,3 +171,17 @@ D. Fill in a plausible order status so that the conversation can continue
 - Answer: C
 - Explanation: A tool failure should be handed back to the model as a clear error result with is_error, which lets it choose another path or report the problem. Silent infinite retries hang the loop, discarding the task wastes work, and inventing a status gives the user false information.
 - 解析：工具失败要把清楚的错误作为工具结果带 is_error 交还给模型，让它换办法或如实告诉用户。无限静默重试会让循环挂住，丢弃任务浪费工作，编造订单状态会给用户错误信息。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「MCP toolset configuration」
+   - 为什么看：只开需要的工具，配置长这样。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 Notebook · Prompt Versioning and Rollback**（anthropics/claude-cookbooks，MIT 许可，预留 25 分钟）
+   - 看哪里：「Ship version 2」「Score version 2」「Roll back」
+   - 为什么看：发新版、打分、发现变差、退回去。今天讲的变更流程，它用代码走完一遍。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_prompt_versioning_and_rollback.ipynb`](../official/claude-cookbooks/managed_agents/CMA_prompt_versioning_and_rollback.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_prompt_versioning_and_rollback.ipynb>

@@ -188,3 +188,22 @@ E. Delete the audit log so the poisoned content cannot be traced.
 - Answer: A and C
 - Explanation: Memory poisoning is dangerous because it persists, so writes need controls, and memory or tool content should never be treated as higher-trust instructions. Open write access makes it worse, temperature does not address trust, and removing audit evidence removes the ability to detect and clean up.
 - 解析：记忆投毒的危险在于会一直生效，所以写入要有限制和检查，记忆和工具返回的内容也不能被当成高信任的指令。放开写入只会更糟；调温度和信任无关；删审计日志就失去了发现和清理的依据。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Indirect prompt injection」
+   - 为什么看：先看官方对间接注入的建议，再去拆那三样。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Threat model」
+   - 为什么看：外泄是怎么发生的，从威胁模型看最清楚。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 Notebook · Review your agents' sessions for security issues with Claude**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「1. Describe what each agent may do」「What this does and doesn't do」
+   - 为什么看：让 Claude 翻其他 agent 的会话找可疑动作。也记得看它做不到什么。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_agent_security_review.ipynb`](../official/claude-cookbooks/managed_agents/CMA_agent_security_review.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_agent_security_review.ipynb>

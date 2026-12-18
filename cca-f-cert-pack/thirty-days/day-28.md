@@ -193,3 +193,17 @@
 - D. Cancel and ask Pearson to refund within an hour.
 
 答案：C。域 1 权重最高，还在一半上下，往后改几天比硬上划算。考场最晚考前 48 小时改期，改期保留原价。A 把正确率当成量表分，是错的。B 会错过 48 小时的期限，费用作废。D 的说法不对，改期不用退款，取消后的退款也需要 7–10 个工作日。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Course quiz（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/course-quiz)**（Claude Academy，整节官方标注 3 分钟）
+   - 看哪里：整份测验
+   - 为什么做：模考 B 做完，第三域还不踏实就用这份小测再摸一下底。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩
+
+2. **官方文档 · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)**（Claude Code文档，预留 20 分钟）
+   - 看哪里：按目录挑需要的一节
+   - 为什么看：挑你仍然会错的那一节看，不用从头读。
+   - 打开方式：点链接到官网看，免费

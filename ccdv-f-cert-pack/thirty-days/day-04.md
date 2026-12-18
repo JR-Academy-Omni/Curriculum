@@ -157,3 +157,17 @@ HTTP 200 只说明请求成功，不说明回答完整。
 - D. The model merges both calls into one.
 
 答案：C。解析：每个 tool_use 都要有对应 id 的 tool_result。漏掉一个，下一次请求会作为 invalid request 被拒。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Stop reason values」
+   - 为什么看：今天六个值全在这里，每个都写了该怎么处理。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Stop reasons versus errors」
+   - 为什么看：HTTP 200 不等于答完了，官方专门用一节讲这件事。
+   - 打开方式：点链接到官网看，免费

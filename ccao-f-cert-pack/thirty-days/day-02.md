@@ -148,3 +148,18 @@ Claude 回了一封很标准的邮件：亲爱的学员，您好，感谢您的�
 - D. "Make the summary longer so that nothing is missed."
 
 **答案：C**。明确“只用材料里的内容，没写的就说没写”，才是对源材料划边界。A 是泛泛的提醒，没有给出可执行的边界。B 让语气更肯定，反而可能掩盖编造。D 拉长篇幅会给编造更多空间。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Lesson 7: Effective prompting techniques (Deep Dive) · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 11:54）
+   - 看哪段：全片
+   - 为什么看：把背景、例子、步骤、格式这些写法一次讲清，正好用来检查你今天写的 prompt。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/2YCaBqP8muw>，原视频：<https://www.youtube.com/watch?v=2YCaBqP8muw>
+   - 配套图文课：[Effective prompting techniques（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques)，官方标注 15 分钟
+
+2. **官方课程 · [Getting better results（Claude 101）](https://academy.claude.com/courses/claude-101/getting-better-results)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整节
+   - 为什么看：看“常见问题和解法”那一节，和自己平时的提问对号入座。
+   - 打开方式：点链接到官网看，免费，不登录也能看

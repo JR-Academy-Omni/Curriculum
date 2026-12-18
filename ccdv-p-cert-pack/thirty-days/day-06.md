@@ -199,3 +199,17 @@ D. Only whether the model has a larger context window on the target platform.
 - Answer: A
 - Explanation: Feature availability, beta access and quota management can differ across platforms, and some features that need server-side state are unavailable under zero data retention. B is irrelevant, C is wrong because release timing can differ, and D checks a different constraint than the one at risk.
 - 解析：各平台功能上线时间、可用的 beta 功能、配额管理可能不同，需要服务端存状态的功能在零数据保留下也可能用不了，所以要先核对这两件事。B 与问题无关，C 的前提不成立，D 查的是另一条约束。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [One request, a workflow, or an agent](https://academy.claude.com/tutorials/one-request-a-workflow-or-an-agent)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：「Move to an agent only when you can't」
+   - 为什么看：从简单往复杂走的顺序，官方也这么教。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **视频 · Building more effective AI agents**（Anthropic 官方 YouTube，全长 18:58）
+   - 看哪段：6:40–9:30「The evolution of workflows and agents」和「The value of simple agent architectures」
+   - 为什么看：两段连着听，三分钟不到，讲的就是“别急着放开”。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/uhJJgc-0iTQ?start=400>，原视频：<https://www.youtube.com/watch?v=uhJJgc-0iTQ&t=400s>

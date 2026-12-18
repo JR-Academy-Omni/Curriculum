@@ -186,3 +186,17 @@ E. The browser used by the customer
 - Answer: A and B
 - Explanation: Cache read and write tokens show when the hit rate changed, and the prompt and tool set versions show which change altered the prefix. An email address, question length or browser say nothing about which release changed the cached prefix.
 - 解析：缓存读写 token 能看出命中率在何时变化，提示词和工具集版本能指出是哪次变更改了前缀。邮箱、问题长度、浏览器都说明不了是哪次发布动了被缓存的前缀。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Trace Claude API requests and Managed Agents sessions with OpenTelemetry**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「2. Trace a Messages API request」「Taking this to production」
+   - 为什么看：一次请求该记哪些字段，跟着代码看一遍就有底了。
+   - 放在哪：[`official/claude-cookbooks/observability/opentelemetry_tracing.ipynb`](../official/claude-cookbooks/observability/opentelemetry_tracing.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/observability/opentelemetry_tracing.ipynb>
+
+2. **官方文档 · [Observability with OpenTelemetry](https://code.claude.com/docs/en/agent-sdk/observability)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Control sensitive data in exports」
+   - 为什么看：日志留多少、哪些不能留，这一节专门讲。
+   - 打开方式：点链接到官网看，免费

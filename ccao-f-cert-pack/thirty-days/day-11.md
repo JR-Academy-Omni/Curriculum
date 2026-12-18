@@ -156,3 +156,22 @@ Claude 回来的大意是：转化率要代码执行，因为要算得准；推�
 - D. Ask in a normal chat, because the task is a one-off and needs none of that setup.
 
 **答案：D**。一次性的小问题，普通对话就够。A 以为越多越好，其实是浪费，也是干扰项常见写法。B 的 research 是多来源调研，措辞问题用不上。C 只问一次，没必要打包成 Skill。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [Research for deep dives（Claude 101）](https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：「When to use Research」
+   - 为什么看：什么时候该开 Research，什么时候普通搜索就够。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方课程 · [Working with skills（Claude 101）](https://academy.claude.com/courses/claude-101/working-with-skills)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：整节
+   - 为什么看：重复的做法交给 Skill。看完再给你的任务选功能组合。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+3. **官方教程 · [Choosing between Claude Cowork or Chat](https://academy.claude.com/tutorials/choosing-between-claude-cowork-or-chat)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整节
+   - 为什么看：同一件事在聊天里做还是交给 Cowork，五分钟有答案。
+   - 打开方式：点链接到官网看，免费，不登录也能看

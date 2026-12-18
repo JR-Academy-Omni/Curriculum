@@ -187,3 +187,23 @@ Glob。找文件名用 Glob，搜文件内容才用 Grep。
 - D. Read the whole file, then use Write to save the corrected content.
 
 答案：D。Edit 靠唯一的一段文字定位，定位不了时，退回先 Read 整份、再 Write 写回。A 会波及整个仓库；B 靠记忆重建会丢内容；C 没有改变定位不唯一这个根因。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · MCP in Claude Code**（Anthropic 官方 YouTube，全长 3:37）
+   - 看哪段：全片
+   - 为什么看：加 server、给团队定作用域、控制上下文开销，三分多钟讲完今天的上半场。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/kkBFmwkDzdo>，原视频：<https://www.youtube.com/watch?v=kkBFmwkDzdo>
+   - 配套图文课：[MCP（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/mcp)，官方标注 6 分钟
+
+2. **官方文档 · [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「MCP installation scopes」
+   - 为什么看：写 `.mcp.json` 思路前读这一节，别把个人配置塞进团队仓库。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方课程 · [Defining resources（Introduction to Model Context Protocol）](https://academy.claude.com/courses/introduction-to-model-context-protocol/defining-resources)**（Claude Academy，整节官方标注 8 分钟）
+   - 看哪里：整节
+   - 为什么看：tools 和 resources 老是分不清？看它怎么定义一个 resource，就有感觉了。
+   - 打开方式：点链接到官网看，免费，不登录也能看

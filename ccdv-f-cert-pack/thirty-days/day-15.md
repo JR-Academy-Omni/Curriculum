@@ -181,3 +181,17 @@ usage 四个字段：普通输入、缓存写入、缓存读取、输出。先�
 - D. Add more tools.
 
 答案：A。解析：大头是输出，就从输出下手：限定格式和长度。缓存省的是输入，这里已经做得不错，再加也省不了多少。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Prompt caching with the Claude API**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Example 3: Explicit cache breakpoints」「Choosing an approach」
+   - 为什么看：三种用法都能跑，盯着 `usage` 里的缓存读写数字看，比背规则快。
+   - 放在哪：[`official/claude-cookbooks/misc/prompt_caching.ipynb`](../official/claude-cookbooks/misc/prompt_caching.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/prompt_caching.ipynb>
+
+2. **官方文档 · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「What invalidates the cache」
+   - 为什么看：缓存不命中，十有八九能在这张表里找到原因。
+   - 打开方式：点链接到官网看，免费

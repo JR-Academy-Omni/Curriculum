@@ -200,3 +200,22 @@ D. Store the entry in a larger context window instead of a file.
 - Answer: A, C
 - Explanation: Recording the source and reviewing entries makes a poisoned note visible, and per-user or per-tenant isolation limits how far it can spread. Reading a memory is not authorization, so B is the opposite of the right rule. D does not address trust at all.
 - 解析：记录来源并定期审看重要条目，能让被投毒的记忆条目被发现；按用户或租户隔离，限制它能影响的范围。读到记忆不等于获得授权，B 正好相反；D 跟信任问题无关。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Context editing and prompt caching」
+   - 为什么看：清理上下文会不会打掉缓存，答案在这一节。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 Notebook · Context Engineering for AI Agents: Memory vs. Compaction vs. Tool Clearing**（anthropics/claude-cookbooks，MIT 许可，预留 25 分钟）
+   - 看哪里：「Compaction」「Tool-Result Clearing」「Memory Tool」
+   - 为什么看：同一个研究 agent，压缩、清理、记忆三样各跑一遍，比的是数字。
+   - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/context_engineering/context_engineering_tools.ipynb>
+
+3. **官方文档 · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Security considerations」
+   - 为什么看：记忆要当不可信输入管，官方提醒了几件事。
+   - 打开方式：点链接到官网看，免费

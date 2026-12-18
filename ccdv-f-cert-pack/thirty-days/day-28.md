@@ -177,3 +177,12 @@
 - D. Mock exams are drawn from the official item bank.
 
 答案：B。解析：平台模考不是官方题库，分数不能换算成官方量表分，也不保证通过。它的价值在于按域复盘、找出薄弱点。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Final Assessment（Building with the Claude API）](https://academy.claude.com/courses/building-with-the-claude-api/final-assessment)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：整份测验
+   - 为什么做：先按考试条件做完模考 A。想加练再做这份官方课程测验，它不是认证考题。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩

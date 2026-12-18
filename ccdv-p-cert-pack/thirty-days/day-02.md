@@ -220,3 +220,17 @@ D. April 1; the next attempt is free.
 - Answer: B
 - Explanation: After the first failed attempt the wait is 14 days, so the earliest retake is March 15. The wait grows to 30 days and then 90 days. A maximum of 4 attempts applies per exam in a rolling 12 months, and every attempt is paid.
 - 解析：第一次没通过要等 14 天，最早 3 月 15 日。之后等待期是 30 天、90 天。滚动 12 个月内同一门最多 4 次，每次都要交考试费。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：报名资格、重考、续证，逐条对官方口径。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [Claude 认证考试页（Pearson VUE）](https://www.pearsonvue.com/us/en/anthropic.html)**（预留 5 分钟）
+   - 看哪里：考试介绍、约考和改期几段
+   - 为什么看：约考和结账在这里，顺手看看线上监考的要求。
+   - 打开方式：点链接到官网看

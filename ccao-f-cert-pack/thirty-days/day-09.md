@@ -163,3 +163,18 @@ Claude 写得很顺，里面有一句：“试用期内按月发放 80% 的薪�
 - D. Send it with a note saying the content was drafted by AI.
 
 **答案：C**。税务处理既涉及钱，又超出顾问自己的专业范围，需要交给有资格的人确认。A 靠 Claude 的自评。B 她没有资格判断，读几遍也没用。D 标注来源不会让内容变得正确，责任也不会因此转移。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Lesson 10: A closer look at Diligence · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 6:51）
+   - 看哪段：全片
+   - 为什么看：最后署名的是你。看看对结果负责具体要做哪几件事。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/QbLf2zb3oPc>，原视频：<https://www.youtube.com/watch?v=QbLf2zb3oPc>
+   - 配套图文课：[A closer look at Diligence（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence)，官方标注 20 分钟
+
+2. **官方教程 · [Writing an AI diligence statement](https://academy.claude.com/tutorials/writing-an-ai-diligence-statement)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：「Five elements to include」
+   - 为什么看：交付物要说明用了 AI，可以照这五项写。
+   - 打开方式：点链接到官网看，免费，不登录也能看

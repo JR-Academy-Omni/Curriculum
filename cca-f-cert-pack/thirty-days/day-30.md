@@ -201,3 +201,17 @@
 - D. Not allowed: exam content is confidential, so note only your own weak areas, never the questions.
 
 答案：D。考题、选项、场景都是 Anthropic 的机密财产，禁止以任何形式记录、复制或外传，违规会导致成绩作废、证书吊销和禁考。考后只记“我哪些点不熟”这样的自我诊断。A、B、C 都给了不存在的例外。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：考完先记下证书到期日，续证办法在这页找得到。
+   - 打开方式：点链接到官网看
+
+2. **视频 · Reflecting on a year of Claude Code**（Anthropic 官方 YouTube，全长 18:07）
+   - 看哪段：全片
+   - 为什么看：考完放松看看：Claude Code 的负责人回顾这一年怎么走过来的，也想想你下一步要做什么。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/Hth_tLaC2j8>，原视频：<https://www.youtube.com/watch?v=Hth_tLaC2j8>

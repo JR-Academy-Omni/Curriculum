@@ -162,3 +162,18 @@ Claude 回得挺全，指出发邮件这一步撤不回，评价讲师影响到�
 - D. Let Claude send the newsletter directly to save the editing step.
 
 **答案：A**。起草用 AI、人审阅、按公司政策披露，是加防护后适合。B 把“人改过”当成免除披露的理由，政策并没有这样说。C 过度否定。D 取消了人的复核，把发送这个不可撤回的动作交给 AI。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [Usage Policy（Anthropic 使用政策）](https://www.anthropic.com/legal/aup)**（预留 15 分钟）
+   - 看哪里：整篇
+   - 为什么看：今天的用例判断要对照它。重点看禁止的用途，以及高风险场景要加什么要求。
+   - 打开方式：点链接到官网看
+
+2. **视频 · Lesson 3B: Capabilities & limitations · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 7:20）
+   - 看哪段：全片
+   - 为什么看：先知道它能力的边，再谈适不适合交给它。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/W5cga7xipRI>，原视频：<https://www.youtube.com/watch?v=W5cga7xipRI>
+   - 配套图文课：[Capabilities & limitations（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations)，官方标注 9 分钟

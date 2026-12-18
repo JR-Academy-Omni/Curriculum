@@ -163,3 +163,17 @@ subagent 只知道你写给它的东西，交接说明写全：目标、标准�
 - D. Any runtime, because the constraint does not affect the choice.
 
 答案：A。解析：数据和工具必须留在自己的网络里，偏向自托管 Agent SDK（或自己写循环）。托管沙箱由 Anthropic 运行，不满足这条约束。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [Using subagents effectively（Introduction to subagents）](https://academy.claude.com/courses/introduction-to-subagents/using-subagents-effectively)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整节
+   - 为什么看：什么时候拆有好处，什么时候反而添乱。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方文档 · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Compare the Agent SDK to other Claude tools」
+   - 为什么看：自己写循环、Agent SDK、Managed Agents 选哪个，对照着看。
+   - 打开方式：点链接到官网看，免费

@@ -229,3 +229,17 @@ D. Ask users to re-submit the whole task after each interruption.
 - Answer: A
 - Explanation: Self-hosting the loop gives full control over flow and where state lives, which suits data-residency and zero-data-retention requirements. Managed Agents suit teams that prefer not to maintain the loop, state and sandbox, but the constraint here points the other way. Context-only state and resubmission do not provide durable execution.
 - 解析：自己托管循环，流程和状态存放位置都由你控制，适合数据驻留和零数据保留的要求。Managed Agents 适合不想自己维护循环、状态和沙箱的团队，但这道题的约束指向另一边。只靠上下文窗口或让用户重新提交，都不是持久执行。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文章 · [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Agent failure modes and solutions」
+   - 为什么看：长任务断在哪、怎么接上，官方列了坏法和对策。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Hosting the Agent SDK](https://code.claude.com/docs/en/agent-sdk/hosting)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Choose a session pattern」
+   - 为什么看：状态放哪，先看有哪几种会话模式。
+   - 打开方式：点链接到官网看，免费

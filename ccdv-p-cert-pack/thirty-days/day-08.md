@@ -258,3 +258,17 @@ D. HTTP 200 with stop_reason: "max_tokens"
 - Answer: B, D
 - Explanation: A refusal and a truncation will repeat for an identical request, so they need a different handling: a human or compliant path for refusals, and a higher limit, continuation or shorter output for truncation. A 429 and a 529 are temporary conditions that can clear with backoff.
 - 解析：拒绝和截断对同一个请求会重复出现，要换处理方式：拒绝走人工或合规路径，截断要提高上限、续写或缩短输出。429 和 529 是临时状况，退避后有可能恢复。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Claude API errors](https://platform.claude.com/docs/en/api/errors)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「HTTP errors」
+   - 为什么看：第一层：按状态码分。哪些重试有用，这里看得出来。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Stop reasons versus errors」
+   - 为什么看：第二层：请求成功了，结果却没完。两层别混。
+   - 打开方式：点链接到官网看，免费

@@ -226,3 +226,22 @@ D. Remove the structured return format so the worker can respond freely.
 - Answer: A, B
 - Explanation: Per-task budgets stop one stuck worker from burning the whole budget, and isolating the failure lets the rest of the run continue. Merging workers removes parallelism and isolation, and dropping the return format makes the results harder to validate.
 - 解析：每个子任务单独设 token 和轮次预算，可以防止一个卡住的工人烧光整笔预算；把失败隔离到那一片，其余部分才能继续。合并成一个 agent 会丧失并行和隔离，去掉返回格式则让结果更难校验。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Tool, skill, or subagent? Decomposing an agent that outgrew its prompt**（Anthropic 官方 YouTube，全长 45:06）
+   - 看哪段：全片
+   - 为什么看：现场把一个四百多行 prompt 的 agent 拆开，每拆一步都跑评估。有空看全，没空先看前十分钟。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/mWvtOHlZM-I>，原视频：<https://www.youtube.com/watch?v=mWvtOHlZM-I>
+
+2. **官方文章 · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Benefits of a multi-agent system」
+   - 为什么看：多 agent 换来什么、又多花了什么，拆之前先算这笔账。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 Notebook · Orchestrator-Workers Workflow**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Limitations & Considerations」
+   - 为什么看：代码跑通不难，难的是这一节写的限制。
+   - 放在哪：[`official/claude-cookbooks/patterns/agents/orchestrator_workers.ipynb`](../official/claude-cookbooks/patterns/agents/orchestrator_workers.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/orchestrator_workers.ipynb>

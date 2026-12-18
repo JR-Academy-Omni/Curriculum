@@ -195,3 +195,23 @@ E. Reuse the evaluation items in the system prompt as examples
 - Answer: A, C
 - Explanation: Agent evaluation should check constraints and cost as well as the result. Forcing one exact tool order fails equally valid paths, grading only the final answer misses forbidden actions and wasted turns, and copying evaluation items into the prompt contaminates the set.
 - 解析：评估 agent 除了结果，还要看约束和成本。强制固定的工具顺序，会把同样正确的路径判成失败；只看最终答案，会漏掉越权动作和白白多花的轮数；把评估题抄进提示词会污染评估集。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
+   - 看哪段：0:00–1:57「CI gates and Batch API runs」和「Blocked pull request and the fix」
+   - 为什么看：评估分不够，PR 就合不进去。两分钟看清门禁怎么工作。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/qpSyAg0_lHY>，原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY>
+   - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟
+
+2. **官方 Notebook · Building Evals**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Parts of an Eval」「Eval Grading Methods」
+   - 为什么看：打分方式怎么选，代码都给好了。
+   - 放在哪：[`official/claude-cookbooks/misc/building_evals.ipynb`](../official/claude-cookbooks/misc/building_evals.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/building_evals.ipynb>
+
+3. **官方文章 · [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Capability vs. regression evals」
+   - 为什么看：探能力和防退步是两种评估，别用一套打天下。
+   - 打开方式：点链接到官网看，免费

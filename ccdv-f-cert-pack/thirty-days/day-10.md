@@ -177,3 +177,22 @@
 - D. Retries are not allowed by the API.
 
 答案：C。解析：超时不代表服务端没处理。带副作用的操作直接重试，可能把同一件事做两遍。重试前要先确认上一次有没有执行，或让操作能识别重复请求。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Claude API errors](https://platform.claude.com/docs/en/api/errors)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「HTTP errors」
+   - 为什么看：先看是哪种错，再决定改请求、等一等还是退避重试。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Response headers」
+   - 为什么看：该等多久，响应头会告诉你，别自己拍脑袋。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 Notebook · Batch Processing with Message Batches API**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Example 1: Basic Batch Processing」
+   - 为什么看：不着急的活走批量，看一遍最小流程就够今天用。
+   - 放在哪：[`official/claude-cookbooks/misc/batch_processing.ipynb`](../official/claude-cookbooks/misc/batch_processing.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/batch_processing.ipynb>

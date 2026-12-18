@@ -172,3 +172,18 @@ Claude 回了 7 条。我不看格式，先拿纪要对。
 - D. Have a second Claude chat regenerate the list and compare both.
 
 **答案：B**。内部头脑风暴，没有事实要核，出错后果小，扫一眼挑一挑就行。A 和 C 把核实投入放在了不需要的地方。D 多生成一遍并不会带来更多判断。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Lesson 8: A closer look at Discernment · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 5:23）
+   - 看哪段：全片
+   - 为什么看：拿到输出先别急着用。五分多钟，教你从结果、过程、表现三个角度判断。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/Y0KidGr9Z2Y>，原视频：<https://www.youtube.com/watch?v=Y0KidGr9Z2Y>
+   - 配套图文课：[A closer look at Discernment（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment)，官方标注 20 分钟
+
+2. **官方教程 · [Anthropic Education Report: How people check Claude's work](https://academy.claude.com/tutorials/discernment-toolkit)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：「Building your discernment toolkit」
+   - 为什么看：里面有能直接照做的检查办法，拿今天的三份输出试一遍。
+   - 打开方式：点链接到官网看，免费，不登录也能看

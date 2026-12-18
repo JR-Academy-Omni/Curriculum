@@ -191,3 +191,17 @@
 - D. As irrelevant to the domain being tested.
 
 答案：A。“绝不”是硬要求，要用 hook 或权限规则这类确定性机制。prompt 是概率性的，能提高遵守率，压不到零。B 把概率当成保证；C 降 temperature 不改变这一点；D 这正是第一域可靠性最爱出的干扰项。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Quiz on Agents and Workflows（Building with the Claude API）](https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-agents-and-workflows)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整份测验
+   - 为什么做：官方课里的小测，拿来热身。它不是认证考题，错了就回到对应那天补。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩
+
+2. **视频 · Building headless automation with Claude Code · Code w/ Claude**（Anthropic 官方 YouTube，全长 20:58）
+   - 看哪段：全片
+   - 为什么看：六个场景里的 CI/CD 和开发者生产力还没底？看这场现场讲解，边看边记它用了哪些控制手段。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/dRsjO-88nBs>，原视频：<https://www.youtube.com/watch?v=dRsjO-88nBs>

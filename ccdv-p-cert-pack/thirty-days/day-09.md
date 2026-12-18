@@ -210,3 +210,17 @@ D. HTTP 429 rate_limit_error on the primary path while the backup path has spare
 - Answer: A, D
 - Explanation: Overload and rate limiting are conditions of the primary path that a different path may avoid. A refusal and a truncation come from the request itself, so the backup model would refuse or truncate again and the extra call is wasted.
 - 解析：过载和限流是主路径自身的状况，换一条路有可能避开。拒绝和截断来自请求本身，备用模型同样会拒绝或截断，多一次调用就是白花钱。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Picking a fallback approach」
+   - 为什么看：拒绝以后换谁接、在哪一层换，官方给了选法。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [API overview](https://platform.claude.com/docs/en/api/overview)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Claude API versus cloud platforms」
+   - 为什么看：换平台兜底之前，先知道两边功能不完全一样。
+   - 打开方式：点链接到官网看，免费

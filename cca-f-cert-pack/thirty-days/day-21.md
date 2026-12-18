@@ -199,3 +199,23 @@
 - D. Keep figures, dates, quotes and their sources in a separate block outside the summarised history.
 
 答案：D。摘要会把数字、日期和原话压成含糊的一句，这些事实要放在摘要外面。A 更短只会丢更多；B 是靠措辞，不是靠结构；C 会丢掉更早的所有信息。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Context Management in Claude Code**（Anthropic 官方 YouTube，全长 3:30）
+   - 看哪段：全片
+   - 为什么看：什么时候 `/compact`、什么时候 `/clear`，三分半讲清。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/eW3oTyfeWZ0>，原视频：<https://www.youtube.com/watch?v=eW3oTyfeWZ0>
+   - 配套图文课：[Context management（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/context-management)，官方标注 7 分钟
+
+2. **官方 Notebook · Automatic Context Compaction**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「When NOT to Use Compaction」「When TO Use Compaction」
+   - 为什么看：同一批客服工单，开压缩和不开各跑一次。先读结尾这两节，考试问的就是取舍。
+   - 放在哪：[`official/claude-cookbooks/tool_use/automatic-context-compaction.ipynb`](../official/claude-cookbooks/tool_use/automatic-context-compaction.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/automatic-context-compaction.ipynb>
+
+3. **官方文章 · [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Context engineering for long-horizon tasks」
+   - 为什么看：长任务的几种办法放在一起比较，适合拿来补判据卡。
+   - 打开方式：点链接到官网看，免费

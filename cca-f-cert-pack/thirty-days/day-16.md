@@ -189,3 +189,17 @@
 - D. "Report a comment only when you can name the line and an input that triggers the bug; skip style preferences."
 
 答案：D。D 给出了触发条件和跳过范围，任何人拿到都能检查。A、B、C 都是态度词：“资深工程师在意的”“最佳判断”“小心”都需要模型自己去解释。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Be clear and direct」
+   - 为什么看：把“仔细一点”换成能检查的要求，官方的写法对比在这里。
+   - 打开方式：点链接到官网看，免费
+
+2. **视频 · Claude Code Review, explained**（Anthropic 官方 YouTube，全长 6:57）
+   - 看哪段：全片
+   - 为什么看：Anthropic 做 Code Review 的两位负责人讲，怎么让 agent 报出来的问题值得信。听完再改你的 review prompt。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/ghg9q7ptPtg>，原视频：<https://www.youtube.com/watch?v=ghg9q7ptPtg>

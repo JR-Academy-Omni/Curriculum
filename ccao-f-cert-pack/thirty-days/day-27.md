@@ -160,3 +160,17 @@ Claude 的回答会说：政策只覆盖了客户资料，没有覆盖“员工�
 - D. Run the same ranking three times and send the most common result.
 
 **答案：A**。去掉与评估无关的信息，把结果只当初稿，并由人对照岗位标准复核，才同时处理了偏见和责任。B 让 Claude 自己确认无偏见，等于没有核实。C 换更强的档位不会消除输入里带来的偏向。D 重复运行只是得到重复的同样偏向。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [Claude for Nonprofits: Data handling and your AI use policy](https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy)**（Claude Academy，整节官方标注 25 分钟）
+   - 看哪里：整节
+   - 为什么看：一步步教你写自己的 AI 使用政策。拿它对照公司现有政策，看缺的是规定还是培训。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方教程 · [Why does bias exist in AI models?](https://academy.claude.com/tutorials/why-does-bias-exist-in-ai-models)**（Claude Academy，整节官方标注 4 分钟）
+   - 看哪里：整段短片
+   - 为什么看：四分钟讲偏见从哪来，查偏见风险时心里更有数。
+   - 打开方式：点链接到官网看，免费，不登录也能看

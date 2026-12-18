@@ -169,3 +169,17 @@
 - D. Increase the number of retries.
 
 答案：C。解析：三层集成都排除后，才轮到 prompt 和模型层面：用结构化输出、更清楚的指令或范例约束格式，再重跑评估确认。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Claude API errors](https://platform.claude.com/docs/en/api/errors)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Common validation errors」
+   - 为什么看：先排除请求本身写错，这里列了最常见的几种。
+   - 打开方式：点链接到官网看，免费
+
+2. **视频 · Building more effective AI agents**（Anthropic 官方 YouTube，全长 18:58）
+   - 看哪段：从 14:15「Common agent failure modes」
+   - 为什么看：官方讲 agent 常怎么坏，不到一分钟，拿来对你的失败分类表。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/uhJJgc-0iTQ?start=855>，原视频：<https://www.youtube.com/watch?v=uhJJgc-0iTQ&t=855s>

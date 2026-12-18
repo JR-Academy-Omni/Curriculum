@@ -138,3 +138,18 @@
 - D. She should add another new topic to study every day until the exam.
 
 **答案：A**。两次稳定、无域塌陷、时间有富余，可以保持考试日期，同时清楚模考不能换算成官方分数，也没有任何资料能保证通过。B 说“一定通过”违背考纲态度。C 模考分数虽不能换算，但对诊断有用。D 最后阶段不学新东西。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Lesson 7: Effective prompting techniques (Deep Dive) · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 11:54）
+   - 看哪段：全片
+   - 为什么看：域 1 还在丢分就重看这一段，只挑你做错的写法记。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/2YCaBqP8muw>，原视频：<https://www.youtube.com/watch?v=2YCaBqP8muw>
+   - 配套图文课：[Effective prompting techniques（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques)，官方标注 15 分钟
+
+2. **官方教程 · [Anthropic Education Report: How people check Claude's work](https://academy.claude.com/tutorials/discernment-toolkit)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整节
+   - 为什么看：域 2 还在丢分就看这篇，把检查办法补进你的清单。
+   - 打开方式：点链接到官网看，免费，不登录也能看

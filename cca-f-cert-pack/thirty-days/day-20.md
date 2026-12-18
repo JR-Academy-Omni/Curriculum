@@ -193,3 +193,17 @@
 - D. Disagree: small PRs should skip independent review and be reviewed in the author's session.
 
 答案：B。先用最简单能解决问题的方案，简单方案顶不住再加复杂度。小 PR 一个独立实例就够，三层架构只会增加成本和延迟。小 PR 也不能回到作者的会话里自己审，独立性这一条不能丢。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Code Review](https://code.claude.com/docs/en/code-review)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「How reviews work」
+   - 为什么看：看官方的多 agent 复审怎么安排，和今天讲的多实例 review 对照。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 Notebook · Evaluator-Optimizer Workflow**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「When to use this workflow」
+   - 为什么看：一个写、一个评、再改。代码不长，能看清“评的人不该是写的人”怎么落地。
+   - 放在哪：[`official/claude-cookbooks/patterns/agents/evaluator_optimizer.ipynb`](../official/claude-cookbooks/patterns/agents/evaluator_optimizer.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/evaluator_optimizer.ipynb>

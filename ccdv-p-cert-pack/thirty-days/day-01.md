@@ -226,3 +226,17 @@ D. A student who has finished a Messages API tutorial.
 - Answer: B
 - Explanation: The guide targets people who run Claude applications in production and are accountable for reliability, quality, cost and security, with at least one tool-using agent deployed. A and D have not operated anything in production, and C is not an engineering role responsible for a live system.
 - 解析：官方的目标考生是在生产环境里运行 Claude 应用、对可靠性、质量、成本和安全负责的人，并且至少部署过一个会用工具的 agent。A 和 D 没有运维经验，C 不是对线上系统负责的工程角色。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：先看官方对几张证的说明，确认自己该考哪一张。
+   - 打开方式：点链接到官网看
+
+2. **视频 · Building the future of agentic infrastructure**（Anthropic 官方 YouTube，全长 16:33）
+   - 看哪段：全片
+   - 为什么看：P 考的是上线以后。听做平台的人聊 agent 真跑起来要操心什么，十几分钟进入状态。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/ksfm6jeTg3Q>，原视频：<https://www.youtube.com/watch?v=ksfm6jeTg3Q>

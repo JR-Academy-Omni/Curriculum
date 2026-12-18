@@ -163,3 +163,18 @@ golden set 少而精，用真实样本，出过的 bug 留进去。
 - D. A faster model.
 
 答案：A。解析：评估 agent 不能只看最终答案，还要检查过程：工具调对没有、参数对不对、有没有做不该做的动作。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Build a minimum viable eval**（Anthropic 官方 YouTube，全长 4:44）
+   - 看哪段：全片
+   - 为什么看：五十个用例、一个会说“不确定”的评审，golden set 就这么起步。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/UiC4gbDGnoU>，原视频：<https://www.youtube.com/watch?v=UiC4gbDGnoU>
+   - 配套图文课：[Build a minimum viable eval（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval)，官方标注 15 分钟
+
+2. **官方 Notebook · Building Evals**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Eval Grading Methods」「Model-based Grading」
+   - 为什么看：代码检查、人工、模型三种打分放在一起，有现成代码。
+   - 放在哪：[`official/claude-cookbooks/misc/building_evals.ipynb`](../official/claude-cookbooks/misc/building_evals.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/building_evals.ipynb>

@@ -150,3 +150,17 @@ Claude 回来梳理得很清楚，还提醒我，介绍页没写清楚能读多�
 - D. Wait until the company writes a policy, and never use connectors again.
 
 **答案：C**。没有规定时，按最谨慎的方式：最小范围、只读、非敏感资料，并告知负责的人这里有规则空白。A 把“没规定”当成“允许”，授权范围过大。B 把风险扩大到更多人。D 过度反应，也不是考纲想要的判断。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [Connectors（Deploying Claude Enterprise with confidence: The five decisions that shape your rollout）](https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/connectors)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：「Read and write access」
+   - 为什么看：只能读，还是也能替你动手，差别很大。装之前先问这一句。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方课程 · [Governing customizations（Deploying Claude Enterprise with confidence: The five decisions that shape your rollout）](https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/governing-customizations)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：「What customizations can do when they run」
+   - 为什么看：Skill 跑起来能做什么，组织为什么要管，看这一节就懂。
+   - 打开方式：点链接到官网看，免费，不登录也能看

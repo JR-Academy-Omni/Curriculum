@@ -152,3 +152,17 @@
 - D. She must wait 14 days, and every attempt requires paying the exam fee again.
 
 **答案：D**。第一次失败后要等 14 天，每次考试都要重新付费，滚动 12 个月内同一门最多 4 次。A 重考有等待期。B 90 天是第三次失败之后的等待。C 没有免费重考的规定。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [Claude 认证考试页（Pearson VUE）](https://www.pearsonvue.com/us/en/anthropic.html)**（预留 5 分钟）
+   - 看哪里：考试介绍、约考和改期几段
+   - 为什么看：约考和线上监考要求以这里为准，系统测试早点跑，别留到考试当天。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：改期、重考、续证，考前再核一遍官方口径。
+   - 打开方式：点链接到官网看

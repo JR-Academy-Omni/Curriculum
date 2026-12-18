@@ -193,3 +193,17 @@ prompt 是概率性的。它能把遵守率推得很高，但永远压不到零�
 - D. The iteration limit of the agent loop is too low.
 
 答案：B。每个 subagent 都完整交付了被分配的任务，缺口出在分工：coordinator 没有给技术栈切一路。A 和 D 针对的是执行环节，C 违反了 subagent 之间不直连、通信经 coordinator 的规则。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Handle approvals and user input](https://code.claude.com/docs/en/agent-sdk/user-input)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Handle tool approval requests」
+   - 为什么看：退款流程里“这一步必须等人点头”，落到代码就是这一节。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 Notebook · Gate: human-in-the-loop with custom tools**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「2. Define the agent with two custom tools」
+   - 为什么看：官方拿报销审批做了一条“程序卡住、人来决定”的流程，和今天画的步骤图很像。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_gate_human_in_the_loop.ipynb`](../official/claude-cookbooks/managed_agents/CMA_gate_human_in_the_loop.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_gate_human_in_the_loop.ipynb>

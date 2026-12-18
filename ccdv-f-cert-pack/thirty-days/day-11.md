@@ -157,3 +157,17 @@ system 是你的指令；用户输入、检索文档、工具结果都是数据�
 - D. claude.ai adds its own system prompt and product features that the raw API call does not have.
 
 答案：D。解析：claude.ai 有产品自带的系统提示、Project 指令和功能，裸 API 调用只有你传的内容。提示要在实际使用的界面上重新验证。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Compare the Agent SDK to other Claude tools」
+   - 为什么看：同一个模型，哪个界面替你做了什么，直接看对照。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方课程 · [Building with Claude Code（Claude Platform 101）](https://academy.claude.com/courses/claude-platform-101/building-with-claude-code)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整节
+   - 为什么看：五分钟，把 Claude Code 和自己调 API 的关系理顺。
+   - 打开方式：点链接到官网看，免费，不登录也能看

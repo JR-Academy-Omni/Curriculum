@@ -173,3 +173,17 @@ A 是一层，但单靠它不够，攻击者就是冲着说服模型来的。B �
 - D. Increase logging verbosity only.
 
 答案：B。解析：私有数据、不可信内容、外发通道三者齐全时注入才能造成实际损失。限制或去掉外发通道，就拆掉了其中一样。只加日志能帮助发现，但挡不住。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Indirect prompt injection」
+   - 为什么看：直接和间接两种注入，官方分开讲，今天重点看间接。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Defense in depth」
+   - 为什么看：一层拦不住还有下一层，看它怎么叠。
+   - 打开方式：点链接到官网看，免费

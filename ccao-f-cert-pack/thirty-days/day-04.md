@@ -152,3 +152,17 @@ A，指令含糊，不知道要写什么。B，缺约束，字数太长。C，�
 - D. Accept the version that appears most often.
 
 **答案：C**。反复得到不同结果，说明在对话里心算不适合精确计算，应换办法，让 Claude 跑代码算再抽查。A 再改措辞治不了计算不稳定。B 提醒认真没有改变方法。D 多数一致不等于正确。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方课程 · [Getting better results（Claude 101）](https://academy.claude.com/courses/claude-101/getting-better-results)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：「Common challenges and how to fix them」
+   - 为什么看：跑题、空泛、太长，各是什么原因，这里有现成对照。先诊断，再改。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方课程 · [The Description-Discernment loop（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整节
+   - 为什么看：说清楚、看结果、再说清楚，十分钟练一轮就明白今天讲的诊断是怎么回事。
+   - 打开方式：点链接到官网看，免费，不登录也能看

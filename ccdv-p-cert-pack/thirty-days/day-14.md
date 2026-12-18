@@ -185,3 +185,18 @@ E. The team's alert thresholds have been lowered
 - Answer: A and B
 - Explanation: A sudden multiple of normal usage from one tenant or key is most likely a fault in the caller's program or a leaked credential, and both should be investigated. Model intelligence, dashboard colours and alert thresholds do not generate more token usage.
 - 解析：某个租户或 key 的用量突然翻几倍，最可能是对方的程序出错，或者凭据泄露，两者都要排查。模型变聪明、仪表盘配色、告警阈值变化都不会产生更多的 token 用量。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
+   - 看哪段：从 1:57「Catching drift in production」
+   - 为什么看：一切正常却慢慢变差，看官方怎么从线上抽样抓出来。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/qpSyAg0_lHY?start=117>，原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY&t=117s>
+   - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟
+
+2. **官方文档 · [Monitoring](https://code.claude.com/docs/en/monitoring-usage)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Available metrics and events」
+   - 为什么看：看看现成有哪些指标，再想哪些配告警、哪些只看趋势。
+   - 打开方式：点链接到官网看，免费

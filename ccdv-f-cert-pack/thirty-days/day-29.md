@@ -183,3 +183,17 @@
 - D. Retaking too soon inflates the score through memory of the items, which hides your real level.
 
 答案：D。解析：隔天重做，分数会因为记得题目而虚高。隔两天以上，中间按复盘补强，第二次模考才能看出真实水平。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Quiz on tool use with Claude（Building with the Claude API）](https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-tool-use-with-claude)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整份测验
+   - 为什么做：弱项在工具，就做这份小测。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩
+
+2. **官方测验 · [Quiz on features of Claude（Building with the Claude API）](https://academy.claude.com/courses/building-with-the-claude-api/quiz-on-features-of-claude)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整份测验
+   - 为什么做：弱项在缓存、引用、多模态，就做这份。哪个不弱就跳过。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩

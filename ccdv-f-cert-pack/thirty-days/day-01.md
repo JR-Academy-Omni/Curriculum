@@ -158,3 +158,17 @@ A，把 HTTP 客户端的超时时间调长。B，回答看着太短就自动再
 - D. Together they are 18% (8% and 10%), so skipping them gives away a lot of points.
 
 答案：D。解析：不到 6% 是旧版考纲的数。v1.1 里 Claude Code 8%、Eval, Testing, and Debugging 10%，合计 18%。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：先看官方怎么介绍这几张证、谁能考，心里有张地图。
+   - 打开方式：点链接到官网看
+
+2. **官方课程 · [What is the Claude Platform?（Claude Platform 101）](https://academy.claude.com/courses/claude-platform-101/what-is-the-claude-platform)**（Claude Academy，整节官方标注 6 分钟）
+   - 看哪里：整节
+   - 为什么看：六分钟认清 API、SDK、Claude Code 各站在哪，八个域就不再是一串生词。
+   - 打开方式：点链接到官网看，免费，不登录也能看

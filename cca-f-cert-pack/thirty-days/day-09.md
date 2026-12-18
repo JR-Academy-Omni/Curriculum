@@ -183,3 +183,18 @@
 - D. Replace the tool with a faster database.
 
 答案：B。从源头把信号改对：没有匹配是成功的空结果，数据源够不到才是失败。A 会把真正的失败也盖住；C 会让 agent 对一个永远为空的结果反复重试；D 和这个问题无关。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Handling errors with is_error」
+   - 为什么看：失败怎么告诉模型，就看这一节。写 `lookup_order` 的三种返回时对照它。
+   - 打开方式：点链接到官网看，免费
+
+2. **视频 · Creating tools that Claude picks**（Anthropic 官方 YouTube，全长 3:17）
+   - 看哪段：从 2:30「Error messages as prompts」
+   - 为什么看：把报错当成给模型看的提示来写，只有不到一分钟，正中今天的主题。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/GqHhQGou3sE?start=150>，原视频：<https://www.youtube.com/watch?v=GqHhQGou3sE&t=150s>
+   - 配套图文课：[Creating tools that Claude picks（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/creating-tools-that-claude-picks)，官方标注 9 分钟

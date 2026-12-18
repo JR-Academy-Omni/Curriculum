@@ -172,3 +172,17 @@ Claude 回了一段，带着三个数字，两条来源。其中一条写着“�
 - D. A formatting problem that does not affect the content.
 
 **答案：C**。三个区域样本相当，却被写得轻重不均，这是完整与平衡的问题。A 这里没有引用。B 没有涉及计算。D 低估了读者会因此误读。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [Why do AI models hallucinate?](https://academy.claude.com/tutorials/why-do-ai-models-hallucinate)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整段短片
+   - 为什么看：五分钟短片讲模型为什么会编，还编得很自信。先懂原因，再练今天的找茬。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **视频 · What is sycophancy in AI models?**（Anthropic 官方 YouTube，全长 6:08）
+   - 看哪段：全片
+   - 为什么看：你说什么它都附和，也是一种不可靠。这段讲怎么认出来。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/nvbq39yVYRk>，原视频：<https://www.youtube.com/watch?v=nvbq39yVYRk>

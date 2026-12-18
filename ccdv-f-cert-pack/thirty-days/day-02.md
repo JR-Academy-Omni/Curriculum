@@ -165,3 +165,17 @@ Partner Academy 要公司域名邮箱，个人邮箱进不去；开通以后，�
 - D. They cannot register for any other Claude certification for 30 days.
 
 答案：A。解析：第一次没过要等 14 天，每次重考都要重新付费。90 天是第三次之后的等待期；重考限制按单门计算，不影响报别的认证。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：公司域名邮箱、重考、续证，逐条对官方原话。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [Claude 认证考试页（Pearson VUE）](https://www.pearsonvue.com/us/en/anthropic.html)**（预留 5 分钟）
+   - 看哪里：考试介绍、约考和改期几段
+   - 为什么看：约考和结账在这里走，先认一遍入口。
+   - 打开方式：点链接到官网看

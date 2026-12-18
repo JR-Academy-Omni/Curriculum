@@ -5,6 +5,8 @@
 > 冲突时以本文件为准。
 >
 > **一手依据**：Anthropic 官方五份《Exam Guide》，均自 2026-12-07 起适用：CCAO-F / CCDV-F / CCAR-P **v1.1**，CCAR-F **v1.2**，CCDV-P **v1.0**。2026 年 7 月的 v1.0 原件在 `curriculum/_cert-official-guides/`（整目录 gitignore，Anthropic 版权），只用来和旧版对比，不再作为事实依据。
+>
+> **官方免费学习资源和授权**（Academy、YouTube、GitHub、文档）：见 [CLAUDE_OFFICIAL_RESOURCES.md](./CLAUDE_OFFICIAL_RESOURCES.md)。
 
 ---
 

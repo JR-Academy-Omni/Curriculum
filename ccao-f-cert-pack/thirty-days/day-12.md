@@ -147,3 +147,22 @@ Claude 很快回来：八条，每条一行，标签基本都对。然后我换�
 - D. Raising effort always makes the answer shorter and cheaper.
 
 **答案：A**。档位是换一个模型，effort 是同一个模型花多少功夫。B 把两者当成一回事，正是常见错误。C 说的是别的东西。D 说反了，调高 effort 通常更慢，不是更便宜。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Which Claude model should you use?**（Anthropic 官方 YouTube，全长 3:45）
+   - 看哪段：全片
+   - 为什么看：最便宜的模型不一定最省钱，这段讲的是“做完一件事”到底花多少。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/71-8fJIGi34>，原视频：<https://www.youtube.com/watch?v=71-8fJIGi34>
+
+2. **官方教程 · [How to select the right effort setting in Claude](https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat)**（Claude Academy，整节官方标注 6 分钟）
+   - 看哪里：「3. Why adjust effort vs. switch models」
+   - 为什么看：调 effort 还是换模型，今天最容易混的一对，官方单独写了一节。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+3. **官方教程 · [Choosing a Claude model for work](https://academy.claude.com/tutorials/choosing-a-claude-model-for-work)**（Claude Academy，整节官方标注 7 分钟）
+   - 看哪里：「2. When to adjust the model or effort」
+   - 为什么看：给五个任务选档位时，拿它当参考。
+   - 打开方式：点链接到官网看，免费，不登录也能看

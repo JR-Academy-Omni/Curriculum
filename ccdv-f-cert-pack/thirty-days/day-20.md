@@ -171,3 +171,18 @@
 - D. Require human confirmation or enforce amount limits in the layer that executes the tool, while read-only tools run automatically.
 
 答案：D。解析：有副作用的工具要在执行层做审批或限额；只读工具照常自动执行。靠模型自觉或 prompt 叮嘱不可靠，全部禁用则让 agent 失去作用。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Creating tools that Claude picks**（Anthropic 官方 YouTube，全长 3:17）
+   - 看哪段：全片
+   - 为什么看：官方把单薄的描述改完再测一遍，看选对率怎么变。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/GqHhQGou3sE>，原视频：<https://www.youtube.com/watch?v=GqHhQGou3sE>
+   - 配套图文课：[Creating tools that Claude picks（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/creating-tools-that-claude-picks)，官方标注 9 分钟
+
+2. **官方文章 · [Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)**（Anthropic 工程博客，预留 15 分钟）
+   - 看哪里：「Returning meaningful context from your tools」「Optimizing tool responses for token efficiency」
+   - 为什么看：返回什么、返回多少，两节讲完。
+   - 打开方式：点链接到官网看，免费

@@ -225,3 +225,17 @@ D. About 37
 - Answer: B
 - Explanation: Together the two domains are 37% of scored content, and 37% of 60 is about 22. The exact number is an estimate because the guide publishes only percentages. Option A is the size of Domain 2 alone, and the other options confuse the percentage with a count.
 - 解析：两个域合计 37%，60 乘 37% 约 22 题。官方只给百分比，所以这是估计值。A 只是域 2 单独的题数，其余选项把百分比当成了题数。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Final Assessment（Building with the Claude API）](https://academy.claude.com/courses/building-with-the-claude-api/final-assessment)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：整份测验
+   - 为什么做：拿官方课程测验快速查 F 的底子，错哪块补哪块。它不是认证考题。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩
+
+2. **官方课程 · [Context management（Claude Platform 101）](https://academy.claude.com/courses/claude-platform-101/context-management)**（Claude Academy，整节官方标注 6 分钟）
+   - 看哪里：整节
+   - 为什么看：六分钟复习上下文的四种管法，P 默认你都会。
+   - 打开方式：点链接到官网看，免费，不登录也能看

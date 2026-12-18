@@ -193,3 +193,22 @@ L12 里还给过一个按类别来分的写法：暂时性的错误，可以重�
 - D. The coordinator's task decomposition, which may never have created a subtask for the missing dimension.
 
 答案：D。没有报错、没有空结果、输入里压根没有这块材料，说明这一块从没被研究，要查 coordinator 的任务分解。A、B 它们领到的是同样残缺的任务；C 的前提已被排除，没有任何失败发生。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文章 · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)**（Anthropic 工程博客，预留 10 分钟）
+   - 看哪里：「Production reliability and engineering challenges」
+   - 为什么看：多 agent 出错会一路放大，官方讲了自己踩过的坑。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方文档 · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「How citations work」
+   - 为什么看：“信息从哪来”落到接口上就是引用，看返回里带了哪些出处字段。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方 Prompt 文件 · citations_agent.md**（anthropics/claude-cookbooks，MIT 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：专门管补引用的 agent prompt，看它怎么限制自己不改原文。
+   - 放在哪：[`official/claude-cookbooks/patterns/agents/prompts/citations_agent.md`](../official/claude-cookbooks/patterns/agents/prompts/citations_agent.md)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/prompts/citations_agent.md>

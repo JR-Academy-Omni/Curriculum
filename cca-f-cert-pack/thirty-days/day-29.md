@@ -191,3 +191,17 @@
 - D. Name changes are not allowed after registration.
 
 答案：B。考场考试的改名一天同步一次，至少提前 24 小时改。A 说法错了，那是线上考试接近实时同步的情况。C 来不及。D 也不对，自己有一次改名机会，再改要写信到官方支持邮箱。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [Claude 认证考试页（Pearson VUE）](https://www.pearsonvue.com/us/en/anthropic.html)**（预留 5 分钟）
+   - 看哪里：考试介绍、约考和改期几段
+   - 为什么看：约考、改期、线上监考要求都以这里和你的预约确认邮件为准，考前 48 小时再核一次。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：姓名、证件、重考这些问题，先查官方 FAQ 再发邮件问人。
+   - 打开方式：点链接到官网看

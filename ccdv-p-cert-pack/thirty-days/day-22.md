@@ -185,3 +185,17 @@ E. Report the p50 time to first token to leadership as the success metric.
 - Answer: A and C
 - Explanation: For a task-type workload, completion time is what matters, and it is dominated by the number of turns plus tool execution time. Parallel tool calls and prefetching known data both remove turns. Shrinking the prompt targets a segment that is already fast, and the other two options change presentation or the metric, not the delay.
 - 解析：任务类产品看的是完成时间，它主要由轮数和工具执行时间决定。并行工具调用和预取一定会用到的数据，都能减少轮数。缩短系统提示压的是已经很快的首 token；加开场白和汇报 p50 首 token 只是改展示或换指标，没有减少等待。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Latency Optimization on the Claude API**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Measuring latency」「User experience design」
+   - 为什么看：先学怎么量，再学怎么快。用户感觉快和真的快，它分开讲。
+   - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/latency_optimization/latency_optimization.ipynb>
+
+2. **官方文档 · [Reducing latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「How to measure latency」
+   - 为什么看：几个延迟指标的定义，十分钟内看完。
+   - 打开方式：点链接到官网看，免费

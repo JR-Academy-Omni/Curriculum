@@ -151,3 +151,17 @@ schema 只管形状。金额是数字，日期是日期，形状都对。但「�
 - D. "Be more careful this time."
 
 答案：A。解析：把具体字段、错误的值和正确要求告诉模型，它才知道改什么。原样重发或笼统催促，模型很可能再犯同样的错。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Invalid outputs」
+   - 为什么看：用了 schema 为什么还要防，官方列了会出问题的情况。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方 Notebook · Extracting Structured JSON using Claude and Tool Use**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：整份
+   - 为什么看：五种抽取任务的代码，挑一个加上你自己的业务校验。
+   - 放在哪：[`official/claude-cookbooks/tool_use/extracting_structured_json.ipynb`](../official/claude-cookbooks/tool_use/extracting_structured_json.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/extracting_structured_json.ipynb>

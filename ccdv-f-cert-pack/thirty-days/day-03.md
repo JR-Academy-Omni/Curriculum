@@ -149,3 +149,17 @@ API 不记事，每次都要把完整历史带上。
 - D. In the `stop_sequences` field.
 
 答案：C。解析：system 放你自己写的指令。用户上传的文档是数据，放进 user 消息并标明是数据；拼进 system 等于把指令权交出去。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Multiple conversational turns」
+   - 为什么看：“API 不记历史”这句话，看一眼多轮请求的结构就永远忘不掉。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方课程 · [Your first API call（Claude Platform 101）](https://academy.claude.com/courses/claude-platform-101/your-first-api-call)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：整节
+   - 为什么看：跟着发出第一次请求，再去拆 system、messages、max_tokens。
+   - 打开方式：点链接到官网看，免费，不登录也能看

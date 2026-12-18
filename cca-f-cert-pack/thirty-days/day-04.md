@@ -197,3 +197,22 @@ coordinator 派出的第一张便条是这样的：“去分析一下退款模�
 - D. Write and shell tools only, so it can run the code itself.
 
 答案：C。纯分析的活只需要读取和搜索的工具，同时 prompt 里要写清路径、已知线索和交回的格式。A、D 给了不必要的写入或执行能力，B 既不现实，也没有解决说明里该写什么的问题。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Subagents in the SDK](https://code.claude.com/docs/en/agent-sdk/subagents)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「What subagents inherit」
+   - 为什么看：subagent 到底能继承什么、拿不到什么，这一节写得最明白，今天的判断题全靠它。
+   - 打开方式：点链接到官网看，免费
+
+2. **官方课程 · [Designing effective subagents（Introduction to subagents）](https://academy.claude.com/courses/introduction-to-subagents/designing-effective-subagents)**（Claude Academy，整节官方标注 10 分钟）
+   - 看哪里：整节
+   - 为什么看：学完再回头改你的派活说明，重点看描述和输出格式怎么写。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+3. **官方 Prompt 文件 · research_lead_agent.md**（anthropics/claude-cookbooks，MIT 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：官方公开的主控 prompt。看它怎么要求把任务说明写全，拿来对照你今天改写的那一份。
+   - 放在哪：[`official/claude-cookbooks/patterns/agents/prompts/research_lead_agent.md`](../official/claude-cookbooks/patterns/agents/prompts/research_lead_agent.md)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/prompts/research_lead_agent.md>

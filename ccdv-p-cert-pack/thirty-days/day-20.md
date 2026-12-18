@@ -177,3 +177,18 @@ E. A/B comparisons only need to track the metric the team wants to improve
 - Answer: A, C
 - Explanation: Shadow mode is meant to observe without side effects, and feeding confirmed bad cases back is how the evaluation set keeps up with real traffic. User feedback is biased because unhappy users respond more, offline evaluation is a snapshot of the past, and guardrail metrics must be tracked alongside the target metric.
 - 解析：影子运行是观察而不产生副作用；把人工确认过的坏例子回流，是评估集跟上真实分布的办法。用户反馈有偏，因为不满意的人更爱反馈；离线评估是过去的快照；A/B 除了目标指标，还要盯护栏指标。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Evaluating and improving Replit Agent at scale**（Anthropic 官方 YouTube，全长 27:42）
+   - 看哪段：全片
+   - 为什么看：Replit 讲他们的评估怎么跟上真实用户。今天的抽样、用户信号都能在里面找到影子。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/snroDwX1-JU>，原视频：<https://www.youtube.com/watch?v=snroDwX1-JU>
+
+2. **视频 · Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
+   - 看哪段：从 1:57「Catching drift in production」
+   - 为什么看：时间不够就只看这一段，抽样查漂移的做法很具体。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/qpSyAg0_lHY?start=117>，原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY&t=117s>
+   - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟

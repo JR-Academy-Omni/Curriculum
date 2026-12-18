@@ -144,3 +144,17 @@ Claude 回来问了七个问题，其中一个我没想到：“老板说的‘�
 - D. Wait until the plan is approved and then review the data.
 
 **答案：C**。分析段的风险在输入数据和口径，抽几行手算能验证。A 把顺序反了。B 压缩文字不检查正确性。D 把检查推到后面，错误已经传进计划。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [Using Research](https://academy.claude.com/tutorials/using-research)**（Claude Academy，整节官方标注 3 分钟）
+   - 看哪里：整段短片
+   - 为什么看：调研这一步怎么开、怎么问，三分钟短片跟着做。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方课程 · [Get better results faster（Introduction to Claude Cowork）](https://academy.claude.com/courses/introduction-to-claude-cowork/research-analysis-at-scale)**（Claude Academy，整节官方标注 2 分钟）
+   - 看哪里：整节
+   - 为什么看：资料一多该怎么交代任务，两分钟读完，接着做今天的交付物。
+   - 打开方式：点链接到官网看，免费，不登录也能看

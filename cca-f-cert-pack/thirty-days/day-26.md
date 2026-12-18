@@ -185,3 +185,12 @@
 - D. Not correct, because mock exams always overestimate real scores.
 
 答案：A。平台模考不是官方题库，分数不能换算成正式考试的量表分，而且 720 本身是 100–1000 的量表分，不是答对 72%。B 把量表分当百分比。C 的条件没有依据。D 说“总是高估”也是没依据的断言。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Final Assessment（Building with the Claude API）](https://academy.claude.com/courses/building-with-the-claude-api/final-assessment)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：整份测验
+   - 为什么做：今天先做完咱们的模考 A。还有力气，再用这套官方课程测验换换口味，它不代表真考难度。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩

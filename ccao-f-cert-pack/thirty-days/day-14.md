@@ -160,3 +160,17 @@
 - D. Memory deletes itself after every conversation.
 
 **答案：C**。记忆跨工作生效，容易串客户，每个客户一个 Project 才有边界。A、B、D 都是编出来的限制，记忆既不限一句话，也不只在无痕聊天里，也不会每次对话后自己清空。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [Use Claude’s chat search and memory to build on previous context（Claude 帮助中心）](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context)**（预留 10 分钟）
+   - 看哪里：整篇
+   - 为什么看：记忆在哪看、怎么改、怎么删，照着官方步骤在自己账号里走一遍。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [Use incognito chats（Claude 帮助中心）](https://support.claude.com/en/articles/12260368-use-incognito-chats)**（预留 5 分钟）
+   - 看哪里：整篇
+   - 为什么看：无痕聊天能解决什么、不能解决什么，看官方说明最稳，考试也爱在这里挖坑。
+   - 打开方式：点链接到官网看

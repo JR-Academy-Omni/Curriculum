@@ -153,3 +153,17 @@ A 往一个已经撑爆的上下文里继续加东西。C 不减少膨胀。D �
 - D. Raise `max_tokens` for the report.
 
 答案：C。解析：任务换了阶段、旧内容已经用不上时，带着交接摘要开新会话最干净。让模型「忽略」旧消息并不会把它们移出上下文。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Automatic Context Compaction**（anthropics/claude-cookbooks，MIT 许可，预留 20 分钟）
+   - 看哪里：「Customizing Compaction Configuration」「Limitations and Considerations」
+   - 为什么看：看阈值怎么定、摘要里要强制保留什么。
+   - 放在哪：[`official/claude-cookbooks/tool_use/automatic-context-compaction.ipynb`](../official/claude-cookbooks/tool_use/automatic-context-compaction.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/automatic-context-compaction.ipynb>
+
+2. **官方文档 · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Tool result clearing」
+   - 为什么看：“先裁再压”的“裁”，指的就是它。
+   - 打开方式：点链接到官网看，免费

@@ -185,3 +185,23 @@ schema 能保证：这里有个 total 字段，它的类型是数字。可它保
 - D. Add "never mislabel documents" to the prompt.
 
 答案：A。枚举加“其他”，再配文字说明，既保持取值受控，又不逼模型把名单之外的东西硬塞进已有取值。B 放弃了受控取值；C 丢掉了有用的信息；D 是措辞，改变不了结构。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Extracting Structured JSON using Claude and Tool Use**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Example 5: Working with unknown keys」
+   - 为什么看：从摘要到分类都用工具调用拿 JSON。最后一节讲字段事先不知道怎么办，场景六很可能用得上。
+   - 放在哪：[`official/claude-cookbooks/tool_use/extracting_structured_json.ipynb`](../official/claude-cookbooks/tool_use/extracting_structured_json.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/extracting_structured_json.ipynb>
+
+2. **视频 · Strict tool use: Stop rejecting your own calls**（Anthropic 官方 YouTube，全长 4:33）
+   - 看哪段：全片
+   - 为什么看：`strict` 开和不开各跑一遍，再讲上线前要查什么。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/iX5OdlZnmec>，原视频：<https://www.youtube.com/watch?v=iX5OdlZnmec>
+   - 配套图文课：[Strict tool use: Stop rejecting your own calls（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/strict-tool-use)，官方标注 10 分钟
+
+3. **官方文档 · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)**（Claude 平台文档，预留 10 分钟）
+   - 看哪里：「Invalid outputs」
+   - 为什么看：用了 schema 也不是万事大吉，哪些情况仍会出错看这里。
+   - 打开方式：点链接到官网看，免费

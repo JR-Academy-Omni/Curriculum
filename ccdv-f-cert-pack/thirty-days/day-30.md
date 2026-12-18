@@ -195,3 +195,17 @@
 - D. Complete the free, unproctored renewal assessment in Partner Academy before it expires.
 
 答案：D。解析：证书有效期 12 个月，到期前在 Partner Academy 完成一次免费、不监考的续证评估即可续期。一旦过期，就要全价重考。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [Claude 认证考试页（Pearson VUE）](https://www.pearsonvue.com/us/en/anthropic.html)**（预留 5 分钟）
+   - 看哪里：考试介绍、约考和改期几段
+   - 为什么看：预约、证件、线上环境，考前 48 小时按官方页面再核一遍。
+   - 打开方式：点链接到官网看
+
+2. **官方页面 · [认证常见问题（Anthropic Partner Academy）](https://anthropic-partners.skilljar.com/page/faq-certifications)**（预留 10 分钟）
+   - 看哪里：常见问题列表里和今天有关的几条
+   - 为什么看：万一要改期或重考，规则在这里，先看再决定。
+   - 打开方式：点链接到官网看

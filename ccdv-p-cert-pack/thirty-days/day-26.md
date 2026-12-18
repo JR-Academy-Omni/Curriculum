@@ -198,3 +198,22 @@ D. Human review of authentication changes can now be dropped.
 - Answer: A, B
 - Explanation: 21 of 45 flags matched, so a little over half were not confirmed, which indicates noise. Humans flagged 30 and the AI matched 21, so 9 were missed. These numbers do not justify making it a gate yet, and risky changes such as authentication still need human review.
 - 解析：45 条里只有 21 条和人一致，过半没有被确认，说明噪声偏大；人标了 30 个，它命中 21 个，漏了 9 个。这个水平还不能直接当门禁，认证相关的改动也仍然必须人审。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Giving coding agents their own computers: How Cursor built cloud agents**（Anthropic 官方 YouTube，全长 14:35）
+   - 看哪段：全片
+   - 为什么看：很多 agent 同时开工，每个自己一台云端电脑。Cursor 讲他们为什么走到这一步。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/BbYSGxtsMic>，原视频：<https://www.youtube.com/watch?v=BbYSGxtsMic>
+
+2. **官方文档 · [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Isolate subagents with worktrees」
+   - 为什么看：先切边界再并行，最直接的做法在这里。
+   - 打开方式：点链接到官网看，免费
+
+3. **官方课程 · [AI in the PR review loop（The AI-native SDLC playbook）](https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop)**（Claude Academy，整节官方标注 5 分钟）
+   - 看哪里：「Governance considerations」
+   - 为什么看：生成快过审查时人怎么管，看这一节。
+   - 打开方式：点链接到官网看，免费，不登录也能看

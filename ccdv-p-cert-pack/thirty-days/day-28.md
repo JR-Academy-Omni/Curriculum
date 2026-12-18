@@ -205,3 +205,17 @@ D. The reviewer reads the draft and agrees it looks safe.
 - Answer: B, C
 - Explanation: Good acceptance criteria point to execution evidence and to the layer that blocked the action. A missing receipt in the execution log proves the send did not happen, and revalidation at execution time shows which layer stopped it. A model refusal or a reviewer's impression is not proof of what executed.
 - 解析：好的验收标准要指向执行证据，以及是哪一层拦住的。执行日志里没有回执，证明没发出去；执行端重新校验审批，说明是哪一层拦住了它。模型拒绝或者审阅人觉得安全，都不能证明实际执行了什么。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方 Notebook · Prompt Versioning and Rollback**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+   - 看哪里：「Recap」
+   - 为什么看：放量评审前，再走一遍它的“打分再决定”，然后写你自己的放量和回退计划。
+   - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_prompt_versioning_and_rollback.ipynb`](../official/claude-cookbooks/managed_agents/CMA_prompt_versioning_and_rollback.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_prompt_versioning_and_rollback.ipynb>
+
+2. **视频 · Architecting for model step-changes: A fireside with Vercel's Guillermo Rauch**（Anthropic 官方 YouTube，全长 27:15）
+   - 看哪段：全片
+   - 为什么看：Vercel 讲新模型出来当天怎么接得住，适合补“换模型”那类题。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/bJKdXhnw7NU>，原视频：<https://www.youtube.com/watch?v=bJKdXhnw7NU>

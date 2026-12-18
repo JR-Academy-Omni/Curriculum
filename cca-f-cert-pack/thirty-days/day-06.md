@@ -199,3 +199,23 @@ hook 就是在 agent 运行的关键节点，插进你自己的代码。今天�
 - D. "Never run `rm -rf` in the production directory."
 
 答案：A。语气和结构属于偏好，偶尔偏离可以接受，写进 prompt 即可。B、C、D 都是单次失败就出事的硬要求，要用确定性的 hook。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Claude Code Hooks: Turn "Usually Follows" Into "Cannot Skip"**（Anthropic 官方 YouTube，全长 3:24）
+   - 看哪段：全片
+   - 为什么看：片名就是今天的考点：把“通常会照做”变成“跳不过去”。三分多钟，先看它再读参考手册。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/1m0huCacWPs>，原视频：<https://www.youtube.com/watch?v=1m0huCacWPs>
+   - 配套图文课：[Hooks（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/hooks)，官方标注 7 分钟
+
+2. **官方 代码 · hooks.py**（anthropics/claude-agent-sdk-python，MIT 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：官方 SDK 的 hook 代码。先找哪个函数在工具执行前拦，哪个在执行后补信息，分清了题就不难。
+   - 放在哪：[`official/claude-agent-sdk-python/examples/hooks.py`](../official/claude-agent-sdk-python/examples/hooks.py)，原文件：<https://github.com/anthropics/claude-agent-sdk-python/blob/1988d83c66b805b6cb46e9745731fe487549d2a5/examples/hooks.py>
+
+3. **官方文档 · [Hooks reference](https://code.claude.com/docs/en/hooks)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「Exit code output」
+   - 为什么看：退出码怎么影响放行和拦截，考前查这一节。
+   - 打开方式：点链接到官网看，免费

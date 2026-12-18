@@ -150,3 +150,17 @@ Google Drive 里放的多是文档。Gmail 不一样，邮箱里什么都有：�
 - D. Keep the connection but tell users not to ask about confidential files.
 
 **答案：C**。连接器应只授权 Project 真正需要的范围。A 假设 Claude 会自己避开不相关的文件，这一点没有保证。B 全部改上传会增加过期风险，也没有必要。D 靠用户自觉，不是对授权范围的控制。
+
+---
+
+## 今天配套的官方内容
+
+1. **视频 · Getting started with connectors in Claude.ai**（Anthropic 官方 YouTube，全长 3:43）
+   - 看哪段：全片
+   - 为什么看：不到四分钟，看连上以后到底是什么样子。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/_jjSS0qGFbI>，原视频：<https://www.youtube.com/watch?v=_jjSS0qGFbI>
+
+2. **官方课程 · [Connecting your tools（Claude 101）](https://academy.claude.com/courses/claude-101/connecting-your-tools)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：「Security and permissions」
+   - 为什么看：连之前先看它能读到什么，这一节讲权限。
+   - 打开方式：点链接到官网看，免费，不登录也能看

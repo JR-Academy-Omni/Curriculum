@@ -160,3 +160,18 @@
 - D. Ask customers to write shorter complaints.
 
 **答案：C**。两条后加的指令互相打架：80 个词装不下完整复述，所以输出时而截断、时而漏复述。这是第一层“指令”的问题，要把指令当成一个整体读，和两位负责人一起定下取舍，再用同一批投诉验证。A 知识文件没变，重新上传不对症。B 记忆里没有这两条规则，清空帮不上忙。D 把配置问题推给客户，不现实也不解决问题。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方页面 · [How can I create and manage projects?（Claude 帮助中心）](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)**（预留 10 分钟）
+   - 看哪里：整篇
+   - 为什么看：Project 的设置都在哪改，排查时按这篇一项项翻。
+   - 打开方式：点链接到官网看
+
+2. **视频 · Troubleshooting skills**（Anthropic 官方 YouTube，全长 3:37）
+   - 看哪段：全片
+   - 为什么看：Skill 不触发、加载不出来、互相打架，各怎么查。画面用的是 Claude Code，排查思路一样适用。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/YBa1cwaG7is>，原视频：<https://www.youtube.com/watch?v=YBa1cwaG7is>
+   - 配套图文课：[Troubleshooting skills（Introduction to agent skills）](https://academy.claude.com/courses/introduction-to-agent-skills/troubleshooting-skills)，官方标注 8 分钟

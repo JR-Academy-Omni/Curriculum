@@ -146,3 +146,12 @@
 - D. Retake the whole exam immediately.
 
 **答案：C**。蒙对的题在正式考试里是五五开，应当当作没掌握，找出能定答案的线索。A 把运气当成掌握。B 漏掉了一类隐患。D 马上重做会因为记得题目而虚高。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方测验 · [Quiz on Claude Cowork（Introduction to Claude Cowork）](https://academy.claude.com/courses/introduction-to-claude-cowork/quiz-on-claude-cowork)**（Claude Academy，整节官方标注 8 分钟）
+   - 看哪里：整份测验
+   - 为什么做：模考 A 才是今天的正事。做完想换换脑子，再做这份官方课程测验，它不是认证考题。
+   - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩

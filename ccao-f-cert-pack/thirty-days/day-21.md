@@ -156,3 +156,17 @@ Claude 回来的稿子，语气对，三百字内，结尾空出了链接位置�
 - D. Turn it into a Skill, since anything repeated should be a Skill.
 
 **答案：B**。每次都成立的读者、语气、长度和“资料里没有就说没有”是持久指令的典型内容。A 把规则放进知识文档，不一定被当成规则。C 对持久指令的理解是错的。D 这是几条规则，不是一套固定步骤，不必做成 Skill。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方教程 · [Intro to Projects](https://academy.claude.com/tutorials/intro-to-projects)**（Claude Academy，整节官方标注 7 分钟）
+   - 看哪里：整段短片
+   - 为什么看：七分钟的官方入门，边看边把自己的 Project 搭起来。
+   - 打开方式：点链接到官网看，免费，不登录也能看
+
+2. **官方课程 · [Introduction to projects（Claude 101）](https://academy.claude.com/courses/claude-101/introduction-to-projects)**（Claude Academy，整节官方标注 15 分钟）
+   - 看哪里：「Step 2: Add project instructions」
+   - 为什么看：指令写什么、知识库放什么，分开讲的，正好对应今天的归类练习。
+   - 打开方式：点链接到官网看，免费，不登录也能看

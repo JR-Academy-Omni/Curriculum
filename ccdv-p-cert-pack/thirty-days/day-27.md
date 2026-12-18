@@ -199,3 +199,22 @@ D. An individual engineer's preferred terminal theme.
 - Answer: A, C
 - Explanation: Project conventions, shared hooks and commands are shared by the project team and should be versioned and reviewed in the repository. The company-wide MCP allowlist is an organization-level baseline, and terminal theme is a personal preference that affects no one else.
 - 解析：项目约定、共用的 hook 和命令是项目团队共享的东西，应该进仓库、走代码评审。全公司的 MCP 允许清单属于组织层的底线，终端主题是个人偏好，不影响别人。
+
+---
+
+## 今天配套的官方内容
+
+1. **官方文档 · [Deploy managed settings](https://code.claude.com/docs/en/managed-settings)**（Claude Code文档，预留 10 分钟）
+   - 看哪里：「What a developer can change」
+   - 为什么看：哪些由组织定死，哪些留给个人，一节讲清。
+   - 打开方式：点链接到官网看，免费
+
+2. **视频 · How auto mode works with Claude Code**（Anthropic 官方 YouTube，全长 5:42）
+   - 看哪段：全片
+   - 为什么看：没人盯着时谁来把关？看自动模式里那个单独的分类器怎么判断。
+   - 嵌入地址：<https://www.youtube-nocookie.com/embed/b8SV4U6fEIc>，原视频：<https://www.youtube.com/watch?v=b8SV4U6fEIc>
+
+3. **官方 代码 · max_budget_usd.py**（anthropics/claude-agent-sdk-python，MIT 许可，预留 10 分钟）
+   - 看哪里：整份
+   - 为什么看：给无人值守的任务装个花费上限，代码很短。
+   - 放在哪：[`official/claude-agent-sdk-python/examples/max_budget_usd.py`](../official/claude-agent-sdk-python/examples/max_budget_usd.py)，原文件：<https://github.com/anthropics/claude-agent-sdk-python/blob/1988d83c66b805b6cb46e9745731fe487549d2a5/examples/max_budget_usd.py>
