@@ -27,7 +27,7 @@
 | Slug | ai-engineer-bootcamp | — |
 | 课程定位 | 12 周技术课 + 12 周 P3 职业孵化，从"会调 API"练到"能搭 RAG/Agent/微调"的全栈 AI 工程能力 | `public/outline.json` courseObjective |
 | 课程方定义的招生对象 | 有 Python + REST API 基础的软件工程师 / 数据科学家 / ML 工程师 / DevOps 工程师 / AI 创业者，云平台（AWS/Azure）+ Git 基础，level="中级进阶" | `public/outline.json` targetAudience / suitable / prerequisiteknowledge |
-| **真实定价（新，本次核实）** | 官网标价 **$3,850 AUD**，第 5 期招生促销价 **$3,000 AUD** | `https://jracademy.ai/program-course/ai-engineer-bootcamp`（WebFetch 抓取，下面有可靠性说明）|
+| **真实定价（2026-07 核实，现为历史价）** | 官网标价 **$3,850 AUD**，第 5 期招生促销价 **$3,000 AUD**。第 8 期现行价（owner 2026-12-18）：标准价 AUD $4,600；早鸟价 AUD $3,800，早鸟截止 2027-01-10；开班 2027-01-17 | `https://jracademy.ai/program-course/ai-engineer-bootcamp`（WebFetch 抓取，下面有可靠性说明）|
 | **真实招生结果（新，本次核实）** | 销售页写"200+ 人验证过的课"、"30+ 校友真实 offer"，并列了 3 个具体职位案例：Senior Software Engineer（年薪含 Super 共 $212,800 AUD）、Macquarie Group Senior Associate、EY Senior Consultant - AI Engineer | 同上销售页 |
 | **真实招生历史（新，本次核实）** | Production 后端真实记录着 4 期招生：01 期 69 节课、02 期 85 节课、04 期 95 节课、05 期（现在这期，招生中）286 节课。**期数序列缺了 03 期，原因不明，没查到，不要在任何对外文案里瞎猜为什么** | `public/prod-state.json`，快照时间 2026-04-21 |
 | 中英文双轨 | 是，英文站画像见平行文档 `PERSONAS.us.md`，两边人群不一样，不互译 | — |

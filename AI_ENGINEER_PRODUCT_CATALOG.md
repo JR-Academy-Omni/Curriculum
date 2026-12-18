@@ -17,7 +17,7 @@
 | 2 | AI Engineer 进阶：从 RAG 到 Agent 与模型调优 | $1999+GST | 视频课 | [/program-course/ai-engineer-rag-agent](https://jracademy.ai/program-course/ai-engineer-rag-agent) ✅活 | ❌ 无 |
 | 3 | AI Engineer 核心技术实战课（入门+进阶合集） | $2180+GST | 视频课 | [/program-course/ai-engineer](https://jracademy.ai/program-course/ai-engineer) ✅活 | ❌ 无 |
 | 4 | AI Engineer 简历 + 面试 | $39 | 视频课 | [/program-course/ai-e](https://jracademy.ai/program-course/ai-e) ✅活 | `ai-engineer-resume-interview/`（讲座 deck，非商品页） |
-| 5 | AI Engineer 训练营（课程 + P3 职业孵化器） | $3500+GST | 直播课 | [/program-course/ai-engineer-bootcamp](https://jracademy.ai/program-course/ai-engineer-bootcamp) ✅活 | `ai-engineer-bootcamp/` |
+| 5 | AI Engineer 训练营（课程 + P3 职业孵化器） | 第 8 期 AUD $4,600（早鸟 $3,800，截止 2027-01-10）；旧价 $3500+GST 为历史 | 直播课 | [/program-course/ai-engineer-bootcamp](https://jracademy.ai/program-course/ai-engineer-bootcamp) ✅活 | `ai-engineer-bootcamp/` |
 | 6 | 大模型应用开发 · 真项目训练营 | 暂定 8999 | 直播课 | [/program-course/ai-engineer-cn](https://jracademy.ai/program-course/ai-engineer-cn) | `ai-engineer-cn/` |
 | 7 | AI Engineer 训练营 + DevOps 视频课（组合包） | $5000+GST | 直播+视频 | 🔴 **官网无页面**，只和 sales 沟通过可以这样搭配卖 | ❌ 无 |
 | 8 | AI Engineer 项目（单独报名 Dispatch AI） | $1980+GST（学员）/ $2600+GST（非学员） | 项目 | [/program-course/ai-agent](https://jracademy.ai/program-course/ai-agent) ✅活 | ❌ 无 |
@@ -79,9 +79,11 @@
 
 ---
 
-### 5. AI Engineer 训练营（课程 + P3 职业孵化器） — $3500+GST · 直播课
-🔗 https://jracademy.ai/program-course/ai-engineer-bootcamp ✅ 已验证在售（官网含 GST 显示 $3,850）
-📅 **开课**：AI Engineer 06 期美国班 / AI Engineer 07 期澳洲班
+### 5. AI Engineer 训练营（课程 + P3 职业孵化器） — AUD $4,600（第 8 期，早鸟 $3,800） · 直播课
+🔗 https://jracademy.ai/program-course/ai-engineer-bootcamp ✅ 在售
+💰 **第 8 期（owner 2026-12-18）**：标准价 AUD $4,600；早鸟价 AUD $3,800，早鸟截止 2027-01-10；开班 2027-01-17。线上课程页 2026-12-17 回读为标准学费 AUD $4,600、“1月开课，具体时间待定”，早鸟价和开班日待在 Super Admin 生效。
+🕰 历史价：$3500+GST（官网含 GST 显示 $3,850，2026-07），不再使用。
+📅 **开课**：AI Engineer 08 期 2027-01-17（此前：06 期美国班 / 07 期澳洲班）
 
 **卖点（top5）**
 - AI Full-Stack 开发能力：从 LLM 到 AI 应用开发
@@ -312,7 +314,7 @@ AI 工作流提效营是一门面向在职人士的 **8 周** AI 落地实战课
 | AI 工作流提效营 | **$1599+GST** | tuition 1999 | 🟠 差 400 |
 | AI 产品经理 | **$4000+GST** | tuition 4800 | 🟠 差 800 |
 | AI Engineer 入门 | $299+GST | 399 / promo 299 | ✅ 一致 |
-| AI Engineer 训练营 | $3500+GST | （未填） | ✅ 官网含 GST $3850 一致 |
+| AI Engineer 训练营 | 历史 $3500+GST；第 8 期 $4,600（早鸟 $3,800） | （未填） | 2026-12-17 官网标准学费 $4,600 与第 8 期定价一致；早鸟价未上线 |
 
 > **为什么不自动改**：`outline.json` 的价格是会同步到 production 的字段，跑 `/bootcamp-sync` 可能把线上真实价格覆盖成旧值。Ada 手动处理是刻意选择，不是漏项。将来真要批量对齐，先看 `tools/skills-data-manager/SCHEMA_REFERENCE.md` 并走 Check Diff。
 
