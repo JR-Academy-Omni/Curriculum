@@ -1,9 +1,24 @@
 import narration from "./narration/script.json";
 
-type Feedback = Record<string, { text: string }>;
-type Section = (typeof narration.sections)[number] & {
-  practice?: { id: string; kind: "task" | "choice"; feedback: Feedback };
+/** A line of a lesson recorded as a conversation: who says it and the subtitle. Lessons with one teacher have none. */
+type Line = { who: string; text: string };
+type Spoken = { text: string; lines?: Line[] };
+type Feedback = Record<string, Spoken & { tone?: string }>;
+/** A task's machine-readable practice: what to make, the first message, the checks, the finished example. */
+type PracticeSpec = {
+  version: 1;
+  task: string;
+  prompt: string;
+  checks: { id: string; text: string; good: string }[];
+  reference: string;
 };
+type Section = (typeof narration.sections)[number] & {
+  segments: (Spoken & { id: string })[];
+  practice?: { id: string; kind: "task" | "choice"; feedback: Feedback; spec?: PracticeSpec };
+};
+
+/** The manifest carries who speaks and the subtitle; `say` and `tone` are only for recording. */
+const linesOf = ({ lines }: Spoken) => (lines ? { lines: lines.map(({ who, text }) => ({ who, text })) } : {});
 
 /**
  * One slide per narration section. Speech actions come from the segments; a section with
@@ -19,6 +34,10 @@ export const classroomConfig = {
   /** The end-of-lesson card: what was learned, the 5-question quiz, and the next lesson. */
   lesson: {
     course: narration.course,
+    /** The teacher whose recorded voice this lesson uses; the classroom shows her photo and name. */
+    teacher: narration.teacher,
+    /** Who appears in a lesson recorded as a conversation. */
+    ...("cast" in narration ? { cast: narration.cast } : {}),
     title: narration.lesson,
     durationMin: narration.durationMin,
     takeaways: narration.summary.takeaways,
@@ -35,6 +54,7 @@ export const classroomConfig = {
         id: segment.id,
         type: "speech" as const,
         text: segment.text,
+        ...linesOf(segment),
         audioKey: `${segment.id}.mp3`,
         voice: narration.voice,
         audioStatus: narration.voiceStatus
@@ -45,7 +65,15 @@ export const classroomConfig = {
             type: "practice" as const,
             practiceId: section.practice.id,
             practiceKind: section.practice.kind,
-            feedback: section.practice.feedback
+            /** Lets a "can do" host open the hands-on area and check the result against the same checks. */
+            ...(section.practice.spec ? { spec: section.practice.spec } : {}),
+            /** Each reply carries its recorded clip: `<practiceId>--<outcome, ":" as "-">.mp3`. */
+            feedback: Object.fromEntries(
+              Object.entries(section.practice.feedback).map(([outcome, line]) => [
+                outcome,
+                { ...line, ...linesOf(line), audioKey: `${section.practice!.id}--${outcome.replace(":", "-")}.mp3` }
+              ])
+            )
           }]
         : [])
     ]
