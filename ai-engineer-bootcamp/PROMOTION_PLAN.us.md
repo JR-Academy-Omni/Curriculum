@@ -1,5 +1,7 @@
 # AI Engineer Bootcamp · 美国班推广计划 PROMOTION_PLAN.us.md
 
+> ⏸ **直播班计划暂缓（owner 2026-12-18）**：美国先不开美东时间直播班，只做英文／中文 SEO 和自学产品（见 `docs/prd/AI_ENGINEER_PROMOTION_PRD.md` §3）。下文按美东晚 7-10pm 直播班写的渠道、节奏和招生安排暂不执行。
+
 > 课程：AI Engineer Bootcamp（美区独立 cohort · 中文授课 · 美东晚 7-10pm 直播）
 > 配套：定位 [`POSITIONING.us.md`](./POSITIONING.us.md) · 画像 [`PERSONAS.us.md`](./PERSONAS.us.md) · JD 映射 [`JD_SKILL_MAP.us.md`](./JD_SKILL_MAP.us.md) · 签证 [`VISA_JOB_SEARCH_GUIDE.us.md`](./VISA_JOB_SEARCH_GUIDE.us.md) · 项目 [`P3_US_PROJECT_BRIEFS.md`](./P3_US_PROJECT_BRIEFS.md)
 > 🚨 这是中国/澳洲版 [`PROMOTION_PLAN.md`](./PROMOTION_PLAN.md) 的**平行美区文档**，渠道/钩子/时区完全不同，不许互相套用。
