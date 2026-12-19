@@ -113,7 +113,7 @@ export const slides = [
   <Pits title="这三句，对还是不对？" play="judge" pits={[
     { short: "非弄明白", wrong: "这道题，我非弄明白不可。", right: "不对，走", why: "后面还有好几道，你本来就会。" },
     { short: "空着标记", wrong: "不会的，先空着，标记。", right: "不对，先选一个", why: "没空回来，空着就是零。" },
-    { short: "考完能说", wrong: "考完了，题可以说了。", right: "不对，一直都不能", why: "保密协议，你签过字的。" }
+    { short: "考完能说", wrong: "考完了，题可以说了。", right: "不对，一直都不能", why: "保密协议，你点过接受的。" }
   ]} />,
   <Wrap title="毕业了" next="考前一天" lines={[["九十秒", "没头绪就走，先选一个"], ["第三十题", "抬头看表，六十分钟"], ["两条路", "没过有台阶，过了记得续"]]} tomorrow="判据卡翻一遍，二十分钟，然后睡觉。" />,
   <ClosingSlide links={[
