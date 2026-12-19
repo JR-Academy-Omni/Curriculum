@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d18-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 18 · 格式一定对，还不逼它编",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 18,
+    "lessonId": "day-18",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-18.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "要格式一定对，用工具加 input_schema，不靠 prompt 里一句话",
+      "schema 保证样子对，不保证内容对",
+      "可能缺的字段设成可空；给 enum 时留一个“其他”，再配一格文字"
+    ],
+    "next": "Day 19 · 数不对，怎么让它改",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "mould",
+        "question": "A product-review analyser sometimes returns text wrapped in a markdown code fence, which breaks the downstream JSON parser. Which fix removes the problem at its root?",
+        "questionZh": "商品评价分析有时把结果包在 markdown 代码块里，后面的 JSON 解析就崩了。哪种改法从根上解决？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add \"Return raw JSON only, no markdown\" to the system prompt in capital letters.",
+            "labelZh": "在 system prompt 里大写加一句“只返回纯 JSON，不要 markdown”。"
+          },
+          {
+            "id": "b",
+            "label": "Define the analysis as a tool with an input_schema.",
+            "labelZh": "把分析定义成带 input_schema 的工具，让模型调用。"
+          },
+          {
+            "id": "c",
+            "label": "Lower the temperature to zero.",
+            "labelZh": "把 temperature 降到 0。"
+          },
+          {
+            "id": "d",
+            "label": "Add a regular expression that strips code fences before parsing.",
+            "labelZh": "解析之前，用正则把代码块外壳去掉。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "用工具加 input_schema，结构由机制保证，语法错误从源头消除。A 是措辞，不是机制；C 管随机性，不管语法；D 只修一种已知的破损，下一种变化还会漏过去。",
+        "explanationEn": "A tool with a schema makes the structure a mechanism. Capital letters are a request, and a regex only fixes the one breakage you know."
+      },
+      {
+        "id": "q2",
+        "slideId": "force",
+        "question": "A shipping-document extractor receives bills of lading, packing lists and customs forms, and the type is not known in advance. It has one extraction tool per document type. Every response must contain a structured tool call, and the model should pick the right tool. Which tool_choice setting fits?",
+        "questionZh": "货运单据抽取会收到提单、装箱单和报关单，事先不知道是哪种。每种各有一个抽取工具。每次回复都必须有结构化的工具调用，并由模型挑对工具。用哪个 tool_choice？",
+        "options": [
+          {
+            "id": "a",
+            "label": "auto",
+            "labelZh": "auto"
+          },
+          {
+            "id": "b",
+            "label": "none",
+            "labelZh": "none"
+          },
+          {
+            "id": "c",
+            "label": "any",
+            "labelZh": "any"
+          },
+          {
+            "id": "d",
+            "label": "a specific tool by name",
+            "labelZh": "点名某一个工具"
+          }
+        ],
+        "answer": "c",
+        "explanation": "any 要求必须调用某个工具，由模型自选调哪个，文档类型未知时正合适。A 的 auto 允许模型直接回文字；B 的 none 禁止调工具；D 指定某一个工具，会让不属于这类的文档也被强行套进去。",
+        "explanationEn": "any makes a tool call compulsory and leaves the choice to the model. Naming one tool would force every document into that type."
+      },
+      {
+        "id": "q3",
+        "slideId": "syntax",
+        "question": "A schema defines the field total as a number. A teammate says: \"Since the schema is enforced, the totals we extract are guaranteed to be correct.\" What is the best response?",
+        "questionZh": "schema 把 total 定义成数字。同事说：“schema 是强制的，所以抽出来的总额一定正确。”最好的回答是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Incorrect: it only guarantees a number is there.",
+            "labelZh": "不对：它只保证这一格是数字。"
+          },
+          {
+            "id": "b",
+            "label": "Correct, but only if strict mode is enabled.",
+            "labelZh": "对，但要开了 strict 才行。"
+          },
+          {
+            "id": "c",
+            "label": "Correct, because the schema validates every value against the original document.",
+            "labelZh": "对，因为 schema 会检查每一个值。"
+          },
+          {
+            "id": "d",
+            "label": "Incorrect: schemas only work for string fields.",
+            "labelZh": "不对：schema 只能用在文字字段上。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "schema 保证语法层面的结构，字段在、类型对；数值对不对是语义问题，要靠校验。B、C 都高估了 schema；D 事实错误。",
+        "explanationEn": "A schema checks shape, not truth. Whether the number matches the document needs a separate check."
+      },
+      {
+        "id": "q4",
+        "slideId": "blank",
+        "question": "Many delivery notes do not show a delivery date, yet the schema marks delivery_date as required. The model keeps producing plausible dates. What is the right change?",
+        "questionZh": "很多送货单上没有送货日期，可 schema 把 delivery_date 设成必填。模型一直给出像样的日期。该怎么改？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add \"do not invent dates\" to the system prompt.",
+            "labelZh": "在 system prompt 里加一句“不要编日期”。"
+          },
+          {
+            "id": "b",
+            "label": "Add five examples of delivery notes with dates.",
+            "labelZh": "加五个带日期的送货单例子。"
+          },
+          {
+            "id": "c",
+            "label": "Run a second model call to double-check every extracted delivery date.",
+            "labelZh": "再调用一次模型，检查每个日期。"
+          },
+          {
+            "id": "d",
+            "label": "Make it nullable and not required.",
+            "labelZh": "让这个字段可以为 null，并从 required 里拿掉。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "必填字段在逼模型给出一个值，要改字段设计，让它能返回 null。A 的结构压力仍在；B 的例子教的是格式，不是“没有就留空”；C 的二次检查拿到的是同一份文档，没有的日期同样变不出来。",
+        "explanationEn": "Required leaves it no honest answer. Once null is allowed, it can say the date is not there."
+      },
+      {
+        "id": "q5",
+        "slideId": "other",
+        "question": "An invoice schema has a document_type field with an enum of \"invoice\", \"credit_note\" and \"proforma\". The model labels a delivery receipt as \"invoice\". Which design change is most appropriate?",
+        "questionZh": "发票 schema 有个 document_type 字段，enum 是 invoice、credit_note 和 proforma。模型把一张送货回单标成了 invoice。最合适的设计改动是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add \"other\" plus a free-text field.",
+            "labelZh": "enum 加一个 other，再配一个文字字段。"
+          },
+          {
+            "id": "b",
+            "label": "Make document_type a free-text string with no fixed list of values at all.",
+            "labelZh": "把 document_type 改成随便写的文字。"
+          },
+          {
+            "id": "c",
+            "label": "Remove document_type from the schema.",
+            "labelZh": "把 document_type 从 schema 里删掉。"
+          },
+          {
+            "id": "d",
+            "label": "Add \"never mislabel documents\" to the prompt.",
+            "labelZh": "在 prompt 里加一句“绝不要标错单据”。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "枚举加“其他”，再配文字说明，既保持取值受控，又不逼模型把名单之外的东西硬塞进已有取值。B 放弃了受控取值；C 丢掉了有用的信息；D 是措辞，改变不了结构。",
+        "explanationEn": "With no way out, it must pick a wrong label. Other plus a description keeps the list controlled and honest."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "多一个逗号，后面全停了",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "多一个逗号，后面全停了",
+          "text": "你好，我是小飞老师。你让它返回 JSON，平时都好好的。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "多一个逗号，后面全停了",
+          "text": "有一天它多写了一句“好的，这是结果”。就这一句，后面的程序全停了。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "多一个逗号，后面全停了",
+          "text": "今天你学两招。怎么让格式一定对，还有，怎么不逼着它编。"
+        }
+      ]
+    },
+    {
+      "id": "mould",
+      "title": "别拜托它，给它一个模具",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "mould-01",
+          "title": "别拜托它，给它一个模具",
+          "text": "你在 prompt 里写，请务必返回 JSON。这是拜托。它多数时候听，偶尔不听。"
+        },
+        {
+          "id": "mould-02",
+          "title": "别拜托它，给它一个模具",
+          "text": "你看，有时候前面多一句话，有时候外面套一层壳，程序就读不了。"
+        },
+        {
+          "id": "mould-03",
+          "title": "别拜托它，给它一个模具",
+          "text": "换个办法。把你要的东西，做成一个工具，用 input_schema 写清楚有哪几格。"
+        },
+        {
+          "id": "mould-04",
+          "title": "别拜托它，给它一个模具",
+          "text": "它要做的事，就变成了填格子。就像做饼干，用了模具，出来就是那个样子。"
+        }
+      ]
+    },
+    {
+      "id": "force",
+      "title": "一定要填，怎么说",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "force-01",
+          "title": "一定要填，怎么说",
+          "text": "有了模具，它也可能不用，直接跟你聊天。所以还要用上第十天的旋钮。"
+        },
+        {
+          "id": "force-02",
+          "title": "一定要填，怎么说",
+          "text": "不知道来的是哪种单子，几个模具摆着，用 any，必须挑一个。只有一个模具，就点名。"
+        },
+        {
+          "id": "force-03",
+          "title": "一定要填，怎么说",
+          "text": "想连每一格的类型都严丝合缝，再给工具加上 strict。"
+        },
+        {
+          "id": "force-04",
+          "title": "一定要填，怎么说",
+          "text": "新一点的型号不接受强制，你就用 auto 加 strict，或者用官方的结构化输出。"
+        }
+      ]
+    },
+    {
+      "id": "syntax",
+      "title": "格子对了，数不一定对",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "syntax-01",
+          "title": "格子对了，数不一定对",
+          "text": "这里有个大坑。模具保证了什么？有总额这一格，里面填的是数字。"
+        },
+        {
+          "id": "syntax-02",
+          "title": "格子对了，数不一定对",
+          "text": "那数字对不对呢？你看这张单子，两行加起来是三百六，它填了三百八。"
+        },
+        {
+          "id": "syntax-03",
+          "title": "格子对了，数不一定对",
+          "text": "格式完全合格，可是错的。模具管的是样子，不管真假。"
+        },
+        {
+          "id": "syntax-04",
+          "title": "格子对了，数不一定对",
+          "text": "真假怎么查，明天讲。今天你先记住，别把合格当成正确。"
+        }
+      ]
+    },
+    {
+      "id": "blank",
+      "title": "必填，就是在逼它编",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "blank-01",
+          "title": "必填，就是在逼它编",
+          "text": "再看这张发票，上面根本没有采购单号。可你的格子写着，必填。"
+        },
+        {
+          "id": "blank-02",
+          "title": "必填，就是在逼它编",
+          "text": "它很为难啊。单子上没有，你又不让空着。它就编了一个，看着还挺像。"
+        },
+        {
+          "id": "blank-03",
+          "title": "必填，就是在逼它编",
+          "text": "就像填表写紧急联系人，你实在没有，就写了楼下便利店。",
+          "tone": "humor"
+        },
+        {
+          "id": "blank-04",
+          "title": "必填，就是在逼它编",
+          "text": "把这一格改成可以空着。你看，它老老实实写了 null。诚实的空，比好看的假话强。"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "给选项，留一个出口",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "other-01",
+          "title": "给选项，留一个出口",
+          "text": "有些格子，只有几个答案，那就给它选项，用 enum。它就不会自己发明写法。"
+        },
+        {
+          "id": "other-02",
+          "title": "给选项，留一个出口",
+          "text": "可是来了一张送货单，选项里只有发票、贷记单、形式发票。它只好硬塞一个。"
+        },
+        {
+          "id": "other-03",
+          "title": "给选项，留一个出口",
+          "text": "加一个其他，旁边再留一格，让它写写这到底是什么。你看，不用撒谎了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：想让它先解释",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：想让它先解释",
+          "text": "停一下，考你两句。第一句，你想让它先说一句理由，再填格子。你用了 any，可它从来不说，上来就填。怎么办？"
+        }
+      ],
+      "practice": {
+        "id": "explain-first",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，用 auto，再在话里写清楚，先说理由，再用这个工具。"
+          },
+          "wrong:louder": {
+            "text": "any 一开，它就是直接去用工具，你喊破喉咙也没用。"
+          },
+          "wrong:named": {
+            "text": "点名，也是强制的一种，它照样不说话。"
+          },
+          "wrong:none": {
+            "text": "那它只剩下说话，格子没人填了。"
+          },
+          "other": {
+            "text": "强制用工具的时候，它会先开口吗？"
+          },
+          "revealed": {
+            "text": "用 auto，并在消息里明确叫它用那个工具。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：strict 管什么",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：strict 管什么",
+          "text": "第二句。同事说，我加了 strict，它每次都一定会用这个工具。你觉得对吗？"
+        }
+      ],
+      "practice": {
+        "id": "what-strict-does",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，strict 管的是填得合不合格。用不用，是 tool_choice 在管。"
+          },
+          "wrong:both": {
+            "text": "一个词管不了两件事。"
+          },
+          "wrong:truth": {
+            "text": "它也不知道真假，只看样子。"
+          },
+          "wrong:speed": {
+            "text": "跟快慢没关系。"
+          },
+          "other": {
+            "text": "一个管用不用，一个管填得对不对格。strict 是哪个？"
+          },
+          "revealed": {
+            "text": "strict 只保证填的东西符合 schema，不保证它会调用。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：先分三堆，再写",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：先分三堆，再写",
+          "text": "我来设计一张发票的模具。你看，我不急着写，先把格子分成三堆。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：先分三堆，再写",
+          "text": "第一堆，每张都有的，发票号，供应商，日期，总额，必填。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：先分三堆，再写",
+          "text": "第二堆，可能没有的，采购单号，付款期限，送货日期，都让它可以空着。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：先分三堆，再写",
+          "text": "第三堆，答案就那几个的，币种，单据类型。给选项，再加一个其他。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：简历的格子，分三堆",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：简历的格子，分三堆",
+          "text": "现在你来。换一种东西，要从简历里抽信息。八个格子，你来分三堆。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：简历的格子，分三堆",
+          "text": "你就问，每份都有吗？可能没有吗？还是只有几个答案？"
+        }
+      ],
+      "practice": {
+        "id": "three-piles",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "八格都分好了。这张模具，不会逼它编一个字。"
+          },
+          "wrong:name": {
+            "text": "没有名字，还叫简历吗？"
+          },
+          "wrong:visa": {
+            "text": "工作签证的种类，数得过来。"
+          },
+          "wrong:linkedin": {
+            "text": "很多人根本没写这个。"
+          },
+          "wrong:level": {
+            "text": "学历就那几档，能列出来。"
+          },
+          "wrong:phone": {
+            "text": "有的人只留了邮箱，你非要电话，它就给你编一个。"
+          },
+          "wrong:last": {
+            "text": "刚毕业的人，还没有上一份工作。"
+          },
+          "wrong:fulltime": {
+            "text": "全职，兼职，合同工，就这几个。"
+          },
+          "wrong:email": {
+            "text": "总得有一个能找到他的办法吧，这份表就定了邮箱。"
+          },
+          "other": {
+            "text": "每份都有，可能没有，还是答案就几个？"
+          },
+          "revealed": {
+            "text": "我分好了。姓名和邮箱必填，可能没写的让它空着，答案就几个的给选项。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：这张模具，哪里有毛病",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：这张模具，哪里有毛病",
+          "text": "第二件，你来当一回检查员。这是一份送货单的设计，有三处会出事，你点出来。"
+        }
+      ],
+      "practice": {
+        "id": "schema-review",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三处都找到了。这种题考场上特别爱出，你已经会看了。"
+          },
+          "wrong:no": {
+            "text": "单号每张送货单都有，必填没问题。"
+          },
+          "wrong:total": {
+            "text": "件数是数字，这样写正好。"
+          },
+          "wrong:tool": {
+            "text": "做成工具再叫它用，这一步是对的。"
+          },
+          "other": {
+            "text": "哪里在逼它编，哪里没留出口，哪里还在拜托？"
+          },
+          "revealed": {
+            "text": "是这三处。签收人可能没有，却必填。选项没留其他。最后一句还在拜托它。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，划掉它",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，划掉它",
+          "text": "再说三个坑。第一个，用大写的“必须返回 JSON”，想保证格式。那还是拜托。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，划掉它",
+          "text": "第二个，看见格式合格，就当它是对的。你去加一加那几个数。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，划掉它",
+          "text": "第三个，什么都设成必填，觉得这样最完整。你得到的是一张填满的假表。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天你就记三句话。第一句，要格式一定对，用工具加 schema，别靠一句话。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，schema 管样子，不管真假，你得另外查。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，可能没有的，让它空着。给选项，记得留一个其他。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天讲剩下那一半，数不对的时候怎么让它改，还有什么活可以晚点交。先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条是官方的代码本，你看最后一个例子，连有哪些格子都不知道，该怎么办。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条里有一段专门讲，用了 schema，什么时候还是会出错。你看完就不会太放心了。"
+        }
+      ]
+    }
+  ]
+}

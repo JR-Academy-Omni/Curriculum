@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d17-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 17 · 给例子，什么时候管用，什么时候白给",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 17,
+    "lessonId": "day-17",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-17.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "输出样子不一致，给三到五个例子，包在 <example> 标签里",
+      "例子要像真实的活，还要多样，专挑容易搞混的情况",
+      "选错工具看描述，编造看字段是不是必填，算错账要核对；例子治不了这些"
+    ],
+    "next": "Day 18 · 让格式一定对",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "machine",
+        "question": "An invoice extractor returns line items as a table for some PDFs and as a paragraph for others. The prompt already contains detailed written instructions. What is the most effective next step?",
+        "questionZh": "发票抽取工具，有的 PDF 给出表格，有的给出一段话。prompt 里已经有很详细的文字说明。最有效的下一步是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add three to five examples covering the layouts.",
+            "labelZh": "加三到五个例子，覆盖不同版式。"
+          },
+          {
+            "id": "b",
+            "label": "Rewrite the instructions to be twice as long.",
+            "labelZh": "把说明重写，写到两倍长。"
+          },
+          {
+            "id": "c",
+            "label": "Lower the temperature to zero.",
+            "labelZh": "把 temperature 降到 0。"
+          },
+          {
+            "id": "d",
+            "label": "Add a second model call that rewrites each output into a single format.",
+            "labelZh": "再加一次调用，把输出改写成统一格式。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "格式不一致、版式多样，正是 few-shot 对症的情形：例子直接示范目标形态。B 重复已经失败的做法；C 管随机性，不管不同输入之间的差别；D 多一次生成，多一份波动和成本。",
+        "explanationEn": "Examples show the target shape for each layout. More prose repeats what already failed, and a second call adds cost and drift."
+      },
+      {
+        "id": "q2",
+        "slideId": "picky",
+        "question": "A team gives a ticket classifier five examples, all of which are refund requests. After release, the model labels most ambiguous tickets as refunds. What is the most likely cause?",
+        "questionZh": "团队给工单分类器五个例子，全是退款。上线后，说不清的工单大多被标成退款。最可能的原因是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The examples were wrapped in XML tags instead of being given as plain text.",
+            "labelZh": "例子用了 XML 标签，没用纯文本。"
+          },
+          {
+            "id": "b",
+            "label": "The model ignored the examples entirely.",
+            "labelZh": "模型完全没理会这些例子。"
+          },
+          {
+            "id": "c",
+            "label": "It learned that most tickets are refunds.",
+            "labelZh": "它学到的是：大多数工单都是退款。"
+          },
+          {
+            "id": "d",
+            "label": "Five examples are too many; one would have been enough.",
+            "labelZh": "五个例子太多了，一个就够。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "例子要多样，覆盖边界，否则模型会学到你没想教的规律，把例子的分布当成分类标准。A 的标签不会造成这种偏差；B 与现象不符；D 数量不是问题。",
+        "explanationEn": "The model picks up the pattern in the examples, including one you did not mean to teach. Use varied ones."
+      },
+      {
+        "id": "q3",
+        "slideId": "cure",
+        "question": "A support agent has three tools. Users who give an order number are often routed to the member-profile tool instead of the order tool. The order tool's description reads \"Look up order information.\" What should be done first?",
+        "questionZh": "客服 agent 有三个工具。给了订单号的用户，经常被带到会员资料工具。订单工具的描述只有一句“查订单信息”。先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add ten few-shot examples of correct routing to the system prompt.",
+            "labelZh": "在 system prompt 里加十个正确选择的例子。"
+          },
+          {
+            "id": "b",
+            "label": "Add a routing classifier in front of the agent.",
+            "labelZh": "在 agent 前面加一个分流的分类器。"
+          },
+          {
+            "id": "c",
+            "label": "Set tool_choice to any permanently.",
+            "labelZh": "把 tool_choice 永久设成 any。"
+          },
+          {
+            "id": "d",
+            "label": "Rewrite the descriptions: when to use each tool.",
+            "labelZh": "重写描述，说明每个工具什么时候用。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "工具选择的首要机制是工具描述。描述只有一句话，就先把它写完整。A 在描述不清时堆例子是治标；B 属于过度工程；C 会逼模型每轮都调工具，包括该收尾的那一轮。",
+        "explanationEn": "Claude picks tools by their descriptions, and this one says almost nothing. Fix that before adding examples or extra parts."
+      },
+      {
+        "id": "q4",
+        "slideId": "edge",
+        "question": "Which set of few-shot examples best prepares a classifier for the tickets \"refund\", \"shipping\", \"product question\" and \"complaint\"?",
+        "questionZh": "工单分四类：退款、物流、产品咨询、投诉。哪一组例子最能帮分类器做好准备？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Four clear refund requests with slightly different wording.",
+            "labelZh": "四条清楚的退款请求，只是说法稍有不同。"
+          },
+          {
+            "id": "b",
+            "label": "One example per category, each showing the clearest and most typical ticket you can find.",
+            "labelZh": "每类一条，都是最清楚、最典型的。"
+          },
+          {
+            "id": "c",
+            "label": "A mix that covers the easily confused cases.",
+            "labelZh": "一组混合的，专门覆盖容易搞混的情况。"
+          },
+          {
+            "id": "d",
+            "label": "Twenty examples copied from the most recent tickets.",
+            "labelZh": "从最近的工单里抄二十条。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "好的例子要多样，并覆盖容易混的边界。A 全是同一类；B 只给了最典型的情形，学不到边界；D 数量多但未必多样，而且 few-shot 一般三到五个就够。",
+        "explanationEn": "Examples earn their place on the boundaries. Typical tickets are already easy, and twenty copies are not automatically varied."
+      },
+      {
+        "id": "q5",
+        "slideId": "cure",
+        "question": "A model fills a required field \"supplier_tax_id\" with a plausible number whenever the source invoice does not show one. A teammate proposes adding more few-shot examples. What is the better view?",
+        "questionZh": "原始发票上没有供应商税号时，模型总会给必填字段 supplier_tax_id 填一个像样的号码。有人提议多加例子。更好的看法是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Few-shot examples will fix this, because they show the model the correct format of a tax ID.",
+            "labelZh": "例子能解决，因为它们示范了税号的正确格式。"
+          },
+          {
+            "id": "b",
+            "label": "A required field forces a value, so allow null.",
+            "labelZh": "必填字段在逼它给值，应该允许填空。"
+          },
+          {
+            "id": "c",
+            "label": "The root cause is the temperature setting.",
+            "labelZh": "根本原因是 temperature 的设置。"
+          },
+          {
+            "id": "d",
+            "label": "The root cause is that the examples were not wrapped in tags.",
+            "labelZh": "根本原因是例子没有用标签包起来。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "编造值的根因是必填字段在逼模型给出一个值，要改字段设计，让它能返回 null。A 的例子教的是格式，不是“没有就留空”；C、D 与问题无关。",
+        "explanationEn": "The field design pushes it to invent. Let it return null when the document does not say."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "说十句，不如给它看一个",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "说十句，不如给它看一个",
+          "text": "你好，我是小飞老师。你教过小朋友系鞋带吗？你说左边绕过右边，再从下面穿出来，他一脸懵。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "说十句，不如给它看一个",
+          "text": "你系一遍给他看，他马上就会了。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "说十句，不如给它看一个",
+          "text": "今天讲的就是这个，给例子。还有，什么时候给了也是白给。"
+        }
+      ]
+    },
+    {
+      "id": "machine",
+      "title": "说明越写越长，它越来越乱",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "machine-01",
+          "title": "说明越写越长，它越来越乱",
+          "text": "来看这台机器。三份简历，三种排法，你要它抽出工作经历。"
+        },
+        {
+          "id": "machine-02",
+          "title": "说明越写越长，它越来越乱",
+          "text": "你写了三段说明，公司，职位，时间，一条条讲。出来的呢，一个是列表，一个是一大段，还有一个漏了。"
+        },
+        {
+          "id": "machine-03",
+          "title": "说明越写越长，它越来越乱",
+          "text": "换一下，给它三个例子。这样的进来，那样的出去。你看，三份出来，一个模样。"
+        },
+        {
+          "id": "machine-04",
+          "title": "说明越写越长，它越来越乱",
+          "text": "考场上写着格式不一致，你就往例子上想。"
+        }
+      ]
+    },
+    {
+      "id": "wrapit",
+      "title": "三到五个，包起来给它",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wrapit-01",
+          "title": "三到五个，包起来给它",
+          "text": "给几个呢？官方建议，三到五个。"
+        },
+        {
+          "id": "wrapit-02",
+          "title": "三到五个，包起来给它",
+          "text": "每个例子，用 example 标签包好。几个放一起，外面再套一层 examples。"
+        },
+        {
+          "id": "wrapit-03",
+          "title": "三到五个，包起来给它",
+          "text": "为什么要包？你看，指令、背景、例子、要处理的内容，全混在一起，它会把例子当成真活干了。"
+        },
+        {
+          "id": "wrapit-04",
+          "title": "三到五个，包起来给它",
+          "text": "包起来，哪块是哪块，清清楚楚。"
+        }
+      ]
+    },
+    {
+      "id": "picky",
+      "title": "只喂一种，它就偏食",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "picky-01",
+          "title": "只喂一种，它就偏食",
+          "text": "例子怎么挑？你给分工单的机器喂四个例子，四个全是退款。"
+        },
+        {
+          "id": "picky-02",
+          "title": "只喂一种，它就偏食",
+          "text": "来了一张说不清的单子，它想都不想，退款。再来一张，还是退款。"
+        },
+        {
+          "id": "picky-03",
+          "title": "只喂一种，它就偏食",
+          "text": "就像只吃过火锅的人，你问他什么菜系好，他只会说火锅。",
+          "tone": "humor"
+        },
+        {
+          "id": "picky-04",
+          "title": "只喂一种，它就偏食",
+          "text": "换成几种不一样的，它才学到你真想教的东西。"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "title": "挑那些容易搞混的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "edge-01",
+          "title": "挑那些容易搞混的",
+          "text": "那挑哪几个最值？不挑一眼就看懂的，你挑会搞混的。"
+        },
+        {
+          "id": "edge-02",
+          "title": "挑那些容易搞混的",
+          "text": "你看这一张，货没到，人很气，还要退钱。三样都有，归哪？明说了要退钱，归退款。"
+        },
+        {
+          "id": "edge-03",
+          "title": "挑那些容易搞混的",
+          "text": "这张呢，只是骂人，什么也没要，归投诉。"
+        },
+        {
+          "id": "edge-04",
+          "title": "挑那些容易搞混的",
+          "text": "这张像在抱怨没货，其实是问有没有大一号，归咨询。三个例子，三个坑都填上了。"
+        }
+      ]
+    },
+    {
+      "id": "cure",
+      "title": "它不是什么病都能治",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cure-01",
+          "title": "它不是什么病都能治",
+          "text": "例子这么好用，那出了问题就加例子？等一下，你先问病根在哪。"
+        },
+        {
+          "id": "cure-02",
+          "title": "它不是什么病都能治",
+          "text": "样子乱，给例子，对症。工具选错，你去看描述，是不是只写了一句话。"
+        },
+        {
+          "id": "cure-03",
+          "title": "它不是什么病都能治",
+          "text": "它编了一个税号，你去看那个字段，是不是写着必填，逼着它编。"
+        },
+        {
+          "id": "cure-04",
+          "title": "它不是什么病都能治",
+          "text": "账对不上，要去核对。给再多例子，它也不会多算一遍。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：例子不对味",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：例子不对味",
+          "text": "停一下，考你两句。第一句，要处理的是中英文混着写的简历，你给的三个例子，全是英文新闻。哪里不对？"
+        }
+      ],
+      "practice": {
+        "id": "off-topic",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，例子要跟真的活长得像。给它看三份混着写的简历。"
+          },
+          "wrong:few": {
+            "text": "再加五篇新闻，它还是没见过简历。"
+          },
+          "wrong:tags": {
+            "text": "包得再整齐，里面装的不对。"
+          },
+          "wrong:english": {
+            "text": "英文没问题，问题是它根本不是简历。"
+          },
+          "other": {
+            "text": "它真正要干的活，长什么样？"
+          },
+          "revealed": {
+            "text": "例子不贴题。换成真的会碰到的那种简历。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：还有一种老错",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：还有一种老错",
+          "text": "第二句。你给了三个例子，大部分都对了，就剩一种，骂人又没要求的，还老是分错。下一步呢？"
+        }
+      ],
+      "practice": {
+        "id": "one-left",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，缺哪补哪。补一个这种的，比改长原来三个管用。"
+          },
+          "wrong:longer": {
+            "text": "原来三个没教到这一种，写再长也没教到。"
+          },
+          "wrong:restart": {
+            "text": "大部分都对了，别一把推倒。"
+          },
+          "wrong:loud": {
+            "text": "又回到加大嗓门了。昨天刚说过的。"
+          },
+          "other": {
+            "text": "它没见过的，是哪一种？"
+          },
+          "revealed": {
+            "text": "补一个这种情况的例子。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：写一个好例子",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：写一个好例子",
+          "text": "我来写一个，你看看里面有什么。先开一个 example 标签。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：写一个好例子",
+          "text": "进来的，等了两周货没到，把钱退给我，你们太不负责了。我用的是原话，错字都留着。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：写一个好例子",
+          "text": "出去的，退款。旁边我还写一句理由，他明说了要退钱。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：写一个好例子",
+          "text": "理由这一句很值钱。它学的就不光是答案，还有你怎么想的。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：挑三个进去",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：挑三个进去",
+          "text": "现在你来挑。六条工单，只能放三条进去当例子。你把最值得教的三条点出来。"
+        }
+      ],
+      "practice": {
+        "id": "pick-three",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "挑得准。三条都是容易搞混的，一条顶好几条。"
+          },
+          "wrong:plain": {
+            "text": "这条谁都不会分错，放进去白占一个位置。"
+          },
+          "wrong:track": {
+            "text": "问快递到哪了，一看就是物流，不用教。"
+          },
+          "wrong:size": {
+            "text": "问尺码，写得明明白白，它本来就会。"
+          },
+          "other": {
+            "text": "哪几条，连你都要想一下？"
+          },
+          "revealed": {
+            "text": "是这三条。混着几种意思的，光生气没要求的，看着像抱怨其实在问的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：开对药",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：开对药",
+          "text": "第二件，七个毛病，你来开药。给例子，改描述，改字段，还是去核对？"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：开对药",
+          "text": "记得先问，病根在哪。"
+        }
+      ],
+      "practice": {
+        "id": "right-medicine",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "全开对了。你看，例子只治一种病，样子乱。"
+          },
+          "wrong:table": {
+            "text": "内容都对，就是样子不统一。"
+          },
+          "wrong:wrongtool": {
+            "text": "它靠什么挑工具的？"
+          },
+          "wrong:taxid": {
+            "text": "单子上没有，它为什么非要写一个？"
+          },
+          "wrong:sum": {
+            "text": "加起来对不对，谁来算一遍？"
+          },
+          "wrong:name": {
+            "text": "同一个东西，两种叫法，它不知道你要哪种。"
+          },
+          "wrong:member": {
+            "text": "又拿错工具了，上次我们先看的是哪里？"
+          },
+          "wrong:date": {
+            "text": "没有日期，却写了一个。谁逼它的？"
+          },
+          "other": {
+            "text": "样子乱，拿错，编的，还是算错？"
+          },
+          "revealed": {
+            "text": "我开好了。样子乱给例子，拿错改描述，编出来的改字段，算错的去核对。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，翻开看看",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，翻开看看",
+          "text": "再说三个坑。第一个，样子乱，就把说明越写越长。你给它看一个不就好了。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，翻开看看",
+          "text": "第二个，例子全是一种。它学会的是偏心。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，翻开看看",
+          "text": "第三个，什么毛病都加例子。工具描述只有一句话，你加二十个例子，也是在打补丁。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，样子乱，给三到五个例子，包在标签里。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，例子要像真的活，还要挑容易搞混的。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，选错工具看描述，编东西看字段，算错账去核对。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天接着这个说，怎么让它交的东西格式一定对，还不逼它编。先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条你就看讲例子的那一节，几个，怎么挑，怎么包，都在里面。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条是官方的小课，五分钟，你能看见加例子之前和之后，差了多少。"
+        }
+      ]
+    }
+  ]
+}

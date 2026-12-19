@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d15-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 15 · 关卡 · 放进流水线，没人盯着它",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 15,
+    "lessonId": "day-15",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-15.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "流水线里用 -p，不等人；要脚本读，用 --output-format json 加 --json-schema",
+      "防跑飞用 --max-turns 和 --max-budget-usd；加要求用 --append-system-prompt",
+      "审查另开一个干净的实例，带上上次的意见；只有审查才用的规矩写 REVIEW.md"
+    ],
+    "next": "Day 16 · 把“仔细一点”写成判据",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "print",
+        "question": "A pipeline step runs Claude Code to summarise each merged PR, but the job hangs until the runner times out. Locally the same command works. What is the most likely cause?",
+        "questionZh": "流水线里有一步用 Claude Code 总结每个合并的 PR，可任务一直挂着，直到 runner 超时。同样的命令在本机没问题。最可能的原因是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is waiting for input, because -p is missing.",
+            "labelZh": "命令没有用非交互模式，它在等人输入。"
+          },
+          {
+            "id": "b",
+            "label": "The JSON schema is missing a required field.",
+            "labelZh": "JSON schema 少了一个必填字段。"
+          },
+          {
+            "id": "c",
+            "label": "The system prompt was appended to the default one instead of replacing it.",
+            "labelZh": "system prompt 用了追加，没有用替换。"
+          },
+          {
+            "id": "d",
+            "label": "The PR contains too many files.",
+            "labelZh": "PR 里的文件太多了。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "流水线里没有人输入，不加 -p（--print）它会一直等人，job 就卡死。B、C、D 都不会让它无限等待。",
+        "explanationEn": "Nobody types in a pipeline. Without -p (--print), Claude Code waits for input until the job times out."
+      },
+      {
+        "id": "q2",
+        "slideId": "runaway",
+        "question": "A nightly job lets Claude Code fix flaky tests unattended. One night it spent hours retrying a single stubborn test. The team wants the run to stop itself when this happens. Which change addresses it directly?",
+        "questionZh": "夜里的任务让 Claude Code 自己修不稳定的测试。有一晚它花了几个小时，反复试同一个。团队希望碰到这种情况它自己停。哪个改动直接解决？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Shorten the CI job timeout.",
+            "labelZh": "把 CI 任务的超时调短。"
+          },
+          {
+            "id": "b",
+            "label": "Add \"give up after three attempts\" to the prompt.",
+            "labelZh": "在 prompt 里加一句“试三次就放弃”。"
+          },
+          {
+            "id": "c",
+            "label": "Switch the job to run only on weekends.",
+            "labelZh": "改成只在周末跑。"
+          },
+          {
+            "id": "d",
+            "label": "Add --max-turns and --max-budget-usd to the command.",
+            "labelZh": "命令加上 --max-turns 和 --max-budget-usd。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "这两个参数让 Claude Code 到了轮数或花费上限就自己停。A 是从外面掐进程，掐断之前照样在烧钱；B 只是一句请求，没有东西执行它；C 没有解决问题，只是换个时间出现。",
+        "explanationEn": "Both limits make Claude Code stop by itself. A job timeout cuts it off from outside, and a sentence in the prompt is only a request."
+      },
+      {
+        "id": "q3",
+        "slideId": "prompt",
+        "question": "A team wants an automated PR reviewer to pay extra attention to database migrations, while keeping everything Claude Code does by default. Which option fits?",
+        "questionZh": "团队希望自动审查 PR 时特别留意数据库迁移，同时保留 Claude Code 的全部默认行为。哪个选项合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use --system-prompt to supply the review instructions.",
+            "labelZh": "用 --system-prompt 写上审查要求。"
+          },
+          {
+            "id": "b",
+            "label": "Use --append-system-prompt for the extra guidance.",
+            "labelZh": "用 --append-system-prompt 追加迁移方面的要求。"
+          },
+          {
+            "id": "c",
+            "label": "Delete the default system prompt by setting it to an empty string.",
+            "labelZh": "把默认 system prompt 设成空字符串。"
+          },
+          {
+            "id": "d",
+            "label": "Put the instruction in a code comment in the PR.",
+            "labelZh": "把要求写在 PR 的代码注释里。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "追加是在默认 system prompt 后面补内容，保留默认行为。A 会整个换掉默认 prompt；C 同样是丢掉默认行为；D 把审查要求放到被审的代码里，不合适。",
+        "explanationEn": "Append keeps the default prompt and adds to it. --system-prompt replaces the whole thing."
+      },
+      {
+        "id": "q4",
+        "slideId": "where",
+        "question": "The team wants rules that only matter during automated code review: what counts as a serious issue, which generated directories to skip, and a cap on minor comments. Where should these live?",
+        "questionZh": "团队有几条只在自动审查时才用的规则：什么算严重，跳过哪些生成的目录，小意见最多几条。放在哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In the user-level ~/.claude/CLAUDE.md of each developer.",
+            "labelZh": "每个人自己的 ~/.claude/CLAUDE.md。"
+          },
+          {
+            "id": "b",
+            "label": "In REVIEW.md at the repository root.",
+            "labelZh": "仓库根目录的 REVIEW.md。"
+          },
+          {
+            "id": "c",
+            "label": "In a PostToolUse hook that edits the findings.",
+            "labelZh": "一个修改审查结果的 PostToolUse hook。"
+          },
+          {
+            "id": "d",
+            "label": "In the pull request description, written by the author each time.",
+            "labelZh": "每次由作者写在 PR 描述里。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "REVIEW.md 放在仓库根目录，只给代码审查读：写什么算重要、哪些路径跳过、小问题最多报几条。A 的用户级文件不进仓库，队友拿不到；C 是 hook，管的是工具调用的时点，不是审查标准；D 靠每个作者每次手写，不稳定。",
+        "explanationEn": "REVIEW.md at the repository root holds review-only rules. Personal files are not shared, and a description changes with every author."
+      },
+      {
+        "id": "q5",
+        "slideId": "fresh",
+        "question": "After a developer pushes a fix to a pull request, the review job runs again and repeats every comment from the previous run, including issues that were already fixed. What should the team change?",
+        "questionZh": "有人推了修复，审查又跑了一遍，把上次的意见全部重复，连已经修好的也报。团队该改什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Disable the review job on follow-up pushes.",
+            "labelZh": "后续再推代码时，不跑审查。"
+          },
+          {
+            "id": "b",
+            "label": "Ask the same session that wrote the code to review its own changes.",
+            "labelZh": "让写代码的同一个会话审自己的改动。"
+          },
+          {
+            "id": "c",
+            "label": "Give it the previous findings and ask only for new or open ones.",
+            "labelZh": "把上次的意见交给这次，只报新的和还没修的。"
+          },
+          {
+            "id": "d",
+            "label": "Raise the turn limit so the review has more time to deduplicate.",
+            "labelZh": "把轮数上限调高，让它有时间去重。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "重跑审查时把上次的发现一起交给它，让它只报新的和还没修的。A 会让后续提交完全没有审查；B 让写代码的会话审自己，不容易挑出自己的错；D 轮数多少与是否重复报告无关。",
+        "explanationEn": "The new run does not know what was said before. Hand it the earlier findings. More turns do not give it that memory."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "夜里没人，它自己跑",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "夜里没人，它自己跑",
+          "text": "你好，我是小飞老师。第十五天，走到一半了，先给自己鼓个掌。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "夜里没人，它自己跑",
+          "text": "今天把 Claude Code 放进流水线。夜里没有人看着它，它自己跑。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "夜里没人，它自己跑",
+          "text": "那它会不会卡住，会不会烧钱，会不会满嘴废话？我们一个一个管好。"
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "title": "少两个字符，它等一晚上",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "print-01",
+          "title": "少两个字符，它等一晚上",
+          "text": "先看第一关。你在流水线里叫它，它起来了，然后就停在那儿，等你说话。"
+        },
+        {
+          "id": "print-02",
+          "title": "少两个字符，它等一晚上",
+          "text": "可流水线里哪有人啊？它就这么等，等到整个任务超时。"
+        },
+        {
+          "id": "print-03",
+          "title": "少两个字符，它等一晚上",
+          "text": "加上 -p 就好了。意思是，不用聊，干完就走。你看，通了。"
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "title": "下一步是脚本在读，不是人",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "json-01",
+          "title": "下一步是脚本在读，不是人",
+          "text": "第二关，它写的结论给谁看？你可能想着给人看，可下一步是个脚本。"
+        },
+        {
+          "id": "json-02",
+          "title": "下一步是脚本在读，不是人",
+          "text": "一大段话，脚本读不懂。你让它交表格一样的东西，哪个文件，第几行，什么问题。"
+        },
+        {
+          "id": "json-03",
+          "title": "下一步是脚本在读，不是人",
+          "text": "用 --output-format json，再加 --json-schema，把每一格规定好。脚本就能一条条贴到 PR 上了。"
+        }
+      ]
+    },
+    {
+      "id": "runaway",
+      "title": "它停不下来，怎么办",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "runaway-01",
+          "title": "它停不下来，怎么办",
+          "text": "第三关，最爱考。夜里它修一个测试，怎么也修不好，一轮又一轮。你会怎么拦？"
+        },
+        {
+          "id": "runaway-02",
+          "title": "它停不下来，怎么办",
+          "text": "把任务的时间调短？到点是会从外面掐断，可掐断之前，它照样在烧钱。"
+        },
+        {
+          "id": "runaway-03",
+          "title": "它停不下来，怎么办",
+          "text": "在 prompt 里写一句最多试五次？那是跟它商量，没有人在数。"
+        },
+        {
+          "id": "runaway-04",
+          "title": "它停不下来，怎么办",
+          "text": "用 --max-turns，数着圈，到了就停。再加 --max-budget-usd，看着钱。这两个，是真的在拦。"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "加一张纸，还是整本换掉",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "prompt-01",
+          "title": "加一张纸，还是整本换掉",
+          "text": "第四关，两个名字很像的参数。它自带一本说明书，你看，写着怎么读文件，怎么改代码。"
+        },
+        {
+          "id": "prompt-02",
+          "title": "加一张纸，还是整本换掉",
+          "text": "你只想多交代一句，重点看数据库迁移。用 append，就是在后面加一张纸。"
+        },
+        {
+          "id": "prompt-03",
+          "title": "加一张纸，还是整本换掉",
+          "text": "另一个 --system-prompt，是把整本换成你那一句。它原来会的那些，你全扔了。"
+        },
+        {
+          "id": "prompt-04",
+          "title": "加一张纸，还是整本换掉",
+          "text": "就像你跟新同事说，多留意一下库存，结果人事把他整个人换了。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "审代码的规矩，有自己的家",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "where-01",
+          "title": "审代码的规矩，有自己的家",
+          "text": "第五关，规矩写在哪？写代码也要守的，比如怎么起名字，还是 CLAUDE.md。"
+        },
+        {
+          "id": "where-02",
+          "title": "审代码的规矩，有自己的家",
+          "text": "只有审代码才用得上的，放 REVIEW.md，在仓库根目录。什么算严重，哪些文件夹跳过，小毛病最多报几条。"
+        },
+        {
+          "id": "where-03",
+          "title": "审代码的规矩，有自己的家",
+          "text": "官方的 Code Review 会自己去读它。要是你自己搭流水线，就在 prompt 里叫它先读这份。"
+        }
+      ]
+    },
+    {
+      "id": "fresh",
+      "title": "换一个人来审",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "fresh-01",
+          "title": "换一个人来审",
+          "text": "最后一关，谁来审？刚写完代码的那个会话，你别让它审自己。"
+        },
+        {
+          "id": "fresh-02",
+          "title": "换一个人来审",
+          "text": "它脑子里全是刚才为什么这么写，越看越觉得对。你自己检查作文，是不是也这样？"
+        },
+        {
+          "id": "fresh-03",
+          "title": "换一个人来审",
+          "text": "另开一个干净的。代码又推了一次，就把上次的意见一起给它，只报新的，还有没修的。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：脚本贴不上去",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：脚本贴不上去",
+          "text": "停一下，考你两句。第一句，它审得很好，写了一大段话。可脚本没法把意见贴到对应的那一行。怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "script-cannot-read",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，规定好每一格，文件，行号，问题。脚本照着格子读。"
+          },
+          "wrong:polite": {
+            "text": "写得再漂亮，脚本还是不知道第几行。"
+          },
+          "wrong:turns": {
+            "text": "圈数管它跑多久，管不了它交什么样子。"
+          },
+          "wrong:human": {
+            "text": "那就不叫自动了，你得天天半夜起来贴。"
+          },
+          "other": {
+            "text": "脚本要的是哪几样东西？"
+          },
+          "revealed": {
+            "text": "让它按 schema 交 JSON，文件、行号、问题都有自己的格子。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：它说自己没问题",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：它说自己没问题",
+          "text": "第二句。同一个会话，写完代码，接着审，说一切都好。后来别人一看，漏了一个大错。先改哪里？"
+        }
+      ],
+      "practice": {
+        "id": "self-review",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，换一个干净的来。它没有带着刚才的想法，才看得见问题。"
+          },
+          "wrong:strict": {
+            "text": "它不是不认真，是带着自己的理由在看。"
+          },
+          "wrong:longer": {
+            "text": "再多转几圈，还是同一双眼睛。"
+          },
+          "wrong:replace": {
+            "text": "把说明书整本换掉，它反而少了很多本事。"
+          },
+          "other": {
+            "text": "谁最不容易看出自己的错？"
+          },
+          "revealed": {
+            "text": "另开一个干净的实例来审。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：一条 PR 审查线",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：一条 PR 审查线",
+          "text": "我来搭一条，你跟着看。每次有人推代码，就起一个新的，加上 -p。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：一条 PR 审查线",
+          "text": "接着让它交 JSON，格子规定好。脚本来贴。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：一条 PR 审查线",
+          "text": "护栏别忘了，圈数和钱，两个都设上。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：一条 PR 审查线",
+          "text": "最后用 append 加一句，先读 REVIEW.md，再看上次的意见。你看，没有一处是靠拜托它。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：把命令拼出来",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：把命令拼出来",
+          "text": "现在你来拼。一条夜里跑的审查，没有人看着。我们一格一格选。"
+        }
+      ],
+      "practice": {
+        "id": "build-command",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "拼好了。这条命令夜里自己跑，你可以安心睡觉。"
+          },
+          "wrong:run": {
+            "text": "夜里没人回它的话，它不能等着聊天。"
+          },
+          "wrong:out": {
+            "text": "下一步是脚本在读，它认得哪一种？"
+          },
+          "wrong:cap": {
+            "text": "要真的有人在数，不是跟它商量。"
+          },
+          "wrong:extra": {
+            "text": "只想多说一句，原来的说明书要留着。"
+          },
+          "other": {
+            "text": "没人看着，脚本来读，还得自己停。"
+          },
+          "revealed": {
+            "text": "我拼好了。-p，JSON 加 schema，圈数和钱都封顶，用 append 加要求。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：这句话写在哪",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：这句话写在哪",
+          "text": "第二件，六句话。写 CLAUDE.md，写 REVIEW.md，还是变成命令上的参数？"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：这句话写在哪",
+          "text": "你就问，写代码时用得上吗？只有审的时候用吗？还是要硬拦？"
+        }
+      ],
+      "practice": {
+        "id": "where-to-write",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "六句都放对了。第三域到这里，你就走完了。"
+          },
+          "wrong:camel": {
+            "text": "写代码的时候，就得照着起名字。"
+          },
+          "wrong:skip": {
+            "text": "只有审的时候，才需要跳过它。"
+          },
+          "wrong:turns": {
+            "text": "这要有人真的在数，写成字没用。"
+          },
+          "wrong:nit": {
+            "text": "这是在管审查的时候报多少。"
+          },
+          "wrong:stack": {
+            "text": "写代码，审代码，都用得上。"
+          },
+          "wrong:money": {
+            "text": "钱的上限，靠说没用。"
+          },
+          "other": {
+            "text": "写的时候用，审的时候用，还是要硬拦？"
+          },
+          "revealed": {
+            "text": "我放好了。两边都用的写 CLAUDE.md，只有审才用的写 REVIEW.md，要硬拦的做成参数。"
+          }
+        }
+      }
+    },
+    {
+      "id": "card",
+      "title": "判据卡：第三页",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "card-01",
+          "title": "判据卡：第三页",
+          "text": "收一下这五天。五个问题，你先在心里答，再点开对。"
+        },
+        {
+          "id": "card-02",
+          "title": "判据卡：第三页",
+          "text": "全队共用一个 MCP server，写哪？项目里的 .mcp.json。"
+        },
+        {
+          "id": "card-03",
+          "title": "判据卡：第三页",
+          "text": "绝对不许做的事，写哪？权限规则的 deny。"
+        },
+        {
+          "id": "card-04",
+          "title": "判据卡：第三页",
+          "text": "只管一类文件的规矩呢？rules，加上 paths。"
+        },
+        {
+          "id": "card-05",
+          "title": "判据卡：第三页",
+          "text": "四十多个文件要改，先干嘛？先计划。"
+        },
+        {
+          "id": "card-06",
+          "title": "判据卡：第三页",
+          "text": "怕它停不下来？圈数和钱，用参数封顶。"
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，翻开看看",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，翻开看看",
+          "text": "再说三个坑。第一个，靠一句话，或者靠超时，来防它跑飞。一个没人数，一个太晚了。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，翻开看看",
+          "text": "第二个，想加一句，却用了 --system-prompt。你把整本说明书都扔了。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，翻开看看",
+          "text": "第三个，审查的规矩全塞进 CLAUDE.md。写代码的时候，也得背着它们。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，-p 让它不等人，JSON 加 schema，让脚本读得懂。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，圈数用 --max-turns，钱用 --max-budget-usd。加要求用 append。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，审查另开一个，把上次的意见带上。只有审才用的规矩，放 REVIEW.md。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "一半走完了。明天开始讲 prompt，为什么你写“仔细一点”，它一点也没仔细。先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条是官方现成的一份流水线文件。你拿它对一对，触发、权限、参数，各写在哪一行。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条讲 -p 怎么用，例子很全。做题之前扫一遍，参数的名字就熟了。"
+        }
+      ]
+    }
+  ]
+}
