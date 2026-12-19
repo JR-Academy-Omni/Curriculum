@@ -1,3 +1,9 @@
+## 2026-12-19 · CCAR-F 30 天课：Day 3–30 互动课件，30 天做齐
+
+- 新增 `lessons/thirtydays-ccar-f-d03-classroom` 到 `thirtydays-ccar-f-d30-classroom` 共 28 节（每节 14–19 页），和 Day 1–2 同一套画面和语气。每天有为当天内容设计的动手互动、2 次课堂提问、2 件动手任务和 5 道英文小测，没有声音也能翻页，手机竖屏单独排版。
+- 对照 Claude 官方文档改正 `cca-f-cert-pack/thirty-days/` 的 Day 12、13、29、30 几处说法（`/memory` 与 `/context` 的用途、命令参数从 `$0` 开始、改名一年一次、卡 90 秒与 3 分钟的关系）。
+- 未配音、未部署；开卖前不进 `lessons.html`。
+
 ## 2026-12-19 · AI 规则再精简
 
 - `CLAUDE.md` 改为引用 `AGENTS.md`，不再重复；大纲 / lesson 规则和营销文档说明移到 `.claude/rules/`，改到对应文件时才加载。删掉通用命令、过时的课程列表和字体说明。
