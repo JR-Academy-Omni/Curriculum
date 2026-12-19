@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d21-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 21 · 窗口里装了什么，怎么不忘事",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 21,
+    "lessonId": "day-21",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-21.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "窗口里装着规则、工具说明、历史、结果和输出；窗口大，不等于找得准",
+      "号码、金额、日期、承诺，放进每次都带的事实块，别交给滑动窗口和摘要",
+      "探索大代码库派 subagent，只收总结，要紧的记进文件"
+    ],
+    "next": "Day 22 · 客户发火了，要不要转人工",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "facts",
+        "question": "A tutoring-platform support agent keeps only the last 15 turns of each chat. In turn 40 it asks the student for the enrolment ID again, and it misstates the refund deadline that was agreed in turn 6. Which change addresses the cause?",
+        "questionZh": "辅导平台的客服 agent 每次聊天只保留最近 15 轮。第 40 轮，它又问学生要报名号，还把第 6 轮谈好的退款期限说错了。哪个改动解决了根本原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Increase the window to 60 turns.",
+            "labelZh": "把窗口加到 60 轮。"
+          },
+          {
+            "id": "b",
+            "label": "Keep both facts in a block that is sent with every request.",
+            "labelZh": "把期限和报名号放进每次都发的事实块，其余历史继续滑动。"
+          },
+          {
+            "id": "c",
+            "label": "Always remove the first 10 turns of the chat, because the early turns are usually small talk.",
+            "labelZh": "不删最旧的，改删前 10 轮，因为开头一般是寒暄。"
+          },
+          {
+            "id": "d",
+            "label": "Ask the student to repeat their details at the start of each session.",
+            "labelZh": "每次开始聊天都让学生重新说一遍自己的信息。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "滑动窗口只看新旧，不看重要。把 ID、金额、日期、承诺抽进每次请求都带的事实块，其余历史继续滑动。A 只是让它晚一点忘；C 的假设不成立，第 6 轮就谈定了期限；D 把负担转给用户，也没修系统。",
+        "explanationEn": "A sliding window only looks at how recent a turn is. Facts that must survive go into a block that travels with every request."
+      },
+      {
+        "id": "q2",
+        "slideId": "tools",
+        "question": "A coding assistant is connected to five MCP servers with 70 tools in total. The context is already heavily used before the first user message, and wrong tool choices are increasing. The current task needs only 6 of the tools. What is the best change?",
+        "questionZh": "一个编程助手连了五个 MCP server，一共 70 个工具。用户还没开口，上下文已经占了很多，选错工具也越来越多。现在这个任务只需要其中 6 个。最好的改动是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Shorten every tool description to a few words.",
+            "labelZh": "把每个工具描述缩短到几个字。"
+          },
+          {
+            "id": "b",
+            "label": "Apply a sliding window to the conversation so there is more room for tool definitions.",
+            "labelZh": "对聊天记录用滑动窗口，给工具定义腾地方。"
+          },
+          {
+            "id": "c",
+            "label": "Cache the tool definitions so they no longer count against the window.",
+            "labelZh": "缓存工具定义，这样就不占窗口了。"
+          },
+          {
+            "id": "d",
+            "label": "Provide only the tools this agent's role needs.",
+            "labelZh": "只给这个 agent 它的活用得上的工具。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "工具定义每次请求都完整发送，工具多还会让选择更不稳。按角色给最少的工具，两个问题一起解决。A 省了 token 却让选错更多；B 管的是历史，不是工具定义；C 缓存只省钱，内容仍占窗口。",
+        "explanationEn": "Every tool definition is sent with every request. Fewer tools means more room and fewer wrong picks. Caching saves money, not space."
+      },
+      {
+        "id": "q3",
+        "slideId": "explore",
+        "question": "A developer joins a team and uses Claude Code to understand a large unfamiliar repository. After an hour of grep results and file reads, the main conversation is nearly full and the actual change has not started. Which approach should the developer have used?",
+        "questionZh": "有人刚进团队，用 Claude Code 去了解一个很大的陌生代码库。翻了一个小时，主对话快满了，真正的改动还没开始。本来应该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run /compact after every single file read.",
+            "labelZh": "每读一个文件就跑一次 /compact。"
+          },
+          {
+            "id": "b",
+            "label": "Read all files in one go, so everything is available at once.",
+            "labelZh": "一次把所有文件都读进来，什么都在手边。"
+          },
+          {
+            "id": "c",
+            "label": "Send a subagent to explore, and keep its summary in a notes file.",
+            "labelZh": "派一个 subagent 去探索，只收总结，把关键发现记进文件。"
+          },
+          {
+            "id": "d",
+            "label": "Switch to plan mode, since plan mode keeps the content of the files from entering the context.",
+            "labelZh": "切到 plan mode，它能让文件内容不进上下文。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "subagent 在独立上下文里探索，只回传总结；scratchpad 文件把发现留住，上下文重置也不丢。A 每读一个文件就压缩会丢细节，而且输出仍先灌进主对话；B 会立刻撑满窗口；D 的 plan mode 只是不改文件，读到的内容照样进主对话。",
+        "explanationEn": "The subagent reads in its own context and returns a summary. Plan mode stops edits, but everything it reads still lands in the main conversation."
+      },
+      {
+        "id": "q4",
+        "slideId": "tools",
+        "question": "A team caches a 40,000-token reference document with prompt caching to cut costs. A teammate says the document therefore no longer takes up context window space. What is the accurate response?",
+        "questionZh": "团队用 prompt caching 缓存了一份 40,000 token 的参考资料来省钱。同事说，这份资料从此不占上下文窗口了。准确的回答是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Correct: cached content is stored outside the window, so it is not counted any more.",
+            "labelZh": "对：缓存的内容存在窗口外面。"
+          },
+          {
+            "id": "b",
+            "label": "Correct, but only for the first five minutes.",
+            "labelZh": "对，但只有前五分钟是这样。"
+          },
+          {
+            "id": "c",
+            "label": "Incorrect: it costs less, but still fills the window.",
+            "labelZh": "不对：缓存改的是价钱，内容照样占窗口。"
+          },
+          {
+            "id": "d",
+            "label": "Incorrect: caching increases the cost of the tokens but improves recall.",
+            "labelZh": "不对：缓存让 token 更贵，但记得更准。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "prompt caching 省的是钱，缓存的内容照样占着上下文窗口。A、B 都把“省钱”误当成“省空间”；D 说它更贵，也不对，缓存读取比普通输入便宜。",
+        "explanationEn": "Caching changes the price of those tokens, not whether they count."
+      },
+      {
+        "id": "q5",
+        "slideId": "facts",
+        "question": "A research assistant summarises each completed stage of a long task into a running summary. After several stages, a figure of \"12.4% year-on-year growth\" and its source have turned into \"growth was solid\". Which design keeps these details?",
+        "questionZh": "研究助手每做完一个阶段，就把结果并进一份滚动摘要。几个阶段以后，“同比增长 12.4%”和它的出处，变成了“增长不错”。哪种设计能留住这些细节？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Make the running summary shorter so that it is easier to read.",
+            "labelZh": "把滚动摘要写得更短，更好读。"
+          },
+          {
+            "id": "b",
+            "label": "Ask the model to be more careful when summarising.",
+            "labelZh": "让模型总结的时候更仔细一点。"
+          },
+          {
+            "id": "c",
+            "label": "Drop the summary entirely and rely on the last two turns of the conversation.",
+            "labelZh": "完全不要摘要，只靠最近两轮。"
+          },
+          {
+            "id": "d",
+            "label": "Keep figures, quotes and sources in a separate block.",
+            "labelZh": "数字、日期、原话和出处，单独放在摘要外面的一块。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "摘要会把数字、日期和原话压成含糊的一句，这些事实要放在摘要外面。A 更短只会丢更多；B 是靠措辞，不是靠结构；C 会丢掉更早的所有信息。",
+        "explanationEn": "Summaries flatten numbers and sources into vague words. Keep them outside the summarised text."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "聊着聊着，它就忘了",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "聊着聊着，它就忘了",
+          "text": "你好，我是小飞老师。第二十一天，最后一个域，开门。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "聊着聊着，它就忘了",
+          "text": "你肯定碰到过。聊到第三十句，它突然问你，请问您的订单号是多少？"
+        },
+        {
+          "id": "welcome-03",
+          "title": "聊着聊着，它就忘了",
+          "text": "你心想，我开头就说过了呀。今天我们来看，它是怎么忘的，怎么让它别忘。"
+        }
+      ]
+    },
+    {
+      "id": "jar",
+      "title": "它的桌子就这么大",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "jar-01",
+          "title": "它的桌子就这么大",
+          "text": "先看它的桌子。它能看见的所有东西，都得摆在这张桌子上，这就叫上下文窗口。"
+        },
+        {
+          "id": "jar-02",
+          "title": "它的桌子就这么大",
+          "text": "你的规矩，工具的说明，聊过的每一句，查回来的结果，还有它正要说的话，全摆在上面。"
+        },
+        {
+          "id": "jar-03",
+          "title": "它的桌子就这么大",
+          "text": "你来拖一下，多聊几轮。看见没，聊天记录一直往上涨，因为每一次，都要从头再带一遍。"
+        }
+      ]
+    },
+    {
+      "id": "big",
+      "title": "换张大桌子，行不行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "big-01",
+          "title": "换张大桌子，行不行",
+          "text": "你可能想说，那换一张大桌子嘛。考试里一看到这个选项，你就要小心。"
+        },
+        {
+          "id": "big-02",
+          "title": "换张大桌子，行不行",
+          "text": "桌子大了，东西是放得下。可堆得越满，它越找不准那一张。官方有个词，叫 context rot。"
+        },
+        {
+          "id": "big-03",
+          "title": "换张大桌子，行不行",
+          "text": "你看我的书桌就知道了。换过一张大的，钥匙照样找不到，只是找得更久。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "还没开口，先占了一截",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tools-01",
+          "title": "还没开口，先占了一截",
+          "text": "还有一样最容易被忘掉。你接了五六个 MCP server，七十个工具，用户一句话还没说呢。"
+        },
+        {
+          "id": "tools-02",
+          "title": "还没开口，先占了一截",
+          "text": "你看，桌子已经少了一截。每个工具的说明，每次都要摆上来。工具太多，它还容易拿错。"
+        },
+        {
+          "id": "tools-03",
+          "title": "还没开口，先占了一截",
+          "text": "那就只留这个活用得上的。别去把说明砍成几个字，那样它更分不清。"
+        },
+        {
+          "id": "tools-04",
+          "title": "还没开口，先占了一截",
+          "text": "你也许想说，缓存一下不就好了？缓存省的是钱，桌子照样占着。"
+        }
+      ]
+    },
+    {
+      "id": "slide",
+      "title": "订单号，是怎么滑走的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "slide-01",
+          "title": "订单号，是怎么滑走的",
+          "text": "好，来看它怎么忘。最省事的办法，只留最近几轮，前面的丢掉。这叫滑动窗口。"
+        },
+        {
+          "id": "slide-02",
+          "title": "订单号，是怎么滑走的",
+          "text": "你拖一下。第二轮客户报了订单号。聊到后面，框往右走，订单号就掉出去了。"
+        },
+        {
+          "id": "slide-03",
+          "title": "订单号，是怎么滑走的",
+          "text": "把框调大一点呢？晚一点忘，还是忘。它只管新不新，不管重不重要。"
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "title": "要紧的，单独钉起来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "facts-01",
+          "title": "要紧的，单独钉起来",
+          "text": "所以你要换个想法。订单号，金额，日期，答应过客户什么，单独钉在一块板子上。"
+        },
+        {
+          "id": "facts-02",
+          "title": "要紧的，单独钉起来",
+          "text": "每次都带着这块板子，聊天记录随它滑。滑到第几轮，它都看得见。"
+        },
+        {
+          "id": "facts-03",
+          "title": "要紧的，单独钉起来",
+          "text": "那用摘要行不行？你看，四月三号前退四百一十八块五，一压，变成了，稍后会有部分退款。"
+        },
+        {
+          "id": "facts-04",
+          "title": "要紧的，单独钉起来",
+          "text": "数字和承诺，千万别交给摘要。"
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "title": "四十个字段，你只要五个",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "trim-01",
+          "title": "四十个字段，你只要五个",
+          "text": "再来一个省地方的。你查一个订单，回来四十个字段。你这次用得上几个？"
+        },
+        {
+          "id": "trim-02",
+          "title": "四十个字段，你只要五个",
+          "text": "先剪，再放上桌。你点一下，剩下五个，清清爽爽。"
+        },
+        {
+          "id": "trim-03",
+          "title": "四十个字段，你只要五个",
+          "text": "还有摆的位置。一大堆材料里，开头和结尾它记得牢，中间容易漏。要紧的结论，你放最前面。"
+        }
+      ]
+    },
+    {
+      "id": "explore",
+      "title": "翻箱倒柜，别在自己桌上",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "explore-01",
+          "title": "翻箱倒柜，别在自己桌上",
+          "text": "最后一个场景。你刚接手一个很大的代码库，让 Claude Code 去摸清楚。"
+        },
+        {
+          "id": "explore-02",
+          "title": "翻箱倒柜，别在自己桌上",
+          "text": "它一个文件一个文件地翻，翻出来的全堆在你桌上。还没开始干活，桌子就满了。"
+        },
+        {
+          "id": "explore-03",
+          "title": "翻箱倒柜，别在自己桌上",
+          "text": "派一个 subagent 去翻，它有自己的桌子，回来只交一页总结。官方自带一个，叫 Explore。"
+        },
+        {
+          "id": "explore-04",
+          "title": "翻箱倒柜，别在自己桌上",
+          "text": "你再把要紧的发现，记到一个文件里。桌子真满了，用 /compact 收一收。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：十二轮改成四十轮",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：十二轮改成四十轮",
+          "text": "停一下，考你两句。客服聊到第三十轮，又去问订单号。有人说，把十二轮改成四十轮就好了。你怎么看？"
+        }
+      ],
+      "practice": {
+        "id": "bigger-slider",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，把它钉起来，聊多久都在。"
+          },
+          "wrong:more": {
+            "text": "聊到第四十五轮呢？它又忘了。"
+          },
+          "wrong:summary": {
+            "text": "摘要一压，号码可能就变成一句“客户报了订单号”。"
+          },
+          "wrong:ask": {
+            "text": "客户已经说过一次了，你再问，他要生气的。"
+          },
+          "other": {
+            "text": "怎么样才能不管聊多久，它都看得见？"
+          },
+          "revealed": {
+            "text": "把订单号放进每次都带的事实块。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：它老漏掉那一条",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：它老漏掉那一条",
+          "text": "第二句。你给它十份材料，最要紧的那条结论夹在第六份里，它老是漏。你先改哪里？"
+        }
+      ],
+      "practice": {
+        "id": "lost-in-the-middle",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，开头它记得牢。换个位置，不花一分钱。"
+          },
+          "wrong:caps": {
+            "text": "写得再大声，它还是夹在中间。"
+          },
+          "wrong:add": {
+            "text": "材料更多，中间更长，更容易漏。"
+          },
+          "wrong:window": {
+            "text": "本来就放得下，是夹在中间没看牢。"
+          },
+          "other": {
+            "text": "一大堆材料里，它哪两头记得最牢？"
+          },
+          "revealed": {
+            "text": "把要紧的结论挪到最前面，再用小标题分开。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：钉哪几样",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：钉哪几样",
+          "text": "我来做一块板子，你跟着看。一个退课的客服，常常要聊几十轮。我先问，丢了哪样会出事？"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：钉哪几样",
+          "text": "学员号，报的哪门课，付了多少钱。这几样，错一个就麻烦。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：钉哪几样",
+          "text": "还有一样最容易漏，我们答应过他什么。你忘了，客户可没忘。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：钉哪几样",
+          "text": "每次有新的，就更新这块板子。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：钉起来，还是随它滑",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：钉起来，还是随它滑",
+          "text": "现在你来。一通退课的聊天，七句话。哪句要钉在板子上，哪句随它滑走？"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：钉起来，还是随它滑",
+          "text": "你就想，过了三十轮，忘了它会不会出事？"
+        }
+      ],
+      "practice": {
+        "id": "pin-or-slide",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "分得很准。板子上就这几样，多了也没人看。"
+          },
+          "wrong:order": {
+            "text": "没有它，后面什么都查不了。"
+          },
+          "wrong:hello": {
+            "text": "打招呼，忘了也没事。"
+          },
+          "wrong:promise": {
+            "text": "这是我们答应的，客户会记得。"
+          },
+          "wrong:weather": {
+            "text": "聊天气呢，随它去。"
+          },
+          "wrong:amount": {
+            "text": "钱的数字，差一分都不行。"
+          },
+          "wrong:thanks": {
+            "text": "客气话，不用记。"
+          },
+          "wrong:deadline": {
+            "text": "日期过了，可就退不成了。"
+          },
+          "other": {
+            "text": "三十轮以后忘了它，会出事吗？"
+          },
+          "revealed": {
+            "text": "我分好了。号码、金额、日期、承诺，钉起来。寒暄随它滑。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：这张派工单，哪里不对",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：这张派工单，哪里不对",
+          "text": "第二件。要摸清一个大代码库，有人写了一张派工单。有三条派得不对，你把它们点出来。"
+        }
+      ],
+      "practice": {
+        "id": "fix-the-dispatch",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三条都揪出来了。问题问得小，总结收得短，桌子就干净。"
+          },
+          "wrong:entry": {
+            "text": "这个问题很具体，派得好。"
+          },
+          "wrong:notes": {
+            "text": "记在文件里，重来也不怕丢。"
+          },
+          "wrong:pass": {
+            "text": "把上一步的结论带过去，它就不用从头翻。"
+          },
+          "other": {
+            "text": "找找看，谁的活太大，谁把什么都搬回来了？"
+          },
+          "revealed": {
+            "text": "第二、第四、第六条。活太大，原文全搬回来，还有在主对话里自己翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，翻开看看",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，翻开看看",
+          "text": "再说三个坑。第一个，忘事了，就把窗口调大。你只是让它晚一点忘。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，翻开看看",
+          "text": "第二个，工具太多，把说明砍短。地方是省了，它拿错得更多。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，翻开看看",
+          "text": "第三个，在主对话里满世界翻文件。等你要动手，桌子已经满了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天你就记三句话。第一句，桌子上什么都要摆，大桌子不等于找得准。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，号码，金额，日期，承诺，钉在每次都带的板子上，别交给摘要。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，大代码库派 subagent 去翻，只收一页总结，要紧的记进文件。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天讲，什么时候该把事情交给人。客户发火了，要不要转人工？先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条是官方的小代码，同一批客服工单，收拾和不收拾各跑一遍。你先看最后讲什么时候别用。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条讲长任务的几种办法。第三条三分半钟，你看完就知道什么时候 /compact，什么时候 /clear。"
+        }
+      ]
+    }
+  ]
+}

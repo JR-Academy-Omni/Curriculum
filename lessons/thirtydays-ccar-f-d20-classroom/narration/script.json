@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d20-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 20 · 关卡 · 谁来审，怎么拆",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 20,
+    "lessonId": "day-20",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-20.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "同一个会话审自己，会顺着老路走；另开干净的实例，只给代码和标准",
+      "大 PR 按文件分批独立审，再来一轮看文件之间；小 PR 一个实例就够",
+      "重跑审查时带上上次的意见，只报新的和还没修的"
+    ],
+    "next": "Day 21 · 聊着聊着，它就忘了",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "same",
+        "question": "A team generates a database migration script with Claude in one conversation, then adds in the same conversation: \"Now review the script as strictly as you can.\" The review keeps approving scripts that later turn out to have errors. What is the most effective change?",
+        "questionZh": "团队在一个对话里让 Claude 生成数据库迁移脚本，接着在同一个对话里说“尽可能严格地审一遍”。审查一直放行后来出错的脚本。最有效的改动是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Make the review instruction longer and stricter, with a list of everything to check.",
+            "labelZh": "把审查要求写得更长更严，列出所有要查的项目。"
+          },
+          {
+            "id": "b",
+            "label": "Ask Claude to think through the script for one more round in the same conversation before it answers.",
+            "labelZh": "让它在同一个对话里多想一轮再回答。"
+          },
+          {
+            "id": "c",
+            "label": "Review it in a fresh instance with only the script and the criteria.",
+            "labelZh": "另开一个干净的实例，只给它脚本和审查标准。"
+          },
+          {
+            "id": "d",
+            "label": "Lower the temperature for the review step.",
+            "labelZh": "把审查这一步的 temperature 调低。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "同一个会话带着生成时的思路，倾向于确认自己刚才的判断。把指令写得更严、在原对话里多想一轮，都改变不了这个根因。要起一个干净的独立实例，只放待审内容和审查标准。降 temperature 管的是随机性，管不了独立性。",
+        "explanationEn": "The same conversation still holds the reasoning that produced the script. A fresh instance does not share it."
+      },
+      {
+        "id": "q2",
+        "slideId": "forty",
+        "question": "A pull request changes 40 files. The pipeline sends the whole diff to one reviewer instance and the report misses issues buried in the middle of the diff. Which redesign fits best?",
+        "questionZh": "一个 PR 改了 40 个文件。流水线把整个 diff 发给一个审查实例，结果漏掉了中间的问题。哪种重新设计最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Switch to a bigger context window and send the same diff.",
+            "labelZh": "换更大的上下文窗口，还是发同样的 diff。"
+          },
+          {
+            "id": "b",
+            "label": "Review files in separate passes, then run one cross-file pass.",
+            "labelZh": "分开独立审各个文件，最后再来一轮看文件之间的关系。"
+          },
+          {
+            "id": "c",
+            "label": "Ask the same instance to read the diff twice.",
+            "labelZh": "让同一个实例把 diff 读两遍。"
+          },
+          {
+            "id": "d",
+            "label": "Review only the first ten files, because those usually carry the main change of the pull request.",
+            "labelZh": "只审前十个文件，主要改动一般在那里。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "窗口里内容越多，召回越差，装得下不等于看得细。按文件分批各自独立审，每个实例上下文小；再用一轮汇总看跨文件的问题。换更大的窗口解决不了注意力被摊薄，读两遍还是同一个实例，只看前十个文件会直接漏掉后面的问题。",
+        "explanationEn": "Small passes keep attention on a few files, and the last pass catches what only shows up between files."
+      },
+      {
+        "id": "q3",
+        "slideId": "again",
+        "question": "After the first automated review, a developer pushes a fix commit and the review runs again. Developers complain that old comments are repeated. What should the second run receive?",
+        "questionZh": "第一轮自动审查之后，有人推了修复，审查又跑一遍。大家抱怨旧意见又出现了。第二轮应该拿到什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing extra, so that the review stays unbiased.",
+            "labelZh": "什么都不多给，这样才没有偏见。"
+          },
+          {
+            "id": "b",
+            "label": "Only the new commit, without the rest of the diff.",
+            "labelZh": "只给新的提交，不给其余的 diff。"
+          },
+          {
+            "id": "c",
+            "label": "A higher turn limit, so that the reviewer has more room to read the files.",
+            "labelZh": "更高的轮数上限，让它能多读一些。"
+          },
+          {
+            "id": "d",
+            "label": "The earlier findings, to report only new or open ones.",
+            "labelZh": "上次的意见，并要求只报新的和还没解决的。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "重跑时把上次的发现一起给审查实例，让它只报新的和还没修的，才不会满屏重复。什么都不给，每次都会从零报一遍；只给新提交会看不到上下文；轮数上限和重复评论无关。",
+        "explanationEn": "The second run knows nothing about the first one. Hand it the earlier findings and ask for new or unresolved ones only."
+      },
+      {
+        "id": "q4",
+        "slideId": "demo",
+        "question": "The team wants the review output to be pasted automatically as inline PR comments by a script, and to cap how much one review run can spend. Which combination fits?",
+        "questionZh": "团队希望脚本把审查结果自动贴成 PR 行内评论，并限制一次审查能花多少钱。哪个组合合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "`--output-format json` with `--json-schema`, plus `--max-budget-usd`.",
+            "labelZh": "--output-format json 加 --json-schema 管结构，--max-budget-usd 管花费。"
+          },
+          {
+            "id": "b",
+            "label": "A prompt line saying \"reply in JSON and stop after five attempts\".",
+            "labelZh": "在 prompt 里写一句“用 JSON 回答，试五次就停”。"
+          },
+          {
+            "id": "c",
+            "label": "A shorter CI job timeout and no structured output.",
+            "labelZh": "把 CI 任务的超时调短，不用结构化输出。"
+          },
+          {
+            "id": "d",
+            "label": "`--system-prompt` to replace the default system prompt, which also caps what the run can cost.",
+            "labelZh": "用 --system-prompt 换掉默认提示，顺便也限制了花费。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "--output-format json 加 --json-schema 让结果能被程序读取，--max-budget-usd 让 Claude Code 自己按花费停下。B 和 C 都是靠 prompt 或超时碰运气，不是让它自己收手的办法。--system-prompt 是把默认提示整个换掉，和花费上限无关。",
+        "explanationEn": "A schema gives the script fixed fields to read, and the budget flag makes the run stop by itself."
+      },
+      {
+        "id": "q5",
+        "slideId": "verify",
+        "question": "A two-file PR arrives in the same pipeline. The platform lead proposes using the full three-layer architecture (per-file passes, a cross-file pass and a merge step) for every PR \"to be safe\". What is the best response?",
+        "questionZh": "同一条流水线里来了一个只改两个文件的 PR。平台负责人提议，为了保险，所有 PR 都用完整的三层架构。最好的回应是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Agree: more passes always give better review quality.",
+            "labelZh": "同意：多审几遍，质量总是更好。"
+          },
+          {
+            "id": "b",
+            "label": "Disagree: one independent reviewer for small PRs, more layers for large ones.",
+            "labelZh": "不同意：小 PR 用一个独立实例，够大的时候才加层。"
+          },
+          {
+            "id": "c",
+            "label": "Agree, but only for security-related files.",
+            "labelZh": "同意，但只用在安全相关的文件上。"
+          },
+          {
+            "id": "d",
+            "label": "Disagree: small PRs can skip independent review and be reviewed inside the author's own session.",
+            "labelZh": "不同意：小 PR 不用独立审查，在作者的会话里审就行。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "先用最简单能解决问题的方案，简单方案顶不住再加复杂度。小 PR 一个独立实例就够，三层架构只会增加成本和延迟。小 PR 也不能回到作者的会话里自己审，独立性这一条不能丢。",
+        "explanationEn": "Start with the simplest design that works. One fresh reviewer is enough for two files, but it still has to be independent."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "四十个文件，谁来审",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "四十个文件，谁来审",
+          "text": "你好，我是小飞老师。第二十天，又到关卡了。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "四十个文件，谁来审",
+          "text": "今天来了一个大 PR，改了四十个文件。你要安排人来审。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "四十个文件，谁来审",
+          "text": "谁来审，一次看几个，审完了谁来收？这三件事，你今天都能说清楚。"
+        }
+      ]
+    },
+    {
+      "id": "same",
+      "title": "它又走了一遍老路",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "same-01",
+          "title": "它又走了一遍老路",
+          "text": "先看一个你一定干过的事。它写完代码，你在同一个对话里说，再仔细检查一遍。"
+        },
+        {
+          "id": "same-02",
+          "title": "它又走了一遍老路",
+          "text": "它真的去检查了。可你看它的脚印，刚才在哪拐错，现在还在哪拐错。"
+        },
+        {
+          "id": "same-03",
+          "title": "它又走了一遍老路",
+          "text": "因为它写的时候怎么想的，全在这个对话里。你话说得再重，它还是顺着老路走。"
+        },
+        {
+          "id": "same-04",
+          "title": "它又走了一遍老路",
+          "text": "这就像让我检查自己写的字丑不丑。我看了三遍，觉得挺有个性。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "fresh",
+      "title": "给它看什么，不给它看什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "fresh-01",
+          "title": "给它看什么，不给它看什么",
+          "text": "那就另开一个。新的对话，一张白纸。你要给它两样东西。"
+        },
+        {
+          "id": "fresh-02",
+          "title": "给它看什么，不给它看什么",
+          "text": "第一样，要审的代码。第二样，审查的标准，什么要报，什么不用报。"
+        },
+        {
+          "id": "fresh-03",
+          "title": "给它看什么，不给它看什么",
+          "text": "有一样千万别给，就是写代码的时候那一大段想法。给了，你又把它带回老路上了。"
+        }
+      ]
+    },
+    {
+      "id": "forty",
+      "title": "一个人看四十个文件",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "forty-01",
+          "title": "一个人看四十个文件",
+          "text": "人换了，下一个问题。四十个文件，你一口气全塞给它，会怎么样？"
+        },
+        {
+          "id": "forty-02",
+          "title": "一个人看四十个文件",
+          "text": "装是装得下。可东西越多，它越容易看漏，中间那个小毛病，就这么滑过去了。"
+        },
+        {
+          "id": "forty-03",
+          "title": "一个人看四十个文件",
+          "text": "你来拖一下，让每个人少看几个。你看，画面一点点清楚了。"
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "title": "单独看都对，放一起就错",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cross-01",
+          "title": "单独看都对，放一起就错",
+          "text": "拆开就万事大吉了？你看这两个文件。左边改了一个函数，现在要两个参数。"
+        },
+        {
+          "id": "cross-02",
+          "title": "单独看都对，放一起就错",
+          "text": "右边还是老样子，只给了一个。你单看左边，没错。单看右边，也没错。"
+        },
+        {
+          "id": "cross-03",
+          "title": "单独看都对，放一起就错",
+          "text": "放到一起，才撞上。所以拆完了，你还要再派一个，专门看文件和文件之间。"
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "title": "改完再审，别从头念一遍",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "again-01",
+          "title": "改完再审，别从头念一遍",
+          "text": "还有一个小地方，考试也会点到。同事改了几处，又推了一次，审查要重跑。"
+        },
+        {
+          "id": "again-02",
+          "title": "改完再审，别从头念一遍",
+          "text": "你要是什么都不给，它就从头再念一遍。修好的也念，你看，满屏都是旧的。"
+        },
+        {
+          "id": "again-03",
+          "title": "改完再审，别从头念一遍",
+          "text": "把上次的意见一起给它。只报新的，还有上次没修的。剩两条，人家才愿意看。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：把聊天也贴过去",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：把聊天也贴过去",
+          "text": "停一下，考你两句。同事听你的，另开了一个来审。可他怕它看不懂，把写代码的整段聊天也贴过去了。行吗？"
+        }
+      ],
+      "practice": {
+        "id": "paste-the-chat",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，只给代码和标准。想法一带过去，又走回老路了。"
+          },
+          "wrong:more": {
+            "text": "这一种多，反而把它带偏了。"
+          },
+          "wrong:half": {
+            "text": "最后那几句，往往正好是“我觉得没问题”。"
+          },
+          "wrong:strict": {
+            "text": "话说得再严，它手里还是那套旧理由。"
+          },
+          "other": {
+            "text": "新来的那个，最怕带上什么？"
+          },
+          "revealed": {
+            "text": "只给它代码和标准，写的时候怎么想的，留下。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：每个文件都过了",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：每个文件都过了",
+          "text": "第二句。四十个文件分开审完了，每一个都说没问题。你现在能放行吗？"
+        }
+      ],
+      "practice": {
+        "id": "all-files-pass",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，文件之间对不对得上，还没有人看过。"
+          },
+          "wrong:ship": {
+            "text": "刚才那两个文件，单看也都没问题。"
+          },
+          "wrong:rerun": {
+            "text": "再单独看一遍，还是看不到隔壁那个文件。"
+          },
+          "wrong:one": {
+            "text": "全塞回去，又变成一个人看四十个了。"
+          },
+          "other": {
+            "text": "有哪一种错，单看一个文件永远看不出来？"
+          },
+          "revealed": {
+            "text": "再派一个，专门看文件和文件之间。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：三层",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：三层",
+          "text": "我来排一遍，你跟着看。第一层，按文件分。每个人只拿几个文件，加上同一份标准。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：三层",
+          "text": "第二层，来一个收的。他拿着大家交上来的意见，专门看接口对不对得上，重复的合成一条。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：三层",
+          "text": "第三层是出口。一条条贴到 PR 上。下次重跑，把这些再带进来。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：三层",
+          "text": "人多了，钱也多了。所以每个人都设上圈数和花费的上限，你在第十五天见过。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：排一次审查",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：排一次审查",
+          "text": "现在你来排。还是这个四十个文件的 PR，我们一格一格选。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：排一次审查",
+          "text": "考场上就是这么考你的，每一格，你都要说得出为什么。"
+        }
+      ],
+      "practice": {
+        "id": "plan-review",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "排好了。每一格，你都能说出一句为什么，这才是考试要的。"
+          },
+          "wrong:who": {
+            "text": "写代码的那个，带着自己的理由在看。"
+          },
+          "wrong:split": {
+            "text": "装得下，可是看不细。"
+          },
+          "wrong:merge": {
+            "text": "还差一双眼睛，看的是文件和文件之间。"
+          },
+          "wrong:again": {
+            "text": "你想想，满屏旧意见，同事还看吗？"
+          },
+          "other": {
+            "text": "换人，拆小，再合起来看。"
+          },
+          "revealed": {
+            "text": "我排好了。干净的实例，按文件分批，再来一轮看文件之间，重跑带上次的意见。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：派几个人",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：派几个人",
+          "text": "第二件，六个 PR 排队进来了。派一个人，还是排三层？你来分。"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：派几个人",
+          "text": "记住，能简单就简单。改两个文件也排三层，那是浪费钱。"
+        }
+      ],
+      "practice": {
+        "id": "how-many-layers",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "分得很准。大的才拆，小的别折腾。"
+          },
+          "wrong:typo": {
+            "text": "改一个错别字，要几个人看？"
+          },
+          "wrong:forty": {
+            "text": "这么多文件，一个人会看漏。"
+          },
+          "wrong:two": {
+            "text": "就两个文件，一个人看得过来。"
+          },
+          "wrong:rename": {
+            "text": "几十个文件都在叫它，要有人看全。"
+          },
+          "wrong:color": {
+            "text": "一个文件，别搞那么隆重。"
+          },
+          "wrong:move": {
+            "text": "动了这么多地方，接口对不对得上？"
+          },
+          "other": {
+            "text": "看看它动了多少文件。"
+          },
+          "revealed": {
+            "text": "我分好了。一两个文件的，派一个干净的就够。几十个文件的，才排三层。"
+          }
+        }
+      }
+    },
+    {
+      "id": "card",
+      "title": "判据卡：第四页",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "card-01",
+          "title": "判据卡：第四页",
+          "text": "收一下这五天。五个问题，你先在心里答，再点开对。"
+        },
+        {
+          "id": "card-02",
+          "title": "判据卡：第四页",
+          "text": "写了仔细一点，它不听，怎么办？写清报什么，跳过什么。"
+        },
+        {
+          "id": "card-03",
+          "title": "判据卡：第四页",
+          "text": "格式老是飘？给它三到五个例子，各管一种情况。"
+        },
+        {
+          "id": "card-04",
+          "title": "判据卡：第四页",
+          "text": "资料里可能没有的那一格呢？让它可以填空，别逼它编。"
+        },
+        {
+          "id": "card-05",
+          "title": "判据卡：第四页",
+          "text": "不着急的一大批活？走批处理，便宜一半，慢慢等。"
+        },
+        {
+          "id": "card-06",
+          "title": "判据卡：第四页",
+          "text": "自己审自己？换一个干净的来。"
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "这三句，对还是不对？",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "这三句，对还是不对？",
+          "text": "最后三句，你先判断。让它再检查一遍，就算审过了？不算，你少了一双新眼睛。"
+        },
+        {
+          "id": "verify-02",
+          "title": "这三句，对还是不对？",
+          "text": "PR 太大，换个更大的窗口就行？装得下，不等于看得细。你还是要拆。"
+        },
+        {
+          "id": "verify-03",
+          "title": "这三句，对还是不对？",
+          "text": "那为了保险，每个 PR 都排三层？也不对。小的就派一个，够了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天你就记三句话。第一句，自己审自己不算数，另开一个干净的。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，大 PR 按文件分开审，再来一个，看文件和文件之间。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，重跑的时候带上次的意见，只报新的和没修的。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "第四域你走完了。明天开始最后一域，聊着聊着，它怎么就忘了？先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条是官方的 Code Review 怎么运作。你看它怎么派人，再和你今天排的对一对。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条是官方的一份小代码，一个写，一个评。不长，你能看清为什么不能是同一个。"
+        }
+      ]
+    }
+  ]
+}

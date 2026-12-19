@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d23-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 23 · 出错怎么往上说，话从哪来",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 23,
+    "lessonId": "day-23",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-23.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "暂时性的毛病先自己重试；上报带四样：哪类失败、试了什么、部分结果、可选办法",
+      "没连上和真没有要分开；别把失败伪装成空结果，也别一路失败就全停",
+      "结论从一开始就带着出处走；来源不一致就都写出来，缺口写明白"
+    ],
+    "next": "Day 24 · 场景题，四步拆开",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "fake",
+        "question": "In a multi-agent research system, a search subagent cannot reach a regulations database. It returns an empty list to the coordinator, which then writes \"no relevant regulations found\" in the report. What is the core problem?",
+        "questionZh": "多 agent 研究系统里，一个搜索 subagent 连不上法规库，却给 coordinator 返回空列表。coordinator 在报告里写“没有找到相关法规”。核心问题是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The subagent should have tried a different search engine automatically.",
+            "labelZh": "subagent 应该自动换一个搜索引擎。"
+          },
+          {
+            "id": "b",
+            "label": "The failure was disguised as a normal empty result.",
+            "labelZh": "失败被伪装成了正常的空结果。"
+          },
+          {
+            "id": "c",
+            "label": "The coordinator should have retried the subagent indefinitely.",
+            "labelZh": "coordinator 应该无限次重试这个 subagent。"
+          },
+          {
+            "id": "d",
+            "label": "The subagent should have stopped the whole workflow immediately.",
+            "labelZh": "subagent 应该马上停掉整个流程。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "访问失败被伪装成了“没查到”，coordinator 会以为真的没有。要上报失败类别、试了什么、部分结果和可选办法。A 没有依据；C 无限重试没有出路；D 一路挂了就全停，是另一个反面做法。",
+        "explanationEn": "The coordinator cannot tell that anything went wrong, so it concludes that nothing exists."
+      },
+      {
+        "id": "q2",
+        "slideId": "retry",
+        "question": "A subagent hits a timeout on a lookup. Which behaviour matches good error propagation?",
+        "questionZh": "一个 subagent 查资料时超时了。哪种做法符合好的错误传递？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Retry locally first, then report the failure with full details.",
+            "labelZh": "先在 subagent 里重试；还不行，就报告失败类型、试了什么、部分结果和可选办法。"
+          },
+          {
+            "id": "b",
+            "label": "Report the timeout to the coordinator immediately, without retrying.",
+            "labelZh": "不重试，马上报告给 coordinator。"
+          },
+          {
+            "id": "c",
+            "label": "Silently skip the lookup and carry on with the other sources that are still available.",
+            "labelZh": "悄悄跳过这次查询，继续查别的来源。"
+          },
+          {
+            "id": "d",
+            "label": "Return the single word \"failed\" so the coordinator can decide.",
+            "labelZh": "只返回一个词“failed”，让 coordinator 决定。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "暂时性故障先在 subagent 里自己重试，解决不了再带着四样信息上报。B 一出错就惊动上级；C 悄悄跳过会让缺口无人知道；D 信息太少，coordinator 无法判断。",
+        "explanationEn": "Handle a transient fault where it happens. If it persists, send what was tried, what was found and what else is possible."
+      },
+      {
+        "id": "q3",
+        "slideId": "empty",
+        "question": "A visa-rule lookup tool queries its database successfully for a rare category and finds no matching rule. What should it return?",
+        "questionZh": "签证规则查询工具成功查了数据库，但一个很少见的类别没有匹配的规则。它应该返回什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "An error with a retry flag, so the agent tries again.",
+            "labelZh": "带重试标记的错误，让 agent 再试。"
+          },
+          {
+            "id": "b",
+            "label": "An escalation request, so that a person can look into the category.",
+            "labelZh": "向真人升级的请求。"
+          },
+          {
+            "id": "c",
+            "label": "A normal result stating that no matching rule was found.",
+            "labelZh": "正常的结果，说明没有找到匹配的规则。"
+          },
+          {
+            "id": "d",
+            "label": "A random similar rule, to avoid an empty answer.",
+            "labelZh": "随便给一条相似的规则，免得空着。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "查询成功但没有匹配，空结果本身就是答案，不该标成错误。标成错误会让模型反复重试，结果永远一样。A 重试没有用；B 不是升级的情形；D 是编造。",
+        "explanationEn": "The query worked, so “no match” is the answer. Marking it as an error only triggers pointless retries."
+      },
+      {
+        "id": "q4",
+        "slideId": "clash",
+        "question": "Two sources give different figures for the same cost reduction: 12% and 8%. The synthesis subagent writes \"about 10%\" without mentioning either source. Why is this a poor design?",
+        "questionZh": "两个来源对同一项成本下降给出不同数字：12% 和 8%。综合 subagent 写“大约 10%”，两个来源都没提。为什么这是糟糕的设计？",
+        "options": [
+          {
+            "id": "a",
+            "label": "There is no problem, because a single rounded figure is always easier for people to read.",
+            "labelZh": "取整的单个数字总是更好读，所以没有问题。"
+          },
+          {
+            "id": "b",
+            "label": "It should have chosen the larger figure to be safe.",
+            "labelZh": "它应该选大一点的数字，更稳妥。"
+          },
+          {
+            "id": "c",
+            "label": "It hides the disagreement and drops both sources.",
+            "labelZh": "它掩盖了分歧，读者也没法核对任何一个说法。"
+          },
+          {
+            "id": "d",
+            "label": "It should have left the figure out of the report altogether.",
+            "labelZh": "它应该把这个数字整个去掉。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "报告把分歧和两个出处都抹掉了，读者没法核对。应当把两个说法各自的出处摆出来，能解释差异就解释，不能就写明来源不一致。A 把可读性放在真实性前面；B 同样是悄悄选了一个；D 把有价值的信息也丢了。",
+        "explanationEn": "Report both figures with their sources, and explain the difference if you can. An average is a number that nobody reported."
+      },
+      {
+        "id": "q5",
+        "slideId": "hole",
+        "question": "A research report covers three of four requested dimensions. Every subagent finished normally, none returned an error or an empty result, and the synthesis input contains no material on the missing dimension. Where should the investigation start?",
+        "questionZh": "一份研究报告要求四个维度，只覆盖了三个。每个 subagent 都正常完成，没有报错，也没有空结果，综合的输入里完全没有缺的那块。应该从哪里查起？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The search subagent's keywords.",
+            "labelZh": "搜索 subagent 的关键词。"
+          },
+          {
+            "id": "b",
+            "label": "The synthesis agent's ability to summarise.",
+            "labelZh": "综合 agent 的总结能力。"
+          },
+          {
+            "id": "c",
+            "label": "The error handling of every tool that was called by one of the search subagents.",
+            "labelZh": "每个工具的错误处理。"
+          },
+          {
+            "id": "d",
+            "label": "The coordinator's task split, which may have left it out.",
+            "labelZh": "coordinator 的任务分解，可能从没派过这个子任务。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "没有报错、没有空结果、输入里压根没有这块材料，说明这一块从没被研究，要查 coordinator 的任务分解。A、B 它们领到的是同样残缺的任务；C 的前提已被排除，没有任何失败发生。",
+        "explanationEn": "No error, no empty result, no material: the subtask was probably never created."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "它说没查到，其实没连上",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "它说没查到，其实没连上",
+          "text": "你好，我是小飞老师。第二十三天，最后一个域，今天收尾。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "它说没查到，其实没连上",
+          "text": "你派了四个 agent 出去查资料。有一个回来说，没查到。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "它说没查到，其实没连上",
+          "text": "可它其实是门都没敲开。你要是信了，报告里就少了一块，还没人知道。"
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "小毛病，先自己试",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "retry-01",
+          "title": "小毛病，先自己试",
+          "text": "先说第一条规矩。碰到小毛病，比如超时，让它自己先试几次。"
+        },
+        {
+          "id": "retry-02",
+          "title": "小毛病，先自己试",
+          "text": "你点一下。第一次没通，第二次没通，有时候第三次就通了。"
+        },
+        {
+          "id": "retry-03",
+          "title": "小毛病，先自己试",
+          "text": "这种事不用惊动上面。你派人去取个快递，门口排队，他不会打电话问你吧？"
+        }
+      ]
+    },
+    {
+      "id": "four",
+      "title": "上报，带四样东西",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "four-01",
+          "title": "上报，带四样东西",
+          "text": "试了还不行，就得往上说了。怎么说？你先看一个坏的，就一个字，failed。"
+        },
+        {
+          "id": "four-02",
+          "title": "上报，带四样东西",
+          "text": "上面的 coordinator 拿到这个，什么也决定不了，只能猜。"
+        },
+        {
+          "id": "four-03",
+          "title": "上报，带四样东西",
+          "text": "你再看好的。哪一类毛病，试过什么，已经拿到多少，还能怎么办。"
+        },
+        {
+          "id": "four-04",
+          "title": "上报，带四样东西",
+          "text": "有了这四样，它马上就能拍板，换个库再查，还是先往下走。"
+        }
+      ]
+    },
+    {
+      "id": "fake",
+      "title": "最危险的一种，空手装没事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "fake-01",
+          "title": "最危险的一种，空手装没事",
+          "text": "考试最爱考这一个。库没连上，它交回来一张空单子，什么也没说。"
+        },
+        {
+          "id": "fake-02",
+          "title": "最危险的一种，空手装没事",
+          "text": "coordinator 一看，哦，没有相关研究。报告就这么写出去了。"
+        },
+        {
+          "id": "fake-03",
+          "title": "最危险的一种，空手装没事",
+          "text": "你看，错误穿了一身正常的衣服。谁都不知道，这里出过事。"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "title": "一个没回来，别全停",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "stop-01",
+          "title": "一个没回来，别全停",
+          "text": "反过来也不对。四路出去查，三路回来了，一路超时。有人就把四路全扔了，重头来。"
+        },
+        {
+          "id": "stop-02",
+          "title": "一个没回来，别全停",
+          "text": "三份好好的材料，你舍得扔吗？"
+        },
+        {
+          "id": "stop-03",
+          "title": "一个没回来，别全停",
+          "text": "带着三份往前走，缺的那块，在报告里写明白。论文库当时打不开，这一部分没有覆盖。"
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "没敲开门，还是屋里没人",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "empty-01",
+          "title": "没敲开门，还是屋里没人",
+          "text": "这两件事，你一定要分开。一种，门没敲开，这叫没连上。你可以等会儿再敲。"
+        },
+        {
+          "id": "empty-02",
+          "title": "没敲开门，还是屋里没人",
+          "text": "另一种，门开了，进去一看，真没有。这就是答案，再敲一百遍，它还是没有。"
+        },
+        {
+          "id": "empty-03",
+          "title": "没敲开门，还是屋里没人",
+          "text": "就像你打开冰箱找蛋糕。没有就是没有，关上再开一次，也不会长出来。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "title": "话传三遍，出处就丢了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tag-01",
+          "title": "话传三遍，出处就丢了",
+          "text": "好，资料都回来了，要写成一篇报告。一句话，从查的人，传到分析的人，再传到写的人。"
+        },
+        {
+          "id": "tag-02",
+          "title": "话传三遍，出处就丢了",
+          "text": "你点着看。传着传着，谁说的，丢了。你读到一句，成本降了百分之十二，你敢信吗？"
+        },
+        {
+          "id": "tag-03",
+          "title": "话传三遍，出处就丢了",
+          "text": "所以让每一条结论，从第一步起，就带着出处一起走。别等最后再补。"
+        }
+      ]
+    },
+    {
+      "id": "clash",
+      "title": "一个说十二，一个说八",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "clash-01",
+          "title": "一个说十二，一个说八",
+          "text": "还有更麻烦的。一份资料说，降了百分之十二。另一份说，百分之八。你写哪个？"
+        },
+        {
+          "id": "clash-02",
+          "title": "一个说十二，一个说八",
+          "text": "取个中间，写百分之十？你造了一个谁都没说过的数。"
+        },
+        {
+          "id": "clash-03",
+          "title": "一个说十二，一个说八",
+          "text": "两个都写上，各是谁说的。看得出原因，比如统计的范围不一样，也写上。看不出，就写还要再核实。"
+        }
+      ]
+    },
+    {
+      "id": "hole",
+      "title": "谁都没错，就是少一块",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "hole-01",
+          "title": "谁都没错，就是少一块",
+          "text": "最后一种怪事。让你研究四个方面，报告里只有三个。没人报错，也没人交空单子。"
+        },
+        {
+          "id": "hole-02",
+          "title": "谁都没错，就是少一块",
+          "text": "你先查谁？别急着怪查资料的。你看，这张派工单上，从一开始就没有第四张。"
+        },
+        {
+          "id": "hole-03",
+          "title": "谁都没错，就是少一块",
+          "text": "是 coordinator 拆任务的时候，漏了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：三路回来，一路没回来",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：三路回来，一路没回来",
+          "text": "停一下，考你两句。四个 agent，三个交了，第四个的库一直打不开。试过三次了。你让 coordinator 怎么办？"
+        }
+      ],
+      "practice": {
+        "id": "one-of-four",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，有的先用上，缺的写明白。看报告的人心里有数。"
+          },
+          "wrong:restart": {
+            "text": "三份好材料，又没有坏，扔了干嘛？"
+          },
+          "wrong:hush": {
+            "text": "看的人会以为，这份报告是全的。"
+          },
+          "wrong:forever": {
+            "text": "打不开的门，一直敲，活就卡在那儿了。"
+          },
+          "other": {
+            "text": "已经拿到的三份，还有没有用？"
+          },
+          "revealed": {
+            "text": "带着三份往前走，缺的那一块，在报告里写明白。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：找不到是谁说的",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：找不到是谁说的",
+          "text": "第二句。报告里有一句，多数雇主都增加了远程办公。你往回找，找不到是哪份资料说的。怎么办？"
+        }
+      ],
+      "practice": {
+        "id": "no-source",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，找不到，就别让它混在里面装没事。"
+          },
+          "wrong:soft": {
+            "text": "加个“可能”，还是没人说过。"
+          },
+          "wrong:cite": {
+            "text": "随便挂一个上去，那就是造假了。"
+          },
+          "wrong:keep": {
+            "text": "听着合理，不等于有人说过。"
+          },
+          "other": {
+            "text": "这句话，是谁说的？说不出来怎么办？"
+          },
+          "revealed": {
+            "text": "删掉，或者写明没找到来源。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：一张上报单",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：一张上报单",
+          "text": "我来填一张上报单，你跟着看。查论文的那一路，库超时了。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：一张上报单",
+          "text": "哪一类毛病？暂时的，库超时。试过什么？试了三次，一次比一次等得久。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：一张上报单",
+          "text": "拿到多少？前两页，八条摘要，链接都在。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：一张上报单",
+          "text": "还能怎么办？换备用的库，或者晚点再试。你要是 coordinator，是不是马上就能定了？"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：填一张上报单",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：填一张上报单",
+          "text": "现在你来填一张。查学费的那一路，学校的网站打不开了。四格，一格一格选。"
+        }
+      ],
+      "practice": {
+        "id": "fill-the-report",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "填好了。上面看一眼，就知道下一步怎么走。"
+          },
+          "wrong:kind": {
+            "text": "它得知道，这毛病再试一次有没有救。"
+          },
+          "wrong:tried": {
+            "text": "不说清楚，上面会让你把试过的再试一遍。"
+          },
+          "wrong:got": {
+            "text": "已经拿到的，别藏着。"
+          },
+          "wrong:next": {
+            "text": "给上面一条路，别只丢一个问题。"
+          },
+          "other": {
+            "text": "想想看，你是 coordinator，你想知道什么？"
+          },
+          "revealed": {
+            "text": "我填好了。暂时打不开，试了三次，拿到两所的学费，可以改查招生手册。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：这份报告，哪里不老实",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：这份报告，哪里不老实",
+          "text": "第二件。一份写好的报告，六句话。有三句不老实，你把它们点出来。"
+        }
+      ],
+      "practice": {
+        "id": "dishonest-lines",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三句都点出来了。一份老实的报告，长一点，可是让人放心。"
+          },
+          "wrong:source": {
+            "text": "说了是谁说的，这句老实。"
+          },
+          "wrong:both": {
+            "text": "两个数都摆出来了，原因也写了。"
+          },
+          "wrong:gap": {
+            "text": "缺了哪块，它自己说了。"
+          },
+          "other": {
+            "text": "问问自己，这句话是谁说的？有没有藏着什么？"
+          },
+          "revealed": {
+            "text": "第二、第四、第六句。没出处，取了平均，还有把没连上写成了没有。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，划掉它",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，划掉它",
+          "text": "再说三个坑，你跟我一起划掉。第一个，没连上，交一张空单子。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，划掉它",
+          "text": "第二个，一路没回来，全部重来。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，划掉它",
+          "text": "第三个，两个数不一样，悄悄挑一个写上。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天你就记三句话。第一句，先自己试，不行再上报，带四样东西。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，没连上可以再试，真没有，就是答案。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，结论带着出处走，分歧摆出来，缺口写明白。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "五个域，你全走完了。明天换个玩法，教你四步，拆一道长长的场景题。先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条是官方自己搭研究系统的经过。你看讲上线以后出过什么事的那一段。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条讲引用，你看返回来的出处长什么样。第三条是专门补引用的 prompt，看它怎么管住自己不改原文。"
+        }
+      ]
+    }
+  ]
+}
