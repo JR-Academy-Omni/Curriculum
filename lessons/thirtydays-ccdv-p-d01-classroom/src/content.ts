@@ -1,30 +1,52 @@
-// The 25 exam objectives (ccdv-p-cert-pack/SYLLABUS_OFFICIAL.md) for the self-check board.
+// Day 1: the class question (exam language first) and the links on the last page.
 
-export type Mark = "lived" | "read" | "new";
-export const STATES: { id: Mark; label: string }[] = [
-  { id: "lived", label: "线上做过" }, { id: "read", label: "读过没做过" }, { id: "new", label: "没接触过" }
+import type { ExamOption } from "./components/cert";
+
+export const QUESTION: { practiceId: string; en: string; zh: string; options: ExamOption[] } = {
+  "practiceId": "score-report",
+  "en": "A colleague passed CCDV-P with a scaled score of 735. The score report shows only 48% correct for one domain. What should you tell them?",
+  "zh": "同事以量表分 735 通过了 CCDV-P，成绩单上有一个域只答对 48%。你该怎么跟他说？",
+  "options": [
+    {
+      "en": "The result is invalid, because every domain must reach 72%.",
+      "zh": "成绩无效，每个域都要到 72%。",
+      "outcome": "wrong:every-domain"
+    },
+    {
+      "en": "Domain percentages are diagnostic only; the total scaled score decides the pass.",
+      "zh": "各域百分比只作诊断，过不过看总量表分。",
+      "outcome": "correct"
+    },
+    {
+      "en": "Retake just that domain within 14 days to keep the certificate.",
+      "zh": "14 天内只重考这一个域，才能保住证书。",
+      "outcome": "wrong:one-domain"
+    },
+    {
+      "en": "The unscored questions were all in that domain, so the result will be corrected later.",
+      "zh": "不计分的题都在那个域，之后会更正成绩。",
+      "outcome": "wrong:unscored"
+    }
+  ]
+};
+
+export const LINKS = [
+  {
+    "kind": "官方页面",
+    "title": "认证常见问题",
+    "note": "看看官方怎么介绍这几张证",
+    "url": "https://anthropic-partners.skilljar.com/page/faq-certifications"
+  },
+  {
+    "kind": "推荐观看",
+    "title": "Building the future of agentic infrastructure",
+    "note": "Anthropic 官方 YouTube，16 分钟，有空再看",
+    "url": "https://www.youtube.com/watch?v=ksfm6jeTg3Q"
+  },
+  {
+    "kind": "官方文件",
+    "title": "CCDV-P Exam Guide",
+    "note": "今天讲的形式、计分和 25 个考点，原文都在这里",
+    "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf"
+  }
 ];
-export const LIVED = "遇到 429 会按间隔重试，参数真调过两次，拿得出那份配置";
-export const READ = "提示注入读过文章，红队演练还没真做过";
-
-type Topic = { id: string; en: string; zh: string };
-type Domain = { zh: string; weight: number; topics: Topic[] };
-const domain = (no: number, zh: string, weight: number, topics: [string, string][]): Domain => ({ zh, weight, topics: topics.map(([en, name], i) => ({ id: `${no}.${i + 1}`, en, zh: name })) });
-
-export const DOMAINS: Domain[] = [
-  domain(1, "架构与编排", 17, [["Multi-Agent Orchestration", "多 agent 编排"], ["Durable Execution and State Management", "中断能续跑，状态管得住"], ["Architecture Selection at Scale", "规模大了，架构怎么选"], ["Context and Memory Architecture", "上下文和记忆怎么放"]]),
-  domain(2, "集成与可靠性", 20, [["Reliability Engineering for Claude Services", "Claude 服务的可靠性工程"], ["Scale and Throughput Management", "扩容和吞吐管理"], ["Production MCP and Change Management", "生产环境的 MCP 和变更管理"], ["Retrieval and Knowledge Grounding at Scale", "大规模检索，回答有依据"]]),
-  domain(3, "可观测与监控", 12, [["Telemetry and Instrumentation", "埋点和遥测"], ["Production Monitoring and Alerting", "线上监控和告警"], ["Trace Analysis at Scale", "大量 trace 怎么分析"]]),
-  domain(4, "调试与事故响应", 10, [["Complex Failure Diagnosis", "复杂故障诊断"], ["Incident Response and Learning Loops", "事故响应和复盘改进"]]),
-  domain(5, "评估与质量", 12, [["Evaluation System Design", "评估系统设计"], ["LLM-as-Judge Engineering", "让模型当评审"], ["Online Quality Measurement", "线上质量测量"]]),
-  domain(6, "成本与延迟", 8, [["Cost Architecture at Scale", "规模化的成本架构"], ["Latency Engineering", "延迟优化"]]),
-  domain(7, "护栏与安全", 11, [["Runtime Guardrail Systems", "运行时护栏"], ["Threat Defense and Adversarial Testing for Agentic Systems", "威胁防御和红队测试"], ["Identity, Secrets, and Audit at Scale", "身份、密钥和审计"]]),
-  domain(8, "带一队编码 agent", 10, [["Parallel Agent Orchestration for Engineering Work", "多个 agent 并行干工程活"], ["Verification and AI Code Review Operations", "验证和 AI 代码评审"], ["Unattended and Event-Driven Agent Operations", "无人值守、事件触发的 agent"], ["Organization-Wide Coding Agent Configuration", "全组织的编码 agent 配置"]])
-];
-export const TOPIC_COUNT = DOMAINS.reduce((sum, d) => sum + d.topics.length, 0);
-
-/** The two weakest domains: most "没接触过" first, then most "读过没做过", then the heavier exam weight. */
-export function weakest(marks: Record<string, Mark>): Domain[] {
-  const count = (d: Domain, mark: Mark) => d.topics.filter((t) => marks[t.id] === mark).length;
-  return [...DOMAINS].sort((a, b) => count(b, "new") - count(a, "new") || count(b, "read") - count(a, "read") || b.weight - a.weight).slice(0, 2);
-}

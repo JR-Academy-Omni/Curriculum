@@ -42,5 +42,11 @@ export const LINKS = [
     "title": "Stop reasons and fallback",
     "note": "第二层，请求成功了，结果却没完",
     "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  },
+  {
+    "kind": "官方文档",
+    "title": "Refusals and fallback",
+    "note": "看拒绝的类别表，哪些换模型，哪个要改提示词",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
   }
 ];

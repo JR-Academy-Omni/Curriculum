@@ -1,11 +1,26 @@
 import { useState } from "react";
 
 import narration from "../narration/script.json";
-import { CopyButton, ExamQuestion, FlipCard, TeacherReply, WrapBody, useSaved } from "./components/cert";
+import { CopyButton, FlipCard, TeacherReply, useSaved } from "./components/cert";
+import { Cases, Check, Sorter, Track, Wrap } from "./components/scenes";
 import CoverScene from "./components/CoverScene";
-import { LIMIT, RETAKE, type Mode, addDays, dayLabel, deadlineOf, stampLabel } from "./content";
 import { DAY_LABEL, Frame, lift, show, usePractice } from "./kit";
 import { useLesson, useStep } from "./lessonContext";
+
+type Mode = "online" | "centre";
+/** Latest change before the exam, in hours. */
+const LIMIT: Record<Mode, number> = { online: 1, centre: 48 };
+/** Waiting days after the first, second and third failed attempt. */
+const RETAKE = [14, 30, 90];
+
+// Wall-clock arithmetic: the dates are the learner's local ones, so they are handled as UTC to keep them fixed.
+const at = (date: string, time = "00:00") => new Date(`${date}T${time}:00Z`);
+const split = (stamp: Date) => ({ date: stamp.toISOString().slice(0, 10), time: stamp.toISOString().slice(11, 16) });
+
+const deadlineOf = (mode: Mode, date: string, time: string) => split(new Date(at(date, time).getTime() - LIMIT[mode] * 3600_000));
+const addDays = (date: string, days: number) => split(new Date(at(date).getTime() + days * 86_400_000)).date;
+const dayLabel = (date: string) => `${at(date).getUTCMonth() + 1} 月 ${at(date).getUTCDate()} 日`;
+const stampLabel = (date: string, time: string) => `${dayLabel(date)} 周${"日一二三四五六"[at(date).getUTCDay()]} ${time}`;
 
 /** The part the teacher is on, or the one the learner tapped. Opened on its own, it starts at the first. */
 function useFollow(step: number, last: number): [number, (n: number) => void] {
@@ -15,7 +30,7 @@ function useFollow(step: number, last: number): [number, (n: number) => void] {
   return [tap && tap.step === step ? tap.at : spoken, (at) => setTap({ at, step })];
 }
 
-/* ───────────── 1 · welcome ───────────── */
+/* ───────────── welcome ───────────── */
 
 const ORBIT = [{ text: "Register" }, { text: "系统检测" }, { text: "改期" }, { text: "证件姓名" }, { text: "重考" }, { text: "续证" }];
 
@@ -49,7 +64,7 @@ function WelcomeSlide() {
   );
 }
 
-/* ───────────── 2 · door ───────────── */
+/* ───────────── door ───────────── */
 
 const CASES = [
   { who: "公司已经是成员", mail: "name@company.com", ok: true, big: "直接用公司邮箱注册", text: "最省事，不用经过别人", wait: "今天就能办" },
@@ -61,7 +76,7 @@ function DoorSlide() {
   const step = useStep("door");
   const { isClassroom } = useLesson();
   const [tap, setTap] = useState<{ at: number; step: number } | null>(null);
-  const at = tap && tap.step === step ? tap.at : isClassroom ? (step < 2 ? -1 : step === 2 ? 0 : 2) : -1;
+  const at = tap && tap.step === step ? tap.at : isClassroom ? (step < 2 ? -1 : Math.min(step - 2, 2)) : -1;
   const now = CASES[at];
   return (
     <Frame slideId="door" eyebrow="准入这道门" title="它认的是邮箱 @ 后面那一截">
@@ -82,13 +97,27 @@ function DoorSlide() {
   );
 }
 
-/* ───────────── 3 · path ───────────── */
+/* ───────────── elig：付钱之前先看 ───────────── */
+
+function EligSlide() {
+  return (
+    <Frame slideId="elig" eyebrow="填资料之前" title="这三样对不上，后面都白忙">
+      <Cases step={useStep("elig")} items={[
+        { tab: "年龄", tag: "18+", big: "考试那天要满 18 岁", text: "签到时，会照着证件核对", tone: "sunshine" },
+        { tab: "你在哪个国家和地区", tag: "supported countries", big: "要在官方支持的名单里", text: "不在名单上，就没法报名、付款和考试", tone: "coral" },
+        { tab: "证件", tag: "government-issued photo ID", big: "政府发的，带照片，没过期", text: "考试那天要用的就是它，现在先翻出来看有效期", tone: "mint" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── path ───────────── */
 
 const PATH = [
-  { short: "登录", big: "登录 Partner Academy", text: "找到 CCDV-P 的认证页", items: [] },
-  { short: "读三份文件", big: "带着问题读，别从头扫到尾", text: "", items: [["Exam Guide", "考试形式、八个域的权重"], ["Exam Policy", "改期、缺考、重考、姓名规则"], ["Terms", "保密协议，违规有什么后果"]] },
-  { short: "核对姓名", big: "拿着证件，一个字母一个字母对", text: "拼写、顺序、有没有中间名。自己只能改一次，确认就锁定", items: [] },
-  { short: "Register", big: "看清名字，再点 Register", text: "要写着 Claude Certified Developer – Professional。接着点 Continue to Pearson，看到“线上还是考场”就先停下", items: [] }
+  { short: "登录", big: "用公司邮箱登录，打开 CCDV-P", text: "认证页上有考试指南、备考课和 Register 按钮" },
+  { short: "读三份文件", big: "点 Register 之前，先读完", text: "考试指南、考试政策、条款。大约二十分钟，下一页告诉你各找什么" },
+  { short: "核对姓名", big: "拿着证件，一个字母一个字母对", text: "点了 Register，会先让你确认姓名。确认就锁定，别手快" },
+  { short: "去 Pearson", big: "看到“线上还是考场”，先停下", text: "报的要是 Claude Certified Developer – Professional。点 Continue to Pearson，不用另外注册 Pearson 账号" }
 ];
 
 function PathSlide() {
@@ -103,14 +132,71 @@ function PathSlide() {
       <section className="path-now" key={at}>
         <strong>{now.big}</strong>
         {now.text && <p>{now.text}</p>}
-        {now.items.length > 0 && <ul>{now.items.map(([name, find]) => <li key={name}><b>{name}</b><span>{find}</span></li>)}</ul>}
       </section>
       <div className={`who-does ${show(step, 4)}`}><p><b>匠人可以做</b>为你开通 Partner Academy 账号</p><p><b>你本人来</b>注册、选日期、付考试费</p></div>
     </Frame>
   );
 }
 
-/* ───────────── 4 · book ───────────── */
+/* ───────────── docs：三份文件各找什么 ───────────── */
+
+function DocsSlide() {
+  return (
+    <Frame slideId="docs" eyebrow="第二步，放大看" title="三份文件，各带一个问题去找">
+      <Cases step={useStep("docs")} items={[
+        { tab: "Exam Guide", tag: "考试指南", big: "考什么，各占多少？", text: "找考试形式那张表，和八个域的权重", tone: "sky" },
+        { tab: "Certification Exam Policy", tag: "考试政策", big: "哪些日子错过就麻烦？", text: "找改期、缺考、重考间隔、姓名规则", tone: "coral" },
+        { tab: "Terms and Conditions", tag: "认证条款", big: "什么事绝对不能做？", text: "找保密协议，和违规的后果", tone: "bubblegum" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── name：和证件对姓名 ───────────── */
+
+const NAMES = [
+  { first: "Ming", last: "Wang", ok: false, why: "少了 Xiao。平时怎么叫不算，要和证件一样" },
+  { first: "Xiao Ming", last: "Wang", ok: false, why: "多了一个空格。证件上连着写，就连着填" },
+  { first: "Xiaoming", last: "Wang", ok: true, why: "一个字母都不差，这才点确认" }
+];
+function NameSlide() {
+  const step = useStep("name");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<{ at: number; step: number } | null>(null);
+  const at = tap && tap.step === step ? tap.at : isClassroom ? Math.min(step, 2) : 0;
+  const now = NAMES[at];
+  return (
+    <Frame slideId="name" eyebrow="第三步，放大看" title="姓名差一点，考场就不让进">
+      <div className="ids">
+        <div className="idcard"><small>考试那天带的护照</small><p><span>Surname</span><b>WANG</b></p><p><span>Given names</span><b>XIAOMING</b></p></div>
+        <div className={`profile ${now.ok ? "ok" : "bad"}`} role="status"><small>考试资料 exam profile</small><p><span>Last name</span><b>{now.last}</b></p><p><span>First name</span><b>{now.first}</b></p><em>{now.ok ? "对上了" : "对不上"}</em></div>
+        <div className="name-picks" role="group" aria-label="三种填法">{NAMES.map((n, i) => <button key={n.first} type="button" data-sweep className={i === at ? "on" : ""} aria-pressed={i === at} onClick={() => setTap({ at: i, step })}>{n.first} {n.last}</button>)}</div>
+      </div>
+      <p className="name-say" role="status">{now.why}</p>
+      <ul className={`name-rules ${show(step, 3)}`}><li><b>一年 1 次</b>自己只能改这么多</li><li><b>24 小时</b>去考场的，至少提前这么久改好</li><li><b>写信改</b>锁定以后，找官方支持</li></ul>
+    </Frame>
+  );
+}
+
+/* ───────────── test：先检测，再付钱 ───────────── */
+
+const TESTS = [
+  { name: "那台电脑", text: "公司电脑常装着安全软件和 VPN，监考程序可能起不来" },
+  { name: "那个网络", text: "能插网线就插。公司网络要请 IT 放行 Pearson 的网址" },
+  { name: "那个房间", text: "在考试那天要坐的位置上测，信号和摄像头才作数" }
+];
+function TestSlide() {
+  const step = useStep("test");
+  return (
+    <Frame slideId="test" eyebrow="到了 Pearson 门口" title="先做系统检测，再付钱">
+      <div className="order"><b>系统检测</b><i /><b>选方式、选日期</b><i /><b>付钱</b></div>
+      <div className="tests">{TESTS.map((x, i) => <section key={x.name} className={`tt-${i} ${show(step, i === 0 ? 1 : i + 1)}`}><strong>{x.name}</strong><p>{x.text}</p></section>)}</div>
+      <p className={`foot-line ${show(step, 4)}`}>测不过：<span className="marker">换一台电脑，或者改约考场</span>。这时候一分钱都还没花</p>
+    </Frame>
+  );
+}
+
+/* ───────────── book ───────────── */
 
 const NEEDS = ["有一间关得上门、没人打扰的房间", "自己的电脑，系统检测通过了", "网络稳，最好能插网线"];
 
@@ -120,8 +206,7 @@ function BookSlide() {
   const no = answers.includes(false);
   const all = answers.every((a) => a === true);
   return (
-    <Frame slideId="book" eyebrow="约考之前" title="先做系统检测，再付钱">
-      <div className="order"><b>系统检测</b><i /><b>选方式、选日期</b><i /><b>付钱</b><span>考试当天用的那台电脑、那个网络、那个房间</span></div>
+    <Frame slideId="book" eyebrow="怎么考" title="在家考，还是去考场？">
       <div className="choose">
         <div className={`needs ${show(step, 2)}`}>
           {NEEDS.map((need, i) => (
@@ -135,16 +220,33 @@ function BookSlide() {
           <p>{no ? "设备和网络都归考场管，你带对证件、按时到就行" : all ? "不用出门，可选的时间也多" : "三个都点完，就知道了"}</p>
         </div>
       </div>
-      <p className={`foot-line ${show(step, 3)}`}>付款前看一眼<span className="marker">时区</span>；日期约在 30 天学完、模考做完以后</p>
+      <p className={`foot-line ${show(step, 3)}`}>约好了想换方式：<span className="marker">不能直接改</span>，要先取消，再重新约</p>
     </Frame>
   );
 }
 
-/* ───────────── 5 · deadline ───────────── */
+/* ───────────── pay：日期、时区、结账、邮件 ───────────── */
+
+function PaySlide() {
+  return (
+    <Frame slideId="pay" eyebrow="选日期到付款" title="付款前后，各看两眼">
+      <Track step={useStep("pay")} items={[
+        { short: "挑日子", big: "学完、模考完，再考", text: "避开出差、搬家、项目上线那一周，前后留一点改期的余地" },
+        { short: "看时区", big: "这个 9:00，是哪儿的 9:00？", text: "你人在的地方，和账号登记的地区不一样时，会差出几个小时" },
+        { short: "结账", big: "数字不对，先别付", text: "有合作伙伴折扣，会自动显示在结账页。价格以这一页为准" },
+        { short: "收邮件", big: "确认邮件，一直留到考完", text: "再核对日期、时间、时区和入场要求。线上开考的链接，也在这封信里" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── deadline ───────────── */
 
 function DeadlineSlide() {
   const step = useStep("deadline");
-  const [hours, setHours] = useState(60);
+  const { isClassroom } = useLesson();
+  const [tap, setHours] = useState<number | null>(null);
+  const hours = tap ?? (isClassroom && step >= 1 ? (step >= 2 ? 0 : 30) : 60);
   const lanes: { mode: Mode; name: string }[] = [{ mode: "online", name: "线上监考" }, { mode: "centre", name: "考场" }];
   return (
     <Frame slideId="deadline" eyebrow="改期的两条红线" title="过了这条线，考试费就没了" tone="night">
@@ -163,52 +265,92 @@ function DeadlineSlide() {
           );
         })}
       </div>
-      <p className={`foot-line ${show(step, 2)}`}>红线之前改期，<span className="marker">原价和折扣都保留</span>；取消的话，退款通常 7–10 个工作日到账</p>
+      <p className={`foot-line ${show(step, 2)}`}>没去考，或者迟到太久：<span className="marker">一样作废</span>，想考得重新报名、重新付费</p>
     </Frame>
   );
 }
 
-/* ───────────── 6 · rules ───────────── */
+/* ───────────── move：改期还是取消 ───────────── */
+
+function MoveSlide() {
+  const step = useStep("move");
+  return (
+    <Frame slideId="move" eyebrow="红线之前，两个按钮" title="还想考，就改期；不考了，才取消">
+      <div className="moves">
+        <section className="mv-a"><span>Reschedule</span><strong>改期</strong><p>原来的价格和折扣都保留</p><p>只换日期和时间</p></section>
+        <section className={`mv-b ${show(step, 1)}`}><span>Cancel</span><strong>取消</strong><p>退款自动发起，7–10 个工作日</p><p>原来的价格也放掉了，再约按当时的价</p></section>
+      </div>
+      <ul className="mv-notes"><li className={show(step, 2)}><b>线上换考场，英文换日文</b>只能先取消，再从 Partner Academy 重新约</li><li className={show(step, 3)}><b>改完等一封新的确认邮件</b>没收到，就回账号里看新日期在不在</li></ul>
+    </Frame>
+  );
+}
+
+/* ───────────── rules ───────────── */
 
 function RulesSlide() {
   const step = useStep("rules");
   return (
-    <Frame slideId="rules" eyebrow="四条硬规矩" title="这四条没得商量，翻开记住">
+    <Frame slideId="rules" eyebrow="没得商量的四条" title="先猜一猜，再翻开">
       <div className="turns four">
-        <FlipCard tone="sky" taught={step >= 0} front={<><strong>姓名</strong><span>自己能改几次？</span></>} back={<><strong>1 次</strong><span>改完就锁定。去考场的，至少提前 24 小时改</span></>} />
-        <FlipCard tone="sunshine" taught={step >= 1} front={<><strong>重考</strong><span>没过要等多久？</span></>} back={<><strong>14 / 30 / 90</strong><span>天，一次比一次久。12 个月最多 4 次，每次重新付费</span></>} />
-        <FlipCard tone="coral" taught={step >= 2} front={<><strong>保密协议</strong><span>不接受会怎样？</span></>} back={<><strong>直接结束</strong><span>而且不退费。考完题目一个字都不能往外说</span></>} />
-        <FlipCard tone="mint" taught={step >= 3} front={<><strong>续证</strong><span>证书管多久？</span></>} back={<><strong>12 个月</strong><span>到期前免费评估就能续，过期全价重考</span></>} />
+        <FlipCard tone="sunshine" taught={step >= 0} front={<><strong>重考</strong><span>没过要等多久？</span></>} back={<><strong>14 / 30 / 90 天</strong><span>一次比一次久。12 个月里最多 4 次，每次重新付费</span></>} />
+        <FlipCard tone="coral" taught={step >= 2} front={<><strong>保密协议</strong><span>不接受会怎样？</span></>} back={<><strong>直接结束</strong><span>而且不退费。题目、选项、场景，一个字都不能外传</span></>} />
+        <FlipCard tone="sky" taught={step >= 4} front={<><strong>考试便利</strong><span>什么时候申请？</span></>} back={<><strong>约考之前</strong><span>先向 Pearson 申请，提前十天以上，批下来再约</span></>} />
+        <FlipCard tone="mint" taught={step >= 5} front={<><strong>续证</strong><span>过期了会怎样？</span></>} back={<><strong>全价重考</strong><span>12 个月内做一次免费评估，就能续上</span></>} />
       </div>
-      <p className={`foot-line ${show(step, 4)}`}>需要考试便利安排的：<span className="marker">先向 Pearson 申请</span>，批下来再约时间</p>
     </Frame>
   );
 }
 
-/* ───────────── 7 · check ───────────── */
+/* ───────────── extra：英语不是母语，申请加时 ───────────── */
+
+function ExtraSlide() {
+  return (
+    <Frame slideId="extra" eyebrow="英语不是母语的，看这里" title="可以申请延长考试时间">
+      <Track step={useStep("extra")} items={[
+        { short: "先别约考", big: "批下来之前，不要约时间", text: "已经约好的考试加不了时间，要先取消才行" },
+        { short: "填表加信", big: "一张申请表，一封证明信", text: "信要打印在抬头纸上，写着你的名字和“英语是第二语言”，由你和家人以外的人签名" },
+        { short: "发邮件", big: "PVESLRequest@pearson.com", text: "处理要 3 到 5 个工作日" },
+        { short: "再去约", big: "批了，再回来选日期", text: "从 Partner Academy 进去约，折扣才会带上" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── check ───────────── */
 
 function CheckSlide() {
-  return (
-    <Frame slideId="check" eyebrow="考考你" title="现在改期，还来得及吗？" compact>
-      <div className="check-page">
-        <ExamQuestion practiceId="reschedule"
-          en="You booked a Pearson test centre exam for Saturday at 10:00. On Thursday at 11:00 you realise you cannot attend. What happens if you try to reschedule now?"
-          zh="你约了周六 10:00 的 Pearson 考场。周四 11:00 发现去不了。现在改期会怎样？"
-          options={[
-            { en: "You can reschedule freely at any time before the exam day.", zh: "考试当天之前随时都能改。", outcome: "wrong:any-time" },
-            { en: "The 48-hour deadline has already passed, so the exam fee is forfeited.", zh: "48 小时的时限已经过了，考试费作废。", outcome: "correct" },
-            { en: "You can fix it by writing to support within 14 days after the exam.", zh: "考后 14 天内写信给支持团队就能补救。", outcome: "wrong:after" },
-            { en: "The 1-hour deadline applies, so you still have time.", zh: "适用 1 小时的时限，还来得及。", outcome: "wrong:online" }
-          ]} />
-        <aside className="gap-line" aria-label="周四 11:00 到周六 10:00">
+  return <Check title="现在改期，还来得及吗？" aside={<aside className="gap-line" aria-label="周四 11:00 到周六 10:00">
           <p><small>现在</small><strong>周四 11:00</strong></p><i><span>几个小时？</span></i><p><small>开考 · 考场</small><strong>周六 10:00</strong></p>
-        </aside>
-      </div>
+        </aside>} />;
+}
+
+/* ───────────── stem：圈出关键词 ───────────── */
+
+const WORDS = [
+  { key: "how", name: "怎么考", say: "test centre：考场，要看 48 小时那条" },
+  { key: "start", name: "几点开考", say: "Saturday at 10:00：从这一刻往前推" },
+  { key: "now", name: "现在几点", say: "Thursday at 11:00：到开考只剩 47 小时" }
+] as const;
+const STEM: { text: string; key?: (typeof WORDS)[number]["key"] }[] = [
+  { text: "You booked a Pearson " }, { text: "test centre", key: "how" }, { text: " exam for " }, { text: "Saturday at 10:00", key: "start" }, { text: ". On " }, { text: "Thursday at 11:00", key: "now" }, { text: " you realise you cannot attend. What happens if you try to reschedule now?" }
+];
+function StemSlide() {
+  const step = useStep("stem");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<{ at: number; step: number } | null>(null);
+  const at = tap && tap.step === step ? tap.at : isClassroom ? Math.min(step, 2) : -1;
+  const word = WORDS[at];
+  return (
+    <Frame slideId="stem" eyebrow="回到那道英文题" title="圈出三个词，答案就出来了">
+      <p className={`stem ${word ? `look-${word.key}` : ""}`} lang="en">{STEM.map((part) => <span key={part.text} className={part.key ? `k-${part.key}` : undefined}>{part.text}</span>)}</p>
+      <div className="looks" role="group" aria-label="三个关键词">{WORDS.map((w, i) => <button key={w.key} type="button" data-sweep className={`look-btn b-${w.key} ${i === at ? "on" : ""}`} aria-pressed={i === at} onClick={() => setTap({ at: i, step })}><b>{i + 1}</b>{w.name}</button>)}</div>
+      <p className="look-say" role="status">{word ? word.say : "点上面三个按钮，看它们藏在哪儿"}</p>
+      <div className="not-these"><p className={show(step, 3)}><b>“还有 1 小时的时限”</b>那是线上监考的规则</p><p className={show(step, 4)}><b>“考后 14 天内写信”</b>14 天是重考的等待期</p></div>
     </Frame>
   );
 }
 
-/* ───────────── 8 · demo ───────────── */
+/* ───────────── demo ───────────── */
 
 function DemoSlide() {
   const step = useStep("demo");
@@ -235,11 +377,12 @@ function DemoSlide() {
   );
 }
 
-/* ───────────── 9 · room ───────────── */
+/* ───────────── room ───────────── */
 
 const THINGS = [
   { id: "screen", name: "第二块屏幕", keep: false }, { id: "laptop", name: "考试用的电脑", keep: true }, { id: "book", name: "书", keep: false },
-  { id: "notes", name: "笔记", keep: false }, { id: "card", name: "带照片的证件", keep: true }, { id: "phone", name: "手机", keep: false }, { id: "sticky", name: "便利贴", keep: false }
+  { id: "notes", name: "笔记", keep: false }, { id: "card", name: "带照片的证件", keep: true }, { id: "phone", name: "手机", keep: false }, { id: "sticky", name: "便利贴", keep: false },
+  { id: "watch", name: "智能手表", keep: false }, { id: "phones", name: "耳机", keep: false }
 ];
 
 function RoomSlide() {
@@ -258,12 +401,32 @@ function RoomSlide() {
         {THINGS.map((thing) => <button key={thing.id} type="button" className={`thing th-${thing.id} ${gone.includes(thing.id) ? "gone" : ""}`} disabled={gone.includes(thing.id)} onClick={() => tap(thing)}><span>{thing.name}</span></button>)}
       </div>
       <p className="desk-say" role="status">{say}</p>
-      <ul className={`room-rules ${show(step, 1)}`}><li>门关好，没人进来</li><li>不跟任何人说话</li><li>全程待在摄像头里</li><li>提前登录，别迟到</li></ul>
+      <ul className={`room-rules ${show(step, 1)}`}><li>门关好，没人进来</li><li>不跟任何人说话</li><li>全程待在摄像头里</li><li>留足 135 分钟，提前登录</li></ul>
     </Frame>
   );
 }
 
-/* ───────────── 10 · practice ───────────── */
+/* ───────────── sort：钱和时间，哪个没了 ───────────── */
+
+function SortSlide() {
+  return (
+    <Frame slideId="sort" eyebrow="七件真会发生的事" title="钱没了，要等，还是没事？" compact>
+      <Sorter label="会怎样？" end={<p>钱没了的那三件，都能提前避开：看准时限，对准姓名，读过协议。</p>}
+        bins={[{ id: "lost", name: "考试费没了", tone: "coral" }, { id: "wait", name: "得等上一阵", tone: "sunshine" }, { id: "fine", name: "没事", tone: "mint" }]}
+        items={[
+          { text: "用 gmail 试了三次，才去问公司域名登记没有", sub: "结果：还没登记", to: "wait", chip: "域名", why: "登记域名要 7 到 10 天。页面没坏，试多少次都一样。", no: "还没到付款那一步，钱在。可日子要往后推。" },
+          { text: "公司电脑没跑过系统检测，换自己的电脑，过了", sub: "这时还没付款", to: "fine", chip: "检测", why: "付钱之前发现的，换一台就行。", no: "还没付款，也没约时间，什么都没耽误。" },
+          { text: "名字手快填错，到了考场和证件对不上", to: "lost", chip: "姓名", why: "不让考，考试费作废，要重新报名。", no: "到了门口才发现，Pearson 不会让你进。这一场等于没了。" },
+          { text: "在家考，开考前 40 分钟点了改期", to: "lost", chip: "线上", why: "线上最晚是开考前 1 小时，40 分钟已经过线。", no: "线上的时限是 1 小时。40 分钟，过了没有？" },
+          { text: "去考场考，开考前 50 小时点了改期", to: "fine", chip: "考场", why: "考场的时限是 48 小时，还早两个小时。", no: "考场的时限是 48 小时。50 小时，还在线的这一边。" },
+          { text: "第一次没过，第二天就想再约", to: "wait", chip: "重考", why: "第一次没过，要等 14 天。", no: "重考有等待期，第一次是 14 天，系统不让你选更早的日子。" },
+          { text: "开考前那份保密协议，没点接受", to: "lost", chip: "协议", why: "考试直接结束，而且不退费。", no: "不接受，这场考试就当场结束了，钱也不退。" }
+        ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── practice ───────────── */
 
 type Plan = { mode: Mode | null; date: string; time: string; dueDate: string; dueTime: string; steps: boolean[] };
 const EMPTY: Plan = { mode: null, date: "", time: "", dueDate: "", dueTime: "", steps: [false, false, false, false] };
@@ -327,37 +490,13 @@ function PracticeSlide() {
   );
 }
 
-/* ───────────── 11 · verify ───────────── */
 
-function VerifySlide() {
-  const step = useStep("verify");
-  return (
-    <Frame slideId="verify" eyebrow="别踩这几个坑" title="这四句话一冒出来，先停一下" tone="night">
-      <div className="turns four">
-        <FlipCard tone="coral" taught={step >= 0} front={<strong>“再用 gmail 试一次”</strong>} back={<><strong>别耗着</strong><span>对照三种情况，今天就去问清楚</span></>} />
-        <FlipCard tone="sky" taught={step >= 1} front={<strong>“名字先填上，回头再改”</strong>} back={<><strong>只有一次</strong><span>先把证件拿在手里，再动键盘</span></>} />
-        <FlipCard tone="sunshine" taught={step >= 2} front={<strong>“记得提前改期就行”</strong>} back={<><strong>写到几点</strong><span>线上 1 小时，考场 48 小时，差着快两天</span></>} />
-        <FlipCard tone="mint" taught={step >= 3} front={<strong>“公司电脑应该没问题”</strong>} back={<><strong>付钱前先测</strong><span>测不过就换电脑，或者约考场</span></>} />
-      </div>
-    </Frame>
-  );
-}
-
-/* ───────────── 12 · wrap ───────────── */
+/* ───────────── wrap ───────────── */
 
 function WrapSlide() {
-  const step = useStep("wrap");
-  return (
-    <Frame slideId="wrap" eyebrow="小结" title="今天就带走这三句">
-      <WrapBody taught={step >= 1} links={[
-        { kind: "官方页面", title: "认证常见问题", note: "报名资格、重考、续证，对一遍官方说法", url: "https://anthropic-partners.skilljar.com/page/faq-certifications" },
-        { kind: "官方页面", title: "Pearson VUE 的 Claude 考试页", note: "顺手看看线上监考的要求", url: "https://www.pearsonvue.com/us/en/anthropic.html" }
-      ]} />
-    </Frame>
-  );
+  return <Wrap step={useStep("wrap")} title="日历之外，再记三件事" />;
 }
 
 export const slides = [
-  <WelcomeSlide key="welcome" />, <DoorSlide key="door" />, <PathSlide key="path" />, <BookSlide key="book" />, <DeadlineSlide key="deadline" />, <RulesSlide key="rules" />,
-  <CheckSlide key="check" />, <DemoSlide key="demo" />, <RoomSlide key="room" />, <PracticeSlide key="practice" />, <VerifySlide key="verify" />, <WrapSlide key="wrap" />
+  <WelcomeSlide key="welcome" />, <DoorSlide key="door" />, <EligSlide key="elig" />, <PathSlide key="path" />, <DocsSlide key="docs" />, <NameSlide key="name" />, <TestSlide key="test" />, <BookSlide key="book" />, <PaySlide key="pay" />, <DeadlineSlide key="deadline" />, <MoveSlide key="move" />, <CheckSlide key="check" />, <StemSlide key="stem" />, <DemoSlide key="demo" />, <RulesSlide key="rules" />, <ExtraSlide key="extra" />, <RoomSlide key="room" />, <SortSlide key="sort" />, <PracticeSlide key="practice" />, <WrapSlide key="wrap" />
 ];

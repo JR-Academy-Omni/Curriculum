@@ -42,5 +42,11 @@ export const LINKS = [
     "title": "Memory tool",
     "note": "看安全那一节，记忆为什么要当外来输入管",
     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
+  },
+  {
+    "kind": "官方 Notebook",
+    "title": "Memory vs. Compaction vs. Tool Clearing",
+    "note": "同一个任务，三种手段各跑一遍，比数字",
+    "url": "https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/context_engineering/context_engineering_tools.ipynb"
   }
 ];

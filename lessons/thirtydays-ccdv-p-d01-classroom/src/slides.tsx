@@ -1,11 +1,40 @@
 import { useMemo, useState } from "react";
 
 import narration from "../narration/script.json";
-import { CopyButton, ExamQuestion, FlipCard, TeacherReply, WrapBody, useSaved } from "./components/cert";
+import { CopyButton, FlipCard, TeacherReply, useSaved } from "./components/cert";
+import { Cases, Check, Dial, Spotter, Wrap } from "./components/scenes";
 import CoverScene from "./components/CoverScene";
-import { DOMAINS, LIVED, READ, STATES, TOPIC_COUNT, type Mark, weakest } from "./content";
 import { DAY_LABEL, Frame, lift, show, usePractice } from "./kit";
 import { useLesson, useStep } from "./lessonContext";
+
+type Mark = "lived" | "read" | "new";
+const STATES: { id: Mark; label: string }[] = [
+  { id: "lived", label: "线上做过" }, { id: "read", label: "读过没做过" }, { id: "new", label: "没接触过" }
+];
+const LIVED = "遇到 429 会按间隔重试，参数真调过两次，拿得出那份配置";
+const READ = "提示注入读过文章，红队演练还没真做过";
+
+type Topic = { id: string; en: string; zh: string };
+type Domain = { zh: string; weight: number; topics: Topic[] };
+const domain = (no: number, zh: string, weight: number, topics: [string, string][]): Domain => ({ zh, weight, topics: topics.map(([en, name], i) => ({ id: `${no}.${i + 1}`, en, zh: name })) });
+
+const DOMAINS: Domain[] = [
+  domain(1, "架构与编排", 17, [["Multi-Agent Orchestration", "多 agent 编排"], ["Durable Execution and State Management", "中断能续跑，状态管得住"], ["Architecture Selection at Scale", "规模大了，架构怎么选"], ["Context and Memory Architecture", "上下文和记忆怎么放"]]),
+  domain(2, "集成与可靠性", 20, [["Reliability Engineering for Claude Services", "Claude 服务的可靠性工程"], ["Scale and Throughput Management", "扩容和吞吐管理"], ["Production MCP and Change Management", "生产环境的 MCP 和变更管理"], ["Retrieval and Knowledge Grounding at Scale", "大规模检索，回答有依据"]]),
+  domain(3, "可观测与监控", 12, [["Telemetry and Instrumentation", "埋点和遥测"], ["Production Monitoring and Alerting", "线上监控和告警"], ["Trace Analysis at Scale", "大量 trace 怎么分析"]]),
+  domain(4, "调试与事故响应", 10, [["Complex Failure Diagnosis", "复杂故障诊断"], ["Incident Response and Learning Loops", "事故响应和复盘改进"]]),
+  domain(5, "评估与质量", 12, [["Evaluation System Design", "评估系统设计"], ["LLM-as-Judge Engineering", "让模型当评审"], ["Online Quality Measurement", "线上质量测量"]]),
+  domain(6, "成本与延迟", 8, [["Cost Architecture at Scale", "规模化的成本架构"], ["Latency Engineering", "延迟优化"]]),
+  domain(7, "护栏与安全", 11, [["Runtime Guardrail Systems", "运行时护栏"], ["Threat Defense and Adversarial Testing for Agentic Systems", "威胁防御和红队测试"], ["Identity, Secrets, and Audit at Scale", "身份、密钥和审计"]]),
+  domain(8, "带一队编码 agent", 10, [["Parallel Agent Orchestration for Engineering Work", "多个 agent 并行干工程活"], ["Verification and AI Code Review Operations", "验证和 AI 代码评审"], ["Unattended and Event-Driven Agent Operations", "无人值守、事件触发的 agent"], ["Organization-Wide Coding Agent Configuration", "全组织的编码 agent 配置"]])
+];
+const TOPIC_COUNT = DOMAINS.reduce((sum, d) => sum + d.topics.length, 0);
+
+/** The two weakest domains: most "没接触过" first, then most "读过没做过", then the heavier exam weight. */
+function weakest(marks: Record<string, Mark>): Domain[] {
+  const count = (d: Domain, mark: Mark) => d.topics.filter((t) => marks[t.id] === mark).length;
+  return [...DOMAINS].sort((a, b) => count(b, "new") - count(a, "new") || count(b, "read") - count(a, "read") || b.weight - a.weight).slice(0, 2);
+}
 
 /** The part the teacher is on, or the one the learner tapped. Opened on its own, it starts at the first. */
 function useFollow(step: number, last: number): [number, (n: number) => void] {
@@ -15,7 +44,7 @@ function useFollow(step: number, last: number): [number, (n: number) => void] {
   return [tap && tap.step === step ? tap.at : spoken, (at) => setTap({ at, step })];
 }
 
-/* ───────────── 1 · welcome ───────────── */
+/* ───────────── welcome ───────────── */
 
 const ORBIT = [{ text: "拆 agent" }, { text: "评估门禁" }, { text: "三条告警" }, { text: "事故复盘" }, { text: "红队演练" }, { text: "降级阶梯" }];
 const PLAN = [
@@ -54,7 +83,22 @@ function WelcomeSlide() {
   );
 }
 
-/* ───────────── 2 · idea：F 和 P ───────────── */
+/* ───────────── night：四件半夜会找上门的事 ───────────── */
+
+function NightSlide() {
+  return (
+    <Frame slideId="night" eyebrow="工单助手上线第二周" title="这四件事，你现在接得住几件？" tone="night">
+      <Cases from={1} step={useStep("night")} ask="点一件，看它归考试里的哪一块" items={[
+        { tab: "半夜告警响了，谁来查", tag: "监控 · 事故响应", big: "有人盯着，有人先止血", text: "告警该叫醒谁，第一步做什么，都要提前写好", tone: "coral" },
+        { tab: "模型升级后，回复悄悄变差", tag: "评估 · 质量", big: "没报错，也得看得出来", text: "靠一套每次都跑的评估，别等客户来说", tone: "sunshine" },
+        { tab: "这个月账单翻了一倍", tag: "成本", big: "先找出是哪条路由", text: "没有按路由、按租户记账，就只能猜", tone: "sky" },
+        { tab: "工单里藏了一句指令", tag: "护栏 · 安全", big: "它想骗走别的租户的资料", text: "光靠提示词里写“别听它的”，拦不住", tone: "bubblegum" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── idea：F 和 P ───────────── */
 
 const VERSUS = [
   { tab: "主轴", f: "把应用做出来", fs: "Messages API、工具、提示词、Claude Code", p: "把应用运行好", ps: "可靠性、可观测性、评估门禁、成本、护栏" },
@@ -80,28 +124,48 @@ function IdeaSlide() {
   );
 }
 
-/* ───────────── 3 · who ───────────── */
+/* ───────────── who ───────────── */
 
 function WhoSlide() {
   const step = useStep("who");
   return (
     <Frame slideId="who" eyebrow="谁适合考" title="我够格考吗？翻开这三张">
       <div className="turns three">
-        <FlipCard tone="sky" taught={step >= 1} front={<strong>要先考 <br />F 吗？</strong>} back={<><strong>不强制</strong><span>但 F 的范围是已知前提，题目会直接用。第 3 天带你补</span></>} />
+        <FlipCard tone="mint" taught={step >= 1} front={<strong>考的是<br />哪些人？</strong>} back={<><strong>管线上的人</strong><span>资深工程师、平台和可靠性工程师、解决方案工程师，对可靠性、质量、成本和安全负责</span></>} />
         <FlipCard tone="sunshine" taught={step >= 2} front={<strong>什么经验<br />才算数？</strong>} back={<><strong>上过线的 agent</strong><span>至少一个，会用工具，跑在生产环境。聊天机器人和摘要器不算</span></>} />
-        <FlipCard tone="mint" taught={step >= 3} front={<strong>证书<br />管多久？</strong>} back={<><strong>12 个月</strong><span>到期前做一次免费、不监考的评估就能续。过期要全价重考</span></>} />
+        <FlipCard tone="sky" taught={step >= 4} front={<strong>要先考 <br />F 吗？</strong>} back={<><strong>不强制</strong><span>但 F 的范围是已知前提，题目会直接用。第 3 天带你补</span></>} />
+      </div>
+    </Frame>
+  );
+}
+
+/* ───────────── valid：证书管 12 个月 ───────────── */
+
+const MONTHS = [1, 11, 13, 13];
+function ValidSlide() {
+  const step = useStep("valid");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<number | null>(null);
+  const month = tap ?? (isClassroom ? MONTHS[Math.min(step, 3)] : 1);
+  const state = month > 12 ? "late" : month >= 9 ? "soon" : "ok";
+  return (
+    <Frame slideId="valid" eyebrow="证书管多久" title="12 个月，从授予那天算起">
+      <div className={`valid v-${state}`}>
+        <Dial label="拿到证书后，第" unit="个月" min={1} max={14} value={month} onChange={setTap} />
+        <div className="year" aria-hidden>{Array.from({ length: 14 }, (_, i) => <i key={i} className={`${i < month ? "on" : ""} ${i >= 12 ? "out" : ""}`}><b>{i + 1}</b></i>)}</div>
+        <p className="valid-say" role="status"><strong>{state === "late" ? "过期了，全价重考" : state === "soon" ? "该续证了：免费，不监考" : "有效，放心用"}</strong><span>{state === "late" ? "整门考试重新来一遍，考试费也重新付" : state === "soon" ? "看看这一年改了什么，在 Partner Academy 做一次评估" : "先把到期日写进日历，提前两个月提醒自己"}</span></p>
       </div>
       <p className={`foot-line ${show(step, 4)}`}>考试费由你本人在 <span className="marker">Pearson 结账时</span>付，不在这 30 天课程里</p>
     </Frame>
   );
 }
 
-/* ───────────── 4 · steps：70 道题的墙 ───────────── */
+/* ───────────── steps：70 道题的墙 ───────────── */
 
 const FACTS = [
-  { big: "120", unit: "分钟", text: "线上监考，或去 Pearson 考场" },
-  { big: "单选 + 多选", unit: "", text: "每道都写明要选几个" },
-  { big: "英文 / 日文", unit: "", text: "没有中文版，从今天起读英文题" }
+  { big: "120", unit: "分钟", text: "答题时间。签到、说明和问卷另算，一共留 135 分钟" },
+  { big: "60 + 10", unit: "", text: "60 道计分，10 道不计分" },
+  { big: "不标明", unit: "", text: "屏幕上看不出哪道不计分" }
 ];
 
 function StepsSlide() {
@@ -120,18 +184,35 @@ function StepsSlide() {
           <p className="wall-say" role="status">{last === undefined ? "点几块试试：哪 10 道不计分？" : `第 ${last + 1} 题计分吗？没有标记，看不出来。所以每道都认真做`}</p>
         </div>
         <ul className="wall-facts">
-          {FACTS.map((fact, i) => <li key={fact.big} className={show(step, i === 2 ? 3 : 2)}><strong>{fact.big}{fact.unit && <small>{fact.unit}</small>}</strong><span>{fact.text}</span></li>)}
+          {FACTS.map((fact, i) => <li key={fact.big} className={show(step, [4, 0, 2][i])}><strong>{fact.big}{fact.unit && <small>{fact.unit}</small>}</strong><span>{fact.text}</span></li>)}
         </ul>
       </div>
     </Frame>
   );
 }
 
-/* ───────────── 5 · score ───────────── */
+/* ───────────── format ───────────── */
+
+function FormatSlide() {
+  return (
+    <Frame slideId="format" eyebrow="坐下来之后" title="怎么答、在哪考、用什么语言">
+      <Cases step={useStep("format")} items={[
+        { tab: "单选和多选", tag: "Select TWO", big: "每道都写明要选几个", text: "先找这个数字，再看选项", tone: "sunshine" },
+        { tab: "在哪儿考", tag: "OnVUE / test center", big: "在家线上监考，或去考场", text: "两种都有人全程看着，明天教你怎么选", tone: "sky" },
+        { tab: "什么语言", tag: "English / 日本語", big: "没有中文版", text: "从今天起读英文题，中文放在按钮后面", tone: "coral" },
+        { tab: "能不能查资料", tag: "closed book", big: "闭卷，翻译工具也不行", text: "笔记、文档、AI 助手，一样都不能开", tone: "mint" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── score ───────────── */
 
 function ScoreSlide() {
   const step = useStep("score");
-  const [score, setScore] = useState(640);
+  const { isClassroom } = useLesson();
+  const [tap, setScore] = useState<number | null>(null);
+  const score = tap ?? (isClassroom && step >= 2 ? 720 : 640);
   const pass = score >= 720;
   const at = (n: number) => `${((n - 100) / 900) * 100}%`;
   return (
@@ -146,38 +227,64 @@ function ScoreSlide() {
         <div className="meter-ends"><span>100</span><span>拖一拖：从 100 到 1000 的量表</span><span>1000</span></div>
       </div>
       <div className="score-notes">
-        <p className={show(step, 1)}><strong>对着一条固定的线</strong>专家研究定出来的，不跟别人比。官方没公布怎么换算成答对几题</p>
-        <p className={show(step, 2)}><strong>各域百分比像体检报告</strong>告诉你哪里弱，不决定过没过。通过只看总分</p>
+        <p className={show(step, 1)}><strong>为什么不直接给百分比</strong>每份卷子难度会差一点，换成量表分，才好放在一起比</p>
+        <p className={show(step, 2)}><strong>720 这条线，固定不动</strong>专家研究定出来的，不跟别人比，也没公布怎么换算成答对几题</p>
       </div>
+      <p className={`foot-line ${show(step, 4)}`}>成绩单上还有<span className="marker">各域百分比</span>：只告诉你哪儿弱，不决定过没过</p>
     </Frame>
   );
 }
 
-/* ───────────── 6 · check ───────────── */
+/* ───────────── check ───────────── */
 
 function CheckSlide() {
-  return (
-    <Frame slideId="check" eyebrow="考考你" title="同事慌了，你怎么回他？" compact>
-      <div className="check-page">
-        <ExamQuestion practiceId="score-report"
-          en="A colleague passed CCDV-P with a scaled score of 735. The score report shows only 48% correct for one domain. What should you tell them?"
-          zh="同事以量表分 735 通过了 CCDV-P，成绩单上有一个域只答对 48%。你该怎么跟他说？"
-          options={[
-            { en: "The result is invalid, because every domain must reach 72%.", zh: "成绩无效，每个域都要到 72%。", outcome: "wrong:every-domain" },
-            { en: "Domain percentages are diagnostic only; the total scaled score decides the pass.", zh: "各域百分比只作诊断，过不过看总量表分。", outcome: "correct" },
-            { en: "Retake just that domain within 14 days to keep the certificate.", zh: "14 天内只重考这一个域，才能保住证书。", outcome: "wrong:one-domain" },
-            { en: "The unscored questions were all in that domain, so the result will be corrected later.", zh: "不计分的题都在那个域，之后会更正成绩。", outcome: "wrong:unscored" }
-          ]} />
-        <aside className="report" aria-label="同事的成绩单">
+  return <Check title="同事慌了，你怎么回他？" aside={<aside className="report" aria-label="同事的成绩单">
           <span>总量表分</span><strong>735</strong><em>PASS</em>
           <div><span>其中一个域</span><b>48%</b><i><u /></i></div>
-        </aside>
+        </aside>} />;
+}
+
+/* ───────────── pair：两个最像真的 ───────────── */
+
+const HALVES = [
+  { tone: "coral", en: "Every domain must reach 72%.", real: "及格线确实是 720", fake: "变成 72%，还要求每个域都过", at: 1 },
+  { tone: "sky", en: "The unscored questions were all in that domain.", real: "确实有 10 道不计分，也不标明", fake: "考完会更正成绩", at: 2 }
+];
+function PairSlide() {
+  const step = useStep("pair");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<number[]>([]);
+  return (
+    <Frame slideId="pair" eyebrow="刚才那道题" title="最像真的这两个，各有一半是编的">
+      <div className="halves">
+        {HALVES.map((h, i) => { const on = tap.includes(i) || (isClassroom && step >= h.at); return (
+          <button key={h.en} type="button" data-sweep className={`half t-${h.tone} ${on ? "open" : ""}`} aria-expanded={on} onClick={() => setTap(tap.includes(i) ? tap.filter((n) => n !== i) : [...tap, i])}>
+            <strong lang="en">{h.en}</strong>
+            <span><small>真的那半</small>{h.real}</span>
+            <em><small>{on ? "编的那半" : "另一半"}</small>{on ? h.fake : "点一下，看哪儿是编的"}</em>
+          </button>); })}
       </div>
+      <p className={`foot-line ${show(step, 3)}`}>14 天是<span className="marker">整门重考</span>的等待期，没有只补一个域这回事</p>
     </Frame>
   );
 }
 
-/* ───────────── 7 · demo：时间 ───────────── */
+/* ───────────── report：成绩单 ───────────── */
+
+function ReportSlide() {
+  return (
+    <Frame slideId="report" eyebrow="考完那一刻" title="成绩单上的四样东西，各管各的">
+      <Cases step={useStep("report")} items={[
+        { tab: "总量表分", tag: "100–1000", big: "只有它决定过没过", text: "720 或以上就是通过，高出多少都一样", tone: "mint" },
+        { tab: "每个域的百分比", tag: "percent correct by domain", big: "告诉你哪儿弱", text: "没过，就照它排复习顺序；过了，也知道该补哪儿", tone: "sunshine" },
+        { tab: "屏幕上的“通过”", tag: "当场能看到", big: "还要等一轮安全审核", text: "例行检查，你不用做什么，等着就行", tone: "sky" },
+        { tab: "电子徽章", tag: "Credly", big: "审核完，邮件会来找你", text: "顺手加一个个人邮箱，换了公司也还拿得到", tone: "bubblegum" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── demo：时间 ───────────── */
 
 function DemoSlide() {
   const step = useStep("demo");
@@ -204,7 +311,7 @@ function DemoSlide() {
   );
 }
 
-/* ───────────── 8 · read：第一眼 ───────────── */
+/* ───────────── read：第一眼 ───────────── */
 
 const LOOKS = [
   { key: "ask", name: "它问什么", say: "问的是第一步做什么，不是怎么彻底修好" },
@@ -233,7 +340,36 @@ function ReadSlide() {
   );
 }
 
-/* ───────────── 9 · practice：25 个考点 ───────────── */
+/* ───────────── first：四个都能做 ───────────── */
+
+function FirstSlide() {
+  return (
+    <Frame slideId="first" eyebrow="还是刚才那道题：do first" title="四个都能做，哪个该排第一？" tone="night">
+      <Cases from={1} step={useStep("first")} ask="先自己选一个，再往下听" items={[
+        { tab: "把重试次数调大", tag: "加大力度", big: "已经在限流，还多敲几次门", text: "429 是请求太多，重试越多越堵", tone: "coral" },
+        { tab: "换一个更大的模型", tag: "没查就换", big: "线索没有指向模型能力", text: "刚动过的是灰度，先看它改了什么", tone: "sunshine" },
+        { tab: "给 429 多加一张图", tag: "事后记账", big: "有用，可它止不了血", text: "客户这会儿还在收短回复", tone: "sky" },
+        { tab: "停住灰度，退回上一版", tag: "第一步", big: "先止血，再慢慢查", text: "最近的变更正好对得上，退回去最快也最稳", tone: "mint" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── mark：三种状态 ───────────── */
+
+function MarkSlide() {
+  return (
+    <Frame slideId="mark" eyebrow="填表之前" title="“做过”和“读过”，差在拿不拿得出东西">
+      <Cases step={useStep("mark")} items={[
+        { tab: "线上做过", tag: "Reliability Engineering", big: "拿得出配置、日志或告警规则", text: "429 的重试间隔真调过两次，改动记录还在", tone: "mint" },
+        { tab: "读过没做过", tag: "Threat Defense", big: "讲得出道理，没亲手试过", text: "知道提示注入是什么，红队演练一次没做过", tone: "sunshine" },
+        { tab: "没接触过", tag: "从零开始也行", big: "连它会从哪儿出事都没想过", text: "标出来不丢人，后面就往这儿多放时间", tone: "coral" }
+      ]} />
+    </Frame>
+  );
+}
+
+/* ───────────── practice：25 个考点 ───────────── */
 
 type Marks = Record<string, Mark>;
 /** The two rows the teacher filled while explaining. */
@@ -334,37 +470,30 @@ function PracticeSlide() {
   );
 }
 
-/* ───────────── 10 · verify ───────────── */
+/* ───────────── verify ───────────── */
 
-function VerifySlide() {
-  const step = useStep("verify");
+function PlanSlide() {
   return (
-    <Frame slideId="verify" eyebrow="别踩这几个坑" title="这四句话，听着都挺有道理" tone="night">
-      <div className="turns four">
-        <FlipCard tone="coral" taught={step >= 0} front={<strong>“720 分，我得对 72%”</strong>} back={<><strong>别算了</strong><span>官方没公布换算。把每个域练扎实才有用</span></>} />
-        <FlipCard tone="sky" taught={step >= 1} front={<strong>“文档我读过，算做过”</strong>} back={<><strong>拿得出来吗</strong><span>配置、日志、告警规则，有一样才算线上做过</span></>} />
-        <FlipCard tone="sunshine" taught={step >= 2} front={<strong>“先考下 F，再考 P”</strong>} back={<><strong>不用等</strong><span>官方没有强制前置。F 的内容第 3 天补</span></>} />
-        <FlipCard tone="mint" taught={step >= 3} front={<strong>“难题跳过，反正不计分”</strong>} back={<><strong>你分不出来</strong><span>跳掉的可能正好计分。先选、标记、往后走</span></>} />
-      </div>
-    </Frame>
-  );
-}
-
-/* ───────────── 11 · wrap ───────────── */
-
-function WrapSlide() {
-  const step = useStep("wrap");
-  return (
-    <Frame slideId="wrap" eyebrow="小结" title="今天就带走这三句">
-      <WrapBody taught={step >= 1} links={[
-        { kind: "官方页面", title: "认证常见问题", note: "看看官方怎么介绍这几张证", url: "https://anthropic-partners.skilljar.com/page/faq-certifications" },
-        { kind: "推荐观看", title: "Building the future of agentic infrastructure", note: "Anthropic 官方 YouTube，16 分钟，有空再看", url: "https://www.youtube.com/watch?v=ksfm6jeTg3Q" }
+    <Frame slideId="plan" eyebrow="帮同事看一眼" title="这份备考计划，有四行要改" tone="night">
+      <Spotter mono={false} title="小周的 CCDV-P 备考计划" ask="点你觉得不对的那几行" done="四行都找到了。也对照一下你自己的计划" lines={[
+        { t: "1. 先考下 Foundations，才能报 Professional", hit: "官方没有这个要求。F 的内容要补，但不用停下来等那张证" },
+        { t: "2. 60 道计分题，答对 43 道就稳了", hit: "43 是拿 72% 乘出来的。官方没公布换算，这条线是假的" },
+        { t: "3. 平均每题 1 分 43 秒，每题争取 90 秒", miss: "这行没问题，能省出 15 分钟回头看" },
+        { t: "4. 多选题先看清要选几个", miss: "这行没问题，题干里会写明" },
+        { t: "5. 太难的直接空着，反正有 10 道不计分", hit: "你分不出是哪 10 道。先选一个，标记，有时间再回来" },
+        { t: "6. MCP 文档读完了，自评标“线上做过”", hit: "读完文档是“读过没做过”。拿得出配置或日志，才算做过" },
+        { t: "7. 考完看各域百分比，决定先补哪个域", miss: "这行没问题，它就是拿来诊断的" }
       ]} />
     </Frame>
   );
 }
 
+/* ───────────── wrap ───────────── */
+
+function WrapSlide() {
+  return <Wrap step={useStep("wrap")} title="表填完了，把这三条也放进去" />;
+}
+
 export const slides = [
-  <WelcomeSlide key="welcome" />, <IdeaSlide key="idea" />, <WhoSlide key="who" />, <StepsSlide key="steps" />, <ScoreSlide key="score" />, <CheckSlide key="check" />,
-  <DemoSlide key="demo" />, <ReadSlide key="read" />, <PracticeSlide key="practice" />, <VerifySlide key="verify" />, <WrapSlide key="wrap" />
+  <WelcomeSlide key="welcome" />, <NightSlide key="night" />, <IdeaSlide key="idea" />, <WhoSlide key="who" />, <ValidSlide key="valid" />, <StepsSlide key="steps" />, <FormatSlide key="format" />, <ScoreSlide key="score" />, <CheckSlide key="check" />, <PairSlide key="pair" />, <ReportSlide key="report" />, <DemoSlide key="demo" />, <ReadSlide key="read" />, <FirstSlide key="first" />, <MarkSlide key="mark" />, <PracticeSlide key="practice" />, <PlanSlide key="plan" />, <WrapSlide key="wrap" />
 ];

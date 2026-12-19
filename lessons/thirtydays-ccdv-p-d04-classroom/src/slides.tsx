@@ -1,14 +1,33 @@
 import { type ReactNode, useState } from "react";
 
-import { Bars, Check, Cover, Dial, Flow, type FlowNode, Sheet, SheetMaker, Sorter, Traps, Wrap, useFollow } from "./components/scenes";
+import { Bars, Check, Cover, Dial, Flow, type FlowNode, Sheet, SheetMaker, Sorter, Track, Wrap, toneAt, useFollow } from "./components/scenes";
 import { Frame, show } from "./kit";
 import { useLesson, useStep } from "./lessonContext";
 
 function WelcomeSlide() {
   const step = useStep("welcome");
   return <Cover step={step} orbit={["编排者", "工人", "交接", "上下文", "预算", "审查者"]} title={<>先别急着<br />多招 agent</>} lead="什么时候该拆，拆了怎么交代清楚"
-    pts={[["算账", "每多一个，多付三样"], ["拆不拆", "三句自问就够"], ["派工单", "一页纸，写给查政策的它"]]}
+    pts={[["拆不拆", "先算账，再看四种情况"], ["怎么交接", "看不见对话，就写派工单"], ["出了事", "补哪一片，哪里等人点头"]]}
     art={<Sheet tone="mint" head="派工单" tag="查政策" rows={[["目标", "订单 #9917 能不能退"], ["去哪里找", "三个政策库，只读"], ["做不了", "直接说，别猜"]]} />} />;
+}
+
+const STEMS = [
+  { en: "Which subtask is the best candidate for a separate sub-agent?", key: "best candidate", ask: "该不该拆，拆哪一件" },
+  { en: "The reviewer has the author's full reasoning and approves nearly every draft.", key: "full reasoning", ask: "上下文隔开了没有" },
+  { en: "One worker fails, and the whole run starts again.", key: "the whole run", ask: "失败有没有隔离" },
+  { en: "The refund cannot be reversed once it is issued.", key: "cannot be reversed", ask: "人工审批该放在哪儿" }
+];
+function StemSlide() {
+  const step = useStep("stem");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<number[]>([]);
+  const open = (i: number) => tap.includes(i) || (isClassroom && step > i);
+  return (
+    <Frame slideId="stem" eyebrow="先看考试会怎么问" title="题干里这几个词，在问什么？">
+      <div className="stems">{STEMS.map((x, i) => { const [a, b] = x.en.split(x.key); const on = open(i); return (
+        <button key={x.en} type="button" data-sweep className={`stem t-${toneAt(i)} ${on ? "on" : ""}`} aria-expanded={on} onClick={() => setTap(tap.includes(i) ? tap.filter((n) => n !== i) : [...tap, i])}><span>{a}{on ? <mark>{x.key}</mark> : x.key}{b}</span><b>{on ? x.ask : "在问什么？"}</b></button>); })}</div>
+    </Frame>
+  );
 }
 
 function CostSlide() {
@@ -21,6 +40,38 @@ function CostSlide() {
       <div className="bill">
         {[["份上下文", n, "各带各的 token"], ["次交接", (n - 1) * 2, "派出去一次，交回来一次"], ["条链路要追", n - 1, "半夜出事，挨个翻"]].map(([name, value, note], i) => <p key={name as string} className={show(step, 1)}><b className={`c${i}`}>{value}</b><span>{name}<small>{note}</small></span></p>)}
       </div>
+    </Frame>
+  );
+}
+
+function ReasonsSlide() {
+  return (
+    <Frame slideId="reasons" eyebrow="这四种情况，拆了才回本" title="哪些活儿，值得单独派人？" tone="night">
+      <Track step={useStep("reasons")} items={[
+        { short: "谁也不等谁", big: "三个政策库，可以一起查", text: "退款政策、套餐条款、地区条款，查哪个都不用等另外两个。", art: <div className="rs rs-par"><i /><i /><i /></div> },
+        { short: "读得多用得少", big: "翻几十份文件，只要一句话", text: "翻的过程留在它那边，主 agent 只收结论。", art: <div className="rs rs-sum"><span>{Array.from({ length: 18 }, (_, i) => <i key={i} />)}</span><b>1 句</b></div> },
+        { short: "权限不同", big: "能读库的，别让它也能发信", text: "各拿各的工具，出了事，伤到的范围就小。", art: <div className="rs rs-key"><b>读生产库</b><b>对外发信</b></div> },
+        { short: "要独立判断", big: "审稿的，不该看过作者的思路", text: "给它一份干净的上下文，它才会自己想。", art: <div className="rs rs-eye"><b>成品</b><b>标准</b><s>作者的思路</s></div> }
+      ]} />
+    </Frame>
+  );
+}
+
+const CHAIN = [
+  { t: "查订单", know: ["Pro 套餐", "已付款", "上周补发过一次货"], pass: "Pro 套餐，已付款" },
+  { t: "判政策", know: ["Pro 套餐", "已付款"], pass: "可以全额退" },
+  { t: "退款", know: ["可以全额退"], pass: "" }
+];
+function KeepSlide() {
+  const step = useStep("keep");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<boolean | null>(null);
+  const one = tap ?? (isClassroom && step >= 3);
+  const upto = !isClassroom || tap !== null ? 2 : Math.min(step, 2);
+  return (
+    <Frame slideId="keep" eyebrow="反过来，什么时候别拆" title={one ? "一个 agent，什么都还记得" : "三个 agent 接力，丢了哪句话？"}>
+      <div className={`chain ${one ? "one" : ""}`}>{CHAIN.map((c, i) => <section key={c.t} className={one || i <= upto ? "in" : ""}><h3>{c.t}</h3>{(one ? CHAIN[0].know : c.know).map((k) => <p key={k} className={k.startsWith("上周") ? "key" : ""}>{k}</p>)}{!one && i === 2 && <em>退多了</em>}{!one && c.pass && <small>只交下去：{c.pass}</small>}</section>)}</div>
+      <div className="two-way chain-sw" role="group" aria-label="几个 agent"><button type="button" data-sweep className={one ? "" : "on"} aria-pressed={!one} onClick={() => setTap(false)}>拆成三个</button><button type="button" data-sweep className={one ? "on" : ""} aria-pressed={one} onClick={() => setTap(true)}>一个做到底</button></div>
     </Frame>
   );
 }
@@ -64,6 +115,26 @@ function ShapesSlide() {
   );
 }
 
+const WALL_IN = ["二十轮对话", "客户已经生气了", "订单 #9917 查过了", "换货的可能排除了"];
+const WALL = [
+  { t: "派工单", s: "你写给它的那段话" }, { t: "它自己的系统提示", s: "它是谁，守什么规矩" }, { t: "它自己的工具", s: "只给用得着的" }
+];
+function WallSlide() {
+  const step = useStep("wall");
+  const { isClassroom } = useLesson();
+  const on = isClassroom ? step : 3;
+  return (
+    <Frame slideId="wall" eyebrow="上下文隔离" title="中间有堵墙，它看不过来" tone="night">
+      <div className="wall">
+        <section><h3>主 agent 知道的</h3>{WALL_IN.map((x) => <p key={x}>{x}</p>)}</section>
+        <i className="wall-bar" aria-hidden />
+        <section className="wall-sub"><h3>子 agent 手里的</h3>{WALL.map((x, i) => <p key={x.t} className={on >= 1 && (i === 0 || on >= 2) ? "in" : ""}><b>{x.t}</b><span>{x.s}</span></p>)}</section>
+      </div>
+      <p className={`foot-line ${show(step, 3)}`}>隔开的是对话。<span className="marker">文件和凭据，可能还是共用的</span></p>
+    </Frame>
+  );
+}
+
 const PARTS = [
   { t: "目标", line: "判断租户 T-482、订单 #9917 的退款适用哪些条款", q: "哪个客户？哪个订单？" },
   { t: "已排除", line: "客户没提换货；订单已确认付款，不用再查", q: "要不要先查一遍订单？" },
@@ -75,7 +146,7 @@ function BriefSlide() {
   const step = useStep("brief");
   const { isClassroom } = useLesson();
   const [on, setOn] = useState<number[]>([]);
-  const all = isClassroom && step >= 3 && on.length === 0 ? [0, 1, 2, 3, 4] : on;
+  const all = isClassroom && step >= 1 && on.length === 0 ? [0, 1, 2, 3, 4].slice(0, step >= 4 ? 5 : step === 3 ? 4 : step === 2 ? 3 : 1) : on;
   const left = PARTS.filter((_, i) => !all.includes(i));
   return (
     <Frame slideId="brief" eyebrow="它只看得见这张纸条" title="帮它少猜一点">
@@ -92,16 +163,52 @@ function BriefSlide() {
   );
 }
 
+const PASSES = [
+  { tab: "一个传一个", big: "传两次，就走样了", rows: ["条款 4.2：30 天内可退，补发过的除外", "30 天内可退", "可以退"], note: "每转述一次，都会掉几个字" },
+  { tab: "固定字段交回", big: "该有的，一格都不少", rows: ["conclusion：30 天内可退", "exceptions：补发过的除外", "evidence：条款 4.2"], note: "短结论，用这种" },
+  { tab: "写进文件，只传位置", big: "原文不动，谁要谁去读", rows: ["子 agent 写好 policy-9917.md", "主 agent 只收到文件位置和摘要", "写回复的那位，自己打开看原文"], note: "内容很长，用这种" }
+];
+function PassSlide() {
+  const step = useStep("pass");
+  const [at, pick] = useFollow(step, 2);
+  const p = PASSES[at];
+  return (
+    <Frame slideId="pass" eyebrow="agent 之间怎么传话" title="“补发过的除外”，传到最后还在吗？">
+      <div className="pills" role="group" aria-label="三种传法">{PASSES.map((x, i) => <button key={x.tab} type="button" data-sweep className={i === at ? "on" : ""} aria-pressed={i === at} onClick={() => pick(i)}>{x.tab}</button>)}</div>
+      <div className={`passing p${at}`} key={at}>{p.rows.map((x, i) => <p key={x}><b>{i + 1}</b>{x}</p>)}</div>
+      <div className="pass-say"><strong>{p.big}</strong><span>{p.note}</span></div>
+    </Frame>
+  );
+}
+
+const OUT = [
+  { t: "Looking up the order", no: "下一步要等套餐类型", why: "换个人做，得把前后都讲一遍" },
+  { t: "Writing the final reply", no: "要用到前面每个细节", why: "交出去，细节先丢一遍" },
+  { t: "Deciding whether to refund", no: "要看全局，还收不回来", why: "不能给看不见全局的人" },
+  { t: "Searching three policy repositories", no: "", why: "互不等待，读得多，只要摘要" }
+];
+function StrikeSlide() {
+  const step = useStep("strike");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<number[]>([]);
+  const open = (i: number) => tap.includes(i) || (isClassroom && step >= i);
+  return (
+    <Frame slideId="strike" eyebrow="刚才那道题" title="一个一个划掉，剩下的就是它">
+      <div className="strikes">{OUT.map((o, i) => { const on = open(i); return <button key={o.t} type="button" data-sweep className={on ? (o.no ? "out" : "keep") : ""} aria-expanded={on} onClick={() => setTap(tap.includes(i) ? tap.filter((n) => n !== i) : [...tap, i])}><strong>{o.t}</strong><span>{on ? <>{o.no && <b>{o.no}</b>}{o.why}</> : "留还是划？"}</span></button>; })}</div>
+    </Frame>
+  );
+}
+
 function MathSlide() {
   const step = useStep("math");
   const { isClassroom } = useLesson();
   const [tap, setTap] = useState<boolean | null>(null);
   const sent = tap ?? (!isClassroom || step >= 1);
   return (
-    <Frame slideId="math" eyebrow="老师算一笔" title="三个来源，派谁去读？">
+    <Frame slideId="math" eyebrow="拆出去，省了什么" title="三个来源，派谁去读？">
       <div className="two-way" role="group" aria-label="谁来查"><button type="button" data-sweep className={sent ? "" : "on"} aria-pressed={!sent} onClick={() => setTap(false)}>主 agent 自己查</button><button type="button" data-sweep className={sent ? "on" : ""} aria-pressed={sent} onClick={() => setTap(true)}>派三个子 agent</button></div>
       <Bars max={60} rows={[{ name: "主上下文多了", value: sent ? 1.5 : 60, text: sent ? "1,500" : "60,000", tone: sent ? "mint" : "coral" }, { name: "等多久", value: sent ? 20 : 60, text: sent ? "约 40 秒" : "120 秒", tone: sent ? "mint" : "coral" }, { name: "一共读了", value: 60, text: "60,000", tone: "sunshine" }]} />
-      <p className={`foot-line ${show(step, 2)}`}>最下面那条没变短。拆，图的是<span className="marker">干净和并行</span>，不是省钱</p>
+      <p className={`foot-line ${show(step, 2)}`}>最下面那条没变短，加上派工和汇总还更多。图的是<span className="marker">干净和并行</span></p>
     </Frame>
   );
 }
@@ -119,7 +226,7 @@ function BackSlide() {
   const step = useStep("back");
   const [pick, setPick] = useState<number | null>(null);
   return (
-    <Frame slideId="back" eyebrow="老师演示" title="没查到，和没有，是两回事" tone="night">
+    <Frame slideId="back" eyebrow="交回来的东西，怎么验" title="没查到，和没有，是两回事" tone="night">
       <div className="returns">
         <Json rows={[["conclusion", "30 天内可全额退"], ["evidence", "条款 4.2 原文"], ["not_found", "空"], ["confidence", "high"]]} />
         <div className={show(step, 1)}><Json bad="not_found" rows={[["conclusion", "30 天内可全额退"], ["evidence", "条款 4.2 原文"], ["not_found", "地区条款库读取失败"], ["confidence", "low"]]} /></div>
@@ -132,7 +239,7 @@ function BackSlide() {
 
 function PracticeSlide() {
   return (
-    <Frame slideId="practice" eyebrow="你来做" title="写一张派工单，给查政策的子 agent" compact>
+    <Frame slideId="practice" eyebrow="写给查政策的子 agent" title="写一张它看得懂的派工单" compact>
       <SheetMaker practiceId="dispatch-note" storeKey="dispatch" title="派工单 · 查政策" doneTitle="可以发出去了" next="现在换成你们自己系统里的一个子任务，照这六行再写一张。"
         sample={{ goal: "判断租户 T-482（Pro）订单 #9917 的退款，适用哪些条款", out: "客户没提换货；订单已确认付款", where: "退款政策、套餐条款、地区条款三个库，只读", format: "结论、证据、没查到的部分、置信度四个固定字段", cannot: "读不到就写进 not_found，不猜", budget: "10 轮、40,000 token，超了就停下回报" }}
         fields={[
@@ -147,16 +254,74 @@ function PracticeSlide() {
   );
 }
 
-function VerifySlide() {
-  const step = useStep("verify");
+const FAIL_MODE = {
+  all: { tab: "全部重来", rows: ["又查一遍", "又查一遍", "又查一遍"], cls: ["redo", "redo", "redo"], say: "两个已经查好的，白查了" },
+  one: { tab: "只补这一片", rows: ["查好了", "查好了", "重试一次"], cls: ["ok", "ok", "redo"], say: "别人的结果留着，只重来它" },
+  gap: { tab: "带着缺口走", rows: ["查好了", "查好了", "写明：未核实"], cls: ["ok", "ok", "gap"], say: "再试也读不到，就把缺口写清楚" }
+};
+type FailKey = keyof typeof FAIL_MODE;
+function FailSlide() {
+  const step = useStep("fail");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<FailKey | null>(null);
+  const k: FailKey | null = tap ?? (!isClassroom || step < 1 ? null : step === 1 ? "all" : step === 2 ? "one" : "gap");
+  const m = k && FAIL_MODE[k];
   return (
-    <Frame slideId="verify" eyebrow="别踩这几个坑" title="这几句话，听着耳熟吗？" tone="night">
-      <Traps step={step} items={[
-        { say: "去查一下政策", fix: "查谁的？去哪儿查？", note: "发给刚来的同事，他办得了吗" },
-        { say: "把作者的思路也给审查者", fix: "它看完就点头了", note: "只给成品，加上评判标准" },
-        { say: "有一片失败，全部重跑", fix: "坏哪片，补哪片", note: "或者带着缺口走，把缺口写明白" },
-        { say: "多拆几个角色才专业", fix: "每一刀都要有理由", note: "一个上下文装得下，就别折腾" }
-      ]} />
+    <Frame slideId="fail" eyebrow="三个里，坏了一个" title="地区条款库超时了，怎么办？">
+      <div className="shards">{["退款政策", "套餐条款", "地区条款"].map((t, i) => <section key={t} className={m ? m.cls[i] : i === 2 ? "bad" : "ok"}><h3>{t}</h3><b>{m ? m.rows[i] : i === 2 ? "超时" : "查好了"}</b></section>)}</div>
+      <div className="two-way" role="group" aria-label="怎么处理">{(Object.keys(FAIL_MODE) as FailKey[]).map((x) => <button key={x} type="button" data-sweep className={k === x ? "on" : ""} aria-pressed={k === x} onClick={() => setTap(x)}>{FAIL_MODE[x].tab}</button>)}</div>
+      <p className="fail-say" role="status">{m ? m.say : "先别急着全部重跑"}</p>
+      <p className={`foot-line ${show(step, 4)}`}>每一片都有上限：<span className="marker">10 轮，到了就停下回报</span></p>
+    </Frame>
+  );
+}
+
+const BLAME = [
+  ["两个子 agent 查了同一个库", "派工单", "有没有写清各管哪一块"],
+  ["交回来的答案，跑题了", "派工单", "目标和范围写了没有"],
+  ["每一步都说成功，结果却是错的", "头一个出错的交接", "错话从哪一步开始传"],
+  ["两个子 agent 改了同一份草稿", "谁能写、谁只能读", "同一个东西，只让一个改"]
+];
+function BlameSlide() {
+  const step = useStep("blame");
+  const [at, pick] = useFollow(step, 3);
+  return (
+    <Frame slideId="blame" eyebrow="每个 agent 都没错，合起来错了" title="看见这个毛病，先查哪儿？" compact>
+      <div className="blame">{BLAME.map(([a, b, c], i) => <button key={a} type="button" data-sweep className={i === at ? "on" : ""} aria-pressed={i === at} onClick={() => pick(i)}><span>{a}</span><b>{i === at ? b : "先查哪儿？"}{i === at && <small>{c}</small>}</b></button>)}</div>
+    </Frame>
+  );
+}
+
+const GATE = ["查订单", "判政策", "写回复草稿", "退款"];
+const GATE_SAY: Record<string, string> = { none: "钱出去了，才发现条款看错", every: "一张单点四次头，后面都是闭眼点", last: "前面随它跑，动钱之前停一下" };
+function GateSlide() {
+  const step = useStep("gate");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<string | null>(null);
+  const g = tap ?? (!isClassroom || step === 0 ? "none" : step === 1 ? "every" : "last");
+  return (
+    <Frame slideId="gate" eyebrow="人工审批放在哪儿" title="哪一步，要等人点头？" tone="night">
+      <div className="gates">{GATE.map((x, i) => <div key={x}>{(g === "every" || (g === "last" && i === 3)) && <i>等人点头</i>}<b className={i === 3 ? "hot" : ""}>{x}</b></div>)}</div>
+      <div className="two-way" role="group" aria-label="审批放法">{[["none", "不设"], ["every", "每步都批"], ["last", "只在退款前"]].map(([k, t]) => <button key={k} type="button" data-sweep className={g === k ? "on" : ""} aria-pressed={g === k} onClick={() => setTap(k)}>{t}</button>)}</div>
+      <p className="gate-say" role="status">{GATE_SAY[g]}</p>
+      <p className={`foot-line ${show(step, 3)}`}>别的 agent 说“已批准”，<span className="marker">不算人批准</span></p>
+    </Frame>
+  );
+}
+
+const REDO = [
+  { a: "去查一下政策", b: "查租户 T-482、订单 #9917，三个库，只读", w: "派工单" },
+  { a: "草稿和作者的思路，一起给审稿的", b: "只给草稿和评判标准", w: "审稿" },
+  { a: "有一片失败，全部重跑", b: "补这一片；补不上，写明未核实", w: "失败" },
+  { a: "客服、政策、财务、主管，各一个 agent", b: "一个 agent，加一个查政策的", w: "分工" }
+];
+function RedoSlide() {
+  const step = useStep("redo");
+  const { isClassroom } = useLesson();
+  const [tap, setTap] = useState<number[]>([]);
+  return (
+    <Frame slideId="redo" eyebrow="同事交来一份设计" title="这四处，你会怎么改？">
+      <div className="redo">{REDO.map((x, i) => { const on = tap.includes(i) || (isClassroom && step >= i); return <button key={x.w} type="button" data-sweep className={on ? "on" : ""} aria-expanded={on} onClick={() => setTap(tap.includes(i) ? tap.filter((n) => n !== i) : [...tap, i])}><small>{x.w}</small><s>{x.a}</s><b>{on ? x.b : "改成什么？"}</b></button>; })}</div>
     </Frame>
   );
 }
@@ -164,6 +329,7 @@ function VerifySlide() {
 function WrapSlide() { return <Wrap step={useStep("wrap")} />; }
 
 export const slides = [
-  <WelcomeSlide key="welcome" />, <CostSlide key="cost" />, <SplitSlide key="split" />, <ShapesSlide key="shapes" />, <BriefSlide key="brief" />, <Check key="check" title="哪一件，最该拆出去？" />,
-  <MathSlide key="math" />, <BackSlide key="back" />, <PracticeSlide key="practice" />, <VerifySlide key="verify" />, <WrapSlide key="wrap" />
+  <WelcomeSlide key="welcome" />, <StemSlide key="stem" />, <CostSlide key="cost" />, <ReasonsSlide key="reasons" />, <KeepSlide key="keep" />, <SplitSlide key="split" />, <ShapesSlide key="shapes" />,
+  <WallSlide key="wall" />, <BriefSlide key="brief" />, <PassSlide key="pass" />, <Check key="check" title="哪一件，最该拆出去？" />, <StrikeSlide key="strike" />,
+  <MathSlide key="math" />, <BackSlide key="back" />, <FailSlide key="fail" />, <BlameSlide key="blame" />, <GateSlide key="gate" />, <PracticeSlide key="practice" />, <RedoSlide key="redo" />, <WrapSlide key="wrap" />
 ];

@@ -38,6 +38,12 @@ export const LINKS = [
     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
   },
   {
+    "kind": "官方博客",
+    "title": "When to use multi-agent systems",
+    "note": "什么时候值得拆，什么时候一个就够",
+    "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them"
+  },
+  {
     "kind": "推荐观看 · 45 分钟",
     "title": "Tool, skill, or subagent?",
     "note": "现场拆一个四百多行的 prompt，看前十分钟也有收获",

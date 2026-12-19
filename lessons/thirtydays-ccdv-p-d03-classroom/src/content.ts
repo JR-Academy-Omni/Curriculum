@@ -33,8 +33,8 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
 export const LINKS = [
   {
     "kind": "官方测验",
-    "title": "Final Assessment（Building with the Claude API）",
-    "note": "查一下 F 的底子，错哪块补哪块，它不是认证考题",
+    "title": "Final Assessment",
+    "note": "Building with the Claude API 的课程测验，错哪块补哪块",
     "url": "https://academy.claude.com/courses/building-with-the-claude-api/final-assessment"
   },
   {
@@ -42,5 +42,11 @@ export const LINKS = [
     "title": "Context management（Claude Platform 101）",
     "note": "六分钟，复习上下文的几种管法",
     "url": "https://academy.claude.com/courses/claude-platform-101/context-management"
+  },
+  {
+    "kind": "官方文档",
+    "title": "Stop reasons and fallback",
+    "note": "七种停止原因，每种下一步该做什么",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
   }
 ];
