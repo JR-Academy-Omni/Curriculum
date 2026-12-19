@@ -1,5 +1,7 @@
 - 更新 CCDV-P 第 16、17 天课件：Day 16 复杂故障诊断 20 页约 28 分钟，Day 17 事故响应 22 页约 28 分钟，把删掉的讲解全部补回；小测题干、选项和答案没动；未配音、未部署 (`lessons/thirtydays-ccdv-p-d16-classroom`, `d17`)
 
+- 更新 CCDV-P 第 20、21 天课件：Day 20 线上质量测量 18 页约 22 分钟，Day 21 规模化成本 19 页约 22 分钟，把删掉的讲解全部补回；小测题干、选项和答案没动；未配音、未部署 (`lessons/thirtydays-ccdv-p-d20-classroom`, `d21`)
+
 ## 2026-12-20 · CCDV-F 每日时长写成实际时长
 
 - 第 2 天旁白、页面和讲稿里的每日讲解时长从 15 分钟改为 22 分钟左右；大纲和第 4、22、28 天讲稿的时长一并对齐，内容没有删减。未部署（`lessons/thirtydays-ccdv-f-d02-classroom`、`ccdv-f-cert-pack/thirty-days`）

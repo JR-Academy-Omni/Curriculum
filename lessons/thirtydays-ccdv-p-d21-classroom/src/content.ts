@@ -5,7 +5,7 @@ import type { ExamOption } from "./components/cert";
 export const QUESTION: { practiceId: string; en: string; zh: string; options: ExamOption[] } = {
   "practiceId": "first",
   "en": "A support-assistant route sends the same 6,000-token policy block at the start of every request, and request volume has doubled this month. Spend rose sharply, and leadership requires that reply quality must not drop. Which action should the team take first?",
-  "zh": "某路由每次请求都会带上同一份 6,000 token 的政策文本。团队要降低成本，同时回复质量不能下降。应该先做什么？",
+  "zh": "某工单助手路由在每次请求的开头，都带着同一份 6,000 token 的政策，这个月请求量翻了一倍，花费猛涨。管理层要求回复质量不能下降。团队应该先做什么？",
   "options": [
     {
       "en": "Move the whole route to the smallest model available, because it has the lowest price per token",
