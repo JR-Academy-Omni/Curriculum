@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d15-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 15 · 读懂账单，放对缓存断点",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 15,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-15.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "usage 四个数：没走缓存的输入、写缓存、读缓存、输出。先找大头",
+      "缓存看前缀：工具、system、messages，从头开始一字不差才算命中",
+      "稳定的放前面，会变的放后面；一直不命中，就去前缀里找会变的东西"
+    ],
+    "quiz": [
+      {
+        "id": "q1-layers",
+        "slideId": "breaks",
+        "question": "A request has tool definitions that rarely change, a manual updated weekly, and a customer profile that changes per session. Which caching layout fits best?",
+        "questionZh": "一个请求里，工具定义几乎不变，手册每周更新，客户资料每次会话都变。缓存怎么放最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Put the profile first so that it is always fresh.",
+            "labelZh": "把客户资料放最前面，保证是新的。"
+          },
+          {
+            "id": "b",
+            "label": "Breakpoints after the tools and after the manual; profile last.",
+            "labelZh": "工具后面一个断点，手册后面一个，客户资料放最后。"
+          },
+          {
+            "id": "c",
+            "label": "No caching at all, because one of the three parts changes every session.",
+            "labelZh": "完全不用缓存，因为有一块每次都变。"
+          },
+          {
+            "id": "d",
+            "label": "One breakpoint after the profile.",
+            "labelZh": "只在客户资料后面放一个断点。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "从稳到变往后排，每段末尾一个断点。手册更新了，工具那一段还能命中。",
+        "explanationEn": "Order the parts from stable to changing and mark each stable part. A manual update then keeps the tools cached."
+      },
+      {
+        "id": "q2-output",
+        "slideId": "bill",
+        "question": "Usage shows that output tokens are 80 percent of a service's cost, and cache reads already work well. What should the team work on?",
+        "questionZh": "账单显示，输出占了费用的 80%，缓存命中已经很好。团队该从哪下手？",
+        "options": [
+          {
+            "id": "a",
+            "label": "More cache breakpoints.",
+            "labelZh": "再加缓存断点。"
+          },
+          {
+            "id": "b",
+            "label": "A larger context window.",
+            "labelZh": "换更大的上下文窗口。"
+          },
+          {
+            "id": "c",
+            "label": "Shorter, fixed-format answers.",
+            "labelZh": "让回答更短、格式固定。"
+          },
+          {
+            "id": "d",
+            "label": "Sending the same request twice to warm the cache.",
+            "labelZh": "同一个请求发两遍，把缓存焐热。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "大头是输出，就从输出省。缓存省的是输入，这里已经没多少可省了。",
+        "explanationEn": "Most of the cost is output, so make the output shorter. Caching only helps with input."
+      },
+      {
+        "id": "q3-order",
+        "slideId": "prefix",
+        "question": "A team adds one new tool in the middle of the tool list. The next request misses the cache completely. Why?",
+        "questionZh": "团队在工具列表中间加了一个新工具。下一个请求缓存全没命中。为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tools come first in the prefix, so everything after them changed too.",
+            "labelZh": "工具排在前缀最前面，后面的全都跟着变了。"
+          },
+          {
+            "id": "b",
+            "label": "Tools can never be cached.",
+            "labelZh": "工具永远不能缓存。"
+          },
+          {
+            "id": "c",
+            "label": "The cache allows only ten tools.",
+            "labelZh": "缓存最多允许十个工具。"
+          },
+          {
+            "id": "d",
+            "label": "The new tool has no description, so the API turns caching off.",
+            "labelZh": "新工具没有说明，API 就关掉了缓存。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "顺序是工具、system、messages。前面动一个字，后面都要重写。",
+        "explanationEn": "The order is tools, system, messages. A change near the front invalidates everything behind it."
+      },
+      {
+        "id": "q4-short",
+        "slideId": "zero",
+        "question": "A 300-token system prompt is marked for caching. There is no error, but cache reads and writes are both 0. What is the most likely reason?",
+        "questionZh": "一段 300 token 的 system prompt 标了缓存。没报错，但缓存的读和写都是 0。最可能的原因是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The API key has no permission to use caching.",
+            "labelZh": "API key 没有缓存权限。"
+          },
+          {
+            "id": "b",
+            "label": "The cache was full.",
+            "labelZh": "缓存满了。"
+          },
+          {
+            "id": "c",
+            "label": "Caching works only for messages written in English.",
+            "labelZh": "缓存只对英文消息有效。"
+          },
+          {
+            "id": "d",
+            "label": "The prefix is below the minimum length.",
+            "labelZh": "前缀没到最低长度。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "每个模型都有最低可缓存长度，不够长就照常处理，不缓存，也不报错。",
+        "explanationEn": "Each model has a minimum cacheable length. Shorter prefixes are processed without caching and without an error."
+      },
+      {
+        "id": "q5-growing",
+        "slideId": "breaks",
+        "question": "A long chat reuses its whole history on each turn. Where should the cache breakpoint go?",
+        "questionZh": "一个很长的对话，每轮都要重复带上全部历史。缓存断点该放哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "At the end of the latest message, moving forward each turn.",
+            "labelZh": "放在最新一条消息末尾，每轮往后挪。"
+          },
+          {
+            "id": "b",
+            "label": "Only after the first message, and it should never move again.",
+            "labelZh": "只放在第一条消息后面，再也不动。"
+          },
+          {
+            "id": "c",
+            "label": "Before the tools.",
+            "labelZh": "放在工具前面。"
+          },
+          {
+            "id": "d",
+            "label": "Nowhere, because chats cannot be cached.",
+            "labelZh": "不放，对话没法缓存。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "断点跟着对话往后走，前面那些说过的话，每一轮都能从缓存里读。",
+        "explanationEn": "A moving breakpoint lets each turn read the earlier conversation from the cache."
+      }
+    ],
+    "next": "Day 16 · 长会话：先裁，再压"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "账单来了，比上个月贵。会议室里马上有人说，“上缓存！”。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "先坐下。钱花在哪儿还没看呢，药就开好了？"
+        },
+        {
+          "id": "welcome-03",
+          "text": "今天先看账单，再放缓存。下课带走一份你自己的账，和一个放对了的断点。"
+        }
+      ]
+    },
+    {
+      "id": "bill",
+      "title": "先找大头，再开药",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "bill-01",
+          "text": "每次回答里都带着一个 usage，四个数：没走缓存的输入，写进缓存的，从缓存读的，还有输出。"
+        },
+        {
+          "id": "bill-02",
+          "text": "三个服务，三张账单。你先看哪根最高，再选办法。第一个，同一本手册每次都带，大头是输入，上缓存。"
+        },
+        {
+          "id": "bill-03",
+          "text": "第二个，大头是输出，报告写得太长。缓存做得再好也没用，让它写短点。"
+        },
+        {
+          "id": "bill-04",
+          "text": "第三个，量特别大，又没人在等。批处理，半价。你看，大头不一样，药就不一样。"
+        }
+      ]
+    },
+    {
+      "id": "prefix",
+      "title": "前面动一个，后面全作废",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "prefix-01",
+          "text": "缓存怎么算命中？看前缀。顺序是固定的：工具、system、messages。从头开始，一字不差，才算。"
+        },
+        {
+          "id": "prefix-02",
+          "text": "来，点任意一节车厢，改它一个字。看后面的车厢。"
+        },
+        {
+          "id": "prefix-03",
+          "text": "改最后一节，前面都还在。改第一节，整列全作废。"
+        },
+        {
+          "id": "prefix-04",
+          "text": "所以就一条原则：稳定的放前面，会变的放后面。读缓存大约是原价的一成，写缓存要比原价贵一点，所以写了，就得用得上。"
+        }
+      ]
+    },
+    {
+      "id": "breaks",
+      "title": "断点，放在哪儿",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "breaks-01",
+          "text": "断点就是告诉它，缓存到这儿。三种放法，先看一个断点的。点“手册更新了”，整段都要重写。"
+        },
+        {
+          "id": "breaks-02",
+          "text": "第二种，分层。工具后面一个，手册后面一个。再更新一次手册，工具那一段还留着。"
+        },
+        {
+          "id": "breaks-03",
+          "text": "第三种，跟着走。聊天越聊越长，断点每轮往后挪，前面说过的话，都从缓存里读。"
+        },
+        {
+          "id": "breaks-04",
+          "text": "一次请求，最多放四个断点。别贪，放在不变和会变的交界处。"
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "title": "读缓存，一直是零",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "zero-01",
+          "text": "有人说，我放了断点，读缓存还是零。你来修，左边几个办法，挨个试试。"
+        },
+        {
+          "id": "zero-02",
+          "text": "多发几次，焐不热。多加断点，也没用。前缀里有个请求编号，每次都变，挪到后面，马上就命中。"
+        },
+        {
+          "id": "zero-03",
+          "text": "查的顺序我给你：有没有每次都变的东西，工具的顺序变没变。再看前缀够不够长，隔得是不是太久了，默认五分钟就过期。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "账单一分没降",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "一个客服应用加了缓存，账单一分没降。读缓存每次都是零。代码里，system 第一行是精确到秒的当前时间。你怎么修？"
+        }
+      ],
+      "practice": {
+        "id": "timestamp",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。时间放到用户消息里，前面那一大段就稳住了，下一次就能命中。"
+          },
+          "wrong:warm": {
+            "text": "焐不热的。每一秒，开头都换了，上一次写的缓存，这次对不上。"
+          },
+          "wrong:more": {
+            "text": "断点再多，第一行变了，后面全跟着作废。先把会变的那行挪走。"
+          },
+          "wrong:remove": {
+            "text": "手册是回答要用的，删了就答不准了。真正捣乱的，是第一行。"
+          },
+          "other": {
+            "text": "差一点。想想那列车厢，哪一节在变？"
+          },
+          "revealed": {
+            "text": "答案是 D。把时间挪到用户消息里，稳定的在前，会变的在后。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "连发四次，看数字",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "我发给你看。第一次，手册末尾放一个断点。写缓存有一大截，读还是零，正常，头一次嘛。"
+        },
+        {
+          "id": "demo-02",
+          "text": "第二次，问题换了，手册没换。读缓存蹿上来了，没走缓存的输入，只剩那句问题。"
+        },
+        {
+          "id": "demo-03",
+          "text": "第三次，我故意在最前面加一行时间。读，归零。整本手册又重写一遍，还多付了写的钱。"
+        },
+        {
+          "id": "demo-04",
+          "text": "第四次，把时间挪到问题那边，再发，回来了。这四行数字，你今晚一定要自己看一遍。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "给你的服务开药",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你。先写你的服务大头在哪儿，再选药。"
+        },
+        {
+          "id": "practice-02",
+          "text": "然后排一排前缀，稳的在前，变的在后。最后找出那个会捣乱的东西。"
+        }
+      ],
+      "practice": {
+        "id": "my-bill",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张单子照着做就行。改完看 usage，读缓存的那个数，要真的涨上去才算。"
+          },
+          "wrong:cure": {
+            "text": "再看看这张账单，哪一项最高？药要下在那一项上。"
+          },
+          "wrong:order": {
+            "text": "想想哪个几乎不变，哪个每次都变。不变的，站前面。"
+          },
+          "wrong:break": {
+            "text": "断点前面的都要不变。看看哪个位置，正好在不变和会变的中间。"
+          },
+          "wrong:bad": {
+            "text": "找那个每次请求都不一样的东西。"
+          },
+          "other": {
+            "text": "回到那列车厢，想想动哪一节，代价最大？"
+          },
+          "revealed": {
+            "text": "你看我这一份。大头是重复的手册，用缓存。工具、手册、客户资料、问题，断点放在手册后面，时间挪到问题里。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三行代码，谁在捣乱",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三段代码，各有一行让缓存白放了。你来点。第一段，system 第一行就是请求编号。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二段，工具每次都打乱顺序。东西一样，排队不一样，也算变了。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三段，客户资料排在手册前面。换一个客户，整本手册重写一遍。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "带走三句话。第一句，先看四个数，找大头，再开药。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，缓存看前缀，从头开始一字不差。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，稳的放前面，变的放后面，不命中就去前缀里抓那个会变的。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "域 5 你学完了。明天进域 6，聊得太久的 agent，忘了你最初说的话，怎么办？"
+        }
+      ]
+    }
+  ]
+}

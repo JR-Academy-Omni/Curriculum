@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d13-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 13 · Claude 是怎么写出答案的",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 13,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-13.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "窗口里什么都算：规则、工具定义、历史、这次的输入，还有输出",
+      "同样的问题，每次写法可能不同；要稳，靠格式、范例和校验",
+      "effort 和档位，配得上任务就好：简单的调低，难的调高"
+    ],
+    "quiz": [
+      {
+        "id": "q1-flaky",
+        "slideId": "next",
+        "question": "A test case passes on Monday and fails on Tuesday. Nothing in the code, the prompt or the model changed. What explains it best?",
+        "questionZh": "一个用例周一过了，周二没过。代码、提示词、模型都没变。最合理的解释是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The API rejected Tuesday's request.",
+            "labelZh": "周二的请求被 API 拒绝了。"
+          },
+          {
+            "id": "b",
+            "label": "The context window became smaller overnight.",
+            "labelZh": "上下文窗口一夜之间变小了。"
+          },
+          {
+            "id": "c",
+            "label": "The same input can produce different outputs.",
+            "labelZh": "同样的输入，输出可能不同。"
+          },
+          {
+            "id": "d",
+            "label": "Test cases expire after one day and must be recreated.",
+            "labelZh": "用例过一天就失效，要重建。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "输出本来就会有变化。跑一次过了，不说明它稳，多跑几次看通过率。",
+        "explanationEn": "Output varies between runs. One pass does not prove a case is stable, so run it several times."
+      },
+      {
+        "id": "q2-tools",
+        "slideId": "window",
+        "question": "An agent has 40 tools attached. Even a one-line message costs many input tokens. Why?",
+        "questionZh": "一个 agent 挂了 40 个工具。用户只发一行字，输入 token 也很多。为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tool definitions are sent with every request.",
+            "labelZh": "工具定义每次请求都会带上。"
+          },
+          {
+            "id": "b",
+            "label": "Short messages are padded to a fixed minimum length.",
+            "labelZh": "短消息会被补到固定长度。"
+          },
+          {
+            "id": "c",
+            "label": "Output tokens are counted as input.",
+            "labelZh": "输出 token 被算成了输入。"
+          },
+          {
+            "id": "d",
+            "label": "Tools are billed only when they are called.",
+            "labelZh": "工具只在被调用时才计费。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "工具的名字、说明、参数，每一轮都要发一遍。用不上的就别挂。",
+        "explanationEn": "Names, descriptions and schemas travel with every request. Attach only the tools you need."
+      },
+      {
+        "id": "q3-stable",
+        "slideId": "demo",
+        "question": "An extraction step returns valid JSON eight times out of ten. Which change is most likely to make it dependable?",
+        "questionZh": "一个提取步骤，十次里有八次 JSON 是好的。怎么改最可能让它稳下来？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run it once and trust the result.",
+            "labelZh": "只跑一次，信它。"
+          },
+          {
+            "id": "b",
+            "label": "Use structured outputs and validate the result.",
+            "labelZh": "用结构化输出，再校验结果。"
+          },
+          {
+            "id": "c",
+            "label": "Ask the model to be less random.",
+            "labelZh": "让模型别那么随机。"
+          },
+          {
+            "id": "d",
+            "label": "Raise the output limit so that there is room for extra words.",
+            "labelZh": "调高输出上限，给多余的话留位置。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "把形状约束住，再由代码检查一遍。光靠叮嘱，稳不了。",
+        "explanationEn": "Constrain the shape and check it in code. Asking nicely does not make output dependable."
+      },
+      {
+        "id": "q4-longchat",
+        "slideId": "window",
+        "question": "A support chat gets slower and more expensive with every turn, although each question is short. What is the cause?",
+        "questionZh": "一个客服对话，每多聊一轮就更慢更贵，明明每次问得都很短。原因是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The model learns from the chat and needs more time.",
+            "labelZh": "模型在从对话里学习，需要更多时间。"
+          },
+          {
+            "id": "b",
+            "label": "Short questions cost more than long ones.",
+            "labelZh": "短问题比长问题贵。"
+          },
+          {
+            "id": "c",
+            "label": "The service limits speed after ten turns.",
+            "labelZh": "十轮之后服务会限速。"
+          },
+          {
+            "id": "d",
+            "label": "The whole history is sent again on each turn.",
+            "labelZh": "每一轮都把全部历史重发一遍。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "API 不记历史，每轮都要重发。聊得越长，带的东西越多。",
+        "explanationEn": "The API is stateless, so every turn resends the history, which keeps growing."
+      },
+      {
+        "id": "q5-hard",
+        "slideId": "knob",
+        "question": "A planning assistant gives quick but careless answers to hard scheduling problems. Effort is set to low. What should be tried first?",
+        "questionZh": "一个排班助手，碰到难题答得很快，也很草率。effort 设的是 low。先试什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Raise the effort, then compare results on test cases.",
+            "labelZh": "调高 effort，再用测试用例对比。"
+          },
+          {
+            "id": "b",
+            "label": "Remove the test cases.",
+            "labelZh": "把测试用例删掉。"
+          },
+          {
+            "id": "c",
+            "label": "Set a lower output limit so that answers become shorter.",
+            "labelZh": "调低输出上限，让回答更短。"
+          },
+          {
+            "id": "d",
+            "label": "Add more tools.",
+            "labelZh": "多挂几个工具。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "难题给的功夫不够。调高 effort，跑一遍用例，看值不值多出来的时间和钱。",
+        "explanationEn": "The task needs more work than low effort allows. Raise it and check the gain on test cases."
+      }
+    ],
+    "next": "Day 14 · 选档位，和把升级当发布"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "换个话题。昨天好好的用例，今天不过了。你翻遍代码，什么都没改。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "先别怀疑人生，也别怀疑同事。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "今天讲 Claude 是怎么写出一个答案的。弄懂四件事，这类怪事你一眼就能说出原因。"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "下一个词，是挑出来的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "next-01",
+          "text": "它写字，是一小块一小块往下接的，这一小块叫 token。每一步，都有好几个候选，有的可能性大，有的小。"
+        },
+        {
+          "id": "next-02",
+          "text": "你来挑几次。点一下，它接一个词。同一句开头，这次是这样，下次就换了样。"
+        },
+        {
+          "id": "next-03",
+          "text": "所以，同样的问题问两遍，答案可以不一样。这不是坏了，它就是这么写的。"
+        },
+        {
+          "id": "next-04",
+          "text": "那能不能把随机关掉？新一点的 Claude 模型，连那个温度旋钮都不收了。要稳，得靠别的办法，等会儿做给你看。"
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "title": "这个箱子，装了多少",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "window-01",
+          "text": "第二件，窗口。一次请求就是一个箱子，规则、工具定义、历史、你这句话，都往里装，连它的回答也占地方。"
+        },
+        {
+          "id": "window-02",
+          "text": "点一下“再聊一轮”，看箱子。你只说了一句话，可前面所有的话，又重新装了一遍。"
+        },
+        {
+          "id": "window-03",
+          "text": "再打开“挂四十个工具”。一个都没用，光说明书就占了一大块，而且每一轮都要付钱。"
+        },
+        {
+          "id": "window-04",
+          "text": "所以聊得越久越慢、越贵。还有一条顺手记住：写出来的 token，比读进去的贵。"
+        }
+      ]
+    },
+    {
+      "id": "knob",
+      "title": "让它花多少功夫",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "knob-01",
+          "text": "第三件，effort，就是这一次让它花多少功夫。拖一下，从低到高，看时间和效果。"
+        },
+        {
+          "id": "knob-02",
+          "text": "给工单分五类，这么简单的活，拉到最高，时间翻着跟头涨，对的还是那些。"
+        },
+        {
+          "id": "knob-03",
+          "text": "换成排三十个人的班，拉到最低，秒回，可漏了两个人的休假。"
+        },
+        {
+          "id": "knob-04",
+          "text": "它回答之前会先想，想的过程也算输出，也花钱。所以不是越高越好，是配得上就好。"
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "title": "怪事，对上原因",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "match-01",
+          "text": "来，四种怪事，你对上原因。都是考题里的样子。"
+        },
+        {
+          "id": "match-02",
+          "text": "时过时不过，是每次写法不同。越聊越慢，是历史在变长。简单题等半天，是功夫花多了。"
+        },
+        {
+          "id": "match-03",
+          "text": "话说一半断了，是碰到输出上限，去看 stop_reason。你看，绕回第四天了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "只分五类，要等好几秒",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "一个工单分类服务，只分五类。用户说，每次都要等好几秒。一看配置，最强的档位，effort 也开得很高。你怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "slow-sorter",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。后半句最要紧：换完跑一遍用例，准确率没掉，才算改好。不测就降，是在赌。"
+          },
+          "wrong:stream": {
+            "text": "流式让等待看着短一点，可它还是在为一道简单题想半天。能不能让它别想那么多？"
+          },
+          "wrong:examples": {
+            "text": "范例能帮它分得更准，可现在的问题是慢。时间花在哪儿了？"
+          },
+          "wrong:limit": {
+            "text": "上限再大，也不会更快。它慢，是因为想得太多。"
+          },
+          "other": {
+            "text": "差一点。想想刚才那根滑杆，简单的活，该拉到哪儿？"
+          },
+          "revealed": {
+            "text": "答案是 B。调低 effort，或者换快一点的档位，再用测试用例确认准确率。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "同一个用例，跑十次",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "我拿一个用例，从留言里抽退款金额和订单号，要 JSON。先跑一次，过了。你会以为它稳了，对吧？"
+        },
+        {
+          "id": "demo-02",
+          "text": "跑满十次。有两次，JSON 外面多了一句“以下是结果”，解析就失败了。十次里，八次通过。"
+        },
+        {
+          "id": "demo-03",
+          "text": "我加第一样，结构化输出，形状先定死。再加第二样，一个范例。再跑十次，全过。"
+        },
+        {
+          "id": "demo-04",
+          "text": "你注意，我没有去关什么随机。我把输出约束住，再加上校验，它就稳了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "跑你自己的十次",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你。挑一个你应用里的用例，想好什么样算对，再定跑几次。"
+        },
+        {
+          "id": "practice-02",
+          "text": "最后用自己的话写一句，想让结果稳，你会靠什么？"
+        }
+      ],
+      "practice": {
+        "id": "ten-runs",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "今晚就跑一次。前十次，后十次，两个数字放在一起，比讲多少道理都管用。"
+          },
+          "wrong:once": {
+            "text": "跑一次，可能刚好碰上对的那次。想看它稳不稳，得多来几次。"
+          },
+          "wrong:fix": {
+            "text": "叮嘱和手气，都稳不了它。想想刚才我加的那两样东西。"
+          },
+          "wrong:window": {
+            "text": "再想想那个箱子，这些东西里，有没有哪样是不装进去的？"
+          },
+          "other": {
+            "text": "回想一下那十个格子，是什么让最后两个红的变绿了？"
+          },
+          "revealed": {
+            "text": "你看我这一份。抽订单号和金额，跑十次，加结构化输出和范例，代码再查一遍。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三个想当然",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "翻过来看三个想当然。第一个，跑一次过了，就算过了。我们刚才看到了，十次里有两次会翻车。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二个，工具挂着，反正没用就不要钱。每一轮都在付说明书的钱。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三个，什么活都开最高。贵，慢，简单的活一点没变好。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "带走三句话。第一句，窗口里什么都算，工具说明、历史，全占地方。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，每次写法可能不同，要稳，靠格式、范例、校验。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，effort 配得上任务就好。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "你先做五道小题。明天讲怎么选档位，还有，模型升级这件事，为什么不能一拍脑袋就换。"
+        }
+      ]
+    }
+  ]
+}
