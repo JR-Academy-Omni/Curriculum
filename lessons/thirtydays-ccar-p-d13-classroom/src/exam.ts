@@ -4,28 +4,28 @@ import type { ExamItem } from "./components/play";
 export const EXAM_ITEMS: ExamItem[] = [
   {
     "id": "q1",
-    "question": "Lawyers often ask whether one clause of an 80-page contract template conflicts with an appendix. Which approach fits best?",
-    "questionZh": "律师常问，一份 80 页的合同模板里，某一条和附件有没有冲突。哪种做法最合适？",
+    "question": "A retailer's support assistant answers from 300,000 help articles. A few hundred change each week, and customers expect an answer within two seconds. Which approach fits best?",
+    "questionZh": "一家零售商的客服助手要从三十万篇文章里回答问题，每周只改几百篇，客户等着，两秒内要答。哪种做法最合适？",
     "options": [
       {
-        "label": "Split it into chunks and return the top three for each question",
-        "labelZh": "切成小块，每个问题取最像的三块"
+        "label": "An agent that runs several search steps over the articles for every single question",
+        "labelZh": "每个问题都让 agent 多步搜索这些文章"
       },
       {
-        "label": "Let an agent search the public internet for similar contracts",
-        "labelZh": "让 agent 去公网上搜类似的合同"
+        "label": "A prebuilt index with hybrid search, declining to answer when relevance is low",
+        "labelZh": "预建索引，混合语义和关键词检索，相关度低时不硬答"
       },
       {
-        "label": "Put the whole template in context and cache it",
-        "labelZh": "把整份模板放进上下文，再配上缓存"
+        "label": "All 300,000 articles placed into the context window with every question that arrives",
+        "labelZh": "每次提问都把三十万篇文章全放进上下文"
       },
       {
-        "label": "Train a separate model on the template",
-        "labelZh": "用这份模板另外训练一个模型"
+        "label": "Answers written only from the model's own general knowledge, without looking anything up",
+        "labelZh": "只靠模型自己的知识来回答，不去查资料"
       }
     ],
-    "answer": 2,
-    "explanation": "资料不大，问题又要两头对照。切开了，多半只捞到一头。"
+    "answer": 1,
+    "explanation": "文章多又很少变，客户要两秒内拿到答案，预建索引最合适。混合检索能同时抓住意思和准确的字符串，相关度太低就不硬答，避免编造。多步搜索太慢，三十万篇放不进上下文，只靠模型自己的知识又没有出处。"
   },
   {
     "id": "q2",
@@ -50,7 +50,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 0,
-    "explanation": "切下来的时候，把名字弄丢了。补回去，它就能被找到。这就是 contextual retrieval。"
+    "explanation": "切块时公司和季度被留在了别的块里，这一块本身看不出说的是谁。建索引前补上来源说明，它才能被搜到，这就是 contextual retrieval。多返回几块、换更大的模型、去掉关键词检索，都补不回丢掉的信息。"
   },
   {
     "id": "q3",
@@ -75,12 +75,12 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 3,
-    "explanation": "下一步看哪儿，要看上一步发现了什么，索引又追不上天天变的代码。"
+    "explanation": "下一步看哪儿，要看上一步发现了什么，所以要让 agent 边看边追，并设步数上限。月度索引追不上天天变的代码，整个代码库每次都贴进去放不下也太贵，固定问题列表根本答不了这个问题。"
   }
 ];
 
 export const EXAM_HINTS: Record<string, string> = {
-  "q1": "两处都得看到，才能比。谁能保证两处都在？",
+  "q1": "资料有多大，每周变多少，客户肯等多久？三个答案一对，就知道该选哪种。",
   "q2": "这一块缺了什么，搜索的人才找不到它？",
   "q3": "工程师自己查的时候，是一次找齐，还是边看边追？"
 };

@@ -2,6 +2,10 @@
 
 - `lessons/thirtydays-ccdv-f-d22-classroom` 补回 prompt injection 的原因、完整例子和考试解法：旁白从约 1,370 字加到约 4,200 字，共 20 页，新增越狱防护、外发出口、先筛一遍、代码把关、最小权限、人工确认和两页英文题讲解。
 - 改正讲稿 `ccdv-f-cert-pack/thirty-days/day-22.md`：外来内容放进 tool_result，不放 user 消息。未配音、未部署。
+## 2026-12-19 · CCAR-P Day 13 课件把讲解补完整
+
+- `lessons/thirtydays-ccar-p-d13-classroom` 从 10 页加到 21 页，旁白从 985 字补到 4,400 多字：三种检索架构、contextual retrieval、混合检索和 reranking、兜底、评估两头看、英文题逐个选项讲为什么错，都用同一家公司的三张需求单讲到底。
+- 换掉一道和课堂提问重复的英文小题，时长改成按实际旁白算的 22 分钟。未配音、未部署。
 
 ## 2026-12-19 · CCDV-P 30 天课：Day 3–30 互动课件，30 天做齐
 
