@@ -1,3 +1,8 @@
+## 2026-12-19 · CCDV-F 30 天课：补回 Day 22 被压缩的讲解
+
+- `lessons/thirtydays-ccdv-f-d22-classroom` 补回 prompt injection 的原因、完整例子和考试解法：旁白从约 1,370 字加到约 4,200 字，共 20 页，新增越狱防护、外发出口、先筛一遍、代码把关、最小权限、人工确认和两页英文题讲解。
+- 改正讲稿 `ccdv-f-cert-pack/thirty-days/day-22.md`：外来内容放进 tool_result，不放 user 消息。未配音、未部署。
+
 ## 2026-12-19 · CCDV-P 30 天课：Day 3–30 互动课件，30 天做齐
 
 - 新增 `lessons/thirtydays-ccdv-p-d03-classroom` 到 `thirtydays-ccdv-p-d30-classroom` 共 28 节，和 Day 1–2 同一套画面和语气。每天有为当天内容设计的动手互动、课堂提问、一份能复制带走的练习成果和 5 道英文小测，没有声音也能翻页，手机竖屏单独排版。

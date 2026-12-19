@@ -132,13 +132,13 @@ export function FlipCards({ slideId, cards }: { slideId: string; cards: Flip[] }
 type Link = { name: string; from: string; note: string; url: string };
 
 /** The classroom runs the quiz itself after the last page; opened on its own, the page runs it. */
-export function WrapSlide({ big, links }: { big: string[]; links: Link[] }) {
+export function WrapSlide({ big, links, title = "今天带走三句话" }: { big: string[]; links: Link[]; title?: string }) {
   const step = useStep("wrap");
   const { isClassroom } = useLesson();
   const [view, setView] = useState<"wrap" | "quiz">("wrap");
   if (view === "quiz") return <QuizPage onBack={() => setView("wrap")} />;
   return (
-    <Frame slideId="wrap" eyebrow="小结" title="今天带走三句话" compact>
+    <Frame slideId="wrap" eyebrow="小结" title={title} compact>
       <div className="wrap-grid">
         <ol className="take">
           {narration.summary.takeaways.map((item, i) => (
