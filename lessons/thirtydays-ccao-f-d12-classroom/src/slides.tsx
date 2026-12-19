@@ -385,8 +385,9 @@ function Close() {
       <div className={`after-class three12 ${show(step, 2)}`}>
         <div className="tomorrow"><b>明天</b><p>聊着聊着，它把你一开始的要求忘了？我们来治。</p></div>
         {reads.map((r, n) => (
-          <a key={r.href} className={n ? "watch watch2" : "watch"} href={r.href} target="_blank" rel="noreferrer"><b>推荐阅读 · {r.length}</b><span>{r.title}</span><small>{r.why}不看也不影响今天的内容。</small><i aria-hidden>↗</i></a>
+          <a key={r.href} className={n ? "watch watch2" : "watch"} href={r.href} target="_blank" rel="noreferrer"><b>推荐阅读 · {r.length}</b><span>{r.title}</span><small>{r.why}</small><i aria-hidden>↗</i></a>
         ))}
+        <a className="watch also third12" href="https://www.youtube.com/watch?v=71-8fJIGi34" target="_blank" rel="noreferrer"><b>还有一份 · 3 分 45 秒</b><span>Which Claude model should you use?</span><i aria-hidden>↗</i></a>
       </div>
     </Frame>
   );
