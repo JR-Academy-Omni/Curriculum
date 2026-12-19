@@ -1,3 +1,9 @@
+## 2026-12-19 · CCDV-P 30 天课：Day 3–30 互动课件，30 天做齐
+
+- 新增 `lessons/thirtydays-ccdv-p-d03-classroom` 到 `thirtydays-ccdv-p-d30-classroom` 共 28 节，和 Day 1–2 同一套画面和语气。每天有为当天内容设计的动手互动、课堂提问、一份能复制带走的练习成果和 5 道英文小测，没有声音也能翻页，手机竖屏单独排版。
+- 修正 Day 9、12、13、15 课后小测第 5 题标错的正确答案；对照 Claude 官方文档改正 `ccdv-p-cert-pack/thirty-days/` 里停止原因、拒绝处理、缓存计数等过时说法。
+- 未配音、未部署；开卖前不进 `lessons.html`。
+
 ## 2026-12-19 · CCAR-P 30 天课：Day 3–30 互动课件，30 天做齐
 
 - 新增 `lessons/thirtydays-ccar-p-d03-classroom` 到 `thirtydays-ccar-p-d30-classroom` 共 28 节，和 Day 1–2 同一套画面和语气。每天有为当天内容设计的动手互动、课堂提问、动手练习和 5 道英文小测，没有声音也能翻页，手机竖屏单独排版。
