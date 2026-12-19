@@ -29,28 +29,28 @@ export const EXAM_ITEMS: ExamItem[] = [
   },
   {
     "id": "q2",
-    "question": "Each day at 10:00 many requests hit the rate limit, then all retry in the same second and fail again. Which combination fits best?",
-    "questionZh": "每天十点整，大量请求撞上速率限制，又在同一秒一起重试，再一起失败。哪个组合最合适？",
+    "question": "Requests to the model API return HTTP 429 with no retry-after header, and the error code says the monthly spend limit was reached. What should the application do?",
+    "questionZh": "对模型接口的请求返回 HTTP 429，没有等待秒数的头，错误码写着当月花费上限已用完。应用该怎么做？",
     "options": [
       {
-        "label": "Queue the requests, and retry with growing, randomised waits",
-        "labelZh": "把请求排队，重试时越等越久，再加点随机"
+        "label": "Stop retrying, alert the team, and ask for a higher limit",
+        "labelZh": "停止重试，通知团队，申请提高额度"
       },
       {
-        "label": "Remove retries so that every failed request is simply lost",
-        "labelZh": "去掉重试，失败的就让它丢了"
+        "label": "Retry with exponential backoff and jitter, up to ten attempts",
+        "labelZh": "指数退避加随机，最多重试十次"
       },
       {
-        "label": "Move to a larger model tier before ten o'clock each morning",
-        "labelZh": "每天早上十点前换成更大的模型"
+        "label": "Queue the requests and release them at one request per second",
+        "labelZh": "把请求排队，每秒放一个"
       },
       {
-        "label": "Raise the timeout on every request",
-        "labelZh": "把每个请求的超时调长"
+        "label": "Switch to a larger model tier and resend every request at once",
+        "labelZh": "换成更大的模型档位，把请求立刻全部重发"
       }
     ],
     "answer": 0,
-    "explanation": "排队，是不让大家一起进门。错开，是不让大家一起回头。"
+    "explanation": "额度用完的四二九没有等待秒数。等多久、试多少次，结果都一样，要到下个月初才恢复，或者先去提额。排队、退避、换档位，都治不了。"
   },
   {
     "id": "q3",
@@ -81,6 +81,6 @@ export const EXAM_ITEMS: ExamItem[] = [
 
 export const EXAM_HINTS: Record<string, string> = {
   "q1": "哪个选项，就算重试十次也只退一笔？",
-  "q2": "问题出在，大家都挑了同一秒。",
+  "q2": "有没有告诉你该等多久的头？没有，那说明什么？",
   "q3": "这不是偶尔抖一下，它已经躺下了。"
 };
