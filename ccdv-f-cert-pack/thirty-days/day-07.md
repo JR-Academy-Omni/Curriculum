@@ -51,7 +51,7 @@ subagent 看不到彼此的上下文，也看不到 orchestrator 的上下文。
 
 第二种，自托管 Agent SDK。工具和部署是你的，循环和上下文管理由 SDK 提供。适合想要现成的 agent 能力，又必须跑在自己环境里的场景。
 
-第三种，Claude Managed Agents。你负责 agent 的配置和你自己的工具，循环和沙箱由 Anthropic 托管。适合团队不想自己运维 agent 基础设施、需要长时间运行会话的场景。
+第三种，Claude Managed Agents。你负责 agent 的配置和你自己的工具，循环和沙箱由 Anthropic 托管。适合团队不想自己运维 agent 基础设施、需要长时间运行会话的场景。官方现在也支持把沙箱放到你自己的机器上（self-hosted sandbox），题目给了什么约束，就按什么选。
 
 ### 看约束选
 

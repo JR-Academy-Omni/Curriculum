@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d09-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 9 · 流式响应：以终止事件为准",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 9,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-09.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "事件有固定顺序：开始，一块一块地来，message_delta，最后 message_stop",
+      "停的原因在 message_delta 里；没收到 message_stop，就是没说完",
+      "工具的输入是一片一片的 JSON，等这一块结束，拼完整再解析"
+    ],
+    "quiz": [
+      {
+        "id": "q1-where",
+        "slideId": "tape",
+        "question": "In a streaming integration, where does the application find the final stop reason?",
+        "questionZh": "流式接口里，最终的停止原因在哪个事件里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In message_start.",
+            "labelZh": "在 message_start 里。"
+          },
+          {
+            "id": "b",
+            "label": "In the last content_block_delta of the message.",
+            "labelZh": "在最后一个 content_block_delta 里。"
+          },
+          {
+            "id": "c",
+            "label": "In message_stop, which closes the stream.",
+            "labelZh": "在结束流的 message_stop 里。"
+          },
+          {
+            "id": "d",
+            "label": "In message_delta.",
+            "labelZh": "在 message_delta 里。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "message_delta 带着停止原因和用量，它后面才是 message_stop。",
+        "explanationEn": "The message_delta event carries the stop reason and the usage. Then message_stop follows."
+      },
+      {
+        "id": "q2-shards",
+        "slideId": "shards",
+        "question": "A developer parses each piece of a streamed tool input as JSON the moment it arrives and gets constant errors. What should they do?",
+        "questionZh": "开发者收到一片工具输入，就当 JSON 解析一次，一直报错。该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask the model for shorter tool inputs.",
+            "labelZh": "让模型把工具输入写短点。"
+          },
+          {
+            "id": "b",
+            "label": "Join the pieces and parse when the block ends.",
+            "labelZh": "把碎片拼起来，等这一块结束再解析。"
+          },
+          {
+            "id": "c",
+            "label": "Turn off tools whenever streaming is enabled.",
+            "labelZh": "开流式的时候就关掉工具。"
+          },
+          {
+            "id": "d",
+            "label": "Retry until the JSON arrives in a single piece.",
+            "labelZh": "一直重试，直到它一整片送来。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "一片只是半句话。收到这一块的结束事件，拼完整了再解析。",
+        "explanationEn": "Each piece is a fragment. Join them, then parse once the content block has stopped."
+      },
+      {
+        "id": "q3-error",
+        "slideId": "cut",
+        "question": "Halfway through a stream the app receives an overloaded error event. The HTTP status was 200. What should the app do?",
+        "questionZh": "流读到一半，应用收到一个“过载”的错误事件，而 HTTP 状态是 200。该怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Handle it as a failed response and retry later.",
+            "labelZh": "按失败处理，稍后重试。"
+          },
+          {
+            "id": "b",
+            "label": "Ignore it, because a 200 status means success.",
+            "labelZh": "忽略它，200 就是成功。"
+          },
+          {
+            "id": "c",
+            "label": "Show the partial text with a done mark.",
+            "labelZh": "显示已有的半段，打个勾。"
+          },
+          {
+            "id": "d",
+            "label": "Wait for the same stream to repeat the message from the beginning.",
+            "labelZh": "等这条流从头再发一遍。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "200 只说明流开始了。中间照样会来错误事件，收到了就按没成功处理。",
+        "explanationEn": "Status 200 only means the stream opened. An error event can still arrive, and the reply is not complete."
+      },
+      {
+        "id": "q4-two-cases",
+        "slideId": "cut",
+        "question": "Reply A ended with message_stop and the stop reason max_tokens. Reply B has no message_stop. How should they be treated?",
+        "questionZh": "回答 A 收到了 message_stop，停止原因是 max_tokens。回答 B 没有 message_stop。分别怎么看？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Both are complete.",
+            "labelZh": "两个都算完成。"
+          },
+          {
+            "id": "b",
+            "label": "Both were cut by the network.",
+            "labelZh": "两个都是网络断了。"
+          },
+          {
+            "id": "c",
+            "label": "A hit the output limit; B was interrupted.",
+            "labelZh": "A 碰到了输出上限，B 被中断了。"
+          },
+          {
+            "id": "d",
+            "label": "A was interrupted; B hit the output limit.",
+            "labelZh": "A 被中断了，B 碰到了输出上限。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "A 正常结束了，只是话没说完，去看上限。B 根本没收完，按中断处理。",
+        "explanationEn": "A finished normally at the output limit. B never finished, so treat it as interrupted."
+      },
+      {
+        "id": "q5-blocks",
+        "slideId": "tape",
+        "question": "While reading a stream, an app sees two content_block_start events. What does this mean?",
+        "questionZh": "读流的时候，应用看到了两个 content_block_start。说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The message has two blocks, such as text and a tool call.",
+            "labelZh": "这条消息有两块，比如一段文字加一次工具调用。"
+          },
+          {
+            "id": "b",
+            "label": "The connection was lost and restarted.",
+            "labelZh": "连接断过，又重新开始了。"
+          },
+          {
+            "id": "c",
+            "label": "Two users are sharing one stream.",
+            "labelZh": "两个用户共用了一条流。"
+          },
+          {
+            "id": "d",
+            "label": "The second one is a duplicate and should be dropped.",
+            "labelZh": "第二个是重复的，应该丢掉。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "一条消息可以有好几块。每一块都有自己的开始、内容和结束。",
+        "explanationEn": "One message can hold several blocks. Each has its own start, deltas and stop."
+      }
+    ],
+    "next": "Day 10 · 重试之前先看是哪种错"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "还记得第一天那个 bug 吗？界面上写着“已完成”，话却停在半句。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "今天把它彻底讲透。只要弄明白一件事：流结束了，和话说完了，是两回事。"
+        },
+        {
+          "id": "welcome-03",
+          "text": "下课的时候，你能自己画出一张事件清单，还知道怎么故意把网线剪断，测一测你的代码。"
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "title": "同一段话，两种等法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "race-01",
+          "text": "先看为什么要流式。左边，等全部写完再给你。右边，写一点送一点。你点开始，感受一下。"
+        },
+        {
+          "id": "race-02",
+          "text": "总时间差不多，可右边那个人，早就在读了。写得越长，差别越大，连接也不容易因为干等而超时。"
+        },
+        {
+          "id": "race-03",
+          "text": "好比吃火锅，右边是涮一片吃一片，左边是全煮好了才让你动筷子。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "tape",
+      "title": "一条消息，拆成一串事件",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tape-01",
+          "text": "流式送来的，是一个个事件，顺序是固定的。点下一个，你盯着屏幕那边的变化。"
+        },
+        {
+          "id": "tape-02",
+          "text": "先是 message_start，一条消息开始了。接着一块内容开始，一点一点送，这一块结束。"
+        },
+        {
+          "id": "tape-03",
+          "text": "一条消息可能有好几块。你看，文字之后，又来了一块，是工具调用。"
+        },
+        {
+          "id": "tape-04",
+          "text": "然后是 message_delta，停的原因在这儿，圈起来。最后 message_stop，这才叫说完了。中间要是夹着 ping，跳过就行。"
+        }
+      ]
+    },
+    {
+      "id": "shards",
+      "title": "碎片，先拼起来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "shards-01",
+          "text": "再看那块工具调用。它的输入也是一片一片来的。你收一片，试着解析一下。"
+        },
+        {
+          "id": "shards-02",
+          "text": "报错了吧？半个花括号，谁也读不懂。再收一片，还是不行。"
+        },
+        {
+          "id": "shards-03",
+          "text": "别急，攒着。等这一块的结束事件到了，拼起来，解析，一次就过。"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "title": "剪断网线试试",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cut-01",
+          "text": "现在我们来搞破坏。拖这把剪刀，选一个地方，把连接剪断。下面两个界面，收到的东西一模一样。"
+        },
+        {
+          "id": "cut-02",
+          "text": "上面那个，流一停就打勾。你看，话只说了一半，它说“已完成”。这就是第一天那个 bug。"
+        },
+        {
+          "id": "cut-03",
+          "text": "下面那个，认 message_stop。没收到，就告诉用户“断了，点一下重试”。"
+        },
+        {
+          "id": "cut-04",
+          "text": "还有一种断法，流中间来了一个 error 事件，比如服务过载。一样，没说完就是没说完。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "半句话，和一个勾",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "一个聊天界面，有时候话停在半句，却显示“已完成”。日志里，那几次都没有 message_stop。你选哪个修法？"
+        }
+      ],
+      "practice": {
+        "id": "done-mark",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。收到 message_stop 才算完，再去 message_delta 里看它为什么停。没收到，就按中断来。"
+          },
+          "wrong:timeout": {
+            "text": "超时调长，也许断得少一点。可下次一断，它照样打勾。"
+          },
+          "wrong:period": {
+            "text": "句号后面还能有下一句。靠标点猜，迟早猜错。有没有更可靠的信号？"
+          },
+          "wrong:prompt": {
+            "text": "模型说没说完整，和网络断没断，是两件事。先看看界面凭什么打勾。"
+          },
+          "other": {
+            "text": "差一点。想想，哪个事件到了，才能说这条消息真的结束了？"
+          },
+          "revealed": {
+            "text": "答案是 B。只有收到 message_stop 才标完成，没收到就当作中断。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "把事件接住，写成代码",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "把刚才的规则写成代码，没几行。先准备两样东西：一个 done，默认是假。一个停止原因，先空着。"
+        },
+        {
+          "id": "demo-02",
+          "text": "来一片文字，就接到屏幕上。来一片工具输入，先攒起来，不解析。"
+        },
+        {
+          "id": "demo-03",
+          "text": "看到 message_delta，把停止原因记下来。"
+        },
+        {
+          "id": "demo-04",
+          "text": "看到 message_stop，done 才变成真。别的事件，谁也不许碰它。"
+        },
+        {
+          "id": "demo-05",
+          "text": "循环出来以后，看 done。是假，就走中断。是真，再看停止原因，决定要不要去跑工具。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "排事件，再断一次流",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "你来。先把事件排好，再圈出停止原因在哪儿。"
+        },
+        {
+          "id": "practice-02",
+          "text": "然后想一想断流：只收到几片就断了，你的代码该怎么标？最后写下你要给用户看的那句话。"
+        }
+      ],
+      "practice": {
+        "id": "stream-log",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "清单有了，断流的规矩也有了。回去真的断一次，收到三片就关连接，看你的界面说的是什么。"
+          },
+          "wrong:order": {
+            "text": "顺序再看看。先开消息，再开内容块。收尾的两个，谁带着停止原因，谁就在前面。"
+          },
+          "wrong:reason": {
+            "text": "最后那个事件只管说“结束了”。停的原因，在它前面一个里。"
+          },
+          "wrong:cut": {
+            "text": "没收到 message_stop，就别打勾。已经显示的那半句可以留着，但要说清它断了。"
+          },
+          "other": {
+            "text": "回想一下那条长长的事件带，最后两个各管什么？"
+          },
+          "revealed": {
+            "text": "你看我这一份。停止原因在 message_delta，断了就标“中断”，给用户一个重试的按钮。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三个很顺手的写法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "翻过来看三个很顺手的写法。第一个，流停了，就当说完了。网线断了，流也会停。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二个，去最后一个事件里找停止原因。它在前一个，message_delta。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三个，收到一片就解析。我们刚才试过，半个花括号，神仙也读不懂。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "带走三句话。第一句，事件有固定顺序，一块一块地来，最后 message_stop。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，停的原因在 message_delta。没收到 message_stop，就是没说完。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，工具输入是碎片，拼完再解析。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "做完五道小题就下课。明天讲出错以后的事，哪些值得再试一次，哪些你试一万次也没用。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d10-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 10 · 重试之前先看是哪种错",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 10,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-10.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "请求写错了，改请求；服务一时忙，才重试，听 retry-after，退避要有上限",
+      "超时不等于没执行，发邮件、扣款这类事，先确认再重试",
+      "没人等、量又大，交给批处理，价格是一半"
+    ],
+    "quiz": [
+      {
+        "id": "q1-which",
+        "slideId": "triage",
+        "question": "An integration retries every failed request three times. Which failures gain nothing from a retry?",
+        "questionZh": "一个集成把所有失败都重试三次。哪些失败，重试没有意义？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Overload errors (529).",
+            "labelZh": "服务过载（529）。"
+          },
+          {
+            "id": "b",
+            "label": "Invalid request and authentication errors (400 and 401).",
+            "labelZh": "请求无效和身份验证错误（400 和 401）。"
+          },
+          {
+            "id": "c",
+            "label": "Rate limits (429).",
+            "labelZh": "限流（429）。"
+          },
+          {
+            "id": "d",
+            "label": "Internal server errors (500), which are always permanent.",
+            "labelZh": "服务器内部错误（500），它们永远好不了。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "请求写错、key 不对，再发一百遍也一样。要改请求，或者换 key。",
+        "explanationEn": "A malformed request or a bad key fails the same way every time. Fix the cause instead."
+      },
+      {
+        "id": "q2-timeout",
+        "slideId": "timeout",
+        "question": "A request that triggers a refund tool times out. The developer plans to retry automatically. What is the main risk?",
+        "questionZh": "一个会触发退款工具的请求超时了。开发者打算自动重试。最大的风险是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The refund may be issued twice.",
+            "labelZh": "可能退两次款。"
+          },
+          {
+            "id": "b",
+            "label": "The retry is always rejected as a duplicate request.",
+            "labelZh": "重试一定会被当成重复请求拒绝。"
+          },
+          {
+            "id": "c",
+            "label": "The model may answer in a different tone.",
+            "labelZh": "模型的语气可能变了。"
+          },
+          {
+            "id": "d",
+            "label": "Retrying a request permanently lowers the rate limit.",
+            "labelZh": "重试会永久降低限流额度。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "超时只说明你没等到回话，不说明对方没做。有后果的事，先查，再决定。",
+        "explanationEn": "A timeout means you got no reply, not that nothing happened. Check before repeating an action with consequences."
+      },
+      {
+        "id": "q3-csv",
+        "slideId": "files",
+        "question": "An analyst uploads a large CSV and asks for a chart computed from it. How should the file reach Claude?",
+        "questionZh": "分析师上传了一个大 CSV，要根据数据算一张图。文件该怎么交给 Claude？",
+        "options": [
+          {
+            "id": "a",
+            "label": "As an image block.",
+            "labelZh": "当成图片块。"
+          },
+          {
+            "id": "b",
+            "label": "Pasted into the system prompt.",
+            "labelZh": "贴进 system prompt。"
+          },
+          {
+            "id": "c",
+            "label": "As a document block.",
+            "labelZh": "当成 document 块。"
+          },
+          {
+            "id": "d",
+            "label": "In the code execution container.",
+            "labelZh": "放进代码执行的容器。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "要算数，就让代码去算。数据文件放进容器，由代码执行工具来读。document 块给的是 PDF 和纯文本。",
+        "explanationEn": "The task needs computation, so put the data file in the container for the code execution tool."
+      },
+      {
+        "id": "q4-after",
+        "slideId": "backoff",
+        "question": "A request fails with 429 and the response has a retry-after header of 20. What should the client do?",
+        "questionZh": "请求返回 429，响应头里 retry-after 是 20。客户端该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Retry at once from a second worker.",
+            "labelZh": "马上换个 worker 重试。"
+          },
+          {
+            "id": "b",
+            "label": "Rewrite the prompt.",
+            "labelZh": "改写提示词。"
+          },
+          {
+            "id": "c",
+            "label": "Wait at least 20 seconds, then try again.",
+            "labelZh": "至少等 20 秒，再试。"
+          },
+          {
+            "id": "d",
+            "label": "Give up and report that the key is invalid.",
+            "labelZh": "放弃，报告 key 无效。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "服务已经告诉你要等多久了，照着等。立刻再试只会继续被挡。",
+        "explanationEn": "The server has told you how long to wait. Retrying sooner only adds more rejected requests."
+      },
+      {
+        "id": "q5-realtime",
+        "slideId": "batch",
+        "question": "Which workload should stay on real-time requests?",
+        "questionZh": "哪一个任务应该继续用实时请求？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Labelling last month's reviews overnight.",
+            "labelZh": "夜里给上个月的评价打标签。"
+          },
+          {
+            "id": "b",
+            "label": "Suggesting a reply while a support agent is on a call.",
+            "labelZh": "客服正在通话，给出回复建议。"
+          },
+          {
+            "id": "c",
+            "label": "Scoring an evaluation set of 8,000 cases before a release next week.",
+            "labelZh": "下周发版前，给 8000 条评测打分。"
+          },
+          {
+            "id": "d",
+            "label": "Generating product descriptions for a catalogue due on Friday.",
+            "labelZh": "生成周五才要的商品描述。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "有人正等着，就用实时。另外三件都可以晚点拿结果，交给批处理更省。",
+        "explanationEn": "Someone is waiting for the answer. The other three can wait, so batch processing saves money."
+      }
+    ],
+    "next": "Day 11 · 同一个模型，不同的界面"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "你见过这种代码吗？不管什么错，睡一秒，重试三次。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "我懂，大家都写过。就像电视没画面，先拍两下再说。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "今天给你换个习惯：先看是哪种错，再决定要不要重试。下课带走一个会判断的重试方案。"
+        }
+      ]
+    },
+    {
+      "id": "triage",
+      "title": "分诊台：改，还是等？",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "triage-01",
+          "text": "你坐在分诊台。错误一个个进来，你只判断一件事：是请求自己有毛病，还是服务一时忙不过来？"
+        },
+        {
+          "id": "triage-02",
+          "text": "四百开头的，多半是你这边的事：写错了、key 不对、没权限、太大了。重试没用，去改。"
+        },
+        {
+          "id": "triage-03",
+          "text": "常见的里面，429 是例外，它说的是“你发太快了”。429、500、529，等一等，再试。"
+        }
+      ]
+    },
+    {
+      "id": "backoff",
+      "title": "等多久，怎么等",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "backoff-01",
+          "text": "该重试的，也不是马上重试。看这条时间线，每个点是一次请求，红的被挡回来了。现在是一秒一次地猛敲。"
+        },
+        {
+          "id": "backoff-02",
+          "text": "打开第一个开关，听服务的。响应头里有个 retry-after，写着要等几秒，等够了再来。"
+        },
+        {
+          "id": "backoff-03",
+          "text": "第二个开关，退避。没告诉你等多久，就一次比一次等得长，再加一点随机，别和大家挤在同一秒。"
+        },
+        {
+          "id": "backoff-04",
+          "text": "第三个开关，上限。试够次数就停，走备用方案，或者老实告诉用户晚点再来。官方 SDK 已经替你做了一部分，默认会重试两次。"
+        }
+      ]
+    },
+    {
+      "id": "timeout",
+      "title": "没回话，不等于没做",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "timeout-01",
+          "text": "现在讲一个坑，超时。客户要退款，请求发出去，没等到回话。你重试了。往下点，看会发生什么。"
+        },
+        {
+          "id": "timeout-02",
+          "text": "对方其实收到了，也退了，只是回话丢在半路。你再发一次，就退了两遍。"
+        },
+        {
+          "id": "timeout-03",
+          "text": "换一种写法。每笔退款带一个编号，重试前先拿编号查一下。做过了，就不再做。"
+        }
+      ]
+    },
+    {
+      "id": "batch",
+      "title": "有没有人在等？",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "batch-01",
+          "text": "还有一类 429，根本不该靠重试解决。每天夜里几万张工单，没人在等，却挤在实时通道里。"
+        },
+        {
+          "id": "batch-02",
+          "text": "这种活交给 Message Batches，一次打包交上去。多数一小时内做完，最长二十四小时，价格是一半。"
+        },
+        {
+          "id": "batch-03",
+          "text": "拖一下数量，看两边的费用差多少。它还有自己的限流，不和你白天的实时请求抢。"
+        },
+        {
+          "id": "batch-04",
+          "text": "记住先问一句：有没有人在等？有人等，实时。没人等，量又大，批处理。"
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "title": "文件，放对盒子",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "files-01",
+          "text": "再讲个小的，文件。先传一次，拿到一个编号，后面用编号引用，不用每次重传。"
+        },
+        {
+          "id": "files-02",
+          "text": "考点在放哪个盒子。PDF 和纯文本，document。照片、截图，image。"
+        },
+        {
+          "id": "files-03",
+          "text": "要拿来算数的表格，放进代码执行的容器。你先点点看，把 CSV 塞进 document 会怎么样。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "四万张工单",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "一个夜间任务，四万张工单要打标签，分析师第二天早上看。现在二十个并发实时调用，总碰到 429。你怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "tickets",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。没人在等，量又大，交给批处理，便宜一半，也不占实时的限流。"
+          },
+          "wrong:workers": {
+            "text": "本来就被挡了，再加人一起敲门，只会挡得更多。先问问，有没有人在等结果？"
+          },
+          "wrong:retry": {
+            "text": "立刻重试，等于没听见人家说“慢点”。而且，这些活真的急吗？"
+          },
+          "wrong:stream": {
+            "text": "流式只是边写边送，请求一个没少。想想这个任务，谁在等？"
+          },
+          "other": {
+            "text": "差一点。分析师什么时候看结果？从这儿往下想。"
+          },
+          "revealed": {
+            "text": "答案是 C。换成 Message Batches，第二天早上结果已经在那儿了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "我写一个会判断的重试",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "我把今天的判断连起来写一遍。来一个错误，先看是哪种。点右边的数字，看它走哪条路。"
+        },
+        {
+          "id": "demo-02",
+          "text": "400、401、403、413，不重试，抛出去，日志记清楚，让人来改。"
+        },
+        {
+          "id": "demo-03",
+          "text": "429，读 retry-after，等够了再试。500 和 529，一秒、两秒、四秒，加点随机，最多四次。"
+        },
+        {
+          "id": "demo-04",
+          "text": "超时单独走一条。没有副作用，按 500 来。有副作用，先去查那件事做了没有。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写你的重试方案",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你。前半段，把四种情况各自怎么处理定下来。"
+        },
+        {
+          "id": "practice-02",
+          "text": "后半段，找一个你工作里没人在等、量又大的活，写一句批处理方案，结果什么时候要，也写上。"
+        }
+      ],
+      "practice": {
+        "id": "retry-plan",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这份方案能直接照着写代码。先拿一个故意写错的请求试一次，看它是不是真的没有重试。"
+          },
+          "wrong:bad": {
+            "text": "里面混进了一个等等就会好的。哪个是服务忙，不是你写错？"
+          },
+          "wrong:limit": {
+            "text": "服务已经说了等几秒。照着它说的来。"
+          },
+          "wrong:effect": {
+            "text": "先别急着再发一次。上一次到底做了没有，你知道吗？"
+          },
+          "wrong:plan": {
+            "text": "写具体点：什么活，多大量，结果什么时候要。"
+          },
+          "other": {
+            "text": "先问自己，是请求的毛病，还是服务一时忙？"
+          },
+          "revealed": {
+            "text": "你看我这一份。写错的不重试，限流听它的，退款先查，夜里的工单交给批处理。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "这三句，行不行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "最后三句话，你来判。第一句，“反正重试三次，总没坏处”。有坏处，退款那次你看见了。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二句，“评测集有八千条，晚上用批处理跑”。行，没人在等，还省一半。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三句，“聊天窗口也走批处理，便宜”。不行，用户看着空白框，等不了一个小时。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "带走三句话。第一句，请求写错了就改请求，服务忙才重试，听 retry-after，要有上限。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，超时不等于没做。有后果的事，先确认。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，没人等、量又大，批处理，一半的价钱。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "两周过去了，你已经走完三分之一。明天看一件怪事：同一个模型，换个地方用，怎么就不听话了？"
+        }
+      ]
+    }
+  ]
+}

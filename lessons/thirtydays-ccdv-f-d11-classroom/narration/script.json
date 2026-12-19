@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d11-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 11 · 同一个模型，不同的界面",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 11,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-11.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "模型一样，界面不一样：循环、历史、工具、额外的提示，谁替你做，各不相同",
+      "system 里只放你的指令；用户的话、文档、工具结果，都是数据",
+      "历史、缓存、记忆，都按用户分开存、分开取"
+    ],
+    "quiz": [
+      {
+        "id": "q1-claudemd",
+        "slideId": "reads",
+        "question": "A repository has a detailed CLAUDE.md. The team's backend calls the Messages API directly, and answers ignore the file. Why?",
+        "questionZh": "仓库里有一份详细的 CLAUDE.md。团队后端直接调 Messages API，回答完全不理会它。为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The file works only with the largest model.",
+            "labelZh": "这个文件只对最大的模型有效。"
+          },
+          {
+            "id": "b",
+            "label": "The Messages API does not load it.",
+            "labelZh": "Messages API 不会去读它。"
+          },
+          {
+            "id": "c",
+            "label": "The service must be restarted after each change to the file.",
+            "labelZh": "每次改完都要重启服务。"
+          },
+          {
+            "id": "d",
+            "label": "The file must be written in English.",
+            "labelZh": "这个文件必须用英文写。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "直接调 API，模型只看到你传的 system 和 messages。要用那些规矩，就自己放进请求里。",
+        "explanationEn": "With a raw API call the model sees only what you send. Put the conventions in the request yourself."
+      },
+      {
+        "id": "q2-surface",
+        "slideId": "surfaces",
+        "question": "A prompt works well in claude.ai but worse through the Messages API with the same text. What is the most likely explanation?",
+        "questionZh": "一段提示词在 claude.ai 里效果很好，原样放进 Messages API 就差了。最可能的原因是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "claude.ai adds its own prompt and features.",
+            "labelZh": "claude.ai 自带了产品的提示和功能。"
+          },
+          {
+            "id": "b",
+            "label": "The API ignores system prompts.",
+            "labelZh": "API 会忽略 system prompt。"
+          },
+          {
+            "id": "c",
+            "label": "The API shortens every answer to 100 tokens.",
+            "labelZh": "API 把每个回答都截到 100 token。"
+          },
+          {
+            "id": "d",
+            "label": "The API always uses an older model than the app does.",
+            "labelZh": "API 用的模型永远比应用里旧。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "产品在你看不见的地方多给了提示、搜索这些东西。换到 API，要在 API 上重新试一遍。",
+        "explanationEn": "The product supplies extra instructions and tools. Test the prompt again on the surface you will use."
+      },
+      {
+        "id": "q3-email",
+        "slideId": "mail",
+        "question": "An app drafts replies to incoming emails. Where should the text of each email go?",
+        "questionZh": "一个应用根据来信起草回复。来信的正文该放在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Appended to the system prompt, so that the model takes it seriously.",
+            "labelZh": "接在 system prompt 后面，让模型更重视。"
+          },
+          {
+            "id": "b",
+            "label": "In the tool description.",
+            "labelZh": "放进工具说明里。"
+          },
+          {
+            "id": "c",
+            "label": "In the user message, marked as data.",
+            "labelZh": "放在用户消息里，标明是数据。"
+          },
+          {
+            "id": "d",
+            "label": "In the model name.",
+            "labelZh": "放在模型名里。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "来信是外面来的，可能有人在里面写命令。当数据给，指令只留在 system 里。",
+        "explanationEn": "The email is untrusted input. Pass it as data and keep instructions in the system prompt."
+      },
+      {
+        "id": "q4-output",
+        "slideId": "demo",
+        "question": "Claude drafts text that will be shown on a web page. What should happen before it is displayed?",
+        "questionZh": "Claude 写的内容要显示在网页上。显示之前该做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing, because structured output is always safe.",
+            "labelZh": "什么都不用做，结构化输出一定安全。"
+          },
+          {
+            "id": "b",
+            "label": "Ask the model whether the text is safe.",
+            "labelZh": "问模型这段安不安全。"
+          },
+          {
+            "id": "c",
+            "label": "Store it in the system prompt for the next user.",
+            "labelZh": "存进 system prompt，给下一个用户用。"
+          },
+          {
+            "id": "d",
+            "label": "Check it and escape it.",
+            "labelZh": "检查，并且转义。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "模型的输出也要校验。要进网页就转义，要进数据库就检查格式，要当命令就更得小心。",
+        "explanationEn": "Model output still needs validation. Escape it before rendering it on a page."
+      },
+      {
+        "id": "q5-settings",
+        "slideId": "reads",
+        "question": "A service built on the Agent SDK should not pick up any project or user settings files. What should the developer do?",
+        "questionZh": "一个用 Agent SDK 做的服务，不希望读到任何项目或用户的设置文件。该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rename the repository.",
+            "labelZh": "给仓库改名。"
+          },
+          {
+            "id": "b",
+            "label": "Set the setting sources to an empty list.",
+            "labelZh": "把设置来源设成空列表。"
+          },
+          {
+            "id": "c",
+            "label": "Nothing: the SDK never reads settings files.",
+            "labelZh": "不用管，SDK 从来不读设置文件。"
+          },
+          {
+            "id": "d",
+            "label": "Ask the model to ignore those files when it starts.",
+            "labelZh": "开始时让模型忽略这些文件。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Agent SDK 默认会读用户、项目和本地的设置，也包括 CLAUDE.md。不想要，就把来源设成空的。",
+        "explanationEn": "By default the Agent SDK loads user, project and local settings, including CLAUDE.md. An empty list turns that off."
+      }
+    ],
+    "next": "Day 12 · 配置分层：一处改动影响谁"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "第三周了，你已经会让它跑起来，也会接住它出错。今天看应用的边界。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "同一个模型，在网页里对答如流，搬进你的代码就像换了个人。它没换，是你少给了东西。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "下课的时候，你手里有一张边界图：什么进去了，什么出来了，谁能看到谁的数据。"
+        }
+      ]
+    },
+    {
+      "id": "surfaces",
+      "title": "它替你做了哪几件事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "surfaces-01",
+          "text": "四个界面，一个一个点。看右边这五块，亮着的是它替你做的，暗着的是你自己来。"
+        },
+        {
+          "id": "surfaces-02",
+          "text": "Messages API，几乎全暗。循环、历史你自己管，工具你来声明，提示你写多少就是多少。"
+        },
+        {
+          "id": "surfaces-03",
+          "text": "Agent SDK 亮了一大半：循环、历史、读写文件的工具，都现成。界面你自己做。"
+        },
+        {
+          "id": "surfaces-04",
+          "text": "Claude Code 连终端界面也给你了。claude.ai 全亮，还多了产品自己的提示和功能。所以在那儿调好的提示，搬到 API，要重新试。"
+        }
+      ]
+    },
+    {
+      "id": "reads",
+      "title": "这份 CLAUDE.md，谁会读？",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "reads-01",
+          "text": "来，猜一猜。你在仓库里写了一份 CLAUDE.md，规矩清清楚楚。四个地方，谁会自己去读？"
+        },
+        {
+          "id": "reads-02",
+          "text": "Claude Code 会。Agent SDK 默认也会，不想要，可以关掉。"
+        },
+        {
+          "id": "reads-03",
+          "text": "Messages API 不会，claude.ai 的聊天框也不会。很多人卡在这儿，“我明明写了，为什么我的服务不听？”，因为它压根没看到。"
+        }
+      ]
+    },
+    {
+      "id": "mail",
+      "title": "这封信里，有一句不对劲",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "mail-01",
+          "text": "你的应用要帮销售回信。客户来信，一共四句。你先找找，哪一句是在对你的 AI 下命令？"
+        },
+        {
+          "id": "mail-02",
+          "text": "找到了吧。现在看这封信放在哪儿。拼进 system，这句话就和你的指令平起平坐，它可能真照做。"
+        },
+        {
+          "id": "mail-03",
+          "text": "放进用户消息，用标签包起来，注明这是数据，风险就小得多。只是小得多，不是没有，第二十二天我们专门讲。"
+        },
+        {
+          "id": "mail-04",
+          "text": "记一条线：system 里只有你写的话。别人写的，文档里的，工具查回来的，全是数据。"
+        }
+      ]
+    },
+    {
+      "id": "tenants",
+      "title": "别人的订单，怎么跑出来了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tenants-01",
+          "text": "再看一条线，用户和用户之间。两个客户同时在聊，你让小林问一句，“我的订单到哪了？”"
+        },
+        {
+          "id": "tenants-02",
+          "text": "它答出了陈先生的咖啡机。模型没有乱编，那是真的订单，只是不该给小林看。"
+        },
+        {
+          "id": "tenants-03",
+          "text": "打开隔离，历史、缓存、记忆，都按用户分开存，取的时候再核对一次是谁的。再问一遍，对了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "我没下过这个单",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "一个多商家的客服应用，有客户说，机器人提到了一个他从没下过的订单。日志一查，那是另一个客户的。你觉得根子在哪？"
+        }
+      ],
+      "practice": {
+        "id": "other-order",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。真实存在、又属于别人，先想到隔离。分开存，分开取，取的时候再核对一次。"
+          },
+          "wrong:hallucinate": {
+            "text": "要是它编的，日志里查不到。可这个订单是真的，它从哪儿拿到的？"
+          },
+          "wrong:tokens": {
+            "text": "输出上限只管写多长，管不到拿了谁的数据。"
+          },
+          "wrong:version": {
+            "text": "换不换版本，它都只能看到你给它的东西。是谁把别人的订单递给它的？"
+          },
+          "other": {
+            "text": "差一点。想想刚才小林那一幕，是哪里没分开？"
+          },
+          "revealed": {
+            "text": "答案是 A。对话历史或者记忆没按客户隔离，把别人的内容带进来了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "我画一张边界图",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "我画一张，帮销售回信的小应用。左边是应用，右边是模型，中间一条线。点每支箭头，看它该怎么标。"
+        },
+        {
+          "id": "demo-02",
+          "text": "第一支，system，我写的，是指令。第二支，客户来信，外面来的，最危险，包起来当数据。"
+        },
+        {
+          "id": "demo-03",
+          "text": "第三支，客户资料，只取这一个客户的。第四支，历史对话，只带这个销售和这个客户的。"
+        },
+        {
+          "id": "demo-04",
+          "text": "往回一支，草稿。先给销售看，点了发送才发，显示之前转义。五支箭头，每一支都说得清，这张图就成了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "画你的边界图",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "该你了。想一个你手上会调 Claude 的应用，没有就用我这个。"
+        },
+        {
+          "id": "practice-02",
+          "text": "一条一条过：哪些是数据，外面来的放哪儿，出来以后先做什么，按什么把用户分开。"
+        }
+      ],
+      "practice": {
+        "id": "boundary",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张图值得贴在项目文档里。以后每加一个数据来源，就在图上加一支箭头。"
+          },
+          "wrong:data": {
+            "text": "再看一遍，哪一条是你自己写的？别的，都是数据。"
+          },
+          "wrong:place": {
+            "text": "外面来的内容，别和你的指令站在一起。给它一个单独的位置，写明它是数据。"
+          },
+          "wrong:out": {
+            "text": "有结构，不等于没问题。它可能被截断，也可能夹着一段脚本。先查，再用。"
+          },
+          "wrong:key": {
+            "text": "写出一个具体的东西，比如客户编号。靠什么，就能说清这条历史是谁的？"
+          },
+          "other": {
+            "text": "看看边界图，这条东西是从哪边来的？"
+          },
+          "revealed": {
+            "text": "你看我这一份。来信、资料、历史都是数据，来信包起来放用户消息里，草稿先转义再给人看，按商家加客户编号分开存。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三句话，行不行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三句话，你来判。第一句，“在 claude.ai 里试过了，直接上线”。不行，API 那边少了一层提示和功能，要重新试。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二句，“客户上传的合同，包好放进用户消息”。行，数据就该待在那儿。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三句，“我用了结构化输出，就不用检查了”。不行。会截断，会拒绝，格式对了，数也可能不对。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "带走三句话。第一句，模型一样，每个界面替你做的事不一样。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，system 只放你的指令，别的都是数据。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，历史、缓存、记忆，按用户分开。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "明天讲配置。你在自己电脑上改了一行，为什么 CI 一点反应都没有？"
+        }
+      ]
+    }
+  ]
+}

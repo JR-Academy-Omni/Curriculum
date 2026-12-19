@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d08-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 8 · 必须做到的事交给 hook，从 trace 看缺了什么",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 8,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-08.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "prompt 管偏好，hook 管必须：“每次、绝不、没有例外”放进代码",
+      "hook 拦下以后，把错误当成工具结果交回去，让模型自己改",
+      "trace 里的五种现象，对应五样缺的东西，先认病再开药"
+    ],
+    "quiz": [
+      {
+        "id": "q1-format",
+        "slideId": "where",
+        "question": "Which requirement belongs in the prompt rather than in a hook?",
+        "questionZh": "哪一条要求适合写在 prompt 里，而不是 hook？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Every refund over the limit must be approved before the tool runs.",
+            "labelZh": "超过限额的退款，工具运行前必须有人批准。"
+          },
+          {
+            "id": "b",
+            "label": "Use a friendly, informal tone.",
+            "labelZh": "语气友好，别太正式。"
+          },
+          {
+            "id": "c",
+            "label": "Never execute a command that drops a database table.",
+            "labelZh": "绝不执行删库表的命令。"
+          },
+          {
+            "id": "d",
+            "label": "Each file edit must be written to the audit log.",
+            "labelZh": "每次改文件都必须写进审计日志。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "语气是偏好，偶尔偏一点没有大碍。另外三条带着“必须、绝不、每次”，要靠代码保证。",
+        "explanationEn": "Tone is a preference. The other three must hold every time, so code has to enforce them."
+      },
+      {
+        "id": "q2-memory",
+        "slideId": "doctor",
+        "question": "A support agent asks customers for their time zone every morning, even though they gave it the day before. What is missing?",
+        "questionZh": "客服 agent 每天早上都问一遍客户的时区，明明昨天刚说过。缺了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A limit on the number of turns in each conversation.",
+            "labelZh": "每次对话的轮数上限。"
+          },
+          {
+            "id": "b",
+            "label": "A separate subagent for every customer.",
+            "labelZh": "给每个客户单独配一个 subagent。"
+          },
+          {
+            "id": "c",
+            "label": "Memory stored outside the conversation and loaded next time.",
+            "labelZh": "存在对话外面、下次读回来的记忆。"
+          },
+          {
+            "id": "d",
+            "label": "A larger output limit.",
+            "labelZh": "更大的输出上限。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "昨天说过、今天忘了，是跨会话丢的。要存到外面，下次开始时读回来。",
+        "explanationEn": "The information is lost between sessions, so it must be saved outside the conversation and loaded again."
+      },
+      {
+        "id": "q3-empty",
+        "slideId": "demo",
+        "question": "A pre-tool check finds that a required argument is empty. What should the check do?",
+        "questionZh": "工具调用前的检查发现，一个必填参数是空的。它该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Return an error as the tool result, saying what is wrong.",
+            "labelZh": "把错误当工具结果交回去，说清哪里不对。"
+          },
+          {
+            "id": "b",
+            "label": "Raise an exception so that the whole agent loop stops immediately.",
+            "labelZh": "抛异常，让整个循环立刻停下。"
+          },
+          {
+            "id": "c",
+            "label": "Return an empty result marked as successful.",
+            "labelZh": "交回一个标成“成功”的空结果。"
+          },
+          {
+            "id": "d",
+            "label": "Fill in a common default value and run the tool without saying so.",
+            "labelZh": "悄悄填个常用默认值，照样执行。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "模型看到清楚的错误，就能自己改，比如回头问用户。抛异常会断掉循环，后两种会让它带着错信息往下走。",
+        "explanationEn": "A clear error lets the model correct itself. An exception breaks the loop, and the other two hide the problem."
+      },
+      {
+        "id": "q4-after",
+        "slideId": "where",
+        "question": "A team wants the formatter to run after every file edit an agent makes. Where should this go?",
+        "questionZh": "团队希望 agent 每次改完文件都跑一遍格式化。放在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In the system prompt, written in capital letters.",
+            "labelZh": "写进 system prompt，用大写字母。"
+          },
+          {
+            "id": "b",
+            "label": "In a weekly reminder to the developers.",
+            "labelZh": "每周提醒一次开发者。"
+          },
+          {
+            "id": "c",
+            "label": "In a few-shot example.",
+            "labelZh": "写进一个范例。"
+          },
+          {
+            "id": "d",
+            "label": "In a hook that runs after the edit tool.",
+            "labelZh": "放进改文件工具之后的 hook。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "“每次改完都要”，用工具调用后的 hook，代码每次都会跑。",
+        "explanationEn": "It must happen after every edit, so use a post-tool hook."
+      },
+      {
+        "id": "q5-first-block",
+        "slideId": "doctor",
+        "question": "A response contains text followed by a tool call. The app shows the text and ends the loop, so the tool never runs. What is wrong?",
+        "questionZh": "响应里先有一段文字，后面跟着工具调用。应用显示完文字就结束了，工具没跑。错在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The model should not mix text and tools.",
+            "labelZh": "模型不该把文字和工具混在一起。"
+          },
+          {
+            "id": "b",
+            "label": "The stop check looks at the first block instead of the stop reason.",
+            "labelZh": "判断停不停时看了第一块，没看 stop_reason。"
+          },
+          {
+            "id": "c",
+            "label": "The tool needs a better description.",
+            "labelZh": "工具说明写得不够好。"
+          },
+          {
+            "id": "d",
+            "label": "The context window is full.",
+            "labelZh": "上下文窗口满了。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "一条响应可以有好几块。停不停，看 stop_reason 是不是 tool_use，别看第一块是什么。",
+        "explanationEn": "A response can hold several blocks. Decide by the stop reason, not by the type of the first block."
+      }
+    ],
+    "next": "Day 9 · 流式响应：以终止事件为准"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "第八天，域 1 的最后一课。今天这个对错，在考纲里反复出现，你把它吃透，后面安全和 Claude Code 都用得上。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "一句话先放这儿：有些事，不能靠模型自觉。"
+        },
+        {
+          "id": "welcome-03",
+          "text": "下课的时候，你的循环会多一道检查，你还会看 trace，说出它缺了什么。"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "title": "再跑一百次",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "why-01",
+          "text": "你在 system prompt 里写，“删文件之前，必须先问用户”。然后跑一百次。来，点一下。"
+        },
+        {
+          "id": "why-02",
+          "text": "绿的是乖乖问了的，红的是直接删了的。再点一次，漏的格子换了地方，但总会漏。"
+        },
+        {
+          "id": "why-03",
+          "text": "换到右边，把这条规则写进代码，删除之前先检查。再跑一百次，一次都没漏。"
+        },
+        {
+          "id": "why-04",
+          "text": "模型大多数时候听话。可“大多数时候”这四个字，你敢跟审计说吗？",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "这条要求，放哪儿？",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "where-01",
+          "text": "那是不是什么都写成 hook？也不用。你来分一分，六条要求，四个地方。"
+        },
+        {
+          "id": "where-02",
+          "text": "听题干里的词：语气、风格，写 prompt。动手之前要查，用调用前的 hook。做完都要记一笔，用调用后的。永远不许碰的，用权限规则，再加 hook。"
+        },
+        {
+          "id": "where-03",
+          "text": "考试也是这么出的。一个选项说“在 prompt 里标成最重要”，一个说“调用前拦下”。题干里有“没有例外”，就选会拦的那个。"
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "title": "五种毛病，怎么认",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "doctor-01",
+          "text": "换个本事，看 trace。trace 就是它每一步做了什么的记录。你来当医生，看图，选它缺什么。"
+        },
+        {
+          "id": "doctor-02",
+          "text": "第一张，工具一轮接一轮停不下来，缺终止控制。第二张，文字后面明明有工具调用，代码却走了，是终止判断写错了。"
+        },
+        {
+          "id": "doctor-03",
+          "text": "第三张，主线被大段原文塞满，缺 subagent 隔离。第四张，昨天问过今天又问，缺跨会话的记忆。"
+        },
+        {
+          "id": "doctor-04",
+          "text": "第五张，跑到后面忘了开头的要求，缺上下文管理。注意四和五都叫“忘”，一个是隔了一天，一个是同一次聊太长。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "监管说，没有例外",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "理赔 agent，金额超过一条线，付款之前必须查欺诈名单，没有例外。测试的时候，它偶尔会跳过。你怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "fraud",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。四个里面，只有它每一次都能拦住。没查过名单，付款工具就跑不起来。"
+          },
+          "wrong:prompt": {
+            "text": "挪到最上面、标成关键，它会更常照做。可监管要的是没有例外，“更常”够吗？"
+          },
+          "wrong:model": {
+            "text": "更强的模型，漏得少一点，还是会漏。有没有一种办法，根本不靠它记得？"
+          },
+          "wrong:examples": {
+            "text": "范例也是提高概率。想想刚才那一百个格子，哪一边一次都没红？"
+          },
+          "other": {
+            "text": "差一点。找那个不管模型记不记得，都会发生的办法。"
+          },
+          "revealed": {
+            "text": "答案是 D。付款工具前面加一个 hook，没有欺诈检查的记录，就拦下来。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "拦下来，再交回去",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "打开第五天的天气循环，我在工具前面加一个检查。用户问，“明天要不要带伞？”，没说城市。"
+        },
+        {
+          "id": "demo-02",
+          "text": "模型调工具，城市是空的。检查把它拦下，没有跑工具，而是交回一条错误：“城市不能为空，请给一个城市名。”"
+        },
+        {
+          "id": "demo-03",
+          "text": "下一轮，模型自己回头问用户，“你在哪个城市？”。看到了吗，拦下不是打断，是给它一个改的机会。"
+        },
+        {
+          "id": "demo-04",
+          "text": "再看另一种写法，拦下就抛异常。循环当场崩掉，用户什么都没等到。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写你自己的检查",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你。先给你的循环定一条检查，再写拦下以后交回去的那句话。"
+        },
+        {
+          "id": "practice-02",
+          "text": "后面三段现象，你来认病。一句一句看，线索都在时间和位置上。"
+        }
+      ],
+      "practice": {
+        "id": "gate-and-trace",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这道检查今天就能装上。试的时候故意触发一次，看模型收到错误以后，会不会自己改过来。"
+          },
+          "wrong:message": {
+            "text": "这句话太短，模型看了不知道怎么改。写清哪里不对，再给一个对的例子。"
+          },
+          "wrong:timezone": {
+            "text": "隔了一天才忘的，不是聊太长。昨天说的话，今天根本没读回来。"
+          },
+          "wrong:name": {
+            "text": "同一次聊天里忘的。开头的约定，被后面三十轮冲淡了。"
+          },
+          "wrong:repo": {
+            "text": "整个仓库都读进了主线。这些原文，非得放在主线里吗？"
+          },
+          "other": {
+            "text": "再看一眼现象，它是在什么时候出的问题？"
+          },
+          "revealed": {
+            "text": "你看我这一份。城市为空就拦，错误里带一个能照着写的例子。三段现象，分别缺跨会话记忆、上下文管理、subagent 隔离。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "这三段检查，哪行有问题",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三段代码，每段有一行会坑你。你先点出来。第一段，拦下就抛异常，循环崩了。改成把错误交回去。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二段，错误交回去了，却没标成错误。模型以为那句话是天气。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三段最隐蔽，城市空着，就偷偷填一个。用户在珀斯，你给他报布里斯班的雨。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "带走三句话。第一句，prompt 管偏好，hook 管必须。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，拦下以后，把错误交回去，让它自己改。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，看 trace 先认病。停不下来、停早了、塞满了、隔天忘、聊长了忘，五样，各有各的药。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "域 1 学完了，给自己鼓个掌。明天回到第一天那个“显示完成”的 bug，我们把它讲透。"
+        }
+      ]
+    }
+  ]
+}

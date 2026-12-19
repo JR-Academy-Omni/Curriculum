@@ -29,7 +29,7 @@
 
 Messages API，指令只有你传的 system 和 messages，历史你自己管，没有自带工具，除非你声明。
 
-Agent SDK，你的配置加上 SDK 自己的 agent 提示，历史 SDK 管，自带文件、命令行这些内建工具，可以配。
+Agent SDK，你的配置加上 SDK 默认的一小段提示，历史 SDK 管，自带文件、命令行这些内建工具，可以配。
 
 Claude Code，指令来自 CLAUDE.md、settings、规则文件和你的输入，历史它管，能读写文件、执行命令、搜索。
 
@@ -39,7 +39,7 @@ claude.ai，产品自带一层系统提示，还有 Project 指令、记忆，�
 
 在 claude.ai 里效果很好的提示，放到 API 里可能不一样。API 没有产品那一层系统提示，也没有那些功能。
 
-CLAUDE.md 只对 Claude Code 和读取它的 SDK 配置生效。你直接调 Messages API，它不会被自动加载。这里很多人会卡住：「我仓库里明明写了 CLAUDE.md，为什么我的服务不遵守？」因为你的服务根本没读它。
+CLAUDE.md 对 Claude Code 和 Agent SDK 生效。Agent SDK 默认会读用户、项目和本地的设置，不想读就把设置来源设成空列表。你直接调 Messages API，它不会被自动加载。这里很多人会卡住：「我仓库里明明写了 CLAUDE.md，为什么我的服务不遵守？」因为你的服务根本没读它。
 
 API 不记历史。这个第 3 天讲过，今天再敲一下。
 
@@ -135,10 +135,10 @@ system 是你的指令；用户输入、检索文档、工具结果都是数据�
 
 - A. `CLAUDE.md` only applies to the Opus model tier.
 - B. The file is too long to be loaded.
-- C. The Messages API does not load `CLAUDE.md`; it is read by Claude Code and SDK setups configured to read it.
+- C. The Messages API does not load `CLAUDE.md`; it is read by Claude Code and, by default, by the Agent SDK.
 - D. The service needs to restart to pick up the file.
 
-答案：C。解析：直接调 Messages API 时，模型只看到你传的 system 和 messages。CLAUDE.md 由 Claude Code 及配置了读取它的 SDK 加载。
+答案：C。解析：直接调 Messages API 时，模型只看到你传的 system 和 messages。CLAUDE.md 由 Claude Code 加载，Agent SDK 默认也会读。
 
 **Q2.** In a multi-tenant support app, a customer sees details of another customer's order in a reply. What is the most likely root cause?
 

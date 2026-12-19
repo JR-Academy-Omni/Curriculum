@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d12-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 12 · 配置分层：一处改动影响谁",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 12,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-12.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "CLAUDE.md 一层层叠加，是说明；权限规则和 hook 是强制的",
+      "改哪一层，就影响哪一层的人：项目共享层管全组和 CI，用户层只管你自己",
+      "模型、prompt、plugin 都锁住版本，升级当成一次发布"
+    ],
+    "quiz": [
+      {
+        "id": "q1-forbid",
+        "slideId": "duel",
+        "question": "A company wants to make sure no engineer can allow a certain command in any project. Where should the rule go?",
+        "questionZh": "公司要保证，任何工程师在任何项目里都放行不了某条命令。规则该放哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In every project's CLAUDE.md.",
+            "labelZh": "每个项目的 CLAUDE.md 里。"
+          },
+          {
+            "id": "b",
+            "label": "In each engineer's user settings, checked once a month.",
+            "labelZh": "每个人的用户设置里，每月查一次。"
+          },
+          {
+            "id": "c",
+            "label": "In managed settings.",
+            "labelZh": "组织管理的设置里。"
+          },
+          {
+            "id": "d",
+            "label": "In a team wiki page.",
+            "labelZh": "团队的 Wiki 页面里。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "组织管理的设置优先级最高，个人改不了。CLAUDE.md 是说明，用户设置自己能改。",
+        "explanationEn": "Managed settings have the highest precedence and individuals cannot override them."
+      },
+      {
+        "id": "q2-alias",
+        "slideId": "pin",
+        "question": "A production service calls a model alias that moves to newer versions. Summaries suddenly become longer, though no code changed. What would have prevented this?",
+        "questionZh": "生产服务用的是一个会指向新版本的别名。代码没改，摘要突然变长了。怎样能避免？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Pinning a model ID and testing before each switch.",
+            "labelZh": "锁定模型 ID，换之前先测。"
+          },
+          {
+            "id": "b",
+            "label": "Raising the output limit for every request.",
+            "labelZh": "把每个请求的输出上限调高。"
+          },
+          {
+            "id": "c",
+            "label": "Telling users to report problems sooner.",
+            "labelZh": "让用户早点反馈问题。"
+          },
+          {
+            "id": "d",
+            "label": "Restarting the service every night.",
+            "labelZh": "每天夜里重启服务。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "别名会动，具体的 ID 不动。锁住它，换版本之前先跑一遍测试，变化就在上线前看到了。",
+        "explanationEn": "An alias moves; a model ID does not. Pin the ID and run your tests before switching."
+      },
+      {
+        "id": "q3-scope",
+        "slideId": "who",
+        "question": "A developer adds a formatter hook to the project's shared settings and commits it. Who is affected?",
+        "questionZh": "开发者在项目共享设置里加了一个格式化 hook，并且提交了。影响谁？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only the developer.",
+            "labelZh": "只有他自己。"
+          },
+          {
+            "id": "b",
+            "label": "Only the CI pipeline.",
+            "labelZh": "只有 CI。"
+          },
+          {
+            "id": "c",
+            "label": "Every engineer in the company, in all repositories.",
+            "labelZh": "全公司所有仓库的工程师。"
+          },
+          {
+            "id": "d",
+            "label": "Everyone who uses the repository, and CI.",
+            "labelZh": "用这个仓库的所有人，还有 CI。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "共享设置跟着仓库走，谁拉了代码，谁就受影响，跑这个仓库的 CI 也一样。",
+        "explanationEn": "Shared settings travel with the repository, so teammates and its CI runs are affected."
+      },
+      {
+        "id": "q4-guidance",
+        "slideId": "layers",
+        "question": "CLAUDE.md says \"Never edit files in /legacy.\" The agent edits one anyway. What is the best fix?",
+        "questionZh": "CLAUDE.md 写着“别动 /legacy 里的文件”，agent 还是改了一个。最好怎么修？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Write the sentence in capital letters.",
+            "labelZh": "把这句话改成大写。"
+          },
+          {
+            "id": "b",
+            "label": "Add a permission rule that denies edits there.",
+            "labelZh": "加一条权限规则，禁止改那里。"
+          },
+          {
+            "id": "c",
+            "label": "Repeat the sentence in every section of the file.",
+            "labelZh": "在文件的每一节里都重复一遍。"
+          },
+          {
+            "id": "d",
+            "label": "Delete CLAUDE.md.",
+            "labelZh": "删掉 CLAUDE.md。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "CLAUDE.md 是说明，会尽量照做，不保证。绝不许的事，用权限规则拦。",
+        "explanationEn": "CLAUDE.md is guidance. A permission rule is enforced."
+      },
+      {
+        "id": "q5-ci",
+        "slideId": "who",
+        "question": "A prompt file works locally but CI behaves differently. Which check is most useful first?",
+        "questionZh": "同一份提示文件，本地好好的，CI 里表现不一样。先查什么最有用？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whether the prompt is polite enough.",
+            "labelZh": "提示词够不够客气。"
+          },
+          {
+            "id": "b",
+            "label": "Whether the model has become worse.",
+            "labelZh": "模型是不是变差了。"
+          },
+          {
+            "id": "c",
+            "label": "Whether the local setup relies on files that were never committed.",
+            "labelZh": "本地是不是用了没提交的配置文件。"
+          },
+          {
+            "id": "d",
+            "label": "Whether the CI server has enough disk space to store more model answers.",
+            "labelZh": "CI 的硬盘够不够存更多回答。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "用户层和本地层的配置，CI 读不到。先对一对，两边到底各读了哪几份。",
+        "explanationEn": "CI cannot see user-level or local files. Compare what each side actually loads."
+      }
+    ],
+    "next": "Day 13 · Claude 是怎么写出答案的"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "“我明明禁掉了，它怎么还跑？”这句话，只要团队一起用 Claude Code，你早晚会听到。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "答案几乎都一样：写错地方了。今天把地方讲清楚。"
+        },
+        {
+          "id": "welcome-03",
+          "text": "下课带走一张表：改了什么，影响谁。以后出怪事，你拿出来对一对就行。"
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "四张纸，叠在一起",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "layers-01",
+          "text": "先看 CLAUDE.md。它分四层，你一张一张放上去，看最后模型读到什么。"
+        },
+        {
+          "id": "layers-02",
+          "text": "公司的，项目的，你自己的，还有只在这台机器上的。它们不是谁盖过谁，是叠在一起，全都读到。"
+        },
+        {
+          "id": "layers-03",
+          "text": "叠在一起就有个麻烦。公司说用英文写提交信息，你自己那张说用中文，两句它都看到了，听谁的，说不准。"
+        },
+        {
+          "id": "layers-04",
+          "text": "所以记住，CLAUDE.md 是说明，它会尽量照做，但没有保证。绝不许的事，别写在这儿。"
+        }
+      ]
+    },
+    {
+      "id": "duel",
+      "title": "五个地方，谁说了算",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "duel-01",
+          "text": "绝不许的事写在 settings 里，这里就有输赢了。同一项设置，五个地方都能写。你打开几个，看谁赢。"
+        },
+        {
+          "id": "duel-02",
+          "text": "最高的是组织管理的设置，谁也盖不过。接着是命令行参数，再是项目本地，项目共享，最后才是你的用户设置。"
+        },
+        {
+          "id": "duel-03",
+          "text": "有一个例外要知道。允许清单这类列表，会合在一起，不是谁替掉谁。"
+        },
+        {
+          "id": "duel-04",
+          "text": "所以公司真想禁一件事，就放最上面那层，个人改不了。"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "title": "改这里，谁会受影响？",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "who-01",
+          "text": "现在换个角度。你改了一个地方，点一下，看哪些人的灯亮了。"
+        },
+        {
+          "id": "who-02",
+          "text": "项目共享的，跟着仓库走，全组都亮，CI 也亮。用户层的、本地的，只有你自己亮。"
+        },
+        {
+          "id": "who-03",
+          "text": "组织管理的，全公司都亮。CI 命令行里的参数，只有 CI 亮。"
+        },
+        {
+          "id": "who-04",
+          "text": "以后听到“我本地好好的，CI 里不行”，先看这盏灯。多半是配置写在你自己那层，没提交。"
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "title": "别让版本自己动",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pin-01",
+          "text": "再锁住三样东西。先说模型。拖一下日期，看两个服务各用的是哪个版本。"
+        },
+        {
+          "id": "pin-02",
+          "text": "上面那个写的是别名，新版本一出，它自己就挪过去了。代码没动，摘要突然变长，你都不知道为什么。"
+        },
+        {
+          "id": "pin-03",
+          "text": "下面那个写的是具体的 ID，一直不动。想换，先跑一遍测试，再切。现在的新模型，ID 里不带日期，但它一样是固定的版本，别看错了。"
+        },
+        {
+          "id": "pin-04",
+          "text": "另外两样，prompt 进版本管理，和分数对得上。团队共用的 plugin，指定版本，别让它自己更新。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "他明明禁掉了",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "同事在自己的用户设置里，禁止 Claude Code 跑数据库迁移。一周后，CI 里还是跑了一次。你说，为什么？"
+        }
+      ],
+      "practice": {
+        "id": "migration",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。规则没失效，它只是不在 CI 那台机器上。想管住全组，提交到项目共享设置里。"
+          },
+          "wrong:suggestion": {
+            "text": "权限规则是强制的，不是建议。想一想，CI 那台机器，看得到他的用户设置吗？"
+          },
+          "wrong:bypass": {
+            "text": "CI 不会自动绕过所有规则。它只是按自己读到的来。它读到了哪几份？"
+          },
+          "wrong:model": {
+            "text": "模型换哪个版本，权限规则都一样管用。问题在规则放在哪儿。"
+          },
+          "other": {
+            "text": "差一点。想想刚才那几盏灯，用户层改了，谁的亮了？"
+          },
+          "revealed": {
+            "text": "答案是 C。用户设置只在他自己的电脑上，CI 读不到。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "我填一张影响表",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "我拿自己的项目填四行。你先猜影响谁，再点开看。第一行，仓库的 CLAUDE.md 里加一句，提交信息用英文。全组，加 CI。"
+        },
+        {
+          "id": "demo-02",
+          "text": "第二行，我的用户设置里，允许跑测试不用问。只有我。"
+        },
+        {
+          "id": "demo-03",
+          "text": "第三行，项目共享设置里加 hook，改完文件就格式化。全组加 CI，而且是强制的。"
+        },
+        {
+          "id": "demo-04",
+          "text": "第四行，CI 命令行里，指定能用哪些工具。只有 CI。四行填完，以后谁改了什么，一眼就清楚。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "填你的影响表",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你，四种改动，各自影响谁。"
+        },
+        {
+          "id": "practice-02",
+          "text": "最后一步，去搜一下你的项目，模型名写在哪儿，是具体的 ID，还是会动的别名。把它记下来。"
+        }
+      ],
+      "practice": {
+        "id": "impact",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "表有了。把模型名那一行放进待办，下次换版本，先跑测试再切。"
+          },
+          "wrong:shared": {
+            "text": "它提交进仓库了。谁会拉这个仓库？机器算不算？"
+          },
+          "wrong:user": {
+            "text": "这份文件在他自己的主目录里，别人拉代码，拉得到它吗？"
+          },
+          "wrong:ci": {
+            "text": "参数写在流水线的命令里，同事在自己电脑上跑，会带上它吗？"
+          },
+          "wrong:ban": {
+            "text": "要“谁都改不了”。哪一层，是个人碰不到的？"
+          },
+          "other": {
+            "text": "想想这份文件住在哪儿，谁能读到它。"
+          },
+          "revealed": {
+            "text": "你看我这一份。共享设置管全组和 CI，用户设置只管自己，命令行参数只管 CI，全公司要禁的放组织管理。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三个念头，翻过来看",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三个念头，翻过来看。第一个，团队的规矩，写在我自己的设置里。只有你自己守规矩。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二个，绝不许的事，写进 CLAUDE.md。那是说明，要用权限规则，或者 hook。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三个，生产用别名，自动用最新的，多好。新版本行为会变，先测，再换。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "带走三句话。第一句，CLAUDE.md 是说明，权限和 hook 才强制。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，改哪一层，就影响哪一层的人。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，模型、prompt、plugin，锁住版本。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "域 2 学完了，它是全卷最重的一块，你扛下来了。明天换个话题，Claude 到底是怎么把一个字一个字写出来的。"
+        }
+      ]
+    }
+  ]
+}
