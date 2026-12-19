@@ -42,7 +42,7 @@ function ThreeSlide() {
 const PAGE_TOKENS = 400;
 function FullSlide() {
   const step = useStep("full");
-  const [pages, setPages] = useState(50);
+  const [pages, setPages] = useState(100);
   const tokens = pages * PAGE_TOKENS, fits = tokens < 200000;
   const size = tokens >= 10000 ? `${+(tokens / 10000).toFixed(1)} 万` : String(tokens);
   return (
@@ -198,7 +198,7 @@ function MixSlide() {
   return (
     <Frame slideId="mix" eyebrow="讲解 · 混合检索" title="意思和字面，两种搜法一起用" compact>
       <Pills label="客户搜什么" value={a.id} onPick={setMine} options={ASKS.map((x) => ({ id: x.id, text: `客户搜：${x.q}` }))} />
-      <div className="two mix13">{([["语义检索", "看意思", a.sem, "sky"], ["关键词检索 BM25", "看字面", a.key, "sunshine"]] as const).map(([n, how, r, tone]) => <div key={n + a.id} className={`tone-${tone} ${r.ok ? "ok" : "no"} pop`}><b>{n}<small>{how}</small></b>{r.hits.map((h) => <p key={h}>{h}</p>)}<em>{r.say}</em></div>)}</div>
+      <div className="two mix13">{([["语义检索", "看意思", a.sem, "sky"], ["关键词检索", "看字面，常用 BM25 排序", a.key, "sunshine"]] as const).map(([n, how, r, tone]) => <div key={n + a.id} className={`tone-${tone} ${r.ok ? "ok" : "no"} pop`}><b>{n}<small>{how}</small></b>{r.hits.map((h) => <p key={h}>{h}</p>)}<em>{r.say}</em></div>)}</div>
       <div className={`rates13 ${show(step, 3)}`}><small>该找到却没进前 20 的比例，官方在自己的资料上测的</small>{RATES.map(([n, v, w], i) => <div key={n}><span>{n}</span><i><em className={i === 3 ? "best" : ""} style={{ width: `${w}%` }} /></i><b>{v}</b></div>)}</div>
     </Frame>
   );
@@ -255,7 +255,7 @@ const CheckSlide = () => (
 const SETS = [
   { tone: "sky", title: "客服知识库", facts: ["30 万篇，每周更新几百篇", "客户等着，两秒内要答"], pick: "预建 RAG", why: "大、比较稳定、一步就能找到。片段离开标题认不出产品，所以每块加说明", back: "混合检索；低于线就请用户补充，或转人工" },
   { tone: "mint", title: "公司代码库", facts: ["每天几十次提交", "“下单接口为什么偶尔超时？”"], pick: "agentic search", why: "变得快，问题还要顺着调用一步步追", back: "步数有上限；到了就交出已有线索" },
-  { tone: "coral", title: "公司差旅政策", facts: ["一共 40 页", "员工问报销能不能报"], pick: "全量放进上下文", why: "40 页放得下，再配上 prompt caching", back: "system prompt 写明：没写的不猜，请去问财务" }
+  { tone: "coral", title: "公司政策", facts: ["20 份，约 100 页，约 4 万 token", "员工的问题常要对照两三份"], pick: "全量放进上下文", why: "离 20 万 token 还远，放得下，再配上 prompt caching", back: "system prompt 写明：没写的不猜，请去问财务" }
 ];
 function DemoSlide() {
   const step = useStep("demo");
@@ -285,7 +285,7 @@ const PracticeSlide = () => <Frame slideId="practice" eyebrow="你来做" title=
 
 /* ───────────── story ───────────── */
 
-const MARKS = [{ tone: "coral", k: "多大", t: "20 份政策，十几万字" }, { tone: "sunshine", k: "多久变", t: "一年改一两次" }, { tone: "sky", k: "要几步", t: "一个问题，常要对照两三份" }];
+const MARKS = [{ tone: "coral", k: "多大", t: "20 份政策，约 4 万 token" }, { tone: "sunshine", k: "多久变", t: "一年改一两次" }, { tone: "sky", k: "要几步", t: "一个问题，常要对照两三份" }];
 function StorySlide() {
   const step = useStep("story");
   const { isClassroom } = useLesson();
