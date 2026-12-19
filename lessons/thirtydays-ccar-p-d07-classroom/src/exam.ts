@@ -4,20 +4,20 @@ import type { ExamItem } from "./components/play";
 export const EXAM_ITEMS: ExamItem[] = [
   {
     "id": "q1",
-    "question": "A platform must put 2 million product reviews per day into three sentiment labels. Nobody waits for the results and the budget is tight. Which choice is most appropriate?",
-    "questionZh": "平台每天要给 200 万条商品评论打情感标签，三类。没人等结果，预算紧。怎么选最合适？",
+    "question": "An airline must sort 3 million customer comments from the past year into five topic labels for a yearly report. Nobody is waiting on the results and the budget is fixed. Which choice is most appropriate?",
+    "questionZh": "航空公司要把过去一年的三百万条客户留言分成五个主题，做年度报告。没人等结果，预算固定。怎么选最合适？",
     "options": [
       {
-        "label": "The largest tier, since it gives the most accurate labels of all",
+        "label": "The largest tier, since it labels most accurately",
         "labelZh": "最大档位，它的标签最准"
       },
       {
-        "label": "A different tier for each review, picked at random to spread the risk",
-        "labelZh": "每条评论随机换一个档位，分散风险"
+        "label": "A different tier for each comment, chosen at random to spread the risk",
+        "labelZh": "每条留言随机换一个档位，分散风险"
       },
       {
-        "label": "Extended thinking on the largest tier for every single review",
-        "labelZh": "最大档位，每条评论都开 extended thinking"
+        "label": "Extended thinking on the largest tier for every single comment",
+        "labelZh": "最大档位，每条留言都开 extended thinking"
       },
       {
         "label": "A lightweight tier, since the task is simple and the volume is huge",
@@ -25,7 +25,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 3,
-    "explanation": "没人等，延迟不紧。任务简单，质量也不紧。最紧的是成本。"
+    "explanation": "没人等，延迟不紧。五个主题的分类，质量也不紧。最紧的是成本。"
   },
   {
     "id": "q2",
