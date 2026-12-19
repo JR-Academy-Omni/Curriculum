@@ -4,7 +4,7 @@
 - **对应考点**：Domain 5 · Configuration and Knowledge Management（15%）· Connector and Knowledge Management
 - **学完能做到**：权衡连接 Google Drive、Gmail 等来源和直接上传；保持知识新鲜、没有噪音
 - **今天的小练习**：给你的 Project 知识源做一次清点：哪些该连、哪些该传、哪些该删、谁负责更新。用昨天配的那个 Project；每份资料一行，写清更新日期、处理决定和负责人，就算完成
-- **时长**：约 15 分钟
+- **时长**：约 16 分钟
 
 ## 旁白剧本
 

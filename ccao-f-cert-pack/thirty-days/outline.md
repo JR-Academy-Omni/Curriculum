@@ -1,6 +1,6 @@
 # 30 天突破 Claude 认证 Associate（CCAO-F）· 课程大纲
 
-> 本目录是 CCAO-F 的 30 天版：每天一节课，约 15 分钟，一个当天做完的小练习。每天的旁白剧本在同目录 `day-01.md` … `day-30.md`。
+> 本目录是 CCAO-F 的 30 天版：每天一节课，讲课 15 到 19 分钟，一个当天做完的小练习。每天的旁白剧本在同目录 `day-01.md` … `day-30.md`。
 >
 > 考试事实只取自 [`../../CLAUDE_CERT_FAMILY.md`](../../CLAUDE_CERT_FAMILY.md) 和 [`../SYLLABUS_OFFICIAL.md`](../SYLLABUS_OFFICIAL.md)（官方 Exam Guide v1.1，2026-12-07 起适用）。课里所有练习题都是匠人自己出的，不是官方真题，也不改写官方样题。
 
@@ -96,10 +96,10 @@
 每个 `day-NN.md` 都分两部分：
 
 1. **当天信息**：对应考点、学完能做到、当天小练习。
-2. **旁白剧本**：小飞老师一个人讲，约 15 分钟。段落顺序和现有 30 天课堂的 `narration/script.json` 一致，方便以后转成课件：开场（`welcome`）→ 讲解（`idea`）→ 课堂提问（`check`）→ 老师演示（`demo`）→ 你来做（`practice`）→ 这里很多人会卡住（`pitfalls`）→ 小结（`wrap`）。剧本后面附当天小测，题干和选项用英文（考试语言），解析用中文。
+2. **旁白剧本**：小飞老师一个人讲，补全后的课件旁白 15 到 19 分钟。段落顺序和现有 30 天课堂的 `narration/script.json` 一致，方便以后转成课件：开场（`welcome`）→ 讲解（`idea`）→ 课堂提问（`check`）→ 老师演示（`demo`）→ 你来做（`practice`）→ 这里很多人会卡住（`pitfalls`）→ 小结（`wrap`）。剧本后面附当天小测，题干和选项用英文（考试语言），解析用中文。
 
 ## 本轮没有做的（交付说明）
 
-- 没有课堂课件、没有配音、没有网页 Day 课文，也没有登记到 `jr-ai-learning` 的逐日安排（`plans/*.json`）。转成正式 30 days 系列时，先按 `thirty-days-series` Skill 建逐日安排，再做课件和配音。
-- Day 28、29 的整卷模考题目来自考证匠的 CCAO-F 模考，剧本里只讲怎么做、怎么复盘。上线前要确认考证匠里有两套能对上 v1.1 六个域的 70 题模考。
+- 30 天课堂课件已经做好（`lessons/thirtydays-ccao-f-dNN-classroom`），课件旁白以课件里的 `narration/script.json` 为准。没有配音、没有网页 Day 课文，也没有登记到 `jr-ai-learning` 的逐日安排（`plans/*.json`）。转成正式 30 days 系列时，先按 `thirty-days-series` Skill 建逐日安排，再做课件和配音。
+- 第 15 天的阶段测试和第 28、29 天的两套整卷已经出好，放在 `exams/`，题数、时间和各域比例见 `exams/README.md`。还没有导入网站，学员做题的入口、计时和各域得分页也还没有。
 - 报名准入里的公司域名邮箱是否已挂在匠人的 partner record 上，`CLAUDE_CERT_FAMILY.md` 写着尚未核实；Day 1 的说法按“账号准备需要时间、今天就启动”处理，没有承诺具体天数。

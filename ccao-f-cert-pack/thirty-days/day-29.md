@@ -4,7 +4,7 @@
 - **对应考点**：Domain 1–6 全覆盖 · 补漏与第二次整卷检验
 - **学完能做到**：用第二套模考检验补漏效果，看两套是否都稳定在及格线以上
 - **今天的小练习**：做第二套模考，对比两次各域得分，给最弱的域安排考前复习。对比表按域列两次正确率和“知道但判断错、读题失误”的数量；最后写出最弱域的复习安排：看哪几天的课、重做哪些题、各花多久。
-- **时长**：约 15 分钟（讲怎么做；整卷本身要另外留出 120 分钟和复盘时间）
+- **时长**：约 16 分钟（讲怎么做；整卷本身要另外留出 120 分钟和复盘时间）
 
 ## 旁白剧本
 
@@ -46,7 +46,7 @@
 
 两次模考都稳定在你自己满意的水平；没有哪个域明显塌掉；时间有富余。这样可以去。
 
-我要诚实告诉你两件事。平台模考不是官方题库，分数不能换算成官方量表分。而且没有任何资料能保证通过，官方考纲自己也是这么写的。
+我要诚实告诉你两件事。这套模考不是官方题库，分数不能换算成官方量表分。而且没有任何资料能保证通过，官方考纲自己也是这么写的。
 
 如果权重最大的两个域，域 2 输出评估和域 4 工作流设计，还在一半上下徘徊，我的建议是把考试往后改几天，别硬上。改期线上监考最晚考前 1 小时，考场最晚考前 48 小时，改期保留原价。你有余地的时候改，比晚了再改好得多。
 
@@ -110,7 +110,7 @@
 
 ## 小测
 
-> 今天不做整卷（整卷在考证匠的 CCAO-F 模考里做），这里是 3 道错因复盘练习题。题干和选项用英文，解析用中文，全部为匠人原创。
+> 今天不做整卷（整卷是 `exams/mock-b.json`），这里是 3 道错因复盘练习题。题干和选项用英文，解析用中文，全部为匠人原创。
 
 **1.** On her second mock exam, a learner's Domain 4 score did not change, but her error table shows almost every miss was a misread last line of the question. What is the best next step?
 
@@ -128,7 +128,7 @@
 - C. That mock scores convert directly to the official scale, so she can book the exam.
 - D. That she should skip Domain 2 review and focus on her strongest domain.
 
-**答案：A**。同一种干扰项反复被选，是模式性的判断错误，要在考前针对性练习。B 域 2 权重 20%，是权重最高的域。C 平台模考分数不能换算量表分。D 放弃弱域不对症。
+**答案：A**。同一种干扰项反复被选，是模式性的判断错误，要在考前针对性练习。B 域 2 权重 20%，是权重最高的域。C 模考分数不能换算量表分。D 放弃弱域不对症。
 
 **3.** A learner must decide whether to keep her exam date after two mock exams. Both are comfortably high by her own standard, no domain collapsed, and she finished with time to spare. What is the most reasonable view?
 

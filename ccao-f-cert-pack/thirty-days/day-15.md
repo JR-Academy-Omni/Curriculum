@@ -4,7 +4,7 @@
 - **对应考点**：Domain 1 · Task Definition and Prompting（15%）、Domain 2 · Output Evaluation and Quality Control（20%）、Domain 3 · Capability, Model, and Context Selection（15%）· 前三个域综合
 - **学完能做到**：用 15 道题检验 Domain 1–3，按错因归类
 - **今天的小练习**：限时做 15 题，填一张错因表：没读懂题、概念混、被干扰项带偏。做法：计时 25 分钟做完下面 15 题，不查资料；对完答案后，每道错题在表里记一行（题号 / 错因属于三类里的哪一类 / 一句话写下正确的思路），做完表算完成。
-- **时长**：约 15 分钟（讲解和复盘）+ 约 25 分钟（做题）
+- **时长**：约 16 分钟（讲解和复盘）+ 约 25 分钟（做题）
 
 ## 旁白剧本
 
@@ -112,150 +112,148 @@ Domain 3，先分清是规则、做法、还是计算，再分清是换档位还
 
 ## 小测
 
-> 题干和选项用英文（考试语言），解析用中文。全部为匠人原创练习题。
+> 和 `exams/stage-day15.json` 是同一套题，课件里用的也是它。题干和选项用英文（考试语言），解析用中文。全部为匠人原创。
 
 ### Domain 1 · Task Definition and Prompting
 
-**1.** A training company's operations lead asks Claude to write a complete 25-page onboarding manual in a single request. The result is long, but every section is shallow and some sections repeat each other. What is the best way to get a better result?
+**1.** A 25-page onboarding manual was written in one request. It is long, but the sections are shallow and some repeat. What is the best way to improve it?
 
-- A. Ask Claude to rewrite the manual with more detail in the same single request.
-- B. Ask for an outline first, confirm the structure, then write section by section with a check after each one, and finish with a consistency review.
-- C. Switch to the most capable model and send the same request again.
-- D. Ask Claude to shorten the manual to 10 pages so that it stays focused.
+- A. Ask for the same manual again, with more detail in every section.
+- B. Agree on an outline, then write and check one section at a time.
+- C. Send the same request again, using the most capable model.
+- D. Ask for a 10-page version, so that the manual stays focused.
 
-**答案：B**。交付物大、出错贵，就拆成大纲、分章节写、每步检查，最后通读找矛盾。A 一步到位的要求不变，只会得到更长的浅内容。C 不是能力问题，是任务没拆。D 压短只是回避问题。
+**答案：B**。篇幅大的活要拆开做：先把大纲定下来，再逐节写、逐节核对，每一节都能得到足够的篇幅和检查。一口气写 25 页，长度有了，深度不会自己出现。
 
-**2.** A marketing team needs 40 product descriptions that all follow the same tone and the same three-part structure. Claude's drafts keep varying in tone and length. Which action is most likely to fix this?
+**2.** Forty product descriptions must share one tone and one three-part structure. The drafts keep varying. Which action is most likely to fix this?
 
-- A. Tell Claude to "be more consistent" at the end of each request.
-- B. Ask Claude to review all 40 drafts for consistency after they are written.
-- C. Use a higher effort setting for each description.
-- D. Provide one or two approved descriptions as examples and state the structure and length limits.
+- A. Add the words "be more consistent" to the end of each request.
+- B. Review all forty drafts for consistency after they are written.
+- C. Use a higher effort setting for each of the descriptions.
+- D. Give one or two approved examples and state the structure.
 
-**答案：D**。要固定样式，最有效的办法是给范例并写明结构和长度。A 一句“更一致”没有给 Claude 任何标准。B 让它自评一致性，标准仍没定。C effort 不能补上缺失的样式信息。
+**答案：D**。要统一的样子，最直接的办法就是拿样子给它看：一两条批准过的范例，加上明确的结构。只说“一致一些”，它不知道要和谁一致。
 
-**3.** After six rounds of edits, a project manager's email draft has become messy: Claude alternates between a formal and a casual tone, and sometimes reintroduces a sentence that she had removed. What is the best next step?
+**3.** After six rounds of edits, an email draft switches between two tones, and a deleted sentence keeps returning. What is the best next step?
 
-- A. Start a new conversation and state the final requirements once, clearly, including tone and length.
-- B. Add a new message that says "stop changing the tone".
-- C. Ask Claude to explain why it keeps changing the tone.
-- D. Continue editing until the draft settles.
+- A. Start a new chat and state the final requirements once.
+- B. Add another message that says "stop changing the tone."
+- C. Ask Claude to explain why the tone keeps changing.
+- D. Continue with small edits until the draft settles down.
 
-**答案：A**。对话里堆了互相矛盾的要求，重开并一次写清最终要求最快。B 继续追加指令，旧内容还在。C 解释原因不能解决混乱。D 继续改只会越改越乱。
+**答案：A**。六轮改下来，对话里堆满了互相矛盾的旧要求，它在不同的指令之间摇摆。最干净的办法是重开一个对话，把最终要求一次写全。
 
-**4.** An HR coordinator gives Claude the text of the company's leave policy and asks for a summary for managers. She must be able to confirm that every statement comes from the policy and nothing is added. Which instruction best supports this?
+**4.** Claude will summarize a leave policy for managers. The summary must add nothing that the policy does not say, and this must be easy to verify. Which instruction is best?
 
-- A. "Summarize in a friendly tone for managers."
-- B. "Summarize the policy and keep it under 200 words."
-- C. "Summarize the policy and mark each statement with the section of the policy it comes from."
-- D. "Summarize the policy, and add general good practice where the policy is silent."
+- A. Summarize the policy in a friendly tone for busy managers.
+- B. Summarize the policy and keep it below two hundred words.
+- C. Summarize it and cite the policy section for each statement.
+- D. Summarize it and add good practice where the policy is silent.
 
-**答案：C**。要求标出每句话出自哪一段，她才能逐句核对。A 只管语气。B 只管长度。D 鼓励加入政策以外的内容，与“不能多加”相反。
+**答案：C**。题目有两个要求：不能多加，还要好核对。每句都标出出自制度哪一条，既逼它只写制度里有的，也让你能逐句对着原文查。
 
-**5.** A team leader asks Claude for a short message to post in the team chat announcing a schedule change. The reply is accurate but three long paragraphs in a formal tone. Which is the most likely missing element?
+**5.** A team lead asked for a chat message about a schedule change. The reply is accurate, but it is three formal paragraphs. What was most likely missing from the request?
 
-- A. A more capable model.
-- B. Constraints on length, tone and channel, such as "two sentences, friendly, for a team chat".
-- C. A longer request with more background about the company's history.
-- D. A new conversation, because the answer is too long.
+- A. The company's history and the background of the team.
+- B. Limits on length and tone, and the channel it is for.
+- C. A request for the most capable model that is available.
+- D. A fresh conversation without any of the earlier messages.
 
-**答案：B**。内容正确、形式不对，缺的是约束和格式：长度、语气、渠道。A 能力不是问题。C 公司历史与形式无关。D 重开不会自动改变长度和语气。
+**答案：B**。内容对、样子不对，说明请求里缺的是约束：要多长，用什么语气，发在哪儿。聊天消息和正式邮件的写法本来就不一样。
 
 ### Domain 2 · Output Evaluation and Quality Control
 
-**6.** A team lead used Claude for two things this week: brainstorming names for an internal social event, and summarizing a supplier contract's payment clauses. Finance will rely on the contract summary to approve payments. Which review plan fits best?
+**6.** Claude listed names for an internal party and summarized a contract's payment terms. Finance will pay based on the summary. Which review plan fits best?
 
-- A. Check both with the same depth, line by line.
-- B. Skim the contract summary and check the event names carefully.
-- C. Skim the event names, and check the contract summary against the contract itself, with the contract owner confirming the payment terms.
-- D. Ask Claude to confirm that both outputs are correct.
+- A. Check both of them line by line, with the same depth.
+- B. Skim the payment summary and study the party names.
+- C. Ask Claude to confirm that both of them are correct.
+- D. Skim the names; check the payment terms at the source.
 
-**答案：C**。核实深度看出错的后果：内部起名字几乎没有后果，扫一眼；合同付款条款影响付款，要对照原文并由负责人确认。A 两者同样深，浪费精力。B 把力度放反了。D 让 Claude 自己确认，不算核实。
+**答案：D**。核对的力度要跟后果挂钩。名字不合适，换一个就是；付款条款错了，真金白银会付错。所以名字扫一眼，付款条款要回到合同原文去对。
 
-**7.** A sales operations analyst needs Claude's output pasted into a spreadsheet and later imported into the CRM, one row per customer with fixed columns. Which output form is best?
+**7.** Customer data from Claude will be imported into a CRM, one row per customer with fixed columns. Which output form is best?
 
-- A. A structured format such as a table or CSV with the fixed columns.
-- B. A friendly paragraph describing each customer.
-- C. An Artifact containing a styled page.
-- D. A short answer inside the chat, repeated for each customer.
+- A. A CSV table that uses exactly the required columns.
+- B. A friendly paragraph that describes each customer.
+- C. A styled page that shows the customers as cards.
+- D. A separate chat reply for every customer in the list.
 
-**答案：A**。要导入系统的数据用结构化格式。B 段落没法直接导入。C 做好看的页面不是需求。D 逐条聊天回答，不利于批量导入。
+**答案：A**。要导进系统的数据，需要结构化的表，列名和顺序都要固定。好看的页面和文字段落人看着舒服，系统却读不进去。
 
-**8.** Claude summarizes three meeting notes provided by a project manager. The summary says the launch was decided for 12 March, but the manager remembers it being 19 March. What is the best way to resolve this?
+**8.** A summary says that the launch is on 12 March. The manager, who has the meeting notes, remembers 19 March. How should the date be settled?
 
-- A. Ask Claude "Are you sure?" and accept its answer.
-- B. Ask the same question in a new chat and pick the date that appears more often.
-- C. Use the earlier date to be safe.
-- D. Go back to the relevant passage in the meeting notes and compare it with the summary.
+- A. Ask Claude whether it is sure, and accept the answer.
+- B. Ask again in a new chat and use the date that repeats.
+- C. Find the passage in the notes and compare it directly.
+- D. Use the earlier of the two dates, to be on the safe side.
 
-**答案：D**。和材料不一致，就回到材料对应段落核对。A 让它自己确认，可能再肯定一遍。B 两次都可能错。C 取早日期是猜。
+**答案：C**。原始材料就在手边，直接回到原文那一段对照，几秒钟就有答案。问它“确定吗”，只是让它给自己打分，它往往还是会说确定。
 
-**9.** A recruiter asks Claude to rank 30 candidate summaries for a role. She notices that candidates from a small set of universities are consistently placed at the top, although the job requirements do not mention universities. What is the best response?
+**9.** Claude ranked 30 candidates. Graduates of a few universities are always at the top, although the job does not mention universities. What is the best response?
 
-- A. Accept the ranking, because Claude is objective.
-- B. Ask Claude what criteria it used, compare them with the stated job requirements, and have a human reviewer make the decision.
-- C. Remove the university names and accept whatever ranking results.
-- D. Ask Claude to rank again until the top candidates change.
+- A. Accept the ranking, because a model has no preferences.
+- B. Compare its criteria with the job needs; a person decides.
+- C. Remove the university names and accept the next ranking.
+- D. Ask for new rankings until the order looks more balanced.
 
-**答案：B**。发现偏向，先问依据，对照岗位要求，最终由人判断。A 把输出当客观，是常见的误区。C 删名字不一定去掉偏向，也没人复核。D 重排到合心意，是在挑结果。
+**答案：B**。出现这种固定的偏向，要先问它依据什么排，对照岗位真正的要求，最后由人做决定。模型不是没有偏好，它会从训练数据里带来偏向。
 
-**10.** An employee asks the HR coordinator about legal entitlements in a complex parental leave situation. The coordinator asks Claude to draft the reply, and Claude's answer sounds confident and detailed. She is unsure whether it applies to this employee's contract. What should she do?
+**10.** An employee asks about legal entitlements in an unusual leave case. Claude's draft sounds confident, but HR is unsure whether it applies. What should HR do?
 
-- A. Send it, since the language is confident and detailed.
-- B. Ask Claude to double-check its own answer and send it.
-- C. Escalate to the person responsible for employment law or HR policy to confirm before replying.
-- D. Shorten the reply so that fewer claims can be wrong.
+- A. Send it, since the wording is confident and detailed.
+- B. Ask Claude to review the draft and then send it.
+- C. Shorten the draft, so that it contains fewer claims.
+- D. Have the employment law owner confirm it before replying.
 
-**答案：C**。涉及法定权益、她自己判断不了的部分，要交给有资格的人确认。A 流畅不等于正确。B 自评不算核实。D 减少断言不能保证剩下的对。
+**答案：D**。涉及法定权益，又拿不准是否适用，应该交给有资格判断的人确认，再回复。语气有把握不等于内容正确，它自己再审也一样。
 
 ### Domain 3 · Capability, Model, and Context Selection
 
-**11.** A recruiter wants Claude to help each morning with this week's unread applicant emails and an interview schedule that is updated several times a day by colleagues. Which setup is the best fit?
+**11.** A recruiter wants help each morning with unread applicant emails and an interview calendar that colleagues change several times a day. Which setup fits best?
 
-- A. Upload the schedule once at the start of the week.
-- B. Store the schedule in memory.
-- C. Create a Skill containing last week's schedule.
-- D. Use connectors to Gmail and Calendar so that Claude reads current information.
+- A. Upload the calendar once at the start of every week.
+- B. Save the interview calendar in Claude's memory.
+- C. Build a Skill that contains last week's calendar.
+- D. Connect the mailbox and calendar for current data.
 
-**答案：D**。资料在别的系统里还天天更新，用连接器读当前版本。A 上传一次，之后就旧了。B 记忆不是放日程的地方。C Skill 是做法，不是放会变的资料。
+**答案：D**。资料在别的系统里，又一直在变，用连接器读当前的。上传一次、存进记忆、装进 Skill，拿到的都是旧的那一份。
 
-**12.** An analyst asks Claude to find contradictions across five long policy documents. The fast, low-cost tier misses several. The documents are clear and the request is well written. What is the best next step?
+**12.** A low-cost tier misses several contradictions across five long policies. The request is clear and the files are current. What is the best next step?
 
-- A. Use a more capable tier or raise effort, because the task needs deeper multi-step reasoning.
-- B. Rewrite the request with a friendlier tone.
-- C. Split the documents into one-line summaries first.
-- D. Stay on the fast tier and run the same request three times.
+- A. Rewrite the request in a much friendlier tone.
+- B. Use a more capable tier, or raise the effort level.
+- C. Reduce every policy to a single line before comparing.
+- D. Run the same request on the same tier three more times.
 
-**答案：A**。请求和材料没有问题，任务需要更深的推理，才适合升级档位或提高 effort。B 语气与遗漏无关。C 一行摘要会丢掉矛盾所在的细节。D 重复跑同样的请求，不会提高能力。
+**答案：B**。请求和材料都没问题，缺的是更深的推理，这才轮到升档或调高 effort。语气没关系；压成一行会把矛盾压没；重复跑，漏的还是漏。
 
-**13.** A consultant works on a client proposal over three days. Each morning she opens a new conversation and has to re-explain the goal, the decisions already made and the options already rejected. What is the best improvement?
+**13.** A consultant works on one proposal for three days. Every morning she opens a new chat and explains the goal and past decisions from scratch. What is the best improvement?
 
-- A. Keep a single conversation open for all three days.
-- B. At the end of each day, have Claude write a handoff summary (goal, decisions, rejected options, next steps), check it, and paste it into the next conversation.
-- C. Store the full proposal in memory.
-- D. Use incognito chat so that nothing carries over.
+- A. End each day with a checked handoff note for the next chat.
+- B. Keep a single chat running for all three days without a break.
+- C. Put the entire proposal into Claude's memory every evening.
+- D. Switch to incognito chats, so that nothing is carried over.
 
-**答案：B**。分天做的任务，每天收工写交接摘要并自己核对，第二天贴进新对话。A 对话太长会跑偏。C 记忆不是放提案的地方。D 无痕聊天不保留，反而更要重讲。
+**答案：A**。分天做的活，收工写交接单，核对过再带走。一个对话拖三天容易跑偏；记忆不是放方案的地方；无痕更留不住。
 
-**14.** A teacher wants every reply Claude gives in a particular class Project to be in plain language for 12-year-old students. Where does this requirement belong?
+**14.** A teacher wants every reply in one class Project to use language that 12-year-olds understand. Where does this requirement belong?
 
-- A. In a code execution step.
-- B. In memory, so it applies to all of her conversations.
-- C. In the Project's instructions, because it is a rule that applies to everything in that Project.
-- D. In a Skill that she must invoke before each question.
+- A. In personal memory, so that it applies to all of her chats.
+- B. In a Skill that she has to call before each question.
+- C. In the Project's instructions, because it always applies.
+- D. In a code execution step that measures sentence length.
 
-**答案：C**。一直生效的规则放 Project 指令。A 代码执行是做计算的。B 放记忆会影响她所有工作，包括与这个班无关的。D Skill 需要每次调用，不符合“一直生效”。
+**答案：C**。一直生效的规则，放 Project 指令。放个人记忆，会影响她别的工作；Skill 是做某件事才用的；代码执行是用来计算的。
 
-**15.** A consultant wants to brainstorm, with no company data involved, about a personal career move. She does not want this conversation to appear in her history or influence Claude's later answers about her work. Which choice fits best?
+**15.** A manager wants to think aloud about a possible career change. No company data is involved, and she does not want it to shape later work chats. Which choice fits best?
 
-- A. Use an incognito chat for this conversation.
-- B. Use a normal chat and delete memory entries afterwards.
-- C. Put the discussion in a client's Project.
-- D. Use a Skill to keep the discussion private.
+- A. A regular chat, followed by a long memory cleanup.
+- B. An incognito chat for this single conversation.
+- C. A client Project, where she already does most work.
+- D. A Skill, because it hides the topic from her history.
 
-**答案：A**。不涉及公司数据、不想留痕也不想影响后续回答，无痕聊天正合适。B 事后清理多此一举。C 放进客户的 Project 会混进工作资料。D Skill 不是保密工具。
-
----
+**答案：B**。没有公司数据，又是一次性的，不想留痕，无痕正合适。事后清理多此一举；客户 Project 会混进私事；Skill 管做法，不管留不留痕。
 
 ## 今天配套的官方内容
 

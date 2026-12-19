@@ -4,7 +4,7 @@
 - **对应考点**：Domain 5 · Configuration and Knowledge Management（15%）· Project Configuration；Persistent-Instruction Design
 - **学完能做到**：决定每项需求放进指令、知识源还是 Skill；分清持久指令和单次 prompt；隔开不相关的工作
 - **今天的小练习**：为自己的一项重复工作配一个 Project，写出指令、列出知识源、标出哪件事交给 Skill。用你这周真做过的一件事，材料只用可以公开的内容；做到指令不超过一屏、知识源逐份列清、Skill 那一项写明步骤是什么，就算完成
-- **时长**：约 15 分钟
+- **时长**：约 17 分钟
 
 ## 旁白剧本
 

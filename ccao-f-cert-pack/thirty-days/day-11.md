@@ -4,7 +4,7 @@
 - **对应考点**：Domain 3 · Capability, Model, and Context Selection（15%）· Capability Selection
 - **学完能做到**：在 chat、Projects、Artifacts、research、代码执行分析、Skills、连接器、记忆之间选组合
 - **今天的小练习**：列出你这周的 5 件工作，每件写出用哪几样功能、为什么。做法：拿一张纸或一个文档，每件工作占三行（这件事是什么 / 用哪几样 / 为什么不用别的），至少有两件工作要用到三样及以上的组合，写完算完成。
-- **时长**：约 15 分钟
+- **时长**：约 17 分钟
 
 ## 旁白剧本
 

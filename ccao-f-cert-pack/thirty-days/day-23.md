@@ -4,7 +4,7 @@
 - **对应考点**：Domain 5 · Configuration and Knowledge Management（15%）· Configuration Lifecycle and Degradation（并连 Domain 1 · Prompt Diagnosis and Iteration）
 - **学完能做到**：判断是指令、知识过期、Skill 版本还是累积记忆出了问题，并修好
 - **今天的小练习**：拿 3 个“最近变差了”的情景，按排查顺序写出先查什么、怎么修。情景可以用下面课里讲的，也可以换成你自己遇到过的；每个情景写三行：先查哪一层、看到什么算证实、怎么修，就算完成
-- **时长**：约 15 分钟
+- **时长**：约 19 分钟
 
 ## 旁白剧本
 

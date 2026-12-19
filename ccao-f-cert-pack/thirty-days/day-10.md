@@ -4,7 +4,7 @@
 - **对应考点**：Domain 2 · Output Evaluation and Quality Control（20%）· Output Adaptation and Format Selection
 - **学完能做到**：按读者和渠道选内联回答、artifact、结构化数据、代码执行算数或 Skill 生成的文档
 - **今天的小练习**：6 个需求各配一种输出形态，其中一个要精确计算的用代码执行做出来。选一个有真实数字的表格（比如费用或报名数据），让 Claude 在对话里用代码执行算出合计和占比，并把你算的结果和它的对一遍。
-- **时长**：约 15 分钟
+- **时长**：约 17 分钟
 
 ## 旁白剧本
 
