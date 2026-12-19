@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d09-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 9 · 上下文怎么排，cache 断点放哪",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 9,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-09.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "缓存从第一个字开始比，前面一变，后面全不算",
+      "稳定的放前，会变的放后，断点放在稳定内容末尾",
+      "用得少的大资料，用到再加载"
+    ],
+    "quiz": [
+      {
+        "id": "q1-prefix",
+        "slideId": "prefix",
+        "question": "Two requests share the same 30,000-token manual, but the line before it differs. What happens to the manual's cache?",
+        "questionZh": "两次请求的手册一模一样，有三万 token，可它前面那一行不同。手册的缓存会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Half of it is reused, starting from the middle",
+            "labelZh": "从中间开始，复用一半"
+          },
+          {
+            "id": "b",
+            "label": "It misses, since the text from the start no longer matches",
+            "labelZh": "没命中，从头比起就对不上了"
+          },
+          {
+            "id": "c",
+            "label": "It still hits, since the manual itself did not change",
+            "labelZh": "照样命中，手册本身没变"
+          },
+          {
+            "id": "d",
+            "label": "It hits only when the manual is written in English",
+            "labelZh": "手册是英文的才会命中"
+          }
+        ],
+        "answer": "c",
+        "explanation": "缓存认的是从头到断点的一整段。前面错一个字，后面再一样也不算。",
+        "explanationEn": "Caching matches a whole prefix. One change near the start breaks everything after it."
+      },
+      {
+        "id": "q2-layers",
+        "slideId": "layers",
+        "question": "Tools change every few months and the manual changes weekly. Why use two breakpoints?",
+        "questionZh": "工具几个月才改一次，手册每周更新。为什么放两个断点？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The tools layer still hits in the week the manual changes",
+            "labelZh": "手册更新那周，工具那一层还能命中"
+          },
+          {
+            "id": "b",
+            "label": "Two breakpoints make every answer twice as accurate",
+            "labelZh": "两个断点，回答准两倍"
+          },
+          {
+            "id": "c",
+            "label": "A single breakpoint can only cover one hundred tokens",
+            "labelZh": "一个断点只能管一百个 token"
+          },
+          {
+            "id": "d",
+            "label": "The manual is then loaded only when someone asks about it",
+            "labelZh": "这样手册就变成有人问才加载"
+          }
+        ],
+        "answer": "a",
+        "explanation": "分层放，坏一层不会连累前面那层。",
+        "explanationEn": "With a breakpoint after each stable layer, changing the later layer keeps the earlier one cached."
+      },
+      {
+        "id": "q3-hunt",
+        "slideId": "hunt",
+        "question": "Caching is on, but costs have hardly moved. What is the most useful first step?",
+        "questionZh": "缓存开着，钱却没怎么省。最有用的第一步是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Print a full request and look for anything that changes",
+            "labelZh": "把完整的请求打印出来，找哪里在变"
+          },
+          {
+            "id": "b",
+            "label": "Ask users to send shorter questions",
+            "labelZh": "请用户把问题写短一点"
+          },
+          {
+            "id": "c",
+            "label": "Turn caching off and on again to clear whatever is stuck",
+            "labelZh": "关掉缓存再打开，清一清卡住的东西"
+          },
+          {
+            "id": "d",
+            "label": "Order more tokens",
+            "labelZh": "多买点 token"
+          }
+        ],
+        "answer": "b",
+        "explanation": "两次请求并排一放，会变的地方自己就跳出来了。",
+        "explanationEn": "Compare two complete requests. Anything that differs near the start is the culprit."
+      },
+      {
+        "id": "q4-history",
+        "slideId": "check",
+        "question": "A chat has grown long and its early turns never change. Which growing part of the request is often forgotten when teams set up caching?",
+        "questionZh": "聊天越来越长，前面说过的话不会再变。团队设缓存时，哪一块越长越大、却常被忘掉？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The user's newest question, which is different every time",
+            "labelZh": "用户最新的问题，每次都不同"
+          },
+          {
+            "id": "b",
+            "label": "The exact time at which the request was sent",
+            "labelZh": "发请求的准确时间"
+          },
+          {
+            "id": "c",
+            "label": "The price list of the model",
+            "labelZh": "模型的价目表"
+          },
+          {
+            "id": "d",
+            "label": "The conversation history",
+            "labelZh": "对话历史"
+          }
+        ],
+        "answer": "d",
+        "explanation": "历史只往后长，前面不动。聊得越久，它越是大头，在末尾放个断点就能接着用。",
+        "explanationEn": "History only grows at the end, so a breakpoint there lets the next turn reuse everything before it."
+      },
+      {
+        "id": "q5-read",
+        "slideId": "demo",
+        "question": "How is content read from the cache charged?",
+        "questionZh": "从缓存里读出来的内容，怎么收费？",
+        "options": [
+          {
+            "id": "a",
+            "label": "At a small part of the normal input price",
+            "labelZh": "按正常输入价的一小部分收"
+          },
+          {
+            "id": "b",
+            "label": "It is completely free",
+            "labelZh": "完全免费"
+          },
+          {
+            "id": "c",
+            "label": "At twice the normal input price, because it is faster",
+            "labelZh": "更快，所以按正常价的两倍收"
+          },
+          {
+            "id": "d",
+            "label": "The same as any other input",
+            "labelZh": "和别的输入一样收"
+          }
+        ],
+        "answer": "b",
+        "explanation": "便宜很多，可不是免费。所以用不上的资料，命中了也是白花钱。",
+        "explanationEn": "Cache reads are much cheaper than normal input, but not free. Unused content still costs money."
+      }
+    ],
+    "next": "Day 10 · 长时间运行的 agent 怎么管上下文"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "换个顺序，省一大笔",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "省钱的一课",
+          "text": "今天这一课，跟账单直接有关，你要是管钱的，坐近一点。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-02",
+          "title": "就差在顺序",
+          "text": "想象一个客服 agent，每次请求都背着一大包东西，缓存明明开了，钱却没省下来。为什么？东西没少带，是顺序放错了。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "今天要做的",
+          "text": "昨天说的是写什么，今天说的是往哪儿放。等会儿你会亲手重排一份请求，看着那条绿色越来越长。"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "title": "先拆开看",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "blocks-01",
+          "title": "六块",
+          "text": "一次请求，拆开看就这么几块。工具定义，system prompt，参考资料，对话历史，用户的新问题，还有工具返回的结果。"
+        },
+        {
+          "id": "blocks-02",
+          "title": "贴两个标签",
+          "text": "给每一块贴两个标签，有多大，多久变一次。你挨个点一下。"
+        },
+        {
+          "id": "blocks-03",
+          "title": "瞄准谁",
+          "text": "又大，又不怎么变的，就是缓存要瞄准的。你看，工具、说明书、资料，这三块加起来，占了大半。"
+        }
+      ]
+    },
+    {
+      "id": "prefix",
+      "title": "从第一个字开始比",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "prefix-01",
+          "title": "关键词",
+          "text": "缓存的规矩就一条，从开头往后比。开头到断点，这一整段一模一样，才算命中。"
+        },
+        {
+          "id": "prefix-02",
+          "title": "第一节变了",
+          "text": "把请求想成一列火车。第一节车厢写着时间，精确到秒，下一趟来，第一节就不一样了。"
+        },
+        {
+          "id": "prefix-03",
+          "title": "全废了",
+          "text": "后面那么长、一个字没动的车厢，全都不算数，是不是有点心疼？"
+        },
+        {
+          "id": "prefix-04",
+          "title": "挪到后面",
+          "text": "那就把时间挪到车尾。你看，前面全绿了，什么都没删，什么都没改，就挪了一节。"
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "断点放在哪",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "layers-01",
+          "title": "稳定的末尾",
+          "text": "断点放哪儿？放在稳定内容的末尾，就像在书里夹一枚书签，到这儿为止，都存好了。"
+        },
+        {
+          "id": "layers-02",
+          "title": "分两层",
+          "text": "稳定也分程度。工具几个月才改，手册每周更新，那就夹两枚书签，各管一层。"
+        },
+        {
+          "id": "layers-03",
+          "title": "手册更新了",
+          "text": "这周手册更新，你点一下看看。后面那层重来，前面那层照样命中。"
+        },
+        {
+          "id": "layers-04",
+          "title": "历史也行",
+          "text": "对话历史也一样，前面说过的话，不会再变，末尾夹一枚，下一轮就用上了。"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "title": "用到再拿",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "skills-01",
+          "title": "三套制度",
+          "text": "再说个浪费的。一个内部助手，要懂报销、IT、法务三套规矩，每套好几万字，每次都全背上。你替它累不累？"
+        },
+        {
+          "id": "skills-02",
+          "title": "全背着",
+          "text": "这就像去楼下买瓶水，背着帐篷、锅和睡袋。",
+          "tone": "humor"
+        },
+        {
+          "id": "skills-03",
+          "title": "按需",
+          "text": "换个办法，平时只带一张目录，问到报销，再去拿报销那本。这就是按需加载，做成 Skill 就是这个路子。"
+        },
+        {
+          "id": "skills-04",
+          "title": "不冲突",
+          "text": "常用的那部分放前缀缓存，偶尔用的按需拿，两招可以一起使。"
+        }
+      ]
+    },
+    {
+      "id": "hunt",
+      "title": "捉会变的东西",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "hunt-01",
+          "title": "打出来",
+          "text": "假设你接手一个系统，缓存开着，命中率却很低。第一步，把一次完整的请求打印出来，一行一行看。"
+        },
+        {
+          "id": "hunt-02",
+          "title": "第一个",
+          "text": "你来当侦探，图里有三处，每次请求都会变。第一处最好找，时间，精确到秒。"
+        },
+        {
+          "id": "hunt-03",
+          "title": "第二个",
+          "text": "第二处藏得深一点，工具的顺序。每次从字典里取出来，排得都不一样。"
+        },
+        {
+          "id": "hunt-04",
+          "title": "第三个",
+          "text": "第三处最气人，知识库内容一个字没变，开头偏偏写着，生成于几点几分。"
+        },
+        {
+          "id": "hunt-05",
+          "title": "都是一种",
+          "text": "三处其实是同一个毛病，前缀里，有东西在动。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "第十轮",
+          "text": "问你一个。聊到第十轮，前九轮说过的话，跟上一次请求一模一样。这一大段，能用缓存吗？"
+        }
+      ],
+      "practice": {
+        "id": "history-cache",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "能！历史只往后长，前面不动，在末尾放个断点就行。好多人只存了说明书，把这块大头给忘了。"
+          },
+          "wrong:no": {
+            "text": "对话是在变，可变的是尾巴。前九轮说过的话，还会变吗？再选一次。"
+          },
+          "wrong:sys": {
+            "text": "说明书能存，没错。可第十轮的时候，哪一块更长？再想想。"
+          },
+          "other": {
+            "text": "想想那列火车，前面九节动过没有？"
+          },
+          "revealed": {
+            "text": "能用。在历史末尾放断点，下一轮，从开头到上一轮，都能命中。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "重排一份客服请求",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "乱的",
+          "text": "看这份客服请求，用户名排在第一，商品知识库压在中间。每换一个用户，后面全白存。"
+        },
+        {
+          "id": "demo-02",
+          "title": "往前排",
+          "text": "我来动手。工具最前，说明书第二，知识库每周才更新，排第三。在这儿，放第一个断点。"
+        },
+        {
+          "id": "demo-03",
+          "title": "往后挪",
+          "text": "用户名和等级，往后挪。然后是对话历史，末尾再放一个断点，给下一轮用。最后，才是这一轮的问题。"
+        },
+        {
+          "id": "demo-04",
+          "title": "促销那段",
+          "text": "还有个小机关，说明书里夹着今天的促销，天天换。把它拆出来，放到断点后面，别让它拖累整本。"
+        },
+        {
+          "id": "demo-05",
+          "title": "省在哪",
+          "text": "从缓存里读，大多数型号只要原价的十分之一左右。第一次存进去会贵一点，后面用得越多，越划算。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "IT 助手",
+          "text": "来，这份 IT 助手的请求，顺序全乱了，交给你。按从稳到变的顺序，一块一块点进去。"
+        },
+        {
+          "id": "practice-02",
+          "title": "再放断点",
+          "text": "排好了，在稳定内容的末尾放一个断点，再决定那本两万字的采购规则怎么带。问到采购的，十次里不到一次哦。"
+        }
+      ],
+      "practice": {
+        "id": "reorder-request",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "排得真利索。绿色那一条，就是以后每次请求省下来的。"
+          },
+          "wrong:order": {
+            "text": "看看最前面那几块，有没有哪一块，明天就会变？它往后挪挪。"
+          },
+          "wrong:break": {
+            "text": "断点的位置再看看。断点前面，应该全是稳的，而且越多越好。"
+          },
+          "wrong:skill": {
+            "text": "采购规则，十次里用不到一次。每次都背着，值不值？"
+          },
+          "other": {
+            "text": "还有没排进去的，或者断点还没放。"
+          },
+          "revealed": {
+            "text": "排好了。工具，说明书，IT 政策，断点，再往后才是会变的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "三道英文小题。有的选项看着很技术，你就问它一句，前缀还变不变？"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。下回账单一涨，你先去看请求的第一行。"
+          },
+          "wrong:q1": {
+            "text": "缓存从哪儿开始比？那儿每次都一样吗？"
+          },
+          "wrong:q2": {
+            "text": "谁最不常变，谁排第一。"
+          },
+          "wrong:q3": {
+            "text": "命中缓存，是免费，还是便宜？"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "一句话",
+          "text": "今天就记住这一句，稳的放前面，变的放后面，书签夹在中间。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面的官方笔记，可以跑一遍，看着命中数字跳出来，比听我讲过瘾。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "明天",
+          "text": "明天是这个领域最后一天，讲一跑好几个小时的 agent，记性怎么管。今晚早点睡。"
+        }
+      ]
+    }
+  ]
+}
