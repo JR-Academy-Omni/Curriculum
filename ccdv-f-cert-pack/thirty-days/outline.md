@@ -122,6 +122,7 @@
 
 ## 这一轮交付和还缺的
 
-- 已有：本大纲、30 天旁白剧本（`day-01.md` … `day-30.md`）。
-- 还没做：课堂课件（`lessons/` 下的 deck）、配音、网页 Day 课文、Lab 登记、逐日安排 JSON（`jr-ai-learning/docs/30-days-series/plans/`）。这些等 Owner 确认大纲后再做。
-- 第 28、29 天的模考依赖考证匠 CCDV-F 题库的全真模考入口，上线前要确认题库题量够两套 70 题且不重复。
+- 已有：本大纲、30 天旁白剧本（`day-01.md` … `day-30.md`）、30 节互动课件（`lessons/thirtydays-ccdv-f-d01-classroom` … `d30-classroom`）。
+- 还没做：配音、网页 Day 课文、逐日安排 JSON（`jr-ai-learning/docs/30-days-series/plans/`）、接进网站课堂。开卖前不进 `lessons.html`。
+- 第 28、31 天的模考需要两套 70 题、互不重复的题。课件只讲怎么考、怎么复盘，没有模考入口；两套题和入口确认后再加。
+- 缺真实产品截图：Partner Academy 报名页、Pearson 账号与 OnVUE 系统检测、Claude Console 的 key 和 workspace 页、Claude Code 界面。现在用流程图和文字步骤讲。

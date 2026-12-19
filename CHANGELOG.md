@@ -1,3 +1,9 @@
+## 2026-12-19 · CCDV-F 30 天课：Day 3–30 互动课件，30 天做齐
+
+- 新增 `lessons/thirtydays-ccdv-f-d03-classroom` 到 `thirtydays-ccdv-f-d30-classroom` 共 28 节，和 Day 1–2 同一套画面和语气。每天有为当天内容设计的动手互动、课堂提问、一份能复制带走的练习成果和 5 道英文小测，没有声音也能翻页。
+- 对照 Claude 官方文档改正 `ccdv-f-cert-pack/thirty-days/` 里过时的说法（Claude Code 权限模式、slash command 并入 Skill、key 类型、评估用例数量等）。
+- 未配音、未部署；开卖前不进 `lessons.html`。第 28、31 天的模考题还没有入口，课件只讲怎么考、怎么复盘。
+
 ## 2026-12-19 · CCAR-F 30 天课：Day 3–30 互动课件，30 天做齐
 
 - 新增 `lessons/thirtydays-ccar-f-d03-classroom` 到 `thirtydays-ccar-f-d30-classroom` 共 28 节（每节 14–19 页），和 Day 1–2 同一套画面和语气。每天有为当天内容设计的动手互动、2 次课堂提问、2 件动手任务和 5 道英文小测，没有声音也能翻页，手机竖屏单独排版。
