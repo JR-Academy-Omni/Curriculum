@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d17-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 17 · 先止血，再破案",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 17,
+    "lessonId": "ccdv-p-day-17",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-17.md 改成课堂口语；时间线和每分钟的条数都是练习用的假设场景。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "先让客户好起来，再弄明白为什么；能回滚，先回滚",
+      "回滚前存下现场；疑似泄露，先撤钥匙、冻结写权限",
+      "复盘追系统不追人，再补三样：一条评估用例、一条告警、一个开关"
+    ],
+    "quiz": [
+      {
+        "id": "q1-five",
+        "slideId": "five",
+        "question": "During an incident, a team lead wants to roll back the latest prompt change, but the relevant traces and configuration snapshots have not been saved yet. What should happen first?",
+        "questionZh": "事故期间，负责人想回滚最近的提示词改动，但相关 trace 和配置快照还没有保存。应该先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Roll back at once, and rely on memory later to reconstruct what the state of the system was",
+            "labelZh": "马上回滚，之后再靠大家的记忆，去还原当时系统的状态"
+          },
+          {
+            "id": "b",
+            "label": "Delay the rollback until the root cause is known",
+            "labelZh": "等在生产环境确认了根因再回滚"
+          },
+          {
+            "id": "c",
+            "label": "Save the traces, logs and configuration, then roll back",
+            "labelZh": "先保存相关 trace、日志和配置快照，再回滚"
+          },
+          {
+            "id": "d",
+            "label": "Ask every on-call engineer to edit the configuration, so that the fix arrives faster",
+            "labelZh": "让每位值班工程师都去改配置，好快点修好"
+          }
+        ],
+        "answer": "c",
+        "explanation": "缓解要快，但回滚会改变系统状态，所以先保留证据。先回滚会丢掉复盘需要的现场；等根因确认再回滚会拖长影响；多人同时改配置，正是要指定指挥来避免的局面。",
+        "explanationEn": "Mitigation should be fast, but evidence needs to be preserved before the rollback changes the system. Rolling back first loses the state needed for the review, waiting for the root cause prolongs the impact, and having several people change configuration at once is the situation an incident lead is named to prevent."
+      },
+      {
+        "id": "q2-blame",
+        "slideId": "blame",
+        "question": "A post-incident review lists the following action items. Which one is the weakest as a learning-loop action?",
+        "questionZh": "一份事故复盘列出了下面这些行动项。哪一条作为学习闭环最弱？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Remind engineers to be more careful with prompts",
+            "labelZh": "提醒工程师改提示词时更小心"
+          },
+          {
+            "id": "b",
+            "label": "Add the truncated inputs to the regression evaluation set before the next release",
+            "labelZh": "在下次发布前，把被截断的输入加进回归评估集"
+          },
+          {
+            "id": "c",
+            "label": "Add an alert on the share of responses ending with stop_reason max_tokens",
+            "labelZh": "给以 stop_reason max_tokens 结束的响应占比加一条告警"
+          },
+          {
+            "id": "d",
+            "label": "Build and rehearse a one-click switch that restores the previous prompt version",
+            "labelZh": "做一个一键恢复上一版提示词的开关，并且演练它"
+          }
+        ],
+        "answer": "a",
+        "explanation": "评估用例、告警和演练过的开关都改变了系统。提醒大家小心靠的是个人注意力，没有负责人和期限，也没法检查做没做到。",
+        "explanationEn": "An evaluation case, an alert and a rehearsed switch all change the system. A reminder relies on attention, has no owner or deadline, and cannot be checked."
+      },
+      {
+        "id": "q3-leakq",
+        "slideId": "leak",
+        "question": "An API key may have leaked. The team does not yet know how. What comes first?",
+        "questionZh": "一个 API key 可能泄露了。团队还不知道是怎么漏的。先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Find out who leaked it, and then decide whether the key has to be replaced.",
+            "labelZh": "先找出是谁泄露的，再决定要不要换。"
+          },
+          {
+            "id": "b",
+            "label": "Watch its usage for a week.",
+            "labelZh": "观察一周的用量，看看有没有异常。"
+          },
+          {
+            "id": "c",
+            "label": "Delete the key from the code, but keep on using the same key in production.",
+            "labelZh": "把它从代码里删掉，但继续使用。"
+          },
+          {
+            "id": "d",
+            "label": "Revoke and rotate it now.",
+            "labelZh": "立刻撤销并换新。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "疑似泄露时，每多留一分钟就多一分钟能被使用，所以先撤销和轮换，再查原因。只从代码里删掉，钥匙本身仍然有效。",
+        "explanationEn": "A leaked key can be used for as long as it stays valid, so revoke and rotate first and investigate afterwards. Deleting it from the code does not make the key invalid."
+      },
+      {
+        "id": "q4-gapq",
+        "slideId": "gap",
+        "question": "In an incident, customers reported the problem 90 minutes before any alert fired. Which action item follows directly?",
+        "questionZh": "一次事故中，客户比任何告警早 90 分钟报告了问题。哪条行动项直接由此得出？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask customers to wait before reporting it.",
+            "labelZh": "请客户以后晚一点再报告问题。"
+          },
+          {
+            "id": "b",
+            "label": "Add a metric and an alert for the missed symptom.",
+            "labelZh": "为漏掉的那个症状加一条指标和告警。"
+          },
+          {
+            "id": "c",
+            "label": "Move the next release to the middle of the night, when few customers are online.",
+            "labelZh": "把下一次发布改到半夜进行。"
+          },
+          {
+            "id": "d",
+            "label": "Double the number of engineers on call, and leave everything else as it is.",
+            "labelZh": "把值班的工程师人数增加一倍，其他什么都不变。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "客户先发现，说明缺了能看见这个症状的指标或告警。补上发现手段，下次才能更早知道。没有信号，多几个人值班也看不到。",
+        "explanationEn": "If customers notice first, a signal for that symptom is missing. Adding a metric and an alert closes that gap. More people on call do not help when nothing tells them about the problem."
+      },
+      {
+        "id": "q5-stopq",
+        "slideId": "clock",
+        "question": "A release an hour ago made answers wrong. The previous version is known to work. What should the team do first?",
+        "questionZh": "一小时前的一次发布让回答变错了。上一个版本已知是好的。团队应该先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Try one setting after another in production until the answers look right again.",
+            "labelZh": "先在生产环境里一个个参数试，直到变好。"
+          },
+          {
+            "id": "b",
+            "label": "Find the full cause before acting.",
+            "labelZh": "把原因完全弄清楚以后再动手。"
+          },
+          {
+            "id": "c",
+            "label": "Save the evidence and roll back.",
+            "labelZh": "存下现场，回滚到上一版。"
+          },
+          {
+            "id": "d",
+            "label": "Write an email that asks all of the customers to send their questions again.",
+            "labelZh": "写一封邮件，请所有客户重新提问。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "响应的第一目标是恢复服务。有已知可用的旧版本，就先保留证据再回滚，原因之后在隔离环境里查。在线上试参数会把现场弄乱。",
+        "explanationEn": "The first goal is to restore service. With a known good version, save the evidence and roll back, then look for the cause in isolation. Trying settings in production destroys the evidence."
+      }
+    ],
+    "next": "Day 18 · 拦得住坏发布的评估"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "着火了",
+          "text": "欢迎回来。厨房着火了，你是先灭火，还是先蹲下来，研究是哪根电线？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "今天走一遍真的事故。下课你会写出一页复盘，谁看了都知道下次怎么防，而且没有一个人被骂。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "破案瘾",
+          "text": "工程师都有破案瘾。日志一打开，眼睛都亮了。客户在那头，眼睛也亮了，气的。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "每一分钟，都有人在收坏回复",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "clock-01",
+          "title": "两条路",
+          "text": "这个助手，一分钟回三十条工单，条条都是坏的。你手里两个按钮，先破案，还是先回滚？"
+        },
+        {
+          "id": "clock-02",
+          "title": "先破案",
+          "text": "你先按破案看看。四十分钟，找到原因了，真有成就感。坏回复，一千两百条。"
+        },
+        {
+          "id": "clock-03",
+          "title": "先回滚",
+          "text": "再按回滚。五分钟，停住了，一百五十条。原因？血止住了，你慢慢查。"
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "title": "五件事，有先后",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "five-01",
+          "title": "排个顺序",
+          "text": "现场就五件事，排好顺序，别乱。你来排，第一件是什么？"
+        },
+        {
+          "id": "five-02",
+          "title": "一个人指挥",
+          "text": "为什么要先定一个指挥？没有的话，你改温度，他回滚，她重启。好了，谁也不知道是谁弄好的。"
+        },
+        {
+          "id": "five-03",
+          "title": "先拍照",
+          "text": "还有，回滚之前先存现场。记录、日志、配置，拍个照。一按下去，现场就没了。"
+        }
+      ]
+    },
+    {
+      "id": "panel",
+      "title": "墙上的应急开关",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "panel-01",
+          "title": "五个开关",
+          "text": "回滚只是其中一个。墙上该有一排开关，平时就装好，还练过。你来按，哪件事，按哪个？"
+        },
+        {
+          "id": "panel-02",
+          "title": "按对那个",
+          "text": "看清楚是谁惹的祸，再按。按对了，伤得最轻。整个系统全关掉，那叫同归于尽。"
+        },
+        {
+          "id": "panel-03",
+          "title": "没练过的",
+          "text": "有开关，没练过，等于没有。半夜没人记得它在哪儿，按下去会不会连累别人。"
+        }
+      ]
+    },
+    {
+      "id": "leak",
+      "title": "要是数据漏出去了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "leak-01",
+          "title": "多四步",
+          "text": "有一类事故，光止血不够。疑似数据被带走，或者钥匙漏了。你点开看，要多做四步。"
+        },
+        {
+          "id": "leak-02",
+          "title": "先撤钥匙",
+          "text": "第一步永远是撤钥匙，换新的。别先查是谁偷的。你每多查一分钟，他就多用一分钟。"
+        },
+        {
+          "id": "leak-03",
+          "title": "别一个人扛",
+          "text": "最后，该通知谁，按规定通知。这种事，别自己扛着。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。凌晨两点，客户说，助手发来的回复里，有别人家的订单。三个人值班，没人指挥。你先做什么？"
+        }
+      ],
+      "practice": {
+        "id": "two-am",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一个人指挥，先把漏的口子堵上，再慢慢查。"
+          },
+          "wrong:parallel": {
+            "text": "三个人都在读日志，那钥匙还插在门上呢。"
+          },
+          "wrong:morning": {
+            "text": "现在凌晨两点，到早上，人家能搬空六个小时。"
+          },
+          "wrong:sentence": {
+            "text": "已经漏出去的，一句话叫不回来。钥匙还是得撤。"
+          },
+          "other": {
+            "text": "先问一句，什么东西还在继续漏？先去堵它。"
+          },
+          "revealed": {
+            "text": "答案是先指定指挥，撤钥匙，冻结写权限，留住日志。"
+          }
+        }
+      }
+    },
+    {
+      "id": "gap",
+      "title": "看看这条时间线",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "gap-01",
+          "title": "只写事实",
+          "text": "火灭了，该复盘了。先摆时间线，只写事实。两点发布，三点半客户投诉，四点十分开始 429。"
+        },
+        {
+          "id": "gap-02",
+          "title": "数一数空当",
+          "text": "你点中间那段空白。九十分钟，是客户先发现的，不是告警。这一段空白，就是你的第一条行动项。"
+        },
+        {
+          "id": "gap-03",
+          "title": "两个病一次进来",
+          "text": "两个毛病，半截回复，还有限流。怎么会一起来？一次发布，改了两样，没人拆开看。流程放它进来的。"
+        }
+      ]
+    },
+    {
+      "id": "blame",
+      "title": "把人名换成系统",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "blame-01",
+          "title": "谁的错",
+          "text": "复盘最怕开成批斗会。看这三句话，你听着，下次出事你还敢说吗？"
+        },
+        {
+          "id": "blame-02",
+          "title": "翻过来",
+          "text": "你一张张翻过来。还是同一件事，主语从人，换成了系统。"
+        },
+        {
+          "id": "blame-03",
+          "title": "能动手了",
+          "text": "翻过来以后，是不是知道该干嘛了？小心点，谁都干不了。加一道检查，明天就能干。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写一页复盘",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了，就用刚才那条时间线，写一页复盘。写给三个月以后，接你班的那个人看。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写一条，影响。别写很多用户受影响。写成数字，哪怕是个区间，九十分钟，大约多少条。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格，你们自己最缺哪个开关？写下来，再写上谁来做，哪天做完。没写名字的，等于没写。"
+        }
+      ],
+      "practice": {
+        "id": "review",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这一页能归档了。没有一句骂人的话，可每一句都有用。"
+          },
+          "wrong:blank": {
+            "text": "空着的地方，就是下次还会出事的地方。"
+          },
+          "wrong:why1": {
+            "text": "半截回复，跟时间字段没关系。想想哪个数被砍了一半。"
+          },
+          "wrong:why2": {
+            "text": "429 是结果。往上游找，谁让缓存全废了？"
+          },
+          "wrong:stop": {
+            "text": "在线上一边猜一边改，现场越改越乱。"
+          },
+          "wrong:why": {
+            "text": "又骂上人了。流程为什么放它进来？"
+          },
+          "wrong:eval": {
+            "text": "提醒大家小心，机器可听不懂。给它一道题。"
+          },
+          "other": {
+            "text": "写事实，写数字，写系统。人名只出现在负责人那一栏。"
+          },
+          "revealed": {
+            "text": "这是老师写的一页。你看，没有一个形容词。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "再给我十分钟",
+          "text": "你听听这三句。第一句，再给我十分钟，马上就找到了。这十分钟，客户替你付。"
+        },
+        {
+          "id": "verify-02",
+          "title": "是谁改的",
+          "text": "第二句，这是谁改的？问完这句，下次就没人告诉你了。"
+        },
+        {
+          "id": "verify-03",
+          "title": "散会",
+          "text": "第三句，大家都记住了吧，散会。没有名字，没有日期，下个月原样再来一遍。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。先止血再破案。回滚前存现场，泄露先撤钥匙。复盘追系统，不追人。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "今天写的那条评估用例，明天正好用上。咱们要给发布装一道门，坏的进不来，好的别拦错。明天见。"
+        }
+      ]
+    }
+  ]
+}

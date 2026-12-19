@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d16-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 16 · 全是 200，却悄悄变差",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 16,
+    "lessonId": "ccdv-p-day-16",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-16.md 改成课堂口语；错误率、重放次数都是演示用的假设值。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "八层往下查：输入、提示词、上下文、检索、工具、模型、平台、下游",
+      "先切范围，再对时间线，原样重放多跑几次，一次只改一样",
+      "几个怪现象连在一起时，往上游找，改了它后面全消失的那一点"
+    ],
+    "quiz": [
+      {
+        "id": "q1-floors",
+        "slideId": "floors",
+        "question": "A support agent suddenly answers \"I could not find any record of that order\" for orders that clearly exist. Model calls succeed, no errors are logged, and the order-lookup tool's response sizes dropped sharply on the same day a new tool version was released. Which layer is the most likely root cause?",
+        "questionZh": "一个客服 agent 突然对明明存在的订单回答“找不到该订单的任何记录”。模型调用成功，没有错误日志，而订单查询工具的返回大小在新版工具发布当天骤降。最可能的根因在哪一层？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The tool, which returns empty results instead of an error",
+            "labelZh": "工具，因为它返回空结果而不是报错"
+          },
+          {
+            "id": "b",
+            "label": "The model, because it is making up a refusal instead of answering the question",
+            "labelZh": "模型，因为它在编造拒绝"
+          },
+          {
+            "id": "c",
+            "label": "The platform, because this agent is rate limited",
+            "labelZh": "平台，因为请求被限流"
+          },
+          {
+            "id": "d",
+            "label": "The input, because customers have changed the way in which they write tickets",
+            "labelZh": "输入，因为客户改变了写工单的方式"
+          }
+        ],
+        "answer": "a",
+        "explanation": "工具返回内容的大小在发布当天骤降，模型的回答是跟着工具返回走的。工具返回空而不是报错，模型就会得出「查无此项」。模型是根据坏输入做出的合理反应；限流会体现在状态码上；也没有任何线索指向客户输入的变化。",
+        "explanationEn": "The tool's response size dropped on the day of its release, and the model's answers follow what the tool returned. A tool that returns empty results instead of an error makes the model conclude \"not found\". The model is acting reasonably on bad input, rate limiting would show up in status codes, and no clue points to a shift in customer input."
+      },
+      {
+        "id": "q2-replay",
+        "slideId": "replay",
+        "question": "A team's output parser starts failing on about 6% of responses after a prompt change that asks for an explanation next to each label. Replaying one failing input 20 times reproduces the failure 14 times, and every failing response has stop_reason set to max_tokens. Which step tests the cause while changing a single variable at a time?",
+        "questionZh": "提示词改为要求每个标签附上解释后，解析器对约 6% 的响应失败。把一条失败输入重放 20 次，有 14 次复现，而且每个失败响应的 stop_reason 都是 max_tokens。哪一步是在每次只改一个变量的前提下验证原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add an automatic retry around the parser, so that the failed responses get a second chance",
+            "labelZh": "在解析器外面加一层自动重试，让解析失败的那些响应，都能再得到一次机会，不用人管"
+          },
+          {
+            "id": "b",
+            "label": "Switch to a different model and change the prompt at the same time, then replay it once",
+            "labelZh": "换一个模型，同时改提示词"
+          },
+          {
+            "id": "c",
+            "label": "Lower the temperature, so that the output of every response becomes shorter",
+            "labelZh": "降低 temperature，让输出更短"
+          },
+          {
+            "id": "d",
+            "label": "Replay with the old prompt and same limit, then the new prompt and a higher limit",
+            "labelZh": "先用旧提示词和同样的 max_tokens 重放，再单独用新提示词和更高的 max_tokens 重放"
+          }
+        ],
+        "answer": "d",
+        "explanation": "线索指向「输出变长加上限偏低」造成的截断。分别只改提示词、只改上限，能确认原因。",
+        "explanationEn": "The pattern points to truncation caused by longer output and a low limit. Changing one variable at a time, first the prompt and then the limit, confirms the cause."
+      },
+      {
+        "id": "q3-sliceq",
+        "slideId": "slice",
+        "question": "Quality complaints started this week. Before reading single traces, what should you do first?",
+        "questionZh": "这周开始有质量投诉。在读单条 trace 之前，应该先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Make the system prompt stricter and wait.",
+            "labelZh": "把系统提示改得更严厉，看看投诉会不会变少。"
+          },
+          {
+            "id": "b",
+            "label": "Slice by version, tenant, route and start time.",
+            "labelZh": "按版本、租户、路由和开始时间切开看，缩小范围。"
+          },
+          {
+            "id": "c",
+            "label": "Move to a larger model and then watch the number of complaints for a week.",
+            "labelZh": "换一个更大的模型，再观察一个星期。"
+          },
+          {
+            "id": "d",
+            "label": "Add three automatic retries to all of the requests that the agent sends.",
+            "labelZh": "给所有请求加上三次自动重试。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "先界定范围：是所有请求都坏，还是某一类坏，从什么时候开始。切片便宜又快，往往一下就把嫌疑缩到很小。没定位就改提示词或换模型，只是在碰运气。",
+        "explanationEn": "Scope the problem first: which requests are affected and since when. Slicing is cheap and often narrows the cause quickly. Changing the prompt or the model before that is guesswork."
+      },
+      {
+        "id": "q4-dominoq",
+        "slideId": "domino",
+        "question": "Cache hits drop to zero, input tokens jump, then 429 errors appear. A timestamp was added to the system prompt that day. What is the real fix?",
+        "questionZh": "缓存命中降到零，输入 token 暴涨，接着出现 429。当天有人在系统提示里加了时间戳。真正该修的是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Give every client two more retries, so that the failed requests succeed later.",
+            "labelZh": "给每个客户端多加两次重试。"
+          },
+          {
+            "id": "b",
+            "label": "Ask for a higher rate limit, which covers the additional input tokens.",
+            "labelZh": "申请更高的限流额度，把多出来的输入 token 都盖住。"
+          },
+          {
+            "id": "c",
+            "label": "Move the changing timestamp out of the cached prefix.",
+            "labelZh": "把会变的时间戳移出被缓存的前缀。"
+          },
+          {
+            "id": "d",
+            "label": "Remove the 429 errors from the dashboard.",
+            "labelZh": "把 429 从看板上去掉。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "429 是最下游的现象。时间戳每次都变，让缓存前缀失效，输入计量才暴涨。改掉最上游这一点，后面的现象会一起消失。加重试和提额度只是在下游硬撑。",
+        "explanationEn": "The 429 errors are the last symptom. The changing timestamp breaks the cached prefix, so input usage jumps. Fixing that first cause removes the rest, while retries and a higher limit only treat the end of the chain."
+      },
+      {
+        "id": "q5-refuseq",
+        "slideId": "faces",
+        "question": "The refusal rate doubles after a prompt change. What is the best next step?",
+        "questionZh": "一次提示词改动后，拒绝率翻倍。最好的下一步是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Find which inputs trigger refusals and compare with the change.",
+            "labelZh": "查是哪类输入触发了拒绝，再和改动对照。"
+          },
+          {
+            "id": "b",
+            "label": "Retry automatically until the model agrees to answer, then log only the success.",
+            "labelZh": "自动重试，直到模型愿意回答。"
+          },
+          {
+            "id": "c",
+            "label": "Count the refusals as successes, because their HTTP status code is 200.",
+            "labelZh": "把拒绝算作成功，因为状态码是 200。"
+          },
+          {
+            "id": "d",
+            "label": "Ignore it, because refusals never have anything to do with the prompt.",
+            "labelZh": "忽略它，因为拒绝和提示词没有关系。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "拒绝率变化是一类正式的故障信号。要看什么输入触发、是不是那次改动带来的。自动重试和算作成功都会把线索抹掉。",
+        "explanationEn": "A change in refusal rate is a real failure signal. Look at which inputs trigger it and whether the prompt change caused it. Retrying or counting refusals as successes hides the clue."
+      }
+    ],
+    "next": "Day 17 · 先止血，再破案"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "没人喊疼",
+          "text": "欢迎回来。老系统坏了会喊，500、超时、直接躺平。LLM 系统坏了，它笑着说，一切正常。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "今天学查它。下课你会拿着三个案子，说出毛病在哪一层，第一个实验怎么做。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "嘴硬的病人",
+          "text": "它像个嘴硬的病人。你问哪儿不舒服，它说都挺好。再一摸，三十九度。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "floors",
+      "title": "八层楼，一层层查",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "floors-01",
+          "title": "从上往下",
+          "text": "先给你一张地图，八层楼。每一层出事，都会留下一条自己的线索。你随便点一层看看。"
+        },
+        {
+          "id": "floors-02",
+          "title": "上面四层",
+          "text": "上面四层，是喂给它的东西。输入变了，提示词改了，上下文太长了，检索没找到。"
+        },
+        {
+          "id": "floors-03",
+          "title": "下面四层",
+          "text": "下面四层，是它身边的东西。工具、模型、平台，还有你自己的代码。最后这层最冤，模型答对了，是你解析错了。"
+        }
+      ]
+    },
+    {
+      "id": "slice",
+      "title": "先切一刀",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "slice-01",
+          "title": "别急着读",
+          "text": "解析错误从 0.5% 涨到 6%。很多人会马上打开一条最惨的，盯着看半小时。先别。"
+        },
+        {
+          "id": "slice-02",
+          "title": "切切看",
+          "text": "你来切。按租户切，差不多。按时间切，也差不多。再按工单长短切一刀，你看？"
+        },
+        {
+          "id": "slice-03",
+          "title": "缩小九成",
+          "text": "全在长工单里。这一刀，范围就小了九成。再去对时间，两天前，有人给提示词加了一句话。"
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "title": "再放二十遍",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "replay-01",
+          "title": "原样重放",
+          "text": "拿一条坏的，原样再放二十遍。十四遍坏，六遍是好的。你要是只放一遍，正好碰上好的呢？"
+        },
+        {
+          "id": "replay-02",
+          "title": "只改一样",
+          "text": "接着做实验，一次只改一样。你先把提示词换回旧版，上限不动，再放二十遍。"
+        },
+        {
+          "id": "replay-03",
+          "title": "两条路",
+          "text": "全好了。再试另一条，提示词用新的，把上限调高，也全好了。原因就是这两样撞到了一起。"
+        }
+      ]
+    },
+    {
+      "id": "domino",
+      "title": "往上游找",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "domino-01",
+          "title": "五张骨牌",
+          "text": "再难一点，毛病会连着倒。客户在喊 429，团队说，加重试！你看，这是最后一张牌。"
+        },
+        {
+          "id": "domino-02",
+          "title": "扶哪一张",
+          "text": "你来扶。点后面那张，只有它站起来。一张一张往前试，看扶哪一张，后面全都站起来？"
+        },
+        {
+          "id": "domino-03",
+          "title": "第一张",
+          "text": "第一张。有人在系统提示里加了个当前时间，缓存全废，输入暴涨，才撞上了限流。考试最爱考这个。"
+        }
+      ]
+    },
+    {
+      "id": "faces",
+      "title": "还有四张熟面孔",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "faces-01",
+          "title": "截断",
+          "text": "这样连着倒的，还有四种，混个脸熟。输出被截断，JSON 缺了半截，解析报错，重试，又截断。"
+        },
+        {
+          "id": "faces-02",
+          "title": "空手回来",
+          "text": "工具没报错，可你看，它是空着手回来的。模型以为没有这个订单，就凭印象编了一句。"
+        },
+        {
+          "id": "faces-03",
+          "title": "一起重试",
+          "text": "平台喘了口气，所有人同时重试，把它又按回水里。"
+        },
+        {
+          "id": "faces-04",
+          "title": "一个人拖垮全队",
+          "text": "还有一个子 agent 自己转圈，没人给它设上限，一晚上把全队的额度吃光了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。长文档的摘要，老是漏掉最后几章。你们没发版，可提取工具周一更新过。第一步做什么？"
+        }
+      ],
+      "practice": {
+        "id": "lost-chapters",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。同一份文档，新旧工具各过一遍，只动这一样，谁少给了几章，一比就知道。"
+          },
+          "wrong:limit": {
+            "text": "最后几章压根没送到它手里，上限再高，也写不出来。"
+          },
+          "wrong:prompt": {
+            "text": "你再怎么求它，它也总结不了没见过的东西。"
+          },
+          "wrong:window": {
+            "text": "杯子换大了，水还是只倒了六成。看看那个 40%。"
+          },
+          "other": {
+            "text": "线索里有个数字最硬，少了 40%。它指着哪一层？"
+          },
+          "revealed": {
+            "text": "答案是拿同样的文档，过新旧两版工具，比一比。一次只改一样。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice",
+      "title": "三个案子，你来断",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了，三个案子。每个写两样，毛病在哪一层，第一个实验怎么做。别写去看看日志，那不叫实验。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先断一个",
+          "text": "我先断第一个。回复里的政策是三个月前的，新的在库里，检索每次都拿旧的。第四层，检索。"
+        },
+        {
+          "id": "practice-03",
+          "title": "第二个小心",
+          "text": "第二个小心。模型说没有这个订单，先别骂它编。问一句，工具给它的是什么？"
+        }
+      ],
+      "practice": {
+        "id": "cases",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三个都断对了。你发现没有，没有一个是靠猜的。"
+          },
+          "wrong:blank": {
+            "text": "还有没写的。写不出实验，说明还没想清楚怀疑谁。"
+          },
+          "wrong:alayer": {
+            "text": "再读一遍，新文档在库里，可每次拿回来的是谁？"
+          },
+          "wrong:aexp": {
+            "text": "一次动了两样，或者一样都没动。只改一处，再看。"
+          },
+          "wrong:blayer": {
+            "text": "调用成功，不等于拿到了东西。它回来的时候，手是空的。"
+          },
+          "wrong:bexp": {
+            "text": "先搞清楚工具递给它什么，再说它为什么编。"
+          },
+          "wrong:clayer": {
+            "text": "同样的参数，一遍一遍。是谁没有给它踩刹车？"
+          },
+          "other": {
+            "text": "先写依据的那条线索，层自己就出来了。"
+          },
+          "revealed": {
+            "text": "这是老师的判断。每个实验，都只动了一样东西。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "先改提示词",
+          "text": "你听听这三句。第一句，先把提示词写严一点。碰巧好了，你还以为找到了，其实是运气。"
+        },
+        {
+          "id": "verify-02",
+          "title": "顺手都换了",
+          "text": "第二句，反正都换了，好了就行。下个月它再来，你还是不认识它。"
+        },
+        {
+          "id": "verify-03",
+          "title": "重试就好了",
+          "text": "第三句，拒绝变多了，加个重试。拒绝是一条线索，你把它重试没了，就没得查了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。八层楼，一层层查。先切范围，一次只改一样。连着倒的，去扶第一张。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "你会查了。可要是线上正在冒烟，几百个客户等着，是先查，还是先救？明天见。"
+        }
+      ]
+    }
+  ]
+}

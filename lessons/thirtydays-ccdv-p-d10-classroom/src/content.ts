@@ -19,7 +19,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
     },
     {
       "en": "Ask the large tenant to submit its backlog more slowly, by using a longer retry-after value each night.",
-      "zh": "让大租户用更长的 retry-after，提交得慢一点。",
+      "zh": "请大租户每天夜里提交得慢一点，把 retry-after 的等待时间再设长一些。",
       "outcome": "wrong:slower"
     },
     {

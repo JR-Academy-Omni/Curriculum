@@ -19,7 +19,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
     },
     {
       "en": "Writing the final reply, which needs every detail gathered in all of the earlier steps.",
-      "zh": "写最终回复，需要前面每一步的全部细节。",
+      "zh": "写最后那份回复，它要用到前面每一步查到的全部细节。",
       "outcome": "wrong:reply"
     },
     {

@@ -14,7 +14,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
     },
     {
       "en": "Raise the threshold to 10,000 responses of type 429 per hour, for every hour of the day",
-      "zh": "把阈值提高到每小时 10,000 次，全天通用。",
+      "zh": "把阈值提高到每小时 10,000 次 429，一天里的每个小时都用同一条线。",
       "outcome": "wrong:raise"
     },
     {

@@ -14,7 +14,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
     },
     {
       "en": "Take a uniform random sample of fifty traces out of the full million, and read all of them",
-      "zh": "均匀随机抽五十条来读。",
+      "zh": "从这一百万条里均匀随机抽出五十条，全部读完，这样的样本才最公平，也不会漏掉哪一类。",
       "outcome": "wrong:random"
     },
     {

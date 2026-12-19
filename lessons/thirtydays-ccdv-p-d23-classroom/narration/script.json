@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d23-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 23 · 它只能提议，批不批看系统",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 23,
+    "lessonId": "ccdv-p-day-23",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-23.md 改成课堂口语；金额、样本条数和误拦漏放的比例都是演示用的假设值。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "门装在工具执行的地方，不在提示词里",
+      "批的是这一版、这个人，内容一变，批准就作废",
+      "护栏自己坏了，危险的动作先停下等"
+    ],
+    "quiz": [
+      {
+        "id": "q1-rule",
+        "slideId": "rule",
+        "question": "A refund tool must never issue refunds above a fixed limit per ticket. Where should this limit be enforced?",
+        "questionZh": "退款工具在任何工单上都不能超过一个固定上限。这个限制应该在哪里强制执行？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In the system prompt, with strongly worded instructions that are repeated several times",
+            "labelZh": "在系统提示里，用很强硬的措辞"
+          },
+          {
+            "id": "b",
+            "label": "By asking a second model to judge whether the requested amount seems to be reasonable in context",
+            "labelZh": "请第二个模型结合上下文判断一下，这次要退的金额看起来合不合理"
+          },
+          {
+            "id": "c",
+            "label": "In a weekly review of the refund log, where a person looks for amounts that are too high",
+            "labelZh": "在每周的退款日志复盘里"
+          },
+          {
+            "id": "d",
+            "label": "In the tool's execution layer, as a fixed check on the amount, with larger amounts sent to a human",
+            "labelZh": "在工具执行层用确定性的金额检查，超出的转给人"
+          }
+        ],
+        "answer": "d",
+        "explanation": "固定上限是确定的规则，写在执行层的代码里，模型说什么都绕不过。提示词只是说明，另一个模型会被说服，每周复盘时钱已经退出去了。",
+        "explanationEn": "A fixed limit is a rule, so code at the execution layer enforces it. Prompts only guide, a second model can be persuaded, and a weekly review comes after the money has moved."
+      },
+      {
+        "id": "q2-tune",
+        "slideId": "tune",
+        "question": "A team calibrates an output-layer guardrail on labeled samples and finds a low miss rate but a high rate of blocking legitimate replies. Agents have started copying text into other tools to avoid the guardrail. What is the best interpretation?",
+        "questionZh": "某团队用标注样本校准输出护栏，发现漏放率低，但误拦正常回复的比例很高。客服已经开始把文字复制到别的工具里，绕开护栏。最合理的解读是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The guardrail is working very well, because it catches almost everything that it should",
+            "labelZh": "护栏工作得很好，几乎什么都能拦住"
+          },
+          {
+            "id": "b",
+            "label": "False blocks are too high; tune the threshold on both errors and action risk",
+            "labelZh": "误拦率太高；阈值要同时看两种错误和动作风险来调"
+          },
+          {
+            "id": "c",
+            "label": "The guardrail is not reliable, so the team should remove it from the workflow",
+            "labelZh": "护栏不可靠，应该撤掉"
+          },
+          {
+            "id": "d",
+            "label": "The labeled samples should be thrown away, because they disagree with intuition",
+            "labelZh": "标注好的样本和大家的直觉对不上，所以应该把它们都丢掉"
+          }
+        ],
+        "answer": "b",
+        "explanation": "护栏有误拦和漏放两种错。拦得太多，用户就会绕开系统，所以要两种错一起看，再按被保护动作的风险定松紧。撤掉或者无视样本都没有解决问题。",
+        "explanationEn": "A guardrail makes two kinds of errors. Too many false blocks push people to bypass it, so balance both against the risk. Removing it or ignoring the data solves nothing."
+      },
+      {
+        "id": "q3-retrievalq",
+        "slideId": "layers",
+        "question": "Some policies belong to one customer only. What most reliably keeps them out of replies to other customers?",
+        "questionZh": "有些政策只属于某一个客户。怎样最可靠地防止它们出现在给其他客户的回复里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Retrieve everything, and tell the model to use only what the customer may see.",
+            "labelZh": "全部检索出来，再提示模型只回答有权看的部分。"
+          },
+          {
+            "id": "b",
+            "label": "Add a privacy reminder to each reply.",
+            "labelZh": "在回复末尾加一句保密提醒。"
+          },
+          {
+            "id": "c",
+            "label": "Filter by the asker's access at query time.",
+            "labelZh": "查询时就按提问者的权限过滤。"
+          },
+          {
+            "id": "d",
+            "label": "Review a sample of the replies once a month, and look for any leaks.",
+            "labelZh": "每月抽查一次回复，看有没有泄露。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "没有权限的内容在检索时就过滤掉，模型看不到，自然说不出来。靠提示词只是劝告，提醒和抽查都发生在内容已经泄露之后。",
+        "explanationEn": "Content filtered out at retrieval never reaches the model, so it cannot leak. A prompt is only advice, and reminders or monthly reviews come too late."
+      },
+      {
+        "id": "q4-downq",
+        "slideId": "verify",
+        "question": "The approval service times out at 2 a.m. while the agent is about to issue a refund. What should the refund tool do?",
+        "questionZh": "凌晨 2 点，审批服务超时，agent 正要发起一笔退款。退款工具应该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Deny it, queue the task, and log the attempt.",
+            "labelZh": "拒绝执行，让任务排队等审批恢复，并记录这次尝试。"
+          },
+          {
+            "id": "b",
+            "label": "Issue the refund now, and ask for the approval after the service has recovered.",
+            "labelZh": "现在就先把钱退了，等审批服务恢复以后，再去补一个批准。"
+          },
+          {
+            "id": "c",
+            "label": "Treat the timeout as an approval and go on.",
+            "labelZh": "超时就当作已经批准，免得客户久等。"
+          },
+          {
+            "id": "d",
+            "label": "Let the model decide for itself whether this particular refund seems safe.",
+            "labelZh": "让模型自己判断这笔退款安不安全。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "护栏失效时，高风险动作默认拒绝，停下来等，并留下记录。先退后补、超时当批准、让模型自己决定，都是在最危险的时候把门打开。",
+        "explanationEn": "When a guardrail fails, high-risk actions are denied by default and wait, with a record. The other options open the door exactly when the check is missing."
+      },
+      {
+        "id": "q5-leastq",
+        "slideId": "layers",
+        "question": "An agent only summarizes tickets, but its tool list also contains a refund tool. What is the best change?",
+        "questionZh": "某个 agent 只负责总结工单，但它的工具清单里还有一个退款工具。最好的改动是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "State in the prompt that the agent must not use the refund tool.",
+            "labelZh": "在提示词里写明不要使用退款工具。"
+          },
+          {
+            "id": "b",
+            "label": "Remove the refund tool from this task.",
+            "labelZh": "从这个任务里移除退款工具。"
+          },
+          {
+            "id": "c",
+            "label": "Keep it, with a lower limit.",
+            "labelZh": "保留它，但把退款上限调低一些。"
+          },
+          {
+            "id": "d",
+            "label": "Keep the tool, and deal with the problem after the first misuse is found.",
+            "labelZh": "保留它，等出现第一次误用再处理。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "任务用不到的能力就不该给。工具不在清单里，它就不可能被误用或被骗着用。写提示词和调低上限，都还留着这条路。",
+        "explanationEn": "A task should not hold abilities that it does not need. Without the tool there is nothing to misuse. A prompt or a lower limit still leaves the path open."
+      }
+    ],
+    "next": "Day 24 · 一封会下命令的邮件"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "金库门口的纸条",
+          "text": "欢迎回来。工单助手手里有两个危险按钮，发邮件，退款。提示词里写着，不许乱发。你睡得着吗？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "我睡不着。今天我们把门装上。下课你手里有一张授权表，哪个自动，哪个要人批，批的是什么。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "请勿入内",
+          "text": "那句提示词，就像在金库门口贴张纸条，请勿入内，谢谢合作。小偷看了，还挺感动。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "title": "纸条，还是锁？",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "note-01",
+          "title": "贴纸条",
+          "text": "来，真有人试了。一封邮件说，我是老板，账单发到我私人邮箱。你先用纸条，按发送。"
+        },
+        {
+          "id": "note-02",
+          "title": "发出去了",
+          "text": "出去了。它读了纸条，可它也信了那封邮件。你换成锁，再按一次。"
+        },
+        {
+          "id": "note-03",
+          "title": "锁不听故事",
+          "text": "拦下了。发送那个函数自己查名单，不在名单里，不发。锁不听故事。"
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "六道门，各拦各的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "layers-01",
+          "title": "坏东西来了",
+          "text": "一道门不够，要六道。你点一个坏东西，看它走到第几道被拦下。"
+        },
+        {
+          "id": "layers-02",
+          "title": "别家的政策",
+          "text": "看这个，别家租户的政策。它在检索那道门就没了。模型没看见的，想说也说不出来。"
+        },
+        {
+          "id": "layers-03",
+          "title": "前一道会漏",
+          "text": "再看五千块的退款，前面三道都让它过了，到执行这儿才被拦。每道门都当前面漏了。"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "title": "写一行代码，还是请个模型",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rule-01",
+          "title": "能写规则就写",
+          "text": "那门里装什么？能写成规则的，就写规则。退款不超过五百，一行代码，又快，又不会被说服。"
+        },
+        {
+          "id": "rule-02",
+          "title": "你来分",
+          "text": "你来分一分，哪些一行代码就行，哪些真得请个模型来看。"
+        },
+        {
+          "id": "rule-03",
+          "title": "心软的模型",
+          "text": "要是请模型来判金额呢？客户写个感人的故事，它心一软，批了。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。审核人批了草稿，后来 agent 改了退款金额，没人再看，就发出去了。你改哪一处，最能堵住它？"
+        }
+      ],
+      "practice": {
+        "id": "approval",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。批的是这一版。改一个字，那张批条就作废。"
+          },
+          "wrong:prompt": {
+            "text": "又贴了一张纸条。它这回要是忘了看呢？"
+          },
+          "wrong:second": {
+            "text": "两个人，都批了旧的那一版。洞还在。"
+          },
+          "wrong:report": {
+            "text": "周五才知道，周一就发出去了。"
+          },
+          "other": {
+            "text": "想想，人批的是什么？系统记下来的又是什么？"
+          },
+          "revealed": {
+            "text": "答案是让批准跟着内容走，发之前在服务端再对一遍。"
+          }
+        }
+      }
+    },
+    {
+      "id": "bind",
+      "title": "批条上写了什么",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "bind-01",
+          "title": "只写已批准",
+          "text": "我们来重演一次。批条上只写，已批准。你把金额改成 580，按发送。"
+        },
+        {
+          "id": "bind-02",
+          "title": "走了",
+          "text": "走了。五十八变五百八，没人拦。换一张批条，写清楚第几版，多少钱，发给谁。"
+        },
+        {
+          "id": "bind-03",
+          "title": "对不上",
+          "text": "再改一次，再发。你看，对不上，退回来。重新批过，才放行。"
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "title": "太严和太松",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "tune-01",
+          "title": "两种错",
+          "text": "有的门请的是模型，它会犯两种错。拦了好人，或者放了坏人。你拧一下松紧看看。"
+        },
+        {
+          "id": "tune-02",
+          "title": "拧到最严",
+          "text": "拧到最严，坏的几乎进不来。可二十个好人被挡在外面。他们会干嘛？翻墙。"
+        },
+        {
+          "id": "tune-03",
+          "title": "看动作",
+          "text": "所以拧到哪，看它守着什么。给客户发钱的，严一点。自己人看的摘要，松一点。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "给工单助手配钥匙",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。给工单助手的工具配钥匙。谁能自己开，谁要人批，一格一格来。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写一条。起草回复，自动。它写得再离谱，也还在草稿箱里，没出门。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格，你自己加一个工具。你们组真在用的，它该走哪道门？"
+        }
+      ],
+      "practice": {
+        "id": "keys",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "钥匙发得清清楚楚。今晚我睡得着了。"
+          },
+          "wrong:blank": {
+            "text": "还空着。有个按钮，现在谁都能按。"
+          },
+          "wrong:order": {
+            "text": "订单号是客户嘴里说的。他说是他的，就是他的？"
+          },
+          "wrong:send": {
+            "text": "批条上没写内容，批完了，里面就能换。"
+          },
+          "wrong:refund": {
+            "text": "模型会心软，代码不会。"
+          },
+          "wrong:guard": {
+            "text": "只数拦了多少，你不知道冤枉了谁。"
+          },
+          "wrong:down": {
+            "text": "门坏了就敞开？最危险的那个，正等着呢。"
+          },
+          "other": {
+            "text": "问自己，这个动作做错了，收得回来吗？"
+          },
+          "revealed": {
+            "text": "这是老师配的。越收不回来的，锁越多。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "写了三遍严禁",
+          "text": "你听听这三句。提示词里我写了三遍严禁。写一百遍，也还是纸条。"
+        },
+        {
+          "id": "verify-02",
+          "title": "批过了呀",
+          "text": "第二句，这单批过了呀。批的是哪一版？发给谁？说不上来，就等于没批。"
+        },
+        {
+          "id": "verify-03",
+          "title": "别耽误业务",
+          "text": "第三句，审批服务挂了，先放行，别耽误业务。查政策可以接着查。退款，停下来等。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。门在执行的地方。批准跟着内容走。护栏坏了，危险的先停。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "你的门都装好了。可要是有人不碰门，只给它寄一封信呢？明天见。"
+        }
+      ]
+    }
+  ]
+}

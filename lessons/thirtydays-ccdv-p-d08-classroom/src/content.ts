@@ -14,7 +14,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
     },
     {
       "en": "Add a longer backoff between the retries, since the service may be temporarily overloaded.",
-      "zh": "重试间隔拉长一点，服务可能过载了。",
+      "zh": "把每次重试之间的间隔拉长一点，因为服务可能只是暂时过载了。",
       "outcome": "wrong:backoff"
     },
     {

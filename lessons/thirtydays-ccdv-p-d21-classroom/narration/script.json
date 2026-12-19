@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d21-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 21 · 账单翻倍，先找热水器",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 21,
+    "lessonId": "ccdv-p-day-21",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-21.md 改成课堂口语；请求量、token 和花费单位都是演示用的假设值，没有写任何真实价格。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "先按路由拆账单，再算每个合格任务花多少，别盯每次请求",
+      "缓存、精简、批处理先做；换小模型、调低 effort，先跑评估",
+      "会变的内容放最后，前缀一个字都不能动"
+    ],
+    "quiz": [
+      {
+        "id": "q1-prefix",
+        "slideId": "prefix",
+        "question": "A team's ticket-tagging route has a 5-token average output but a 12,000-token input made of a long fixed instruction block followed by a per-request timestamp line and then the ticket text. Cache read tokens in usage are zero across many consecutive requests. What is the most likely cause and fix?",
+        "questionZh": "某团队的工单打标签路由，平均输出 5 个 token，输入却有 12,000 个 token：一大段固定指令，后面跟一行每次不同的时间戳，再接工单正文。连续很多次请求，usage 里的缓存读取都是零。最可能的原因和解法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The output is too short to be cached, so the team should lengthen the output",
+            "labelZh": "输出太短没法缓存，把输出加长"
+          },
+          {
+            "id": "b",
+            "label": "Cache reads are always zero for tagging routes, so there is no fix that the team can apply",
+            "labelZh": "打标签类的路由缓存读取永远是零，没法解决"
+          },
+          {
+            "id": "c",
+            "label": "The per-request timestamp sits inside the stable prefix; move it after the fixed content",
+            "labelZh": "每次变化的时间戳混进了稳定前缀，把它挪到固定内容之后"
+          },
+          {
+            "id": "d",
+            "label": "The model is too small, so the team should switch to a larger one to activate caching",
+            "labelZh": "这个模型太小了，团队应该换成一个更大的模型，这样缓存才会被启用"
+          }
+        ],
+        "answer": "c",
+        "explanation": "缓存按前缀匹配，前面有一处变化，后面就全部失效。时间戳、请求编号混在固定内容里，每次都不一样，读取就一直是零。输出长短和它无关。",
+        "explanationEn": "Caching matches on the prefix, so any change invalidates everything after it. A timestamp inside the stable part changes on every call. Output length does not matter."
+      },
+      {
+        "id": "q2-unit",
+        "slideId": "unit",
+        "question": "Two routes handle the same task. Route X costs less per request but 20% of its responses fail validation and are retried once. Route Y costs more per request and almost never retries. Which metric best shows which route is actually cheaper?",
+        "questionZh": "两条路由处理同样的任务。X 每次请求更便宜，但 20% 的回复没通过校验，要重试一次。Y 每次请求更贵，几乎不重试。哪个指标最能看出谁真的更便宜？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Total spend divided by the number of acceptable tasks delivered",
+            "labelZh": "总花费除以最终合格交付的任务数"
+          },
+          {
+            "id": "b",
+            "label": "The average cost per request for each of the two routes, taken over one month",
+            "labelZh": "每条路由的平均每次请求成本"
+          },
+          {
+            "id": "c",
+            "label": "The average number of output tokens per call for each of the two routes",
+            "labelZh": "每条路由平均每次调用的输出 token"
+          },
+          {
+            "id": "d",
+            "label": "The number of requests that each of the two routes handled during last month",
+            "labelZh": "每条路由上个月处理的请求数"
+          }
+        ],
+        "answer": "a",
+        "explanation": "把重试和升级的花费都算进总数，再除以合格交付的任务数，才是真实成本。只看每次请求，会把失败的尝试藏起来。",
+        "explanationEn": "Count retries and escalations in the total and divide by acceptable results. Cost per request hides that failed attempts still cost money."
+      },
+      {
+        "id": "q3-batchq",
+        "slideId": "levers",
+        "question": "A report is generated from 40,000 tickets every night, and nobody reads it before 9 a.m. Which change saves money without touching quality?",
+        "questionZh": "每晚要用 40,000 条工单生成一份报表，早上 9 点前没有人看。哪个改动能省钱又不影响质量？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Cut the output limit in half for every ticket in the job.",
+            "labelZh": "把输出上限砍掉一半。"
+          },
+          {
+            "id": "b",
+            "label": "Use the cheapest model, untested.",
+            "labelZh": "改用最便宜的模型，不做评估。"
+          },
+          {
+            "id": "c",
+            "label": "Read only the first two sentences of every ticket in the job.",
+            "labelZh": "每条工单只读前两句话。"
+          },
+          {
+            "id": "d",
+            "label": "Submit the work through the Batch API.",
+            "labelZh": "改用批处理接口提交。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "不赶时间的活适合批处理：同样的模型和提示，价格减半，结果在 24 小时内返回。另外三种都会改变输出，要先评估。",
+        "explanationEn": "Work that can wait fits batch processing: same model and prompt at half the price, with results within 24 hours. The other changes alter the output."
+      },
+      {
+        "id": "q4-cascadeq",
+        "slideId": "cascade",
+        "question": "A team sends every request to a small model first and escalates failures to a large one. What must its cost estimate include?",
+        "questionZh": "某团队把每个请求先发给小模型，失败的再升级给大模型。成本估算里必须包含什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only the small model, because most finish there.",
+            "labelZh": "只算小模型的费用，因为大多数请求到那里就结束。"
+          },
+          {
+            "id": "b",
+            "label": "Escalated requests pay for both calls and wait for both.",
+            "labelZh": "升级的请求要付两次钱，还多等一次。"
+          },
+          {
+            "id": "c",
+            "label": "Only the large model, because it writes the final answer in the end.",
+            "labelZh": "只算大模型的费用，因为最后的答案由它给出。"
+          },
+          {
+            "id": "d",
+            "label": "The average of the two prices, with each of the models counted as half.",
+            "labelZh": "两个模型价格的平均值，各占一半。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "没搞定的请求，小模型那次的钱照付，再加大模型的钱，时间也叠加。小模型能独立完成的比例太低，这条路就不划算。",
+        "explanationEn": "An escalated request costs the small call plus the large call, and the latency adds up. If too few requests finish on the small model, the route saves nothing."
+      },
+      {
+        "id": "q5-tenantq",
+        "slideId": "verify",
+        "question": "One customer's agent looped overnight and used the whole monthly budget. What would have limited the damage?",
+        "questionZh": "某客户的 agent 一整夜都在循环，用光了整个月的预算。什么办法能把损失限制住？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Turn and token limits per task, plus a budget for each tenant.",
+            "labelZh": "给每个任务设轮数和 token 上限，给每个租户设预算。"
+          },
+          {
+            "id": "b",
+            "label": "Waiting for the invoice, then contacting the customer.",
+            "labelZh": "等月底账单，再去联系那位客户。"
+          },
+          {
+            "id": "c",
+            "label": "Moving all of the customers to a smaller model, so that each turn costs less.",
+            "labelZh": "给所有客户都换一个更小的模型。"
+          },
+          {
+            "id": "d",
+            "label": "Putting the documents of all customers into one shared prefix for more cache hits.",
+            "labelZh": "把所有客户的文档都放进同一个共享前缀，好多命中一些缓存。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "任务上限让跑飞的循环停下来，租户预算让一家超支不拖累别家。等账单太晚，换小模型只是烧得慢一点，共享文档还会泄露隐私。",
+        "explanationEn": "Task limits stop a runaway loop, and tenant budgets keep one customer from spending everyone's money. An invoice comes too late, and shared documents break isolation."
+      }
+    ],
+    "next": "Day 22 · 第一个字很快，为什么还是等了一分钟"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "账单来了",
+          "text": "欢迎回来。这个月的账单，比上个月翻了一倍。老板把截图发你，后面跟了一个问号。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "别慌，今天就干一件事，对账。下课你手里有一张对账单，哪里漏、先堵哪个，写得明明白白。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "拔冰箱",
+          "text": "家里电费翻倍，你会先拔冰箱吗？不会。你先看看，热水器是不是开了一个月。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "heater",
+      "title": "先找热水器",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "heater-01",
+          "title": "关一个看看",
+          "text": "四条路由，四个电器。你关一个，看账单掉多少。再开回来，关下一个。"
+        },
+        {
+          "id": "heater-02",
+          "title": "就是它",
+          "text": "找到了吧？工单助手一个，就吃掉了大半。其他三个，跟上个月差不多。"
+        },
+        {
+          "id": "heater-03",
+          "title": "看四格",
+          "text": "再翻开它的用量。普通输入，缓存写，缓存读，输出。你看缓存读那格，上个月还有，这个月是零。"
+        }
+      ]
+    },
+    {
+      "id": "unit",
+      "title": "哪个便宜？",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "unit-01",
+          "title": "看单价",
+          "text": "这两个方案，你选哪个？甲跑一次花一块积木，乙花两块。甲便宜，对吧？"
+        },
+        {
+          "id": "unit-02",
+          "title": "看成品",
+          "text": "换个算法。一百个任务，算到合格交货为止。甲老是重做，还得请贵的来收拾。乙反倒便宜了。"
+        },
+        {
+          "id": "unit-03",
+          "title": "以后这么问",
+          "text": "以后谁跟你说便宜，你就问一句，交得出货吗？一个合格任务，到底花多少？"
+        }
+      ]
+    },
+    {
+      "id": "levers",
+      "title": "先拧哪几个阀门",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "levers-01",
+          "title": "两种阀门",
+          "text": "省钱的阀门有两种。一种随便拧，答案不会变。一种拧了，答案可能变差，得先考试。"
+        },
+        {
+          "id": "levers-02",
+          "title": "你来分",
+          "text": "来，你来分。问自己一句，拧完它，客户看到的答案会不会不一样？"
+        },
+        {
+          "id": "levers-03",
+          "title": "别从模型开始",
+          "text": "好多人一上来就换小模型。那是最后几步的事，前面还有一地的零钱没捡呢。"
+        }
+      ]
+    },
+    {
+      "id": "cascade",
+      "title": "先小后大，划算吗",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "cascade-01",
+          "title": "小的先上",
+          "text": "有个聪明办法。小模型先做，做不好的，再请大模型。听着稳赚，是吗？"
+        },
+        {
+          "id": "cascade-02",
+          "title": "拖一拖",
+          "text": "你拖一下，小模型能搞定多少。往左拖，拖到两成，看，跟全用大的一样贵了。"
+        },
+        {
+          "id": "cascade-03",
+          "title": "还慢一倍",
+          "text": "因为没搞定的，付了两次钱，等了两次时间。就像先去便宜的理发店，再去贵的店补救。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "prefix",
+      "title": "缓存读怎么是零",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "prefix-01",
+          "title": "从头对起",
+          "text": "回到那个零。缓存是从头开始对的，一个字不一样，后面全部作废。"
+        },
+        {
+          "id": "prefix-02",
+          "title": "找凶手",
+          "text": "你在这份请求里找找。每次都会变的，有三处，都站在了不该站的地方。"
+        },
+        {
+          "id": "prefix-03",
+          "title": "还有两个脾气",
+          "text": "它还有两个脾气。太短的，不存，也不吭声。太久没人用，默认五分钟，就忘了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。每次请求都带着同一份 6,000 token 的政策。要省钱，质量一点不许掉。你先动哪里？"
+        }
+      ],
+      "practice": {
+        "id": "first",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一个字没改，答案还是原来的，钱少了。后半句也别漏，去看一眼真命中了没有。"
+          },
+          "wrong:small": {
+            "text": "是便宜了。可说好的，质量不许掉呢？"
+          },
+          "wrong:effort": {
+            "text": "想得少了，答得也可能差了。没考试之前，别动它。"
+          },
+          "wrong:cap": {
+            "text": "上限是保险丝，跳闸了，客户就没得用了。它不省电。"
+          },
+          "other": {
+            "text": "哪一招，客户看到的答案一个字都不会变？"
+          },
+          "revealed": {
+            "text": "答案是缓存那份固定的政策，再确认它真的被读到了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "calc",
+      "title": "一笔一笔算",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "calc-01",
+          "title": "先算总数",
+          "text": "来算那条路由。一天两万次，一成半要重试，实际就是两万三千次。重试，也是要付钱的。"
+        },
+        {
+          "id": "calc-02",
+          "title": "开缓存",
+          "text": "你把缓存打开。九千 token 里，七千是固定的。大块的变了颜色，那些按缓存读的价走，便宜多了。"
+        },
+        {
+          "id": "calc-03",
+          "title": "降重试",
+          "text": "再把重试往下拖，拖到 3%，一天少两千四百次。两个一起动，答案可一个字没变。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "开一张对账单",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。还是这条路由，一天两万次。给老板交一张对账单，六格。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先说一条规矩。价格不许凭印象写，去官方定价页抄当天的。记错一个数，整张单子都白算。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格你来写。钱省下来了，你拿什么证明，客户看到的答案没变差？"
+        }
+      ],
+      "practice": {
+        "id": "bill",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张单子，老板看完不会再发问号了。"
+          },
+          "wrong:blank": {
+            "text": "还空着。账没算完，先别急着省。"
+          },
+          "wrong:calls": {
+            "text": "你漏了重试的。失败的那次，也收钱。"
+          },
+          "wrong:split": {
+            "text": "只有固定的那部分能读缓存。工单正文每次都不一样。"
+          },
+          "wrong:cut": {
+            "text": "再算一遍。一成半是三千次，3% 是六百次，差多少？"
+          },
+          "wrong:unit": {
+            "text": "单次便宜，重做三遍，还便宜吗？"
+          },
+          "wrong:first": {
+            "text": "先捡地上的钱，再去动模型。"
+          },
+          "other": {
+            "text": "把这一格的算式写出来，别在心里算。"
+          },
+          "revealed": {
+            "text": "这是老师的对账单。每个数，都找得到它是怎么来的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "一锅端",
+          "text": "你听听这几句。总账单涨了，大家都省一点。谁省？热水器没关，你把冰箱拔了。"
+        },
+        {
+          "id": "verify-02",
+          "title": "放一起命中高",
+          "text": "把每家客户的文档都放进前缀，命中率多高啊。高是高，可那是别人家的合同。"
+        },
+        {
+          "id": "verify-03",
+          "title": "月底再看",
+          "text": "月底看账单就知道谁超了。一个跑飞的任务，一晚上就能花光。上限，要提前设。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。先找热水器。算合格任务，不算单次。不伤质量的先做，伤质量的先考。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "钱看完了，明天看时间。第一个字出来得飞快，客户还是等了一分钟。时间去哪了？明天见。"
+        }
+      ]
+    }
+  ]
+}

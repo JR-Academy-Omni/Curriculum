@@ -9,7 +9,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
   "options": [
     {
       "en": "Make the instruction in the prompt longer and more emphatic, and repeat it at the end as well",
-      "zh": "把提示词里的那句指令写得更长、更强硬。",
+      "zh": "把提示词里那句指令写得更长、更强硬，并且在结尾处再重复一遍。",
       "outcome": "wrong:louder"
     },
     {

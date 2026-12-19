@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, type RefObject, useLayoutEffect, useRef, useState } from "react";
 
 // Interactive pieces shared by the 30 天突破 CCDV-P lessons: the English exam question with a Chinese
 // switch, cards that turn over with the teacher (or on a tap), the teacher's reply when the deck is
@@ -40,6 +40,24 @@ export function FlipCard({ tone, front, back, taught, className = "" }: {
   );
 }
 
+/** Long questions with the Chinese open: shrink the block one notch at a time until the last line is on the slide. */
+function useFit(...deps: unknown[]): RefObject<HTMLDivElement | null> {
+  const ref = useRef<HTMLDivElement>(null);
+  const { phone } = useLesson();
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const body = el?.closest(".slide-body");
+    if (!el || !body || phone) return;
+    for (const size of [1, 0.94, 0.88, 0.82, 0.76, 0.7]) {
+      el.style.setProperty("zoom", String(size));
+      const last = el.lastElementChild;
+      if (!last || last.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom) break;
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phone, ...deps]);
+  return ref;
+}
+
 export type ExamOption = { en: string; zh: string; outcome: PracticeOutcome };
 
 /** An exam-style class question: English first, the Chinese only when asked for. */
@@ -48,8 +66,9 @@ export function ExamQuestion({ practiceId, en, zh, options }: { practiceId: stri
   const [picked, setPicked] = useState<number | null>(null);
   const [chinese, setChinese] = useState(false);
   const done = outcome === "correct" || revealed;
+  const fit = useFit(chinese, outcome, revealed);
   return (
-    <div className={chinese ? "exam with-zh" : "exam"}>
+    <div ref={fit} className={chinese ? "exam with-zh" : "exam"}>
       <div className="exam-stem">
         <p className="exam-en" lang="en">{en}</p>
         {chinese && <p className="exam-zh">{zh}</p>}
@@ -80,6 +99,7 @@ export function LessonQuiz({ onClose }: { onClose: () => void }) {
   const [at, setAt] = useState(0);
   const [picks, setPicks] = useState<Record<number, string>>({});
   const [chinese, setChinese] = useState(false);
+  const fit = useFit(at, picks, chinese);
   if (at >= quiz.length) {
     const right = quiz.filter((item, i) => picks[i] === item.answer).length;
     return (
@@ -96,7 +116,7 @@ export function LessonQuiz({ onClose }: { onClose: () => void }) {
   const item = quiz[at];
   const pick = picks[at];
   return (
-    <div className="quiz">
+    <div ref={fit} className="quiz">
       <div className="quiz-top">
         <span className="quiz-count">第 {at + 1} 题，共 {quiz.length} 题</span>
         <button type="button" className="zh-switch" aria-pressed={chinese} onClick={() => setChinese((on) => !on)}>{chinese ? "收起中文" : "看中文"}</button>

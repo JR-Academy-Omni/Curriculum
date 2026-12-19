@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d22-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 22 · 第一个字很快，为什么还是等了一分钟",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 22,
+    "lessonId": "ccdv-p-day-22",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-22.md 改成课堂口语；所有秒数、token 数和轮数都是演示用的假设值。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "慢，先拆三段：排队、第一个字、往外写；agent 再加轮数和工具",
+      "聊天看第一个字，干活看什么时候做完",
+      "盯 p95，别盯平均；一次只动一段"
+    ],
+    "quiz": [
+      {
+        "id": "q1-verify",
+        "slideId": "verify",
+        "question": "A nightly job summarizes 500,000 ticket threads, and results are needed by morning. The team's main concern is total cost, not response time. Which approach best fits the constraint?",
+        "questionZh": "一个夜间任务要汇总 50 万条工单，早上之前出结果就行。团队最在意总成本，不在意响应时间。哪种做法最符合约束？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use streaming for the whole job, so that each of the summaries appears sooner",
+            "labelZh": "使用流式输出，让每条摘要更早出现"
+          },
+          {
+            "id": "b",
+            "label": "Process it asynchronously in batches, since nothing is needed in real time",
+            "labelZh": "用批处理异步完成，因为没有结果需要实时返回"
+          },
+          {
+            "id": "c",
+            "label": "Move the job to a faster output mode, in order to reduce the latency of each request",
+            "labelZh": "换成更快的输出模式，降低每次请求的延迟"
+          },
+          {
+            "id": "d",
+            "label": "Run the job during business hours, where it competes with the interactive traffic",
+            "labelZh": "放到白天上班时间跑，和交互流量一起抢额度"
+          }
+        ],
+        "answer": "b",
+        "explanation": "约束是省钱，不要求实时，批处理更便宜、更慢，正好匹配。流式只改善体感，更快的输出模式更贵，白天跑只会增加排队。",
+        "explanationEn": "The constraint is cost with no real-time need, so batch fits. Streaming changes only how the wait feels, a faster mode costs more, and peak hours add queueing."
+      },
+      {
+        "id": "q2-tail",
+        "slideId": "tail",
+        "question": "A service has an average latency of 3 seconds and a p95 latency of 20 seconds. Users on the slowest requests are complaining. Which statement is correct?",
+        "questionZh": "某服务平均延迟 3 秒，p95 延迟 20 秒。最慢的那部分用户在抱怨。哪种说法正确？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Set alerts and targets on p95 or p99, because the average hides the tail",
+            "labelZh": "告警和目标应该对着 p95 或 p99，因为平均会掩盖长尾"
+          },
+          {
+            "id": "b",
+            "label": "The average is low, so the service is healthy and needs no action",
+            "labelZh": "平均很低，说明服务健康，不用处理"
+          },
+          {
+            "id": "c",
+            "label": "The p95 value is only meaningful for batch workloads, and not for interactive ones",
+            "labelZh": "p95 只对批处理任务有意义，对需要实时回复的任务没有参考价值"
+          },
+          {
+            "id": "d",
+            "label": "The complaints are caused by streaming, and the team should fix them by disabling it",
+            "labelZh": "抱怨是流式输出造成的，关掉就好"
+          }
+        ],
+        "answer": "a",
+        "explanation": "平均低，可以和很长的尾巴同时存在，大约二十个请求里就有一个等很久。目标和告警要对着 p95 或 p99，才看得见这些人。",
+        "explanationEn": "A low average can hide a long tail, so about one request in twenty still waits a long time. Targets on p95 or p99 make those users visible."
+      },
+      {
+        "id": "q3-turnsq",
+        "slideId": "turns",
+        "question": "A refund agent replies \"Let me check\" in 0.4 seconds, then users wait a minute for the result. Which change targets the cause?",
+        "questionZh": "一个退款 agent 0.4 秒就回复“我来看看”，然后用户要等一分钟才有结果。哪项改动对准了原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Shrink the system prompt further, so that the first token arrives even sooner.",
+            "labelZh": "继续缩短系统提示，让第一个字更快。"
+          },
+          {
+            "id": "b",
+            "label": "Use a friendlier opening sentence, so that the wait feels more pleasant.",
+            "labelZh": "换一句更亲切的开场白，让等待更舒服。"
+          },
+          {
+            "id": "c",
+            "label": "Report the time to first token as the result.",
+            "labelZh": "把第一个字的时间作为成功指标汇报。"
+          },
+          {
+            "id": "d",
+            "label": "Call independent tools in parallel within one turn.",
+            "labelZh": "让互不依赖的工具在同一轮里并行调用。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "第一个字已经很快，慢在轮数和工具。互不依赖的调用并行，能少跑几轮。另外三项压的是已经很快的那段，或者只换了说法。",
+        "explanationEn": "The first token is already fast, and the minute goes to turns and tools. Parallel calls remove turns. The other options change a fast segment or only the wording."
+      },
+      {
+        "id": "q4-threeq",
+        "slideId": "three",
+        "question": "A request takes 40 seconds: 1 in the queue, 3 to the first token and 36 generating 1,800 tokens. Which change helps most?",
+        "questionZh": "一个请求用了 40 秒：排队 1 秒，第一个字 3 秒，生成 1,800 个 token 用了 36 秒。哪项改动帮助最大？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Request a higher rate limit, so that the time in the queue drops to zero.",
+            "labelZh": "申请更高的速率限制，把排队降到零。"
+          },
+          {
+            "id": "b",
+            "label": "Cache the system prompt, in order to shorten the time to the first token.",
+            "labelZh": "把系统提示缓存起来，缩短第一个字的时间。"
+          },
+          {
+            "id": "c",
+            "label": "Ask for a concise reply that does not repeat the input.",
+            "labelZh": "要求回复简洁，不要复述输入。"
+          },
+          {
+            "id": "d",
+            "label": "Add retries in case a call sometimes fails.",
+            "labelZh": "给请求加上重试，防止偶尔失败。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "36 秒花在往外写，所以要减少输出 token。排队和第一个字加起来才 4 秒，降到零也省不了多少，重试和速度无关。",
+        "explanationEn": "Generation takes 36 of 40 seconds, so cutting output tokens helps most. The queue and the first token are only 4 seconds together, and retries do not add speed."
+      },
+      {
+        "id": "q5-queueq",
+        "slideId": "match",
+        "question": "At peak hours requests hit 429 and wait in backoff, which adds about 5 seconds. What should the team change first?",
+        "questionZh": "高峰时段请求撞上 429，然后退避等待，多了大约 5 秒。团队应该先改什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Make every failed request retry at once, without waiting for any backoff.",
+            "labelZh": "让所有请求失败后立刻重试，不再等待。"
+          },
+          {
+            "id": "b",
+            "label": "Pace requests on their side and plan capacity.",
+            "labelZh": "在自己这一侧限流，并提前规划容量。"
+          },
+          {
+            "id": "c",
+            "label": "Double the maximum output tokens for all of the requests on the route.",
+            "labelZh": "把最大输出 token 调大一倍。"
+          },
+          {
+            "id": "d",
+            "label": "Turn on streaming to shorten the queue.",
+            "labelZh": "开启流式输出，让排队时间变短。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "这一段时间花在排队。自己匀速发请求、提前算好高峰需要多少额度，才能少撞 429。马上重试会更堵，流式和输出上限都不影响排队。",
+        "explanationEn": "The time goes to queueing. Pacing requests and planning capacity avoid the 429s. Instant retries make it worse, and streaming or output limits do not affect the queue."
+      }
+    ],
+    "next": "Day 23 · 它只能提议，批不批看系统"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "卡",
+          "text": "欢迎回来。产品经理冲到你桌前，就说了一个字，卡。你打开监控，平均三秒，挺好的呀。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "那到底卡在哪？今天我们把一条慢请求拆开，一段一段掐表。下课你会写出，先动哪一段，为什么。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "马上就来",
+          "text": "你点过那种外卖吗？马上就来，马上就来。四十分钟过去了，还是马上就来。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "title": "谁更快？",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "race-01",
+          "title": "按下秒表",
+          "text": "两个助手，同时接了一张退款单。你拖一下时间，看看半秒的时候，谁先开口？"
+        },
+        {
+          "id": "race-02",
+          "title": "开口快",
+          "text": "左边先开口，好的，我来看看。真快！你接着往后拖，拖到二十秒。"
+        },
+        {
+          "id": "race-03",
+          "title": "干完快",
+          "text": "右边已经退好了，左边还在看看。你要的是它开口，还是退款？干活的，看什么时候干完。"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "title": "一条请求，三段时间",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "three-01",
+          "title": "三段",
+          "text": "再看一条写回复的，一共 32.7 秒。排队，等第一个字，往外写。你猜哪段最长？"
+        },
+        {
+          "id": "three-02",
+          "title": "砍一半",
+          "text": "三段各砍一半，你点一下试试。排队砍一半，省了零点几秒。谁都没感觉。"
+        },
+        {
+          "id": "three-03",
+          "title": "先动大的",
+          "text": "往外写那段，砍一半，省十五秒。所以动手之前，先看谁占得多。"
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "title": "哪一招，管哪一段",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "match-01",
+          "title": "对号入座",
+          "text": "办法很多，可每一招只管一段。腿疼，别往胳膊上贴膏药。"
+        },
+        {
+          "id": "match-02",
+          "title": "你来贴",
+          "text": "来，你来贴。先问自己，它是让人少排队，早开口，少写字，还是少跑几趟？"
+        },
+        {
+          "id": "match-03",
+          "title": "占着就想",
+          "text": "还有工具自己也会慢。订单系统要一秒半，模型再快，也得等它。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。客户点了发送，屏幕白了好几秒。字一出来，速度就正常了，总时间他也能接受。你先动哪儿？"
+        }
+      ],
+      "practice": {
+        "id": "blank-screen",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。总时间一秒没少，可他不用对着白屏发呆了。"
+          },
+          "wrong:batch": {
+            "text": "批处理可以等上几个小时。客户关窗口，只要三秒。"
+          },
+          "wrong:longer": {
+            "text": "写得更长，他等得更久。白屏还是白的。"
+          },
+          "wrong:retry": {
+            "text": "请求没失败呀。它好好的，就是没吭声。"
+          },
+          "other": {
+            "text": "他烦的是哪一段？是白屏，不是总时间。"
+          },
+          "revealed": {
+            "text": "答案是流式输出。让他早一点看见字。"
+          }
+        }
+      }
+    },
+    {
+      "id": "stream",
+      "title": "同样四秒",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "stream-01",
+          "title": "按发送",
+          "text": "来看看差多少。两个手机，同一个回复，都要四秒。你按一下发送。"
+        },
+        {
+          "id": "stream-02",
+          "title": "不一样的等",
+          "text": "左边，白屏，白屏，一下全出来。右边，已经读到第三行了。谁觉得慢？"
+        },
+        {
+          "id": "stream-03",
+          "title": "没变快",
+          "text": "但你要说实话。流式没有让它变快，只是让等待好过一点。后台任务开流式，没人在看。"
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "title": "平均三秒，是真的吗",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "tail-01",
+          "title": "平均线",
+          "text": "回到那个平均三秒。二十个人，平均三秒，这条线多好看。你把它拆开看看。"
+        },
+        {
+          "id": "tail-02",
+          "title": "第二十个",
+          "text": "看见没有？十九个人两秒出头，有一个，等了二十秒。骂人的就是他。"
+        },
+        {
+          "id": "tail-03",
+          "title": "盯 p95",
+          "text": "所以告警别对着平均。对着 p95，也就是最慢的那一小撮，从哪儿开始。"
+        }
+      ]
+    },
+    {
+      "id": "turns",
+      "title": "少跑几趟",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "turns-01",
+          "title": "六趟",
+          "text": "最后看 agent。一张退款单，来回六趟，一趟三秒半，一共 21 秒。你来给它省腿。"
+        },
+        {
+          "id": "turns-02",
+          "title": "一起去",
+          "text": "查订单和查政策，谁也不等谁，那就一起去。你点一下，少一趟。"
+        },
+        {
+          "id": "turns-03",
+          "title": "提前拿",
+          "text": "客户资料，每次都要用，那就提前放它手里。又少一趟。模型没换，快了三分之一。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "给一条慢请求开刀",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。一条后台请求，44 秒。排队五秒，第一个字三秒，往外写 36 秒。你来开刀。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写一条，先动 36 秒那段。它占了八成，动别的，省下来的都是零头。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格你来写。这条请求，你以后天天盯哪个数？为什么是它？"
+        }
+      ],
+      "practice": {
+        "id": "latency",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "刀刀都在病灶上。这一刀下去，半分钟回来了。"
+          },
+          "wrong:blank": {
+            "text": "还空着。秒表还在走呢。"
+          },
+          "wrong:big": {
+            "text": "那一段就算变成零，也才省五秒。"
+          },
+          "wrong:cut": {
+            "text": "硬砍上限，它说到一半就没声了。"
+          },
+          "wrong:left": {
+            "text": "再除一遍。600 个 token，一秒 50 个。"
+          },
+          "wrong:queue": {
+            "text": "堵车的时候，再多派几辆车，会怎么样？"
+          },
+          "wrong:stream": {
+            "text": "总时间一秒没少。后台任务，也没人盯着屏幕看。"
+          },
+          "other": {
+            "text": "问自己，这一招压的是哪一段？"
+          },
+          "revealed": {
+            "text": "这是老师的方案。每一刀，都写着压哪一段。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "平均没问题",
+          "text": "你听听这三句。平均三秒，没问题啊。有没有问题，你去问等了二十秒的那位。"
+        },
+        {
+          "id": "verify-02",
+          "title": "快了一倍",
+          "text": "开了更快的输出模式，快多了！它也更贵。题目说的是夜里跑，那你急什么？"
+        },
+        {
+          "id": "verify-03",
+          "title": "一口气全上",
+          "text": "缓存、少写字、流式，一口气全上了，是快了。谁的功劳？下回你还是不知道动哪个。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。慢先拆三段。聊天看开口，干活看干完。盯最慢的那一撮，一次动一段。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "钱和时间都管好了。可工单助手手里，还攥着退款按钮呢。谁给它批？明天见。"
+        }
+      ]
+    }
+  ]
+}

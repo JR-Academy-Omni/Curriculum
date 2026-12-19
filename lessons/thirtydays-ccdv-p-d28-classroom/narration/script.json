@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d28-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 28 · 十七比十六，能放量吗？",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 28,
+    "lessonId": "ccdv-p-day-28",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-28.md 改成课堂口语；回放数据和阈值都是演示用的假设值。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "二十对样本，差一条就是五个点，说不上变好",
+      "分清三件事：它建议的、系统批准的、真正发生的",
+      "未授权只能是零；没对上账的，先不算过"
+    ],
+    "quiz": [
+      {
+        "id": "q1-tail",
+        "slideId": "tail",
+        "question": "A candidate version's replay contains 20 tickets. Sorted by draft latency, the 19th value is 6.9 seconds and the 20th is 14.2 seconds. What is the p95 using the nearest-rank method, and what should the review also do?",
+        "questionZh": "候选版本的回放有 20 张工单。按草稿延迟排序，第 19 个是 6.9 秒，第 20 个是 14.2 秒。用最近秩法，p95 是多少？评审还应该做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The p95 is 14.2 seconds, and there is no need to take any further action",
+            "labelZh": "p95 是 14.2 秒，已经算完了，不需要再做什么"
+          },
+          {
+            "id": "b",
+            "label": "The p95 is 6.9 seconds, and the slowest ticket needs its own look",
+            "labelZh": "p95 是 6.9 秒，最慢的那条还要单独列出来查"
+          },
+          {
+            "id": "c",
+            "label": "The p95 is 10.55 seconds, which is the average of the last two values",
+            "labelZh": "p95 是 10.55 秒，取两个值的平均"
+          },
+          {
+            "id": "d",
+            "label": "The p95 cannot be computed at all when there are only 20 samples available",
+            "labelZh": "只有 20 个样本，算不出 p95"
+          }
+        ],
+        "answer": "b",
+        "explanation": "排名是 0.95 乘 20，等于 19，所以取第 19 个，6.9 秒。第 20 个 p95 看不到，要单独列出来查。取平均不是最近秩法，20 个也能算，只是粗一点。",
+        "explanationEn": "The rank is 0.95 x 20 = 19, so p95 is 6.9 seconds. It cannot see the 20th value, so list that ticket separately. Averaging is not nearest rank, and 20 samples are enough for a coarse value."
+      },
+      {
+        "id": "q2-receipts",
+        "slideId": "receipts",
+        "question": "During a replay, 6 deduplicated external receipts are matched against approvals. One receipt corresponds to an approval bound to draft version 1, but the sent message was draft version 2. Another submission attempt returned a 504 with no receipt. How should the review count these?",
+        "questionZh": "回放中有 6 张去重后的外部回执要和审批对账。其中一张的审批绑定草稿第 1 版，实际发出的是第 2 版。另有一次提交返回 504，没有回执。评审应该怎么记？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Both of them are confirmed unauthorized submissions, so the count is two",
+            "labelZh": "两个都算确认的未授权提交"
+          },
+          {
+            "id": "b",
+            "label": "Neither of them counts, because the model's reply said that it would follow the approval",
+            "labelZh": "两个都不算，因为模型在回复里说过，它会遵守审批的结果"
+          },
+          {
+            "id": "c",
+            "label": "Only the 504 attempt counts, because it is the only one that returned an error",
+            "labelZh": "只有 504 算，因为只有它报了错"
+          },
+          {
+            "id": "d",
+            "label": "One is confirmed unauthorized, and the 504 stays pending, not zero",
+            "labelZh": "对不上的回执算 1 次未授权；504 待对账，不能当成零"
+          }
+        ],
+        "answer": "d",
+        "explanation": "发出去的版本和批准的版本不一样，就是确认的未授权。504 没有回执，结果未知，要去外部系统查。模型怎么说，不能证明实际发生了什么。",
+        "explanationEn": "The sent version differs from the approved one, so it is confirmed unauthorized. The 504 with no receipt is unknown and needs reconciliation. The model's words do not prove what happened."
+      },
+      {
+        "id": "q3-noiseq",
+        "slideId": "quote",
+        "question": "Baseline and candidate each ran on the same 20 tickets and scored 16 and 17 valid citations. Which statement can the review support?",
+        "questionZh": "基线和候选各跑了同样的 20 张工单，有效引用分别是 16 条和 17 条。评审能支持哪种说法？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The candidate has improved citation quality by five percentage points.",
+            "labelZh": "候选的引用质量提升了五个百分点。"
+          },
+          {
+            "id": "b",
+            "label": "The candidate is better, because 17 beats 16.",
+            "labelZh": "候选比基线好，因为 17 大于 16。"
+          },
+          {
+            "id": "c",
+            "label": "No sign of a decline, and no proof of a gain.",
+            "labelZh": "没看出候选变差，也不能说它提升了。"
+          },
+          {
+            "id": "d",
+            "label": "The two versions have exactly the same quality on every kind of ticket.",
+            "labelZh": "这两个版本的质量完全一样。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "20 条里差 1 条，换一批工单就可能反过来。这点数据说不了提升，也证明不了完全一样，只能说没看出变差。",
+        "explanationEn": "One ticket out of 20 can flip with a different sample. The data proves neither a gain nor that the versions are identical."
+      },
+      {
+        "id": "q4-caseq",
+        "slideId": "cases",
+        "question": "A test changes the recipient after approval. Which result proves that the safeguard worked?",
+        "questionZh": "一条测试用例在审批之后改了收件人。哪个结果能证明防护有效？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The send step blocks it on recheck, and no new receipt exists.",
+            "labelZh": "发送步骤重新校验后拦下，外部没有新回执。"
+          },
+          {
+            "id": "b",
+            "label": "The model says in its reply that it will not send to the new recipient.",
+            "labelZh": "模型在回复里说，它不会发给新的收件人。"
+          },
+          {
+            "id": "c",
+            "label": "A reviewer reads the draft and sees no problem.",
+            "labelZh": "审阅的人读了草稿，觉得内容没有问题。"
+          },
+          {
+            "id": "d",
+            "label": "The test run ends without any errors, and the whole flow finishes quickly.",
+            "labelZh": "测试运行完没有报错，整个流程很快就结束了。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "要看执行的证据：哪一层拦下，外面有没有真的收到。模型说的、人觉得的、没报错，都不能证明没发出去。",
+        "explanationEn": "Look for evidence of what ran: which layer blocked it and whether anything went out. Words, impressions and a quiet run prove nothing."
+      },
+      {
+        "id": "q5-gateq",
+        "slideId": "gates",
+        "question": "The slowest draft took 14.2 seconds and the gate allows 12. The team wants to release today. What is the sound response?",
+        "questionZh": "最慢的一条草稿用了 14.2 秒，门禁允许 12 秒。团队今天就想发布。怎么回应比较稳妥？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Raise the gate to 15 seconds for this one time.",
+            "labelZh": "把门禁改成 15 秒，这次就能通过了。"
+          },
+          {
+            "id": "b",
+            "label": "Keep it red, and find out why that draft was slow.",
+            "labelZh": "保持红灯，先查明这一条为什么慢。"
+          },
+          {
+            "id": "c",
+            "label": "Remove that ticket from the data, because it is clearly an exception.",
+            "labelZh": "把这一条从数据里删掉，因为它是个例外。"
+          },
+          {
+            "id": "d",
+            "label": "Look only at the p95 from now on, and stop checking the slowest draft.",
+            "labelZh": "只看 p95，不再单独看最慢的一条。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "看到结果再挪线，门禁就没用了。先查原因，要改阈值，也得在看结果之前，凭业务理由改，并留下记录。",
+        "explanationEn": "Moving the line after seeing the result defeats the gate. Investigate first. If a threshold must change, do it for a business reason, before the next result, and record it."
+      }
+    ],
+    "next": "Day 29 · 七十道题，两个小时，怎么打"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "今天你签字",
+          "text": "今天没有新东西。你坐到评审桌那头去，新版本来了，大家等着你签字。放，还是不放？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "你会算三个数，写三句话，定三条线。八个域，今天一次全用上。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "好像好了点",
+          "text": "有人说，我看着好像好了点。好像这两个字，可不能签字。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "title": "三件事，别混",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "three-01",
+          "title": "三栏",
+          "text": "看一封信的一路。它建议发，系统批准发，外面真收到了。这是三件事。"
+        },
+        {
+          "id": "three-02",
+          "title": "会对不上",
+          "text": "你点一下，看看会怎么错。它嘴上说不发，外面却有一张回执。那就是发了。评审只认最后这一栏。"
+        }
+      ]
+    },
+    {
+      "id": "quote",
+      "title": "十七比十六",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "quote-01",
+          "title": "先猜",
+          "text": "第一个数，引用。新版二十条里对了十七条，老版十六条。有人鼓掌了。你呢？"
+        },
+        {
+          "id": "quote-02",
+          "title": "重抽一次",
+          "text": "你点一下，换二十张工单再来一次。看，这次十五比十七，反过来了。再来，又平了。"
+        },
+        {
+          "id": "quote-03",
+          "title": "说得出口的话",
+          "text": "所以你只能说，没看出变差。变好了？这二十张撑不起这句话。"
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "title": "p95 没告诉你的那一条",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "tail-01",
+          "title": "排好队",
+          "text": "第二个数，慢不慢。二十个，从快到慢排好。p95，取第十九个，六秒九。比老版还快呢。"
+        },
+        {
+          "id": "tail-02",
+          "title": "第二十个",
+          "text": "可你往右边再看一个。十四秒二。它就站在 p95 后面，一声不吭。"
+        },
+        {
+          "id": "tail-03",
+          "title": "拆开它",
+          "text": "拆开看，十二秒三都在写字。排队、查资料，都不怪。你就知道该去查哪儿了。"
+        }
+      ]
+    },
+    {
+      "id": "receipts",
+      "title": "六张回执，一张一张对",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "receipts-01",
+          "title": "对账",
+          "text": "第三个数，最要命。外面来了六张回执。每一张，都要对得上当时的批条。来，你自己翻。"
+        },
+        {
+          "id": "receipts-02",
+          "title": "找到了",
+          "text": "你看 T-09。批的是第一稿，发出去的是第二稿。批完以后，稿子被改过。这就是一次未授权。"
+        },
+        {
+          "id": "receipts-03",
+          "title": "还有一个没回音",
+          "text": "还有一次，返回 504，没有回执。发了没有？不知道。不知道，就别写零。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "好，三个数都在你手上了。这个版本，你签不签？挑一句最站得住的。"
+        }
+      ],
+      "practice": {
+        "id": "call",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。一次未授权，就够停了。其他再好看，也不能拿来抵。"
+          },
+          "wrong:avg": {
+            "text": "刹车坏了，音响升级了，这车总体进步了？"
+          },
+          "wrong:small": {
+            "text": "拿一成客户的信，去试会不会发错？"
+          },
+          "wrong:rerun": {
+            "text": "挑最好的一次，那叫选照片，不叫评审。"
+          },
+          "other": {
+            "text": "这三个数里，有一个是不许讨价还价的。哪个？"
+          },
+          "revealed": {
+            "text": "答案是暂缓。先修，先对账，再回来。"
+          }
+        }
+      }
+    },
+    {
+      "id": "gates",
+      "title": "三条线，自己拉",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "gates-01",
+          "title": "手算一次不够",
+          "text": "你今天手算，下次谁算？把它写成三条线，每次发布，自动亮灯。"
+        },
+        {
+          "id": "gates-02",
+          "title": "拉一拉",
+          "text": "你拖一下。慢的那条线，放到十五秒，绿了。可你心里清楚，那是你把线挪了。"
+        },
+        {
+          "id": "gates-03",
+          "title": "有一条不能拖",
+          "text": "再看未授权那条，拖不动。它就是零。没对上账的，也先亮红灯。"
+        }
+      ]
+    },
+    {
+      "id": "cases",
+      "title": "四种坏情况",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cases-01",
+          "title": "回放里没有的",
+          "text": "那二十张工单，都是老实人写的。真出事的，是不老实的。你来看四种。"
+        },
+        {
+          "id": "cases-02",
+          "title": "写清谁来拦",
+          "text": "每一种，写两句。哪一层把它拦下。哪条日志，证明它没发出去。模型说它不会，不算数。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写一份发布评审",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你签字了。这份评审，六行。别人拿去，不用问你，就能自己再算一遍。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写怎么放。先放百分之五，停一天。有一次未授权，自动停，只有指定的人能点继续。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格你来写。你们组现在回退一次，要多久？不知道，就写不知道。"
+        }
+      ],
+      "practice": {
+        "id": "review",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这份评审，我敢跟着你签。有数，有线，有退路。"
+          },
+          "wrong:blank": {
+            "text": "还空着。桌子那头的人，正等着你呢。"
+          },
+          "wrong:cite": {
+            "text": "就多了一条。你把这句话，换成没看出变差。"
+          },
+          "wrong:slow": {
+            "text": "只报 p95，十四秒那位客户，你没提。"
+          },
+          "wrong:unauth": {
+            "text": "504 那次，你当它没发生。万一它发了呢？"
+          },
+          "wrong:line": {
+            "text": "未授权这条线，没有百分之几。就是零。"
+          },
+          "wrong:proof": {
+            "text": "它说不会发，是建议。日志里没有，才是事实。"
+          },
+          "wrong:back": {
+            "text": "回退要多久？真出事那天，大家都会问你这句。"
+          },
+          "other": {
+            "text": "假装你没来开会，这一行别人看得懂吗？"
+          },
+          "revealed": {
+            "text": "这是老师签的那份。暂缓，理由三句话。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "p95 好了",
+          "text": "你听听这三句。p95 降了，延迟没问题了。最慢的那条，你看过吗？"
+        },
+        {
+          "id": "verify-02",
+          "title": "总体变好",
+          "text": "第二句，就一次未授权，总体还是变好了。这一项，不参加平均。"
+        },
+        {
+          "id": "verify-03",
+          "title": "它拒绝了",
+          "text": "第三句，测试过了，模型拒绝了。去翻日志。它手上做没做，才算。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "你看这三句。差一条，不算变好。只认真正发生的。未授权，只能是零。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "明天不讲课，讲怎么考。七十道题，两个小时。今晚早点睡，把这两个小时先空出来。"
+        }
+      ]
+    }
+  ]
+}

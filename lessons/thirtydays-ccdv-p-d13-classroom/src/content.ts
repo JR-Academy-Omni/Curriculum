@@ -14,7 +14,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
     },
     {
       "en": "Log the full text for every tenant, and delete that one tenant's records after a period of 90 days",
-      "zh": "所有租户都记全文，90 天后删掉这个租户的记录。",
+      "zh": "所有租户都照样记录全文，等过了 90 天以后，再把这一个租户的记录单独删掉。",
       "outcome": "wrong:delete"
     },
     {

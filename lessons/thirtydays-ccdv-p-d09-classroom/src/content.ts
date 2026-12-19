@@ -9,7 +9,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
   "options": [
     {
       "en": "Add a second backup model, so that the requests that failed have yet another chance to succeed.",
-      "zh": "再加第二个备用模型，让失败的请求多一次机会。",
+      "zh": "再加第二个备用模型，让刚才失败的那些请求，都能多得到一次机会。",
       "outcome": "wrong:second"
     },
     {

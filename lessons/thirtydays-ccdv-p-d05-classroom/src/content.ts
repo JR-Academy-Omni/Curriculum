@@ -9,7 +9,7 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
   "options": [
     {
       "en": "Keep the agent process running in a sleep loop, holding its state in memory, until the manager answers.",
-      "zh": "让 agent 进程一直睡眠循环，直到经理答复。",
+      "zh": "让 agent 的进程一直睡眠循环，把状态放在内存里，直到经理答复为止。",
       "outcome": "wrong:sleep"
     },
     {

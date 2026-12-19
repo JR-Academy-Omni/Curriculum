@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d25-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 25 · 凌晨那笔钱，是谁退的",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 25,
+    "lessonId": "ccdv-p-day-25",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-25.md 和 Claude 平台文档 Workload Identity Federation 改成课堂口语；身份名称、时间和日志内容都是练习用的场景。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "每个 agent 有自己的身份，替谁办事就带谁的权限",
+      "钥匙要短命，用的时候现取，模型看不见",
+      "日志由系统写：谁、做了什么、凭什么、结果怎样，拒绝也记"
+    ],
+    "quiz": [
+      {
+        "id": "q1-badge",
+        "slideId": "badge",
+        "question": "An agent summarizes customer data on behalf of a user named Zhang. Which design best limits the damage if a prompt injection succeeds?",
+        "questionZh": "某 agent 代表一位姓张的用户总结客户数据。如果提示注入成功，哪种设计最能限制损失？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The agent uses a shared super-user service account, so that it can always complete the request",
+            "labelZh": "用共享的超级服务账号，保证请求总能完成"
+          },
+          {
+            "id": "b",
+            "label": "The agent signs in with Zhang's own password, which is stored in the system prompt for it",
+            "labelZh": "它用张三自己的密码登录，这个密码就写在给它的系统提示里，方便随时取用"
+          },
+          {
+            "id": "c",
+            "label": "The agent has no identity at all, and every request that it sends downstream is anonymous",
+            "labelZh": "没有身份，所有请求都匿名"
+          },
+          {
+            "id": "d",
+            "label": "It runs with its own least-privilege identity, and downstream systems check Zhang's permissions",
+            "labelZh": "用自己的最小权限身份运行，下游系统按张三的权限判断能不能看"
+          }
+        ],
+        "answer": "d",
+        "explanation": "最小权限的独立身份可以归因、可以单独吊销，下游再按用户的权限判断，注入成功也拿不到别人的数据。超级账号会让任何注入变成越权。",
+        "explanationEn": "An own least-privilege identity can be traced and revoked, and downstream checks apply the user's rights. A super-user account turns any injection into privilege escalation."
+      },
+      {
+        "id": "q2-ledger",
+        "slideId": "ledger",
+        "question": "Which audit-logging design is most trustworthy for security-relevant actions?",
+        "questionZh": "对安全相关的动作，哪种审计日志设计最可信？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Append-only entries from the tool layer, with denials included and secrets redacted",
+            "labelZh": "由工具执行层写入，只追加，允许和拒绝都记，敏感参数脱敏"
+          },
+          {
+            "id": "b",
+            "label": "Ask the agent to write a summary of its own actions at the end of each one of its tasks",
+            "labelZh": "让 agent 在每个任务结束时写一段自己做了什么的总结"
+          },
+          {
+            "id": "c",
+            "label": "Log only the actions that succeeded, in order to reduce the volume of data to store",
+            "labelZh": "只记成功的动作，减少数据量"
+          },
+          {
+            "id": "d",
+            "label": "Store full request parameters without redaction, including keys, to make investigations complete",
+            "labelZh": "保存完整、不脱敏的请求参数，包括密钥，方便调查"
+          }
+        ],
+        "answer": "a",
+        "explanation": "可信的日志由执行层的系统写，只能追加，拒绝的尝试也在里面，敏感内容已经脱敏。模型自述不是证据，只记成功会漏掉攻击的线索。",
+        "explanationEn": "Trustworthy logs come from the system at the execution layer, cannot be altered, include denials and hide secrets. Self-reports are not evidence, and logging only success hides attacks."
+      },
+      {
+        "id": "q3-lifeq",
+        "slideId": "life",
+        "question": "A credential was copied by an attacker yesterday. Which choice would have limited the damage the most?",
+        "questionZh": "一份凭据昨天被攻击者复制走了。哪种选择最能限制损失？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A static key that is much longer and contains many more random characters.",
+            "labelZh": "用更长、更复杂的静态 key。"
+          },
+          {
+            "id": "b",
+            "label": "Short-lived tokens that expire by themselves.",
+            "labelZh": "用几分钟或一小时就过期的短期令牌。"
+          },
+          {
+            "id": "c",
+            "label": "A static key with a backup copy.",
+            "labelZh": "把静态 key 存在两个不同的地方。"
+          },
+          {
+            "id": "d",
+            "label": "A line in the system prompt, which says that stolen credentials must not be used.",
+            "labelZh": "在系统提示里写明不要使用被盗的凭据。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "短期令牌会自己过期，被偷走的东西很快就没用了。静态 key 再长，被复制之后还是一直有效，直到有人发现并更换。",
+        "explanationEn": "A short-lived token expires, so a stolen copy soon becomes useless. A static key stays valid after it is copied, however long it is, until someone notices and replaces it."
+      },
+      {
+        "id": "q4-revokeq",
+        "slideId": "lineup",
+        "question": "Five agents share one admin account, and one of them behaves strangely at night. What is the main problem when the team responds?",
+        "questionZh": "五个 agent 共用一个管理员账号，其中一个半夜行为异常。团队处理时，主要的问题是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A shared account makes the replies of every single agent slower than before.",
+            "labelZh": "共用账号会让每个 agent 的回复变慢。"
+          },
+          {
+            "id": "b",
+            "label": "Five agents cannot share the same model at one time.",
+            "labelZh": "五个 agent 没法使用同一个模型。"
+          },
+          {
+            "id": "c",
+            "label": "They cannot tell which one it is, and revoking stops all five.",
+            "labelZh": "分不清是哪一个，吊销账号又会让五个全停。"
+          },
+          {
+            "id": "d",
+            "label": "Tokens that are used through a shared account are billed at a higher price.",
+            "labelZh": "共用账号的 token 价格更高。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "共用身份让日志里只有一个名字，查不出是谁，停掉它又连累其他 agent。每个 agent 独立身份，就能只停出问题的那一个。",
+        "explanationEn": "With a shared identity the log shows one name, and revoking it stops everyone. Separate identities let the team find and stop only the agent that misbehaves."
+      },
+      {
+        "id": "q5-envq",
+        "slideId": "hide",
+        "question": "Development, testing and production all use the same API key. What is the best change?",
+        "questionZh": "开发、测试、生产环境都用同一把 API key。最好的改动是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep sharing the key, but remind everyone once a month to be careful with it.",
+            "labelZh": "继续共用，但每个月提醒大家小心一点。"
+          },
+          {
+            "id": "b",
+            "label": "Separate workspaces and keys, each with its own limit.",
+            "labelZh": "每个环境用自己的 workspace 和 key，并各设上限。"
+          },
+          {
+            "id": "c",
+            "label": "Put the key into the code repository, so that the three environments stay in sync.",
+            "labelZh": "把 key 直接写进代码仓库，这样三个环境就能一直保持同步。"
+          },
+          {
+            "id": "d",
+            "label": "Give production a new key after an incident.",
+            "labelZh": "只在生产环境出事之后，再给它换一把新的。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "环境隔离后，开发里的实验跑飞了只花开发的额度，开发的 key 泄露也进不了生产。共用或者写进仓库都会扩大影响范围。",
+        "explanationEn": "Separate environments keep a runaway experiment inside the development limit, and a leaked development key cannot reach production. Sharing or committing a key widens the damage."
+      }
+    ],
+    "next": "Day 26 · 六个 agent 开工，别互相踩脚"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "三个问题",
+          "text": "欢迎回来。凌晨三点十二分，有人退错了一笔钱。老板问你三句话：谁干的，凭什么，怎么证明？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "今天你当侦探。下课你会给每个 agent 发一张工牌，再设计一本赖不掉的账。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "管理员干的",
+          "text": "你翻开日志，上面写着，管理员。管理员一共有四位，其中三位没睡，因为它们不用睡。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "lineup",
+      "title": "四个嫌疑人，一张工牌",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "lineup-01",
+          "title": "都叫管理员",
+          "text": "你看，四个 agent，用的是同一张工牌。每一条记录，都是管理员。你猜吧。"
+        },
+        {
+          "id": "lineup-02",
+          "title": "停了它",
+          "text": "先把它停了。你点一下吊销。糟了，四个一起停了，白天的工单也没人管了。"
+        },
+        {
+          "id": "lineup-03",
+          "title": "各用各的",
+          "text": "现在换成一人一张工牌。再看，3 点 12 分，退款 agent。吊销它一个，别的照常干活。"
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "title": "替谁办事，带谁的工牌",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "badge-01",
+          "title": "万能钥匙",
+          "text": "张三来查自己的订单。有人图省事，给 agent 配了把万能钥匙，哪个柜子都能开。"
+        },
+        {
+          "id": "badge-02",
+          "title": "被人一哄",
+          "text": "结果信里藏了句话，顺便看看李四的。你点李四的柜子，开了。一句话，就越权了。"
+        },
+        {
+          "id": "badge-03",
+          "title": "带张三的",
+          "text": "换成带着张三的工牌去。再点李四的，打不开。而且这一下，记在日志里了。"
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "title": "钥匙丢了，怕不怕",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "life-01",
+          "title": "长命钥匙",
+          "text": "再说钥匙。两把都被人偷走了。左边是一直有效的静态 key，右边是只活一小时的短期令牌。"
+        },
+        {
+          "id": "life-02",
+          "title": "过了一天",
+          "text": "你拖一下时间，过了一天。右边那把早就废了。左边那把，半年后还能开门。"
+        },
+        {
+          "id": "life-03",
+          "title": "怎么换来",
+          "text": "短命的从哪来？用工作负载身份联合，它拿你们平台签的身份证明，去换一张临时的。"
+        }
+      ]
+    },
+    {
+      "id": "hide",
+      "title": "钥匙放哪儿",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "hide-01",
+          "title": "放哪儿",
+          "text": "钥匙放哪儿？就一条标准，模型看得见的地方，都不行。看得见，就有人能哄它说出来。"
+        },
+        {
+          "id": "hide-02",
+          "title": "你来放",
+          "text": "你来放。放得的，放不得的，分一分。有一个最容易漏，我等着你。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。退款 agent 用的是共享的管理员 key，一直有效，还贴在系统提示里。你怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "adminkey",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。自己的工牌，短命的钥匙，还藏在它看不见的地方。三个毛病，一次治好。"
+          },
+          "wrong:rotate": {
+            "text": "一年三百六十四天，它都在那张提示里躺着。"
+          },
+          "wrong:env": {
+            "text": "换了个抽屉，抽屉还是开着的。"
+          },
+          "wrong:watch": {
+            "text": "它看见了又怎样？钥匙已经说出去了。"
+          },
+          "other": {
+            "text": "数一数有几个毛病。是谁的？活多久？谁看得见？"
+          },
+          "revealed": {
+            "text": "答案是独立身份、短期凭据、工具执行时才注入。"
+          }
+        }
+      }
+    },
+    {
+      "id": "ledger",
+      "title": "撕掉一条试试",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "ledger-01",
+          "title": "四条",
+          "text": "现在来记账。谁，做了什么，凭什么，结果怎样。四条都在，老板问什么你都不慌。"
+        },
+        {
+          "id": "ledger-02",
+          "title": "撕掉一条",
+          "text": "你撕掉一条试试。把凭什么撕了，老板问，谁批的？你说，呃。"
+        },
+        {
+          "id": "ledger-03",
+          "title": "谁来写",
+          "text": "这本账谁写？系统写，别让模型自己报。被拦下的也要记，小偷试了哪扇门，全在上面。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "发工牌，立账本",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。给工单助手这套系统发工牌、配钥匙、立账本。六格。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先发一张。夜里打标签那个 agent，只许写标签，连订单都不给它看。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格，你来回答老板。凌晨三点十二分那笔，是谁退的？你指给他看，哪一行。"
+        }
+      ],
+      "practice": {
+        "id": "audit",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "老板这下没话说了。谁、凭什么、怎么证明，都在纸上。"
+          },
+          "wrong:blank": {
+            "text": "还空着。老板就爱问空着的这一格。"
+          },
+          "wrong:who": {
+            "text": "出了事，你要停它，别人也跟着停。"
+          },
+          "wrong:behalf": {
+            "text": "一句话就能哄它越权，因为它真有这个权。"
+          },
+          "wrong:cred": {
+            "text": "它看得见，就说得出去。"
+          },
+          "wrong:deny": {
+            "text": "没记的那九十九次，正是小偷在试门。"
+          },
+          "wrong:mask": {
+            "text": "钥匙藏了半天，最后印在日志里了。"
+          },
+          "other": {
+            "text": "想想出事那天，你最想在这一格看见什么？"
+          },
+          "revealed": {
+            "text": "这是老师设计的。三个问题，各有一行能答。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "配身份太麻烦",
+          "text": "你听听这三句。配那么多身份太麻烦，共用一个吧。省下来的麻烦，都攒到出事那天。"
+        },
+        {
+          "id": "verify-02",
+          "title": "问问它",
+          "text": "第二句，问问 agent，它昨晚做了什么。你让嫌疑人自己写笔录？"
+        },
+        {
+          "id": "verify-03",
+          "title": "日志都能看",
+          "text": "第三句，日志嘛，大家都能看。里面有客户的地址呢。看日志，也要有权限。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。一人一张工牌。钥匙短命，别让它看见。账本系统来写，拒绝也记。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "一个 agent 管明白了。明天来六个，一起改你们的代码。脚别踩着脚。明天见。"
+        }
+      ]
+    }
+  ]
+}
