@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "deckId": "thirtydays-ccdv-f-d23-classroom",
   "course": "30 天突破 CCDV-F",
-  "lesson": "Day 23 · 密钥放哪：两种 key",
+  "lesson": "Day 23 · 密钥放哪：key 和凭证",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 24,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "key 不进客户端，也不进仓库；浏览器只找你的服务端，由服务端拿着 key 去调 Claude",
-      "Developer key 调模型，Admin key 管组织；开发、测试、生产各用各的 workspace 和 key",
-      "提交过，或者人走了，或者用量乱跳：停用旧 key，换一把新的"
+      "浏览器到服务端，只带用户的登录态，不带 key",
+      "服务端到 Claude，才带 key，放在密钥管理里取；能换短期令牌的，就不存长期 key",
+      "Admin key 不在这条路上；泄露先停旧的再换新的，正常轮换先建新的再退旧的"
     ],
     "quiz": [
       {
-        "id": "q1-browser",
-        "slideId": "leak",
-        "question": "A web chat widget calls the Claude API straight from the browser, with the key in a JavaScript file. Which change fixes the real problem?",
-        "questionZh": "一个网页聊天框直接在浏览器里调 Claude API，key 写在一个 JavaScript 文件里。哪个改法解决了真正的问题？",
+        "id": "q1-split",
+        "slideId": "wsp",
+        "question": "A staging job with a bug sends requests in a loop all night, and customers of the production app start getting errors. Which setup would have kept production safe?",
+        "questionZh": "一个有 bug 的预发布任务整晚循环发请求，生产环境的客户开始收到报错。哪种设置本来能保护生产？",
         "options": [
           {
             "id": "a",
-            "label": "Minify and obfuscate the JavaScript file that holds the key.",
-            "labelZh": "把放 key 的 JavaScript 文件压缩、混淆。"
+            "label": "A code review rule for every script that runs in staging.",
+            "labelZh": "给预发布环境里的每个脚本都加一道代码评审。"
           },
           {
             "id": "b",
-            "label": "Send requests to your own server, which holds the key and makes the call.",
-            "labelZh": "请求发到你自己的服务端，由服务端持有 key 并加到调用里。"
+            "label": "A higher monthly spend limit on the one workspace that everything shares.",
+            "labelZh": "把大家共用的那一个 workspace 的月度花费上限调高。"
           },
           {
             "id": "c",
-            "label": "Split the key into two strings and join them again in the browser.",
-            "labelZh": "把 key 拆成两段，在浏览器里再拼起来。"
+            "label": "A separate workspace for staging with its own key and its own limits.",
+            "labelZh": "给预发布单独一个 workspace，用自己的 key，设自己的限额。"
           },
           {
             "id": "d",
-            "label": "Make users sign in before the page loads the script that contains the key.",
-            "labelZh": "用户登录以后，页面才加载含 key 的脚本。"
+            "label": "A shorter expiry date on the key that the staging job uses.",
+            "labelZh": "给预发布任务用的 key 设一个更短的有效期。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "出问题的任务只能碰到自己 workspace 里的 key 和限额，生产那一格不受影响。单靠评审、调高上限或缩短有效期，都挡不住一个失控的循环。",
+        "explanationEn": "The runaway job can only reach its own workspace, key and limits, so production keeps its share. Reviews, a higher cap or a shorter expiry do not stop a loop."
+      },
+      {
+        "id": "q2-email",
+        "slideId": "git",
+        "question": "An email says that GitHub found one of your Claude API keys in a public repository and that Anthropic has deactivated it. What should you do?",
+        "questionZh": "收到一封邮件：GitHub 在公开仓库里发现了你的一把 Claude API key，Anthropic 已经把它停用了。你该怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Re-enable the key, because it was public for only a short time.",
+            "labelZh": "把 key 重新启用，反正它只公开了很短的时间。"
+          },
+          {
+            "id": "b",
+            "label": "Delete the key, create a new one and update every app that used it.",
+            "labelZh": "删除这把 key，建一把新的，再把用到它的程序都改过来。"
+          },
+          {
+            "id": "c",
+            "label": "Keep it disabled and reuse it after rewriting the repository history.",
+            "labelZh": "先让它停着，等改写完仓库历史再继续用。"
+          },
+          {
+            "id": "d",
+            "label": "Ask GitHub to remove the commit and then turn the key back on.",
+            "labelZh": "请 GitHub 把那次提交删掉，然后把 key 重新打开。"
           }
         ],
         "answer": "b",
-        "explanation": "只要 key 到了浏览器，用户就拿得到。混淆、拆开、先登录，都只是让它难找一点。把 key 留在服务端，才是去掉了暴露面。",
-        "explanationEn": "Once the key reaches the browser, any user can read it. Obfuscating, splitting or gating the script only makes it harder to find. Keeping the key on a server removes the exposure."
-      },
-      {
-        "id": "q2-commit",
-        "slideId": "git",
-        "question": "A developer commits a Claude API key and deletes it from the repository an hour later. What should happen next?",
-        "questionZh": "开发者提交了一把 Claude API key，一小时后又把它从仓库里删了。接下来该怎么办？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Delete the commit message and keep the key active until the next release.",
-            "labelZh": "删掉那条提交说明，key 留着，下次发版再换。"
-          },
-          {
-            "id": "b",
-            "label": "Make the repository private, because only the team can read the history then.",
-            "labelZh": "把仓库改成私有，这样只有团队能看历史。"
-          },
-          {
-            "id": "c",
-            "label": "Rewrite the git history to remove the commit, then keep using the same key.",
-            "labelZh": "改写 git 历史，把那次提交抹掉，然后继续用同一把 key。"
-          },
-          {
-            "id": "d",
-            "label": "Treat the key as leaked: disable it in the Console and create a new one.",
-            "labelZh": "当作已经泄露：去 Console 停用，再建一把新的。"
-          }
-        ],
-        "answer": "d",
-        "explanation": "提交过一次，历史和同事的克隆里就可能有副本，删不干净。只有停用那把 key，副本才没用。",
-        "explanationEn": "A commit leaves copies in history and in teammates' clones. Only disabling the key makes every copy useless."
+        "explanation": "已经公开过的 key 要当作泄露处理：删掉，换新的，把依赖它的程序都改过去。重新启用，等于把钥匙重新交还给看过它的人。",
+        "explanationEn": "A key that was public must be treated as leaked: delete it, create a new one and update its users. Re-enabling gives the key back to anyone who saw it."
       },
       {
         "id": "q3-admin",
         "slideId": "two",
-        "question": "Which statement about an Admin API key, the one that starts with sk-ant-admin, is correct?",
-        "questionZh": "关于以 sk-ant-admin 开头的 Admin API key，哪一句是对的？",
+        "question": "Which task can an Admin API key do?",
+        "questionZh": "Admin API key 能做哪件事？",
         "options": [
           {
             "id": "a",
-            "label": "It manages the organisation, not model calls, so it stays out of application code.",
-            "labelZh": "它管理组织，不用来调模型，所以不该放进应用代码。"
+            "label": "Call the Messages API for the nightly report and read the token usage.",
+            "labelZh": "替夜间报表调用 Messages API，并读取 token 用量。"
           },
           {
             "id": "b",
-            "label": "It works like a Developer key with higher limits, so a chat backend can use it.",
-            "labelZh": "它和 Developer key 差不多，限额更高，聊天后端可以用它。"
+            "label": "Create a new Developer API key from a script, with a short expiration.",
+            "labelZh": "用脚本新建一把带短有效期的 Developer API key。"
           },
           {
             "id": "c",
-            "label": "It can create new API keys through the Admin API, which saves a trip to the Console.",
-            "labelZh": "它能通过 Admin API 新建 key，省得去 Console。"
+            "label": "Sign in the visitors of the chat widget and apply a limit to each one.",
+            "labelZh": "给聊天挂件的访客做登录认证，并按人设限额。"
           },
           {
             "id": "d",
-            "label": "It is needed only for streaming, and it can replace the Developer key in production.",
-            "labelZh": "它只在流式输出时需要，生产里可以代替 Developer key。"
+            "label": "List the keys in a workspace and set one of them to inactive.",
+            "labelZh": "列出某个 workspace 里的 key，并把其中一把设为停用。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "Admin key 管组织：能列出、改名、停用已有的 key。它不能调用 Claude，也不能新建 key，新建只能在 Console 里做。",
+        "explanationEn": "An Admin key manages the organisation: it can list, rename and deactivate existing keys. It cannot call Claude or create keys; creating keys happens in the Console."
+      },
+      {
+        "id": "q4-expiry",
+        "slideId": "kinds",
+        "question": "A key was created with a 7-day expiration for a short project. On day 8 the job fails with a 401 authentication_error. What should happen next?",
+        "questionZh": "一把 key 为短期项目设了 7 天有效期。第 8 天，任务因为 401 authentication_error 失败了。接下来该怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Create a new key and switch the job to it; delete the expired one.",
+            "labelZh": "建一把新 key，让任务改用它，再删掉过期的那把。"
+          },
+          {
+            "id": "b",
+            "label": "Re-enable the expired key on the API keys page, then rotate it next month.",
+            "labelZh": "在 API keys 页面把过期的 key 重新启用，下个月再轮换。"
+          },
+          {
+            "id": "c",
+            "label": "Edit the expiration date of the key in the Console so that it works again.",
+            "labelZh": "在 Console 里修改这把 key 的有效期，让它重新可用。"
+          },
+          {
+            "id": "d",
+            "label": "Send the same key in the x-api-key header instead of Authorization.",
+            "labelZh": "同一把 key 改放进 x-api-key 头，不再用 Authorization。"
           }
         ],
         "answer": "a",
-        "explanation": "Admin key 管成员、workspace，还能查看和停用 key，权限大。它不调模型，新建 key 也要去 Console。放进应用，漏了就是整个组织的事。",
-        "explanationEn": "An Admin key manages members and workspaces and can view and disable keys. It does not call models, and new keys are created in the Console. Leaking it exposes the whole organisation."
+        "explanation": "有效期在建 key 时定下，之后改不了；过期的 key 也不能再启用，只能删除，然后建新的。换请求头改变不了 key 已失效的事实。",
+        "explanationEn": "The expiration is fixed when the key is created, and an expired key cannot be turned back on. Create a new key; changing the header does not revive it."
       },
       {
-        "id": "q4-split",
-        "slideId": "demo",
-        "question": "A load-test script uses up the rate limit, and production requests start failing. Which setup would have prevented it?",
-        "questionZh": "一个压测脚本把限额用光了，生产环境的请求开始失败。哪种做法本来能避免？",
+        "id": "q5-wif",
+        "slideId": "wif",
+        "question": "A GitHub Actions workflow calls Claude once for every pull request. Which setup avoids keeping a long-lived secret in the repository settings?",
+        "questionZh": "一个 GitHub Actions 工作流，每个 pull request 调用一次 Claude。哪种做法不用在仓库设置里留一把长期的密钥？",
         "options": [
           {
             "id": "a",
-            "label": "Rotating the key every week, so the script has less time to cause damage.",
-            "labelZh": "每周换一次 key，让脚本来不及闹出事。"
+            "label": "Store a personal key as an encrypted secret and rotate it once a year.",
+            "labelZh": "把 personal key 存成加密的 secret，每年轮换一次。"
           },
           {
             "id": "b",
-            "label": "One shared workspace, with the test script named clearly so that everyone avoids it.",
-            "labelZh": "共用一个 workspace，把测试脚本起个醒目的名字，让大家避开。"
+            "label": "Store an Admin key as a CI secret, because it covers every workspace.",
+            "labelZh": "把 Admin key 存成 CI 的 secret，因为它管得到所有 workspace。"
           },
           {
             "id": "c",
-            "label": "A separate workspace and key per environment, each with its own limits.",
-            "labelZh": "每个环境一个 workspace 和一把 key，各自设限额。"
+            "label": "Workload Identity Federation, so the job gets a short-lived token.",
+            "labelZh": "用 Workload Identity Federation，让任务拿到短期令牌。"
           },
           {
             "id": "d",
-            "label": "An Admin key in the test script, so it can lower its own usage when needed.",
-            "labelZh": "测试脚本里用 Admin key，需要时自己压低用量。"
+            "label": "Commit an encrypted key file and decrypt it with a password in the job.",
+            "labelZh": "把加密过的 key 文件提交进仓库，任务里用密码解开。"
           }
         ],
         "answer": "c",
-        "explanation": "开发、测试、生产分开 workspace，限额和花费也各算各的。测试脚本再怎么跑，也碰不到生产的额度。",
-        "explanationEn": "Separate workspaces keep limits and spend apart. A runaway test script cannot touch the production quota."
-      },
-      {
-        "id": "q5-spike",
-        "slideId": "pitfalls",
-        "question": "Usage on a Claude key jumps at 3 a.m., and nobody on the team ran anything. What is the best first step?",
-        "questionZh": "一把 Claude key 的用量凌晨三点突然涨了，团队里没人跑过任何东西。最好先做什么？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Raise the rate limit so that real users are not blocked by it.",
-            "labelZh": "把限额调高，免得真用户被挡。"
-          },
-          {
-            "id": "b",
-            "label": "Find which key made the calls and disable it if it is unknown.",
-            "labelZh": "查是哪把 key 在调，要是不认识，就停用。"
-          },
-          {
-            "id": "c",
-            "label": "Wait until the morning and then ask the whole team who ran a job.",
-            "labelZh": "等天亮再问问大家谁跑了任务。"
-          },
-          {
-            "id": "d",
-            "label": "Delete the whole workspace so that all of its usage stops at once.",
-            "labelZh": "把整个 workspace 删掉，让用量立刻归零。"
-          }
-        ],
-        "answer": "b",
-        "explanation": "用量异常常常是泄露的第一个信号。先看是哪把 key，不认识就当场停用，再慢慢查原因。",
-        "explanationEn": "An unexplained spike is often the first sign of a leak. Identify the key, disable it if it is unknown, and investigate afterwards."
+        "explanation": "WIF 让任务拿平台签发的身份证明去换短期令牌，仓库里没有长期密钥可偷。其余做法仍然留着一把长期有效的钥匙，Admin key 还不能调用 Claude。",
+        "explanationEn": "With WIF the job trades its platform identity for a short-lived token, so no long-lived secret exists. The other options keep one, and an Admin key cannot call Claude."
       }
     ],
     "next": "Day 24 · Claude Code：模式和 headless"
@@ -188,16 +188,24 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "先问你一个问题。你家大门口，是不是也藏着一把备用钥匙？门垫底下，花盆里，都算。"
+          "text": "想象一家小公司。官网有个聊天挂件，后台有个报表程序，每晚替老板汇总工单。两个程序都靠 Claude 干活。"
         },
         {
           "id": "welcome-02",
-          "text": "有人觉得藏得够深就没事。可小偷对花盆，比你熟。",
-          "tone": "humor"
+          "text": "周一早上，老板打开账单页面，愣住了。周六和周日两个晚上，用量各跳了一大截，可团队里没有人跑过任何东西。"
         },
         {
           "id": "welcome-03",
-          "text": "今天讲的是 API key，也就是 Claude 的钥匙，该放哪。下课时你手里有一张体检单，能一处一处查出，自己的钥匙挂在了哪个门口。"
+          "text": "谁在花钱？总不能是 Claude 自己加班吧。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-04",
+          "text": "这种事常见的原因，是钥匙落到了别人手里。今天我们顺着这两个程序，查钥匙放在哪儿，谁拿得到，又该由谁来管。"
+        },
+        {
+          "id": "welcome-05",
+          "text": "下课的时候，你会有一张体检单，还能照着一条调用路径，说清每一段带的是什么凭证。"
         }
       ]
     },
@@ -208,19 +216,31 @@
       "segments": [
         {
           "id": "leak-01",
-          "text": "你看这个网页聊天框。我们把 key 直接写在前端，用户一发消息，浏览器就去调模型。看着特别省事，对吧？"
+          "text": "先看聊天挂件的第一版。前端同事图省事，让浏览器直接调 Claude，key 写在页面加载的脚本里。点下面的按钮，打开开发者工具，看看访客眼里的它。"
         },
         {
           "id": "leak-02",
-          "text": "现在点下面那个按钮，打开开发者工具。看右边，key 就躺在请求头里，一个字不少。随便哪个用户按一下 F12，就能拿走。"
+          "text": "右边这条请求，请求头里有 x-api-key，后面是完整的 key。访客按一下 F12 就能抄走，用不着什么黑客本事。"
         },
         {
           "id": "leak-03",
-          "text": "那混淆一下呢？切到第二个，再点按钮。第一下是一串乱码，看着挺唬人。再点一下，它发出去的请求里，key 还是原样。"
+          "text": "你可能会想，做成手机 App 或者安装包，用户看不到网页，不就藏住了？藏不住。App 能被拆开，请求能被抓下来，只要程序跑在用户手里，key 就在用户手里。"
         },
         {
           "id": "leak-04",
-          "text": "再看第三个，走自己的服务端。同样打开开发者工具，你只看到一条发给 /api/chat 的请求，里面只有用户那句话。key 呢？它在服务端的环境变量里，浏览器从头到尾没见过。"
+          "text": "那混淆一下呢？切到第二个标签，点按钮。代码先变成一串乱码，看着挺吓人。"
+        },
+        {
+          "id": "leak-05",
+          "text": "再点一下，看发出去的请求。浏览器得先还原才能交给 Claude，所以请求头里还是那把完整的 key。混淆只让攻击者多花几分钟。"
+        },
+        {
+          "id": "leak-06",
+          "text": "第三个标签，走自己的服务端。这次只有一条发给 /api/chat 的请求，里面是访客那句话，没有 key。"
+        },
+        {
+          "id": "leak-07",
+          "text": "考试里前端、App、安装包里放 key，选项会换着花样包装：混淆、拆成两段、登录后再加载。都是同一个错，后果是账单上冒出你没跑过的调用。"
         }
       ]
     },
@@ -231,23 +251,62 @@
       "segments": [
         {
           "id": "path-01",
-          "text": "三个站，浏览器，你的服务端，Claude。你手里有一把钥匙，点一站，把它放进去，看看会怎样。"
+          "text": "钥匙在你手里，路上有三站：浏览器，你的服务端，Claude。点一个，把钥匙放进去试试。"
         },
         {
           "id": "path-02",
-          "text": "先放浏览器。你看，红灯。浏览器是用户的地盘，他们想看什么，就能看什么。"
+          "text": "放进浏览器，红灯。浏览器是用户的地盘，刚才已经见识过了。"
         },
         {
           "id": "path-03",
-          "text": "再试试放在 Claude 那一站。它只负责认钥匙，不替你保管。钥匙还是得有人带过去，那个人得靠得住。"
+          "text": "放在 Claude 那一站呢？它只认钥匙，不替你保管，还得有人带着钥匙去敲门。带的这个人，得靠得住。"
         },
         {
           "id": "path-04",
-          "text": "那就放服务端。绿灯。这里只有你能进，钥匙放在这儿，才算收好了。"
+          "text": "放在你的服务端，绿灯。访客只能递一句话进来，伸不进手去，钥匙只在服务端到 Claude 那一段出现。"
         },
         {
           "id": "path-05",
-          "text": "服务端还有一个好处。每个请求都先经过它，你就能按登录的用户限额，谁一天问多少次，心里有数。"
+          "text": "每个请求都先到你这儿，你就知道是谁发来的。打开右边的开关，按登录的用户限额。浏览器到服务端，带的是登录态。服务端到 Claude，才带 key，后面还会回到这张图。"
+        }
+      ]
+    },
+    {
+      "id": "proxy",
+      "title": "服务端代理，一步步走",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "proxy-01",
+          "text": "钥匙在服务端，服务端就成了中间人，也叫代理，proxy。点下一步，我们用聊天挂件走一遍。"
+        },
+        {
+          "id": "proxy-02",
+          "text": "访客敲了一句话，请求发到你自己的 /api/chat，带的是访客的登录态，比如会话 cookie。这里没有 key，浏览器手里本来就没有。"
+        },
+        {
+          "id": "proxy-03",
+          "text": "服务端先认人：这个登录态是谁的？认不出来就拒绝，请求到这里为止，不花 Claude 一分钱。"
+        },
+        {
+          "id": "proxy-04",
+          "text": "认出来了，再查这位用户今天问了几次。超限就挡下，没超就记日志：谁，什么时候，问了多长。限额和日志，只有在你的服务端才做得成。"
+        },
+        {
+          "id": "proxy-05",
+          "text": "到这时，服务端才从密钥管理里取出 key，自己发起一次对 Claude 的请求。注意要重新发起，别把浏览器的请求原样转过去。官方提醒过，原样转发会带上 Origin 头，API 就当它是浏览器请求。"
+        },
+        {
+          "id": "proxy-06",
+          "text": "回答一段一段流出来，服务端也一段一段转给浏览器，访客看到的还是一个字一个字蹦出来的聊天框。"
+        },
+        {
+          "id": "proxy-07",
+          "text": "你可能会问，认人和限额能不能省掉，只留个转发？点第二个标签，看看只转发的代理。"
+        },
+        {
+          "id": "proxy-08",
+          "text": "谁都能用它：一个脚本对着 /api/chat 狂发请求，服务端照单全收，替它加上 key。钱从你的账上走，攻击者连 key 都不用偷。所以代理要有三样：认人，限额，记日志。考试里看到服务端代理，先看有没有这几样。"
         }
       ]
     },
@@ -258,47 +317,297 @@
       "segments": [
         {
           "id": "git-01",
-          "text": "时间线上有一条提交，里面带着一把 key。一小时后你发现了，赶紧删掉。你觉得，这把 key 现在安全了吗？"
+          "text": "时间线上有一条提交，带着一把 key。一小时后发现了，赶紧删掉。你觉得这把 key 现在安全了吗？先别点，自己想一想。"
         },
         {
           "id": "git-02",
-          "text": "点第一个，去翻历史。你看，删掉的那一行，在历史里好好躺着，git log 一翻就出来。"
+          "text": "点第一个，翻仓库历史。删掉的那一行好好躺在历史里，git log 一翻就出来。删提交只是让最新版本里没了，旧版本还在。"
         },
         {
           "id": "git-03",
-          "text": "再点第二个，去翻同事的克隆。他十点半拉过代码，那一份在他电脑上。你的删除键，够不着别人的笔记本。",
+          "text": "点第二个，翻同事的克隆。十点半那位同事拉过一次代码，副本在同事自己的电脑上，你的删除键再长，也伸不进别人的笔记本。",
           "tone": "humor"
         },
         {
           "id": "git-04",
-          "text": "只有第三个管用，换一把新的。老钥匙一停用，历史里的、同事电脑里的，全都成了废纸。"
+          "text": "你可能会想，把历史改写掉，强制推上去呢？同事电脑里的副本、别人的 fork、CI 的缓存都不会跟着消失，你也不知道它被复制到了哪儿。"
         },
         {
           "id": "git-05",
-          "text": "还有一条要知道。公开的仓库里扫到 Claude 的 key，GitHub 会通知 Anthropic。那把 key 会被自动停用。私有仓库没有这层保护，别指望它。"
+          "text": "所以管用的只有第三个：把老钥匙作废，换一把新的。作废有两个按钮，停用可以撤销，删除是永久的。确定泄露了，官方的支持文章建议直接删。"
+        },
+        {
+          "id": "git-06",
+          "text": "公开仓库多一层保护。GitHub 会扫描公开仓库。发现 Claude 的 key，就通知 Anthropic，key 被自动停用，你也会收到邮件。"
+        },
+        {
+          "id": "git-07",
+          "text": "收到邮件，别重新启用，删掉，建新的，再把用到它的程序改过来。私有仓库没有这层保护，所以“仓库是私有的，没事”，是考试里的陷阱选项。"
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "title": "key 放哪儿",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "store-01",
+          "text": "key 总得放在某个地方，程序才读得到。这一页有八个地方，先猜哪些能放，再点开看。"
+        },
+        {
+          "id": "store-02",
+          "text": "环境变量。key 在运行的那台机器上注入，代码和仓库里只有变量名。SDK 默认读的，就是 ANTHROPIC_API_KEY。"
+        },
+        {
+          "id": "store-03",
+          "text": "云上的密钥管理服务。key 集中放一处，加了密，谁能读由权限管，每次读取还有记录。"
+        },
+        {
+          "id": "store-04",
+          "text": "CI 里的加密 secrets。官方说，第三方平台一律把 key 当加密的 secret 添加，别写进配置文件。"
+        },
+        {
+          "id": "store-05",
+          "text": "下面是不能放的。.env 在自己电脑上用没问题，前提是写进 .gitignore，别被提交。到了云上，官方更建议用加密的密钥存储。"
+        },
+        {
+          "id": "store-06",
+          "text": "Dockerfile 里的 ENV 也不行。key 会写进镜像的层里，镜像推出去、发给别人，key 就跟着走了。"
+        },
+        {
+          "id": "store-07",
+          "text": "日志和错误上报也要小心。程序一出错，有人把整个请求头打印出来，key 就进了日志平台，所有看日志的人都读得到。"
+        },
+        {
+          "id": "store-08",
+          "text": "截图、聊天和 prompt 同样不行，发出去就不归你管了。官方点了名：key 不进源码，不进客户端，也不进 prompt。考试问放哪儿，答案是环境变量或密钥管理。"
+        }
+      ]
+    },
+    {
+      "id": "kinds",
+      "title": "三种 key，各给谁用",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "kinds-01",
+          "text": "key 有三种，先看清是谁的钥匙，才知道人走了会怎样。Console 里建 key，Linked account 那一栏决定类型。"
+        },
+        {
+          "id": "kinds-02",
+          "text": "personal key，个人钥匙。它以你的身份干活，你有什么角色，它就有什么权限。你自己用的小工具，配这一种。"
+        },
+        {
+          "id": "kinds-03",
+          "text": "service account key，属于一个不是真人的服务账号，由组织管理员来建。没人盯着、大家共用的程序，该用这一种。"
+        },
+        {
+          "id": "kinds-04",
+          "text": "老式的 workspace key，不属于任何人，只属于建它的那个 workspace。官方把它标成 legacy，新项目别用，旧的要慢慢换掉。"
+        },
+        {
+          "id": "kinds-05",
+          "text": "点上面的“创建者离职”。personal key 跟着人走，人被移出组织，它就停了。service account key 纹丝不动，夜里的报表程序，该换成这一种。"
+        },
+        {
+          "id": "kinds-06",
+          "text": "workspace key 也还在跑，因为它不跟任何人绑定。这是隐患：谁走了它都不会失效，也没人记得它在哪儿。"
+        },
+        {
+          "id": "kinds-07",
+          "text": "再点“服务账号被归档”。只有 service account key 跟着停，另外两种不受影响。"
+        },
+        {
+          "id": "kinds-08",
+          "text": "最后点“到了有效期”。建 key 时可以选 3 小时、1 天、7 天、30 天，或者自己挑日期。也可以永不过期，那是给自己会轮换的 key 用的。"
+        },
+        {
+          "id": "kinds-09",
+          "text": "有效期建好以后改不了。到期后会返回 401 authentication_error。这把 key 只能删掉，不能再启用，得建新的。"
+        },
+        {
+          "id": "kinds-10",
+          "text": "考试里问人走了谁会断，是 personal key；问没人盯着的程序用什么，是 service account key。看到 workspace key，多半是在让你找隐患。"
         }
       ]
     },
     {
       "id": "two",
-      "title": "两种 key，分一分",
+      "title": "Developer key 和 Admin key",
       "phase": "讲解",
       "segments": [
         {
           "id": "two-01",
-          "text": "钥匙有两种，名字像，干的活不一样。你来分，这件事该用哪一种。"
+          "text": "名字像，干的活完全不同。右边一张一张卡片，你来分：这件事用 Developer key，用 Admin key，还是两个都不行。"
         },
         {
           "id": "two-02",
-          "text": "Developer key 是调模型的，Messages 这些都靠它。Admin key 以 sk-ant-admin 开头，管的是整个组织。成员，workspace，查看和停用 key，都归它管。"
+          "text": "Developer key 调模型，Messages 和 Files 都靠它。挂件和报表程序，用的就是这一种。Admin key 管整个组织：成员、邀请、workspace、用量和费用报表，还有已有的 key。"
         },
         {
           "id": "two-03",
-          "text": "有一件事，最容易分错。新建一把 key，Admin API 做不到。你只能去 Console 里点，Admin API 只能改名、停用。"
+          "text": "只有管理员能在 Console 里建它。它开头是 sk-ant-admin01-，完整的密钥只显示一次，得马上存进密钥管理。"
         },
         {
           "id": "two-04",
-          "text": "顺带说一句现在的官方建议。自己用的工具，配 personal key。没人看着的共用程序，配 service account key。老式的 workspace key 还能用，新建就不推荐了。"
+          "text": "Admin key 有条硬规矩：调不了 Claude，拿它给报表程序省事，换来的只是失败。反过来，Admin API 也有做不到的事，新建 key。它能列出、改名、停用，新建只能去 Console 点。"
+        },
+        {
+          "id": "two-05",
+          "text": "你可能觉得，Admin key 权限大，拿来统一用更方便。恰好反过来：它没有权限范围可选，漏一把，成员、workspace、key 全落到别人手里。"
+        },
+        {
+          "id": "two-06",
+          "text": "所以应用代码里只放够用的那把。考试里调用 Messages 选 Developer；列出、停用、管成员选 Admin；遇到新建 key，别选 Admin API。"
+        }
+      ]
+    },
+    {
+      "id": "wif",
+      "title": "不留长期的 key",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wif-01",
+          "text": "说了一圈 key 放哪儿，还有个更好的答案：不放。有些场合可以不用长期的 key，改用短期的凭证。"
+        },
+        {
+          "id": "wif-02",
+          "text": "这个办法叫 Workload Identity Federation，简称 WIF。它适合 CI，也适合跑在云上、集群里的程序。点下一步，跟着一个 GitHub Actions 任务走一遍。"
+        },
+        {
+          "id": "wif-03",
+          "text": "任务启动时，手里没有任何 key。可它跑在 GitHub Actions 上，平台能给它签一张证明。证明上写着：我是这个仓库里的这个任务，常叫 OIDC token。"
+        },
+        {
+          "id": "wif-04",
+          "text": "任务把证明交给 Claude。管理员事先在 Console 里写好规则：什么证明对应哪个服务账号，能用哪个 workspace。Claude 按规则核对。"
+        },
+        {
+          "id": "wif-05",
+          "text": "核对上了，Claude 发回一个短期的访问令牌，任务拿它去调用。令牌很快失效，仓库里没有可偷的东西。"
+        },
+        {
+          "id": "wif-06",
+          "text": "对比另一边：把长期的 key 存进 CI。它一直有效，靠人轮换，谁能看 CI 设置，谁就碰得到。点第二个标签看看。"
+        },
+        {
+          "id": "wif-07",
+          "text": "选哪个，看程序跑在哪儿。自己的电脑上，用 ant auth login 登录，不用 key。有身份提供方的 CI 和云上，用 WIF。iOS 和 macOS 的 App，用 App Attest。"
+        },
+        {
+          "id": "wif-08",
+          "text": "平台不给任何证明，才退回到 Developer key，放进密钥管理。迁到 WIF 以后有个坑。环境里只要还设着 ANTHROPIC_API_KEY，SDK 就优先用它，不去找 WIF。所以旧变量一定要清掉。"
+        }
+      ]
+    },
+    {
+      "id": "wsp",
+      "title": "按环境分 workspace",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wsp-01",
+          "text": "回到那家小公司。白天挂件服务客人，夜里报表在跑，开发和测试在旁边折腾。workspace 是分项目、分环境的格子，有自己的成员、key 和上限。要是大家共用一个，会怎样？"
+        },
+        {
+          "id": "wsp-02",
+          "text": "假如测试脚本里有个循环写错了，一直发请求，一晚上就把额度吃光。看下面那条长条，线上服务那一段被挤得喘不过气，客人的请求开始失败。"
+        },
+        {
+          "id": "wsp-03",
+          "text": "打开第一个开关，各用各的 workspace，各发各的 key。这样就好了吗？还没有。"
+        },
+        {
+          "id": "wsp-04",
+          "text": "workspace 没设上限，限额默认就等于整个组织的限额。测试脚本照样能吃光组织的额度，线上还是被挤掉。"
+        },
+        {
+          "id": "wsp-05",
+          "text": "再打开第二个开关，给测试的 workspace 设上限：每月花多少钱，每分钟多少请求，都能设。脚本再失控，也只撞自己那堵墙。"
+        },
+        {
+          "id": "wsp-06",
+          "text": "key 也一起收紧。一把 key 可以只在一个 workspace 里能用，测试那把就算被人拿走，也碰不到线上。"
+        },
+        {
+          "id": "wsp-07",
+          "text": "考试问怎么隔离压测和生产，好的答案有三样：分开的 workspace，各自的 key，各自的限额。只写分开，不写限额，只算做了一半。"
+        }
+      ]
+    },
+    {
+      "id": "rotate",
+      "title": "轮换：先后顺序",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rotate-01",
+          "text": "轮换，就是把旧 key 换成新 key。有两种情形，顺序刚好相反，考试爱考。先看没出事的正常轮换。"
+        },
+        {
+          "id": "rotate-02",
+          "text": "第一步，新建一把新 key，旧的先不动，程序现在还靠它跑着。"
+        },
+        {
+          "id": "rotate-03",
+          "text": "第二步，把新 key 放进密钥管理，部署出去，让程序改用新的。这时新旧两把都有效，有一小段重叠，服务不会断。"
+        },
+        {
+          "id": "rotate-04",
+          "text": "第三步，看日志和用量，确认没有程序还在用旧的。漏了个老脚本，这时发现，比停掉以后才发现便宜得多。"
+        },
+        {
+          "id": "rotate-05",
+          "text": "最后停用旧的。停用能撤销，漏了什么，点重新启用就回来。观察一阵没人报错，再删除。"
+        },
+        {
+          "id": "rotate-06",
+          "text": "现在点“怀疑泄露”。比如账单告诉你，这把 key 已经在别人手里。每多留一分钟，别人就多花一分钟你的钱。"
+        },
+        {
+          "id": "rotate-07",
+          "text": "所以顺序反过来，先停掉旧的。服务会断一会儿，可这点代价，比一晚上的账单小得多。然后新建、部署，服务恢复。最后回头查日志和用量，看对方调用了什么。"
+        },
+        {
+          "id": "rotate-08",
+          "text": "为什么顺序不同？看你更怕什么：正常轮换怕断服务，先备新的再退旧的；泄露怕别人还在用，先堵上再补。考试里，按计划轮换选并行切换，怀疑泄露选先停用。"
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "title": "盯住用量",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "watch-01",
+          "text": "回到周一早上那张账单。用量涨了，可不知道是哪把 key。这一页一层层缩小范围，点上面的标签试试。"
+        },
+        {
+          "id": "watch-02",
+          "text": "先看时间。两个高峰都在周六、周日深夜，没人上班的时候。真实用户的流量跟着白天走，夜里的尖峰本身就是信号。"
+        },
+        {
+          "id": "watch-03",
+          "text": "再看 workspace。用量报表可以按 workspace 分组。每个响应也带着 workspace 的编号，对得上。高峰全落在线上那个 workspace，开发的很安静。"
+        },
+        {
+          "id": "watch-04",
+          "text": "最后落到 key。列出这个 workspace 里的 key，名字起得有意义，一眼就能认出来：挂件那把在涨，报表那把没动。要是都叫 key1、test，这时候就抓瞎了。"
+        },
+        {
+          "id": "watch-05",
+          "text": "找到不认识、或者不该涨的那把，先停用。别等查清是谁用的才动手，停用能撤销，查原因可以慢慢来。"
+        },
+        {
+          "id": "watch-06",
+          "text": "再往前一步：别被动等账单。打开右边的开关，给 workspace 设月度花费上限，高峰就被压在了那条线上。"
+        },
+        {
+          "id": "watch-07",
+          "text": "到了上限，请求会被拒绝，返回 400，功能暂停，可账单不会没完没了地涨。Anthropic 直接给你开账单的话，还能设邮件提醒。日常也隔一阵看看 Console 的 Usage 和 Logs 页面。"
         }
       ]
     },
@@ -309,7 +618,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "你看这个场景。有个每晚跑的报表程序，用的是小李的 personal key。小李下周离职。你怎么办？"
+          "text": "回到报表程序。写它的小李下周离职，程序现在用的是小李自己的 personal key，夜里的报表不能断。"
+        },
+        {
+          "id": "check-02",
+          "text": "你来选怎么换。看四个英文选项，想想这把 key 跟着谁走，换成什么，人走了程序才照样跑。"
         }
       ],
       "practice": {
@@ -317,22 +630,22 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对。程序换成 service account key，放进密钥管理，确认跑通了，再把小李那把停掉。顺序别反，先停旧的，夜里的报表就断了。"
+            "text": "对。换成 service account key，放进密钥管理，确认夜里能跑通，再把小李那把停掉。service account 不属于任何人，小李走了它照常工作。"
           },
           "wrong:share": {
-            "text": "让小李把 key 留下来大家用，那这把 key 就成了没主的钥匙。谁用过、谁漏了，都说不清。"
+            "text": "让小李把 key 留下来大家用，那就是一把没人负责的钥匙。再说，他一离开组织，personal key 本来就会停，夜里的报表照样断。"
           },
           "wrong:admin": {
-            "text": "Admin key 管的是整个组织，调模型不是它的活。放进程序里，一漏就是整个组织的事。"
+            "text": "Admin key 管的是组织，调用不了 Claude，放进程序里也只会失败。它要是漏了，整个组织都跟着出事。"
           },
           "wrong:hard": {
-            "text": "写死在脚本里，确实忘不了。可脚本一进仓库，钥匙也跟着进去了，想想刚才那条时间线。"
+            "text": "写死在脚本里，确实忘不了，可脚本一进仓库，钥匙就跟着进去了。想想刚才那条时间线。"
           },
           "other": {
-            "text": "差一点。想想这把 key 属于谁，他走了以后，程序靠什么继续跑。"
+            "text": "差一点。想想这把 key 是跟着谁走的，人走了以后，程序靠什么继续跑。"
           },
           "revealed": {
-            "text": "答案是 B。换成 service account key，放进密钥管理，确认跑通，再停掉旧的。"
+            "text": "答案是 B。换成 service account key，放进密钥管理，确认跑通，再停掉旧的。这只是换人，没有泄露，所以先备好新的，再退旧的。"
           }
         }
       }
@@ -344,35 +657,101 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "看我给一个项目做体检。第一步，全局搜 key 的前缀 sk-ant。搜到三处，咱们一处一处过。"
+          "text": "现在我来给这家公司做体检。先全局搜 key 的前缀 sk-ant-，搜出三处，咱们一处一处过。"
         },
         {
           "id": "demo-02",
-          "text": "第一处，后端读环境变量。你看，只有变量名，没有钥匙本身。这处没事，放过它。"
+          "text": "第一处在后端，读环境变量。你看，只有变量名，没有钥匙本身，这处没事。"
         },
         {
           "id": "demo-03",
-          "text": "第二处，一个测试脚本。它把完整的 key 写死在里面了。这就麻烦了，提交历史里很可能早就有。"
+          "text": "第二处在压测脚本里，完整的 key 写死在代码里。翻一下提交记录，这个文件早就进过仓库。"
         },
         {
           "id": "demo-04",
-          "text": "这把已经泄露了，泄露的要马上停用。再建一把新的，放进环境变量，脚本改成去读它。小李那种只是换人、没有泄露的，就不一样，先跑通新的，再停旧的。"
+          "text": "这把按泄露处理：先停用，再建新的，放进环境变量，脚本改成去读它。报表程序那把只是换人，没有泄露，所以先跑通新的，再停旧的。"
         },
         {
           "id": "demo-05",
-          "text": "第三处，前端构建产物里也有一把。最危险的就是它，打开开发者工具，谁都看得见。"
+          "text": "第三处在前端的构建产物里，挂件的脚本里躺着一把完整的 key。这处最危险，访客打开开发者工具就能看到。"
         },
         {
           "id": "demo-06",
-          "text": "我把调用挪到服务端，浏览器只发用户那句话。这一把当然也算泄露，一起停用。"
+          "text": "我把调用挪到服务端的 /api/chat，访客登录才能用，每人每天有上限。这一把也算泄露，一起停用。"
         },
         {
           "id": "demo-07",
-          "text": "体检还没完。我再看各个环境，开发和生产，居然共用一个 workspace。测试脚本一跑，生产的限额也跟着掉。"
+          "text": "体检还没完，再看环境。开发和线上居然共用一个 workspace，压测一跑，线上的额度也跟着掉。"
         },
         {
           "id": "demo-08",
-          "text": "拆开。开发一个 workspace 一把 key，生产一个，花费和速率上限各设各的。建 key 的时候，还可以顺手设上过期时间。"
+          "text": "拆开。开发一个 workspace，线上一个，各发各的 key。花费和速率上限各设各的，建 key 时顺手设上有效期。"
+        }
+      ]
+    },
+    {
+      "id": "exam1",
+      "title": "考试怎么考：先做什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam1-01",
+          "text": "来一道考试里的材料。左边是挂件的前端代码，右边是这把 key 的用量曲线。周六、周日深夜各有一个高峰，团队里没人跑过东西。"
+        },
+        {
+          "id": "exam1-02",
+          "text": "两样放在一起读：key 写在发给每位访客的文件里，半夜又冒出两个高峰，key 很可能已经被人拿走了。题干最后问的是 first，最先做什么。先做的是止血，治本留到下一题。"
+        },
+        {
+          "id": "exam1-03",
+          "text": "A，给挂件加一个按访客计的限额。听着合理，可限额写在前端，拿着 key 的人绕过挂件，直接对 Claude 发请求，一点也拦不住。"
+        },
+        {
+          "id": "exam1-04",
+          "text": "B，把挂件改成调用自己的服务端。方向对，这是根本的改法，下一题就问它。可要写代码、测试、上线，在那之前，key 一直能用，用量还在涨。"
+        },
+        {
+          "id": "exam1-05",
+          "text": "D，让团队查各自的电脑，看有没有脚本在调用 Claude。材料说了没人跑过东西，而 key 躺在访客都能下载的文件里，查电脑查错了地方。"
+        },
+        {
+          "id": "exam1-06",
+          "text": "C，在 Console 里停用这把 key，再建一把新的。一分钟的事，别人手里那把立刻作废。挂件会暂时报错，这是可以接受的代价。"
+        }
+      ]
+    },
+    {
+      "id": "exam2",
+      "title": "考试怎么考：根本的改法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam2-01",
+          "text": "同一份材料，换个问题。key 已经换掉了，怎么保证不再有下一次？这次题干问的是 underlying problem，根本问题。"
+        },
+        {
+          "id": "exam2-02",
+          "text": "根本问题是什么？key 放在了用户拿得到的地方。能把它挪出去的选项，才治得了本。"
+        },
+        {
+          "id": "exam2-03",
+          "text": "A，每周换一次 key。被偷的 key 活得短了，可新 key 照样写在前端，下周再被抄一次。这是缩小窗口，洞还在。"
+        },
+        {
+          "id": "exam2-04",
+          "text": "C，把新 key 放进 .env，构建时打进前端文件。.env 在服务端是好东西，可一旦打进浏览器下载的文件，就和写死没区别。"
+        },
+        {
+          "id": "exam2-05",
+          "text": "D，混淆脚本，再改个变量名。攻击者只多花几分钟，请求头里的 key 还是原样，第二页我们已经亲眼见过。"
+        },
+        {
+          "id": "exam2-06",
+          "text": "B，请求先到自己的服务端，服务端认人、限额、记日志，再带着 key 去调 Claude。key 只在服务端那一段出现，这才治本。"
+        },
+        {
+          "id": "exam2-07",
+          "text": "两题连起来：first 是停用，root 是挪到服务端。只停用不改，下周又被抄走；只改不先停用，新的上线前账单还在涨。"
         }
       ]
     },
@@ -383,11 +762,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你。把刚才我做的体检，在你自己的项目上过一遍，一步一步来。"
+          "text": "现在换你动手，把刚才的体检在自己的项目上过一遍：搜哪些地方，找到一把怎么办，开发和线上怎么分。"
         },
         {
           "id": "practice-02",
-          "text": "最后一步要你写一句话：你的项目里，哪个地方最可能漏 key？想想赶进度的时候，哪儿最容易图省事。"
+          "text": "再把调用路径排好顺序，点的先后就是顺序。最后写一句话：你的项目里，哪个地方最可能漏 key？"
+        },
+        {
+          "id": "practice-03",
+          "text": "想想赶进度的时候，哪儿最容易图省事，写具体，哪个文件，哪个环节。做完后，客户端和仓库里一把 key 都没有，就算做对。"
         }
       ],
       "practice": {
@@ -395,48 +778,60 @@
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "体检做完了。回去真搜一遍，sk-ant 这个前缀，十分钟的事，搜出来比猜出来踏实。"
+            "text": "体检单做完了。回去真搜一遍 sk-ant，十分钟的事，搜出来比猜出来踏实。"
           },
           "wrong:where": {
-            "text": "搜漏地方了。想想 key 能藏在哪：除了源码，还有历史、构建产物、测试脚本和配置。"
+            "text": "搜漏地方了。key 不只在源码里，还有 git 历史、构建产物、测试脚本和配置文件。"
           },
           "wrong:delete": {
-            "text": "删掉那一行，历史和别人的克隆里还在。想想刚才时间线上，只有哪一步能让老钥匙变废？"
+            "text": "删掉那一行，历史和别人的克隆里都还在。想想刚才的时间线，什么办法能让老钥匙变成废纸？"
           },
           "wrong:env": {
-            "text": "共用一个，测试脚本一跑，生产的限额也没了。想想怎么让它们互不影响。"
+            "text": "共用一个 workspace，压测一跑，线上的额度也没了。想想怎么让两边互不影响，别忘了限额。"
           },
           "wrong:path": {
-            "text": "顺序不对。用户的登录态走在前面，钥匙最后才出现，想想它在哪一段。"
+            "text": "顺序不对。用户先带着登录态到你的服务端，key 最后才出现，想想它在哪一段。"
           },
           "wrong:mine": {
             "text": "写具体一点，说到哪个文件，哪个环节。越具体，回去越好查。"
           },
           "other": {
-            "text": "差一点。回头看那三处，后端的、测试脚本的、前端产物的，各自怎么处理。"
+            "text": "差一点。回头看那三处，后端、测试脚本、前端产物，各自该怎么处理。"
           },
           "revealed": {
-            "text": "你看我这一份。搜源码、历史、构建产物和脚本。测试脚本里的，先停用再换新。开发和生产拆开，路径上 key 只在服务端那一段。"
+            "text": "你看我这一份。搜源码、历史、构建产物和脚本。进过仓库的先停用再换新，开发和线上拆开，路径上 key 只在服务端那一段。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三句话，你来判",
+      "id": "traps",
+      "title": "找茬：三段代码",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三句话，你来判。第一句，混淆一下就安全了。不行，它只是让人多花几分钟，钥匙还在那儿。"
+          "id": "traps-01",
+          "text": "最后换个玩法：找茬。三段常见的写法，每段有一行有问题，你来点。先看第一段，一个 Dockerfile。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二句，用量半夜突然涨，先查 key。行。先看是哪一把在花钱，不认识的，当场停用。"
+          "id": "traps-02",
+          "text": "是 ENV 那一行。ENV 会进镜像，镜像推出去、发给别人，key 就跟着走了。该在运行时由平台注入。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三句，应用里放 Admin key 省事。不行，省的是你的事。它一漏，别人就能管你的整个组织。"
+          "id": "traps-03",
+          "text": "第二段，出错时写日志的函数。哪一行，会让每个看日志的人都读到 key？"
+        },
+        {
+          "id": "traps-04",
+          "text": "是 logger.error 那一行，它把整个 headers 打了出去，里面就有 x-api-key。出错信息里别带请求头。"
+        },
+        {
+          "id": "traps-05",
+          "text": "第三段，服务端代理，有登录，有限额，看着挺规矩。可有一行藏了毛病，你来找。"
+        },
+        {
+          "id": "traps-06",
+          "text": "是展开 req.headers 那一行。浏览器的请求头连同 Origin 一起原样带给了 Claude，会被当成浏览器请求。该新建请求，只带必要的头。"
         }
       ]
     },
@@ -447,19 +842,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "来，对一对。第一件，钥匙不挂门口：不进客户端，不进仓库，浏览器只找你的服务端。"
+          "text": "最后换你来讲。在脑子里走一遍那条路：浏览器，你的服务端，Claude。浏览器到服务端，带的是什么？"
         },
         {
           "id": "wrap-02",
-          "text": "第二件，两把钥匙分清。Developer 调模型，Admin 管组织，开发和生产各用各的。"
+          "text": "是用户的登录态，没有 key。服务端到 Claude 才带 key，从密钥管理里取；能用 WIF 换短期令牌的，就不存长期 key。"
         },
         {
           "id": "wrap-03",
-          "text": "第三件，提交过，人走了，用量乱跳，这三种情况，都是停掉旧的，换一把新的。"
+          "text": "Admin key 不在这条路上，它只出现在管理脚本里。出了事先停旧的再换新的，正常轮换反过来。"
         },
         {
           "id": "wrap-04",
-          "text": "先别看右边，闭上眼想想：今天讲的这些，你回去第一个要查的是哪一处？想好了就去做五道小题。明天讲 Claude Code，它问你一句，你回了一下午的 yes，我们想办法治一治。"
+          "text": "这条路，回去在你的项目里画一遍，标上每一段的凭证，就是你的体检单。先去做五道小题吧。明天讲 Claude Code，它问你一句，你回了一下午的 yes，我们想办法治一治。"
         }
       ]
     }

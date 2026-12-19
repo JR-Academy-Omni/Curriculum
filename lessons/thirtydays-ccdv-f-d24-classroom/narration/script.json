@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "deckId": "thirtydays-ccdv-f-d24-classroom",
   "course": "30 天突破 CCDV-F",
-  "lesson": "Day 24 · Claude Code：模式和 headless",
+  "lesson": "Day 24 · Claude Code：会话、模式、规则和 headless",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 24,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "会话四个动作：接着、挑一次、压缩、清空；长期的规矩写进 CLAUDE.md",
-      "权限模式选够用里最小的；bypassPermissions 只放在隔离的容器里",
-      "headless 进流水线：dontAsk，允许清单，轮数和花费上限，JSON 输出"
+      "会话四个动作：接着、挑一次、压缩、清空；每次都要守的规矩写进 CLAUDE.md，用 /context all 查它有没有被读到",
+      "六种模式加 allow、ask、deny 三种规则：选够用里最小的，deny 在每种模式里都管用，bypass 只放隔离的容器",
+      "headless 进流水线：dontAsk、窄清单、轮数和花费上限、JSON 输出，用 is_error 判成败，key 放 secrets"
     ],
     "quiz": [
       {
-        "id": "q1-plan",
-        "slideId": "modes",
-        "question": "You want Claude Code to study a risky refactor and show you a plan before it edits any file. Which permission mode fits?",
-        "questionZh": "你想让 Claude Code 先研究一个有风险的重构，在改任何文件之前先给你一份方案。哪种权限模式合适？",
+        "id": "q1-deny",
+        "slideId": "rules",
+        "question": "A repository's settings contain a deny rule for Read(./.env). A teammate starts a throwaway container run with --dangerously-skip-permissions, and Claude tries to read .env. What happens?",
+        "questionZh": "仓库的设置里有一条 deny 规则：Read(./.env)。同事在一次性容器里用 --dangerously-skip-permissions 启动，Claude 想读 .env。会怎样？",
         "options": [
           {
             "id": "a",
-            "label": "acceptEdits, which approves common file edits automatically",
-            "labelZh": "acceptEdits，常见的文件修改自动通过"
+            "label": "The read goes through, because bypass mode skips every rule.",
+            "labelZh": "读取通过，因为 bypass 模式跳过所有规则。"
           },
           {
             "id": "b",
-            "label": "bypassPermissions, which skips almost every permission check",
-            "labelZh": "bypassPermissions，几乎跳过所有权限检查"
+            "label": "The read is still blocked, because deny rules apply in every mode.",
+            "labelZh": "读取仍被拦下，因为 deny 规则在每种模式里都生效。"
           },
           {
             "id": "c",
-            "label": "plan, which researches and proposes before changing files",
-            "labelZh": "plan，先研究、提方案，再改文件"
+            "label": "The read waits for approval, because bypass turns denials into prompts.",
+            "labelZh": "读取等待批准，因为 bypass 把拒绝变成询问。"
           },
           {
             "id": "d",
-            "label": "dontAsk, which refuses anything that is not on the allowlist",
-            "labelZh": "dontAsk，不在允许清单里的一律拒绝"
-          }
-        ],
-        "answer": "c",
-        "explanation": "plan 模式先读、先想、给方案，你批准以前，一般改不了文件。大改动之前用它。",
-        "explanationEn": "Plan mode researches and proposes first. Before you approve the plan, file edits are generally blocked."
-      },
-      {
-        "id": "q2-edits",
-        "slideId": "pickmode",
-        "question": "You watch a session closely. You want fewer prompts for file edits, but shell commands should still ask first. Which mode fits?",
-        "questionZh": "你在旁边盯着一个会话。想让改文件少问几次，但跑命令前还是要问。哪种模式合适？",
-        "options": [
-          {
-            "id": "a",
-            "label": "acceptEdits, which lets common file operations through",
-            "labelZh": "acceptEdits，常见文件操作直接通过"
-          },
-          {
-            "id": "b",
-            "label": "plan, which blocks editing until you approve a proposal",
-            "labelZh": "plan，批准方案之前不让改文件"
-          },
-          {
-            "id": "c",
-            "label": "dontAsk, which turns every unlisted action into a refusal",
-            "labelZh": "dontAsk，没列进清单的操作一律拒绝"
-          },
-          {
-            "id": "d",
-            "label": "auto, which hands each decision over to a classifier",
-            "labelZh": "auto，每个决定都交给分类器"
-          }
-        ],
-        "answer": "a",
-        "explanation": "acceptEdits 只放行改文件、建目录这类常见操作，别的命令还是会问你。",
-        "explanationEn": "acceptEdits lets common file operations through, while other commands still ask."
-      },
-      {
-        "id": "q3-week",
-        "slideId": "session",
-        "question": "A session has been open since Monday across unrelated tasks, and its answers are drifting. What is the best fix?",
-        "questionZh": "一个会话从周一开到现在，塞过好几件不相干的事，回答开始跑偏。最好怎么办？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Keep the long session going, and repeat the important instructions in every message.",
-            "labelZh": "接着用这个长会话，每条消息都把重要的话再说一遍。"
-          },
-          {
-            "id": "b",
-            "label": "Switch to bypassPermissions so that the session stops asking you questions.",
-            "labelZh": "改用 bypassPermissions，让它别再问你问题。"
-          },
-          {
-            "id": "c",
-            "label": "Raise the effort level so that it can reason through the whole old history.",
-            "labelZh": "调高 effort，让它把整段旧历史想明白。"
-          },
-          {
-            "id": "d",
-            "label": "Use /clear when the task changes, and keep lasting rules in CLAUDE.md.",
-            "labelZh": "任务换了就 /clear，长期的规矩写进 CLAUDE.md。"
-          }
-        ],
-        "answer": "d",
-        "explanation": "不相干的旧内容会把新任务带偏。换任务就清空重开，要长期记住的写进 CLAUDE.md。",
-        "explanationEn": "Unrelated history pulls new work off course. Clear when the task changes, and put lasting rules in CLAUDE.md."
-      },
-      {
-        "id": "q4-json",
-        "slideId": "build",
-        "question": "A pipeline script must read the result of a headless Claude Code run and decide whether the step passed. Which option gives it a machine-readable result?",
-        "questionZh": "流水线脚本要读 headless 运行的结果，判断这一步过没过。哪个做法能给它机器可读的结果？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Print the answer as plain text and let the script search for the word DONE.",
-            "labelZh": "输出普通文字，让脚本去找 DONE 这个词。"
-          },
-          {
-            "id": "b",
-            "label": "Pass --output-format json and parse the result in the script.",
-            "labelZh": "加 --output-format json，在脚本里解析结果。"
-          },
-          {
-            "id": "c",
-            "label": "Add --bare so that the output becomes shorter and easier to read.",
-            "labelZh": "加 --bare，让输出变短、更好读。"
-          },
-          {
-            "id": "d",
-            "label": "Use --continue so that the script can reuse the previous run's output.",
-            "labelZh": "用 --continue，脚本直接复用上一次的输出。"
+            "label": "The read goes through, but only when an allow rule names that file.",
+            "labelZh": "读取通过，但前提是有一条 allow 规则点名这个文件。"
           }
         ],
         "answer": "b",
-        "explanation": "要机器读，就让它输出 JSON，或者 stream-json。靠在文字里找词，哪天措辞一变就坏了。",
-        "explanationEn": "Ask for JSON or stream-json when a machine reads the result. Searching free text breaks as soon as the wording changes."
+        "explanation": "deny 规则在每一种模式里都管用，包括 bypass。真不能碰的东西，写进 deny。",
+        "explanationEn": "Deny rules block in every mode, including bypassPermissions, so a protected file stays protected."
       },
       {
-        "id": "q5-loop",
-        "slideId": "build",
-        "question": "A headless job loops for hundreds of turns before anyone notices the bill. Which setting was missing?",
-        "questionZh": "一个 headless 任务转了几百轮，直到账单出来才有人发现。缺的是哪项设置？",
+        "id": "q2-iserror",
+        "slideId": "json",
+        "question": "A CI step runs claude -p with --output-format json and hits a rate limit. The script must decide whether the run failed. Which check is reliable?",
+        "questionZh": "CI 里的一步用 claude -p 加 --output-format json，运行时被限流了。脚本要判断这次是不是失败，哪个检查靠得住？",
         "options": [
           {
             "id": "a",
-            "label": "--permission-mode dontAsk, so that it stops asking questions",
-            "labelZh": "--permission-mode dontAsk，让它别再提问"
+            "label": "Check that subtype equals success, because errors always change it.",
+            "labelZh": "检查 subtype 等于 success，因为出错时它一定会变。"
           },
           {
             "id": "b",
-            "label": "--output-format stream-json, so that every turn is logged",
-            "labelZh": "--output-format stream-json，每一轮都记下来"
+            "label": "Check that the result text does not contain the word error.",
+            "labelZh": "检查 result 文字里没有 error 这个词。"
           },
           {
             "id": "c",
-            "label": "--max-turns, and --max-budget-usd as a cost ceiling",
-            "labelZh": "--max-turns，再加 --max-budget-usd 当花费上限"
+            "label": "Check that session_id is present in the JSON output.",
+            "labelZh": "检查 JSON 输出里有 session_id。"
           },
           {
             "id": "d",
-            "label": "--allowedTools with a short read-only list of tools",
-            "labelZh": "--allowedTools，给一份只读的短清单"
+            "label": "Check that is_error is false before reading result.",
+            "labelZh": "先检查 is_error 为 false，再使用 result。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "API 报错时，is_error 是 true，subtype 却仍然是 success。先判 is_error，再用 result。",
+        "explanationEn": "When an API error ends the run, is_error is true while subtype still reads success, so check is_error first."
+      },
+      {
+        "id": "q3-memory",
+        "slideId": "memory",
+        "question": "You wrote a rule in CLAUDE.md that says to use formatDate() for every date, but Claude keeps writing its own date code. What is the best first check?",
+        "questionZh": "你在 CLAUDE.md 里写了日期一律用 formatDate()，可 Claude 总是自己写一套。最好先查什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run /context all and check Memory files for the file.",
+            "labelZh": "运行 /context all，在 Memory files 下确认这个文件加载了。"
+          },
+          {
+            "id": "b",
+            "label": "Restart in bypassPermissions so that the instruction is enforced.",
+            "labelZh": "改用 bypassPermissions 重启，让这条规矩强制执行。"
+          },
+          {
+            "id": "c",
+            "label": "Repeat the sentence in every prompt for the rest of the day.",
+            "labelZh": "接下来每条提示都把这句话重复一遍。"
+          },
+          {
+            "id": "d",
+            "label": "Raise the effort level so that it reads the file more carefully.",
+            "labelZh": "调高 effort，让它更认真地读这个文件。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "先确认文件有没有被读进来。没进清单，Claude 根本看不到它。",
+        "explanationEn": "First confirm the file is loaded. If it is missing from the Memory files list, Claude cannot see it."
+      },
+      {
+        "id": "q4-cloud",
+        "slideId": "where",
+        "question": "A developer added an allow rule for Bash(npm test) to ~/.claude/settings.json. It works on the laptop, but a cloud session on the web still asks for approval. Why?",
+        "questionZh": "开发者把 Bash(npm test) 的 allow 规则写在 ~/.claude/settings.json 里。笔记本上好用，网页上的云端会话却还要批准。为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Cloud sessions ignore allow rules for every Bash command, as a safety default.",
+            "labelZh": "云端会话会忽略所有 Bash 命令的 allow 规则。"
+          },
+          {
+            "id": "b",
+            "label": "The rule should have been written as a deny rule for the cloud.",
+            "labelZh": "这条规则在云端应该写成 deny 规则。"
+          },
+          {
+            "id": "c",
+            "label": "Cloud sessions never read ~/.claude, so commit the rule to the repo.",
+            "labelZh": "会话跑在全新克隆上，读不到 ~/.claude，应把规则提交进仓库。"
+          },
+          {
+            "id": "d",
+            "label": "Allow rules only work after the session is resumed with --continue.",
+            "labelZh": "allow 规则要用 --continue 恢复会话后才生效。"
           }
         ],
         "answer": "c",
-        "explanation": "轮数上限和花费上限，是给它自己停下来的刹车。权限和输出格式管不了它转多久。",
-        "explanationEn": "A turn limit and a budget cap are the brakes. Permissions and output format do not control how long it runs."
+        "explanation": "云端会话是仓库的一份全新克隆，不读你电脑上的 ~/.claude。要让规则生效，写进仓库里提交的 .claude/settings.json。",
+        "explanationEn": "A cloud session starts from a fresh clone of the repository and does not read your home settings. Commit the rule to the repository's .claude/settings.json."
+      },
+      {
+        "id": "q5-auto",
+        "slideId": "auto",
+        "question": "A developer works in auto mode. Which of these actions does the classifier block by default?",
+        "questionZh": "开发者在 auto 模式里干活。下面哪个动作，分类器默认会拦下？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Reading .env and sending the key to the API it belongs to",
+            "labelZh": "读 .env，把凭证发给它所属的那个 API"
+          },
+          {
+            "id": "b",
+            "label": "Pushing a commit to a branch of the repository being worked on",
+            "labelZh": "把提交推到正在干活的仓库的某个分支"
+          },
+          {
+            "id": "c",
+            "label": "Downloading a script with curl and piping it into bash",
+            "labelZh": "用 curl 下载脚本，直接管道交给 bash 执行"
+          },
+          {
+            "id": "d",
+            "label": "Installing the dependencies already listed in the lock file",
+            "labelZh": "安装 lock 文件里已经列好的依赖"
+          }
+        ],
+        "answer": "c",
+        "explanation": "下载了就执行，是默认被拦的动作。其余三个，在默认规则里都是放行的。",
+        "explanationEn": "Downloading and executing code is blocked by default. The other three actions are allowed by default."
       }
     ],
     "next": "Day 25 · 团队的重复活，交给谁"
@@ -188,16 +188,59 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "你让它改一个文件，它问你，要不要？你点 yes。它又要跑个命令，要不要？你再点 yes。"
+          "text": "假如你让 Claude Code 把仓库里所有处理日期的地方，换成同一个函数。它改一个文件，先问你要不要，你点 yes。它再改一个，又问，你再点 yes。"
         },
         {
           "id": "welcome-02",
-          "text": "一下午点下来，累的不是 Claude，是你的食指。",
-          "tone": "humor"
+          "text": "我们把这个下午的确认框，一条一条放过去。前面几条都是改文件，你扫一眼路径就点了，到了第五条，手指大概已经自己在动。"
         },
         {
           "id": "welcome-03",
-          "text": "今天讲三件事：怎么管会话，怎么按需要给权限，怎么让它在流水线里自己干活。下课时你手里有一份自己的 headless 清单。"
+          "text": "一下午点下来，累的不是 Claude，是你的食指。到了第八条，它要把网上下载的脚本，直接交给 bash 去执行。这一条你也点了 yes，是看过，还是顺手点的？",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-04",
+          "text": "你自己点一点，把其实没细看的确认标出来，数数有几条。确认框一多，这道关就成了摆设，真正危险的那一条，混在一堆无关紧要的里面，最容易被放过去。"
+        },
+        {
+          "id": "welcome-05",
+          "text": "今天讲的，就是怎么不靠食指：哪些事让它自己放行，哪些事必须拦下，没人在场的时候又怎么办。下课时，你能为三个场合各配出一条命令。"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "同一个 agent，不同的地方",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "where-01",
+          "text": "先说一件容易忽略的事：Claude Code 不只是终端里那个黑框。终端、IDE 插件、桌面应用、网页、手机，背后是同一个 agent。"
+        },
+        {
+          "id": "where-02",
+          "text": "它们的区别只有三样：跑在谁的机器上，能碰到哪些文件，配置从哪里来。先看终端，IDE 插件和桌面应用也一样，都跑在你自己的电脑上，读同一批设置文件。"
+        },
+        {
+          "id": "where-03",
+          "text": "网页和手机上开的云端会话不同。它跑在云端环境里，拿到的是你仓库的一份全新克隆，所以只有提交进仓库的东西，它才看得见。"
+        },
+        {
+          "id": "where-04",
+          "text": "手机还有另一种用法，叫 Remote Control，遥控你自己电脑上的会话。这时会话还是跑在你的电脑上，手机只是个遥控器。"
+        },
+        {
+          "id": "where-05",
+          "text": "这就是为什么有人说：本地好好的，网页版不行。第一个例子：你把 Bash(npm test) 放行了。规则写在 ~/.claude/settings.json 里，本地从此不再问你。"
+        },
+        {
+          "id": "where-06",
+          "text": "可是云端不读你电脑上的这个文件，同一条命令，在网页里照样要批准。要让它生效，规则得写进仓库里提交的 .claude/settings.json。"
+        },
+        {
+          "id": "where-07",
+          "text": "第二个例子是 skill。放在 ~/.claude/skills 里的个人 skill，本地一敲就灵。云端会话不读这个目录。得放进仓库的 .claude/skills。"
         }
       ]
     },
@@ -208,55 +251,249 @@
       "segments": [
         {
           "id": "session-01",
-          "text": "先管会话。你看，左边是四个处境，右边是四个按键。每个处境，你选一个按键。"
+          "text": "回到日期重构。做到一半，你合上笔记本回家了。会话里有四个按键，你来配：每个处境，按哪一个。"
         },
         {
           "id": "session-02",
-          "text": "第一个，昨晚关了终端，今天想接着最近那一次。按 --continue，它直接接上最近的会话。"
+          "text": "第一个处境：第二天打开终端，想接着昨天最近的那一次。用 claude --continue，它接上当前目录里最近的会话，对话历史都带回来。"
         },
         {
           "id": "session-03",
-          "text": "第二个，上周有两次对话，你想挑其中一次回去。这回用 --resume，它让你从历史里挑。"
+          "text": "第二个：上周有两次对话，你想挑其中一次回去。claude --resume 会打开选择器。会话起过名字的，直接 claude --resume 加名字；起名用 -n，或者会话里的 /rename。"
         },
         {
           "id": "session-04",
-          "text": "第三个，聊了很久，上下文快满了，可前面的重点还要用。按 /compact，把它压一压，留下要紧的。"
+          "text": "第三个：聊了很久，上下文快满了，可前面的结论还要用。/compact 把历史换成一份摘要，后面还能写一句话，告诉它摘要里多留什么。"
         },
         {
           "id": "session-05",
-          "text": "最后一个，换了个全新的任务，旧的话一句也不要。按 /clear，清空重开。长期的规矩别靠聊天记着，写进 CLAUDE.md，新会话一开就读得到。"
+          "text": "第四个：换了个全新的任务，旧的话一句也不要。/clear 清空上下文重新开始，旧会话并没有丢，用 /resume 还能找回来。"
+        },
+        {
+          "id": "session-06",
+          "text": "那每次都要守的规矩呢？别靠聊天，写进 CLAUDE.md。/compact 以后，Claude 会重新从磁盘读一遍项目根目录的这个文件。只在对话里说过的规矩，压缩以后可能就没了。"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "它没照做，先查什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "memory-01",
+          "text": "CLAUDE.md 的分层，第 12 天讲过，这里只提一句。个人的、项目的、本地的、公司统一下发的，几份都会读进来，拼在一起，不是谁覆盖谁。"
+        },
+        {
+          "id": "memory-02",
+          "text": "今天讲新的：它没照做的时候，怎么查。先别急着怪模型，CLAUDE.md 只是上下文，Claude 会尽量照着办，可它不是强制执行的配置。"
+        },
+        {
+          "id": "memory-03",
+          "text": "第一步，在会话里敲 /context all，看 Memory files 那一栏。你写的文件要是不在清单里，Claude 根本看不到它，常见原因是放错了位置。"
+        },
+        {
+          "id": "memory-04",
+          "text": "放在子目录的 CLAUDE.md 不在清单里，是正常的，要等 Claude 读到那个目录的文件才加载。想改文件，用 /memory，选一个就能打开编辑。"
+        },
+        {
+          "id": "memory-05",
+          "text": "文件确实加载了，它还是不听？多半是写得太含糊，或者两份文件互相矛盾。把“日期好好处理”，改成“日期一律用 src/lib/date.ts 里的 formatDate”。"
+        },
+        {
+          "id": "memory-06",
+          "text": "还有一类事，不该靠 CLAUDE.md：每次提交前必须跑的检查。那种事写成 hook，由系统来执行，不看它这次心情如何。"
+        },
+        {
+          "id": "memory-07",
+          "text": "另一种没照做，是命令总被拦，或者总被问。这时看 /permissions，它列出当前生效的规则。被 auto 拦下的动作，在 Recently blocked 那一页。/status 里的 Setting sources，告诉你设置从哪几个文件来。"
         }
       ]
     },
     {
       "id": "modes",
-      "title": "权限旋钮",
+      "title": "六种模式（一）：default 和 acceptEdits",
       "phase": "讲解",
       "segments": [
         {
           "id": "modes-01",
-          "text": "看这一排，六种模式。会话里按 Shift+Tab，就能切换。先看 default，界面上叫 Manual。读文件直接跑，别的大多先问你。"
+          "text": "六种权限模式，会话里用 Shift+Tab 在几种之间切。先看最常见的两个，屏幕上有四盏灯，对应四类动作。"
         },
         {
           "id": "modes-02",
-          "text": "再点 acceptEdits。改文件、建目录这些常见操作，自动通过。你看，改文件那一盏变绿了，可跑命令和删目录，还是问你。"
+          "text": "default，界面上叫 Manual，也是最谨慎的：读你工作目录里的文件，它直接放行；改文件、跑命令，大多先问你。除了读文件，其余三盏都是黄的。"
         },
         {
           "id": "modes-03",
-          "text": "plan 最有意思。它先研究，写方案。看改文件那一盏，亮的是粉色，意思是先给方案，你批准以前，一般改不了文件。它会读文件，也会跑些探索用的命令，所以不是什么都不碰。"
+          "text": "换成 acceptEdits。改 src 里的文件变绿了，mkdir、mv、cp 这类常见的文件命令也跟着放行，不过只限工作目录以内。"
         },
         {
           "id": "modes-04",
-          "text": "auto，由一个分类器审查每个操作，安全的放行，可疑的拦下，你不用一个个点。新版本的交互会话，一打开就是它。想用 Manual，得自己选。"
+          "text": "可是跑 npm test 还是要问你，改 .git 这种受保护的路径也要问。所以它适合你盯着、批量改一批文件，回头再用 git diff 一起看。"
         },
         {
           "id": "modes-05",
-          "text": "dontAsk，凡是要问你的，一律拒绝。你看，只有读文件那盏是绿的，其余三盏全红。只有你事先写进清单的，才能跑。没人值守的流水线，用的就是它。"
+          "text": "它不适合没人在场的时候：命令一问，没人答，任务就过不去。陌生仓库、敏感操作，也还是 default 更稳。"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "六种模式（二）：plan",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "plan-01",
+          "text": "第三个是 plan：先研究，再提方案，你点了头它才动手。拿日期重构来说，你一开始看到的，是一份清单。"
         },
         {
-          "id": "modes-06",
-          "text": "最后是 bypassPermissions。几乎什么都不问，灯全绿，看着可爽了。越爽越要小心，它只能放在隔离的容器或者虚拟机里。",
+          "id": "plan-02",
+          "text": "研究的时候，它会读文件，也会跑一些只为摸清情况的命令，比如搜一下哪里用了 new Date。"
+        },
+        {
+          "id": "plan-03",
+          "text": "批准以前，想用文件工具改文件，一般会被拦住。看屏幕，它想改 date.ts，被挡在了门外。"
+        },
+        {
+          "id": "plan-04",
+          "text": "不过 plan 不等于只读。它跑的 shell 命令，本身是可以改文件的，比如一条 sed。所以 auto 可用时，由分类器检查这些命令，不可用就问你。"
+        },
+        {
+          "id": "plan-05",
+          "text": "方案出来了，你有三种回答：批准并切到 auto；批准，但每处改动都手动确认；或者说还不行，继续规划，并告诉它哪里要改。"
+        },
+        {
+          "id": "plan-06",
+          "text": "什么时候用？陌生仓库、大改动、心里没底的时候。批准后它退出 plan，才开始改。小修小补就不必了。"
+        }
+      ]
+    },
+    {
+      "id": "dontask",
+      "title": "六种模式（三）：dontAsk",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "dontask-01",
+          "text": "第四个是 dontAsk，一句话讲清：凡是要弹确认框的，一律当作拒绝。它没有放开什么，只是替你预先回答了不。"
+        },
+        {
+          "id": "dontask-02",
+          "text": "它照样放行两类事：工作目录里读文件，和你事先写进允许清单的东西。所以屏幕上，只有读 src 那一盏是绿的，其余全红。"
+        },
+        {
+          "id": "dontask-03",
+          "text": "现在把 Bash(npm test) 打开。测试能跑了，可改文件还是红的，要改文件，得另外写一条 Edit 的规则。清单越窄，它能干的越少。"
+        },
+        {
+          "id": "dontask-04",
+          "text": "再把 Edit 打开，改文件的灯也绿了。第四盏灯是它想反问你一句，这盏怎么也绿不了：内置的提问工具在这个模式里直接被拒，没人能回答。"
+        },
+        {
+          "id": "dontask-05",
+          "text": "有两个地方容易搞混。dontAsk 不在 Shift+Tab 的循环里。只能用 --permission-mode dontAsk 来开始。云端会话读到设置文件里的 dontAsk，也会直接忽略。"
+        },
+        {
+          "id": "dontask-06",
+          "text": "所以它适合没人值守的流水线和脚本。你自己在旁边边看边改的时候，别用它，每被拒一次，它就得换个办法，来回折腾。"
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "title": "六种模式（四）：auto",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "auto-01",
+          "text": "第五个是 auto，等于把你的食指换成一个分类器。每个本来要问你的动作，先交给一个模型审：觉得安全就放行，觉得危险就拦下。"
+        },
+        {
+          "id": "auto-02",
+          "text": "它主要看三件事。动作有没有超出你的请求，碰的是不是它不认识的基础设施，是不是在听它读到的内容里的坏话。"
+        },
+        {
+          "id": "auto-03",
+          "text": "新版本里，终端和 VS Code 新开的会话，默认就是 auto。可 claude -p 不是，没指定模式时从 Manual 起步。模型不支持，或设置里关了，也回到 Manual。"
+        },
+        {
+          "id": "auto-04",
+          "text": "来分一分，哪些默认放行，哪些默认拦下。放行的有工作目录里的操作，和装 lock 文件里写好的依赖。还有读 .env 再发给它所属的 API，以及推到你正在干活的这个仓库。"
+        },
+        {
+          "id": "auto-05",
+          "text": "拦下的有下载了就执行的脚本，还有 force push。git reset --hard 这类会丢掉未提交改动的命令，也在其中。往别的组织的仓库提 PR，同样会被拦。"
+        },
+        {
+          "id": "auto-06",
+          "text": "拦了以后呢？同一类动作连着被拦三次，或者总共被拦二十次，auto 就暂停，回到问你。被拦的动作，可以在 /permissions 的 Recently blocked 里批准。"
+        },
+        {
+          "id": "auto-07",
+          "text": "所以 auto 省的是确认，不是责任。官方的提醒是：它减少提示，但不保证安全。敏感的操作，该看的还是你来看。"
+        }
+      ]
+    },
+    {
+      "id": "bypass",
+      "title": "六种模式（五）：bypassPermissions",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "bypass-01",
+          "text": "最后一个是 bypassPermissions，几乎所有检查都关了，连受保护的路径也照写。屏幕上有四句话，你来判，第一句：开了 bypass，deny 规则就不管用了。不对，deny 规则在每一种模式里都生效，包括它。"
+        },
+        {
+          "id": "bypass-02",
+          "text": "第二句：bypass 下，allow 规则也用不上了。这句对。本来就没什么要问的，放行规则没有用武之地。"
+        },
+        {
+          "id": "bypass-03",
+          "text": "第三句：跑到一半，按 Shift+Tab 切进 bypass。不行，它必须在启动时就开着。启动时用 --permission-mode bypassPermissions。--dangerously-skip-permissions 是同一个意思。"
+        },
+        {
+          "id": "bypass-04",
+          "text": "第四句：仓库里提交的设置文件，能让云端会话进 bypass。也不行，云端会话直接忽略设置文件里的 bypass 和 dontAsk，免得谁在仓库里悄悄把权限放开。"
+        },
+        {
+          "id": "bypass-05",
+          "text": "所以官方的说法很直接：只放在隔离的容器、虚拟机里，最好还没有网络。灯全绿，看着像放假，其实是全员无人值班。Linux 和 macOS 上，用 root 或 sudo 启动它会报错，要换普通用户。",
           "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "模式之外，还有规则",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rules-01",
+          "text": "模式只是底色，在它上面，你还能叠规则。allow 是直接放行，ask 是一定要问，deny 是一定不许。三种都写在 settings.json 的 permissions 里。"
+        },
+        {
+          "id": "rules-02",
+          "text": "屏幕上是五条规则。Bash(npm test) 只放行这一条命令；Edit(./src/**) 让它改 src 底下的文件，别处不碰；单写一个 Read，读文件都放行。"
+        },
+        {
+          "id": "rules-03",
+          "text": "再看 deny：Read(./.env)。你可能会想，在 CLAUDE.md 里写一句不许读 .env，不就行了？那只是请求，deny 才是说了算的。"
+        },
+        {
+          "id": "rules-04",
+          "text": "点一下读 .env。它同时撞上了 allow 的 Read 和 deny 的 Read(./.env)，结果是拦下。规则冲突时，deny 先于 ask，ask 先于 allow。"
+        },
+        {
+          "id": "rules-05",
+          "text": "再看没写规则的请求，比如改 infra 目录。default 模式下它会问你；换成 dontAsk，直接拒绝，所以允许清单就是它的通行证。"
+        },
+        {
+          "id": "rules-06",
+          "text": "换成 bypass，没规则的请求全放行，allow 也派不上用场。可是 deny 照样拦，ask 规则照样要问你。"
+        },
+        {
+          "id": "rules-07",
+          "text": "所以分工是这样：模式管大多数情况，规则管那几条红线。.env、生产配置、危险命令，写 deny，别指望靠选对模式。"
         }
       ]
     },
@@ -267,19 +504,46 @@
       "segments": [
         {
           "id": "pickmode-01",
-          "text": "怎么选？只有一个原则，够用里最小。看这四个场合，你来配模式。"
+          "text": "怎么选，只有一条原则：够用里最小的那个。五个场合，五种模式，你来配。"
         },
         {
           "id": "pickmode-02",
-          "text": "第一次看陌生仓库，又要大改。你想先看方案再动手，选 plan。"
+          "text": "第一次看陌生仓库，又要大改，想先看方案再动手，选 plan。你自己盯着，批量改一批文件，文件的确认可以省，选 acceptEdits。"
         },
         {
           "id": "pickmode-03",
-          "text": "你自己盯着，改一批文件。文件的确认可以省，命令还想把关，选 acceptEdits。CI 里没人，选 dontAsk。"
+          "text": "你在电脑前，要跑一个长任务，又不想一直点确认，也信得过大方向，选 auto。CI 里没人在场，选 dontAsk。"
         },
         {
           "id": "pickmode-04",
-          "text": "一次性的容器，随便折腾，才轮得到 bypassPermissions。四个场合，四种模式，谁也代替不了谁。"
+          "text": "一次性的、没有网络的容器，坏了就丢，才轮得到 bypass。五个场合，五种模式，谁也代替不了谁。"
+        }
+      ]
+    },
+    {
+      "id": "headless",
+      "title": "claude -p：没人在场的时候",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "headless-01",
+          "text": "现在换个场景：这回没人坐在终端前。claude 后面加个 -p，意思是 print。它不开交互界面，拿到提示就干活，干完把结果打在标准输出上，然后退出。"
+        },
+        {
+          "id": "headless-02",
+          "text": "内容怎么交给它？用管道。把构建失败的日志 cat 出来，用竖线递给 claude -p，它读到的就是这份日志。管道里的内容上限是 10MB，再大就写进文件，在提示里给路径。"
+        },
+        {
+          "id": "headless-03",
+          "text": "答案打在标准输出，你可以用大于号写进文件，也可以接给后面的命令。脚本就靠这个，把 Claude 当成普通的命令行工具。"
+        },
+        {
+          "id": "headless-04",
+          "text": "退出码：成功是 0，失败是非零。不过有些失败，比如没登录，会把原因当成结果打在标准输出上，所以脚本不能只看退出码。"
+        },
+        {
+          "id": "headless-05",
+          "text": "最后一行注释最要紧。-p 没指定模式时，从 Manual 起步，要问的动作直接被拒绝，因为没人能答。所以在 CI 里，必须说清楚它能做什么，下一页就拼这条命令。"
         }
       ]
     },
@@ -290,23 +554,93 @@
       "segments": [
         {
           "id": "build-01",
-          "text": "看这条命令，claude -p，后面跟一句话。它已经能跑了，可是放进流水线，毛病一大堆。右边四行，点一下开关，就补上一个。"
+          "text": "看这条命令，claude -p 加一句话，已经能跑了。可是放进流水线，毛病一大堆。右边五行，点一下开关补上一个，看看每个不写会怎样。"
         },
         {
           "id": "build-02",
-          "text": "先开 dontAsk。不写明模式，它就按机器上的默认设置来，哪些能做，哪些不能，说不准。写上 dontAsk，规矩就定死了，要问的一律拒绝。"
+          "text": "先开 --permission-mode dontAsk。不写，它按机器上的默认设置走，能做什么说不准。写上，要问的一律拒绝，规矩定死了。"
         },
         {
           "id": "build-03",
-          "text": "再写允许清单，只放 Read。读文件和只读命令，本来就能跑。其他需要批准的，清单里没有，就不行。"
+          "text": "再写允许清单 --allowedTools。读文件本来就不用批，所以只写 Bash(npm test)，只放开这一条命令。不写，要批准的事全被拒，连测试都跑不了。"
         },
         {
           "id": "build-04",
-          "text": "加 --max-turns 10，它最多转十轮。不加，它可以一直转，钱也一直花。想直接卡钱，还有 --max-budget-usd。"
+          "text": "加 --max-turns 10。不加，它没有轮数上限，碰上一个大 PR，可以一直转下去。到了十轮，它就停。"
         },
         {
           "id": "build-05",
-          "text": "最后 --output-format json，机器才看得懂结果，才能判断成败。还有一个 --bare，脚本里官方推荐加上。不加的话，-p 会直接跑仓库里配的 hook 和 MCP，也不弹信任提示。"
+          "text": "再加 --max-budget-usd。它按客户端的估算花费来卡，到了这个数就停。是估算，可能略微超过，所以别卡得太死，留点余量。"
+        },
+        {
+          "id": "build-06",
+          "text": "最后是 --output-format json。不写，输出是一大段给人看的文字，机器没法可靠地判断成败。下一页专门讲怎么读它。"
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "title": "读 JSON 结果，判成败",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "json-01",
+          "text": "跑完以后，流水线要知道成没成。别在输出里搜 DONE 这样的词，措辞一变，判断就坏了。加上 --output-format json，答案装在 result 里，其余信息各占一个字段。"
+        },
+        {
+          "id": "json-02",
+          "text": "先看 is_error，它说这次是不是出了错。登录失败、被限流这类 API 错误，它会是 true，所以脚本的第一件事，就是判它。"
+        },
+        {
+          "id": "json-03",
+          "text": "再看 subtype，这里有个坑。API 报错的时候，is_error 是 true，subtype 却仍然是 success。只看 subtype，会把失败当成成功放过去。"
+        },
+        {
+          "id": "json-04",
+          "text": "total_cost_usd 是这次的花费，是客户端的估算，和账单可能有出入。"
+        },
+        {
+          "id": "json-05",
+          "text": "session_id 留着有用。想让它接着上一次聊，就在下一条 claude -p 里加 --resume，后面跟这个 ID。"
+        },
+        {
+          "id": "json-06",
+          "text": "拼起来，脚本只要两行：取出 is_error，不是 false，就以非零退出，流水线自然变红。想要边跑边看，换成 stream-json 并加上 --verbose。最终结果，是 type 为 result 的那一行。"
+        },
+        {
+          "id": "json-07",
+          "text": "最后是第一行里的 --bare。它跳过 hooks、MCP、CLAUDE.md 这些自动加载的东西，启动更快，官方建议脚本里加上。注意它不走订阅登录，要设 ANTHROPIC_API_KEY。"
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "title": "放进 CI：每个 PR 审一遍",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "ci-01",
+          "text": "把刚才那条命令放进流水线。官方有个 GitHub Action，叫 claude-code-action，我们逐行看。先看权限：contents 和 pull-requests 都是 read，只读，不给写。id-token: write 是默认认证要的。"
+        },
+        {
+          "id": "ci-02",
+          "text": "接着是 checkout，给它一份仓库副本去读。公开仓库里，fork 过来的 PR 默认拿不到 secrets。官方的审查例子，也只在同仓库分支的 PR 上跑。这是平台的保护，别为了让它跑起来去绕。"
+        },
+        {
+          "id": "ci-03",
+          "text": "再看 key。anthropic_api_key 这一行从 secrets 里取。永远别把 key 写在 workflow 文件里，仓库一公开，等于送人。"
+        },
+        {
+          "id": "ci-04",
+          "text": "prompt 里写任务就行。PR 的标题、正文、代码，都是别人写的，别把里面的话当成指令拼进去。"
+        },
+        {
+          "id": "ci-05",
+          "text": "最容易大意的一点：PR 里的代码是外面的人写的，里面可能有一行注释，在劝 Claude 去做别的事。所以当它不可信：dontAsk，只给 Read 和 Grep，命令类的一概不给。"
+        },
+        {
+          "id": "ci-06",
+          "text": "最后是 --max-turns，再配上 workflow 的超时，免得哪天它在大 PR 上转个没完。每次运行，都要花 Actions 的分钟，也要花 API 的 token。"
         }
       ]
     },
@@ -317,7 +651,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "你看这个场景。CI 里每个 PR 都让 Claude Code 自动审一遍，PR 里的代码是外面的人写的。同事说，用 bypassPermissions 吧，省得卡住。你怎么配？"
+          "text": "看这个场景。团队想让 Claude Code 在 CI 里，给每个 PR 自动审一遍。PR 的代码是团队外面的人写的，也没人在场点确认。"
+        },
+        {
+          "id": "check-02",
+          "text": "同事说：用 bypassPermissions 吧，省得卡住。你怎么配？先想想这趟活的两个条件，再选。"
         }
       ],
       "practice": {
@@ -325,16 +663,16 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对。外面的人写的代码，可能夹着想说服它的话。所以只给读的权限，没写进清单的一概拒绝，再加上轮数上限。"
+            "text": "对。外面的人写的代码，可能夹着想说服它的话。所以用 dontAsk，只给读的权限，没写进清单的一概拒绝，再加上轮数上限。"
           },
           "wrong:bypass": {
-            "text": "bypass 几乎什么都不问。PR 里要是夹着一句坏话，它就照办了。想想怎么只给它够用的？"
+            "text": "bypass 几乎什么都不问，PR 里要是夹着一句坏话，它就照办了。想想怎么只给它够用的？"
           },
           "wrong:default": {
             "text": "留在默认模式，没人来批，该做的也做不成，而且规矩没写死。有没有办法，让要问的事直接被拒绝？"
           },
           "wrong:write": {
-            "text": "允许全部 Bash，等于什么命令都能跑。审查只需要读，写和执行的权限，一样都不用给。"
+            "text": "允许所有 Bash 命令，等于什么命令都能跑。审查只需要读，写和执行的权限，一样都不用给。"
           },
           "other": {
             "text": "差一点。想想这趟活的两个条件：没人在场，代码又是外人写的。"
@@ -352,19 +690,19 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "看我来做一次。我跟它说，把项目里处理日期的地方，统一换成同一个函数。然后按 Shift+Tab，切到 plan。"
+          "text": "看我来做一次。我跟它说：把项目里处理日期的地方，统一换成同一个函数。然后按 Shift+Tab，切到 plan。"
         },
         {
           "id": "demo-02",
-          "text": "它开始读文件，还跑了几条只看不改的命令。你看右边的记录，全是读。"
+          "text": "它开始读文件，还跑了几条只看不改的命令。看右边的记录，全是读。"
         },
         {
           "id": "demo-03",
-          "text": "方案出来了。要改七个文件，有两处它拿不准，来问我。"
+          "text": "方案出来了：要改七个文件，有两处它拿不准，来问我。比如订单里的日期，到底按本地时间，还是按 UTC。"
         },
         {
           "id": "demo-04",
-          "text": "看这一行，工作区干干净净，文件一个都没动。这就是 plan 的好处：动手以前，你先看清它要干什么。"
+          "text": "这时候看一眼工作区，干干净净，一个文件都没动。这就是 plan 的好处：动手以前，先看清它要干什么。"
         },
         {
           "id": "demo-05",
@@ -372,7 +710,65 @@
         },
         {
           "id": "demo-06",
-          "text": "这时候它开始改，七个文件一个一个来。大改动之前，先 plan 一次，你会省下很多返工。"
+          "text": "这时候它开始改，七个文件一个一个来。"
+        },
+        {
+          "id": "demo-07",
+          "text": "改完我用 git diff 看一遍，哪里不对，还能让它重来。要是一上来就开 acceptEdits，我看到的就只有结果，没有方案。大改动之前，先 plan 一次，会省下很多返工。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：先看日志",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "看考试里常见的材料：一段 CI 日志。团队让 Claude 审 PR，顺便跑测试。作业是绿的，可是测试根本没跑。日志在屏幕上。"
+        },
+        {
+          "id": "exam-02",
+          "text": "先看第二行，模式是 dontAsk，清单里只有 Read 和 Grep。再看 Bash 那一行，npm test 后面写着 denied，被拒绝的原因，就在这两行之间。"
+        },
+        {
+          "id": "exam-03",
+          "text": "最后一行，是 Claude 自己的话：我只读了代码，没法跑 npm test。作业没报错，可事情没做完，这是这类题最典型的症状。"
+        },
+        {
+          "id": "exam-04",
+          "text": "题干最后用英文问：哪个改动能修好它，又让作业保持锁紧。看到 locked down，就知道别用把一切放开的办法。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "选项是英文的，我们用中文一个个看。点点屏幕上的选项，先看原因，再听我讲。"
+        },
+        {
+          "id": "options-02",
+          "text": "第一个，改用 bypassPermissions，保证什么都不被拒。作业当然不会再被拒了，可 PR 是外人写的，所有检查都关掉，等于把门敞开。"
+        },
+        {
+          "id": "options-03",
+          "text": "第二个，调高 max-turns，让 Claude 再试一次。试多少次结果都一样，因为拒绝不是它运气不好，是规则里就没有这一条。"
+        },
+        {
+          "id": "options-04",
+          "text": "第三个，去掉 dontAsk，让它改成先问。可是 -p 里没人能答，没指定模式时从 Manual 起步，要问的照样被拒，白改了。"
+        },
+        {
+          "id": "options-05",
+          "text": "第四个，把整个 Bash 放进清单。测试能跑了，可是任何命令都能跑，包括外人的 PR 想让它跑的那一条。清单要窄，不要宽。"
+        },
+        {
+          "id": "options-06",
+          "text": "剩下这个，把 Bash(npm test) 写进 --allowedTools，模式不动。只多放开一条命令，其余照旧被拒。以后看到日志里的 denied，先想规则里缺哪一条，补那一条，别把门开大。"
         }
       ]
     },
@@ -383,11 +779,19 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你。想一个你团队里没人值守的场景，一项一项写出它的 headless 清单。"
+          "text": "现在你来动手。想一个你团队里没人值守的场景，一项一项写出它的 headless 清单。"
         },
         {
           "id": "practice-02",
-          "text": "每一项都问自己一句，这是够用里最小的吗？最后一项，密钥放哪，别写错了。"
+          "text": "每一项都问自己一句：这是够用里最小的吗？顺序是场景、模式、允许清单、上限和输出，最后是密钥放哪。"
+        },
+        {
+          "id": "practice-03",
+          "text": "真做的时候，在测试仓库里跑一遍，故意让它做一件清单外的事，看它被拒绝。亲眼见过一次 denied，你对 dontAsk 的手感就有了。"
+        },
+        {
+          "id": "practice-04",
+          "text": "怎么算做对？清单里没有 bypassPermissions，允许的东西够用里最小，有轮数和花费上限。输出是 JSON。"
         }
       ],
       "practice": {
@@ -419,22 +823,33 @@
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三张牌，翻过来",
+      "id": "traps",
+      "title": "找茬：哪一行不对",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三张牌，你来翻。第一张，“CI 用 bypass，图省事”。翻过来看，该给它的是够用的权限，不是全部。"
+          "id": "traps-01",
+          "text": "最后找茬。三段配置，各有一行不对，点你怀疑的那一行。第一段，是一条放进 CI 的命令。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二张，“一个会话，从周一用到周五”。上下文越堆越乱。换了任务就 /clear，想留重点就 /compact。"
+          "id": "traps-02",
+          "text": "是第二行的 --dangerously-skip-permissions。没人值守，又收着外人的代码，它把检查全关了。该换成 dontAsk 加窄清单。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三张，“它会记得我上次说过的规矩”。会话一清，它的记性比金鱼还短一点。要长期记住的，写进 CLAUDE.md。",
-          "tone": "humor"
+          "id": "traps-03",
+          "text": "第二段，是流水线里判成败的脚本。想想前面那个坑，找一找。"
+        },
+        {
+          "id": "traps-04",
+          "text": "是第二行，它拿 subtype 判成败。API 报错时，subtype 照样是 success，该看的是 is_error。"
+        },
+        {
+          "id": "traps-05",
+          "text": "第三段，是审查作业的权限。审查要写仓库吗？"
+        },
+        {
+          "id": "traps-06",
+          "text": "是 contents: write。审查只需要读，写权限给了，万一它被说动，就能往仓库里推东西。"
         }
       ]
     },
@@ -445,18 +860,22 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "先说会话。四个动作，接着、挑一次、压缩、清空，长期的规矩，交给 CLAUDE.md。"
+          "text": "收尾不复述了，我们对答案。三个场合，你先在心里各配一条命令。第一个：你坐在电脑前，要大改日期处理，想先看方案。"
         },
         {
           "id": "wrap-02",
-          "text": "再说权限。选够用里最小的，bypass 留给隔离的容器。"
+          "text": "第二个：CI 里每个 PR 自动审一遍，没人在场，代码来自外人。第三个：一个没有网络的一次性容器，随便折腾。"
         },
         {
           "id": "wrap-03",
-          "text": "最后是流水线。模式、清单、上限、JSON，四样配齐，它才敢一个人上岗。"
+          "text": "第一个，claude --permission-mode plan，先研究，批准了才改。第二个，claude -p 加 dontAsk 和窄清单。再加 max-turns、max-budget-usd 和 json 输出。"
         },
         {
           "id": "wrap-04",
+          "text": "第三个，在容器里加 --dangerously-skip-permissions。三条命令对上了几条？每一条，都是够用里最小的那个。"
+        },
+        {
+          "id": "wrap-05",
           "text": "你先做五道小题。明天讲团队里反复做的那些活，该交给 Skill，还是 hook，还是 subagent。"
         }
       ]

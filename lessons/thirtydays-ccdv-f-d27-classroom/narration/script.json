@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 27 · 先看请求，再怪模型",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 23,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,168 +17,168 @@
   },
   "summary": {
     "takeaways": [
-      "第一步，永远是把实际发出去的完整请求打印出来",
-      "失败先归类，再分层：先查请求、工具、响应处理，最后才是模型",
-      "五块零件拼成应用：工具、结构化输出、缓存、护栏、评估"
+      "同一个症状背后有好几个原因，先把完整请求打印出来，再一层一层排除",
+      "顺序是请求、工具、响应处理，最后才轮到模型；失败要缩成能复现的用例，放进评估集",
+      "工具、缓存、hook、结构化输出、评估各有位置，拼在一起，出了毛病才有地图可查"
     ],
     "quiz": [
       {
-        "id": "q1-first",
-        "slideId": "xray",
-        "question": "A contract Q&A bot starts quoting clauses that do not exist in the contract. What should be done first?",
-        "questionZh": "合同问答机器人开始引用合同里根本没有的条款。最先该做什么？",
+        "id": "q1-refusal",
+        "slideId": "six",
+        "question": "An expense assistant returns an HTTP 200 response whose stop_reason is refusal. A second response ends with end_turn and the text \"Sorry, I can't help with that request.\" Which statement is accurate?",
+        "questionZh": "报销助手有一个响应，HTTP 状态是 200，stop_reason 是 refusal。另一个响应以 end_turn 结束，文字是“抱歉，我无法协助这个请求”。哪种说法正确？",
         "options": [
           {
             "id": "a",
-            "label": "Switch to a more capable model.",
-            "labelZh": "换一个更强的模型。"
+            "label": "Both are refusals, so both responses should be retried on another model.",
+            "labelZh": "两个都是 refusal，都该换一个模型重试。"
           },
           {
             "id": "b",
-            "label": "Print the full request and look for the contract text.",
-            "labelZh": "把完整请求打印出来，找合同原文。"
+            "label": "Only the first is a refusal; the second is a normal, cautious answer.",
+            "labelZh": "只有第一个是 refusal；第二个是普通的、偏谨慎的回答。"
           },
           {
             "id": "c",
-            "label": "Add \"never invent clauses\" to the system prompt.",
-            "labelZh": "在 system prompt 里加一句“不许编造条款”。"
+            "label": "Neither is a refusal, because refusals always come back as HTTP errors.",
+            "labelZh": "两个都不是 refusal，因为 refusal 一定返回 HTTP 错误。"
           },
           {
             "id": "d",
-            "label": "Ask the same question ten times and take the majority answer.",
-            "labelZh": "同一个问题问十遍，取多数答案。"
+            "label": "Only the second is a refusal, because the text contains an apology.",
+            "labelZh": "只有第二个是 refusal，因为文字里有道歉。"
           }
         ],
         "answer": "b",
-        "explanation": "它没有资料就会补。先看请求里有没有合同原文，再决定后面怎么办。",
-        "explanationEn": "With no source text the model fills the gap. Check whether the contract is in the request before changing anything else."
+        "explanation": "refusal 是 stop_reason 的一个值，由安全分类器触发，HTTP 状态还是 200。end_turn 加一句“无法协助”只是普通回答，要去 prompt 里找它为什么这么谨慎。",
+        "explanationEn": "A refusal is a stop_reason value returned with HTTP 200. An end_turn reply that merely sounds cautious is an ordinary answer, so look at the prompt instead."
       },
       {
-        "id": "q2-same",
-        "slideId": "six",
-        "question": "The same question with identical input gets \"refundable\" on Monday and \"not refundable\" on Tuesday. Which failure is this?",
-        "questionZh": "同样的问题、同样的输入，周一答“可以退”，周二答“不可以退”。这是哪种失败？",
+        "id": "q2-count",
+        "slideId": "print",
+        "question": "Users say the assistant forgot the first five turns of a chat. After logging the request that was actually sent, what should you check first?",
+        "questionZh": "用户说助手忘了对话的前五轮。把实际发出去的请求记下来之后，最先该看什么？",
         "options": [
           {
             "id": "a",
-            "label": "Hallucinated content",
-            "labelZh": "幻觉"
+            "label": "Whether temperature is set to zero for this call.",
+            "labelZh": "这次调用的 temperature 是不是设成了零。"
           },
           {
             "id": "b",
-            "label": "Format drift",
-            "labelZh": "格式漂移"
+            "label": "Whether the model ID is the newest one available.",
+            "labelZh": "模型 ID 是不是现有的最新版本。"
           },
           {
             "id": "c",
-            "label": "Inconsistency",
-            "labelZh": "不一致"
+            "label": "Whether max_tokens is above four thousand tokens.",
+            "labelZh": "max_tokens 是不是超过了四千个 token。"
           },
           {
             "id": "d",
-            "label": "Context loss",
-            "labelZh": "上下文丢失"
-          }
-        ],
-        "answer": "c",
-        "explanation": "输入没变，结果差得大，这叫不一致。先看请求有没有变化，再想怎么把它钉住。",
-        "explanationEn": "Same input, different results: that is inconsistency. Compare the requests first, then constrain the output."
-      },
-      {
-        "id": "q3-block",
-        "slideId": "layers",
-        "question": "A developer reads only the first content block of every response. Some answers start with a tool call, so the text is lost. Which layer is the problem in?",
-        "questionZh": "开发者每次只读响应的第一个内容块。有些回答是先调工具，文字就丢了。问题在哪一层？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Response handling",
-            "labelZh": "响应处理"
-          },
-          {
-            "id": "b",
-            "label": "Request construction",
-            "labelZh": "请求"
-          },
-          {
-            "id": "c",
-            "label": "Tool definitions",
-            "labelZh": "工具"
-          },
-          {
-            "id": "d",
-            "label": "Model selection",
-            "labelZh": "模型"
-          }
-        ],
-        "answer": "a",
-        "explanation": "模型给出的东西是全的，是我们的代码只拿了一块。这是响应处理层。",
-        "explanationEn": "The model returned everything. Our code kept only part of it, which makes this a response-handling bug."
-      },
-      {
-        "id": "q4-next",
-        "slideId": "layers",
-        "question": "The request, the tool results and the response handling all check out, yet the output format still changes from run to run. What is the sensible next step?",
-        "questionZh": "请求、工具结果、响应处理都查过了，输出的格式还是时好时坏。接下来合理的做法是？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Print the same request again and read every line more slowly.",
-            "labelZh": "把同一份请求再打印一遍，读慢一点。"
-          },
-          {
-            "id": "b",
-            "label": "Replace the tools with different ones, just in case.",
-            "labelZh": "把工具换一批，万一有用呢。"
-          },
-          {
-            "id": "c",
-            "label": "Wait a day and see whether the failures come back.",
-            "labelZh": "等一天，看失败会不会再出现。"
-          },
-          {
-            "id": "d",
-            "label": "Add examples or structured outputs, then rerun the evals.",
-            "labelZh": "加范例或用结构化输出，再重跑评估。"
+            "label": "How many entries the messages array holds.",
+            "labelZh": "messages 数组里有几条。"
           }
         ],
         "answer": "d",
-        "explanation": "三层都排除了，才轮到 prompt 和模型这一层。改完要用评估验证。",
-        "explanationEn": "Once the other three layers are ruled out, the prompt and the model are the place to work, and the evals confirm the change."
+        "explanation": "助手没有记忆，历史靠请求带过去。聊了六轮，messages 却只有一条，就说明历史没发，这时换模型或调参数都没用。",
+        "explanationEn": "The model keeps no memory between calls, so history travels in messages. One entry after six turns means the history was never sent."
       },
       {
-        "id": "q5-rerun",
-        "slideId": "demo",
-        "question": "After the missing contract text is put back, the failing cases pass again. Why still run the whole evaluation set?",
-        "questionZh": "把缺的合同原文放回去，失败的用例又过了。为什么还要跑完整的评估集？",
+        "id": "q3-shrink",
+        "slideId": "repro",
+        "question": "A failing request carries twelve history messages, three tool definitions and a long style guide. What is the best way to turn it into a reusable test case?",
+        "questionZh": "一个失败的请求带着十二条历史消息、三个工具定义和一大段风格要求。把它变成能反复使用的用例，最好怎么做？",
         "options": [
           {
             "id": "a",
-            "label": "Evaluation tools usually reject partial runs of the golden set.",
-            "labelZh": "评估工具通常不接受只跑一部分。"
+            "label": "Remove parts until the failure just remains, and pin the model ID.",
+            "labelZh": "一块一块去掉，直到刚好还能复现失败，并写死模型 ID。"
           },
           {
             "id": "b",
-            "label": "Partial runs give scores that cannot be compared with older ones.",
-            "labelZh": "只跑一部分的分数，没法和以前的比。"
+            "label": "Keep every part exactly as it was, so that nothing at all is lost.",
+            "labelZh": "所有部分原样保留，免得丢了什么。"
           },
           {
             "id": "c",
-            "label": "To confirm the fix did not break cases that were passing.",
-            "labelZh": "确认这次修改没有弄坏原来通过的用例。"
+            "label": "Retell the question in your own words and test only that version.",
+            "labelZh": "用自己的话把问题重述一遍，只拿重述的版本去测。"
           },
           {
             "id": "d",
-            "label": "Passing cases are only valid for a few days and then expire.",
-            "labelZh": "通过的用例几天后就失效了。"
+            "label": "Run it once on a newer model and keep that answer as the expected one.",
+            "labelZh": "在更新的模型上跑一次，把得到的答案当作期望答案。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "越小越容易看清是哪一块在起作用。模型 ID 钉住，今天和明天跑的才是同一个模型。",
+        "explanationEn": "A smaller case shows which part matters, and a pinned model ID means the same model runs every time."
+      },
+      {
+        "id": "q4-flaky",
+        "slideId": "model",
+        "question": "The same verified request is sent ten times: seven answers are correct and three are not. The request, the tools and the response handling were all checked. What does this point to?",
+        "questionZh": "同一个已经查过的请求发了十次，七次答对，三次答错。请求、工具、响应处理都查过了。这说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A bug in how the request is built, which would fail on every run.",
+            "labelZh": "拼请求的代码有 bug，那样每次都会错。"
+          },
+          {
+            "id": "b",
+            "label": "A tool result that is dropped on some runs.",
+            "labelZh": "工具结果在有的时候被丢掉了。"
+          },
+          {
+            "id": "c",
+            "label": "Unstable output: add examples or structured outputs.",
+            "labelZh": "输出不稳，该加范例或结构化输出。"
+          },
+          {
+            "id": "d",
+            "label": "A max_tokens value that is far too small.",
+            "labelZh": "max_tokens 设得太小。"
           }
         ],
         "answer": "c",
-        "explanation": "改了请求，影响的是每一条，不只是刚才挂的那些。整套跑完，才知道有没有顾此失彼。",
-        "explanationEn": "A change to the request touches every case, not only the failing ones. A full run shows whether anything else broke."
+        "explanation": "请求有问题的话，十次都会错。时对时错，是输出本身不稳，用范例、结构化输出和代码校验去钉，再看通过率有没有升。",
+        "explanationEn": "A request bug would fail every time. Mixed results mean unstable output, which examples, structured outputs and code checks can pin down."
+      },
+      {
+        "id": "q5-sources",
+        "slideId": "build",
+        "question": "A team needs a verifiable source clause with every answer. Citations and structured outputs cannot be enabled together. How should they get the clause?",
+        "questionZh": "团队需要每个回答都带一个能核对的出处条款。引用功能和结构化输出不能同时开。该怎么拿到条款？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Turn both features on and let the API merge them.",
+            "labelZh": "两个都打开，让 API 自己合并。"
+          },
+          {
+            "id": "b",
+            "label": "Have the model fill a clause number, then verify it in code.",
+            "labelZh": "让模型填条款号，再由代码去核对。"
+          },
+          {
+            "id": "c",
+            "label": "Add the sentence \"cite your sources\" to the system prompt and trust it.",
+            "labelZh": "在 system prompt 里写“请标明出处”，然后相信它。"
+          },
+          {
+            "id": "d",
+            "label": "Skip sources and rely on the model's memory of the policy.",
+            "labelZh": "不要出处了，靠模型对制度的记忆。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "两个功能同开，API 会返回 400。让模型填条款号，代码拿号码回制度里查，查不到就当没找到，这样出处才能核对。",
+        "explanationEn": "Enabling both returns a 400 error. A clause-number field checked in code keeps the source verifiable."
       }
     ],
-    "next": "Day 28 · 模考 A，和一张复盘表"
+    "next": "Day 28 · 全真模考 A，和一张复盘表"
   },
   "sections": [
     {
@@ -188,60 +188,125 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "合同问答机器人上线第三天，客户来投诉：它编了一条合同里根本没有的条款。"
+          "text": "想象你的邮箱里躺着一封投诉。你们的合同机器人，引用了一条合同里根本没有的违约金条款，客户差点拿它去谈判。"
         },
         {
           "id": "welcome-02",
-          "text": "团队开会，老板一拍桌子，换个更强的模型！模型听说了，表示这锅它不背。",
-          "tone": "humor"
+          "text": "你一转头，团队群里已经炸开了，五条猜测，一条比一条快。换个更强的模型，把 prompt 写长一点，加一句不许编造；试试别家的模型，实在不行就多重试几次。"
         },
         {
           "id": "welcome-03",
-          "text": "今天是最后一节新课。前半段，学怎么给失败分类，再分楼层去找。后半段，把这二十多天做的零件拼成一个完整的小应用。"
+          "text": "你发现了吗，五条猜测的主语全是模型。模型要是在群里，大概会先申请一份不在场证明。",
+          "tone": "humor"
         },
         {
           "id": "welcome-04",
-          "text": "下课的时候，你手里有一份排查顺序，以后出了事，照着它一层一层问。"
+          "text": "这种事你迟早会遇上。所以今天不拿别人的机器人练手，我们用一个陪你到下课的：公司的报销问答助手，员工问制度，它来答。"
+        },
+        {
+          "id": "welcome-05",
+          "text": "下课的时候，你手里会有一份排查顺序，拿到任何一条新的失败，都知道先看哪里、每一步盯着哪个字段。后半节，我们再把这二十多天做的零件，拼回这个助手身上。"
         }
       ]
     },
     {
       "id": "six",
-      "title": "六种毛病，认一认",
+      "title": "六种毛病，认一认（上）",
       "phase": "讲解",
       "segments": [
         {
           "id": "six-01",
-          "text": "先把六种毛病认全。左边是一段聊天，下面是六个名字，你点一个。第一段：用户问合同有没有违约金，机器人答，有，第九条，百分之三十。可那份合同，连第九条都没有。"
+          "text": "先把六种毛病认全，每种都拿报销助手的对话来认。左边是一段聊天，右边是病名，你点那个对的。第一段，员工问出差住酒店每晚最多报多少，助手答，五百元，第三条。"
         },
         {
           "id": "six-02",
-          "text": "对，这叫幻觉，说了资料里没有的东西。下一段，用户让它把发票金额加一下，它回：抱歉，我无法协助这个请求。一道加法而已，你点。"
+          "text": "对，这叫幻觉，英文是 hallucination，意思是说了资料里没有的东西。制度里写的是二百二十元，在第四条，助手手边没有制度，就顺口编了一个。最常见的原因有两个，一是制度根本没放进请求，二是 prompt 没给它留一句找不到的退路。"
         },
         {
           "id": "six-03",
-          "text": "这是拒答，该答的不答。下一段，用户问订单到哪了，机器人说：应该这两天就到了哦。你看这句话，订单系统一次都没被问过。"
+          "text": "下一段，员工让助手把两张发票的金额加一下，助手回，抱歉，我无法协助这个请求。聊天下面多了一行日志，stop_reason 是 end_turn。你点。"
         },
         {
           "id": "six-04",
-          "text": "它猜得很亲切，可它压根没去查。这叫该做不做，该调工具的时候没调。",
-          "tone": "humor"
+          "text": "这是拒答，该答的没答，可是要分清两种。一种是真正的 refusal。它的 stop_reason 写着 refusal，HTTP 状态还是 200。这是安全分类器拦下的，官方的办法是换一个模型重试。"
         },
         {
           "id": "six-05",
-          "text": "再看下一段。用户三轮前说过，请一直用英文回答。现在问退货怎么办，机器人用中文答了。你点。"
+          "text": "眼前这条是 end_turn，只是一段过度谨慎的普通回答，不是 refusal。该去查 prompt 里的规矩是不是写得太宽，把一道加法也圈了进去。两种长得像，处理的办法完全不同。"
         },
         {
           "id": "six-06",
-          "text": "这是上下文丢失，前面的要求掉了。第五段，要求输出 JSON，机器人先说一句，好的，结果如下，再给 JSON。那句客套话，程序读不了。你点。"
+          "text": "第三段，员工问报销单 A1024 批到哪一步了，助手答，应该这两天就批了哦。这句话听着很贴心，可是日志里，查报销单的工具一次也没被叫过。你点。"
         },
         {
           "id": "six-07",
-          "text": "这叫格式漂移，内容在，样子歪了。最后一段，同一个问题，周一答可以退，周二答不可以退，一个字没改，答案反过来了。你点。"
+          "text": "这叫该做不做，该调工具的时候没调，它凭印象答了。官方的故障表里，常见原因也是两个。一是工具描述含糊，没写清什么时候该用。二是工具名重复，或者参数写得太笼统。"
+        }
+      ]
+    },
+    {
+      "id": "six2",
+      "title": "六种毛病，认一认（下）",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "six2-01",
+          "text": "后面三种。第四段，员工三轮前说过，请一直用英文回答。现在问，机票改签怎么报，助手却用中文答了。你点。"
         },
         {
-          "id": "six-08",
-          "text": "对，不一致，同样的输入，结果差得大。六种毛病，你都认全了。接下来是今天最要紧的问题：它们到底出在哪儿？别急着怪模型。"
+          "id": "six2-02",
+          "text": "这是上下文丢失，前面说过的话掉了。原因通常有两个。一是代码每次只发最新一句，历史根本没带，二是对话拖得太长，那句要求被后面的内容淹没了。"
+        },
+        {
+          "id": "six2-03",
+          "text": "第五段，程序要的是 JSON。助手先说了一句，好的，结果如下，才给出 JSON，那句客套话，程序读不了。你点。"
+        },
+        {
+          "id": "six2-04",
+          "text": "这叫格式漂移，内容在，样子歪了。一个原因是只在 prompt 里要求了 JSON，没开结构化输出。另一个是回答被 max_tokens 截断，JSON 断在了半截。这时 stop_reason 会写着 max_tokens。"
+        },
+        {
+          "id": "six2-05",
+          "text": "最后一段，同一个问题，周一答可以报，周二答不可以报，员工一个字没改。你点。"
+        },
+        {
+          "id": "six2-06",
+          "text": "这是不一致，也就是非确定性，第十三天我们见过。一个原因是请求其实变了，比如检索回来的片段顺序不同，或者带了当天的日期。另一个是输出本身有随机。新一代模型不让调 temperature，要靠结构化输出、范例和代码校验来钉住。"
+        },
+        {
+          "id": "six2-07",
+          "text": "六种你都认全了。可是有个麻烦：同一个名字的背后，原因往往不止一个。下一页就讲这件事。"
+        }
+      ]
+    },
+    {
+      "id": "sym",
+      "title": "症状不等于原因",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "sym-01",
+          "text": "名字认完了，现在泼一盆冷水：名字只是症状，不是原因。你看屏幕，树根是同一句胡编，树枝是四个不同的原因。"
+        },
+        {
+          "id": "sym-02",
+          "text": "第一枝，制度没进请求。看 system 的长度和 messages，里面压根没有那份制度。修法是把它放回去。"
+        },
+        {
+          "id": "sym-03",
+          "text": "第二枝，检索没找到。制度是靠检索取来的，这一次检索返回了零条，或者返回了不相干的几段。要看检索那一步，到底返回了什么。"
+        },
+        {
+          "id": "sym-04",
+          "text": "第三枝，prompt 没留出口。资料在，可是没人告诉它，找不到就说找不到，它只好硬答。看 prompt 里有没有这句话。"
+        },
+        {
+          "id": "sym-05",
+          "text": "第四枝，对话太长，制度被淹没了。看 input_tokens，再看制度出现在请求的哪个位置。"
+        },
+        {
+          "id": "sym-06",
+          "text": "你可能会想，原因这么多，我挨个试不就行了？可每改一处就像抽一次签，抽中了也不知道为什么好的。先看请求里实际有什么，一眼就能砍掉两三枝，这才省力。"
         }
       ]
     },
@@ -252,23 +317,54 @@
       "segments": [
         {
           "id": "xray-01",
-          "text": "看这个合同问答机器人。客户问违约金多少，它答：按第十二条，合同金额的百分之三十。合同里没有这一条。团队的第一反应，是换个更强的模型。"
+          "text": "回到报销助手。假如财务那边有位小周，转来一张员工的截图：助手说每晚最多五百元，员工照着订了酒店，报销被退了回来。群里有人已经在喊，换模型。"
         },
         {
           "id": "xray-02",
-          "text": "先别。我教你一个习惯：先看它实际收到了什么。点一下屏幕上这个大按钮，打印完整请求。"
+          "text": "先别换。点一下屏幕上这个大按钮，把这一次实际发出去的请求完整打印出来，就像拍一张 X 光片。"
         },
         {
           "id": "xray-03",
-          "text": "你看，这一排，就是发给模型的全部东西，像一张 X 光片。四块：system，合同原文，用户的问题，还有工具。你来点，哪一块不对？别看写得好不好，看该在的东西在不在。"
+          "text": "四块东西排出来了：system，制度原文，员工的问题，还有工具。你来点，哪一块不对？不用管写得好不好，只看该在的东西在不在。"
         },
         {
           "id": "xray-04",
-          "text": "对，合同原文那一块，是空的。模型被问了一份合同的事，手边却没有合同，它没资料，只好自己补一条。"
+          "text": "对，制度原文那一块是空的。助手被问了制度的事，手边却没有制度，只好自己补一个数。"
         },
         {
           "id": "xray-05",
-          "text": "所以换个更强的模型也没用，它只会编得更像。"
+          "text": "换更强的模型，它只会补得更像真的，员工反而更容易信。真正要做的，是让这一块不再空着。"
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "title": "怎么打印才有用",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "print-01",
+          "text": "打印之前先打码。员工的姓名、银行卡号，还有 API key，都不能出现在日志里，所以第一行先过一遍 mask。"
+        },
+        {
+          "id": "print-02",
+          "text": "请求这边要记的，有 model、max_tokens 和 tools 的名字。记下来是为了对账：发出去的，是不是你以为的那一份。"
+        },
+        {
+          "id": "print-03",
+          "text": "接着看 system 的长度，再数一数 messages 有几条。聊了六轮，messages 却只有一条，历史就是没带。system 才几十个字，制度大概也没放进去。"
+        },
+        {
+          "id": "print-04",
+          "text": "响应这边先记 stop_reason。它告诉你这一轮为什么停：答完了，被截断了，还是被拒绝了。"
+        },
+        {
+          "id": "print-05",
+          "text": "再记 usage。放了一整份制度，input_tokens 却只有几十，多半是东西没进去。开了缓存的话，要连 cache_read_input_tokens 一起看，几个加起来才是总输入。"
+        },
+        {
+          "id": "print-06",
+          "text": "最后记下 request id，它在响应头 request-id 里。以后要请官方帮忙查某一次请求，这个号就是线索。"
         }
       ]
     },
@@ -279,54 +375,146 @@
       "segments": [
         {
           "id": "layers-01",
-          "text": "把这个习惯排成顺序。你看这栋楼，四层，从上往下查：请求，工具，响应处理，模型。模型在最底下，最后才轮到它。右边有四个案例，你点它出在哪一层。"
+          "text": "有了这张 X 光片，下一步是别乱看。把毛病按层放：请求，工具，响应处理，模型，从上往下查，模型在最底下。右边有四个案例，你点它出在哪一层。第一个，聊到第五轮，助手忘了员工说的是机票，代码每次只发最新一句。"
         },
         {
           "id": "layers-02",
-          "text": "第一个，查库存的工具抛了异常，代码把它吞了，回了个空列表，机器人说，这件没货。对，这是工具层，模型只看到一个空，就老实说没货。第二个，你点。"
+          "text": "对，请求层，历史没带，不是模型忘了，是它根本没收到。第二个，助手说，我去查一下，然后就没有下文了，屏幕上只有半句话。日志里有一行，取内容块的第零个。你点。"
         },
         {
           "id": "layers-03",
-          "text": "响应处理层。内容块不止一个，你只拿第一个，后面的就丢了。第三个，聊到第五轮，机器人忘了客户是谁。代码里每次只发这一句话，你点。"
+          "text": "响应处理层。内容块不止一个，只拿第一个，后面的调用就丢了。第三个，员工查一张单，单号末尾多了个空格，工具回了一个空状态，助手说，这张单还没提交。你点。"
         },
         {
           "id": "layers-04",
-          "text": "请求层。历史没带，不是模型忘了，是它根本没收到。最后一个有点不一样，前三层都查过，全都没问题，可输出的格式时好时坏。你点。"
+          "text": "工具层。工具没报错，只是交回了一个不对的结果，模型只能照着它答。最后一个不太一样：请求、工具、响应处理都查过了，没毛病，可输出格式时好时坏。你点。"
         },
         {
           "id": "layers-05",
-          "text": "对，模型这一层，到这儿才轮到 prompt。加范例，或者用结构化输出，把格式钉住。前三层查起来最便宜，所以顺序是这样排的。"
+          "text": "对，到这一层，才轮到模型和 prompt。前三层查起来最便宜，毛病都出在你自己的代码里，所以顺序是这样排的。接下来，我们给前三层各留一页。"
         }
       ]
     },
     {
-      "id": "parts",
-      "title": "把零件装起来",
+      "id": "req",
+      "title": "请求层：三种坏法",
       "phase": "讲解",
       "segments": [
         {
-          "id": "parts-01",
-          "text": "三层查完了，我们来搭东西。你看这个报销问答助手，现在是一个空架子。你一块一块点上去，装满五块。"
+          "id": "req-01",
+          "text": "请求这一层，最常见的坏法有三种，第一种是资料没进去。看 system 的长度和 input_tokens。一份几千字的制度，input_tokens 却只有几十，就是没进去。修法是在拼请求的代码里，把原文放回去。"
         },
         {
-          "id": "parts-02",
-          "text": "第一块，工具。助手自己去查制度原文，不靠记忆。这一块管的是，资料从哪来。"
+          "id": "req-02",
+          "text": "第二种是历史没带全。数一数 messages 有几条，聊了六轮却只有一条，助手当然什么都不记得。每一轮都要把完整的历史发过去，助手上一轮的回复，也要原样放回。"
         },
         {
-          "id": "parts-03",
-          "text": "第二块，结构化输出。答案固定成几个字段：答案、出处、有没有找到。这一块管的是，程序能不能放心地接。"
+          "id": "req-03",
+          "text": "第三种是 system 被覆盖。有人在后面的代码里又给 system 赋了一次值，你写的那份就不见了。把打印出来的 system 和你写的对一对，修法是 system 只在一个地方拼。"
         },
         {
-          "id": "parts-04",
-          "text": "第三块，缓存。制度原文每次都一样，放进缓存，第二次起又快又便宜。这一块管的是账单。"
+          "id": "req-04",
+          "text": "这一层的毛病，全都出在你拼请求的那几行里。所以它最便宜，一眼就能看见。"
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "title": "工具层：三种坏法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tool-01",
+          "text": "工具这一层，第一种坏法，是错误被吞了：工具超时，代码把异常吞掉，交回一个空列表。看 tool_result，内容是空的，又没有 is_error。修法是把真实的错误带回去，标上 is_error。等一下有一道题专门考它。"
         },
         {
-          "id": "parts-05",
-          "text": "第四块，护栏。比如报销金额超了上限，代码直接拦下，不等模型怎么说。这一块管的是，不能出错的事，别交给运气。"
+          "id": "tool-02",
+          "text": "第二种是 tool_result 对不上号。模型发出的每个 tool_use 都带着 id。你交回的 tool_result，要用 tool_use_id 对上它。对不上，API 会报错，说找到了没有结果块的 tool_use id。"
         },
         {
-          "id": "parts-06",
-          "text": "第五块，评估。二十条标准问答，每次改动都跑一遍。这一块管的是，你怎么知道自己没改坏。五块都在了，你看，每一块你前面都亲手做过。"
+          "id": "tool-03",
+          "text": "这条的修法，是每个 tool_use 都交一个 tool_result。这些 tool_result 放在 user 消息的最前面，文字只能放在它们后面。"
+        },
+        {
+          "id": "tool-04",
+          "text": "第三种是描述含糊。助手明明该调工具，却没调，或者调成了另一个。看 tool_use 里的 name 和 input，有没有出现，对不对。修法是把什么时候该用写清楚，工具名别重复，再补一两个 input_examples。"
+        }
+      ]
+    },
+    {
+      "id": "resp",
+      "title": "响应处理层：三种坏法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "resp-01",
+          "text": "响应处理这一层，第一种坏法是只读第一块。content 是一个数组，里面可能有 text，有 tool_use，有好几块。看 content 有几块、各是什么 type，修法是按 type 把每一块都处理。"
+        },
+        {
+          "id": "resp-02",
+          "text": "第二种是不看 stop_reason。答案被 max_tokens 截断，JSON 少了右花括号，代码照样去解析。先读 stop_reason，是 end_turn 才当成完整回答用，是 refusal 就走另一条路。"
+        },
+        {
+          "id": "resp-03",
+          "text": "第三种是空回复。content 是空的，output_tokens 只有两三个。stop_reason 却是 end_turn。官方说，常见原因是 tool_result 后面又跟了一段文字，助手觉得这一轮结束了。"
+        },
+        {
+          "id": "resp-04",
+          "text": "修法是 tool_result 单独发，不要额外加话。也别把这个空回复原样再发一遍重试，它还是会判断自己已经答完。这三个，是你的代码读响应时最爱踩的坑。"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "最后才轮到模型",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "model-01",
+          "text": "前三层都查过了：请求里有制度，工具结果是真的，响应也读全了，答案还是不对。这时才轮到模型这一层，而且别急着换。先把同一个请求，原样重发十次。"
+        },
+        {
+          "id": "model-02",
+          "text": "十次都错，而且错得一样，说明这份请求本身就在引着它这么答。该去改 prompt，补上规则和范例。"
+        },
+        {
+          "id": "model-03",
+          "text": "十次里只错三次，说明输出不稳。这时加范例，或者用结构化输出，再让代码做校验。"
+        },
+        {
+          "id": "model-04",
+          "text": "改完不要凭感觉，把评估集整套跑一遍，看通过率有没有升。"
+        },
+        {
+          "id": "model-05",
+          "text": "到这一步还不行，才轮到换模型。换的时候也用同一套评估，新旧各跑一遍，让数字来说话。"
+        }
+      ]
+    },
+    {
+      "id": "repro",
+      "title": "做成能复现的用例",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "repro-01",
+          "text": "找到毛病之后，别急着修，先把它变成一个随时能重现的用例。同样的输入，同样的参数，同一个模型版本，每次都出同一种错。"
+        },
+        {
+          "id": "repro-02",
+          "text": "再把它缩小。屏幕上是那次出错的完整请求，有十二条历史消息，三个工具，一大段语气要求。你一块一块点，看去掉以后还错不错。"
+        },
+        {
+          "id": "repro-03",
+          "text": "去掉历史、工具和语气要求，助手照样编出五百元，说明它们不相干。去掉员工的问题，就没东西可答了，所以这一块要留。"
+        },
+        {
+          "id": "repro-04",
+          "text": "版本也要钉住。模型 ID 指向一个固定的版本，写完整的 ID，今天跑的和明天跑的才是同一个模型。"
+        },
+        {
+          "id": "repro-05",
+          "text": "剩下的最小请求，再加一句期望：不许出现制度里没有的数字，找不到就说找不到。把它放进评估集，以后每次改动都跑。后面演示用的二十条里，就有这一条。"
         }
       ]
     },
@@ -337,7 +525,7 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "客服 agent 总说“查无此单”。你翻日志，发现工具其实报了超时，代码把异常吞了，回了个空列表。你打算怎么修？"
+          "text": "考一道小题。客服 agent 总回复，查无此单。你翻开日志，发现订单工具其实超时了，代码把异常吞掉，交回去一个空列表。你打算怎么修？"
         }
       ],
       "practice": {
@@ -348,22 +536,57 @@
             "text": "对。让工具把错误如实带回去，标上 is_error，写清是超时。模型这才知道，这单不是不存在，是这次没查成，它可以告诉用户稍后再试，也可以让代码重试。"
           },
           "wrong:model": {
-            "text": "更强的模型，看到的还是那个空列表。它没法知道中间出过一次超时。先把真相递给它。"
+            "text": "更强的模型，看到的还是那个空列表。它没法知道中间出过一次超时，所以先把真相递给它。"
           },
           "wrong:prompt": {
-            "text": "写一句“请仔细查找”，它只会对着空列表，更认真地说查无此单。问题出在它看到的东西。"
+            "text": "写一句请仔细查找，它只会对着空列表，更认真地说查无此单。问题出在它看到的东西，不在它的态度。"
           },
           "wrong:retry": {
-            "text": "让模型多试几次，可每一次，工具的错误都被吞成空列表。要重试，得先让它知道出了错。"
+            "text": "让模型多试几次，可每一次，工具的错误都被吞成了空列表。要重试，得先让它知道出了错。"
           },
           "other": {
-            "text": "差一点。想想，模型现在收到的，到底是什么？"
+            "text": "差一点。想想看，模型现在收到的，到底是什么？"
           },
           "revealed": {
-            "text": "答案是 B。让工具把错误如实带回去，标 is_error，写清原因，模型才知道发生了什么。"
+            "text": "答案是第二项。让工具把错误如实带回去，标 is_error，写清原因，模型才知道发生了什么。"
           }
         }
       }
+    },
+    {
+      "id": "build",
+      "title": "把零件拼起来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "build-01",
+          "text": "诊断这半节讲完了，后半节动手拼：把前面做过的零件，一块一块装到报销助手上。屏幕上这条线，是一次请求走过的路，你点空位，把零件装上去。"
+        },
+        {
+          "id": "build-02",
+          "text": "第一块是工具。lookup_policy 和 lookup_claim 放在 tools 数组里。制度和单据的状态靠查，不靠记忆。"
+        },
+        {
+          "id": "build-03",
+          "text": "第二块是缓存。制度原文每次都一样，放在 system 的最后，后面打一个断点，会变的员工问题放在断点之后。"
+        },
+        {
+          "id": "build-04",
+          "text": "第三块是 hook。助手想调 approve_claim，可金额超过了上限。PreToolUse 这个 hook 在工具执行之前把它拦下，转给人。"
+        },
+        {
+          "id": "build-05",
+          "text": "第四块是结构化输出，答案固定成 answer、sources、found 三个字段。引用功能和结构化输出不能同时开，所以 sources 让模型填条款号。你的代码再去制度里核对，这个号是不是真有。"
+        },
+        {
+          "id": "build-06",
+          "text": "第五块是评估，它不在请求里，在请求之外。二十条标准问答，每次改动都跑一遍，你才知道有没有改坏。"
+        },
+        {
+          "id": "build-07",
+          "text": "五块都在了，每一块你前面都亲手做过。拼在一起以后，出了毛病，你就有一张地图可以查。"
+        }
+      ]
     },
     {
       "id": "demo",
@@ -372,39 +595,131 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "看我弄坏一次。右边二十个格子，是我的评估，二十条制度问答，现在过了十八条。左边是拼请求的代码，第三行，把制度原文放进 system。"
+          "text": "看我弄坏一次。右边二十个格子是评估，二十条制度问答，现在过了十八条。左边是拼请求的代码，第三行把制度原文接进 system。"
         },
         {
           "id": "demo-02",
-          "text": "我把这一行注释掉。就加一个井号，别的一个字没动。线上出事，常常就是这么一个井号的事。",
+          "text": "我把这一行注释掉，只加了一个井号，别的一个字没动。线上出事，常常就是一个井号的事。",
           "tone": "humor"
         },
         {
           "id": "demo-03",
-          "text": "再跑一遍评估。你看格子，过了十一条，红的多了一大片。再看这条回答，报销上限五千元，制度里根本没这个数。同一个模型，一个字没换，只是丢了资料。"
+          "text": "再跑一遍评估。你看格子，只过了十一条，红的多了一大片。这条回答说，每晚最多五百元，制度里根本没这个数。同一个模型，一个字没换，只是丢了资料。"
         },
         {
           "id": "demo-04",
-          "text": "现在别猜了，打印请求。你看，system 后面，是空的。找到了，资料没进去，它只好自己补。这就是刚才那张 X 光片。"
+          "text": "现在不猜了，直接打印请求。system 后面是空的，找到了。这就是刚才那张 X 光片里空着的一格，原来是被一个井号清空的。"
         },
         {
           "id": "demo-05",
-          "text": "把那一行恢复，再跑一遍，又回到十八条。顺序你看到了：先看请求，前三层查完，才轮到模型。下次再想换模型，先问自己，我给它看了什么？"
+          "text": "把那一行恢复，再跑一遍，又回到十八条。注意这个顺序，先看请求，前三层查完，才轮到模型。下次再有人喊换模型，先问一句，你给它看了什么？"
+        }
+      ]
+    },
+    {
+      "id": "exam1",
+      "title": "考试怎么考：给你完整请求",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam1-01",
+          "text": "进入考试模式。第一道题给的是一次完整的请求，加上助手的回答，全是英文，和考场里一样。先读材料，别急着看选项。"
+        },
+        {
+          "id": "exam1-02",
+          "text": "看 system，要求只根据制度回答。看 messages，只有员工的一个问题。再看底下的 usage，input_tokens 只有四十一，一份制度怎么也不止这么点。"
+        },
+        {
+          "id": "exam1-03",
+          "text": "题干会问，只根据这份请求，缺的是什么。你先自己心里定一个答案，下一页，我们把四个选项逐个对一遍。"
+        }
+      ]
+    },
+    {
+      "id": "exam1o",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam1o-01",
+          "text": "先看第一项，说 max_tokens 太低，所以助手只好猜。它看着有道理，因为 max_tokens 就印在请求里。可 stop_reason 是 end_turn，回答是完整说完的，没有被截断。"
+        },
+        {
+          "id": "exam1o-02",
+          "text": "第二项，把 system 里的要求写得更狠，比如永远不要编数字。看着像对症下药，可要求再狠，没有资料它也没有依据。就像叮嘱一个没看过卷子的人，别答错。"
+        },
+        {
+          "id": "exam1o-03",
+          "text": "第三项，请求里没有制度原文可供回答。这一项说的，正是 usage 里那个小得离谱的数字背后的事，答案就是它。"
+        },
+        {
+          "id": "exam1o-04",
+          "text": "第四项，加一个强制调用工具的设置。可这份请求里根本没有定义任何工具，这个设置没有地方落脚。"
+        },
+        {
+          "id": "exam1o-05",
+          "text": "以后遇到这类题，先问一句：这个回答，该依据的东西在不在请求里？在，再去怀疑别的；不在，别的都不用看。"
+        }
+      ]
+    },
+    {
+      "id": "exam2",
+      "title": "考试怎么考：读 trace",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam2-01",
+          "text": "第二道，材料换成一段 trace。这是对话的第六轮，员工问，那张出租车发票怎么报。读一读，请求里发了什么，助手回了什么。"
+        },
+        {
+          "id": "exam2-02",
+          "text": "助手回的是，你说的是哪一趟行程？可前五轮，员工明明说过。看请求这一行，messages 只有一条，input_tokens 才四十一。"
+        },
+        {
+          "id": "exam2-03",
+          "text": "题干问的是，该先改哪一层。你先在心里定一层，再去看选项。"
+        }
+      ]
+    },
+    {
+      "id": "exam2o",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam2o-01",
+          "text": "第一项，在 prompt 里加一句，要记住前面的话。看着像对症，可它没有收到前面的话，叮嘱它记住，等于叮嘱它记住一件它没见过的事。"
+        },
+        {
+          "id": "exam2o-02",
+          "text": "第二项，发送前面的对话，一起放进每个新请求。这一项改的是请求层，也就是 messages 本身，答案就是它。"
+        },
+        {
+          "id": "exam2o-03",
+          "text": "第三项，换一个上下文更大的模型。听上去很稳，可这个窗口根本没满，四十一个 token 离窗口的上限差得太远，大窗口帮不上忙。"
+        },
+        {
+          "id": "exam2o-04",
+          "text": "第四项，把响应里的内容块全读一遍。助手的回答完整地读到了，就是一句话，毛病不在读，在发出去的东西里。"
+        },
+        {
+          "id": "exam2o-05",
+          "text": "这道题的功夫在 messages 那一行。看到条数和对话轮数对不上，就该直接去请求那一层。"
         }
       ]
     },
     {
       "id": "practice",
-      "title": "你的排查单",
+      "title": "拿一条新的失败",
       "phase": "你来做",
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你。五个小步骤，一步一步来。先给一个失败起名字，再说先查哪一层，然后排顺序。"
+          "text": "接下来你自己来。我给你一条新的失败。员工问报销单批到哪一步，助手答，已经批了。可审批系统里那张单还是待审，日志里也没有任何查单的调用。"
         },
         {
           "id": "practice-02",
-          "text": "后面两步是你自己的。选一个你想故意弄坏的零件，再写一句，打印出请求以后，你第一眼看什么。"
+          "text": "一共五步。先给它起个名字，再说先看请求里的哪个字段，然后把四层排好顺序。后面两步是你自己的：选一个你想故意弄坏的零件，再写下你按什么顺序查、每一步看哪个字段。"
         }
       ],
       "practice": {
@@ -412,42 +727,46 @@
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "好，这一份你可以直接拿去用。回头给自己的应用也来一遍：故意弄坏一处，看看能不能顺着四层，把它找出来。"
+            "text": "这一份你可以直接拿去用。回头给自己的应用也来一遍：故意弄坏一处，看看能不能顺着四层，把它找出来。"
           },
           "wrong:kind": {
-            "text": "再看一眼。机器人说了一条合同里没有的条款。六种毛病里，哪一种是说了资料里没有的东西？"
+            "text": "再想想。助手说了一个状态，可是日志里没有查单的调用。它是说了资料里没有的东西，还是该调工具的时候没调？"
           },
-          "wrong:layer": {
-            "text": "想想，发出去的东西长什么样，你还没看过呢。哪一层是最便宜、最先能看的？"
+          "wrong:look": {
+            "text": "这一步要看的，是助手有没有可调的工具。想想看，哪个字段，列出了它手里有哪些工具、什么时候该用？"
           },
           "wrong:order": {
-            "text": "顺序反了。便宜的先查，贵的后查。模型是最后一站。"
+            "text": "顺序反了。便宜的先查，贵的后查，模型是最后一站。"
           },
           "other": {
-            "text": "再具体一点。你看请求的时候，眼睛要落在哪几块上？"
+            "text": "再具体一点。你看请求的时候，眼睛要落在哪几个字段上？"
           },
           "revealed": {
-            "text": "你看我这一份。这是幻觉，先查请求。顺序是请求、工具、响应处理、模型。故意弄坏放制度原文的那一行，第一眼看 system 后面有没有合同原文。"
+            "text": "你看我这一份。这是该做不做，先看请求里的 tools 和描述，顺序是请求、工具、响应处理、模型。故意弄坏制度原文那一行，第一眼看 system 的长度。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三句话，行不行",
+      "id": "traps",
+      "title": "分拣：这行日志在哪一层",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三句话，你来判。第一句，机器人胡编，先换一个更强的模型。不行。前三层都没看就换模型，像是没拍片子就换医生。"
+          "id": "traps-01",
+          "text": "最后一站是一场分拣。屏幕上有八张卡片，每张是一行日志，你判它出在哪一层。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二句，先把实际发出去的请求打印出来看。行，这是第一步，永远是第一步。你盯着输出看半天，不如看一眼它收到了什么。"
+          "id": "traps-02",
+          "text": "有几张会让你犹豫。比如，没有检查 stop_reason 就去解析 JSON，是代码读响应的毛病，不是模型的。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三句，加一句“不许编造”，资料放没放进去，倒不要紧。不行。没有资料，它再听话也只能补。先让它有东西可依据，再叮嘱。"
+          "id": "traps-03",
+          "text": "再比如，同一个请求重发十次，有三次格式不对。请求和工具都稳定，只有输出时好时坏，这才算模型这一层。"
+        },
+        {
+          "id": "traps-04",
+          "text": "八张都放好了，回头看一眼分布。大部分日志，出在前三层，也就是出在你自己的代码里。"
         }
       ]
     },
@@ -458,19 +777,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "还记得刚才那个井号吗？就一个字符，二十条评估掉到了十一条。我们靠打印请求，一眼看到 system 后面是空的。这是第一条：先看请求，再怪模型。"
+          "text": "回头看看今天。同一个症状，背后有好几个原因，所以第一步永远是把实际发出去的请求打印出来，看它到底收到了什么。"
         },
         {
           "id": "wrap-02",
-          "text": "第二条，找的时候要有顺序。请求、工具、响应处理，最后才是模型。前三层查起来便宜，所以排在前面，井号那次，第一层就找到了。"
+          "text": "接着按顺序查：请求，工具，响应处理，最后才是模型。查到模型，也要先原样重发，再改 prompt，评估集跑完，才考虑换模型。"
         },
         {
           "id": "wrap-03",
-          "text": "第三条，找到以后，别忘了把零件拼起来。工具、结构化输出、缓存、护栏、评估，五块凑齐，应用才算站得住。每一块，你都亲手做过。"
+          "text": "找到的毛病，要缩成最小的用例，放进评估集。后半节我们把工具、缓存、hook、结构化输出和评估拼了起来，每一块在请求里的位置，你都见过了。"
         },
         {
           "id": "wrap-04",
-          "text": "新课到这儿就讲完了。回头看一眼，八个域，你一个一个走完了，从第一天的一个请求，走到今天一个完整的应用。这条路不短，是你自己一步一步走下来的。先做五道小题，明天我们开始模考。"
+          "text": "新课到这里就讲完了，八个域，你一个一个走完了。明天开始模考：七十题，一百二十分钟，加上前后的讲解和复盘，留出两个半小时，找个不被打扰的地方。先做五道小题。"
         }
       ]
     }

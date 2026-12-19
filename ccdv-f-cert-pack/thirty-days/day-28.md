@@ -13,7 +13,9 @@
 
 今天是检验的日子。八个域全讲完了，你也亲手搭了一个应用。今天，我们按真考的样子来一次。
 
-我知道你可能有点紧张。说实话，第一次模考考得不理想太正常了，很多人第一次都会被时间吓一跳。今天的分数不重要，复盘才重要。考不好，正好找到要补哪里。
+你可能有点紧张。第一次模考不理想，不用慌，今天的分数不重要，复盘才重要。考不好，正好找到要补哪里。
+
+先问你一件事：做完这 70 道题，你最想弄清楚什么？哪个域最弱，时间够不够，错的题到底是不会、看错还是手滑？这几个问题，一张复盘表都答得上来。
 
 ### 今天做完你手里会有什么
 
@@ -25,29 +27,55 @@
 
 ### 按真考的条件来
 
-70 题，120 分钟，一次做完。不查资料，不问 AI，不暂停。找一套你没做过的题，70 道，按下面的规矩来。
+去做模考 A：70 题，120 分钟，一次做完。规矩是三个词：不查、不问、不停。做到一半翻文档、问 AI 助手，答案就成了别人的，复盘表上看不出你哪里不会；中途停表，就练不到在这个节奏里读清题。没把握的题可以先标记，做完再回头。
+
+两点要说清楚：70 题里有 10 题不计分，而且不告诉你是哪些；平台模考不是官方题库，它的分数换算不成官方 100–1000 的量表分，也别拿它预测能不能过。
 
 ### 时间怎么分
 
-平均每题一分四十几秒。目标是一百分钟左右做完第一遍，留二十分钟回看标记的题。
+平均每题不到一分四十五秒。官方没有给时间分配的建议，下面是这门课自己的建议：一百分钟左右做完第一遍，留二十分钟回看标记的题。
 
-单题超过三分钟还没头绪：选一个当前最可能的，标记，往下走。别忘了，有 10 道题不计分，你可能正在为一道不算分的题耗时间。
+为了算时间，课里假设 70 题里有 15 道难题，其余每题一点四分钟。难题每道磨 2 分钟，全做完用 107 分钟；磨 4 分钟，120 分钟到时只做到第 61 题，还有 9 题没看到；磨 3 分钟，也还差 1 题，所以三分钟是上限，不是目标。这些数字是课程为算数设的假设，不是官方数据。
 
-多选题，先圈出「选几个」，按这个数选。
+单题超过三分钟还没头绪：选一个当前最可能的，标记，往下走。70 题里有 10 题不计分，平均每七道就有一道，你可能正在为一道不算分的题耗时间。
+
+### 多选题：先找数字
+
+每道题都会写明该选几个。漏看这一行，选一个或选三个都是白做，这是读题失误里最常见的一种。
+
+多选题先圈出数字，再把每个选项当成判断题：这句话对不对？别先凭感觉定一个答案，再回头给它找理由，找着找着，另一个选项也被你说服了。
+
+例题：客服 agent 退错了订单，trace 里的订单号来自同一场对话里前一位顾客，问选两个改动。代码核对订单属于当前登录顾客，对；退款工具只收本人查出来的订单号，对；在 system prompt 里叮嘱再核对，不对，叮嘱不是控制；调大 max_tokens，不对，错在用了谁的号；失败就重试，不对，这次没有失败，是成功地退错了款。
 
 ### 读题的固定动作
 
 每道题按同一个顺序来。
 
-先读最后一句：它在问什么？最合适的做法、第一步、风险最大的？
+先读最后一句：它在问什么？最合适的做法、第一步、最能解决根本原因的？
 
-再读场景，圈出约束：实时还是离线？能不能改架构？哪一层已经确认没问题？
+再读场景，圈出约束：实时还是离线？能不能改架构？修法要不要在模型选错的时候也有效？
 
-找线索：题干里的 trace、报错、数字，不是装饰。哪个 stop_reason？哪种错误类型？缓存读取是不是零？
+找线索：题干里的 trace、报错、数字，不是装饰。哪个 stop_reason？哪种错误类型？工具把什么数据交到了模型手上？
 
-逐个排除：先划掉只减轻症状的，调大上限、多重试；再划掉绕开问题的；最后划掉靠 prompt 叮嘱来代替确定性控制的。
+最后才看选项，逐个排除。前三步做好，答案常常已经被围出来了。
 
-这四个动作，你这一路每天做小测的时候都在练。今天把它们连起来用。
+举一道长题：购物助手调用 search_orders，有些回复显示了别的顾客的地址；trace 显示工具返回了所有同姓的订单，再由模型挑一个。最后一句问哪个改动最能解决根本原因。约束是顾客都已登录、工具拿得到顾客编号，而且修法要在模型选错时也有效。于是靠叮嘱的办法出局，调低温度只是让它选得更稳，让顾客输两遍姓是绕开，剩下的就是在代码里按登录顾客的编号过滤。
+
+### 选项里的四种陷阱
+
+选项读起来都合理，大多逃不出四种样子：
+
+只减轻症状：比如每条引用政策的回复末尾加一句抱歉。客户舒服一点，旧政策照样被引用。
+
+绕开问题：比如把退款问题全转人工。答错的事没有了，可过期文档还在检索里，别的话题照样错。
+
+靠叮嘱代替控制：比如在 system prompt 里写一句请确认政策是最新的。写起来一行，可模型只看得到检索回来的文字，没办法知道过没过期。
+
+正确但不是它问的：比如把每次政策检索记到看板上。是好习惯，可题目问的是怎么停止引用旧政策，日志做不到。
+
+答案是把检索里的旧政策换成现在这一份，改的是源头。两个选项都像对的时候，问它属于哪一种，都不属于的，多半就是答案。
+
+这些动作，你这一路每天做小测的时候都在练。今天把它们连起来用。
 
 ---
 
@@ -59,7 +87,7 @@
 
 ### 四步
 
-第一步，按域统计。八个域各自的正确率，对着权重，算每个域丢了多少分。域 2 占 20%，错一半，比 8% 的域全错丢得还多。
+第一步，按域统计。八个域各自的正确率，对着权重，算每个域丢了多少分：丢分 = 权重 × 错的比例，单位是占整张卷子的百分点。域 2 占 20%，错四成丢 8；域 3 占 8%，错六成丢 4.8。真考成绩单也附各域的答对百分比，但它只用于诊断，不参与通过判定，也不是每个域单独的及格线。
 
 第二步，每道错题归因。只有四种：
 
@@ -71,9 +99,13 @@
 
 时间不够：没做到，或者匆忙选的。调整时间分配。
 
-第三步，蒙对的也要看。做题时把没把握的都标上，复盘时不管对错都过一遍。蒙对的题，到了正式考场就是五五开。
+第三步，蒙对的也要看。做题时把没把握的都标上，复盘时不管对错都过一遍。对错和有没有把握一交叉是四格：答对且有把握，是真会的，放过；答对没把握，是蒙对的，进表；答错没把握，是不会，进表；答错却有把握，是脑子里有条错的认识，最该看。认蒙对的有个办法：另外三个选项错在哪，你讲得出吗？讲不出，就按没把握算。手气不保证有下一次。
 
 第四步，定补强计划。挑丢分最多的两个域，各安排时间。别平均用力。
+
+### 什么时候填
+
+这是这门课的建议，官方没有规定：当晚先记录，第二天再补。考完当晚印象还在，趁热填前三格（哪一题、我选的、正确答案），再写一句当时怎么想的，蒙对的题也在这一步标出来。当晚别把整套重做一遍：答案还记着，分数会好看，却什么也诊断不出，人也累了。第二天再按域算丢分、逐题归因、写漏掉的线索和回看哪天，挑出两个要补的域。第 29 天只补这两个域，第 31 天做模考 B，中间隔开两天以上。
 
 ---
 
@@ -85,7 +117,7 @@
 
 ### 讲一讲
 
-先补域 2。看的不是正确率，是丢了多少分。域 2 权重 20%，错四成，丢 8 分；域 3 权重 8%，错六成，丢 4.8 分。再说，域 2 的题往往和别的域连着，补它收益更大。
+先补域 2。看的不是正确率，是丢了多少分。域 2 权重 20%，错四成，丢 8 分；域 3 权重 8%，错六成，丢 4.8 分。再换一组：安全域权重 8%，对了 30%，丢 5.6；Agents 权重 17%，对了 50%，丢 8.5。最矮的那根，不一定丢得最多。
 
 当然，40% 的域也不能放着不管，它排第二。
 
@@ -97,15 +129,15 @@
 
 复盘表六列：题号、域、我的答案、正确答案、归因、漏掉的线索或不知道的点、回看哪一天。
 
-拿一道错题来填。题目说：一个夜间任务碰到大量 429，问最合适的改法。我选了「按 retry-after 等待再重试」。正确答案是「改用批处理」。
+拿一道错题来填。假如有位工程师小周，做错了这么一道：一个夜间任务碰到大量 429，问最合适的改法。小周选了「按 retry-after 等待再重试」，正确答案是「改用批处理」。
 
-归因：知道但判断错。批处理我懂，retry-after 我也懂。我选的那个「也行」，但题干里写了「结果第二天早上才看」，这是「没人在等」的信号，我漏了。
+归因：知道但判断错。批处理和 retry-after，小周都学过。他选的那个「也行」，但题干里写了「结果第二天早上才看」，这是「没人在等」的信号，漏了。
 
 漏掉的线索：「第二天早上看结果」。
 
 回看：第 10 天。
 
-你看，填完这一行，我知道的不只是「这题错了」，而是「我看到 429 就条件反射想重试，没去读『谁在等结果』」。这才是复盘。
+你看，填完这一行，知道的不只是「这题错了」，而是「看到 429 就条件反射想重试，没去想有没有人在等结果」。这才是复盘。
 
 ---
 
@@ -113,7 +145,7 @@
 
 ### 考，然后复盘
 
-找一套没做过的题。70 题，120 分钟，一次做完。
+去做模考 A：70 题，120 分钟，一次做完。
 
 做完以后，填复盘表。每道错题一行，每道蒙对的也一行。按域统计正确率，对着权重算丢分。数一下归因那一列：「知道但判断错」多，说明知识够了，缺读题和排除；「不知道」多，说明还得回去学。
 
@@ -133,6 +165,8 @@
 
 第三个，蒙对的不看。
 
+第四个，考完当晚把整套重做一遍。答案还记着，分数会好看，却看不出问题。
+
 ---
 
 ## 小结
@@ -151,32 +185,50 @@
 
 ## 小测
 
-**Q1.** After a mock exam, Domain 2 (20%) is at 60% correct and Domain 3 (8%) is at 40% correct. With one evening to study, which domain should come first?
+**Q1.** Four minutes into a question, you still have no idea which option is right. What does the time plan say to do?
 
-- A. Domain 3, because its accuracy is lower.
-- B. Neither; take another mock exam immediately.
-- C. Split the time evenly across all eight domains.
-- D. Domain 2, because it carries more weight and loses more points overall.
+- A. Keep working on it until you are certain of the answer.
+- B. Pick your best option, flag it and move on.
+- C. Leave it blank so that it cannot count against you.
+- D. Rush through the next ten questions to recover the time.
 
-答案：D。解析：补强看丢了多少分，不只看正确率。域 2 权重 20%、题量多，丢的分比域 3 多。
+答案：B。解析：超过三分钟没头绪，先选一个，标记，走。回看时还有机会，磨在这里，后面的题就没时间看了。
 
-**Q2.** You understand every option in a missed question, but chose one that was "also fine" and missed a clue in the scenario. How should you classify the miss?
+**Q2.** A practice test shows domain 2 (20% of the exam) at 60% correct and domain 3 (8%) at 40% correct. Which should you study first?
 
-- A. Knew it but judged wrong.
-- B. Didn't know the concept.
-- C. Ran out of time.
-- D. The question was faulty.
+- A. Domain 2, because it loses more points: 8 against 4.8.
+- B. Domain 3, because its percentage correct is the lowest.
+- C. Domain 3, because small domains are faster to fix.
+- D. Neither, because domain percentages carry no information.
 
-答案：A。解析：选项都懂、却选了没对准题目的那个，属于「知道但判断错」，要回头找当时漏掉的线索，是最该练的一类。
+答案：A。解析：丢分等于权重乘以错的比例。域 2 丢 20 乘 0.4，是 8；域 3 丢 8 乘 0.6，是 4.8。
 
-**Q3.** A candidate scores well on a practice-platform mock exam. Which statement is accurate?
+**Q3.** You understood every option on a question, but you chose the one that merely "also works" instead of the best fit. How should this miss be recorded?
 
-- A. The mock score converts directly to the official scaled score.
-- B. A mock score cannot be converted to the official scaled score; its main value is in reviewing mistakes by domain.
-- C. A high mock score guarantees a pass.
-- D. Mock exams are drawn from the official item bank.
+- A. Did not know the material at all
+- B. Misread what the question asked
+- C. Ran out of time near the end of the exam
+- D. Knew it, but judged wrong
 
-答案：B。解析：平台模考不是官方题库，分数不能换算成官方量表分，也不保证通过。它的价值在于按域复盘、找出薄弱点。
+答案：D。解析：知识在，缺的是用题目的约束去比较。这一类要练的是比较，不是再背一遍。
+
+**Q4.** What does your score on a practice platform tell you?
+
+- A. Your exact official score, once the percentage is converted to the 100 to 1000 scale used by the exam.
+- B. Whether you will pass, as long as the percentage is above 72%.
+- C. A signal about your weak areas, not a number you can convert into an official score.
+- D. Nothing useful, because practice questions never resemble the real exam.
+
+答案：C。解析：平台的分数只说明你在那套题上的表现，用来找弱项。官方分数是另一把尺子，不能换算。
+
+**Q5.** A multiple-select question appears on screen. What should you check first?
+
+- A. Which option is the longest.
+- B. How many answers the question asks you to select.
+- C. Whether this is one of the ten unscored questions.
+- D. Which domain the question belongs to.
+
+答案：B。解析：多选题每题都会写明选几个。先圈出这个数，按要求的数量选。
 
 ---
 

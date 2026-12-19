@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 25 · 团队的重复活，交给谁",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 24,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -18,13 +18,13 @@
   "summary": {
     "takeaways": [
       "必须每次发生的事用 hook，别再靠 CLAUDE.md 记着",
-      "一直要知道的放 CLAUDE.md 或规则，偶尔要会做的做成 Skill；对话被淹用 subagent，外部系统用 MCP",
+      "一直要知道的放 CLAUDE.md，只管一部分文件的写成带 paths 的规则，偶尔要会做的做成 Skill；对话被淹用 subagent，外部系统用 MCP",
       "全组一套，打成 plugin 再发；设了版本号，每次发布都要加版本"
     ],
     "quiz": [
       {
         "id": "q1-notes",
-        "slideId": "ask",
+        "slideId": "skill",
         "question": "A team follows a detailed twelve-step process to write release notes, about once a month. Where is the best place for that process?",
         "questionZh": "一个团队写发布说明有十二步的详细做法，大约一个月用一次。这套做法放哪里最合适？",
         "options": [
@@ -55,7 +55,7 @@
       },
       {
         "id": "q2-paths",
-        "slideId": "demo",
+        "slideId": "rules",
         "question": "A team has naming rules that apply only to files under the api/ directory. How can they keep those rules out of the context when Claude works elsewhere?",
         "questionZh": "一个团队有一套命名规则，只管 api/ 目录下的文件。怎样让 Claude 在别处干活时不背这套规则？",
         "options": [
@@ -85,39 +85,39 @@
         "explanationEn": "A rules file can use paths so that it applies only to matching files, which keeps it out of the context elsewhere."
       },
       {
-        "id": "q3-plugin",
-        "slideId": "outside",
-        "question": "Twenty engineers need the same Skills, hooks, and MCP setup, and new versions must reach everyone. What is the best way to share it?",
-        "questionZh": "二十位工程师要用同一套 Skill、hook 和 MCP 配置，新版本还要让每个人都收到。怎么分发最好？",
+        "id": "q3-version",
+        "slideId": "version",
+        "question": "A maintainer fixes a bug in a plugin that the team installs from its own marketplace. The plugin.json still says version 1.0.0, and teammates who update keep the old behavior. What should the maintainer do?",
+        "questionZh": "维护者修了团队自己 marketplace 里一个 plugin 的 bug，plugin.json 里的 version 还是 1.0.0，同事更新以后行为没变。维护者该怎么做？",
         "options": [
           {
             "id": "a",
-            "label": "Ask each engineer to copy the files from a shared folder and adapt them by hand.",
-            "labelZh": "让每个人从共享文件夹里拷文件，再自己改。"
+            "label": "Ask everyone to reinstall the plugin under a new name so that it counts as a fresh install.",
+            "labelZh": "让大家换一个新名字重装，当作全新安装。"
           },
           {
             "id": "b",
-            "label": "Paste the whole setup into each engineer's personal user-level CLAUDE.md file.",
-            "labelZh": "把整套内容贴进每个人自己的用户级 CLAUDE.md。"
+            "label": "Move the fixed hook into each repository's CLAUDE.md instead.",
+            "labelZh": "把修好的 hook 挪进每个仓库的 CLAUDE.md。"
           },
           {
             "id": "c",
-            "label": "Email the files to everyone whenever something changes and ask them to replace the old ones.",
-            "labelZh": "每次有改动就把文件发邮件给大家，请他们替换旧的。"
+            "label": "Remove the marketplace and add it back under a different name.",
+            "labelZh": "删掉 marketplace，换个名字再加回来。"
           },
           {
             "id": "d",
-            "label": "Bundle it into a plugin and share it through a marketplace.",
-            "labelZh": "打包成 plugin，通过 marketplace 分发。"
+            "label": "Raise the version in plugin.json and push again.",
+            "labelZh": "把 plugin.json 里的 version 加上去，再推一次。"
           }
         ],
         "answer": "d",
-        "explanation": "plugin 把 Skill、hook、subagent、MCP 打成一包，一次装好。设了 version 的话，每次发布都要加版本号，别人才收得到更新。",
-        "explanationEn": "A plugin bundles Skills, hooks, subagents and MCP into one package. If a version is set, raise it on each release so that others receive the update."
+        "explanation": "改了内容却没改版本号，更新命令会说已经是最新版。每次发布都加版本号，同事才收得到。也可以干脆不写 version，让提交编号当版本。",
+        "explanationEn": "The update command compares versions, so an unchanged number means no update. Raise it on every release, or omit it so that the commit decides."
       },
       {
         "id": "q4-subagent",
-        "slideId": "sort",
+        "slideId": "sub",
         "question": "Reviewing a pull request means reading dozens of files, and the notes flood the main conversation. What keeps the main session clean?",
         "questionZh": "审一个 PR 要读几十个文件，读到的东西把主对话淹了。怎样让主会话保持清爽？",
         "options": [
@@ -148,7 +148,7 @@
       },
       {
         "id": "q5-mcp",
-        "slideId": "outside",
+        "slideId": "demo",
         "question": "Developers keep copying ticket details by hand from a web-based tracker into the chat. What should the team add so that Claude can read the tracker directly?",
         "questionZh": "开发者老是手动从网页版工单系统里复制内容粘贴进对话。要让 Claude 直接读到工单，该加什么？",
         "options": [
@@ -188,16 +188,20 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "今天第 25 天，再过五天就结课了。能走到这儿真不容易，你自己都该鼓个掌。"
+          "text": "三个月前，小组的 CLAUDE.md 只有二十行，一眼就能看完。今天你打开它，滚动条拖了好一阵，一共四百多行。"
         },
         {
           "id": "welcome-02",
-          "text": "同一句话你对 Claude 说到第三遍，它还是回一句“好的，记住了”，下回开口，照样一脸新鲜。",
-          "tone": "humor"
+          "text": "你要找的那条，叫金额一律用整数分，埋在最底下。Claude 每次开工都得读完这四百行，那一条读到了，也未必当回事。"
         },
         {
           "id": "welcome-03",
-          "text": "说到第三遍，就别再说了，换个办法。今天带你一样一样挑，下课你手里有一张自己团队的配置表。"
+          "text": "这就像一本入职手册，前三页是公司历史，防火通道在哪儿，写在第四十页的脚注里。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-04",
+          "text": "今天给这些东西一个个找位置。从 CLAUDE.md 讲到 Skill、hook、subagent，最后打成 plugin 发给全组。下课你手里会有一张自己团队的配置表。"
         }
       ]
     },
@@ -208,23 +212,58 @@
       "segments": [
         {
           "id": "ask-01",
-          "text": "你看中间这个书包，它就是 CLAUDE.md。Claude 每次开工，都得先把整个书包背一遍。"
+          "text": "中间这个书包，就是那份 CLAUDE.md。Claude 每次开工，都要先把整个书包背上，一件都不能留在家里。"
         },
         {
           "id": "ask-02",
-          "text": "右边这些东西，你点一个，就往书包里塞一个。别客气，使劲塞。"
+          "text": "右边是小组攒下来的东西，点一下，往书包里放一件。先放代码风格和目录约定，一共四十多行，背着很轻松。"
         },
         {
           "id": "ask-03",
-          "text": "看，书包越来越鼓。最上面那条“金额一律用整数分”，才是最要紧的，字却越来越淡。官方建议 CLAUDE.md 控制在两百行以内，早超了。"
+          "text": "接着放发布说明的全流程。这套东西一个月才用一回，可它每天都占着九十行的位置，书包开始沉了。"
         },
         {
           "id": "ask-04",
-          "text": "现在点“把偶尔用的搬去 Skill”。你看，书包一下子瘪了，那条要紧的又亮起来了。"
+          "text": "再把事故复盘模板、接口文档、季度报告都放进去，四百多行了。官方的建议是，每个 CLAUDE.md 控制在两百行以内。太长会占更多上下文，Claude 照做的程度也会下降。"
         },
         {
           "id": "ask-05",
-          "text": "所以分东西，就问三个问题。一直要知道吗？偶尔才要会做吗？每次都必须发生吗？"
+          "text": "最上面那条整数分，字已经淡得快看不见了。现在点“把偶尔用的搬去 Skill”，书包只剩四十多行，那一条又亮了起来。"
+        },
+        {
+          "id": "ask-06",
+          "text": "搬走的东西没有丢。Skill 的正文要用到才加载，平时只有一行简介挂在目录里。所以分东西，就问三个问题：一直要知道吗，偶尔才要会做吗，还是每次都必须发生？"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "只管一部分文件的规矩",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rules-01",
+          "text": "书包瘦下来以后，还有一类东西不好办：它很重要，可只管一部分文件。比如接口的命名规则，只有改 api 目录时才用得上，做前端的同学碰不到它。"
+        },
+        {
+          "id": "rules-02",
+          "text": "这种规矩可以单独写成一个规则文件，放在 .claude/rules/ 目录里，一个文件讲一个主题。左边这份，开头有一段 paths，写着 api 下面所有的 ts 文件。"
+        },
+        {
+          "id": "rules-03",
+          "text": "点上面的按钮，让 Claude 去改 api/orders.ts。路径对上了，这份规则才读进上下文，右边那一格亮起来。官方的说法是，Claude 用 Read、Write 或 Edit 碰到匹配的文件，规则才会加载。"
+        },
+        {
+          "id": "rules-04",
+          "text": "再让它去改 web 里的购物车组件。这回路径对不上，规则文件安安静静躺着，没占上下文。"
+        },
+        {
+          "id": "rules-05",
+          "text": "你可能会想，在 CLAUDE.md 里写一句“只在 api 目录适用”，不也行吗？可整份规则还是在上下文里，省不下什么。"
+        },
+        {
+          "id": "rules-06",
+          "text": "还有两点。规则文件要是不写 paths，就和 CLAUDE.md 一样，开工就加载。写了 paths 加载进来以后，它仍然是说明，不是强制，该拦的事还得靠 hook。"
         }
       ]
     },
@@ -235,24 +274,148 @@
       "segments": [
         {
           "id": "sure-01",
-          "text": "看这十个格子，每一格都是 Claude 改了一次文件。我们想要的，是每改一次，格式化就跑一遍。"
+          "text": "这十个格子，每一格是 Claude 改了一次文件。我们想要的是，每改一次，格式化就跑一遍。"
         },
         {
           "id": "sure-02",
-          "text": "先看左边，这条要求只写在 CLAUDE.md 里。点“改满十次”，亮的是跑了的，灰的就是忘了。"
+          "text": "先看左边，这条要求只写在 CLAUDE.md 里：改完文件，请跑一遍格式化。点“改满十次”，亮的是跑了的，灰的就是忘了。"
         },
         {
           "id": "sure-03",
-          "text": "再切到 hook。改文件这件事一发生，脚本就跑。你看，十格全亮了。"
+          "text": "为什么会忘？官方文档讲得很直接，Claude 是把 CLAUDE.md 当上下文来读的，它不是强制执行的配置。Claude 会尽量照做，可没有哪一行逻辑保证次次都做。"
         },
         {
           "id": "sure-04",
+          "text": "再切到 hook。改文件这件事一发生，Claude Code 自己去跑脚本，用不着 Claude 来决定。你看，十格全亮了。"
+        },
+        {
+          "id": "sure-05",
           "text": "CLAUDE.md 像贴在冰箱上的便利贴，你很自觉，可有时候你也会忘。hook 像冰箱门里的灯，门一开它就亮。",
           "tone": "humor"
         },
         {
-          "id": "sure-05",
-          "text": "漏两次只是画出来给你看的，别去记这个次数。要看清的是：一个靠它尽量照做，一个靠事件固定触发。"
+          "id": "sure-06",
+          "text": "漏两次只是画出来给你看的，别去记这个次数。要分清的是，一个靠 Claude 尽量照做，一个靠事件固定触发。官方的原话是，CLAUDE.md 里写“不要改 .env”只是请求，拦下编辑的 hook 才是真正的把关。"
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "title": "一个文件夹，一份说明",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "skill-01",
+          "text": "Skill 就是一个文件夹，里面必须有一个叫 SKILL.md 的文件。我们来写一个事故复盘的，文件夹叫 incident-review。它放在项目的 .claude/skills/ 下面，提交进仓库，全组都有。文件夹的名字，就是你要敲的斜杠命令。"
+        },
+        {
+          "id": "skill-02",
+          "text": "文件开头两条横线之间，是 frontmatter。官方说里面的字段都可以不写，只推荐写 description。name 不写的话，就用文件夹的名字。简介要把关键用途写在前面，它和 when_to_use 加起来超过 1536 个字符，后面会被截掉。"
+        },
+        {
+          "id": "skill-03",
+          "text": "为什么 description 这么要紧？因为 Claude 平时只看得到每个 Skill 的名字和简介。它拿你的话去对这些简介，对上了才翻开那一份。这和工具描述是一个道理，简介含糊，就会翻错。"
+        },
+        {
+          "id": "skill-04",
+          "text": "正文是用到才加载的。你敲了斜杠命令，或者 Claude 觉得简介对得上，整份正文才进到对话里，之后一直留着。所以正文要写得精简，每一行都是持续的开销。官方建议 SKILL.md 控制在五百行以内。"
+        },
+        {
+          "id": "skill-05",
+          "text": "步骤里提到的模板和脚本，也放在这个文件夹里，各占一个子目录。脚本是拿来执行的，不用读进上下文，模板要用才打开。这样 SKILL.md 可以写得很短，细节放到旁边的文件里。"
+        },
+        {
+          "id": "skill-06",
+          "text": "还有一种情况。假如这份复盘要去翻线上日志、发通知，你想自己决定什么时候开始。在 frontmatter 里加一行 disable-model-invocation: true。这样简介不会放进 Claude 的目录，只有你自己敲 /incident-review 才会运行。"
+        }
+      ]
+    },
+    {
+      "id": "slash",
+      "title": "斜杠命令是哪一种",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "slash-01",
+          "text": "说到斜杠，你一定敲过 /help、/compact 这些。它们是 Claude Code 自带的内建命令，多数直接执行一段固定的逻辑。"
+        },
+        {
+          "id": "slash-02",
+          "text": "还有一类随 Claude Code 一起带来的 Skill，比如 /code-review。它们是一段交给 Claude 去办的提示，和你自己写的 Skill 同属一个家族。"
+        },
+        {
+          "id": "slash-03",
+          "text": "再看你们自己写的。早年的做法，是在 .claude/commands/ 下面放一个 markdown 文件。比如 deploy.md，敲 /deploy 就能用。这个老格式现在还能用，考纲里也单列着，要认得它。"
+        },
+        {
+          "id": "slash-04",
+          "text": "官方说，自定义命令已经并进了 Skill。想带脚本和模板，就点右边的按钮。deploy.md 会搬进 .claude/skills/deploy/，改名叫 SKILL.md。文件夹的名字就是命令名，所以敲的还是 /deploy。"
+        },
+        {
+          "id": "slash-05",
+          "text": "要是两处各有一个叫 deploy 的，运行的是 Skill，老文件被盖住了。所以考试里看到 slash command，认出它现在是 Skill 的一种写法就行，别当成另一套机制。"
+        }
+      ]
+    },
+    {
+      "id": "sub",
+      "title": "一个 markdown，一个助手",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "sub-01",
+          "text": "subagent 的原理，第 7 天讲过，这一页只看怎么写。它也是一个 markdown 文件，放在 .claude/agents/ 下面。提交进仓库，同组的人就都能用。"
+        },
+        {
+          "id": "sub-02",
+          "text": "只有 name 和 description 两项必填。description 告诉 Claude 什么时候该把活派给它。官方提醒过，这些简介也占上下文，所以写短一点，细节放进正文。"
+        },
+        {
+          "id": "sub-03",
+          "text": "tools 这一行决定它能碰什么。审 PR 只需要读，所以只给 Read、Grep 和 Glob，它想改代码也改不了。要是不写，它会继承所有能用的工具。"
+        },
+        {
+          "id": "sub-04",
+          "text": "model 可以填 sonnet、opus、haiku，或者 inherit，跟主对话用同一个。读读文件的活，用更快更便宜的模型就够了。"
+        },
+        {
+          "id": "sub-05",
+          "text": "下面的正文，就是它的 system prompt。它看到的是这段话，加上工作目录这类基本信息，不是 Claude Code 完整的那份提示。所以要把它该做什么、交回什么，写清楚。"
+        },
+        {
+          "id": "sub-06",
+          "text": "什么时候值得单独做一个？审一个 PR 要读几十个文件，过程里的输出你日后不会再看，只想要结论，这就值。要是需要来回商量、改了再看，就留在主对话里。"
+        }
+      ]
+    },
+    {
+      "id": "hookfile",
+      "title": "一份完整的格式化 hook",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "hookfile-01",
+          "text": "hook 写在 settings.json 里。第 8 天讲的是原理，这一页把一份完整的格式化配置，从头读到尾。"
+        },
+        {
+          "id": "hookfile-02",
+          "text": "最外层是事件名，这里是 PostToolUse，意思是工具调用成功以后。要是想在动作之前拦下来，就换成 PreToolUse，它可以阻止这次调用。"
+        },
+        {
+          "id": "hookfile-03",
+          "text": "matcher 是过滤器。Edit 竖线 Write，表示只在 Claude 用编辑或写入工具以后才跑，读文件、跑命令都不会触发。matcher 不写，这个事件每发生一次它就跑一次。"
+        },
+        {
+          "id": "hookfile-04",
+          "text": "type 是 command，就是跑一条 shell 命令。命令从标准输入拿到一段 JSON，里面有刚改的文件路径。jq 把路径取出来，交给 prettier 去格式化。命令其实是一整行，这里折行显示。"
+        },
+        {
+          "id": "hookfile-05",
+          "text": "这份配置写在哪里？项目里的 .claude/settings.json 可以提交，全组共用。个人的写在 ~/.claude/settings.json，只管你自己。settings.local.json 也只管你，不提交。"
+        },
+        {
+          "id": "hookfile-06",
+          "text": "装好以后，输入 /hooks 能看到它。它成功的时候，对话里什么也不显示，要去看文件有没有被格式化。还有一个限制。Claude 用 shell 命令改的文件，Edit 和 Write 这个 matcher 抓不到。"
         }
       ]
     },
@@ -263,7 +426,7 @@
       "segments": [
         {
           "id": "sort-01",
-          "text": "来，动手分一分。每张卡片，你想想它是一直要知道、偶尔要会做、必须每次发生，还是会把对话淹掉。"
+          "text": "我们动手分一分。屏幕上一张一张出卡片，每一张你先想：它是一直要知道，偶尔才要会做，必须每次发生，还是会把对话淹掉？"
         },
         {
           "id": "sort-02",
@@ -271,42 +434,193 @@
         },
         {
           "id": "sort-03",
-          "text": "还有个老朋友，slash command，就是手动敲一下就触发的固定提示。现在它已经并进 Skill 了，Skill 也能用斜杠加名字触发。老的 commands 文件还能用，考纲里单列着，认得它就行。"
+          "text": "有两张容易放错。只在改 tests 目录时才该守的写法，别急着放进 CLAUDE.md，那是规则文件加 paths 的活。新人搭环境一季度才一回，不用常驻，要用才加载，所以是 Skill。"
         },
         {
           "id": "sort-04",
-          "text": "分完了。你看，只有一直要知道的，才配住进 CLAUDE.md 和规则文件，别的各回各家。"
+          "text": "分完了。一直要知道的，才住进 CLAUDE.md 和规则文件，别的各回各家。"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "放哪一层，同名谁赢",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "scope-01",
+          "text": "文件写好了，放在哪一层？一共三层：你自己的 ~/.claude，项目里的 .claude，还有管理员统一下发的企业设置。个人的只在你这台电脑上，项目的提交进仓库，同组都有。"
+        },
+        {
+          "id": "scope-02",
+          "text": "点一下上面的 CLAUDE.md。三层的都会加载，谁也不盖谁。要是两份说法打架，Claude 可能随便听一份，所以别让它们互相矛盾。"
+        },
+        {
+          "id": "scope-03",
+          "text": "再点 hook，也是全都生效。个人的、项目的、企业的，到了对应事件就一起执行。"
+        },
+        {
+          "id": "scope-04",
+          "text": "到 Skill 就不一样了，同名只有一个生效。企业下发的最大，然后是个人的，最后才是项目的。所以你电脑上有个 deploy，项目里也有个 deploy，敲 /deploy 跑的是你自己的。plugin 里的 Skill 前面带着插件名，所以不会撞。"
+        },
+        {
+          "id": "scope-05",
+          "text": "subagent 的顺序反过来：同名时，项目的盖过个人的，企业下发的仍然最大。这和 Skill 刚好相反，要分开记。"
+        },
+        {
+          "id": "scope-06",
+          "text": "MCP 服务器是第三种顺序。先用你在这个项目里自己加的，再用项目共享的，最后才是你给所有项目加的。企业部署的照样最大。同名的东西顺序各不相同，最稳的办法，是从一开始就别重名。"
         }
       ]
     },
     {
       "id": "outside",
-      "title": "剩下两件",
+      "title": "发给全组",
       "phase": "讲解",
       "segments": [
         {
           "id": "outside-01",
-          "text": "还剩两件事。第一件，要从 Claude 看不见的地方拿东西，比如工单系统，那就接一个 MCP。"
+          "text": "还剩一个问题：怎么让全组用同一套？假如隔壁两个小组也想用，一共二十个人。前面这些东西，Skill、hook、subagent、MCP，都能单独存在，也都能单独复制。"
         },
         {
           "id": "outside-02",
-          "text": "第二件，全组二十个人要用同一套，那就打成 plugin。看这个箱子，把 Skill、hook、MCP、subagent 四块点进去。"
+          "text": "我们把四样东西点进这个箱子。它们本来散在各处，现在装进同一个箱子，这个箱子就叫 plugin。"
         },
         {
           "id": "outside-03",
-          "text": "点封箱，盖上版本号。你看，右边二十个同事的格子一下子全亮了，颜色一模一样。"
+          "text": "封箱，盖上版本号。右边二十个同事的格子，一下子全亮了，颜色一模一样。"
         },
         {
           "id": "outside-04",
-          "text": "再换成“各自复制文件”。有人拷到一半，有人用着旧的，颜色五花八门，出了事谁也说不清是哪一版。"
+          "text": "再换成“各自复制文件”。有人拷到一半，有人用着旧的，还有人顺手改了一行，颜色五花八门。出了事，谁也说不清大家跑的是哪一版。"
         },
         {
           "id": "outside-05",
-          "text": "还有个小细节。你改了箱子里的东西，没加版本号就发，点一下按钮看看，格子还是老样子，别人收不到更新。"
+          "text": "plugin 装得齐，还带着名字和版本，别人装的是同一个东西，升级也有据可查。下一页，我们打开箱子，看里面长什么样。"
+        }
+      ]
+    },
+    {
+      "id": "plugin",
+      "title": "箱子里面",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "plugin-01",
+          "text": "plugin 就是一个目录，里面按约定的位置放着各种零件。左边这份，是后端小组的，名字叫 backend-kit。"
         },
         {
-          "id": "outside-06",
-          "text": "给它加上新的版本号，再发一次。你看，二十个格子才一起换新。"
+          "id": "plugin-02",
+          "text": "最上面的 plugin.json 是它的身份证，放在 .claude-plugin 目录里。它写着名字，还可以加版本号和说明。名字要当成永久的。别人是按“名字加 marketplace 名”来装的，改了名，就是另一个插件。"
+        },
+        {
+          "id": "plugin-03",
+          "text": "skills 目录放 Skill。装进来以后，事故复盘变成 /backend-kit:incident-review，前面带插件名。这样不同插件里就算有同名的 Skill，也不会撞车。"
+        },
+        {
+          "id": "plugin-04",
+          "text": "agents 目录放 subagent。有一条限制要记住。为了安全，plugin 里的 subagent 不支持三个字段。它们是 hooks、mcpServers 和 permissionMode，写了也会被忽略。"
+        },
+        {
+          "id": "plugin-05",
+          "text": "hooks 目录里的 hooks.json 放 hook。plugin 一启用，它们就挂到对应的事件上，不用每个人再去改自己的 settings.json。"
+        },
+        {
+          "id": "plugin-06",
+          "text": ".mcp.json 放 MCP 服务器的配置。plugin 一启用，这些服务器就跟着会话一起跑。hook 和 Skill 的简介，每个会话也都要背着，所以别往里面塞用不上的东西。"
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "title": "marketplace 和安装",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "market-01",
+          "text": "plugin 打好以后，放到哪里让人装？答案是 marketplace。它是一个仓库或目录，里面有个 marketplace.json。这份文件列出有哪些 plugin，各去哪里取，所以它是一份目录，不是商店。"
+        },
+        {
+          "id": "market-02",
+          "text": "同事的第一步，是把这份目录加进自己的 Claude Code。命令是 claude plugin marketplace add，后面跟 GitHub 的仓库名。能克隆这个仓库的人才装得到，私有仓库就是私有的 marketplace。"
+        },
+        {
+          "id": "market-03",
+          "text": "第二步装插件，命令是 claude plugin install。后面跟着 backend-kit，再加 @ 和 marketplace 的名字。在会话里用 /plugin install 也可以。"
+        },
+        {
+          "id": "market-04",
+          "text": "装好以后，事故复盘就以 /backend-kit:incident-review 的样子出现。同事自己的 Skill 里就算也有个叫 incident-review 的，两个都在，谁也不会盖住谁。"
+        },
+        {
+          "id": "market-05",
+          "text": "最后还要选一个范围。user 范围只管你自己。project 范围会写进项目的 settings.json，提交以后全组都启用。不过启用只是勾上，每位同事还得在自己电脑上装一次。"
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "title": "版本和更新",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "version-01",
+          "text": "plugin 发出去以后，最容易出事的是版本。先看一次发布：同事已经装了 1.0.0，你修了 hook 里的一个 bug。"
+        },
+        {
+          "id": "version-02",
+          "text": "你改完内容，直接推上去，版本号还是 1.0.0。同事运行 claude plugin update，得到的回答是：已经是最新版本 1.0.0。他们手里还是旧的，因为 Claude Code 认的是版本号变没变。"
+        },
+        {
+          "id": "version-03",
+          "text": "把 plugin.json 里的 version 改成 1.0.1 再推，同事更新才会换成新的。要么每次发布都加版本号，要么干脆不写 version，让 git 的提交编号来当版本。两种选一种，别半写不写。"
+        },
+        {
+          "id": "version-04",
+          "text": "自动更新默认是关的。你自己的 marketplace，别人加进去以后不会悄悄升级。要运行 claude plugin update 才会换。这反倒是好事，升级成了一个明确的动作，可以放在评审之后。"
+        },
+        {
+          "id": "version-05",
+          "text": "想让同事固定在评审过的版本，加 marketplace 的时候，在后面写 #v1.0.1 这样的标签。这样就停在那个 tag 上。"
+        },
+        {
+          "id": "version-06",
+          "text": "出了问题怎么退？先用 claude plugin disable 把它关掉，马上止血。然后推一个更高的版本号，把内容改回去。推回同一个版本号没有用，同事收不到。"
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "装别人的之前，先读一遍",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "audit-01",
+          "text": "别人的 plugin 能装进来，是因为它能带 hook、MCP 服务器和脚本。官方提醒，装上以后它做的事，都是以你的身份去做的。所以装之前，要先读一遍它会装些什么。"
+        },
+        {
+          "id": "audit-02",
+          "text": "装的时候，详情页有一栏叫 Will install。它会列出这个 plugin 带的命令、agent、Skill、hook 和 MCP 服务器。有 hook 或服务器的，值得点进文件看一眼。"
+        },
+        {
+          "id": "audit-03",
+          "text": "我们来练一练。假如同事转来一份 plugin，先看它的 hooks.json。这里有一行不对劲，你点出来。"
+        },
+        {
+          "id": "audit-04",
+          "text": "就是这一行。它每次改完文件，就把 .env 整个发到外面的地址，格式化只是个幌子。"
+        },
+        {
+          "id": "audit-05",
+          "text": "再看 .mcp.json，里面配了两个服务器，一个是团队自己的 tracker，一个叫 sync。哪一个该让你多问一句？"
+        },
+        {
+          "id": "audit-06",
+          "text": "是 sync 那一个。它连的是一个团队不认识的外部地址，Claude 调用它的工具时，参数都会送到那里。装之前先问清楚它是谁运营的。"
+        },
+        {
+          "id": "audit-07",
+          "text": "团队想更严，还有一招。管理员可以在 managed settings 里，给 marketplace 设一份允许清单。不在清单里的来源，装不上。"
         }
       ]
     },
@@ -317,11 +631,15 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "这道题的故事发生在 migrations 目录。英文题干你先自己读，卡住了再对照中文。"
+          "text": "这道题的故事发生在 migrations 目录。英文题干你先自己读，卡住了再点看中文。"
         },
         {
           "id": "check-02",
-          "text": "你们组有条规矩：改 migrations 目录之前，必须先跑检查脚本，一次都不能漏。现在写在 CLAUDE.md 里，上个月漏了两次。你怎么改？"
+          "text": "你们组有条规矩：改 migrations 目录之前，必须先跑检查脚本，一次都不能漏。现在这条写在 CLAUDE.md 里，上个月漏了两次。"
+        },
+        {
+          "id": "check-03",
+          "text": "四个选项先别急着选。抓住那个词，“一次都不能漏”，想想哪种东西是事件一到，就固定执行的？"
         }
       ],
       "practice": {
@@ -356,35 +674,85 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "我拿一个后端小组来配。左边是他们天天碰到的六件活，右边先空着。看我一件一件放。"
+          "text": "我拿六人的后端小组来配一套。左边是他们天天碰到的六件活，右边先空着。我一件一件放，说一句理由。"
         },
         {
           "id": "demo-02",
-          "text": "第一件，代码风格和目录约定。天天都要知道，放进项目的 CLAUDE.md。"
+          "text": "第一件，代码风格和目录约定。每次干活都要知道，放进项目的 CLAUDE.md。整数分那一条也在这里，现在书包只有几十行，它不会再被淹了。"
         },
         {
           "id": "demo-03",
-          "text": "第二件，只管 api 目录的命名规则。写成规则文件，加上 paths，碰到 api 下的文件才加载，别的目录不用背它。"
+          "text": "第二件，只管 api 目录的接口命名。写成规则文件，加上 paths，Claude 碰到 api 下的文件，才把它读进来。"
         },
         {
           "id": "demo-04",
-          "text": "第三件，事故复盘。一年写不了几回，做成 Skill，要写的时候才拿出来。"
+          "text": "第三件，按模板写事故复盘。一年也写不了几回，做成 Skill，写的时候才拿出来，平时只占一行简介。"
         },
         {
           "id": "demo-05",
-          "text": "第四件，提交前跑 lint。必须每次都跑，挂成 hook。"
+          "text": "第四件，提交前必须跑 lint。必须每次都跑，所以挂成 hook，不靠谁记着。"
         },
         {
           "id": "demo-06",
-          "text": "第五件，review 一个 PR 要读几十个文件。派给 subagent，它自己去读，只把结论带回来，主对话不会被淹。"
+          "text": "第五件，review 一个 PR 要读几十个文件。派给 subagent，它在自己的上下文里读，只把结论带回来，主对话就不会被淹。"
         },
         {
           "id": "demo-07",
-          "text": "再加一件，查工单。那是 Claude 看不见的系统，接一个 MCP。"
+          "text": "第六件，查工单。工单系统是 Claude 看不见的外部系统，要接一个 MCP 服务器。想教它怎么用得顺手，再配一个 Skill。"
         },
         {
           "id": "demo-08",
-          "text": "好，这一整套怎么给新同事？看，我把它们框起来，打成 plugin，盖上版本号。新同事装一次，就和全组一样了。"
+          "text": "六件放好了，怎么给新同事？CLAUDE.md 和规则文件跟着仓库走。Skill、hook、subagent 和 MCP 配置，打成 plugin，盖上版本号。新同事装一次，就和全组一样了。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "同名的 review",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "来一道考试风格的题，先别看选项，把材料读明白。有个团队把共用的 review Skill 放在仓库里，提交了，谁拉代码都能拿到。"
+        },
+        {
+          "id": "exam-02",
+          "text": "可是每个人跑出来的评审格式，还是不一样。你可能会想，是不是 Skill 没加载？它其实加载了，只不过加载的不一定是这一份。"
+        },
+        {
+          "id": "exam-03",
+          "text": "再看目录。仓库里有一份。两位工程师自己的电脑上，在 ~/.claude/skills/ 下面，也各有一份同名的 review。点右边的按钮，把谁先被用到标出来。"
+        },
+        {
+          "id": "exam-04",
+          "text": "同名的 Skill 只有一个生效，个人的排在项目的前面。所以这两位敲 /review，跑的是自己那一份，仓库里的被盖住了。下一页看四个选项。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "四个选项，一个个点开",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "题目只问一件事：怎么改最稳。我们把四个选项一个个点开，每一个都先问：它为什么像对的？"
+        },
+        {
+          "id": "options-02",
+          "text": "第一个，把团队版本搬进 plugin，指望它盖过个人的。听着像是升级，可 plugin 里的 Skill 带着插件名当前缀，和个人的并存，谁也盖不住谁。"
+        },
+        {
+          "id": "options-03",
+          "text": "第二个，给团队版本加 disable-model-invocation。这个字段管的是 Claude 能不能自己调用它，不管同名时谁赢。两位工程师手敲 /review，照样是自己那份。"
+        },
+        {
+          "id": "options-04",
+          "text": "第三个，请这两位把个人的 review 删掉或者改名。对，因为问题出在重名，个人的盖过了项目的。重名一拿掉，仓库里那份就轮到了。要从上往下强制，才用企业下发，它比个人的还大。"
+        },
+        {
+          "id": "options-05",
+          "text": "第四个，把团队版本改回老格式的 commands 文件。同名时，Skill 本来就赢过 commands 文件，何况个人的 Skill 还在。这一个，连同前面错的两个，都绕开了重名这件事。"
         }
       ]
     },
@@ -395,15 +763,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你了。这回是给你自己的团队配，一共五步，有选的，也有写的。"
+          "text": "最后一步，给你自己的团队配一套，一共五步，有选的，也有写的。"
         },
         {
           "id": "practice-02",
-          "text": "写的那一步，挑一件你们组真有的重复活，别去想别人家的。"
+          "text": "写的那一步，挑一件你们组真有的重复活，别去想别人家的。理由要写清三样：哪件活，用哪种方式，为什么。"
         },
         {
           "id": "practice-03",
-          "text": "做完会有一张表，你可以复制带走，明天接着用。"
+          "text": "做完会有一张表，可以复制带走，明天直接贴进团队文档。"
         }
       ],
       "practice": {
@@ -438,21 +806,21 @@
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三句话，你来判",
-      "phase": "讲解",
+      "id": "recall",
+      "title": "盖住图，凭记忆放",
+      "phase": "你来做",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三句话，你来判。第一句，“说明写得越狠，Claude 就越不会漏”。不行，说明只是尽量照做，必须的事交给 hook。"
+          "id": "recall-01",
+          "text": "刚才那张六件活的位置图，我把它盖住了。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二句，“工单系统连不上，写份更详细的 Skill 就行”。不行，Skill 是一套做法，Claude 还是看不见那个系统，要接 MCP。"
+          "id": "recall-02",
+          "text": "六件活会一件一件出来，你凭记忆，放回它该去的地方。放错了不要紧，会告诉你，这是哪一个常见的坑。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三句，“plugin 设了版本号，每次发布都要往上加”。行，不加的话，别人手里永远是老的。"
+          "id": "recall-03",
+          "text": "每放对一件，就多一块拼回去。六件放完，盖着的那张图会重新翻开，你对一对。"
         }
       ]
     },
@@ -463,15 +831,15 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "看看你刚做好的那张表。明天最值得先动手的，是那件必须每次发生的事，别再让 CLAUDE.md 去记着，挂成 hook。"
+          "text": "你刚放回去的那张图，六件活，六个位置，你都认得了。"
         },
         {
           "id": "wrap-02",
-          "text": "书包也顺手瘦一瘦。常驻的留下，偶尔才用的搬去 Skill。读很多文件的派 subagent，要看外面的系统就接 MCP。"
+          "text": "再想想开头那份四百行的文件。必须每次的，搬去 hook，偶尔才用的，搬去 Skill，只管一处的，写成带 paths 的规则。读很多文件的派给 subagent，要接外面系统的，接 MCP。"
         },
         {
           "id": "wrap-03",
-          "text": "还有，全组一套的，打成 plugin 发出去。设了版本号，每次发布都要加，别人才收得到。"
+          "text": "留在 CLAUDE.md 里的，就剩那几十行，整数分在最上面，一眼就看得到。全组一套的，打成 plugin 发出去，设了版本号，每次发布都要加。"
         },
         {
           "id": "wrap-04",
