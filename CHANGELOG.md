@@ -1,3 +1,7 @@
+## 2026-12-19 · CCAR-F 30 天课：Day 1、Day 2 互动课件
+
+- 新增 `lessons/thirtydays-ccar-f-d01-classroom` 和 `thirtydays-ccar-f-d02-classroom`（各 17 页）：邮箱试门、抽场景、倒排考试日历、走 agent 循环、调轮数上限、改终止判断和英文小测都能点，没有声音也能翻页和互动；已登记 `lessons.html`。未配音、未部署，Day 3–30 还没做。
+
 ## 2026-12-19 · CCDV-P 30 天课：Day 1、Day 2 互动课件
 
 - 新增 `lessons/thirtydays-ccdv-p-d01-classroom`（11 页）和 `thirtydays-ccdv-p-d02-classroom`（12 页）：课堂提问、25 个考点自评、报名路线、改期倒推、考试日历和小测都能点，没有声音也能翻页和互动，手机竖屏单独排版；已登记 `lessons.html`。未配音、未部署。

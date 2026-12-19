@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d02-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 2 · Agentic loop：一个循环，一个信号",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 2,
+    "lessonId": "day-02",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-02.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "循环的出口只看 stop_reason：tool_use 继续，end_turn 结束，另外五个值单独处理",
+      "不拿自然语言标记当终止条件；迭代上限只是防失控的安全网",
+      "提前退出去修终止判断，停不下来才看上限和 tool_choice"
+    ],
+    "quiz": [
+      {
+        "id": "q1-fix",
+        "slideId": "bug",
+        "question": "A study-abroad support agent sometimes sends a half-finished reply such as \"Let me check your enrolment record\" and then stops, with no tool call executed. The loop contains: if response.content[0].type == \"text\": return response. What is the best fix?",
+        "questionZh": "一个留学客服 agent 有时只回半句“我来查一下你的注册记录”就停了，工具没有执行。循环里写着：if response.content[0].type == \"text\": return response。最好的改法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Raise the loop's maximum iteration count from 10 to 20.",
+            "labelZh": "把循环的最大轮数从 10 调到 20。"
+          },
+          {
+            "id": "b",
+            "label": "Branch on stop_reason: keep looping on tool_use, and return the reply on end_turn.",
+            "labelZh": "按 stop_reason 分支：tool_use 就继续，end_turn 才返回答复。"
+          },
+          {
+            "id": "c",
+            "label": "Set tool_choice to any so every turn must call a tool.",
+            "labelZh": "把 tool_choice 设成 any，每一轮都必须调工具。"
+          },
+          {
+            "id": "d",
+            "label": "Ask the model to write \"FINISHED\" at the end, and stop when that word appears.",
+            "labelZh": "让模型在最后写上“FINISHED”，看到这个词就停。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "一个响应可以先有文字块、再有 tool_use 块，只看第一个块会把还要调工具的一轮当成结束。调上限防的是停不下来；any 会让循环无法收尾；暗号依赖模型记得写。",
+        "explanationEn": "A response can contain a text block followed by a tool_use block, so checking only the first block ends the turn too early. Branch on stop_reason instead."
+      },
+      {
+        "id": "q2-cap",
+        "slideId": "cap",
+        "question": "An agent loop works as designed, but occasionally a request keeps calling tools for dozens of rounds. The developer added MAX_ITERATIONS = 25. How should this limit be described?",
+        "questionZh": "一个 agent 循环平时正常，偶尔有请求会连着调几十轮工具。开发者加了 MAX_ITERATIONS = 25。这个上限应该怎么理解？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is the main way the loop ends in normal operation.",
+            "labelZh": "它是正常运行时循环结束的主要方式。"
+          },
+          {
+            "id": "b",
+            "label": "It replaces the need to check stop_reason.",
+            "labelZh": "有了它就不用检查 stop_reason。"
+          },
+          {
+            "id": "c",
+            "label": "It is only needed when stop_reason is end_turn.",
+            "labelZh": "只有 stop_reason 是 end_turn 时才需要它。"
+          },
+          {
+            "id": "d",
+            "label": "It is a safety net against a runaway loop; normal runs should end earlier through end_turn.",
+            "labelZh": "它是防止循环失控的安全网；正常运行应该更早通过 end_turn 结束。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "迭代上限是防失控的安全网，正常的运行应该远早于上限，靠 end_turn 自然结束。",
+        "explanationEn": "The limit is a safety net against runaway loops. Normal runs end well before it, through end_turn."
+      },
+      {
+        "id": "q3-max-tokens",
+        "slideId": "values",
+        "question": "In an agent loop, a response arrives with stop_reason equal to max_tokens. What does this value tell you?",
+        "questionZh": "agent 循环里收到一个响应，stop_reason 是 max_tokens。这说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The reply hit the token limit and may be incomplete, so it needs its own handling.",
+            "labelZh": "回答撞到 token 上限，可能不完整，需要单独处理。"
+          },
+          {
+            "id": "b",
+            "label": "The model finished naturally and the reply can be returned as final.",
+            "labelZh": "模型自然说完了，可以直接当最终答复返回。"
+          },
+          {
+            "id": "c",
+            "label": "The model wants to call another tool.",
+            "labelZh": "模型想再调一个工具。"
+          },
+          {
+            "id": "d",
+            "label": "The model refused to answer the request.",
+            "labelZh": "模型拒绝回答。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "max_tokens 表示回答撞上了 token 上限被截断，不能把半截内容当最终结果。自然说完是 end_turn，要调工具是 tool_use，拒绝是 refusal。",
+        "explanationEn": "max_tokens means the reply was cut off at the token limit. A natural finish is end_turn, a tool request is tool_use, and a refusal is refusal."
+      },
+      {
+        "id": "q4-any",
+        "slideId": "any",
+        "question": "A team wants the agent to stop adding small talk after tool calls, so they set tool_choice to any for the entire session. What is the likely result?",
+        "questionZh": "团队不想让 agent 调完工具后闲聊，于是整个会话都把 tool_choice 设成 any。最可能的结果是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The agent finishes sooner because it can no longer chat.",
+            "labelZh": "agent 不能闲聊，所以更早结束。"
+          },
+          {
+            "id": "b",
+            "label": "The agent behaves as before and only the output format changes.",
+            "labelZh": "agent 行为不变，只有输出格式变了。"
+          },
+          {
+            "id": "c",
+            "label": "The agent can never end with a plain answer, so the loop may never finish on its own.",
+            "labelZh": "agent 永远不能用普通答复收尾，循环可能自己停不下来。"
+          },
+          {
+            "id": "d",
+            "label": "The agent stops using tools altogether.",
+            "labelZh": "agent 完全不再使用工具。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "any 强制每一轮都调用工具，本该收尾的一轮也被迫再调一次，循环没法用普通答复结束。",
+        "explanationEn": "With any, every turn must call a tool, so the turn that should close the conversation is forced to call one too."
+      },
+      {
+        "id": "q5-values",
+        "slideId": "values",
+        "question": "Which of these statements about stop_reason is correct?",
+        "questionZh": "关于 stop_reason，哪一句是对的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "end_turn and tool_use are the only two values the API can return.",
+            "labelZh": "API 只会返回 end_turn 和 tool_use 两个值。"
+          },
+          {
+            "id": "b",
+            "label": "The text of the reply is the most reliable place to tell whether the task is done.",
+            "labelZh": "看回复的文字，最能判断任务做完没有。"
+          },
+          {
+            "id": "c",
+            "label": "pause_turn means the user paused the conversation manually.",
+            "labelZh": "pause_turn 表示用户手动暂停了对话。"
+          },
+          {
+            "id": "d",
+            "label": "Besides end_turn and tool_use, values such as refusal and model_context_window_exceeded need separate handling.",
+            "labelZh": "除了 end_turn 和 tool_use，refusal、model_context_window_exceeded 这类值要单独处理。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "stop_reason 有七个官方取值，除了驱动循环的两个，其余都要单独处理。pause_turn 指的是服务端工具循环到达迭代上限，不是用户手动暂停。",
+        "explanationEn": "There are seven official values. Apart from the two that drive the loop, the rest need separate handling. pause_turn means a server-side tool loop reached its iteration limit."
+      }
+    ],
+    "next": "Day 3 · 单 agent 还是多 agent：coordinator 和 subagent 的边界"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "一个循环，一个信号",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "一个循环，一个信号",
+          "text": "你好，我是小飞老师。昨天我们把考试本身讲清楚了。从今天开始，进第一域，权重百分之二十七，全卷最重的一块。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "一个循环，一个信号",
+          "text": "今天只讲一个问题。一个 agent 的循环，到底靠什么决定自己该停了？"
+        },
+        {
+          "id": "welcome-03",
+          "title": "一个循环，一个信号",
+          "text": "听上去像个入门问题，可它在考场上被反复挖坑。你自己写的循环也许能跑。可面对四个都有道理的选项，就容易挑错。"
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "title": "下课以后，你能一眼看出三件事",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "goal-01",
+          "title": "下课以后，你能一眼看出三件事",
+          "text": "下课以后，给你一段循环代码，你能一眼说出三件事。它靠什么停。"
+        },
+        {
+          "id": "goal-02",
+          "title": "下课以后，你能一眼看出三件事",
+          "text": "它会不会在不该停的时候停。"
+        },
+        {
+          "id": "goal-03",
+          "title": "下课以后，你能一眼看出三件事",
+          "text": "它会不会停不下来。"
+        },
+        {
+          "id": "goal-04",
+          "title": "下课以后，你能一眼看出三件事",
+          "text": "然后你做一个小练习，给一段有毛病的循环挑错，再把它改对。好，开始。"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "title": "agent 的骨架，就是一个循环",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "loop-01",
+          "title": "agent 的骨架，就是一个循环",
+          "text": "agent 的骨架，说穿了就是一个循环。你看右边这位客户，他说，我想退款。我们跟着它走一遍。"
+        },
+        {
+          "id": "loop-02",
+          "title": "agent 的骨架，就是一个循环",
+          "text": "每一轮，先往 Messages API 发一次请求。里面带着 system prompt、到目前为止的所有消息，还有上一轮工具返回的结果。"
+        },
+        {
+          "id": "loop-03",
+          "title": "agent 的骨架，就是一个循环",
+          "text": "拿到响应，读 stop_reason 这个字段。是 tool_use，意思是模型想调工具。你就去执行，把结果追加回对话，再发下一轮。"
+        },
+        {
+          "id": "loop-04",
+          "title": "agent 的骨架，就是一个循环",
+          "text": "退款客服先查订单，再查退款资格，这两轮都是 tool_use。"
+        },
+        {
+          "id": "loop-05",
+          "title": "agent 的骨架，就是一个循环",
+          "text": "最后一轮，模型给出完整答复，这时候才是 end_turn，循环结束。就这么多，你可以自己点着再走一遍。"
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "title": "stop_reason 有七个，不是两个",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "values-01",
+          "title": "stop_reason 有七个，不是两个",
+          "text": "考试喜欢在这里设坑，所以我把官方定义的取值给你记全，一共七个。"
+        },
+        {
+          "id": "values-02",
+          "title": "stop_reason 有七个，不是两个",
+          "text": "end_turn，自然说完。tool_use，要调工具。真正驱动循环的，就这两个。"
+        },
+        {
+          "id": "values-03",
+          "title": "stop_reason 有七个，不是两个",
+          "text": "另外五个都是异常分支。max_tokens，回答被截断了。stop_sequence，命中了你自己设的停止串。pause_turn，服务端工具的循环到了迭代上限。"
+        },
+        {
+          "id": "values-04",
+          "title": "stop_reason 有七个，不是两个",
+          "text": "refusal，模型拒绝回答。model_context_window_exceeded，上下文窗口被填满了。"
+        },
+        {
+          "id": "values-05",
+          "title": "stop_reason 有七个，不是两个",
+          "text": "这五个，要你单独写分支。比如 max_tokens，答案没写完，你不能把半截话当结果交出去。你点一下每一个，看看该怎么办。"
+        }
+      ]
+    },
+    {
+      "id": "bug",
+      "title": "最经典的 bug：只看第一个块",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "bug-01",
+          "title": "最经典的 bug：只看第一个块",
+          "text": "现在讲最经典的一个 bug。有人拿响应里的第一个块来判断。第一个块是 text，就认为做完了，直接返回。"
+        },
+        {
+          "id": "bug-02",
+          "title": "最经典的 bug：只看第一个块",
+          "text": "错在哪？官方文档写明了，一个响应里，可以同时有一个 text 块和一个 tool_use 块。"
+        },
+        {
+          "id": "bug-03",
+          "title": "最经典的 bug：只看第一个块",
+          "text": "你看，模型先客气一句“我来帮你查一下”，紧跟着才是调工具。你只看第零个块，就收工了。客户等到天黑，也没人去查。",
+          "tone": "humor"
+        },
+        {
+          "id": "bug-04",
+          "title": "最经典的 bug：只看第一个块",
+          "text": "这叫提前终止。所以记住，判断是否完成，永远看 stop_reason。你切到右边那种写法，再跑一次看看。"
+        }
+      ]
+    },
+    {
+      "id": "marker",
+      "title": "错误停法一：让模型写暗号",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "marker-01",
+          "title": "错误停法一：让模型写暗号",
+          "text": "接下来讲三种看起来合理、其实不对的停法。第一种，拿自然语言当终止条件。"
+        },
+        {
+          "id": "marker-02",
+          "title": "错误停法一：让模型写暗号",
+          "text": "比如在 system prompt 里写一句，全部做完以后，请写上 TASK_COMPLETE。然后循环里搜这个标记，搜到就停。听着挺聪明，对吧？"
+        },
+        {
+          "id": "marker-03",
+          "title": "错误停法一：让模型写暗号",
+          "text": "可它依赖模型记得写，还依赖这个词不会被碰巧写出来。你点这三种情况，看看它会怎样。"
+        },
+        {
+          "id": "marker-04",
+          "title": "错误停法一：让模型写暗号",
+          "text": "API 已经用 stop_reason，把同一件事可靠地告诉你了。放着现成的信号不用，自己造一个更脆的，划不来。"
+        }
+      ]
+    },
+    {
+      "id": "cap",
+      "title": "错误停法二：靠轮数上限来停",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cap-01",
+          "title": "错误停法二：靠轮数上限来停",
+          "text": "第二种，拿迭代上限当主要的停止机制。很多人写一个 MAX_ITERATIONS 等于二十，觉得有了它就能“控制”agent。"
+        },
+        {
+          "id": "cap-02",
+          "title": "错误停法二：靠轮数上限来停",
+          "text": "迭代上限是安全网，防的是失控的 agent 无限跑下去。正常的查询，应该远早于上限，靠 end_turn 自然结束。"
+        },
+        {
+          "id": "cap-03",
+          "title": "错误停法二：靠轮数上限来停",
+          "text": "这里很多人会卡住。agent 老是提前退出，你以为是轮数不够，就把上限从十调到三十。你拖一下试试，看它走到第几轮。"
+        },
+        {
+          "id": "cap-04",
+          "title": "错误停法二：靠轮数上限来停",
+          "text": "一轮都没多走，对吧？方向反了，调多大都没用。这就像车子没油，你去换了一条更长的路。",
+          "tone": "humor"
+        },
+        {
+          "id": "cap-05",
+          "title": "错误停法二：靠轮数上限来停",
+          "text": "要去修的，是读 stop_reason 的那段判断。你记住这个分工，考试里很值钱。"
+        }
+      ]
+    },
+    {
+      "id": "any",
+      "title": "错误停法三：逼它每轮都调工具",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "any-01",
+          "title": "错误停法三：逼它每轮都调工具",
+          "text": "第三种，是个自毁操作。有人嫌模型调完工具总说闲话，就把 tool_choice 长期设成 any。"
+        },
+        {
+          "id": "any-02",
+          "title": "错误停法三：逼它每轮都调工具",
+          "text": "any 的意思，是强制模型每一轮必须调一个工具。注意，是每一轮。你连着点几下“下一轮”。"
+        },
+        {
+          "id": "any-03",
+          "title": "错误停法三：逼它每轮都调工具",
+          "text": "本该收尾的那一轮，它也被逼着再调一次，永远没法用一段普通答复收尾。你本来想修一个小毛病，却把终点给堵死了。"
+        },
+        {
+          "id": "any-04",
+          "title": "错误停法三：逼它每轮都调工具",
+          "text": "tool_choice 后面有专门一天来讲。今天你只要记住，别拿它当控制循环结束的开关。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：这是不是 bug？",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：这是不是 bug？",
+          "text": "停一下，考你两句。第一句，你看左边这个响应，里面既有一段文字，又有一个工具调用。你的循环该怎么办？"
+        }
+      ],
+      "practice": {
+        "id": "text-and-tool",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。文字和工具调用放在一起，官方允许，不是 bug。stop_reason 是 tool_use，那就去执行，再走下一轮。"
+          },
+          "wrong:return": {
+            "text": "你是不是看到文字就想收工了？后面还有一个工具没执行呢。你再看一眼 stop_reason 写的是什么。"
+          },
+          "wrong:retry": {
+            "text": "这个响应没坏，不用重发。一个响应里有两种块，是很正常的事。再看看 stop_reason。"
+          },
+          "wrong:drop": {
+            "text": "文字留着就好，它是对话的一部分。真正要你做的，是把那个工具执行掉。"
+          },
+          "other": {
+            "text": "还差一点。别看文字写了什么，看 stop_reason。"
+          },
+          "revealed": {
+            "text": "答案是执行工具，把结果追加回去，再走下一轮。因为 stop_reason 是 tool_use。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：该修哪里？",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：该修哪里？",
+          "text": "第二句。你的 agent 经常做到一半就退出，上限设的是十轮，它每次第三轮就没了。你先去查哪里？"
+        }
+      ],
+      "practice": {
+        "id": "where-to-fix",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，去查终止判断。“提前”两个字，指的就是它。今天最关键的判据，你拿到了。"
+          },
+          "wrong:cap": {
+            "text": "它第三轮就退了，离十轮还远着呢。上限根本没碰到，你调到三十，它还是第三轮退。"
+          },
+          "wrong:any": {
+            "text": "这样它倒是不会提前退了，可它也永远停不下来。一个毛病换成了另一个。"
+          },
+          "wrong:prompt": {
+            "text": "写一句“别停”，还是在靠文字控制循环。信号在 stop_reason 里，你去看读它的那段代码。"
+          },
+          "other": {
+            "text": "再想想。退出这个动作，是你代码里哪一段决定的？"
+          },
+          "revealed": {
+            "text": "答案是检查读 stop_reason 的那段判断。提前退出，原因在终止判断；停不下来，才去看上限。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：先给这段循环挑毛病",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：先给这段循环挑毛病",
+          "text": "我来演示一下。想象你在给一个客服 agent 写主循环，它能查订单，能发起退款。你看有人是这样写的。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：先给这段循环挑毛病",
+          "text": "第一个毛病，只看第一个块。模型先说一句话再调工具，这一轮就被当成结束。客户看到一句“我来帮你查一下”，然后什么都没发生。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：先给这段循环挑毛病",
+          "text": "第二个毛病，十五轮的上限。上限本身不算错，错在它成了唯一的出口。你想想，这段代码没有正经的终止依据，全靠它撑着。"
+        }
+      ]
+    },
+    {
+      "id": "demo2",
+      "title": "老师演示：改法很短",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo2-01",
+          "title": "老师演示：改法很短",
+          "text": "改法很短。每一轮拿到响应以后，只读 stop_reason。你看我一行一行改。"
+        },
+        {
+          "id": "demo2-02",
+          "title": "老师演示：改法很短",
+          "text": "是 tool_use，就把响应里所有的工具调用都执行了，把结果追加回对话，继续下一轮。"
+        },
+        {
+          "id": "demo2-03",
+          "title": "老师演示：改法很短",
+          "text": "是 end_turn，就把答复交出去，结束。"
+        },
+        {
+          "id": "demo2-04",
+          "title": "老师演示：改法很短",
+          "text": "其余的值，写单独的分支。撞了 max_tokens，不能直接交出去。是 refusal，走拒答的路径。"
+        },
+        {
+          "id": "demo2-05",
+          "title": "老师演示：改法很短",
+          "text": "十五轮的上限留着，但它的身份变了，它是安全网。真跑到十五轮，你要把它当异常记下来，去查为什么会这么久。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：把毛病点出来",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：把毛病点出来",
+          "text": "现在轮到你。这是另一段循环，也有毛病。你一行一行读，觉得哪行不对，就点哪行，再点“交给老师看”。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：把毛病点出来",
+          "text": "提醒你一句，有一行单独看没问题，是它扮演的角色不对。慢慢读，我等你。"
+        }
+      ],
+      "practice": {
+        "id": "spot-faults",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "都找出来了。搜“DONE”，是拿自然语言当终止条件。二十五轮一到就正常返回，是把安全网当成了出口。"
+          },
+          "wrong:missed-marker": {
+            "text": "还漏了一处。你看它是靠什么决定“做完了”的？模型要是忘了写那个词，会怎样？"
+          },
+          "wrong:missed-cap": {
+            "text": "还漏了最后那一处。跑满二十五轮，它就当没事一样把答复交出去。这正常吗？"
+          },
+          "wrong:extra": {
+            "text": "你点的里面，有一行是好的。发请求、执行工具、追加结果，这些本来就该做。再看看哪行是在决定“停”。"
+          },
+          "other": {
+            "text": "你还没点呢。先找那几行决定“停不停”的。"
+          },
+          "revealed": {
+            "text": "毛病在两处。一处是搜“DONE”就退出，一处是跑满二十五轮就当正常结果返回。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：把它改对",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：把它改对",
+          "text": "第二件事，把它改写成按 stop_reason 判断的版本。不用写真代码，你给每个信号，配上它该做的事。"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：把它改对",
+          "text": "第一行我已经配好了，你照着配剩下的。都配完，你手里就是一份能复制走的中文伪代码。"
+        }
+      ],
+      "practice": {
+        "id": "rewrite-loop",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这就是对的循环。tool_use 继续，end_turn 结束，别的值单独处理，上限只是安全网。今天的判据，你立住了。"
+          },
+          "wrong:end": {
+            "text": "end_turn 是自然说完了，这时候就该把答复交出去。你再配一次。"
+          },
+          "wrong:other": {
+            "text": "另外那几个值，既不是继续，也不是正常结束。被截断、被拒答，你得给它们单独的路走。"
+          },
+          "wrong:cap": {
+            "text": "跑满上限不是正常结束。它说明哪里失控了，你要停下来，记成异常去查。"
+          },
+          "other": {
+            "text": "还有一行没配好。四行都要有自己的动作。"
+          },
+          "revealed": {
+            "text": "我配好了，你对照看一遍。出口只有一个信号，就是 stop_reason。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，很多人踩过",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，很多人踩过",
+          "text": "再说三个坑，都是很多人踩过的，你点开看看。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，很多人踩过",
+          "text": "第一个，看到文字就结束。只调一次模型的时候，回一段文字确实就完了。到了 agent 里，文字和工具调用并存是常态。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，很多人踩过",
+          "text": "第二个，遇到提前退出就加上限。看到“提前”两个字，你就去查终止判断。看到“停不下来”，才去看上限和 tool_choice。"
+        },
+        {
+          "id": "verify-04",
+          "title": "三个坑，很多人踩过",
+          "text": "第三个，把 tool_choice 当循环控制用。它决定的是这一轮怎么调工具，不是整个 agent 什么时候收工。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，循环的出口只看 stop_reason，tool_use 继续，end_turn 结束。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，不拿暗号当终止条件，也不拿迭代上限当主要出口，它只是安全网。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，提前退出，去修判断逻辑，不去调上限。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天，我们讨论一个更大的问题，到底该用一个 agent，还是上多个？你等下别走，还有五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想看官方怎么写，在这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想看官方怎么写，在这里",
+          "text": "今天讲的判据，官方文档里都有。你做练习的时候，把第二个放在旁边查。"
+        },
+        {
+          "id": "more-02",
+          "title": "想看官方怎么写，在这里",
+          "text": "那个 Notebook 是一个完整的客服循环。你对着代码，找出哪一行决定继续，哪一行决定停。"
+        }
+      ]
+    }
+  ]
+}
