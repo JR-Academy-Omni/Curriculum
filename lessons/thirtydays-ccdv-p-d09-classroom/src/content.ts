@@ -34,13 +34,19 @@ export const LINKS = [
   {
     "kind": "官方文档",
     "title": "Refusals and fallback",
-    "note": "拒绝以后换谁接、在哪一层换，官方给了选法",
+    "note": "拒绝以后换谁接，官方给了选法",
     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
   },
   {
     "kind": "官方文档",
     "title": "API overview",
-    "note": "看 Claude API versus cloud platforms，两边功能不完全一样",
+    "note": "两边功能不完全一样",
     "url": "https://platform.claude.com/docs/en/api/overview"
+  },
+  {
+    "kind": "官方文档",
+    "title": "Claude in Amazon Bedrock",
+    "note": "对照表照它的清单列",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
   }
 ];

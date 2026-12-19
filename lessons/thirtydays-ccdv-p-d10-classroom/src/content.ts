@@ -33,14 +33,20 @@ export const QUESTION: { practiceId: string; en: string; zh: string; options: Ex
 export const LINKS = [
   {
     "kind": "官方文档",
-    "title": "Rate limits · Cache-aware ITPM",
-    "note": "缓存读取算不算进限额，今天最容易考的一点",
+    "title": "Rate limits",
+    "note": "缓存算不算、响应头有哪些",
     "url": "https://platform.claude.com/docs/en/api/rate-limits"
   },
   {
     "kind": "官方文档",
-    "title": "Rate limits · Response headers",
-    "note": "做背压要读的数字，都在响应头里",
-    "url": "https://platform.claude.com/docs/en/api/rate-limits"
+    "title": "Batch processing",
+    "note": "时限和结果类型",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  },
+  {
+    "kind": "官方文档",
+    "title": "Workspaces",
+    "note": "分开设限额",
+    "url": "https://platform.claude.com/docs/en/manage-claude/workspaces"
   }
 ];
