@@ -86,7 +86,7 @@ export const slides = [
   </Frame>,
   <StrikeSlide />, <FitSlide />,
   <Frame slideId="faces" eyebrow="讲解" title="雷，翻来覆去就四张脸" tone="night"><Tabs slideId="faces" panels={[
-    { tab: "大声嘱咐", big: "它是在拜托", text: "题目要“绝不”，就得用 hook 拦。", tone: "coral", art: <Face kind="shout" /> }, { tab: "再试一次", big: "试了也没有", text: "资料里没有的，试多少遍都没有。", tone: "sun", art: <Face kind="again" /> }, { tab: "多转几圈", big: "病不在圈数", text: "它停早了，去看 stop_reason。", tone: "sky", art: <Face kind="laps" /> }, { tab: "越大越好", big: "做过头了", text: "一群 agent，大约多花 15 倍 token。", tone: "pink", art: <Face kind="big" /> }
+    { tab: "大声嘱咐", big: "它是在拜托", text: "题目要“绝不”，就得用 hook 拦。", tone: "coral", art: <Face kind="shout" /> }, { tab: "再试一次", big: "试了也没有", text: "资料里没有的，试多少遍都没有。", tone: "sun", art: <Face kind="again" /> }, { tab: "多转几圈", big: "病不在圈数", text: "它停早了，去看 stop_reason。", tone: "sky", art: <Face kind="laps" /> }, { tab: "越大越好", big: "做过头了", text: "多 agent 的 token 约是聊天的 15 倍。", tone: "pink", art: <Face kind="big" /> }
   ]} /></Frame>,
   <Check slideId="check" practiceId="capital-letters-option" question="The stem says “must never refund before identity is verified”. One option adds “ALWAYS VERIFY” to the system prompt. What do you do with it?" options={[
     ["Keep it as the likely answer.", "wrong:keep"], ["Choose it, since it is the simplest.", "wrong:best"], ["Cross it out.", "correct"], ["Keep it if it also adds examples.", "wrong:example"]
