@@ -103,13 +103,15 @@ export function FlipCards({ slideId, cards }: { slideId: string; cards: { say: s
 }
 
 /** The last page: three things to keep, tomorrow, and the official video to watch if you like. */
-export function Wrap({ title, keeps, next, watch, read }: {
+export function Wrap({ title, keeps, next, watch, read, also }: {
   title: string;
   keeps: { big: string; text: string; tint: string }[];
   next: string;
   /** An official video, or on a day without one an official page to read. Both are optional extras. */
   watch?: { title: string; why: string; href: string; length: string };
   read?: { title: string; why: string; href: string; length: string };
+  /** A second official page, shown small under the first. */
+  also?: { title: string; href: string; length: string };
 }) {
   const extra = watch ?? read;
   const step = useStep("wrap");
@@ -125,9 +127,12 @@ export function Wrap({ title, keeps, next, watch, read }: {
       <div className={`after-class ${show(step, 2)}`}>
         <div className="tomorrow"><b>明天</b><p>{next}</p></div>
         {extra && (
-          <a className="watch" href={extra.href} target="_blank" rel="noreferrer">
-            <b>{watch ? "推荐观看" : "推荐阅读"} · {extra.length}</b><span>{extra.title}</span><small>{extra.why}</small><i aria-hidden>↗</i>
-          </a>
+          <div className="watch-col">
+            <a className="watch" href={extra.href} target="_blank" rel="noreferrer">
+              <b>{watch ? "推荐观看" : "推荐阅读"} · {extra.length}</b><span>{extra.title}</span><small>{extra.why}</small><i aria-hidden>↗</i>
+            </a>
+            {also && <a className="watch also" href={also.href} target="_blank" rel="noreferrer"><b>还有一份 · {also.length}</b><span>{also.title}</span><i aria-hidden>↗</i></a>}
+          </div>
         )}
       </div>
     </Frame>

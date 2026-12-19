@@ -9,6 +9,7 @@ import "./styles/deck.css";
 import "./styles/depth.css";
 import "./appMode.css";
 import "./cert.css";
+import "./blocks.css";
 import "./lesson.css";
 
 createRoot(document.getElementById("root")!).render(
