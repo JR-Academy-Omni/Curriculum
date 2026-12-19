@@ -4,28 +4,28 @@ import type { ExamItem } from "./components/play";
 export const EXAM_ITEMS: ExamItem[] = [
   {
     "id": "q1",
-    "question": "Model calls and storage stay in the required region, but full traces with raw customer input go to a monitoring service abroad. What is the fix?",
-    "questionZh": "模型调用和存储都在要求的地区。可是完整的 trace，带着客户原话，发到了国外的监控服务。怎么修？",
+    "question": "Auditors require records of claim advice to be kept for years, while privacy rules require customer chat text to be deleted after 90 days. Which design satisfies both?",
+    "questionZh": "审计要求理赔建议的记录留好几年，隐私规定客户的对话正文 90 天就要删。哪种设计两头都满足？",
     "options": [
       {
-        "label": "No fix is needed, because residency applies only to the model calls themselves",
-        "labelZh": "不用修，驻留只管模型调用"
+        "label": "Keep the full chat text inside the audit log for years and ask each customer to waive deletion",
+        "labelZh": "审计日志里把对话全文留好几年，再请每位客户放弃删除权"
       },
       {
-        "label": "Turn on zero data retention for the model calls",
-        "labelZh": "给模型调用开零数据保留"
+        "label": "Store audit records separately, with IDs and decisions but no chat text",
+        "labelZh": "审计记录单独存，只记编号、条款和结论，不放对话正文"
       },
       {
-        "label": "Redact the traces before export, or host the monitoring in the region",
-        "labelZh": "先脱敏再发，或者把监控放回本地区"
+        "label": "Delete the audit records together with the chats after 90 days",
+        "labelZh": "审计记录跟对话一起，90 天后一并删掉"
       },
       {
-        "label": "Use a smaller model so that fewer tokens leave",
-        "labelZh": "换个小模型，少发点 token"
+        "label": "Encrypt the chat text, put it in the audit log and never delete it",
+        "labelZh": "把对话正文加密后放进审计日志，永远不删"
       }
     ],
-    "answer": 2,
-    "explanation": "驻留管的是数据落过的每个地方，trace 也算。零数据保留管留不留，管不了在哪儿。"
+    "answer": 1,
+    "explanation": "审计要留得久，隐私要删得快，所以分开存。审计库只放编号、条款和结论，正文到期就删，审计记录不受影响。"
   },
   {
     "id": "q2",
@@ -80,7 +80,7 @@ export const EXAM_ITEMS: ExamItem[] = [
 ];
 
 export const EXAM_HINTS: Record<string, string> = {
-  "q1": "客户的原话，最后落在哪儿了？",
+  "q1": "两份记录，各自该留多久？",
   "q2": "哪一个，是号码压根没出门？",
   "q3": "这群人，考题里有几条？"
 };
