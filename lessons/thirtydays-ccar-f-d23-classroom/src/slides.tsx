@@ -168,7 +168,7 @@ export const slides = [
     { short: "全重来", wrong: "一路没回来，全部重来。", right: "带着有的走", why: "缺的那块，写明白就好。" },
     { short: "挑一个", wrong: "两个数不一样，挑一个写上。", right: "都写上", why: "谁说的，为什么不一样。" }
   ]} />,
-  <Wrap lines={[["上报带四样", "哪一类，试过什么，拿到多少，怎么办"], ["没连上，真没有", "前一个再试，后一个就是答案"], ["老实写报告", "带出处，摆分歧，写缺口"]]} tomorrow="题目长长一大段，四步就能拆开。" />,
+  <Wrap lines={[["上报带四样", "哪一类，试过什么，拿到多少，怎么办"], ["没连上，真没有", "没连上能再试，真没有就是答案"], ["老实写报告", "带出处，摆分歧，写缺口"]]} tomorrow="题目长长一大段，四步就能拆开。" />,
   <ClosingSlide links={[
     { kind: "官方文章", title: "Our multi-agent research system", why: "看 Production reliability，官方踩过的坑", time: "10 分钟", url: "https://www.anthropic.com/engineering/multi-agent-research-system" },
     { kind: "官方文档", title: "Citations", why: "看 How citations work，出处长什么样", time: "10 分钟", url: "https://platform.claude.com/docs/en/build-with-claude/citations" },
