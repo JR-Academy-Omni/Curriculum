@@ -35,7 +35,7 @@ function UnitSlide() {
   const [tap, setTap] = useState<boolean | null>(null);
   const done = tap ?? (isClassroom && step >= 1);
   const a = done ? [["跑一遍", 100, "sky"], ["重做 40 次", 40, "sunshine"], ["请贵的收拾 30 次", 150, "coral"]] : [["跑一次", 1, "sky"]];
-  const b = done ? [["跑一遍", 200, "sky"], ["重做 5 次", 10, "sunshine"]] : [["跑一次", 2, "sky"]];
+  const b = done ? [["跑一遍，再重做 5 次", 200, "sky"], ["", 10, "sunshine"]] : [["跑一次", 2, "sky"]];
   const bar = (name: string, parts: (string | number)[][], per: string, win: boolean) => <div className={`build ${win ? "win" : ""}`}><b>{name}</b><div>{parts.map(([t, n, c]) => <i key={t} className={`t-${c}`} style={{ flexGrow: Number(n) }}><span>{t}</span></i>)}<s style={{ flexGrow: (done ? 300 : 3) - parts.reduce((s, p) => s + Number(p[1]), 0) }} /></div><strong>{per}</strong></div>;
   return (
     <Frame slideId="unit" eyebrow="甲，还是乙？" title={done ? "算到交货，乙便宜" : "看单次，甲便宜"}>
