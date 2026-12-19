@@ -123,9 +123,9 @@ function FunnelSlide() {
     <Frame slideId="funnel" eyebrow="从一条，到一百万条" title="四步，一步比一步少" tone="night">
       <Track from={1} step={useStep("funnel")} items={[
         { short: "聚合", big: "先分组，看哪一组不对劲", text: "aggregation。一条都不读，只看每组的比例。", art: <div className="fun-num"><b>1,000,000</b><span>条，切成几组</span></div> },
-        { short: "抽样", big: "从那一组里，偏着抽", text: "sampling。坏的多留，正常的留一点做对照。", art: <div className="fun-num"><b>1,000</b><span>条，带回来</span></div> },
-        { short: "贴标签", big: "每条写上，它为什么失败", text: "一千条，变成一张失败原因排行榜。", art: <div className="fun-num"><b>4</b><span>种原因，排个队</span></div> },
-        { short: "对比", big: "失败的那群，和成功的差在哪", text: "cohort analysis。cohort 就是有共同点的一群。", art: <div className="fun-num"><b>20</b><span>条，这才打开读</span></div> }
+        { short: "抽样", big: "从那一组里，偏着抽", text: "sampling。失败的一千条全留，再配二百条正常的做对照。", art: <div className="fun-num"><b>1,000 + 200</b><span>失败的，加正常的</span></div> },
+        { short: "贴标签", big: "每条写上，它为什么失败", text: "一千条失败的，变成一张失败原因排行榜。", art: <div className="fun-num"><b>4</b><span>种原因，排个队</span></div> },
+        { short: "对比", big: "失败的那群，和正常的差在哪", text: "cohort analysis。cohort 就是有共同点的一群。", art: <div className="fun-num"><b>20</b><span>条，这才打开读</span></div> }
       ]} />
     </Frame>
   );
@@ -136,7 +136,7 @@ const DIMS: { id: string; tab: string; rows: [string, number, string][]; say: st
   { id: "version", tab: "按版本", rows: [["v21", 0.9, "90 万条"], ["v22", 1.9, "10 万条"]], say: "新版高一倍，记下来" },
   { id: "route", tab: "按路由", rows: [["查订单", 0.5, "50 万条"], ["改地址", 0.5, "30 万条"], ["退款", 3, "20 万条"]], say: "退款是别人的六倍，点踩有六成出在它身上" },
   { id: "tenant", tab: "按租户", rows: [["租户 A", 1.1, "20 万条"], ["租户 B", 1, "30 万条"], ["其他", 0.96, "50 万条"]], say: "整体看是平的，先放一放" },
-  { id: "drill", tab: "退款，再按版本", rows: [["退款 · v21", 2.7, "18 万条"], ["退款 · v22", 5.7, "2 万条"]], say: "退款加新版，先从这两万条里抽" }
+  { id: "drill", tab: "退款，再按版本", rows: [["退款 · v21", 2.8, "18 万条"], ["退款 · v22", 5, "2 万条"]], say: "退款加新版，先从这两万条里抽" }
 ];
 function GroupSlide() {
   const [at, pick] = useFollow(useStep("group"), 4);
@@ -248,7 +248,7 @@ function RankSlide() {
   const cost = tap ?? (isClassroom && step >= 2);
   const rows = [["检索没命中", 43, 18], ["工具报错", 22, 12], ["答非所问", 20, 10], ["陷入循环", 15, 60]] as const;
   return (
-    <Frame slideId="rank" eyebrow="一千条失败，贴上标签" title={cost ? "按花的钱排，换人了" : "按条数排，检索第一"}>
+    <Frame slideId="rank" eyebrow="一千条失败的，贴完标签" title={cost ? "按花的钱排，换人了" : "按条数排，检索第一"}>
       <div className="two-way" role="group" aria-label="按什么排"><button type="button" data-sweep className={cost ? "" : "on"} aria-pressed={!cost} onClick={() => setTap(false)}>占了多少条</button><button type="button" data-sweep className={cost ? "on" : ""} aria-pressed={cost} onClick={() => setTap(true)}>花了多少钱</button></div>
       <Bars max={62} className="rank-bars" rows={[...rows].sort((a, b) => cost ? b[2] - a[2] : b[1] - a[1]).map(([name, n, c]) => ({ name, value: cost ? c : n, text: `${cost ? c : n}%`, tone: name === "陷入循环" ? "coral" as const : name === "检索没命中" ? "sky" as const : "sunshine" as const }))} />
       <p className={`foot-line ${show(step, 4)}`}>标签也会贴错，<span className="marker">抽几十条核对一下</span></p>
@@ -257,10 +257,10 @@ function RankSlide() {
 }
 
 const ATTR = [
-  { n: "调用了查订单工具", bad: 88, ok: 86, say: "88% 看着吓人，可成功的也有 86%。大家都这样，不算线索。" },
+  { n: "调用了查订单工具", bad: 88, ok: 86, say: "88% 看着吓人，可正常的也有 86%。大家都这样，不算线索。" },
   { n: "客户用中文", bad: 64, ok: 63, say: "两边几乎一样，跳过。" },
-  { n: "跑在 v22 上", bad: 11, ok: 10, say: "差一个点，可能只是碰巧。" },
-  { n: "来自租户 A", bad: 79, ok: 12, say: "成功的里只占 12%，失败的里占了 79%。就查它。" }
+  { n: "从手机 App 进来", bad: 11, ok: 10, say: "差一个点，可能只是碰巧。" },
+  { n: "来自租户 A", bad: 79, ok: 12, say: "正常的里只占 12%，失败的里占了 79%。就查它。" }
 ];
 function CohortSlide() {
   const step = useStep("cohort");
@@ -270,7 +270,7 @@ function CohortSlide() {
   return (
     <Frame slideId="cohort" eyebrow="第四步 · 对比两群" title="哪一行，两边差得最多？" compact>
       <div className="attr">
-        <p className="attr-head"><span>这一群里，有多少</span><b>检索没命中的 430 条</b><b>成功的那群</b></p>
+        <p className="attr-head"><span>这一群里，有多少</span><b>检索没命中的 430 条</b><b>正常的 200 条</b></p>
         {ATTR.map((a, i) => <button key={a.n} type="button" data-sweep className={`${at === i ? "on" : ""} ${at === 3 && i === 3 ? "hit" : ""}`} aria-pressed={at === i} onClick={() => setTap(i)}><span>{a.n}</span><i><u className="c-bad" style={{ width: `${a.bad}%` }} /><b>{a.bad}%</b></i><i><u className="c-ok" style={{ width: `${a.ok}%` }} /><b>{a.ok}%</b></i></button>)}
         <p className="attr-say" role="status">{at === null ? "别看谁最高，看谁两边不一样" : ATTR[at].say}</p>
       </div>
