@@ -76,9 +76,9 @@ export function QuizPage({ title = "三道英文题，试试手" }: { title?: st
 }
 
 /** Class question on the left, the thing it is about on the right. */
-export function CheckPage({ title, tone, children, ...q }: { title: string; tone?: "canvas" | "night"; children: ReactNode } & Parameters<typeof ChoiceQuestion>[0]) {
+export function CheckPage({ slideId = "check", title, tone, children, ...q }: { slideId?: string; title: string; tone?: "canvas" | "night"; children: ReactNode } & Parameters<typeof ChoiceQuestion>[0]) {
   return (
-    <Frame slideId="check" eyebrow="课堂提问" title={title} tone={tone}>
+    <Frame slideId={slideId} eyebrow="课堂提问" title={title} tone={tone}>
       <div className="split"><ChoiceQuestion {...q} /><div className="check-scene">{children}</div></div>
     </Frame>
   );

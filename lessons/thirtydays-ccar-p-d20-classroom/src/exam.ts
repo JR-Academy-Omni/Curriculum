@@ -29,28 +29,28 @@ export const EXAM_ITEMS: ExamItem[] = [
   },
   {
     "id": "q2",
-    "question": "Evaluation scores changed suddenly although the team changed nothing. Production calls an older model through an alias that points to its newest dated snapshot. What would have prevented the surprise?",
-    "questionZh": "评估分数突然变了，团队什么都没改。生产环境用别名调用一个较老的模型，这个别名会指向最新的日期快照。怎样能避免这种意外？",
+    "question": "Evaluation scores changed overnight although nobody on the team touched the code. The service reads its model name from a shared default setting, and another team has just updated that default. What would have prevented the surprise?",
+    "questionZh": "评估分数一夜之间变了，团队里没人改过代码。这个服务的模型名取自一份共用的默认设置，而另一个团队刚把默认值改了。怎样能避免这种意外？",
     "options": [
       {
-        "label": "Pin an exact model ID, and change it only after regression tests",
-        "labelZh": "钉住具体的模型 ID，跑完回归测试再换"
+        "label": "Pin an exact model name in the service's own configuration, and change it only after regression tests",
+        "labelZh": "在这个服务自己的配置里钉住具体的模型名，跑完回归测试再换"
       },
       {
-        "label": "Run the evaluation suite less often, so that small changes stay unnoticed",
+        "label": "Run the whole evaluation suite less often, so that small shifts in the scores stay unnoticed by the team",
         "labelZh": "少跑几次评估，小变化就看不见了"
       },
       {
-        "label": "Choose a larger tier, which is updated less",
+        "label": "Choose a larger tier, which is updated less often",
         "labelZh": "选更大的档位，它更新得少"
       },
       {
-        "label": "Raise retrieval depth to absorb changes",
+        "label": "Raise retrieval depth to absorb the change",
         "labelZh": "加大检索深度，把变化吸收掉"
       }
     ],
     "answer": 0,
-    "explanation": "钉住了版本，什么时候换、换不换，都由团队自己决定，不会在背后被换掉。"
+    "explanation": "钉住以后，换不换、什么时候换，都由这个团队自己决定，不会因为别人改了共用设置就被换掉。少跑评估只是看不见变化，变化并不会消失。换更大的档位、加大检索深度，都和谁改了模型名无关。"
   },
   {
     "id": "q3",
@@ -81,6 +81,6 @@ export const EXAM_ITEMS: ExamItem[] = [
 
 export const EXAM_HINTS: Record<string, string> = {
   "q1": "开头那两样东西，每次都一样吗？",
-  "q2": "他们没动，那是谁动了？",
+  "q2": "模型名是谁决定的？变化发生的时候，这个团队挡得住吗？",
   "q3": "哪个计划，既修了问题，又赶得上日子？"
 };

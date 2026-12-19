@@ -1,3 +1,8 @@
+## 2026-12-20 · CCAR-P Day 18–21 课件把讲解补完整
+
+- `lessons/thirtydays-ccar-p-d18-classroom` 到 `d21` 各从 11、12 页加到 21、22 页。Day 18 评委的几种偏差、七步校准和评估接入发布流程；Day 19 波动、重复跑、配对比较和按 trace 顺序找根因；Day 20 账单四种拆法、缓存命中率、长尾请求、延迟和模型下线的八周迁移；Day 21 四条滥用路径、拦截率和误拦率、三把尺子、审批阈值、拆单、版本绑定和超时。
+- Day 20 换掉两道题，Day 21 换掉两道课堂提问。Day 3–17 统一改一句通用的小测反馈，不再说「看右边」。未配音、未部署。
+
 ## 2026-12-19 · CCDV-F 30 天课件按官方考纲核对
 
 - 把考纲点名的英文名词在课上讲出来：orchestrator、harness、input sanitization、defensive parsing、guardrails、Files API
