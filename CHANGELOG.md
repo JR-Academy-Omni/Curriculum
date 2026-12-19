@@ -7,6 +7,10 @@
 - 新增 `lessons/thirtydays-ccdv-f-d01-classroom`（10 页）和 `thirtydays-ccdv-f-d02-classroom`（11 页）：讲稿按页切好，提问、自评表、报名清单、5 道小测都能点。未配音、未部署。
 - `ccdv-f-cert-pack` Day 2 两次模考改为第 28、31 天，和 Day 29“隔两天以上”一致。
 
+## 2026-12-19 · CCAR-P 30 天课：Day 1、Day 2 互动课件
+
+- 新增 `lessons/thirtydays-ccar-p-d01-classroom`（10 页）和 `lessons/thirtydays-ccar-p-d02-classroom`（11 页）：七个 domain 自评表、退款日志选项排除、报名邮箱、agent 循环、上下文桌子、12 步 trace 贴标签和英文小测都能点。没有配音，未部署，没有登记 `lessons.html`；Day 3–30 还没做。
+
 ## 2026-12-19 · Claude 五门认证课：YouTube 改为推荐观看
 
 - 五门课 30 天里的 75 条官方 YouTube 视频移到每天末尾的「推荐观看」，只留原视频链接，删掉嵌入地址；推荐语改成不看也能完成当天内容。旁白正文和其他官方内容没动。未部署。
