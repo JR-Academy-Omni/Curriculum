@@ -1,5 +1,7 @@
 # CCAR-F 直通包 · 阶段测试选题
 
+> 30 天课（`thirty-days/`）的阶段测和两场模考用的是另一套卷子，在 [`thirty-days/exams/`](thirty-days/exams/README.md)。这一页是自学直通包的选题清单。
+>
 > 两份阶段测试的题目清单。题目全部来自考证匠 CCAR-F 题库里匠人自己出的题（`source: jr-original`），按官方五个域的权重 27 / 18 / 20 / 20 / 15 分配。机器可读版本在同目录的 `stage-tests.json`。
 >
 > 题库位置：`skills-data/certification-quizzes/ccar-f/`（选题时的版本：origin/main 46ddf287）。题干和选项是英文，解析是中文。
