@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d04-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 4 · 选模式：workflow、agent、augmented LLM、Skills",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 4,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-04.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "步骤能事先写成清单，用 workflow，甚至一次调用就够",
+      "Skills 是打包方式，不是一种跑法，用到才加载",
+      "审多 agent 方案问三句：留痕了吗、失败会不会被当成没事、约束传全了吗"
+    ],
+    "quiz": [
+      {
+        "id": "q1-signal",
+        "slideId": "list",
+        "question": "Which requirement is the clearest signal for an agent rather than a workflow?",
+        "questionZh": "哪一条需求最明显地指向 agent，而不是 workflow？",
+        "options": [
+          {
+            "id": "a",
+            "label": "\"Every step must run in the same order, every time.\"",
+            "labelZh": "“每一步都要按同样的顺序，每次都一样。”"
+          },
+          {
+            "id": "b",
+            "label": "\"Each step has to be audited separately by the risk team.\"",
+            "labelZh": "“风控团队要单独审计每一步。”"
+          },
+          {
+            "id": "c",
+            "label": "\"What to check next depends on what the last check shows.\"",
+            "labelZh": "“下一步查什么，要看上一步查到了什么。”"
+          },
+          {
+            "id": "d",
+            "label": "\"The report uses one template.\"",
+            "labelZh": "“报告只用一个模板。”"
+          }
+        ],
+        "answer": "c",
+        "explanation": "路径要靠中间结果决定，事先写不成清单，这才轮到 agent。必须、每次、按顺序，都在说 workflow。",
+        "explanationEn": "When the path depends on intermediate results, it cannot be listed in advance. Words like always and same order point to a workflow."
+      },
+      {
+        "id": "q2-skills",
+        "slideId": "modes",
+        "question": "How do Skills differ from workflows and agents?",
+        "questionZh": "Skills 和 workflow、agent 的区别在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "They package instructions and files; they do not control how steps run",
+            "labelZh": "它打包的是指令和文件，不管步骤怎么跑"
+          },
+          {
+            "id": "b",
+            "label": "They are a faster kind of agent that skips the planning stage",
+            "labelZh": "它是更快的 agent，省掉了规划"
+          },
+          {
+            "id": "c",
+            "label": "They replace tools, so an agent with Skills needs no tools at all",
+            "labelZh": "它代替工具，有了 Skills 就不用工具"
+          },
+          {
+            "id": "d",
+            "label": "They only run on one deployment surface",
+            "labelZh": "它只能在一个部署面上用"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Skills 回答的是东西放哪儿、什么时候拿出来，不回答下一步做什么。",
+        "explanationEn": "Skills answer where the knowledge lives and when it loads, not what happens next."
+      },
+      {
+        "id": "q3-drift",
+        "slideId": "drift",
+        "question": "The same contract yields eight risk items today and five tomorrow, because an agent sometimes skips the comparison step. What is the best fix?",
+        "questionZh": "同一份合同，今天列出八条风险，明天只有五条，因为 agent 有时跳过比对。最好怎么改？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add a sentence to the prompt asking the agent to be more careful",
+            "labelZh": "在 prompt 里加一句，让它更仔细"
+          },
+          {
+            "id": "b",
+            "label": "Let code fix the order of the steps, and let Claude do each one",
+            "labelZh": "让代码定死顺序，每一步由 Claude 来做"
+          },
+          {
+            "id": "c",
+            "label": "Run the agent five times a day and keep the longest list of items",
+            "labelZh": "每天跑五次，留条数最多的那份"
+          },
+          {
+            "id": "d",
+            "label": "Add a second agent that argues with the first",
+            "labelZh": "再加一个 agent 和它辩论"
+          }
+        ],
+        "answer": "b",
+        "explanation": "步骤写得清楚的事，顺序交给代码，Claude 专心把每一步做好。靠叮嘱，它明天还可能跳。",
+        "explanationEn": "When steps are known, code should own the order. Asking nicely does not guarantee the step runs."
+      },
+      {
+        "id": "q4-handoff",
+        "slideId": "demo",
+        "question": "An orchestrator sends a subagent only an alert ID. The subagent searches a month of data and returns noise. What was missing?",
+        "questionZh": "orchestrator 只给 subagent 传了告警 ID。subagent 查了一个月的数据，交回一堆噪音。缺了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A larger context window for the subagent so it can read a month of logs",
+            "labelZh": "给 subagent 更大的上下文，好装下一个月的日志"
+          },
+          {
+            "id": "b",
+            "label": "A retry whenever the result looks long",
+            "labelZh": "结果太长就重试"
+          },
+          {
+            "id": "c",
+            "label": "A second subagent to summarize the noise",
+            "labelZh": "再派一个 subagent 总结噪音"
+          },
+          {
+            "id": "d",
+            "label": "The time window, passed explicitly with the task",
+            "labelZh": "派任务时明确传过去的时间范围"
+          }
+        ],
+        "answer": "d",
+        "explanation": "subagent 看不到你脑子里的前提。只查过去 24 小时这种约束，要一字不落地写进任务里。",
+        "explanationEn": "A subagent cannot see the constraints you did not send. Scope belongs in the task."
+      },
+      {
+        "id": "q5-overuse",
+        "slideId": "pits",
+        "question": "One agent handles a task well. A teammate proposes splitting it into three agents to look more advanced. What is the main cost?",
+        "questionZh": "一个 agent 就能做好的事，同事提议拆成三个，显得更先进。主要的代价是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The task can no longer use any external tools or data",
+            "labelZh": "这个任务再也不能用外部工具和数据"
+          },
+          {
+            "id": "b",
+            "label": "More handoffs, and more places to fail",
+            "labelZh": "多了交接，也多了出错的地方"
+          },
+          {
+            "id": "c",
+            "label": "The company must buy a separate licence for each one of the agents",
+            "labelZh": "公司要为每个 agent 单独买许可"
+          },
+          {
+            "id": "d",
+            "label": "There is none, since more agents are always more accurate",
+            "labelZh": "没有代价，agent 越多越准"
+          }
+        ],
+        "answer": "b",
+        "explanation": "拆成三个，多出来的是两个交接点，每个点都可能丢信息。能一个做好，就别拆。",
+        "explanationEn": "Every split adds handoffs, and every handoff can lose information."
+      }
+    ],
+    "next": "Day 5 · 选部署面和 agent 运行时"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "别急着上 agent",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接着昨天",
+          "text": "欢迎回来。昨天把活分好了，今天往下走一层：交给 Claude 的那几步，用什么样子搭起来。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "最贵的错误",
+          "text": "这两年大家张口就是 agent，好像不做一个就落伍了。可是这门考试，偏偏爱考这里不该用 agent。选错模式，系统难测、难查、还贵，根子都在这一步。"
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "四样东西摆上桌",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "modes-01",
+          "title": "一次调用",
+          "text": "先把四样东西摆上桌。第一样，augmented LLM，增强的单次调用。问一个问题，带着查来的资料答一次，完事。简单，便宜，好排查。"
+        },
+        {
+          "id": "modes-02",
+          "title": "workflow",
+          "text": "第二样，workflow。像火车，轨道你提前铺好，代码管顺序。每一站可以请 Claude 干活，但下一站去哪，它说了不算。"
+        },
+        {
+          "id": "modes-03",
+          "title": "agent",
+          "text": "第三样，agent。像走迷宫，走到岔路口，它自己看着办。线上出了故障，你没法提前写死要看哪几个日志，这种活适合它。代价是更贵，也更难测。"
+        },
+        {
+          "id": "modes-04",
+          "title": "Skills",
+          "text": "第四样，Skills。它不是跑法，是一个工具包。指令、脚本、参考资料装在一起，要用的时候才打开，平时不占地方。"
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "title": "写得成清单吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "list-01",
+          "title": "只问一句话",
+          "text": "怎么选？只问自己一句话：开工之前，这活的步骤写得成清单吗？我们拿两件事试试。"
+        },
+        {
+          "id": "list-02",
+          "title": "发票能写",
+          "text": "处理发票，抽字段，比对采购单，标出对不上的。三行写完了。那就用 workflow。"
+        },
+        {
+          "id": "list-03",
+          "title": "故障写不下去",
+          "text": "再看排查一个从没见过的故障。第一行，看日志。第二行呢，得看日志里有什么。清单写不下去了，这才轮到 agent。"
+        },
+        {
+          "id": "list-04",
+          "title": "灵活要付钱",
+          "text": "有人会说，agent 灵活呀，万一以后需求变了呢。灵活是要付钱的，每多绕一圈，就多一次调用，多一个会出错的地方。"
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "title": "同一份合同，两个结果",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "drift-01",
+          "title": "agent 版",
+          "text": "来感受一下差别。假设一个团队用 agent 审合同，抽条款、比模板、写风险，先做什么让它自己定。你点一下再跑一次。"
+        },
+        {
+          "id": "drift-02",
+          "title": "为什么少了",
+          "text": "第一次八条，再跑五条。法务问，怎么少了三条？因为它这回心情好，跳过了比模板那一步。",
+          "tone": "humor"
+        },
+        {
+          "id": "drift-03",
+          "title": "workflow 版",
+          "text": "换成 workflow 再跑。三步还是 Claude 做，顺序由代码定，跑几次都是八条。哪一步出错，也一眼看得见。"
+        }
+      ]
+    },
+    {
+      "id": "pits",
+      "title": "拆开以后，坑在哪",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pits-01",
+          "title": "为什么要拆",
+          "text": "有些活确实大，你请一个 orchestrator 当总调度，下面派几个 subagent。考试不太问怎么拆，它问拆完以后哪里会漏。"
+        },
+        {
+          "id": "pits-02",
+          "title": "没留痕",
+          "text": "第一个坑，没留痕。subagent 交回一句没发现异常。它查了什么、漏了什么？没有记录，谁也说不清。"
+        },
+        {
+          "id": "pits-03",
+          "title": "失败被吞掉",
+          "text": "第二个坑最危险，失败被吞掉。它超时了，什么也没查成，交回来却是一张白纸。总调度一看，哦，没问题。"
+        },
+        {
+          "id": "pits-04",
+          "title": "交接丢信息",
+          "text": "第三个坑，交接丢信息。你心里想的是查过去 24 小时，嘴上只说了句去查日志，它就给你翻了一个月。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "客服打标签",
+          "text": "问你一个问题。客服每天有几千条对话，要读一遍，打上 12 个类别里的一个标签，一条对话做一次就完。右边是这件活的样子，你在左边选。"
+        }
+      ],
+      "practice": {
+        "id": "tag-mode",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，一次调用就够了。读进去，给个标签，没有第二步。别给一步就能干完的活，搭一整条铁路。"
+          },
+          "wrong:agent": {
+            "text": "它没有岔路口要选呀，读完，贴标签，就结束了。用 agent，你会多付好多钱，标签还可能每天不一样。再选一次。"
+          },
+          "wrong:multi": {
+            "text": "12 个类别，不等于要 12 个帮手。它们读的是同一段对话，读 12 遍，你就付 12 遍的钱。再选一次。"
+          },
+          "other": {
+            "text": "数一数，这件活一共有几步？"
+          },
+          "revealed": {
+            "text": "答案是一次调用。只有一步，读完就贴标签。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "画一张出错路线图",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "看着挺漂亮",
+          "text": "我们来审一个方案。来了一条安全告警，总调度派出三个 subagent。一个查网络日志，一个查登录记录，一个查最近的部署，再汇总给工程师。"
+        },
+        {
+          "id": "demo-02",
+          "title": "先让它坏一次",
+          "text": "看着挺漂亮吧？审这种图，我不看它正常怎么跑，我先让它坏一次。点一下网络日志，让它超时。"
+        },
+        {
+          "id": "demo-03",
+          "title": "坏消息变成好消息",
+          "text": "你顺着箭头看，它超时，返回空结果。到了总调度那儿，变成网络日志无异常，到了工程师手里，就成了一切正常。坏消息走了一路，变成好消息了。"
+        },
+        {
+          "id": "demo-04",
+          "title": "补上三处",
+          "text": "现在把三处补上。失败要写明是失败，每个 subagent 查了什么，都记下来，告警的时间范围，派任务时一起传过去。再让它坏一次，这回结论里老老实实写着，网络日志没查成。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "五件事",
+          "text": "轮到你了。左边一张卡就是一件活，右边选一选怎么搭，再选一句理由。前四张选模式，最后一张是个多 agent 的方案，找它漏在哪。"
+        },
+        {
+          "id": "practice-02",
+          "title": "犹豫的时候",
+          "text": "拿不准，就回到那句话：开工之前，写得成清单吗？写得成，别交给 agent 自己定。"
+        }
+      ],
+      "practice": {
+        "id": "pick-mode",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "五张全对。尤其最后一张，你看出了那句无异常是假的。审方案的时候，这一眼很值钱。"
+          },
+          "wrong:steps": {
+            "text": "再读一遍左边，它的步骤事先写得出来吗？写得出来，就不用它自己找路。"
+          },
+          "wrong:agent": {
+            "text": "这个故障谁也没见过，第二步查什么，得看第一步查到了什么。清单是写不下去的。"
+          },
+          "wrong:pack": {
+            "text": "它说的不是怎么跑，是一大堆规范放哪儿。想想哪一样是用到才打开的。"
+          },
+          "wrong:swallow": {
+            "text": "看最后那句无异常。它真的查过了，还是根本没权限查？"
+          },
+          "wrong:reason": {
+            "text": "模式选对了，理由再想想。左边卡片上，哪一句话让你选它？"
+          },
+          "other": {
+            "text": "这张卡的两个问题都选上，再点对一下。"
+          },
+          "revealed": {
+            "text": "五张卡的答案都摆好了，你一张一张翻，看看右边那句理由。"
+          }
+        }
+      }
+    },
+    {
+      "id": "traps",
+      "title": "听话听音",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "traps-01",
+          "title": "信号词",
+          "text": "考场上，题干里会漏口风。每次都按同样的顺序，必须可预测，那是在说 workflow。"
+        },
+        {
+          "id": "traps-02",
+          "title": "另外三句",
+          "text": "事先不知道要查什么，那是 agent。规范很长，只有部分任务用得上，那是 Skills。查一下资料、答一个问题，一次调用就够。你点点看。"
+        },
+        {
+          "id": "traps-03",
+          "title": "大总管",
+          "text": "还有一种图要小心，总调度手里攥着二十个工具，又规划又动手又汇总。桌子很快就堆满了。让它只管派活和汇总，脏活交下去。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "来三道英文小题。先在题干里找那句口风，再看选项。"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。以后听到那就上 agent 吧，你先问一句：步骤写得成清单吗？"
+          },
+          "wrong:q1": {
+            "text": "再读一遍题干的第二句话，步骤会变吗？"
+          },
+          "wrong:q2": {
+            "text": "空结果传到 orchestrator 手里，它分得出是没查到，还是没查成吗？"
+          },
+          "wrong:q3": {
+            "text": "大多数任务根本用不上这 40 页，那什么时候再把它拿出来？"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "一句话",
+          "text": "今天就带走一句话：步骤写得成清单吗？写得成，代码定顺序。写不成，才请 agent。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面有官方的文章和一个现场讲座，讲座有点长，想看现场怎么取舍，再点开。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "明天",
+          "text": "明天信息量大一点，选部署面和运行时，一句数据不能出境，就能定下大半个答案。今天先找一件你手上的活，试着把步骤写成清单，看看写到第几行卡住。"
+        }
+      ]
+    }
+  ]
+}

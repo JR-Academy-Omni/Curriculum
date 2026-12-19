@@ -68,7 +68,7 @@ export function ExamQuiz({ practiceId, items, hints }: { practiceId: string; ite
   };
 
   return (
-    <div className="quiz">
+    <div className={`quiz${zh ? " with-zh" : ""}`}>
       <div className="quiz-main">
         <div className="quiz-top">
           <div className="quiz-dots" role="group" aria-label="题号">
