@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d13-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 13 · 选检索架构",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 13,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-13.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "RAG 只是三个选项里的一个",
+      "看语料多大、多久变、问题要几步",
+      "建了索引，就配上下文说明和兜底"
+    ],
+    "quiz": [
+      {
+        "id": "q1-small",
+        "slideId": "three",
+        "question": "A knowledge base is about 60 pages and rarely changes. What is the simplest thing to try first?",
+        "questionZh": "一个知识库大约六十页，很少变。最先试哪个最简单的办法？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Include all of it in the prompt",
+            "labelZh": "全部放进 prompt"
+          },
+          {
+            "id": "b",
+            "label": "Build a vector index with several rerankers",
+            "labelZh": "建向量索引，再加几层重排"
+          },
+          {
+            "id": "c",
+            "label": "Ask users to search it on their own first",
+            "labelZh": "让用户自己先搜一遍"
+          },
+          {
+            "id": "d",
+            "label": "Cut it into single sentences and index every one",
+            "labelZh": "切成一句一句，每句都建索引"
+          }
+        ],
+        "answer": "b",
+        "explanation": "资料小，就整本给它，什么都不用搭。",
+        "explanationEn": "Small, stable material can simply go into the prompt, with no retrieval system to maintain."
+      },
+      {
+        "id": "q2-hybrid",
+        "slideId": "chunk",
+        "question": "Users type exact error codes, but semantic search returns only loosely related pages. What should be added?",
+        "questionZh": "用户会输入准确的错误代码，语义检索却只返回沾点边的页面。该加什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A higher temperature for the answers",
+            "labelZh": "把回答的 temperature 调高"
+          },
+          {
+            "id": "b",
+            "label": "A longer list of example questions",
+            "labelZh": "更长的示例问题列表"
+          },
+          {
+            "id": "c",
+            "label": "Keyword search alongside the semantic one",
+            "labelZh": "在语义检索旁边，再加上关键词检索"
+          },
+          {
+            "id": "d",
+            "label": "A friendlier greeting on the search page",
+            "labelZh": "搜索页上加一句更亲切的问候"
+          }
+        ],
+        "answer": "d",
+        "explanation": "准确的代码、型号、版本名，关键词一抓一个准。",
+        "explanationEn": "Keyword matching catches exact strings such as error codes that embeddings can miss."
+      },
+      {
+        "id": "q3-fresh",
+        "slideId": "pick",
+        "question": "Why can a prebuilt index be a poor fit for files that change dozens of times a day?",
+        "questionZh": "一天改几十次的文件，为什么不太适合用提前建好的索引？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Results may come from a version that no longer exists",
+            "labelZh": "搜出来的，可能是早就不存在的旧版本"
+          },
+          {
+            "id": "b",
+            "label": "An index can only hold documents in English",
+            "labelZh": "索引只能放英文文档"
+          },
+          {
+            "id": "c",
+            "label": "The model refuses to read files that changed today",
+            "labelZh": "模型不肯读今天改过的文件"
+          },
+          {
+            "id": "d",
+            "label": "Indexes must be deleted after every question",
+            "labelZh": "每回答一个问题就得删掉索引"
+          }
+        ],
+        "answer": "a",
+        "explanation": "索引是拍下来的照片，文件天天变，照片很快就旧了。",
+        "explanationEn": "An index is a snapshot, so fast-changing sources drift away from it."
+      },
+      {
+        "id": "q4-eval",
+        "slideId": "exam",
+        "question": "Retrieval finds the right pages, yet answers are still wrong. What does this suggest about evaluation?",
+        "questionZh": "检索找对了页面，回答却还是错的。这说明评估该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The pages are too well written for a model",
+            "labelZh": "页面写得太好，模型读不了"
+          },
+          {
+            "id": "b",
+            "label": "Check both what was found and what was finally said",
+            "labelZh": "找到了什么，和最后说了什么，两头都要看"
+          },
+          {
+            "id": "c",
+            "label": "Retrieval should no longer be measured at all",
+            "labelZh": "以后不用再量检索了"
+          },
+          {
+            "id": "d",
+            "label": "Only count the number of pages returned for each question",
+            "labelZh": "只数每个问题返回了多少页"
+          }
+        ],
+        "answer": "c",
+        "explanation": "找对了，不等于用对了。两头分开量，才知道哪一段坏了。",
+        "explanationEn": "Good retrieval does not guarantee a good answer, so measure the two separately."
+      },
+      {
+        "id": "q5-cost",
+        "slideId": "chase",
+        "question": "What is the main price of letting an agent search step by step?",
+        "questionZh": "让 agent 一步步去找，主要的代价是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "More calls, more time and more tokens",
+            "labelZh": "调用更多，时间更长，token 更费"
+          },
+          {
+            "id": "b",
+            "label": "It can only open one file per day",
+            "labelZh": "它一天只能打开一个文件"
+          },
+          {
+            "id": "c",
+            "label": "It always needs a vector database as well",
+            "labelZh": "它总得再配一个向量库"
+          },
+          {
+            "id": "d",
+            "label": "Nobody can limit how many steps it takes",
+            "labelZh": "没人能限制它走多少步"
+          }
+        ],
+        "answer": "b",
+        "explanation": "一步步追，当然慢一点，贵一点，所以要给它设个上限。",
+        "explanationEn": "Agentic search trades speed and cost for the ability to follow a trail, so cap the steps."
+      }
+    ],
+    "next": "Day 14 · 连接方式：MCP、直接 API/CLI、agent-to-agent"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "先别急着建库",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "默认答案",
+          "text": "欢迎回来。今天聊找资料。这两年很多人一开口就是，我们做个 RAG 吧。资料长什么样，还没看呢。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "三个里的一个",
+          "text": "可是考纲写得明明白白，要你在三种做法里选。RAG 只是其中一个。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "找一本书",
+          "text": "就好比你要查一句话。有人把整本书端上桌，有人翻索引卡，有人满屋子追线索。看是什么书，对吧？",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "title": "三种找法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "three-01",
+          "title": "整本端上来",
+          "text": "第一种，整本端上来。五十页的员工手册，全放进上下文，从头到尾它都看得见。"
+        },
+        {
+          "id": "three-02",
+          "title": "官方的建议",
+          "text": "多大算小呢？你记个大概，官方文章里说，二十万 token 以内，差不多五百页，可以直接全放进去。"
+        },
+        {
+          "id": "three-03",
+          "title": "翻索引卡",
+          "text": "第二种，提前切块，建好索引，一问就翻卡片。资料成千上万，又要秒回，选它。"
+        },
+        {
+          "id": "three-04",
+          "title": "追线索",
+          "text": "第三种，什么都不提前建，给它搜索和读文件的工具，自己去追。慢一点，可它会拐弯。"
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "看三件事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pick-01",
+          "title": "三个问题",
+          "text": "怎么选？问三件事。资料多大，多久变一次，问题要几步才能找到。你自己拨一拨，看答案怎么变。"
+        },
+        {
+          "id": "pick-02",
+          "title": "大就 RAG 吗",
+          "text": "很多人卡在这儿，资料大，就一定是 RAG 吗？你把最后一个，拨到一步步追。看，变了。"
+        },
+        {
+          "id": "pick-03",
+          "title": "两秒和半小时",
+          "text": "再想想急不急。客户等着你回话，两秒都嫌长。半夜跑的任务，慢慢追，没人催。"
+        }
+      ]
+    },
+    {
+      "id": "chunk",
+      "title": "切掉的名字",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "chunk-01",
+          "title": "一张纸片",
+          "text": "真选了 RAG，有个坑一定会遇到。你看这张纸片，本季度收入增长百分之三。哪家公司？哪个季度？"
+        },
+        {
+          "id": "chunk-02",
+          "title": "找不到它",
+          "text": "名字在上一页，切的时候，剪掉了。你搜这家公司第二季度的收入，它明明就是答案，却没人认得它。"
+        },
+        {
+          "id": "chunk-03",
+          "title": "补一句",
+          "text": "办法很朴素，建索引之前，给每张纸片补一句，它从哪儿来。这就叫 contextual retrieval。"
+        },
+        {
+          "id": "chunk-04",
+          "title": "官方的数字",
+          "text": "官方自己测过，再配上关键词检索，没找到的情况，少了将近一半。一句说明，很值。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "没找到的药",
+          "text": "来，问你一个。医生查一种药的剂量，检索回来的几段，相关度都很低，没有一段像。这时候，系统该说什么？"
+        }
+      ],
+      "practice": {
+        "id": "no-hit",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，没找到，就说没找到。在这种地方，老实比聪明重要得多。"
+          },
+          "wrong:guess": {
+            "text": "凭印象说剂量，这可是要出事的。它说得越流利，越吓人。再选一次。"
+          },
+          "wrong:best": {
+            "text": "最像的那段，其实一点都不像。拿出来，医生还以为是真的。再选一次。"
+          },
+          "other": {
+            "text": "相关度很低，说明手里没有资料。没有资料，还能答剂量吗？"
+          },
+          "revealed": {
+            "text": "答案是，直说没找到，请医生核对药名，或者去找药师。"
+          }
+        }
+      }
+    },
+    {
+      "id": "chase",
+      "title": "追一个超时",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "chase-01",
+          "title": "偶尔超时",
+          "text": "我来演示追线索。工程师问，这个接口，为什么偶尔超时？你想想，要是你自己查，第一步去哪儿？"
+        },
+        {
+          "id": "chase-02",
+          "title": "第一步",
+          "text": "我会先找到接口的入口。它调用了库存服务。好，下一步去哪儿，有了。"
+        },
+        {
+          "id": "chase-03",
+          "title": "第二步",
+          "text": "打开库存服务，里面有一句查询。看着挺正常的，可它是什么时候写的呢？"
+        },
+        {
+          "id": "chase-04",
+          "title": "第三步",
+          "text": "翻提交记录，三天前，有人去掉了一个缓存。你看，就是它。"
+        },
+        {
+          "id": "chase-05",
+          "title": "三张卡片",
+          "text": "要是用 RAG，一次给你三张卡片，入口也许在里面，可三天前那次改动呢？它不知道要往那儿看。"
+        },
+        {
+          "id": "chase-06",
+          "title": "上限",
+          "text": "所以这个我选追线索，再给它一个上限。走到头还没找到，就把查到的，交给工程师接着看。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "三套资料",
+          "text": "轮到你了。三套资料，每套选一种找法，再选个理由，定一个兜底。"
+        },
+        {
+          "id": "practice-02",
+          "title": "先问三句",
+          "text": "先问那三句，多大，多久变，要几步。药品那一套，兜底多想一秒，那可是剂量。"
+        }
+      ],
+      "practice": {
+        "id": "pick-search",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三套都对了。你没有一上来就建库，这一点，很多做了两年的人都没做到。"
+          },
+          "wrong:way": {
+            "text": "找法再想想。它多大？一步能找到，还是要追？"
+          },
+          "wrong:why": {
+            "text": "找法对了，可理由不是这个。题目里哪句话，让你这么选的？"
+          },
+          "wrong:back": {
+            "text": "兜底再想想。找不到的时候，用户会看到什么？"
+          },
+          "other": {
+            "text": "还有没选的，一套一套来。"
+          },
+          "revealed": {
+            "text": "都填好了，你对照着看看每一套的理由。"
+          }
+        }
+      }
+    },
+    {
+      "id": "exam",
+      "title": "圈三样",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "title": "两个月",
+          "text": "假设有个团队，二十份政策，切块，建库，调参数，折腾了两个月，还是经常答不全。"
+        },
+        {
+          "id": "exam-02",
+          "title": "全放进去",
+          "text": "后来有人说，加起来也没多少，干脆全放进去试试？嘿，跨好几份的问题，也能答了。"
+        },
+        {
+          "id": "exam-03",
+          "title": "圈出来",
+          "text": "所以读题的时候，你先圈三样，多大，多久变，问题是找一处，还是要追。圈完，答案就出来一半。"
+        },
+        {
+          "id": "exam-04",
+          "title": "两头看",
+          "text": "还有一个坑，只盯着检索准不准。找对了，它也可能没用好，所以最后那句回答，也要一起看。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "三道英文小题，一个场景一种找法。你先圈大小，再圈问题长什么样。"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。以后谁张口就说做个 RAG，你先问他，资料有多大？"
+          },
+          "wrong:q1": {
+            "text": "两处都得看到，才能比。谁能保证两处都在？"
+          },
+          "wrong:q2": {
+            "text": "这一块缺了什么，搜索的人才找不到它？"
+          },
+          "wrong:q3": {
+            "text": "工程师自己查的时候，是一次找齐，还是边看边追？"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "小的，整本给。大的，翻卡片，记得给卡片写上名字。要追的，让它自己去追，给个上限。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面那篇官方文章写得特别好，你有空一定看看。带图，不难。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "明天",
+          "text": "明天聊连接，外面的系统，到底怎么接进来。做完小测，喝口水，歇会儿。"
+        }
+      ]
+    }
+  ]
+}

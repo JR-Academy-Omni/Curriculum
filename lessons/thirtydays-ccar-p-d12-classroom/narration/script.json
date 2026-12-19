@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d12-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 12 · 凭证暴露和能力越权",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 12,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-12.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "凭证不进上下文，由执行层带上",
+      "每个系统一把专用的小钥匙",
+      "agent 替谁办事，就按谁的权限来"
+    ],
+    "quiz": [
+      {
+        "id": "q1-leak",
+        "slideId": "context",
+        "question": "Why is a credential in the context a risk even if no user ever asks for it?",
+        "questionZh": "就算没有用户问起，凭证放在上下文里为什么还是有风险？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It can spread to logs, caches and evaluation data",
+            "labelZh": "它会跟着进日志、缓存和评估数据"
+          },
+          {
+            "id": "b",
+            "label": "It makes every answer slower by several minutes",
+            "labelZh": "它会让每次回答慢好几分钟"
+          },
+          {
+            "id": "c",
+            "label": "It stops the model from calling any other tools",
+            "labelZh": "它会让模型没法调用别的工具"
+          },
+          {
+            "id": "d",
+            "label": "It changes the price of every output token",
+            "labelZh": "它会改变每个输出 token 的价格"
+          }
+        ],
+        "answer": "b",
+        "explanation": "上下文会被记下来，会被拿去用，凭证就跟着到处跑。",
+        "explanationEn": "Context is logged, cached and reused, so a secret placed there travels with it."
+      },
+      {
+        "id": "q2-blast",
+        "slideId": "master",
+        "question": "Three integrations share one administrator account, and one tool has a bug. What is the worst part?",
+        "questionZh": "三个集成共用一个管理员账号，其中一个工具有漏洞。最糟的是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only that one tool needs to be paused for a day",
+            "labelZh": "只需要把那一个工具停一天"
+          },
+          {
+            "id": "b",
+            "label": "The damage can reach all three systems at once",
+            "labelZh": "三个系统会一起跟着遭殃"
+          },
+          {
+            "id": "c",
+            "label": "The bug becomes harder to describe in a ticket",
+            "labelZh": "这个漏洞在工单里更难描述"
+          },
+          {
+            "id": "d",
+            "label": "The administrator must log in twice each morning",
+            "labelZh": "管理员每天早上要登录两次"
+          }
+        ],
+        "answer": "c",
+        "explanation": "一把钥匙开所有的门，丢一次，就是丢全部。",
+        "explanationEn": "A shared administrator credential turns one small fault into access to everything."
+      },
+      {
+        "id": "q3-fields",
+        "slideId": "demo",
+        "question": "A CRM tool returns bank account numbers that the agent never uses. What should be done?",
+        "questionZh": "CRM 工具会返回 agent 从来用不到的银行账号。该怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Remove those fields before the result reaches the model",
+            "labelZh": "在结果交给模型之前，把这些字段去掉"
+          },
+          {
+            "id": "b",
+            "label": "Ask the model to skip over them while reading",
+            "labelZh": "让模型读的时候跳过去"
+          },
+          {
+            "id": "c",
+            "label": "Keep them in case someone asks about them later",
+            "labelZh": "留着，万一以后有人问呢"
+          },
+          {
+            "id": "d",
+            "label": "Show them to the user in a smaller font",
+            "labelZh": "用小一点的字显示给用户"
+          }
+        ],
+        "answer": "a",
+        "explanation": "用不到的敏感字段，在执行层就摘掉，模型没见过，也就说不出去。",
+        "explanationEn": "Filter sensitive fields at the execution layer so they never enter the context."
+      },
+      {
+        "id": "q4-env",
+        "slideId": "review",
+        "question": "An agent can run shell commands on a server whose environment variables hold several keys. What is the concern?",
+        "questionZh": "一个 agent 能在服务器上跑命令，而这台服务器的环境变量里放着好几个 key。要担心什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Commands will run in the wrong time zone",
+            "labelZh": "命令会跑在错误的时区"
+          },
+          {
+            "id": "b",
+            "label": "The keys will expire as soon as a command runs",
+            "labelZh": "一跑命令，key 就会过期"
+          },
+          {
+            "id": "c",
+            "label": "It can read keys it does not need",
+            "labelZh": "它能读到自己用不着的 key"
+          },
+          {
+            "id": "d",
+            "label": "Nothing, because environment variables are always encrypted",
+            "labelZh": "不用担心，环境变量一定是加密的"
+          }
+        ],
+        "answer": "d",
+        "explanation": "能跑命令，就能把环境变量打印出来。用不着的 key，别放在它够得着的地方。",
+        "explanationEn": "An agent with a shell can print environment variables, so keep unneeded secrets out of its reach."
+      },
+      {
+        "id": "q5-review",
+        "slideId": "review",
+        "question": "In a security review someone asks how customers are kept apart. Which answer would hold up?",
+        "questionZh": "安全评审上有人问，客户之间的数据怎么隔开。哪个回答站得住？",
+        "options": [
+          {
+            "id": "a",
+            "label": "\"No customer has complained about this so far.\"",
+            "labelZh": "“到现在还没有客户投诉过。”"
+          },
+          {
+            "id": "b",
+            "label": "\"Every query is limited to the signed-in customer by our data layer.\"",
+            "labelZh": "“每次查询，数据层都只给当前登录的客户。”"
+          },
+          {
+            "id": "c",
+            "label": "\"The model has been told to respect privacy.\"",
+            "labelZh": "“我们告诉过模型要尊重隐私。”"
+          },
+          {
+            "id": "d",
+            "label": "\"We use a very capable model, so it rarely makes mistakes.\"",
+            "labelZh": "“我们用的模型很强，很少出错。”"
+          }
+        ],
+        "answer": "c",
+        "explanation": "评审要听的是硬控制，不是相信它会听话。",
+        "explanationEn": "Isolation must be enforced in the data layer, not requested from the model."
+      }
+    ],
+    "next": "Day 13 · 选检索架构"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "它把钥匙报出来了",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "谁的钥匙",
+          "text": "欢迎回来。昨天我们给 agent 收钥匙，今天看钥匙放在哪儿，又是谁的钥匙。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "报出来了",
+          "text": "假设有个内部助手，为了图省事，管理员的 key 直接写进了 system prompt。有人好奇，问了它一句，你用的是什么 key 呀？"
+        },
+        {
+          "id": "welcome-03",
+          "title": "真诚",
+          "text": "它特别真诚，一个字不差，全报出来了。你笑了吧？这种坑，今天我们挨个排一遍。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "别让它看见",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "context-01",
+          "title": "第一条",
+          "text": "第一条，凭证，永远不要进上下文。你看左边，key 写在说明书里，它看得见，就可能说出去。"
+        },
+        {
+          "id": "context-02",
+          "title": "跟着到处跑",
+          "text": "还不止这样。上下文会进日志，会进缓存，会被拿去做评估。一把钥匙，复印了好几份。"
+        },
+        {
+          "id": "context-03",
+          "title": "执行层带上",
+          "text": "换个做法。模型只说，我要查这个订单。你的代码在执行的时候，才去取钥匙，带上，开门。"
+        },
+        {
+          "id": "context-04",
+          "title": "它不知道",
+          "text": "从头到尾，它都不知道钥匙长什么样。不知道，自然说不出去。你切过去，再问它一遍试试。"
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "title": "一把万能钥匙",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "master-01",
+          "title": "管理员账号",
+          "text": "第二类坑，所有系统，共用一个管理员账号。方便是真方便，一把钥匙，全都能开。"
+        },
+        {
+          "id": "master-02",
+          "title": "漏洞",
+          "text": "可要是邮件工具出了个漏洞呢？你点一下，三扇门，一起开了。"
+        },
+        {
+          "id": "master-03",
+          "title": "小钥匙",
+          "text": "换成每个系统一把专用的小钥匙，够用就行。再出事，换掉那一把，别的门照常上班。"
+        }
+      ]
+    },
+    {
+      "id": "behalf",
+      "title": "替谁在查",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "behalf-01",
+          "title": "最隐蔽",
+          "text": "第三类最隐蔽，考题也特别爱考，叫替用户越权。你别急，我慢慢说。"
+        },
+        {
+          "id": "behalf-02",
+          "title": "小林的问题",
+          "text": "小林刚入职，想看项目的预算。他自己打不开，可 agent 用的是服务账号，什么都能看，顺手就给他了。"
+        },
+        {
+          "id": "behalf-03",
+          "title": "单看没毛病",
+          "text": "你单看哪一步，都没毛病。毛病出在，agent 看得见的，比提问的人多。"
+        },
+        {
+          "id": "behalf-04",
+          "title": "按本人的来",
+          "text": "所以替谁办事，就用谁的身份去查。他能看三份，agent 就只能拿到三份。"
+        },
+        {
+          "id": "behalf-05",
+          "title": "多家公司",
+          "text": "几家公司共用一套系统，更要小心。是哪家的，从登录身份里取，不让模型填。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "日历密码",
+          "text": "来，问你一个。agent 要帮用户看日历，团队的方案是，让用户把日历密码发在聊天里，agent 记着，每次带上。你会怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "calendar",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，用户授权一次，令牌留在应用那一层。密码，它一个字都没见过。"
+          },
+          "wrong:memory": {
+            "text": "记到 memory 里，只是换了个抽屉，它还是看得见，而且留得更久。再选一次。"
+          },
+          "wrong:delete": {
+            "text": "用完就忘，听着挺好。可那条消息已经进了对话，进了日志，忘不掉的。再选一次。"
+          },
+          "other": {
+            "text": "想想第一条，凭证能不能出现在对话里？"
+          },
+          "revealed": {
+            "text": "答案是让用户授权一次。令牌留在应用层，执行的时候带上，模型全程不碰。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "审一张集成图",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "四条线",
+          "text": "我来审一张图，销售助手，接了四个系统。我的习惯是，对着每条线问一句，这条线上，是谁的身份？"
+        },
+        {
+          "id": "demo-02",
+          "title": "企业信息",
+          "text": "先看企业信息查询，key 写在工具描述里。这是第一类，搬进密钥管理服务，执行时再带上。"
+        },
+        {
+          "id": "demo-03",
+          "title": "三条共用",
+          "text": "再看邮件，和 CRM、合同库用的是同一个管理员账号。这是第二类，拆开，一人一把。"
+        },
+        {
+          "id": "demo-04",
+          "title": "合同库",
+          "text": "合同库，最难发现。提问的是销售，初级销售看不到大客户合同，可 agent 全看得到。你看，两边对不上。"
+        },
+        {
+          "id": "demo-05",
+          "title": "用不到的字段",
+          "text": "最后是 CRM，返回里带着身份证号。它用得着吗？用不着，交给它之前，先摘掉。"
+        },
+        {
+          "id": "demo-06",
+          "title": "没有一条",
+          "text": "四处，四条改法。你发现没有，没有一条是在说明书里叮嘱它。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "圈出五处",
+          "text": "轮到你了。这个客服 agent 接了四个系统，里面藏着五处风险。点你觉得不对劲的那一条，再给它选个修法。"
+        },
+        {
+          "id": "practice-02",
+          "title": "看三样",
+          "text": "看三样，用的是谁的凭证，谁在填参数，返回了什么。不着急，一张卡一张卡地看。"
+        }
+      ],
+      "practice": {
+        "id": "find-creds",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "五处都找到了，修法也都落在代码里。你刚才做的，就是一次像样的安全评审。"
+          },
+          "wrong:fine": {
+            "text": "这一条没问题，它已经够小心了。再看看别的，谁的凭证，谁在填，返回了什么？"
+          },
+          "wrong:prompt": {
+            "text": "叮嘱它一句，它大多数时候会听。可安全这件事，不能靠大多数时候。换个修法。"
+          },
+          "other": {
+            "text": "还有没找到的，再看看，别漏。"
+          },
+          "revealed": {
+            "text": "五处都标出来了，你看看每一处是怎么修的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "review",
+      "title": "安全评审四问",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "review-01",
+          "title": "会问什么",
+          "text": "假设你的 agent 要上线了，安全同事坐在你对面。他多半会问这四句，你先想想自己怎么答，再翻开看。"
+        },
+        {
+          "id": "review-02",
+          "title": "别这么答",
+          "text": "第一句，钥匙放哪儿？你要是说，写在 prompt 里，这个会基本就散了。"
+        },
+        {
+          "id": "review-03",
+          "title": "环境变量",
+          "text": "有人说，那放环境变量总行了吧？要是 agent 能跑命令，它一样读得到。用不着的，别放在它够得着的地方。"
+        },
+        {
+          "id": "review-04",
+          "title": "搬到纸上",
+          "text": "考试其实就是把这个会，搬到了纸上。凭证在哪，是谁的身份，谁在填参数，圈出这三样，答案就近了。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "三道英文小题。你读到靠叮嘱、靠提醒的选项，先放一放，找那个写在代码里的。"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。下次安全评审，你可以坐第一排了。"
+          },
+          "wrong:q1": {
+            "text": "哪个选项里，模型根本见不到这个 key？"
+          },
+          "wrong:q2": {
+            "text": "把提问的人能看的，和 agent 能看的，并排放一放。"
+          },
+          "wrong:q3": {
+            "text": "谁在填这个参数？用户能不能影响它？"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三句话",
+          "text": "三句话带走。钥匙不进上下文，一个系统一把，替谁办事就按谁的权限。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面官方那篇，专门讲怎么让 agent 碰不到凭证，你感兴趣可以翻翻。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "明天",
+          "text": "明天换个轻松点的话题，怎么找资料。做完小测，今天就到这儿，辛苦啦。"
+        }
+      ]
+    }
+  ]
+}

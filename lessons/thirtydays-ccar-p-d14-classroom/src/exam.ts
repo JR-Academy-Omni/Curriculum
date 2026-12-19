@@ -1,0 +1,86 @@
+import type { ExamItem } from "./components/play";
+
+// The three English items on the quiz page. Written by JR Academy.
+export const EXAM_ITEMS: ExamItem[] = [
+  {
+    "id": "q1",
+    "question": "Agents from four teams must all read and update tickets in one ticketing system. Which connection fits best?",
+    "questionZh": "四个团队的 agent 都要读写同一个工单系统。哪种连接方式最合适？",
+    "options": [
+      {
+        "label": "Separate API functions written and maintained by each team",
+        "labelZh": "每个团队各写各的 API 函数，各自维护"
+      },
+      {
+        "label": "One shared MCP server that manages tools, permissions and audit",
+        "labelZh": "一个共用的 MCP server，统一管工具、权限和审计"
+      },
+      {
+        "label": "Shell access to the ticketing database for every agent",
+        "labelZh": "给每个 agent 开通工单数据库的命令行"
+      },
+      {
+        "label": "Users paste the ticket details into the chat whenever an agent needs them",
+        "labelZh": "agent 要用时，让用户把工单内容贴进聊天"
+      }
+    ],
+    "answer": 1,
+    "explanation": "四个团队接同一个系统，收到一处来管。改一次，大家都跟着好。"
+  },
+  {
+    "id": "q2",
+    "question": "The finance team owns the approval rules and runs its own approval agent. Your operations agent needs approvals. What is the best integration?",
+    "questionZh": "审批规则归财务团队管，他们有自己的审批 agent。你的运营 agent 需要审批。最好怎么接？",
+    "options": [
+      {
+        "label": "Give your agent write access to the finance system so it can finish quickly",
+        "labelZh": "给你的 agent 开通财务系统的写权限，办得快"
+      },
+      {
+        "label": "Copy the approval rules into your own system prompt",
+        "labelZh": "把审批规则抄进你自己的 system prompt"
+      },
+      {
+        "label": "Hand the request over and wait for a clear approval status",
+        "labelZh": "把申请交过去，等一个明确的审批状态"
+      },
+      {
+        "label": "Let your agent approve anything that looks small",
+        "labelZh": "看着不大的，就让你的 agent 自己批"
+      }
+    ],
+    "answer": 2,
+    "explanation": "规则是谁的，就让谁来判。你负责把材料备齐，把结果等回来。"
+  },
+  {
+    "id": "q3",
+    "question": "An agent can reach more than 120 tools, but a typical task needs only a few. What should the architect do?",
+    "questionZh": "一个 agent 能用到 120 多个工具，可一般的任务只用几个。架构师该怎么做？",
+    "options": [
+      {
+        "label": "Load every definition at the start of each request",
+        "labelZh": "每次请求一开始就全部加载"
+      },
+      {
+        "label": "Delete all but ten of the tools for good",
+        "labelZh": "永久删到只剩十个"
+      },
+      {
+        "label": "Move to a model with a larger context window",
+        "labelZh": "换一个上下文更大的模型"
+      },
+      {
+        "label": "Give it a search capability and load tool definitions when needed",
+        "labelZh": "给它搜索能力，用到时再加载工具定义"
+      }
+    ],
+    "answer": 3,
+    "explanation": "一百多份说明先摆上桌，活儿还没干，人先看花了眼。用到再拿。"
+  }
+];
+
+export const EXAM_HINTS: Record<string, string> = {
+  "q1": "同一个系统，几个人在接？改起来要改几处？",
+  "q2": "规则改了，谁会第一个知道？",
+  "q3": "这一百多个，每次真正用到几个？"
+};

@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d15-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 15 · 可靠性：限流、重试、幂等、降级",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 15,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-15.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "四种病，四种药，别乱吃",
+      "有副作用的，先幂等，后重试",
+      "幂等键第一次就定好，重试用同一个"
+    ],
+    "quiz": [
+      {
+        "id": "q1-side",
+        "slideId": "key",
+        "question": "Which of these is safest to retry without any extra protection?",
+        "questionZh": "下面哪个不用额外保护，重试也最放心？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Looking up an order's status",
+            "labelZh": "查一下订单的状态"
+          },
+          {
+            "id": "b",
+            "label": "Sending a reminder message",
+            "labelZh": "发一条提醒短信"
+          },
+          {
+            "id": "c",
+            "label": "Placing a purchase order with a supplier",
+            "labelZh": "向供应商下一张采购单"
+          },
+          {
+            "id": "d",
+            "label": "Issuing a refund",
+            "labelZh": "退一笔款"
+          }
+        ],
+        "answer": "b",
+        "explanation": "查一查，查十遍也不会多出什么来。其他三个，多一次就是多一份。",
+        "explanationEn": "Reading has no side effect, so repeating it changes nothing."
+      },
+      {
+        "id": "q2-newkey",
+        "slideId": "key",
+        "question": "A team adds idempotency keys but creates a new one for every retry. What is the result?",
+        "questionZh": "团队加了幂等键，可每次重试都生成一个新的。结果会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The service rejects every request after the first one",
+            "labelZh": "第一次之后的请求全会被拒绝"
+          },
+          {
+            "id": "b",
+            "label": "The model learns to reuse the first key by itself",
+            "labelZh": "模型会自己学着用回第一个键"
+          },
+          {
+            "id": "c",
+            "label": "Duplicates still happen, as if there were no key",
+            "labelZh": "照样重复，跟没加一样"
+          },
+          {
+            "id": "d",
+            "label": "Duplicates stop, but each call becomes slower",
+            "labelZh": "不再重复了，只是每次慢一点"
+          }
+        ],
+        "answer": "d",
+        "explanation": "每次换一把新的，对面就以为是另一件事。",
+        "explanationEn": "A new key looks like a new operation, so the service cannot recognise the repeat."
+      },
+      {
+        "id": "q3-storm",
+        "slideId": "retry",
+        "question": "Order volume is normal, but requests to a slow payment service have quadrupled. What is the likely cause?",
+        "questionZh": "订单量很正常，可发给支付服务的请求翻了四倍，它本来就慢。最可能是什么原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The payment service copies each request for safety",
+            "labelZh": "支付服务为了保险，把请求复制了几份"
+          },
+          {
+            "id": "b",
+            "label": "Every timeout sets off several automatic retries",
+            "labelZh": "每次超时，都带出好几次自动重试"
+          },
+          {
+            "id": "c",
+            "label": "Customers suddenly prefer to pay by card",
+            "labelZh": "客户突然都爱刷卡了"
+          },
+          {
+            "id": "d",
+            "label": "The agent has started placing orders of its own",
+            "labelZh": "agent 开始自己下单了"
+          }
+        ],
+        "answer": "c",
+        "explanation": "一个变四个，越慢越重试，越重试越慢。",
+        "explanationEn": "Immediate retries multiply the load on a service that is already struggling."
+      },
+      {
+        "id": "q4-400",
+        "slideId": "errors",
+        "question": "A request fails because one parameter is invalid. What should the application do?",
+        "questionZh": "一个请求因为参数不对而失败。应用该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Stop and fix the request, because retrying cannot help",
+            "labelZh": "停下来修请求，重试也没用"
+          },
+          {
+            "id": "b",
+            "label": "Retry with exponential backoff up to ten times",
+            "labelZh": "按指数退避，最多重试十次"
+          },
+          {
+            "id": "c",
+            "label": "Switch to a backup region and send it once more",
+            "labelZh": "切到备用区域，再发一次"
+          },
+          {
+            "id": "d",
+            "label": "Wait for the traffic to become lighter",
+            "labelZh": "等流量小一点再说"
+          }
+        ],
+        "answer": "a",
+        "explanation": "地址写错了，寄十遍也到不了。只有一时的毛病，才值得再试。",
+        "explanationEn": "Only temporary faults are worth retrying; an invalid request fails every time."
+      },
+      {
+        "id": "q5-nokey",
+        "slideId": "demo",
+        "question": "The payment service does not support idempotency keys. What can your own side do before a retry?",
+        "questionZh": "支付服务不支持幂等键。重试之前，你自己这边能做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Check whether the first refund went through",
+            "labelZh": "先查一下，第一次那笔退成了没有"
+          },
+          {
+            "id": "b",
+            "label": "Nothing, so retries must be unlimited",
+            "labelZh": "没办法，只能无限重试"
+          },
+          {
+            "id": "c",
+            "label": "Ask the customer to count how many refunds arrived",
+            "labelZh": "请客户数一数，收到了几笔退款"
+          },
+          {
+            "id": "d",
+            "label": "Send the second refund for a slightly smaller amount",
+            "labelZh": "第二笔少退一点点"
+          }
+        ],
+        "answer": "b",
+        "explanation": "重试之前，先弄清上一次到底成没成。",
+        "explanationEn": "Look up the earlier attempt first, then decide whether another one is needed."
+      }
+    ],
+    "next": "Day 16 · 系统先改哪里，从漏掉的事故倒推监控"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "退了两次的钱",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "过半了",
+          "text": "第十五天，过半了。能走到这儿，你已经比很多报了名，却一直没开始的人，走得远得多。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "还记得吗",
+          "text": "第一天我留了一道题，还记得吗？一笔退款，退了两次。今天我们把它讲透。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "第一反应",
+          "text": "有意思的是，这题越是老工程师越容易丢分。他们手太快了，看见超时，第一反应就是，调长一点。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "four",
+      "title": "四种病，四种药",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "four-01",
+          "title": "限流",
+          "text": "先认四种药。第一种，人太多，门口堵住了。对面回你一句，太快了。那就排队，按它说的时间等。"
+        },
+        {
+          "id": "four-02",
+          "title": "退避",
+          "text": "第二种，偶尔抖一下。超时，或者暂时不可用。那就等一等再试，一次比一次等得久。"
+        },
+        {
+          "id": "four-03",
+          "title": "幂等",
+          "text": "第三种，事情做了两遍。钱退了两次，信发了两封。给它一个键，同一个键，只办一次。"
+        },
+        {
+          "id": "four-04",
+          "title": "降级",
+          "text": "第四种，它躺下了，半天起不来。别敲门了，走别的路，先回个简单的，或者转给人。你记住，药不能乱吃。"
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "重试也会闯祸",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "retry-01",
+          "title": "同一秒",
+          "text": "重试是好东西，可也会闯祸。你看，十点整，一大群请求撞了墙，又在同一秒，一起回头，再撞一次。"
+        },
+        {
+          "id": "retry-02",
+          "title": "越帮越忙",
+          "text": "假设每次失败都马上重试三次，一个请求，就变成四个。对面本来就慢，这下更慢了。越帮越忙。"
+        },
+        {
+          "id": "retry-03",
+          "title": "错开",
+          "text": "所以要越等越久，再加一点随机，大家别挑同一秒。你点一下错开，看看墙前面还挤不挤。"
+        },
+        {
+          "id": "retry-04",
+          "title": "有个上限",
+          "text": "还要设个上限，试几次还不行，就停。不能没完没了。"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "title": "同一个键，只办一次",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "key-01",
+          "title": "它其实成了",
+          "text": "今天最要紧的，就是这一页。退款发出去，对面其实办成了，只是回信在路上，迟到了。"
+        },
+        {
+          "id": "key-02",
+          "title": "又退一次",
+          "text": "你这边等不到回信，以为没成，又发一次。对面一看，又来一笔？那就再退。你按一下试试。"
+        },
+        {
+          "id": "key-03",
+          "title": "带上键",
+          "text": "现在带上一个键，比如，这次退款的编号。重试的时候，还是它。对面一查，办过了，把上次的结果给你。"
+        },
+        {
+          "id": "key-04",
+          "title": "别换新的",
+          "text": "最容易错的地方来了，键要第一次就定好。每次重试换一个新的，对面就当是新的一笔，等于白加。"
+        },
+        {
+          "id": "key-05",
+          "title": "先后顺序",
+          "text": "所以顺序别反了，能改东西的操作，先有幂等，再谈重试。只是查一查的，放心重试。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "结果未知",
+          "text": "来，问你一个。发短信的服务，偶尔会回一句，请求已收到，结果未知。它不支持幂等键。这时候，你怎么办？"
+        }
+      ],
+      "practice": {
+        "id": "unknown",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，先查，再决定。结果未知，不等于失败，很多重复事故，就从这四个字开始。"
+          },
+          "wrong:retry": {
+            "text": "未知，可不是失败。要是第一条其实发出去了呢？客户手机又要响了。再选一次。"
+          },
+          "wrong:done": {
+            "text": "当它成了，也是在猜。万一真没发出去，客户就一直等着。再选一次。"
+          },
+          "other": {
+            "text": "未知，是成了，还是没成？有没有办法弄清楚？"
+          },
+          "revealed": {
+            "text": "答案是先去查这条短信的状态，确认没发出去，再重试。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "读一段退款记录",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "从头读",
+          "text": "我们来读这段记录。我读的时候，只找两样，错误是什么，它做的事能不能重来。"
+        },
+        {
+          "id": "demo-02",
+          "title": "超时",
+          "text": "第三步，调退款。第四步，等了十秒，超时。先别急着骂网络，你看第五步。"
+        },
+        {
+          "id": "demo-03",
+          "title": "自动重试",
+          "text": "第五步，应用自动重试。第六步，成功。看起来，皆大欢喜，对不对？"
+        },
+        {
+          "id": "demo-04",
+          "title": "两笔",
+          "text": "第二天对账，六百块。原来第一次就成了，只是回信晚了。坏就坏在，第四步和第五步中间。"
+        },
+        {
+          "id": "demo-05",
+          "title": "怎么修",
+          "text": "修在哪儿？第三步之前，先生成键。第五步，带着同一个键去。"
+        },
+        {
+          "id": "demo-06",
+          "title": "对面不支持",
+          "text": "要是对面不支持呢？那就自己先记一笔，重试前查一下，上次那笔，成了没有。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "三封一样的信",
+          "text": "轮到你了。一个发续费提醒的 agent，有客户一早收到三封一样的信。每天九点，还有一大堆被限流的错误。"
+        },
+        {
+          "id": "practice-02",
+          "title": "拨开关",
+          "text": "这儿有五个开关，你来拨。拨好了，按一下，跑一遍明天早上九点。看看客户还骂不骂人。"
+        }
+      ],
+      "practice": {
+        "id": "nine-oclock",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "明天早上九点，安安静静。每个人一封，一个都没多。"
+          },
+          "wrong:dup": {
+            "text": "还是有人收到了好几封。看看键那个开关，重试的时候，对面认得出是同一封吗？"
+          },
+          "wrong:storm": {
+            "text": "九点那一秒，还是挤成一团。想想排队，再想想重试，是不是都挑了同一秒。"
+          },
+          "wrong:down": {
+            "text": "服务躺了四十分钟，它还在敲门。给它留条别的路。"
+          },
+          "wrong:bad": {
+            "text": "邮箱地址写错的，也在一遍一遍重试，白费力气。哪些错误，才值得再试？"
+          },
+          "other": {
+            "text": "先拨一拨开关，再跑一遍看看。"
+          },
+          "revealed": {
+            "text": "五个开关都拨好了，你看看跑出来的结果。"
+          }
+        }
+      }
+    },
+    {
+      "id": "errors",
+      "title": "再试有用吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "errors-01",
+          "title": "不是都能试",
+          "text": "还有个坑，把所有错误，都拿来重试。参数写错了，你试一百遍，它还是错的。"
+        },
+        {
+          "id": "errors-02",
+          "title": "分一分",
+          "text": "你点点看，这六个，哪些再试有用？一时的毛病，才值得再来一次。"
+        },
+        {
+          "id": "errors-03",
+          "title": "两种 429",
+          "text": "有个小细节，官方文档写了，同样是四二九，一种会告诉你等多久。还有一种，是这个月的额度花完了，等也白等。"
+        },
+        {
+          "id": "errors-04",
+          "title": "考场上",
+          "text": "考场上看见这些词，执行了两次，重复，收到多封，先去找幂等。调超时，减重试，多半是来凑数的。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "三道英文小题。先认病，再找药，你今天全会了。"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。那笔退了两次的款，以后在你这儿不会再发生了。"
+          },
+          "wrong:q1": {
+            "text": "哪个选项，就算重试十次也只退一笔？"
+          },
+          "wrong:q2": {
+            "text": "问题出在，大家都挑了同一秒。"
+          },
+          "wrong:q3": {
+            "text": "这不是偶尔抖一下，它已经躺下了。"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "四种药",
+          "text": "太挤了，排队。抖一下，等一等再试。怕做两遍，带上键。躺下了，换条路。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面那张官方错误表，值得你收藏。哪些能再试，一眼就看得出来。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "明天",
+          "text": "明天是第三个领域的最后一天，还有阶段测。今天早点睡，真的，别熬夜。"
+        }
+      ]
+    }
+  ]
+}

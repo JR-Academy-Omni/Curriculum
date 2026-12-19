@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d14-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 14 · 连接方式：MCP、直接 API/CLI、agent-to-agent",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 14,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-14.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "大家共用的系统，用 MCP 收到一处",
+      "只有自己用，直接调就好",
+      "规则在别人手里，就交给别人的 agent"
+    ],
+    "quiz": [
+      {
+        "id": "q1-direct",
+        "slideId": "three",
+        "question": "Only one agent uses an internal report API, and it makes the same two calls each time. What is the sensible choice?",
+        "questionZh": "一个内部报表接口只有一个 agent 在用，每次就那两个调用。怎么接最合理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Write two tool functions that call it directly",
+            "labelZh": "直接写两个工具函数去调"
+          },
+          {
+            "id": "b",
+            "label": "Build an MCP server and publish it company-wide",
+            "labelZh": "做一个 MCP server，发布给全公司"
+          },
+          {
+            "id": "c",
+            "label": "Create another agent whose only job is to call it",
+            "labelZh": "再建一个专门负责调用它的 agent"
+          },
+          {
+            "id": "d",
+            "label": "Ask a person to download the report each time",
+            "labelZh": "每次请人去下载报表"
+          }
+        ],
+        "answer": "a",
+        "explanation": "就它一个用，就两个调用，包一层只是多养一样东西。",
+        "explanationEn": "With one consumer and fixed calls, a direct function is simpler than another layer."
+      },
+      {
+        "id": "q2-cli",
+        "slideId": "three",
+        "question": "Why might an agent use git commands directly rather than a custom wrapper?",
+        "questionZh": "为什么 agent 有时直接用 git 命令，反而比专门包一层更好？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because wrappers are not allowed in production",
+            "labelZh": "因为生产环境不许用包装"
+          },
+          {
+            "id": "b",
+            "label": "Because the model already knows this mature tool well",
+            "labelZh": "因为这个工具很成熟，模型本来就熟"
+          },
+          {
+            "id": "c",
+            "label": "Because commands are never able to change any files",
+            "labelZh": "因为命令永远改不了文件"
+          },
+          {
+            "id": "d",
+            "label": "Because git can answer questions about company policy as well",
+            "labelZh": "因为 git 还能回答公司政策的问题"
+          }
+        ],
+        "answer": "c",
+        "explanation": "成熟的命令行，它见得多了，拿来就会用，放在受控的环境里就好。",
+        "explanationEn": "Models handle familiar, mature command-line tools well, provided the environment is controlled."
+      },
+      {
+        "id": "q3-pack",
+        "slideId": "handoff",
+        "question": "When one agent passes work to another, which detail is most often left behind?",
+        "questionZh": "一个 agent 把活儿交给另一个，最容易漏掉哪样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The constraints the result must respect",
+            "labelZh": "结果必须遵守的那些约束"
+          },
+          {
+            "id": "b",
+            "label": "The name of the programming language",
+            "labelZh": "用的是哪门编程语言"
+          },
+          {
+            "id": "c",
+            "label": "The colour scheme of the user interface",
+            "labelZh": "界面的配色"
+          },
+          {
+            "id": "d",
+            "label": "The date on which the first agent was created",
+            "labelZh": "第一个 agent 是哪天建的"
+          }
+        ],
+        "answer": "b",
+        "explanation": "目标人人都记得说，约束常常忘了带。",
+        "explanationEn": "Goals usually travel with the request, while constraints are easily forgotten."
+      },
+      {
+        "id": "q4-status",
+        "slideId": "handoff",
+        "question": "Another agent replies \"Handled.\" What is wrong with telling the user \"Your request was approved\"?",
+        "questionZh": "对方的 agent 回了一句“已处理”。这时告诉用户“你的申请通过了”，问题在哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Approval messages should only be sent in the morning",
+            "labelZh": "审批消息只该在早上发"
+          },
+          {
+            "id": "b",
+            "label": "The reply should have been translated first",
+            "labelZh": "应该先把回复翻译一下"
+          },
+          {
+            "id": "c",
+            "label": "\"Handled\" could mean received, rejected or approved",
+            "labelZh": "“已处理”可能是收到，是拒绝，也可能是通过"
+          },
+          {
+            "id": "d",
+            "label": "The user may prefer a longer and more detailed reply",
+            "labelZh": "用户可能更喜欢长一点的回复"
+          }
+        ],
+        "answer": "d",
+        "explanation": "状态说不清，你替它脑补，就成了说假话。交接前先约好几种状态。",
+        "explanationEn": "An ambiguous status cannot support a definite claim, so agree on explicit states."
+      },
+      {
+        "id": "q5-central",
+        "slideId": "four",
+        "question": "The ticketing API changes one field. Four teams had each written their own tools for it. What usually follows?",
+        "questionZh": "工单接口改了一个字段。四个团队各写了一套工具。接下来通常会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Four places to update, and one is easily missed",
+            "labelZh": "四个地方要改，很容易漏掉一个"
+          },
+          {
+            "id": "b",
+            "label": "All four versions update themselves overnight",
+            "labelZh": "四套工具一夜之间自己更新好"
+          },
+          {
+            "id": "c",
+            "label": "The ticketing system rolls the change back",
+            "labelZh": "工单系统会自己把改动撤回去"
+          },
+          {
+            "id": "d",
+            "label": "Nothing changes, because tools never depend on fields",
+            "labelZh": "没影响，工具从来不依赖字段"
+          }
+        ],
+        "answer": "a",
+        "explanation": "接了四遍，就要改四遍，还得祈祷没人忘。",
+        "explanationEn": "Duplicate integrations multiply maintenance, and one copy tends to be forgotten."
+      }
+    ],
+    "next": "Day 15 · 可靠性：限流、重试、幂等、降级"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "什么都用一种接法",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "三种插头",
+          "text": "欢迎回来。前三天我们聊了工具给多少，钥匙放哪儿，资料怎么找。今天轮到线，到底怎么接。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "只会一种",
+          "text": "很多团队不是不会接，是只会一种接法。学了 MCP，看什么都想包成 MCP。手里有锤子嘛，看什么都像钉子。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "title": "今天",
+          "text": "今天你认识三种插头，各管各的用处。最后给你六个系统，你来接。"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "title": "三种插头",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "three-01",
+          "title": "大家共用",
+          "text": "第一种，MCP。把一个系统包成标准的插座，谁来了，都能插。公司的工单系统，知识库，适合它。"
+        },
+        {
+          "id": "three-02",
+          "title": "自己用",
+          "text": "第二种，直接调接口，或者跑命令行。只有这一个 agent 用，就那么两下，何必再包一层？你点开看看。"
+        },
+        {
+          "id": "three-03",
+          "title": "熟悉的命令",
+          "text": "像 git 这种，它见得太多了，直接用命令，反而比包起来更顺手。记得放在受控的环境里。"
+        },
+        {
+          "id": "three-04",
+          "title": "交给别人",
+          "text": "第三种，交给另一个 agent。那一摊事，有专门的团队在管，有自己的规矩，你就别伸手了。"
+        }
+      ]
+    },
+    {
+      "id": "four",
+      "title": "接了四遍",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "four-01",
+          "title": "四套工具",
+          "text": "来看一件很常见的事。公司的工单系统，四个团队，各接各的。你看名字，一家一个叫法。"
+        },
+        {
+          "id": "four-02",
+          "title": "升级了",
+          "text": "有一天，接口升级了。四个地方都得改，有一个团队忘了，建出来的工单，全都缺了一块。"
+        },
+        {
+          "id": "four-03",
+          "title": "谁能关工单",
+          "text": "安全同事又来问，到底哪些 agent 能关工单？四个团队，你看我，我看你。"
+        },
+        {
+          "id": "four-04",
+          "title": "收到一处",
+          "text": "后来，收成一个 MCP server。改一处，大家都好了。谁能做什么，翻一下就知道。你切过去，再升级一次。"
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "交出去，带齐了吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "handoff-01",
+          "title": "四样东西",
+          "text": "交给别人的 agent，包裹里要放四样。目标，约束，已经知道的，还有，你希望它怎么回你。"
+        },
+        {
+          "id": "handoff-02",
+          "title": "约束",
+          "text": "最容易漏的，是约束。预算不能超过五千，你没说，对方哪儿知道呢？"
+        },
+        {
+          "id": "handoff-03",
+          "title": "已处理",
+          "text": "再看它怎么回。就三个字，已处理。是收到了，还是批准了？你要是替它脑补，用户就被骗了。"
+        },
+        {
+          "id": "handoff-04",
+          "title": "说清状态",
+          "text": "所以先约好几种状态，收到，进行中，通过，拒绝，失败。它回哪个，你就说哪个，一个字也别多猜。"
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "title": "说明书别一次全摆",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "load-01",
+          "title": "全摆上来",
+          "text": "线接好了，还有个问题。六个系统，一百多个工具，说明书一次全摆上桌，你看，还没开工呢。"
+        },
+        {
+          "id": "load-02",
+          "title": "用到再拿",
+          "text": "换个办法，桌上只放一张目录。它要用哪个，先搜，搜到了，再把那一份拿过来。"
+        },
+        {
+          "id": "load-03",
+          "title": "官方的数字",
+          "text": "官方文档给过一个数，接五个常见的 server，光说明就要五万多 token。改成搜索，能省掉八成五以上。"
+        },
+        {
+          "id": "load-04",
+          "title": "怎么选",
+          "text": "工具不多，次次都用，就全摆着。你要是工具一大堆，每次只用几个，就用到再拿。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "二十六个",
+          "text": "来，问你一个。你接了一个别家做的 MCP server，只为了查天气。装好一看，里面带了二十六个工具，还有删文件。你怎么办？"
+        }
+      ],
+      "practice": {
+        "id": "third-party",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，只开要用的那个。昨天收钥匙那一套，用在别人家的 server 上，一样管用。"
+          },
+          "wrong:all": {
+            "text": "大家都装，不等于大家都看过。删文件那一个，也躺在里面呢。再选一次。"
+          },
+          "wrong:prompt": {
+            "text": "写一句别乱用，又回到拜托它了。前天我们才说过，对吧？再选一次。"
+          },
+          "other": {
+            "text": "你真正要用的，是哪一个？"
+          },
+          "revealed": {
+            "text": "答案是只启用查天气的那一个，其他的都关掉。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "六个系统",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "六条线",
+          "text": "我来接一个运营助手，六个系统。我每次先问三句，谁在用，归谁管，有多少工具。"
+        },
+        {
+          "id": "demo-02",
+          "title": "共用的",
+          "text": "知识库和工单，全公司都在用，走 MCP。已经有现成的，直接插上。"
+        },
+        {
+          "id": "demo-03",
+          "title": "自己用的",
+          "text": "报表接口，就它自己用，两个查询，直接写函数。代码仓库，用 git 命令，只读，关在沙箱里。"
+        },
+        {
+          "id": "demo-04",
+          "title": "财务审批",
+          "text": "财务审批，我犹豫过。直接接系统，当然更快。可是规则归谁管？你要是他们，改了规则，会记得来通知我吗？"
+        },
+        {
+          "id": "demo-05",
+          "title": "交给财务",
+          "text": "所以交给财务的 agent。多一道交接，换来一条清楚的界线，批错了，也知道去找谁。"
+        },
+        {
+          "id": "demo-06",
+          "title": "四十个工具",
+          "text": "最后是人事系统，四十多个工具，先给目录，用到再拿。你看，一张图里，三种插头全用上了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "先接线",
+          "text": "轮到你了。客户成功团队的 agent，六个系统。先点一个系统，再点它该用的插头。"
+        },
+        {
+          "id": "practice-02",
+          "title": "再打包",
+          "text": "线接好以后，还有一步。把续约定价交出去，你来打包，挑四样放进包裹。"
+        }
+      ],
+      "practice": {
+        "id": "wire-six",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "线接对了，包裹也带齐了。约束没漏，这一点特别好。"
+          },
+          "wrong:shared": {
+            "text": "有一个是大家都在用的，你却单独拉了线。想想接口升级那天，要改几处？"
+          },
+          "wrong:direct": {
+            "text": "有一个只有它自己用，就一两个调用。包一层，或者找人代办，都太隆重了。"
+          },
+          "wrong:owner": {
+            "text": "有一个规则在别的团队手里。别人的规矩，让别人的 agent 来判。"
+          },
+          "wrong:pack": {
+            "text": "包裹里放错了东西，或者漏了约束。对方要办成这件事，还缺什么？"
+          },
+          "other": {
+            "text": "还有没接上的，一条一条来。"
+          },
+          "revealed": {
+            "text": "都接好了，你看看每条线的理由。"
+          }
+        }
+      }
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "三道英文小题。你先圈出谁在用，归谁管，答案就跟着来了。"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。六个系统摆在你面前，你也不慌了。"
+          },
+          "wrong:q1": {
+            "text": "同一个系统，几个人在接？改起来要改几处？"
+          },
+          "wrong:q2": {
+            "text": "规则改了，谁会第一个知道？"
+          },
+          "wrong:q3": {
+            "text": "这一百多个，每次真正用到几个？"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "三种插头",
+          "text": "共用的，MCP。自己用的，直接调。规矩在别人手里的，交给别人，包裹带齐。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面有一段官方视频，你想看看工具一多怎么管，从十四分二十秒开始，四分钟就够。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "明天",
+          "text": "明天讲可靠性，第一天那道退款退了两次的题，终于要讲透了。做完小测，早点休息。"
+        }
+      ]
+    }
+  ]
+}
