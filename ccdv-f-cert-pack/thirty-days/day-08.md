@@ -1,67 +1,57 @@
 # Day 8 · 必须做到的事交给 hook，从 trace 看缺了什么
 
 - 域：1 Agents and Workflows（17%）· Agent SDK Construction and Hooks、Agent Pattern Diagnosis
-- 学完能做到：分清哪些要求放 prompt、哪些放 hook；从 trace 判断缺了终止条件、subagent 隔离、记忆还是上下文管理
+- 学完能做到：说清 hook 怎么被叫起来、PreToolUse 怎么拦、哪三种情况 hook 会漏；分清哪些要求放 prompt、哪些放 hook；从 trace 判断缺了终止控制、终止判断、subagent 隔离、跨会话记忆还是上下文管理
 - 小练习：给第 5 天的循环加一个工具调用前的检查；读三段 trace，各写一句缺了哪个模式
-- 时长：约 15 分钟 · 讲课：小飞老师
+- 时长：约 23 分钟 · 讲课：小飞老师
 
 ---
 
 ## 开场
 
-### 接上昨天
+### 审计问了一句话
 
-今天是域 1 的最后一天。我先跟你说，今天这个知识点，是整份考纲里出现频率最高的一种对错。你把它吃透，后面安全、Claude Code 两个域都能直接用上。
+假设你们做了个理赔付款的 agent，金额超过一条线的理赔，付款之前必须先查欺诈名单。审计问：你怎么保证，每一笔都查了？团队答：我们在 prompt 里写了，大写的 IMPORTANT。审计接着问：那它有没有哪一笔漏过去？
 
-### 今天做完你手里会有什么
-
-你的循环多了一道检查：工具执行之前，代码先看一眼，不合格就拦下。还有三段 trace 的诊断笔记。
+今天正面回答这个问题。下课时你的循环多了一道检查：工具执行之前，代码先看一眼，不合格就拦下。你还会看一份运行记录，说出 agent 缺的是哪样东西。
 
 ---
 
 ## 讲解 · prompt 管偏好，hook 管必须
 
-### 一个让人睡不着的场景
+### 为什么靠写不行
 
-你在 system prompt 里写：「删除任何文件之前，必须先向用户确认。」测了一百次，九十九次都乖乖确认了。第一百次，它直接删了。
+模型是一个词一个词往下写的，每一步按概率挑。你写的规则，只是它读到的一大堆文字里的一段，多数时候会照做，偶尔会被别的内容带偏。跑一百笔，漏一笔，下次漏的是另一笔。把同一条规则写进代码，付款工具跑之前程序先看有没有查过名单，一格都不会漏，因为这段代码不管模型记不记得。
 
-模型大多数时候会照 prompt 做，但不是每一次。对风格、语气、偏好，这没问题。对「必须」「每次」「绝不」，这不够。
+漏的概率小，和不会漏，是两回事。题干里的 must、every time、no exceptions，问的是后一种。
 
-### 放进代码，确定地执行
+### hook 是什么
 
-凡是「必须」「每次」「绝不」的要求，放进代码，确定地执行。在 agent 里，这个代码通常就是 hook。
+程序走到某个时刻，会自动叫起你写的一段代码，跟模型想不想没关系。一次 hook 走五步：事件发生；SDK 找已登记的 hook；matcher 按工具名筛；你的函数收到输入并执行；函数返回决定。没写 matcher 的 hook，这个事件上的每个工具都会触发。
 
-风格、偏好，写在 prompt 里。
+### 七个要认得的事件
 
-某类工具调用之前必须检查、必要时拦下，用工具调用前的 hook。
+按一次运行的先后：UserPromptSubmit（用户提交之后、模型读到之前，可检查或补背景）、PreToolUse（参数生成了、工具没跑，可拦或改）、PostToolUse（工具成功跑完，可记日志、补提示）、PostToolUseFailure（工具开始执行后出错，可记录、告知模型）、SubagentStop（子 agent 结束）、PreCompact（压缩之前，可存档完整记录）、Stop（agent 要停下来时，可存状态，也可返回 block 让它接着做）。
 
-每次工具调用之后必须记日志、跑检查，用工具调用后的 hook。
+### 拦下付款的 hook
 
-某些命令永远不许执行，用权限规则加 hook。
+PreToolUse 的回调读 tool_name、tool_input，查这一笔有没有查过名单。小额或已查过，返回 `{}`，意思是不表态，权限流程照常走。没查过，返回 hookSpecificOutput，里面是 hookEventName、permissionDecision 为 deny、permissionDecisionReason。理由会交给模型，写清楚它才知道该去查名单。
 
-### 考题怎么出
+登记写在 options 的 hooks 字典里：键是事件名（大小写要对），值是一组 HookMatcher；matcher 写工具名，从 MCP 服务接进来的工具名带 mcp__服务名__ 前缀。
 
-几乎每次都是这个样子：一个选项说「在 system prompt 里强调这条规则，标成最重要」，另一个选项说「加一个 hook，在调用前确定性地拦截」。
+### 几种决定
 
-题干里只要有「必须」「不能有一次例外」「监管要求」，选 hook。这里很多人会被「多加几个 few-shot 范例」「换更听话的模型」这种选项晃一下。它们都让合规的概率更高，但没有一个能保证每一次。
+PreToolUse 的决定有四种：allow 放行、deny 拦下、ask 请人确认、defer 先挂起以后再续。多个 hook 意见不同时，deny 压过 defer，defer 压过 ask，ask 压过 allow。同一事件上的 hook 并行运行，不要指望先后顺序。
 
----
+hook 还能返回 updatedInput 改参数：它整个替换输入，没改的字段要原样带上。PostToolUse 触发时工具已经跑完，钱已经付出去，只能记账或补一句提示。必须在动作之前拦住，就要用 PreToolUse。
 
-## 讲解 · 从 trace 看缺了什么
+### hook 的三个洞
 
-### 一张对照表
+一，matcher 只比工具名。付款有 pay_claim 和 wire_payout 两个工具，只写了一个，另一个直接绕过；想保护 .env，matcher 写 Write|Edit，模型用 Bash 写同一个文件，hook 也不会运行。二，回调自己出错，默认动作照常进行，应用只收到 hook_callback_failed 警告；守门的 hook 在 matcher 上设 onFailure 为 block，并且别在函数里把异常吞掉再返回 `{}`。三，异步 hook（返回 async 为 true）程序不等它，拦不住也改不了，只适合记日志和通知。
 
-我把最常见的五种现象念给你，你对着自己的经验想一想。
+### 这条要求放哪
 
-工具调用一轮接一轮停不下来：缺终止控制。按 stop_reason 判断，加最大轮数和预算。
-
-模型同时返回了文字和工具调用，代码只看第一块就退出：终止判断写错了。按 stop_reason 是不是 tool_use 来判断。
-
-主 agent 的上下文被子任务的大段原始结果塞满：缺 subagent 隔离。交出去，只带回摘要。
-
-第二天接着做，agent 把昨天问过的问题又问一遍：缺跨会话记忆。把要保留的信息写到外部存储，下次开始时读回来。
-
-跑到后面开始忘了最初的要求：缺上下文窗口管理。压缩历史、清掉旧的工具结果、把关键要求放在稳定的位置。
+偏好（语气、风格、尽量）写 prompt。动作之前必须满足的，用调用前 hook。做完以后必须办的，用调用后 hook。永远不许的，用权限规则再加 hook。题干里有「必须」「每次」「绝不」「没有例外」，选会拦的那个。
 
 ---
 
@@ -69,27 +59,45 @@
 
 ### 你先想一想
 
-一个理赔 agent，监管要求：金额超过某个阈值的理赔，在调用付款工具之前，必须查一遍欺诈名单，没有例外。测试中，它偶尔会跳过这一步。
-
-四个修法：A，把这条规则挪到 system prompt 最上面，标成关键。B，加一个付款工具调用前的 hook，没有这笔理赔的欺诈检查记录就拦下。C，换一个更强的模型。D，在 prompt 里加几个正确做法的范例。
+理赔 agent，监管要求：金额超过阈值的理赔，付款工具调用之前必须查欺诈名单，没有例外。测试中偶尔跳过。四个修法：A，把规则挪到 system prompt 最上面标成关键。B，换更强的模型。C，加几个正确做法的范例。D，付款工具前加 hook，没有欺诈检查记录就拦下。
 
 ### 讲一讲
 
-B。没有例外的要求，只有确定性的机制能保证，付款前的 hook 是四个选项里唯一做得到的。A、C、D 都能让它更常照做，但都不能保证每一次。
+D。A、B、C 只是让它更常照做。只有 hook 不管模型记不记得，每一次都会发生。
 
 ---
 
 ## 老师演示
 
-### 给循环加一道检查
+### 给自己写的循环加一道检查
 
-打开第 5 天的天气循环。在执行工具之前，加一个函数，叫 before_tool。
+SDK 会替你叫 hook；自己写循环，就在执行工具之前自己调一个函数，叫 before_tool。用户问「明天要不要带伞？」没说城市，模型调工具，city 是空字符串。before_tool 不执行工具，交回一条 tool_result，is_error 为 true，内容：「city 不能为空，请给一个城市名，比如 Brisbane。」下一轮模型回头问用户在哪个城市。
 
-它拿到工具名和输入。如果工具是 get_weather，而 city 是空的，它不执行工具，直接构造一个 tool_result，标成错误，内容写：「city 不能为空，请提供城市名，比如 Brisbane。」
+两点区别：一，拦下就把错误当工具结果交回去，不要抛异常，抛了循环就崩了。二，用 SDK 时你返回 deny 和理由，程序替你变成给模型的结果；自己写循环要亲手造这个 tool_result。错误写清哪里不对、再给个对的例子，模型一轮就能改。
 
-然后我故意问一句：「明天要不要带伞？」不说城市。模型第一次调工具，city 填了个空字符串。检查拦下，错误交回去。下一轮，模型回过头来问用户：「请问你在哪个城市？」
+---
 
-你看，拦截不是把循环打断，而是把一条清楚的错误交回给模型，让它自己改。这一点第 20 天讲工具错误时还会用到。
+## 从 trace 看缺了什么
+
+### 五种现象
+
+一，工具调用一轮接一轮停不下来：缺终止控制。按 stop_reason 判断，再加最大轮数和预算。
+
+二，文字后面有工具调用，代码只看第一块就退出：终止判断写错了。一条响应有好几块，要看 stop_reason 是不是 tool_use。
+
+三，主线被大段原文塞满：缺 subagent 隔离。子 agent 在自己的上下文窗口里读，只把摘要交回来。
+
+四，第二天重开对话又问同样的问题：缺跨会话记忆。新会话是空窗口，要留的信息写到对话外面，下次开始时读回来。
+
+五，同一次对话聊长了，开头的约定被忘了：缺上下文窗口管理。压缩（compaction）把较早的轮次换成摘要；清掉旧的工具结果（context editing 的 tool result clearing）；把全程要遵守的要求放在稳定的位置，比如 system prompt。
+
+### 两种「忘」怎么分
+
+问自己：那句话现在在不在这个窗口里？在，但被淹没，是上下文管理。不在，是跨会话记忆。
+
+### 考试怎么考
+
+给一段 trace，先找时间（同一个会话还是隔天）、再找现象、最后看选项。例如退订客服：用户第二轮说别再给优惠，中间十几轮都是长账单，第三十一轮 agent 又提折扣，会话编号没变：同一次对话里被淹没，选上下文管理的药，不选存到下次会话的。
 
 ---
 
@@ -97,9 +105,9 @@ B。没有例外的要求，只有确定性的机制能保证，付款前的 hoo
 
 ### 两件事
 
-第一件，给你的循环加一个工具调用前的检查，规则你自己定一条，比如参数为空就拦，或者某个城市不在允许清单里就拦。拦下时把一条能照着改的错误交回给模型。
+第一件，给你的循环加一个工具调用前的检查，规则你自己定一条，比如参数为空就拦。拦下时把一条能照着改的错误交回给模型。
 
-第二件，我给你三段现象，你各写一句缺了哪个模式：一，agent 每天早上都重新问用户的时区；二，客服 agent 聊到第三十轮，开始用错最初约定的称呼；三，代码审查 agent 把整个仓库的文件内容读进了主上下文，越来越慢。
+第二件，三段现象各写一句缺了哪个模式：一，agent 每天早上都重新问用户的时区；二，客服 agent 聊到第三十轮，开始用错最初约定的称呼；三，代码审查 agent 把整个仓库的文件内容读进了主上下文，越来越慢。
 
 看到什么算做对？拦截能触发，模型收到错误后能自己纠正；三段现象分别对上跨会话记忆、上下文窗口管理、subagent 隔离。
 
@@ -111,19 +119,19 @@ B。没有例外的要求，只有确定性的机制能保证，付款前的 hoo
 
 第一个，觉得 prompt 写得够强就行。对抗场景、长会话里，prompt 一定会有漏的时候。
 
-第二个，hook 拦下以后直接抛异常，把整个循环弄崩了。拦下就把错误当工具结果交回去。
+第二个，hook 里拦下就抛异常。在 SDK 的 hook 里，回调出错默认放行，付款照样发生；自己写的循环里，抛异常会让循环崩掉。要返回 deny，或者把错误当工具结果交回去。
 
-第三个，看到 agent 忘事就加长 prompt。先分清是同一次会话里被冲淡了，还是跨会话根本没存。
+第三个，工具结果没标 is_error，或者缺参数时偷偷填默认值。前者模型会把错误当正常结果，后者可能把钱付给另一个人。
+
+第四个，matcher 只盖了一个工具。同一件事有几个工具能做，就要都盖住。
 
 ---
 
 ## 小结
 
-### 今天带走三句话
+### 回答审计的问题
 
-prompt 管偏好，hook 管必须。「必须、每次、绝不」放进代码。
-
-题干里有「没有例外」，选确定性的那个选项。
+付款工具前面有一个 hook，没有欺诈检查记录就拦下，模型记不记得都一样；matcher 盖住两个付款工具，回调出错设成拦下。prompt 管偏好，hook 管必须。
 
 trace 里五种现象，对应五种缺失：终止控制、终止判断、subagent 隔离、跨会话记忆、上下文管理。
 
@@ -133,32 +141,50 @@ trace 里五种现象，对应五种缺失：终止控制、终止判断、subag
 
 ## 小测
 
-**Q1.** Regulators require that every claim above a threshold is checked against a fraud list before the payout tool runs, with no exceptions. In testing, the agent occasionally skips the check. Which change best meets the requirement?
+**Q1.** Which requirement belongs in the prompt rather than in a hook?
 
-- A. Move the fraud-check instruction to the top of the system prompt and mark it critical.
-- B. Switch to a more capable model.
-- C. Add examples of correct behavior to the prompt.
-- D. Add a hook that runs before the payout tool and blocks the call unless the fraud check is recorded for that claim.
+- A. Every refund over the limit must be approved before the tool runs.
+- B. Use a friendly, informal tone.
+- C. Never execute a command that drops a database table.
+- D. Each file edit must be written to the audit log.
 
-答案：D。解析：没有例外的要求需要确定性机制。付款工具前的 hook 能保证每次都检查；A、B、C 只是提高照做的概率。
+答案：B。解析：语气是偏好，偶尔偏一点没有大碍。另外三条带着「必须、绝不、每次」，要靠代码保证。
 
 **Q2.** A support agent asks customers for their time zone every morning, even though they gave it the day before. What is missing?
 
-- A. Persistent memory stored outside the conversation and loaded at the start of each session.
-- B. A maximum turn limit.
-- C. Subagent isolation.
-- D. A higher `max_tokens` value.
+- A. A hard limit on the number of turns allowed in each conversation.
+- B. A separate subagent created for every single customer.
+- C. Memory stored outside the conversation and loaded next time.
+- D. A larger output limit for each response the model writes.
 
-答案：A。解析：信息是跨会话丢失的，说明没有把要保留的信息写到外部存储、下次开始时读回来。
+答案：C。解析：信息是跨会话丢失的，要写到外部存储、下次开始时读回来。
 
 **Q3.** A pre-tool check finds that a required argument is empty. What should the check do?
 
-- A. Return an error as the tool result that explains what is wrong and how to fix it.
-- B. Raise an exception that stops the agent loop.
-- C. Return an empty successful result.
-- D. Silently fill in a default value and run the tool.
+- A. Return an error as the tool result, saying what is wrong.
+- B. Raise an exception so that the whole agent loop stops immediately.
+- C. Return an empty result marked as successful.
+- D. Fill in a common default value and run the tool without saying so.
 
-答案：A。解析：把清楚的错误作为工具结果交回，模型能据此纠正，比如回头向用户要缺的信息。直接抛异常会打断循环；返回空的成功结果或偷偷补默认值会让模型基于错误信息继续。
+答案：A。解析：清楚的错误能让模型自己改。抛异常会打断循环；返回空的成功结果或偷偷补默认值会让模型带着错信息继续。
+
+**Q4.** A PreToolUse hook is registered with the matcher Write|Edit to protect a secrets file. The agent then writes that file with a Bash command. What happens?
+
+- A. The hook runs and denies the call, because it also checks every file path.
+- B. The hook runs but only logs the call, because Bash is a different tool.
+- C. The hook runs after the command has finished, so the file is written first.
+- D. The hook never runs, because the matcher only matches the Write and Edit tool names.
+
+答案：D。解析：matcher 比的是工具名，Bash 不在 Write|Edit 里，hook 没被叫起来。
+
+**Q5.** A response contains text followed by a tool call. The app shows the text and ends the loop, so the tool never runs. What is wrong?
+
+- A. The model should not be allowed to mix text and tool calls in one reply.
+- B. The stop check looks at the first block instead of the stop reason.
+- C. The tool needs a longer description so the model calls it correctly.
+- D. The context window is full, so the second block was cut off.
+
+答案：B。解析：一条响应可以有好几块。停不停，看 stop_reason 是不是 tool_use，别看第一块是什么。
 
 ---
 

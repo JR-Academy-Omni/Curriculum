@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 9 · 流式响应：以终止事件为准",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 22,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "事件有固定顺序：开始，一块一块地来，message_delta，最后 message_stop",
-      "停的原因在 message_delta 里；没收到 message_stop，就是没说完",
-      "工具的输入是一片一片的 JSON，等这一块结束，拼完整再解析"
+      "收到 message_stop 才算说完，之前不打勾；没收到，或中途来了 error，就是中断，已显示的字留着，标成未完成",
+      "stop_reason 在 message_delta 里；message_stop 之后停在 max_tokens，是被上限截断，重发同一个请求没有用",
+      "按 index 分块攒，工具输入拼完再解析，不认识的事件放过去，不要抛异常"
     ],
     "quiz": [
       {
         "id": "q1-where",
-        "slideId": "tape",
-        "question": "In a streaming integration, where does the application find the final stop reason?",
-        "questionZh": "流式接口里，最终的停止原因在哪个事件里？",
+        "slideId": "wherestop",
+        "question": "A client reads stop_reason from the first event of every streamed reply and always gets null. Where does the real value arrive?",
+        "questionZh": "一个客户端从每条流式回答的第一个事件里读 stop_reason，读到的永远是 null。真正的值在哪里出现？",
         "options": [
           {
             "id": "a",
-            "label": "In message_start.",
-            "labelZh": "在 message_start 里。"
-          },
-          {
-            "id": "b",
-            "label": "In the last content_block_delta of the message.",
-            "labelZh": "在最后一个 content_block_delta 里。"
-          },
-          {
-            "id": "c",
             "label": "In message_stop, which closes the stream.",
             "labelZh": "在结束流的 message_stop 里。"
           },
           {
-            "id": "d",
-            "label": "In message_delta.",
-            "labelZh": "在 message_delta 里。"
-          }
-        ],
-        "answer": "d",
-        "explanation": "message_delta 带着停止原因和用量，它后面才是 message_stop。",
-        "explanationEn": "The message_delta event carries the stop reason and the usage. Then message_stop follows."
-      },
-      {
-        "id": "q2-shards",
-        "slideId": "shards",
-        "question": "A developer parses each piece of a streamed tool input as JSON the moment it arrives and gets constant errors. What should they do?",
-        "questionZh": "开发者收到一片工具输入，就当 JSON 解析一次，一直报错。该怎么做？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Ask the model for shorter tool inputs.",
-            "labelZh": "让模型把工具输入写短点。"
-          },
-          {
             "id": "b",
-            "label": "Join the pieces and parse when the block ends.",
-            "labelZh": "把碎片拼起来，等这一块结束再解析。"
+            "label": "In the last content_block_delta before a block stops.",
+            "labelZh": "在一个块结束前，最后一个 content_block_delta 里。"
           },
           {
             "id": "c",
-            "label": "Turn off tools whenever streaming is enabled.",
-            "labelZh": "开流式的时候就关掉工具。"
+            "label": "In message_delta, near the end of the stream.",
+            "labelZh": "在流快结束时的 message_delta 里。"
           },
           {
             "id": "d",
-            "label": "Retry until the JSON arrives in a single piece.",
-            "labelZh": "一直重试，直到它一整片送来。"
-          }
-        ],
-        "answer": "b",
-        "explanation": "一片只是半句话。收到这一块的结束事件，拼完整了再解析。",
-        "explanationEn": "Each piece is a fragment. Join them, then parse once the content block has stopped."
-      },
-      {
-        "id": "q3-error",
-        "slideId": "cut",
-        "question": "Halfway through a stream the app receives an overloaded error event. The HTTP status was 200. What should the app do?",
-        "questionZh": "流读到一半，应用收到一个“过载”的错误事件，而 HTTP 状态是 200。该怎么办？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Handle it as a failed response and retry later.",
-            "labelZh": "按失败处理，稍后重试。"
-          },
-          {
-            "id": "b",
-            "label": "Ignore it, because a 200 status means success.",
-            "labelZh": "忽略它，200 就是成功。"
-          },
-          {
-            "id": "c",
-            "label": "Show the partial text with a done mark.",
-            "labelZh": "显示已有的半段，打个勾。"
-          },
-          {
-            "id": "d",
-            "label": "Wait for the same stream to repeat the message from the beginning.",
-            "labelZh": "等这条流从头再发一遍。"
-          }
-        ],
-        "answer": "a",
-        "explanation": "200 只说明流开始了。中间照样会来错误事件，收到了就按没成功处理。",
-        "explanationEn": "Status 200 only means the stream opened. An error event can still arrive, and the reply is not complete."
-      },
-      {
-        "id": "q4-two-cases",
-        "slideId": "cut",
-        "question": "Reply A ended with message_stop and the stop reason max_tokens. Reply B has no message_stop. How should they be treated?",
-        "questionZh": "回答 A 收到了 message_stop，停止原因是 max_tokens。回答 B 没有 message_stop。分别怎么看？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Both are complete.",
-            "labelZh": "两个都算完成。"
-          },
-          {
-            "id": "b",
-            "label": "Both were cut by the network.",
-            "labelZh": "两个都是网络断了。"
-          },
-          {
-            "id": "c",
-            "label": "A hit the output limit; B was interrupted.",
-            "labelZh": "A 碰到了输出上限，B 被中断了。"
-          },
-          {
-            "id": "d",
-            "label": "A was interrupted; B hit the output limit.",
-            "labelZh": "A 被中断了，B 碰到了输出上限。"
+            "label": "In the response headers of the streaming request.",
+            "labelZh": "在这次流式请求的响应头里。"
           }
         ],
         "answer": "c",
-        "explanation": "A 正常结束了，只是话没说完，去看上限。B 根本没收完，按中断处理。",
-        "explanationEn": "A finished normally at the output limit. B never finished, so treat it as interrupted."
+        "explanation": "message_start 里的 stop_reason 是 null，message_delta 里才有值，message_stop 里没有这个字段。",
+        "explanationEn": "In message_start the field is null. The value is given in message_delta, and message_stop does not carry it."
       },
       {
-        "id": "q5-blocks",
-        "slideId": "tape",
-        "question": "While reading a stream, an app sees two content_block_start events. What does this mean?",
-        "questionZh": "读流的时候，应用看到了两个 content_block_start。说明什么？",
+        "id": "q2-ends",
+        "slideId": "twoends",
+        "question": "A report generator receives a full stream. The message_stop event arrived and message_delta shows max_tokens, but the report ends mid-sentence. What is the best response?",
+        "questionZh": "一个报告生成器收到了完整的流：message_stop 到了，message_delta 里写着 max_tokens，可报告停在半句。最合适的做法是什么？",
         "options": [
           {
             "id": "a",
-            "label": "The message has two blocks, such as text and a tool call.",
-            "labelZh": "这条消息有两块，比如一段文字加一次工具调用。"
+            "label": "Raise max_tokens or split the task, since resending would stop at the same place.",
+            "labelZh": "加大 max_tokens 或把任务拆小，因为原样重发还会停在同一个地方。"
           },
           {
             "id": "b",
-            "label": "The connection was lost and restarted.",
-            "labelZh": "连接断过，又重新开始了。"
+            "label": "Resend the identical request automatically, since the connection must have dropped.",
+            "labelZh": "自动原样重发，因为连接一定是断过。"
           },
           {
             "id": "c",
-            "label": "Two users are sharing one stream.",
-            "labelZh": "两个用户共用了一条流。"
+            "label": "Treat the reply as interrupted and keep waiting for another message_stop.",
+            "labelZh": "按中断处理，继续等另一个 message_stop。"
           },
           {
             "id": "d",
-            "label": "The second one is a duplicate and should be dropped.",
-            "labelZh": "第二个是重复的，应该丢掉。"
+            "label": "Mark it as finished with no warning, since message_stop arrived.",
+            "labelZh": "标成已完成，不加任何提示，因为 message_stop 到了。"
           }
         ],
         "answer": "a",
-        "explanation": "一条消息可以有好几块。每一块都有自己的开始、内容和结束。",
-        "explanationEn": "One message can hold several blocks. Each has its own start, deltas and stop."
+        "explanation": "流是完整的，只是撞上了输出上限。重发同样的请求，还会在差不多的地方停下，该改的是上限或任务大小。",
+        "explanationEn": "The stream finished normally; the model hit the output limit. The same request would stop at the same place, so change the limit or the task."
+      },
+      {
+        "id": "q3-unknown",
+        "slideId": "blocks2",
+        "question": "A stream holds a text block at index 0 and a tool_use block at index 1, plus an event whose type the client has never seen. What should the client do with that event?",
+        "questionZh": "一条流里有 index 0 的文字块、index 1 的 tool_use 块，还有一个客户端从没见过的事件类型。客户端该怎么处理这个事件？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Raise an exception so that the problem is noticed as early as possible.",
+            "labelZh": "抛出异常，让问题尽早被发现。"
+          },
+          {
+            "id": "b",
+            "label": "Close the connection and start the request again.",
+            "labelZh": "关掉连接，重新发这个请求。"
+          },
+          {
+            "id": "c",
+            "label": "Treat it as the start of a third content block.",
+            "labelZh": "当成第三个内容块的开头。"
+          },
+          {
+            "id": "d",
+            "label": "Skip it and keep processing the rest of the stream.",
+            "labelZh": "跳过它，继续处理流里剩下的内容。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "官方说以后可能新增事件类型，你的代码要能平稳处理不认识的事件。放过去，别崩。",
+        "explanationEn": "New event types may be added later, so code should handle unknown events gracefully. Skipping is the safe response."
+      },
+      {
+        "id": "q4-usage",
+        "slideId": "usage",
+        "question": "A stream sends two message_delta events. The first reports output_tokens 15 and the second reports 40. How many output tokens did the reply use?",
+        "questionZh": "一条流里来了两个 message_delta，第一个写 output_tokens 是 15，第二个是 40。这条回答一共输出了多少？",
+        "options": [
+          {
+            "id": "a",
+            "label": "55, the sum of both events, since each one reports a separate batch.",
+            "labelZh": "55，两个事件加起来。"
+          },
+          {
+            "id": "b",
+            "label": "40, because usage in message_delta is cumulative.",
+            "labelZh": "40，因为 message_delta 里的用量是累计的。"
+          },
+          {
+            "id": "c",
+            "label": "25, the difference between the second and the first event.",
+            "labelZh": "25，两个数字的差。"
+          },
+          {
+            "id": "d",
+            "label": "15, because only the first event counts and later ones repeat it.",
+            "labelZh": "15，只有第一个事件算数。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "message_delta 里的用量是累计的，40 已经包含了前面的 15，取最后一个，不要相加。",
+        "explanationEn": "The usage in message_delta is cumulative, so 40 already includes the earlier 15. Take the latest, do not add."
+      },
+      {
+        "id": "q5-sdk",
+        "slideId": "cut",
+        "question": "An app reads a stream through the SDK. Halfway through a reply the API sends an overloaded_error event. What happens in the application code?",
+        "questionZh": "一个应用通过 SDK 读流。回答进行到一半，API 送来一个 overloaded_error 事件。应用代码里会发生什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The event arrives as ordinary data, and the SDK retries the whole stream for you.",
+            "labelZh": "事件当作普通数据送到，SDK 会自动重试这条流。"
+          },
+          {
+            "id": "b",
+            "label": "Nothing visible, because the SDK retries behind the scenes and finishes the reply.",
+            "labelZh": "什么也看不到，SDK 会重试并把回答写完。"
+          },
+          {
+            "id": "c",
+            "label": "Reading the stream raises an exception, and the SDK does not retry it.",
+            "labelZh": "读流的代码会得到一个异常，SDK 不会重试它。"
+          },
+          {
+            "id": "d",
+            "label": "The HTTP status changes to 529, so the usual status-code handling applies here.",
+            "labelZh": "HTTP 状态变成 529，按平常的状态码处理就行。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "用 SDK 时收不到这个事件，流会结束，读流的代码得到异常。SDK 不重试流里的错误，要不要重来由你决定。",
+        "explanationEn": "With the SDK the code does not see the event; the stream ends and the reading code gets an error. The SDK does not retry errors in a stream."
       }
     ],
     "next": "Day 10 · 重试之前先看是哪种错"
@@ -188,15 +188,42 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "还记得第一天那个 bug 吗？界面上写着“已完成”，话却停在半句。"
+          "text": "第一天那位客户，又来投诉了。我们的客服机器人回复到“预计会在”就没了下文，前端却老老实实打了个勾，写着已完成。"
         },
         {
           "id": "welcome-02",
-          "text": "今天把它彻底讲透。只要弄明白一件事：流结束了，和话说完了，是两回事。"
+          "text": "这回我们不猜，直接把那一分钟收到的原始事件调出来。一条消息从开始到结束，服务器会一件一件地送事件，我们要看的，就是它送到哪儿，不再往下送了。"
         },
         {
           "id": "welcome-03",
-          "text": "下课的时候，你能自己画出一张事件清单，还知道怎么故意把网线剪断，测一测你的代码。"
+          "text": "今天下课的时候，你手里有一张自己写的事件清单，还能对前端同事讲清楚，到底什么时候才可以打勾。"
+        }
+      ]
+    },
+    {
+      "id": "log",
+      "title": "那一分钟的记录",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "log-01",
+          "text": "看这份记录，它是那一分钟里收到的全部事件。上面一排格子，是一条消息该有的六个环节，亮着的，是这次真的收到了的。"
+        },
+        {
+          "id": "log-02",
+          "text": "最后一条收到的事件，是文字的增量，内容是“预计会在”。后面三格都是灰的：文字这一块没有结束，没有停止原因，也没有 message_stop。"
+        },
+        {
+          "id": "log-03",
+          "text": "点一下灰色的格子，看看每个缺了会怎样。缺了 content_block_stop，这一块就没写完；缺了 message_delta，没有人告诉你它为什么停；缺了 message_stop，这整条消息就没有收尾。"
+        },
+        {
+          "id": "log-04",
+          "text": "前端同事当时看到的，只有一件事：流停了。可流停了只说明连接没有了，它可能是正常说完，也可能是半路断掉，单凭这一点，你分不出来。"
+        },
+        {
+          "id": "log-05",
+          "text": "那到底靠什么判断说完没有？后面几页会给你一个确定的办法，现在先记住，这份记录缺的是哪三个。"
         }
       ]
     },
@@ -207,16 +234,74 @@
       "segments": [
         {
           "id": "race-01",
-          "text": "先看为什么要流式。左边，等全部写完再给你。右边，写一点送一点。你点开始，感受一下。"
+          "text": "要读懂这些事件，得先弄清为什么要流式。左边的手机，等全部写完才给你；右边的手机，写一点送一点。你点开始，盯着两边。"
         },
         {
           "id": "race-02",
-          "text": "总时间差不多，可右边那个人，早就在读了。写得越长，差别越大，连接也不容易因为干等而超时。"
+          "text": "总时间其实差不多，可右边的用户早就在读了。回答越长，差别越大，因为左边那位对着空白屏幕等的，是整段回答的写作时间。"
         },
         {
           "id": "race-03",
-          "text": "好比吃火锅，右边是涮一片吃一片，左边是全煮好了才让你动筷子。",
+          "text": "连接这一头也有好处。整段回答没写完之前，连接上可能很久没有任何数据，容易被判成空等而超时。流式一直有东西在送，连接是活的，所以官方文档建议长请求走流式。"
+        },
+        {
+          "id": "race-04",
+          "text": "这就像点了一桌菜，是一道一道上，还是十二道全齐了一起端出来，饿着的人心里最清楚。",
           "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "不是每次都要冒出来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "final-01",
+          "text": "那是不是所有请求，都得一点一点往外冒？也不是。要不要流式，要看有没有人盯着屏幕等。"
+        },
+        {
+          "id": "final-02",
+          "text": "假如是夜里跑的批量任务，把一千份工单的总结写进文件，没有人在看。一个字一个字地处理事件，对它一点好处都没有，反而多写一堆代码。"
+        },
+        {
+          "id": "final-03",
+          "text": "可这里有个小陷阱：这类任务常常把 max_tokens 设得特别大。官方文档说，遇到很大的 max_tokens，SDK 要求用流式，否则可能撞上 HTTP 超时。"
+        },
+        {
+          "id": "final-04",
+          "text": "办法是 get_final_message，TypeScript 里叫 finalMessage。它在里面走流式，把所有事件收完，最后把完整的 Message 交给你，和 create 返回的一模一样。"
+        },
+        {
+          "id": "final-05",
+          "text": "右边五个场景，你来分一分：哪些要边收边显示，哪些只要最后那一整条。"
+        }
+      ]
+    },
+    {
+      "id": "sse",
+      "title": "原文长什么样",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "sse-01",
+          "text": "流式送来的东西叫 SSE，全名 server-sent events。听着唬人，其实就是一段一段的文本，我们把它摆到屏幕上读。"
+        },
+        {
+          "id": "sse-02",
+          "text": "每个事件占两行。第一行写着 event 冒号，后面是事件的名字；第二行写着 data 冒号，后面是一段 JSON；事件和事件之间，隔一个空行。"
+        },
+        {
+          "id": "sse-03",
+          "text": "来看这条 content_block_delta。它的 data 里也有个 type 字段，值和 event 的名字一样，所以你读 JSON 里的 type 就够了。屏幕上我把这一行折成了几行，真实的是一整行。"
+        },
+        {
+          "id": "sse-04",
+          "text": "再往里看，delta 这一层的 type 是 text_delta，text 是这次送来的几个字。index 是 0，意思是这条消息的第 0 块内容，这个数字一会儿就派上用场。"
+        },
+        {
+          "id": "sse-05",
+          "text": "最后这个 ping，里头没有内容，却可能夹在任何两个事件之间。你的代码要认得它，然后直接放过去。"
         }
       ]
     },
@@ -227,19 +312,105 @@
       "segments": [
         {
           "id": "tape-01",
-          "text": "流式送来的，是一个个事件，顺序是固定的。点下一个，你盯着屏幕那边的变化。"
+          "text": "六种事件，我们一个一个讲。第一种是 message_start，表示一条消息开始了。里面是一个 content 还是空的 Message 对象，id 和 model 这些信息都在这儿。你点下一个事件，往下走。"
         },
         {
           "id": "tape-02",
-          "text": "先是 message_start，一条消息开始了。接着一块内容开始，一点一点送，这一块结束。"
+          "text": "接下来三种是一组，先由 content_block_start 开一块内容。后面跟着任意多个 content_block_delta，每个送来几个字。最后由 content_block_stop 关上，右边的屏幕上，字是一点点出来的。"
         },
         {
           "id": "tape-03",
-          "text": "一条消息可能有好几块。你看，文字之后，又来了一块，是工具调用。"
+          "text": "每一块都有一个 index，从 0 开始，对应最终那条消息 content 数组里的位置。文字这块是 0，后面的工具调用是 1。事件一个接一个地来，没有 index，你就不知道这一片该放进哪一块。"
         },
         {
           "id": "tape-04",
-          "text": "然后是 message_delta，停的原因在这儿，圈起来。最后 message_stop，这才叫说完了。中间要是夹着 ping，跳过就行。"
+          "text": "块都结束以后，来的是 message_delta。它在顶层修改这条消息，停止原因和用量，都放在这里。"
+        },
+        {
+          "id": "tape-05",
+          "text": "最后是 message_stop，除了 type 没有别的内容，只表示这条消息结束了。夹在中间的 ping 不算这六种，遇到了放过去就行。"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "用量，只取最新的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "usage-01",
+          "text": "来算一笔账。假如一条消息里送来了两个 message_delta。第一个写着 output_tokens 是 15，第二个写着 40，这条回答一共输出了多少？"
+        },
+        {
+          "id": "usage-02",
+          "text": "你点开关，试两种算法。把它们加起来，是 55。可文档写得很明白，用量是累计的，也就是说，第二个事件里的 40，已经把前面的 15 算进去了。"
+        },
+        {
+          "id": "usage-03",
+          "text": "所以答案是 40，取最后一个。你要是累加，账单对不上，监控里的用量曲线，也会比真实的高出一截。"
+        },
+        {
+          "id": "usage-04",
+          "text": "这个错误平时很难发现，因为只来一个 message_delta 的时候，加不加结果都一样。等哪天来了两个，你的统计才突然胖了一圈。"
+        }
+      ]
+    },
+    {
+      "id": "wherestop",
+      "title": "stop_reason 在哪个事件里",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wherestop-01",
+          "text": "现在回到最容易找错地方的那个字段，stop_reason。它是什么，第一天已经讲过，今天只问一件事：它在哪个事件里。你点这三张卡片。"
+        },
+        {
+          "id": "wherestop-02",
+          "text": "message_start 里有 stop_reason，可是值是 null。消息才刚开头，谁也不知道它将怎么结束，所以在这里读到的 null，没有任何用处。"
+        },
+        {
+          "id": "wherestop-03",
+          "text": "message_delta 里才有真正的值，比如 end_turn，或者 tool_use。同一个事件里还带着用量，所以做收尾处理，应该读这一条。"
+        },
+        {
+          "id": "wherestop-04",
+          "text": "message_stop 是最后一个，可是它里面只有 type 一个字段，没有 stop_reason。官方文档的说法很直接。这个字段只出现在 message_start 和 message_delta 里，别的事件都不给。"
+        },
+        {
+          "id": "wherestop-05",
+          "text": "去 message_stop 里找 stop_reason，就像在银行的打烊通知上找今天的汇率。通知上只写了一句，已打烊。",
+          "tone": "humor"
+        },
+        {
+          "id": "wherestop-06",
+          "text": "这就是很多人找不到的原因。直觉上，最后一个事件应该装着最后的结果。翻不到，变量就一直是空的，判断 tool_use 的那个分支，永远进不去。"
+        }
+      ]
+    },
+    {
+      "id": "blocks2",
+      "title": "两块内容，各装各的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "blocks2-01",
+          "text": "一条消息往往不止一块。屏幕上这条，先是一块文字，接着是一块 tool_use。你点下一个事件，看它们各自往哪边装。"
+        },
+        {
+          "id": "blocks2-02",
+          "text": "每个 delta 都带着 index，你的代码拿它当钥匙：是 0，装进第 0 块；是 1，装进第 1 块。这一块是什么类型，在它自己的 content_block_start 里就告诉你了。"
+        },
+        {
+          "id": "blocks2-03",
+          "text": "有的消息，最前面还有一块 thinking。它同样有 start、delta 和 stop，只是 delta 叫 thinking_delta。快结束时，还会来一个 signature_delta。这一块也占一个 index，不能和文字混在一起。"
+        },
+        {
+          "id": "blocks2-04",
+          "text": "再看夹在里面的 ping，还有这个叫 some_new_event 的陌生事件。官方的版本政策说，以后可能新增事件类型，所以你的代码要能平稳地处理不认识的事件。"
+        },
+        {
+          "id": "blocks2-05",
+          "text": "平稳的意思，是认不出就放过去，不抛异常，也不当成错误。要是你写成 else 就 raise，哪天服务端多了一种新事件，线上的聊天窗口就全崩了。而那条消息，其实好好的。"
         }
       ]
     },
@@ -250,15 +421,31 @@
       "segments": [
         {
           "id": "shards-01",
-          "text": "再看那块工具调用。它的输入也是一片一片来的。你收一片，试着解析一下。"
+          "text": "再看那块 tool_use。它的 input，是一片一片的 partial_json 送来的，每一片只是一小段字符串。你收一片，试着解析一下。"
         },
         {
           "id": "shards-02",
-          "text": "报错了吧？半个花括号，谁也读不懂。再收一片，还是不行。"
+          "text": "报错了吧，手里只有半个花括号，谁也读不懂。再收一片，还是缺一个引号和一个括号。"
         },
         {
           "id": "shards-03",
-          "text": "别急，攒着。等这一块的结束事件到了，拼起来，解析，一次就过。"
+          "text": "为什么不能每片都解析？因为最终的 input 一定是个对象，而碎片只是这段文字被拆开的几截，只有拼完了，才是合法的 JSON。官方的做法是，攒着，等收到这一块的 content_block_stop，再解析。"
+        },
+        {
+          "id": "shards-04",
+          "text": "现在这一块结束了，三片拼到一起，解析一次就过。city 是 Brisbane，工具这才可以真的去跑。"
+        },
+        {
+          "id": "shards-05",
+          "text": "有一种情况容易漏：工具没有参数。这时拼出来的字符串可能是空的，直接去解析会报错。你点右边的按钮，换成这种工具看看，空的就当成一个空对象。"
+        },
+        {
+          "id": "shards-06",
+          "text": "还有一点，默认情况下，API 会等一个键和它的值完整了，才送出来。所以工具调用的中间，可能停顿一会儿，这不等于断了。"
+        },
+        {
+          "id": "shards-07",
+          "text": "这些攒和拼的活，SDK 的流式 helper 可以替你干。Python 和 TypeScript 的 helper，还能让你在流的过程中读到 input。自己写也行，别忘了刚才那两条。"
         }
       ]
     },
@@ -269,19 +456,93 @@
       "segments": [
         {
           "id": "cut-01",
-          "text": "现在我们来搞破坏。拖这把剪刀，选一个地方，把连接剪断。下面两个界面，收到的东西一模一样。"
+          "text": "现在来搞一点破坏。拖这把剪刀，选一个位置，把连接剪断。下面两个界面，收到的东西一模一样。"
         },
         {
           "id": "cut-02",
-          "text": "上面那个，流一停就打勾。你看，话只说了一半，它说“已完成”。这就是第一天那个 bug。"
+          "text": "上面那个，认的是流停了，一停就打勾。你把剪刀拖到中间，话只说了半截，它照样写着已完成，这就是第一天的 bug。"
         },
         {
           "id": "cut-03",
-          "text": "下面那个，认 message_stop。没收到，就告诉用户“断了，点一下重试”。"
+          "text": "下面那个，认 message_stop。没收到，就告诉用户这条断了，点一下重试。已经显示的半句话可以留着，但要说清楚，它没说完。"
         },
         {
           "id": "cut-04",
-          "text": "还有一种断法，流中间来了一个 error 事件，比如服务过载。一样，没说完就是没说完。"
+          "text": "断法其实有两种。刚才是连接直接没了，什么提示也没有。你点下面的按钮，换成另一种。"
+        },
+        {
+          "id": "cut-05",
+          "text": "另一种，是流进行到一半，服务器送来一个 error 事件，比如 overloaded_error。这时候 HTTP 状态已经是 200 了，响应早就开始，状态码改不回去。"
+        },
+        {
+          "id": "cut-06",
+          "text": "用 SDK 的话，你收不到这个 error 事件。SDK 会把流结束掉，读流的那段代码得到的是一个异常。还要记住，SDK 不会替你重试流里的错误，要不要重来，是你的事。"
+        }
+      ]
+    },
+    {
+      "id": "twoends",
+      "title": "两种半句话",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "twoends-01",
+          "text": "断流和说完，这两件事要分开看。屏幕上是一张二乘二的表。横着看 message_stop 到没到，竖着看停止原因是不是 max_tokens。"
+        },
+        {
+          "id": "twoends-02",
+          "text": "先走第一个例子。一份很长的退款说明，写着写着碰到了 max_tokens 的上限。服务器照常把事件送完。message_delta 里写着 max_tokens，最后 message_stop 也到了。"
+        },
+        {
+          "id": "twoends-03",
+          "text": "这一格是收到了，但被截断。流是完整的，没有网络问题，只是模型没写完。原样重发没有用，它还会在差不多的地方停，该做的是加大上限、让它接着写，或者把任务拆小。"
+        },
+        {
+          "id": "twoends-04",
+          "text": "再走第二个例子。同一份说明，写到一半，Wi-Fi 断了。message_stop 没到，停止原因也没读到，因为连 message_delta 都还没来。"
+        },
+        {
+          "id": "twoends-05",
+          "text": "这一格是没说完。缺了多少，你不知道，所以不能当结果用。该做的是标成未完成，让用户重试，或者你的代码自己重发。"
+        },
+        {
+          "id": "twoends-06",
+          "text": "还有一格，message_delta 到了，写着 max_tokens。可惜 message_stop 没到。这种情况少见，拿不准的时候，先按没说完处理，保守不会错。"
+        },
+        {
+          "id": "twoends-07",
+          "text": "你可以对比第一格和第二格。用户看到的都是一段不完整的文字，可原因和办法正好反过来：一个撞了上限，重发没用；一个被中断，重发才有希望。你的代码必须靠这两个信号，把它们分开。"
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "断了以后，怎么办",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "retry-01",
+          "text": "断了以后怎么办？先想想用户屏幕上那半句话。不要急着擦掉，用户已经读到了一部分，擦了反而更糟。保留它，标上未完成，再给一个重试按钮。"
+        },
+        {
+          "id": "retry-02",
+          "text": "最稳的办法是整条重发：同样的请求，再来一遍，用新的回答替换那半句。它简单，代价是已经生成过的部分，要重新生成一遍，多花一点时间和费用。"
+        },
+        {
+          "id": "retry-03",
+          "text": "也可以接着写。官方文档给了一套恢复的思路：先把断之前收到的内容存下来，再发一个新请求，让模型从断开的地方继续。Claude 4.5 及更早的模型，要把存下来的半截回答，放进一条 assistant 消息里。让它接着往下生成。"
+        },
+        {
+          "id": "retry-04",
+          "text": "Claude 4.6 及以后的模型，做法不同了。你要发一条 user 消息，里面带着那半截回答，再加一句要求。官方给的写法是：你上一次的回答被打断了，结尾是这些内容，请从断开的地方继续。"
+        },
+        {
+          "id": "retry-05",
+          "text": "还有一个限制。文档说，tool_use 和 thinking 这两种块没法恢复一半。只能从最近的一个 text 块接着来。所以断在工具输入中间，就老老实实整条重发。"
+        },
+        {
+          "id": "retry-06",
+          "text": "重发之前，还要想一件事：你的代码，有没有已经把某个工具跑过了？一条会扣款的调用跑两次，用户就被扣了两次。第十天讲重试，我们专门讲这个。"
         }
       ]
     },
@@ -292,7 +553,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "一个聊天界面，有时候话停在半句，却显示“已完成”。日志里，那几次都没有 message_stop。你选哪个修法？"
+          "text": "来做一道题，第一天那位老朋友，换了身衣服。聊天界面里，有时话停在半句，却显示“已完成”，日志里这几次都没有 message_stop。"
+        },
+        {
+          "id": "check-02",
+          "text": "四个修法，你先别急着挑顺眼的。想一想，那个勾，凭什么出现？"
         }
       ],
       "practice": {
@@ -300,22 +565,22 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对。收到 message_stop 才算完，再去 message_delta 里看它为什么停。没收到，就按中断来。"
+            "text": "对。收到 message_stop 才打勾，没收到，就按中断处理，半句话留着，标上未完成。收到以后，再去 message_delta 读停止原因，看是不是 max_tokens。"
           },
           "wrong:timeout": {
-            "text": "超时调长，也许断得少一点。可下次一断，它照样打勾。"
+            "text": "超时调长，也许断得少一点，可下一次断的时候，界面照样打勾。要治的是打勾的依据，不是断流的次数。"
           },
           "wrong:period": {
-            "text": "句号后面还能有下一句。靠标点猜，迟早猜错。有没有更可靠的信号？"
+            "text": "句号后面还可以有下一句，一句话也可能刚好断在句号上。靠标点猜，迟早猜错，有没有更可靠的信号？"
           },
           "wrong:prompt": {
-            "text": "模型说没说完整，和网络断没断，是两件事。先看看界面凭什么打勾。"
+            "text": "模型有没有把话写完整，和连接有没有断，是两件事。先想想界面凭什么打勾，再回头看 prompt。"
           },
           "other": {
-            "text": "差一点。想想，哪个事件到了，才能说这条消息真的结束了？"
+            "text": "差一点。想想看，哪个事件到了，才能说这条消息真的收尾了？"
           },
           "revealed": {
-            "text": "答案是 B。只有收到 message_stop 才标完成，没收到就当作中断。"
+            "text": "答案是第二个。收到 message_stop 才标完成。没收到，就当作中断，停止原因再去 message_delta 里读。"
           }
         }
       }
@@ -327,23 +592,74 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "把刚才的规则写成代码，没几行。先准备两样东西：一个 done，默认是假。一个停止原因，先空着。"
+          "text": "把前面讲的规矩写成代码，你看屏幕。开头准备三样东西：done 默认是假，reason 先空着，text 用来攒已经收到的字。"
         },
         {
           "id": "demo-02",
-          "text": "来一片文字，就接到屏幕上。来一片工具输入，先攒起来，不解析。"
+          "text": "整个循环包在 try 里。为什么？因为流读到一半，随时可能抛出异常，包起来，才有地方接住它。"
         },
         {
           "id": "demo-03",
-          "text": "看到 message_delta，把停止原因记下来。"
+          "text": "来了一片文字，就收进 text。工具输入的碎片，也在这个位置攒起来，先不解析，这里为了篇幅，我把它省掉了。"
         },
         {
           "id": "demo-04",
-          "text": "看到 message_stop，done 才变成真。别的事件，谁也不许碰它。"
+          "text": "碰到 message_delta，把停止原因记下来。这里只记，不下结论，因为这时候，消息还没有收尾。"
         },
         {
           "id": "demo-05",
-          "text": "循环出来以后，看 done。是假，就走中断。是真，再看停止原因，决定要不要去跑工具。"
+          "text": "碰到 message_stop，done 才变成真。别的事件，谁也不许碰它。不认识的事件类型，这几个分支都不会命中，自然就放过去了，也不会报错。"
+        },
+        {
+          "id": "demo-06",
+          "text": "再看 except。用 SDK 的话，流里的 error 事件，在 Python 里会变成 APIStatusError；连接断了，则是 HTTP 库自己的传输错误，具体的类名去 SDK 文档里查。为了讲得简单，这里统一写成 Exception，当作中断。"
+        },
+        {
+          "id": "demo-07",
+          "text": "循环出来，先看 done。是假，不管是哪种断法，都标成未完成，半句话留着，给用户重试。"
+        },
+        {
+          "id": "demo-08",
+          "text": "done 是真，才轮到停止原因。是 max_tokens，说明它被上限截断，走另一个分支，别当成网络问题去重发。其余的原因，像 end_turn 和 tool_use，就照第一天讲的处理。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：一段 SSE 原文",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "考试里的这类题，会给你一段服务器送来的原文，再问应用该怎么办。屏幕上这段，是一个订单助手收到的全部内容，然后连接就关了。"
+        },
+        {
+          "id": "exam-02",
+          "text": "先别看选项，自己一行一行读。message_start 里 stop_reason 是 null。一块文字开始了，中间夹着一个 ping。接着送来两片文字，最后一条是 error，类型是 overloaded_error。"
+        },
+        {
+          "id": "exam-03",
+          "text": "整段里没有 content_block_stop，没有 message_delta。也没有 message_stop。题干还特意写了，HTTP 状态是 200。这是在引你往“成功了”那边想。"
+        },
+        {
+          "id": "exam-04",
+          "text": "题干最后一句问的是，应用应该怎么办，我们把四个选项逐个点开。"
+        },
+        {
+          "id": "exam-05",
+          "text": "选项 A，显示文字并打勾，理由是状态码 200，字也到了。它像对的，因为 200 确实代表成功。可 200 只说明流开了头，后面来了 error 事件，这条回答就没有说完。"
+        },
+        {
+          "id": "exam-06",
+          "text": "选项 B，去 message_start 里读 stop_reason，看它为什么结束。它也像对的，因为那里确实有这个字段。可那里是 null。真正的值在 message_delta 里，而这段原文里，message_delta 根本没到。"
+        },
+        {
+          "id": "exam-07",
+          "text": "选项 C，把文字留着，标成未完成，给用户一个重试。这是对的。error 事件，加上缺少的 message_stop，都说明这条回答中断了。已显示的字不用擦，只要说清楚，它没写完。"
+        },
+        {
+          "id": "exam-08",
+          "text": "选项 D，忽略 error 事件，理由是 overloaded_error 只会出现在不流式的请求里。这句话很有迷惑性，因为文档里它平常对应 HTTP 529。可文档同时说了，流里也可能收到这个错误，而且那时状态码还是 200。"
         }
       ]
     },
@@ -354,11 +670,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "你来。先把事件排好，再圈出停止原因在哪儿。"
+          "text": "这一页，帮你把今天的事件清单写下来。真做的时候，你发一个流式请求，把每个事件的 type，一行一行打印出来。"
         },
         {
           "id": "practice-02",
-          "text": "然后想一想断流：只收到几片就断了，你的代码该怎么标？最后写下你要给用户看的那句话。"
+          "text": "打出来以后，找 stop_reason 在哪个事件里，用笔圈出来。再做一个破坏：收到几个 delta 就主动把连接关掉，看你的代码会怎么标这次回答。"
+        },
+        {
+          "id": "practice-03",
+          "text": "怎么算做对？清单的顺序和今天讲的一致，stop_reason 圈在 message_delta 上。断了以后，你的代码不再打勾。页面上这几步，先帮你把想法写清楚。"
         }
       ],
       "practice": {
@@ -366,42 +686,45 @@
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "清单有了，断流的规矩也有了。回去真的断一次，收到三片就关连接，看你的界面说的是什么。"
+            "text": "清单有了，断流和截断的规矩也有了。回去真的断一次，收到三片就关连接，看你的界面说的是什么。"
           },
           "wrong:order": {
-            "text": "顺序再看看。先开消息，再开内容块。收尾的两个，谁带着停止原因，谁就在前面。"
+            "text": "顺序再看看。先开消息，再开内容块，块里是 start、delta、stop。收尾的两个，谁带着停止原因，谁就在前面。"
           },
           "wrong:reason": {
-            "text": "最后那个事件只管说“结束了”。停的原因，在它前面一个里。"
+            "text": "最后那个事件只管说“结束了”，里面没有停止原因。它在最后一个的前面，同一个事件里还带着用量。"
+          },
+          "wrong:ends": {
+            "text": "两种情况要分开。message_stop 到了、原因是 max_tokens，是被截断，重发没用；没收到 message_stop，是中断，才该重试。"
           },
           "wrong:cut": {
-            "text": "没收到 message_stop，就别打勾。已经显示的那半句可以留着，但要说清它断了。"
+            "text": "没收到 message_stop，就别打勾。已经显示的那半句可以留着，但要说清楚它断了，再给一个重试。"
           },
           "other": {
             "text": "回想一下那条长长的事件带，最后两个各管什么？"
           },
           "revealed": {
-            "text": "你看我这一份。停止原因在 message_delta，断了就标“中断”，给用户一个重试的按钮。"
+            "text": "你看我这一份。停止原因在 message_delta；撞上 max_tokens 是截断，不重发；没收到 message_stop 是中断，标“未完成”，给重试。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三个很顺手的写法",
+      "id": "traps",
+      "title": "同事提的三条改动",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "翻过来看三个很顺手的写法。第一个，流停了，就当说完了。网线断了，流也会停。"
+          "id": "traps-01",
+          "text": "三位同事各给流式代码提了一条改动，你来评审。第一条，流读完就把状态改成完成，理由是循环正常退出了，这条要打回。循环正常退出，只说明连接关了，有的 SDK 里，连半路被关掉也不报错。所以必须自己检查 message_stop 到没到。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二个，去最后一个事件里找停止原因。它在前一个，message_delta。"
+          "id": "traps-02",
+          "text": "第二条，遇到不认识的事件类型，直接放过去，只写一条日志，这条可以批准。官方说过以后会增加事件类型，放过去才是平稳的做法。留一行日志也好，将来有人想知道新事件长什么样，一查就有。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三个，收到一片就解析。我们刚才试过，半个花括号，神仙也读不懂。"
+          "id": "traps-03",
+          "text": "第三条，每个 message_delta 里的 output_tokens，都加到总数上，这条要打回。因为用量是累计的，加起来会算多，取最后一个才对。"
         }
       ]
     },
@@ -412,19 +735,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "带走三句话。第一句，事件有固定顺序，一块一块地来，最后 message_stop。"
+          "text": "现在换你当老师。想象前端同事问你一句：什么时候我才可以打勾？你先在心里自己答一遍，再听我的版本。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，停的原因在 message_delta。没收到 message_stop，就是没说完。"
+          "text": "我的版本是这样：收到 message_stop，这条消息才算结束，之前任何时候都不打勾。收到以后，再看 stop_reason，要是 max_tokens，就提示用户被截断，别当成网络问题。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，工具输入是碎片，拼完再解析。"
+          "text": "没收到，或者中途来了 error，就是中断：已经显示的字留着，标成未完成，给一个重试。工具的输入，要等这一块的 stop，拼完整了再解析。"
         },
         {
           "id": "wrap-04",
-          "text": "做完五道小题就下课。明天讲出错以后的事，哪些值得再试一次，哪些你试一万次也没用。"
+          "text": "你要是答得和这个差不多，今天就过关了。做完五道小题就下课，明天讲出错以后的事：哪些错值得再试一次，哪些你试一万次也没用。"
         }
       ]
     }

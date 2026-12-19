@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 6 · Workflow 还是 agent",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 20,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "Workflow 是代码决定下一步，agent 是模型决定下一步",
-      "从简单往复杂选：一次调用、workflow、agent，够用就停",
-      "步骤固定、要审计、出错贵，用 workflow；要看中间结果才知道下一步，才用 agent"
+      "下一步由谁定，是 workflow 和 agent 的分界；agent 的步数、花费和路径都不固定",
+      "从简单往复杂选，留痕、不能跳步这样的硬约束，要让代码管路径",
+      "真需要 agent 的那一小块放进 workflow，再配上轮数、预算、只读工具和人工确认"
     ],
     "quiz": [
       {
-        "id": "q1-hiring",
+        "id": "q1-mixed",
         "slideId": "signals",
-        "question": "A bank must run the same six checks on every loan application and keep a record of each one. Which design fits best?",
-        "questionZh": "银行对每份贷款申请都要跑同样六项检查，每一项都要留记录。哪种设计最合适？",
+        "question": "A payments team must run the same four checks on every refund, in order, and keep a record of each one. The refund requests arrive as free text in many different styles. Which design fits best?",
+        "questionZh": "支付团队对每笔退款都要按顺序跑同样的四项检查，每项留记录。退款请求是各种写法的自由文本。哪种设计最合适？",
         "options": [
           {
             "id": "a",
-            "label": "An agent that chooses which checks to run.",
-            "labelZh": "让 agent 自己挑要做哪几项。"
+            "label": "An agent, because the wording of the requests varies so much from one customer to the next.",
+            "labelZh": "agent，因为每个客户的写法差别很大。"
           },
           {
             "id": "b",
-            "label": "Several agents that vote on each application.",
-            "labelZh": "几个 agent 投票。"
+            "label": "Two agents that review each other's work, so that one can catch the other's mistakes.",
+            "labelZh": "两个 agent 互相审核，一个抓另一个的错。"
           },
           {
             "id": "c",
-            "label": "A workflow with the six steps in code.",
-            "labelZh": "六步写在代码里的 workflow。"
+            "label": "A workflow: code fixes the checks, and Claude reads the free text in the first step.",
+            "labelZh": "workflow：检查由代码固定，Claude 在第一步里读自由文本。"
           },
           {
             "id": "d",
-            "label": "A chat window for the staff.",
-            "labelZh": "给员工一个聊天窗口。"
+            "label": "A single call that decides on its own which checks each refund really needs.",
+            "labelZh": "一次调用，自己判断每笔退款要做哪些检查。"
           }
         ],
         "answer": "c",
-        "explanation": "步骤固定、每项都要留痕，路径就该由代码定。Claude 可以在某一步里读材料，但不能决定跳过哪一步。",
-        "explanationEn": "Fixed steps plus an audit trail means code owns the path. Claude can help inside a step but must not decide to skip one."
+        "explanation": "两种信号同时出现时，看哪条是硬约束：同样四项、按顺序、要留记录，它压过输入多样。读自由文本的难处，交给第一步里的 Claude，路径仍由代码定。",
+        "explanationEn": "When signals clash, find the hard constraint. Fixed checks in a fixed order beat varied input. Claude can read the text inside a step while code owns the path."
       },
       {
-        "id": "q2-incident",
-        "slideId": "who",
-        "question": "Which task most clearly needs an agent?",
-        "questionZh": "哪个任务最明显需要 agent？",
+        "id": "q2-cost",
+        "slideId": "cost",
+        "question": "Which cost comes with choosing an agent over a workflow?",
+        "questionZh": "相比 workflow，选 agent 要付出什么代价？",
         "options": [
           {
             "id": "a",
-            "label": "Finding the cause of an outage, clue by clue.",
-            "labelZh": "顺着线索，查一次故障的原因。"
+            "label": "The number of steps, the cost and the latency vary from run to run, and a failure means reading the trace.",
+            "labelZh": "步数、花费和时延每次不同，出错要去翻 trace。"
           },
           {
             "id": "b",
-            "label": "Tagging 5,000 invoices every night.",
-            "labelZh": "每晚给 5000 张发票打标签。"
+            "label": "Claude can no longer call tools, because tool calls are reserved for workflows.",
+            "labelZh": "Claude 不能再调用工具，因为工具调用只留给 workflow。"
           },
           {
             "id": "c",
-            "label": "Translating every product description into three languages.",
-            "labelZh": "把商品描述翻成三种语言。"
+            "label": "A human must approve every action before it runs, even read-only lookups.",
+            "labelZh": "每个动作都要人批准才能执行，连只读查询也一样。"
           },
           {
             "id": "d",
-            "label": "Sending a welcome email to each new user.",
-            "labelZh": "给每个新用户发欢迎邮件。"
+            "label": "Structured outputs stop working, so results can only come back as free text.",
+            "labelZh": "结构化输出失效，结果只能以自由文本返回。"
           }
         ],
         "answer": "a",
-        "explanation": "下一步查什么，要看前面查到了什么，路径没法事先写好。其余三个步骤都固定。",
-        "explanationEn": "The next step depends on what the last one found, so no path can be written in advance. The others are fixed."
+        "explanation": "下一步由模型定，所以步数、花费、时延都不固定，也要翻整条 trace 才能找到问题。工具和结构化输出在 agent 里都能用。",
+        "explanationEn": "When the model picks the next step, steps, cost and latency are not fixed, and diagnosis means reading the trace. Tools and structured outputs still work in agents."
       },
       {
-        "id": "q3-ladder",
+        "id": "q3-baseline",
         "slideId": "ladder",
-        "question": "A single API call already solves a task reliably. The team wants to rebuild it as an agent \"for the future.\" What is the best reply?",
-        "questionZh": "一次 API 调用已经能稳定解决问题。团队想重做成 agent，说是“为以后准备”。最好的回答是？",
+        "question": "A single prompt classifies support emails with accuracy a little below the target. What is the most sensible next step?",
+        "questionZh": "一个 prompt 给客服邮件分类，准确率略低于目标。最合理的下一步是什么？",
         "options": [
           {
             "id": "a",
-            "label": "Agree; agents handle change better.",
-            "labelZh": "同意，agent 更能适应变化。"
+            "label": "Replace it with an agent right away, because agents are always more accurate than a single prompt.",
+            "labelZh": "马上换成 agent，因为 agent 一定比单个 prompt 准。"
           },
           {
             "id": "b",
-            "label": "Use several agents for accuracy.",
-            "labelZh": "多上几个 agent，更准。"
+            "label": "Add three more agents to the pipeline, so that they can vote on the category of each email.",
+            "labelZh": "再加三个 agent，给每封邮件的类别投票。"
           },
           {
             "id": "c",
-            "label": "Build the agent but remove its tools.",
-            "labelZh": "做成 agent，但不给工具。"
+            "label": "Rebuild the whole thing as a multi-agent design first, and measure the accuracy once it is running.",
+            "labelZh": "先整个重做成多 agent，跑起来再量准确率。"
           },
           {
             "id": "d",
-            "label": "Keep the single call until it falls short.",
-            "labelZh": "先用这一次调用，不够用了再说。"
+            "label": "Measure it on a test set, then add one workflow step where it falls short, such as routing.",
+            "labelZh": "先在测试集上量，再只在不够的地方加一步 workflow，比如分流。"
           }
         ],
         "answer": "d",
-        "explanation": "从简单往复杂选，够用就停。多出来的复杂度会变成成本、时延和更难的排查。",
-        "explanationEn": "Go from simple to complex and stop when it is enough. Extra complexity costs money, time and debugging."
+        "explanation": "简单的版本是基线。先量出差在哪，再只在差的地方加一步。直接上 agent 或多 agent，既没有依据，也多了成本。",
+        "explanationEn": "The simple version is the baseline. Measure where it falls short and add one step there. Jumping to agents adds cost without evidence."
       },
       {
-        "id": "q4-model-inside",
-        "slideId": "ladder",
-        "question": "A pipeline always runs: extract fields with Claude, check them in code, write a summary with Claude. Is it an agent?",
-        "questionZh": "一条流水线永远是：Claude 提取字段，代码检查，Claude 写摘要。它是 agent 吗？",
+        "id": "q4-inside",
+        "slideId": "inside",
+        "question": "A claims workflow has one step, investigating suspicious claims, that needs open-ended lookups. How should that step be built?",
+        "questionZh": "理赔 workflow 里有一步是调查可疑理赔，需要开放式的查询。这一步该怎么做？",
         "options": [
           {
             "id": "a",
-            "label": "Yes, because it calls Claude twice.",
-            "labelZh": "是，因为调了两次 Claude。"
+            "label": "Turn the whole pipeline into one agent, so that every step is chosen by the model instead of by code.",
+            "labelZh": "整条流水线改成一个 agent，每一步都由模型来选。"
           },
           {
             "id": "b",
-            "label": "No. Code fixes the order, so it is a workflow.",
-            "labelZh": "不是。顺序由代码定，它是 workflow。"
+            "label": "Run a small agent inside that step with a turn limit and read-only tools, and keep the rest in code.",
+            "labelZh": "在这一步里放一个小 agent，限定轮数、只给只读工具，其余仍由代码管。"
           },
           {
             "id": "c",
-            "label": "Yes, because it writes text.",
-            "labelZh": "是，因为它会写文字。"
+            "label": "Hard-code every possible lookup order, even though the next lookup depends on the last result.",
+            "labelZh": "把所有可能的查询顺序都写死，哪怕下一次查什么取决于上一次的结果。"
           },
           {
             "id": "d",
-            "label": "Only if it uses streaming.",
-            "labelZh": "用了流式才算。"
+            "label": "Give the agent the payment tool as well, so that it can close the case without waiting for anyone.",
+            "labelZh": "再给 agent 付款工具，让它不用等人就能结案。"
           }
         ],
         "answer": "b",
-        "explanation": "看谁决定下一步，不看用没用模型。这里顺序写死在代码里。",
-        "explanationEn": "Ask who decides the next step, not whether a model is used. Here the order is fixed in code."
+        "explanation": "需要灵活的只是这一小块，所以只在这里放 agent，并由代码画好边界。其余固定的步骤继续由代码管，可测、可审。",
+        "explanationEn": "Only this step needs flexibility, so only here goes an agent, with limits drawn by code. The fixed steps stay in code."
       },
       {
-        "id": "q5-bounds",
-        "slideId": "demo",
-        "question": "You decide an agent is right for investigating incidents. What should come with that decision?",
-        "questionZh": "你决定用 agent 来查故障。这个决定还应该附带什么？",
+        "id": "q5-audit",
+        "slideId": "audit",
+        "question": "An agent's log shows it paid a claim without running the policy check. A teammate argues that logging already makes the system auditable. What is the flaw in that argument?",
+        "questionZh": "一个 agent 的日志显示它没做保单检查就付了款。同事说有日志就等于可审计。这个说法错在哪？",
         "options": [
           {
             "id": "a",
-            "label": "Write access to production so it can fix things.",
-            "labelZh": "生产环境的写权限，好让它顺手修了。"
+            "label": "Agents are not allowed to write logs, so the whole log is invalid evidence.",
+            "labelZh": "agent 不允许写日志，所以整份日志都不算数。"
           },
           {
             "id": "b",
-            "label": "No limits, because the task is open-ended.",
-            "labelZh": "不设上限，因为任务是开放的。"
+            "label": "Logging slows an agent down so much that real claims can never be handled in time.",
+            "labelZh": "日志会让 agent 慢到根本没法按时处理真实理赔。"
           },
           {
             "id": "c",
-            "label": "A turn limit and read-only tools.",
-            "labelZh": "最大轮数，和只读的工具。"
+            "label": "A log can show that a step was skipped, but it cannot guarantee that the step runs every time.",
+            "labelZh": "日志能显示某一步被跳过，却不能保证这一步每次都执行。"
           },
           {
             "id": "d",
-            "label": "A longer greeting.",
-            "labelZh": "更长的开场白。"
+            "label": "The model should simply write longer and more detailed log entries, which would fix the problem.",
+            "labelZh": "让模型把日志写得更长更详细，问题就解决了。"
           }
         ],
         "answer": "c",
-        "explanation": "把下一步交给模型，边界就要由你来画：轮数、预算、权限。查原因只需要读。",
-        "explanationEn": "When the model picks the next step, you draw the limits: turns, budget, permissions. Investigating only needs read access."
+        "explanation": "日志是事后记录，它能告诉你跳了哪一步，拦不住不跳。要保证每笔都经过检查，得把这一步写进代码里的固定路径。",
+        "explanationEn": "A log records what happened after the fact. It shows the skip but cannot prevent it. Guarantees come from putting the step in the code path."
       }
     ],
     "next": "Day 7 · 拆给 subagent，选谁来跑循环"
@@ -188,16 +188,20 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "昨天你写了一个会调工具的循环。写完是不是有点手痒，想把什么都做成 agent？"
+          "text": "假如你在一家保险公司做工程，早上一打开群，产品经理就甩来一句话。“都 2026 年了，理赔收件箱怎么还不上 agent？客户来信、传照片，系统自己看、自己判断、自己处理。”"
         },
         {
           "id": "welcome-02",
-          "text": "先别急，今天我来帮你踩一脚刹车。锤子刚到手的时候，看什么都像钉子。",
-          "tone": "humor"
+          "text": "这句话有一半是对的，agent 确实厉害。可是另一半，正是考试最爱设的坑。"
         },
         {
           "id": "welcome-03",
-          "text": "考试里有一类题专门考这个：一个固定流程就能搞定，你偏要上 agent，那就选错了。今天带走的，是你自己三个需求的判断。"
+          "text": "再往下，产品经理多半还会补一句：下周能上线吗？",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-04",
+          "text": "今天我们先照这个想法做一遍，把理赔收件箱做成 agent，看它到底会出什么事。接着改成 workflow，再从里面找出真正需要 agent 的那一小块。下课的时候，我们会把这套系统最后的样子画出来。"
         }
       ]
     },
@@ -208,15 +212,55 @@
       "segments": [
         {
           "id": "who-01",
-          "text": "Workflow 和 agent 的差别，就一句话：下一步由谁决定。你点跑一次，多点几次，看它们走的路。"
+          "text": "同一笔理赔，我们用三种做法各走一遍。车主老周追尾了，发来一封邮件、三张车损照片和一份维修报价。先点“一次调用”：把材料一股脑交给 Claude，让它写一份理赔摘要，就此结束。"
         },
         {
           "id": "who-02",
-          "text": "左边是 workflow。路是代码写死的，跑多少次都是同一条。所以它好测、好审计，花多少钱也稳定。"
+          "text": "再换到 workflow。这条路是代码写好的：先读材料，再查保单，再估损金额，最后付款。你点几次“跑一次”，每次都是同一条路。Claude 可以在每一步里干活，比如看照片、写估损说明，下一步去哪儿，它说了不算。"
         },
         {
           "id": "who-03",
-          "text": "换到 agent 再跑几次。它看了中间结果，自己选下一步，每次走的路都可能不一样。灵活是真灵活，难查也是真难查。"
+          "text": "最后是 agent。我们把读材料、查保单、估损、要补材料、付款都做成工具，交给 Claude，让它自己挑下一步。这就是第 5 天写的那个循环，只不过这回的工具，都是理赔系统里的。"
+        },
+        {
+          "id": "who-04",
+          "text": "多点几次，盯着路线看。有一次它读完材料就直接去估损、付款，查保单那一步根本没出现。同一封邮件、同一份保单，两次走的路不一样。"
+        },
+        {
+          "id": "who-05",
+          "text": "你可能会想，这不就是更聪明吗？聪明确实有，可路径跟着变，就没法事先保证每一步都走到。下一步交给模型来定，灵活和难预测，本来就是同一件事的两面。"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "title": "各自付出什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cost-01",
+          "text": "刚才三种做法，各有各的账。先说花费和时延。workflow 走几步是写好的，一笔理赔大概花多少钱、等多久，上线前就能估个大概。agent 的步数没有定数，这笔查两下就够，那笔可能绕好几圈，花费和时延跟着浮动。"
+        },
+        {
+          "id": "cost-02",
+          "text": "第二笔账是出了错怎么查。workflow 出错，顺着固定的路往下看，哪一步的输出不对，一眼就能定位。agent 出错，要去翻它的整条 trace，也就是每一轮看到了什么、调了什么工具。"
+        },
+        {
+          "id": "cost-03",
+          "text": "第三笔账更微妙。同一封邮件，agent 两次可能走不同的路，测过一次没问题，不等于下一次也没问题。"
+        },
+        {
+          "id": "cost-04",
+          "text": "反过来，workflow 也有它的账。它只认写进去的路，遇到没预料到的情况就卡住。比如收件箱里来了一封手写信的照片，流程里压根没有“识别手写”这一支，它没处可走。"
+        },
+        {
+          "id": "cost-05",
+          "text": "workflow 的脾气就是这样，不会变通，只会认认真真地卡在那儿。",
+          "tone": "humor"
+        },
+        {
+          "id": "cost-06",
+          "text": "两边都有代价，接下来要学的，就是什么时候这笔账值得付。"
         }
       ]
     },
@@ -227,19 +271,81 @@
       "segments": [
         {
           "id": "ladder-01",
-          "text": "选的时候有个顺序，像上台阶。一次调用能解决，就别上 workflow；workflow 能解决，就别上 agent。你点一个需求，看它停在哪一级。"
+          "text": "既然两边都有代价，选的时候就该从便宜的开始，像上台阶。一次调用够用，就别搭 workflow；workflow 够用，就别请 agent。这样做的好处是先有一个能评估的基线，后面升级值不值得，有数可比。"
         },
         {
           "id": "ladder-02",
-          "text": "财务每月把几千张发票分到十几个科目。每张做的事都一样，一次调用，再批量跑，就够了。"
+          "text": "第一级，一次调用。老周的邮件进来，客服只想要一句话摘要：谁、出了什么事、要赔什么。把邮件整段交给 Claude，一次就写出来了，不需要任何流程。"
         },
         {
           "id": "ladder-03",
-          "text": "合同进来，先提取字段，再核对，再写摘要。三步固定，这是 workflow，里面每一步都可以用 Claude。"
+          "text": "第二级，workflow。老周的理赔要走标准流程：读材料、核保单、估损、按金额分流、付款或转人工。每一步固定，每一步里还能调 Claude 帮忙，顺序却归代码管。这一级多了步骤，也多了可以单独测试的地方。"
         },
         {
           "id": "ladder-04",
-          "text": "售后这边就不同了。有人问物流，有人要退款，有人一句话里三个问题。先查什么，要看前面查到了什么。这才轮到 agent。"
+          "text": "第三级，agent。有一笔理赔，照片的拍摄时间对不上，修理厂又在另一个州，看着像有人想蒙混过关。该先查什么，要看上一步查到了什么，没法提前写成固定流程。这时候，才轮到 agent 出场。"
+        },
+        {
+          "id": "ladder-05",
+          "text": "每往上走一级，都要有理由：上一级在评估里不达标，而且你说得出差在哪。说不出来，就先停在原地。"
+        }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "workflow 的几种走法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "patterns-01",
+          "text": "workflow 不只有“一步接一步”这一种走法。有几种常见的走法，你在各种设计里会反复碰到。点一个，看线路怎么走。"
+        },
+        {
+          "id": "patterns-02",
+          "text": "第一种，串起来。理赔里就是读材料、提取字段、写摘要，前一步的输出交给后一步。每一步都简单，所以每一步都好检查。"
+        },
+        {
+          "id": "patterns-03",
+          "text": "第二种，按条件分流，英文叫 routing。来件先分类：车险、医疗险、财产险，各走各的流程。分类可以交给 Claude，可分好以后往哪条路走，由代码按结果来选。"
+        },
+        {
+          "id": "patterns-04",
+          "text": "第三种，并行再汇总。照片估损、保单核对、历史理赔查询，这三件事互不依赖，可以同时做，最后合到一起。这样等待的时间短，也不会互相拖后腿。"
+        },
+        {
+          "id": "patterns-05",
+          "text": "第四种，检查不过就打回去改。Claude 写完一份赔付说明，下一步按清单核对金额和条款。对不上，就带着问题退回去重写，并且要设个次数上限，免得两边来回拉扯。"
+        },
+        {
+          "id": "patterns-06",
+          "text": "这几种只是常见的走法。想想你自己的需求，大多数都能用其中一两种拼出来，用不着 agent。"
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "title": "workflow 里面，放一小块 agent",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "inside-01",
+          "text": "有人听到这儿会问：workflow 里是不是就不能用 agent 了？能用。每一步照样可以调 Claude，甚至可以在某一步里放一个小 agent。关键看边界由谁来画。"
+        },
+        {
+          "id": "inside-02",
+          "text": "回到理赔。外面这条路是定死的：读材料、查保单、估损、判断要不要调查、付款。绝大多数来件走到“判断”那一步，规则一查就过了，根本进不了调查。"
+        },
+        {
+          "id": "inside-03",
+          "text": "只有少数理赔会被标成可疑，进到“调查”这一步。点开它。这里才放一个小 agent。它可以查车主的历史理赔，翻修理厂的报价记录，对比照片的拍摄信息，每次查什么，由它自己挑。"
+        },
+        {
+          "id": "inside-04",
+          "text": "可是它的活动范围是代码圈好的。最多跑几轮，用多少预算，只给哪几个工具，都在外面写死。点一下这三个小标签，看每一个管什么。"
+        },
+        {
+          "id": "inside-05",
+          "text": "它查完，只交回一份调查报告。要不要拒赔、要不要付款，还是外面那条路来定。这样一来，灵活留在了真正需要它的地方，其余的部分仍然可测、可审。"
         }
       ]
     },
@@ -250,15 +356,50 @@
       "segments": [
         {
           "id": "signals-01",
-          "text": "考试不会直接问你定义，它给你一段描述。你要学会听信号。六个信号，你来分。"
+          "text": "考试不会直接问你什么是 workflow，它给你一段需求，信号藏在字里行间。屏幕上有六句话，你来分，每放对一句，我们就说说它为什么往那边走。"
         },
         {
           "id": "signals-02",
-          "text": "每一步都要留记录、不能跳步、出错代价高、步骤每次一样，这些都往 workflow 走。"
+          "text": "先说容错。“做错一次，赔得很惨”这样的句子，指向 workflow。workflow 的路是固定的，测过了就是测过了；agent 每次走的路不同，测一次不能代表下一次。"
         },
         {
           "id": "signals-03",
-          "text": "输入千差万别、看了结果才知道下一步，这两个才往 agent 走。"
+          "text": "再说审计和监管。“每一步都要留下记录”，或者“一步都不能跳”，也指向 workflow。因为这里要的是确定会发生的保证，大概率发生是不够的。agent 可以写日志，可是它也可以选择不去做某一步。"
+        },
+        {
+          "id": "signals-04",
+          "text": "反过来，“输入千差万别”和“下一步要看刚查到什么”，才往 agent 走。前一个说的是来件千奇百怪，没法为每一种都写一支分路。后一个说的是路径依赖中间结果，没法事先画好。"
+        },
+        {
+          "id": "signals-05",
+          "text": "那两种信号一起出现呢？比如“来件五花八门，但每一步都要留痕、不能跳”。这时要问哪一条是硬约束，违反了就出大事的那条说了算，也就是留痕不能跳。输入多样的麻烦，让 Claude 在某一步里去读、去分类就行。"
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "title": "日志不等于保证",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "audit-01",
+          "text": "有人会反问：agent 也能记日志啊，每一步调了什么都记下来，不也能审计吗？这也是考试爱设的陷阱。"
+        },
+        {
+          "id": "audit-02",
+          "text": "点“下一步”，先看 agent 加日志的这一笔理赔。它读了材料，估了损，然后付了款，日志一条条记得很整齐。"
+        },
+        {
+          "id": "audit-03",
+          "text": "可是翻开日志，会发现查保单那一步根本没出现。日志忠实记下了它做过的事，却拦不住它没做的事。事后看得见，事前管不住。"
+        },
+        {
+          "id": "audit-04",
+          "text": "换成 workflow，查保单是代码里的一行。这一行没执行，付款那一步根本不会被调用。日志能告诉你它跳了哪一步，不能保证它不跳。能保证的，只有把路写进代码。"
+        },
+        {
+          "id": "audit-05",
+          "text": "所以在监管说“每笔都走同一套审核”的场景里，日志只是补充。真正要靠的，是路径本身不给模型跳步的机会。"
         }
       ]
     },
@@ -269,7 +410,7 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "保险公司要自动处理理赔。监管要求每一笔走同一套步骤，每步留痕，一步都不能跳。产品经理说，上个 agent 吧，现在都流行这个。你怎么回？"
+          "text": "回到产品经理的那句话，也是今天的第一道题。监管要求每一笔理赔走同一套步骤，每步留痕，一步都不能跳。产品经理还是说现在都流行 agent，你怎么回？先看英文选项，选完再说说另外三个错在哪。"
         }
       ],
       "practice": {
@@ -277,16 +418,16 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "就这么回。三个信号全中：步骤固定、要留痕、不能跳。Claude 可以在某一步里读材料，但走哪条路，代码说了算。"
+            "text": "选对了。步骤固定、每步留痕、不能跳，三个信号全中，所以路径由代码定。Claude 可以在某一步里读材料、提取字段，可是它不决定跳不跳哪一步。"
           },
           "wrong:agent": {
-            "text": "让它自己决定查哪几项，就等于允许它某一次跳过一项。监管最不能接受的就是这个。"
+            "text": "让它自己决定每笔要做哪些检查，就等于允许它在某一次跳过某一项。监管最不能接受的，就是这个。"
           },
           "wrong:vote": {
-            "text": "几个 agent 投票，还是模型在决定路怎么走，而且更贵、更难查。信号在题干里，再读一遍。"
+            "text": "几个 agent 投票，路径还是由模型在定，而且更贵、更难查。题干里的信号都指向固定路径，再读一遍。"
           },
           "wrong:chat": {
-            "text": "聊天窗口没有固定步骤，也留不下统一的记录。再看看监管要求的那三件事。"
+            "text": "聊天界面没有固定的步骤，也留不下统一的记录。再看看监管要求的那三件事。"
           },
           "other": {
             "text": "差一点。题干里有三个信号，都指向同一边。"
@@ -304,15 +445,104 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "我拿三个需求判断给你听，每个都写一句理由。你可以先猜，再点开。第一个，每天早上把昨天的工单按紧急程度打标签。每张一样，一次调用加批量就够。"
+          "text": "接下来我判断三个需求。每个都问同样四件事：步骤每次一样吗，出错贵不贵，要不要留痕，下一步要不要看中间结果？你可以先猜，再点开看我的结论。"
         },
         {
           "id": "demo-02",
-          "text": "第二个，帮研发查线上故障，日志、监控、发布记录都可能要看。先看哪个，取决于查到了什么，用 agent。但要设最大轮数，工具全部只读。"
+          "text": "第一个，每天早上把昨天的工单按紧急程度打标签。每张工单做的事一模一样，没有哪张要先查别的再决定，出错也不贵，标错了会有人纠正。四个问题答下来，都指向最低一级：一次调用，加批量跑，就够了。"
         },
         {
           "id": "demo-03",
-          "text": "第三个，新员工入职，开账号、发邮件、拉进群。步骤固定，开账号还有后果，用 workflow。别让模型来决定要不要开账号。"
+          "text": "第二个，研发要查一个线上故障，日志、监控、发布记录都可能要看。先看哪个，取决于上一步查到什么，路径没法事先写好，所以是 agent。可是它要设最大轮数，工具全部只读，免得查着查着把线上的东西改了。"
+        },
+        {
+          "id": "demo-04",
+          "text": "第三个，新员工入职，开账号、发邮件、拉进群。步骤每次一样，开账号还会产生真实的后果，做错了要有人来收拾。所以用 workflow，不让模型来决定要不要开账号。欢迎邮件的措辞，倒是可以交给 Claude 写。"
+        },
+        {
+          "id": "demo-05",
+          "text": "三个判断下来，我一次也没问“agent 能不能做”。能做的事太多了，该问的是不用它能不能做好。能，就别用。"
+        }
+      ]
+    },
+    {
+      "id": "bounds",
+      "title": "选了 agent，要交四样",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "bounds-01",
+          "text": "假如判断下来，某一块确实要用 agent，比如刚才那个调查可疑理赔。这个决定后面，还要跟着四样东西一起交付。点开每一张卡看看。"
+        },
+        {
+          "id": "bounds-02",
+          "text": "第一样，终止条件和最大轮数。循环得知道什么时候停：Claude 说查完了就停，到了轮数上限也停。没有上限，一个绕圈子的 agent 能一直转下去。"
+        },
+        {
+          "id": "bounds-03",
+          "text": "第二样，预算。花多少钱、用多少 token，要有一个封顶的数。轮数管步数，预算管总价，两个互相补位。"
+        },
+        {
+          "id": "bounds-04",
+          "text": "第三样，工具权限。调查只需要读，就只给读的工具。能调什么，是你在工具列表里写给它的，你不给，它连试都没法试。要是给了付款工具，哪天它被一句坏话说动，款就真付出去了。"
+        },
+        {
+          "id": "bounds-05",
+          "text": "第四样，人工确认点。拒赔、大额付款这类不好撤回的动作，让人看一眼再放行。agent 把证据整理好，拍板的是人。"
+        },
+        {
+          "id": "bounds-06",
+          "text": "至于怎么评估这个 agent 查得准不准，这里先不展开，只记住它也在交付清单上。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：划信号词",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "来看一道考试风格的需求题。一家零售商要做一套每晚运行的系统。它取出当天仓库的入库和出库记录，按固定规则和库存账本对一遍，再给每处差异写一句说明，早上给团队看。"
+        },
+        {
+          "id": "exam-02",
+          "text": "先不急着选，点“划信号词”。every night，每晚跑，没有人在旁边盯着。fixed rules，规则是固定的。same checks in the same order，财务要求每次同样的检查、同样的顺序。"
+        },
+        {
+          "id": "exam-03",
+          "text": "还有一句，one-line explanation，每处差异写一句说明。这句是整个需求里唯一需要语言能力的地方，其余都是取数、对账、排序，代码做得又快又准。"
+        },
+        {
+          "id": "exam-04",
+          "text": "把信号放在一起：规则固定，顺序固定，要能复核，没有哪一步要先看结果才知道往哪走。前面那几个问题答下来，方向已经很清楚了。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "考试怎么考：逐项看",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "四个选项，我们用中文一个个看。A，把全部记录交给 Claude 一次调用，让它直接列出差异。看着最省事，可数据在两个系统里，得有代码去取；对账又是确定的算术，用代码比用模型稳，还能保证每次一致。"
+        },
+        {
+          "id": "options-02",
+          "text": "C，上 agent，给它查询工具，让它自己决定每晚查什么。需求里的检查是固定的，用不着模型临场挑。而且财务要的是同样的顺序，agent 可能这晚先查这个，下一晚先查那个。"
+        },
+        {
+          "id": "options-03",
+          "text": "D，多 agent，每个仓库派一个，再配一个协调的。这是在 agent 之上又叠了一层，成本和排查难度都往上加，需求里没有哪处需要。"
+        },
+        {
+          "id": "options-04",
+          "text": "剩下 B，固定流程。代码取数，代码对账，只有写那句说明用到 Claude。顺序固定，每晚一致，写说明那一步出了问题，也好单独去查。这就是答案。"
+        },
+        {
+          "id": "options-05",
+          "text": "这类题可以这样读：划出信号词，再逐项问，它比需要的更简单，还是更复杂。A 太简单，C 和 D 太复杂，B 刚好。"
         }
       ]
     },
@@ -323,11 +553,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你了。从你手头的工作里挑三个，想用 Claude 做的事。每个先写一句话，再回答三个小问题，最后由你来判断。"
+          "text": "现在换你判断自己手里的事。想三个你工作里想让 Claude 做的需求，每个先用一句话写下来。"
         },
         {
           "id": "practice-02",
-          "text": "判断要和你自己选的信号对得上。对不上，我会拦你一下。没有三个也行，就拿家里的事凑，比如整理报销。"
+          "text": "接着打开你看到的信号：步骤是不是每次一样，出错贵不贵、要不要留痕，下一步要不要看中间结果。最后选一级。你选的级别和打开的信号对不上，我会拦你一下。"
+        },
+        {
+          "id": "practice-03",
+          "text": "没有三个需求也没关系，拿家里的事凑，比如整理一个月的报销。做完以后，挑一个你判成 agent 的，试着把它写成固定流程。卡住的那一步，就是它真需要 agent 的地方。"
         }
       ],
       "practice": {
@@ -335,36 +569,67 @@
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "三个都有理由了。再给自己加个挑战：挑一个你判成 agent 的，试着写成固定流程，看卡在哪一步。卡住的那一步，就是它真需要 agent 的原因。"
+            "text": "三个都有理由了。你可以再试一次：挑一个你判成 agent 的，把它写成固定流程，看卡在哪一步。卡住的那一步，才是它真正需要 agent 的地方。"
           },
           "wrong:mismatch": {
-            "text": "你自己选的信号，和你的判断打架了。步骤固定、要留痕、出错贵，就该代码定；要看中间结果才知道下一步，才交给模型。"
+            "text": "你选的信号和你的判断打架了。步骤固定、要留痕、出错贵，就该让代码定路径；要看中间结果才知道下一步，才交给模型。"
           },
           "other": {
-            "text": "再对照一下你刚才选的三个信号。"
+            "text": "再对照一下你刚才打开的几个信号。"
           },
           "revealed": {
-            "text": "你看我这三个。打标签用一次调用，查故障用 agent，办入职用 workflow，每个后面都跟着一条信号。照着写你的。"
+            "text": "看我这三个。打标签用一次调用，查故障用 agent，办入职用 workflow，每个判断后面都跟着一条信号。照着这个写法写你的。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三个容易选错的念头",
+      "id": "traps",
+      "title": "三份设计稿，你来批",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三个念头，一张一张翻。第一个你肯定听过，“agent 更高级，默认选它”。考试里，能用简单的却选了复杂的，就是错。"
+          "id": "traps-01",
+          "text": "最后来找茬。桌上有三份设计稿，都是同事交上来的，每份都有一处毛病。你来当审稿人，每份挑一句批语。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二个，“用了模型就是 agent”。不是。路径由代码定，里面调十次模型，它还是 workflow。"
+          "id": "traps-02",
+          "text": "第一份，理赔收件箱整个做成 agent，理由栏写着：agent 更高级。高级不能当选型理由。能用简单的却上了复杂的，在考试里就是错，何况它还让测试和审计都更难。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三个，“任务是开放的，上限就别设了”。没有轮数上限、没有权限限制的 agent，上线就是在赌。"
+          "id": "traps-03",
+          "text": "第二份，这条流水线每一步都调了 Claude，所以我们叫它 agent 系统。这个叫法不对。路径是代码写的，调十次模型也还是 workflow。反过来也一样，关键永远是那一句：下一步谁来定。"
+        },
+        {
+          "id": "traps-04",
+          "text": "第三份，调查可疑理赔属于开放任务，所以不设轮数和预算，让它查到底。批语要反过来写：越开放，越要设上限。没有上限的 agent，遇到一直查不出结果的案子，会一直查下去。"
+        },
+        {
+          "id": "traps-05",
+          "text": "三份批完，你会发现毛病有个共同点，把“能做”当成了“该做”。能用 agent，不等于该用。"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "title": "把理赔系统画出来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "system-01",
+          "text": "现在我们把理赔这套系统最后的样子画出来。外面是一条 workflow：读来件、分流、查保单、判断是否可疑、付款或转人工。屏幕上点每一块，看理由。"
+        },
+        {
+          "id": "system-02",
+          "text": "我先说两块。来件分流，分类可以让 Claude 读，分好以后往哪条路走，由代码按结果来选。查保单是固定的一步，不能跳，所以它是代码里的一行。"
+        },
+        {
+          "id": "system-03",
+          "text": "“调查可疑理赔”这一小块，是整套系统里唯一的 agent，限定了轮数、预算和只读工具。付款排在它后面，由外面的路来放行，大额的还要人点头。"
+        },
+        {
+          "id": "system-04",
+          "text": "剩下的几块，换你来说。点开每一块，先自己讲一遍为什么这样选，再对照我给的理由。每一块都说得出理由，今天就算学到了。"
         }
       ]
     },
@@ -375,19 +640,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "带走三句话。第一句，workflow 是代码定下一步，agent 是模型定下一步。"
+          "text": "回头看一眼今天走过的路。照产品经理的想法做成 agent，我们看到路径会变、账单会浮，日志也拦不住跳步。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，从简单往复杂选，够用就停。"
+          "text": "改成 workflow 以后，外面的路由代码管，Claude 在每一步里读和写。只有调查可疑理赔这一小块，放了一个有边界的 agent。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，固定、留痕、出错贵，用 workflow。要看中间结果，才用 agent。"
+          "text": "以后遇到需求，先问一句：下一步谁来定？固定、留痕、出错贵，让代码来定。要看中间结果才知道往哪走，才交给模型，并且把边界一起画好。"
         },
         {
           "id": "wrap-04",
-          "text": "下课前五道小题。明天讲两件事：任务大了怎么拆，还有这个循环交给谁来跑。"
+          "text": "下课前有五道小题，做完就知道拿稳了没有。明天讲两件事：任务大了怎么拆，还有这个循环交给谁来跑。"
         }
       ]
     }

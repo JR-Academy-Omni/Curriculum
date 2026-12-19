@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 8 · 必须做到的事交给 hook，从 trace 看缺了什么",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 23,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,9 +17,9 @@
   },
   "summary": {
     "takeaways": [
-      "prompt 管偏好，hook 管必须：“每次、绝不、没有例外”放进代码",
-      "hook 拦下以后，把错误当成工具结果交回去，让模型自己改",
-      "trace 里的五种现象，对应五样缺的东西，先认病再开药"
+      "prompt 管偏好，hook 管必须：“每次、绝不、没有例外”写进代码，别靠模型记得",
+      "hook 要在动作之前拦；matcher 盖全所有能做这件事的工具，回调出错设成拦下",
+      "拦下以后把错误当工具结果交回去；看 trace 先认病，五种现象缺五样东西"
     ],
     "quiz": [
       {
@@ -55,18 +55,18 @@
       },
       {
         "id": "q2-memory",
-        "slideId": "doctor",
+        "slideId": "memory",
         "question": "A support agent asks customers for their time zone every morning, even though they gave it the day before. What is missing?",
         "questionZh": "客服 agent 每天早上都问一遍客户的时区，明明昨天刚说过。缺了什么？",
         "options": [
           {
             "id": "a",
-            "label": "A limit on the number of turns in each conversation.",
-            "labelZh": "每次对话的轮数上限。"
+            "label": "A hard limit on the number of turns allowed in each conversation.",
+            "labelZh": "每次对话的轮数硬上限。"
           },
           {
             "id": "b",
-            "label": "A separate subagent for every customer.",
+            "label": "A separate subagent created for every single customer.",
             "labelZh": "给每个客户单独配一个 subagent。"
           },
           {
@@ -76,8 +76,8 @@
           },
           {
             "id": "d",
-            "label": "A larger output limit.",
-            "labelZh": "更大的输出上限。"
+            "label": "A larger output limit for each response the model writes.",
+            "labelZh": "更大的单次输出上限。"
           }
         ],
         "answer": "c",
@@ -116,46 +116,46 @@
         "explanationEn": "A clear error lets the model correct itself. An exception breaks the loop, and the other two hide the problem."
       },
       {
-        "id": "q4-after",
-        "slideId": "where",
-        "question": "A team wants the formatter to run after every file edit an agent makes. Where should this go?",
-        "questionZh": "团队希望 agent 每次改完文件都跑一遍格式化。放在哪？",
+        "id": "q4-matcher",
+        "slideId": "holes",
+        "question": "A PreToolUse hook is registered with the matcher Write|Edit to protect a secrets file. The agent then writes that file with a Bash command. What happens?",
+        "questionZh": "PreToolUse hook 的 matcher 写成 Write|Edit，想保护一个机密文件。之后 agent 用 Bash 命令写了这个文件。会发生什么？",
         "options": [
           {
             "id": "a",
-            "label": "In the system prompt, written in capital letters.",
-            "labelZh": "写进 system prompt，用大写字母。"
+            "label": "The hook runs and denies the call, because it also checks every file path.",
+            "labelZh": "hook 会运行并拦下，因为它也检查每个文件路径。"
           },
           {
             "id": "b",
-            "label": "In a weekly reminder to the developers.",
-            "labelZh": "每周提醒一次开发者。"
+            "label": "The hook runs but only logs the call, because Bash is a different tool.",
+            "labelZh": "hook 会运行，但只记日志，因为 Bash 是另一个工具。"
           },
           {
             "id": "c",
-            "label": "In a few-shot example.",
-            "labelZh": "写进一个范例。"
+            "label": "The hook runs after the command has finished, so the file is written first.",
+            "labelZh": "hook 在命令跑完之后才运行，所以文件先被写了。"
           },
           {
             "id": "d",
-            "label": "In a hook that runs after the edit tool.",
-            "labelZh": "放进改文件工具之后的 hook。"
+            "label": "The hook never runs, because the matcher only matches the Write and Edit tool names.",
+            "labelZh": "hook 根本没被叫起来，matcher 只认 Write 和 Edit 这两个工具名。"
           }
         ],
         "answer": "d",
-        "explanation": "“每次改完都要”，用工具调用后的 hook，代码每次都会跑。",
-        "explanationEn": "It must happen after every edit, so use a post-tool hook."
+        "explanation": "matcher 比的是工具名，Bash 不在 Write|Edit 里，hook 没被叫起来，文件就写成了。",
+        "explanationEn": "The matcher compares tool names only. Bash is not in Write|Edit, so the hook never ran."
       },
       {
         "id": "q5-first-block",
-        "slideId": "doctor",
+        "slideId": "judge",
         "question": "A response contains text followed by a tool call. The app shows the text and ends the loop, so the tool never runs. What is wrong?",
         "questionZh": "响应里先有一段文字，后面跟着工具调用。应用显示完文字就结束了，工具没跑。错在哪？",
         "options": [
           {
             "id": "a",
-            "label": "The model should not mix text and tools.",
-            "labelZh": "模型不该把文字和工具混在一起。"
+            "label": "The model should not be allowed to mix text and tool calls in one reply.",
+            "labelZh": "模型不该把文字和工具调用混在同一条回复里。"
           },
           {
             "id": "b",
@@ -164,13 +164,13 @@
           },
           {
             "id": "c",
-            "label": "The tool needs a better description.",
-            "labelZh": "工具说明写得不够好。"
+            "label": "The tool needs a longer description so the model calls it correctly.",
+            "labelZh": "工具说明要写长一点，模型才会正确调用。"
           },
           {
             "id": "d",
-            "label": "The context window is full.",
-            "labelZh": "上下文窗口满了。"
+            "label": "The context window is full, so the second block was cut off.",
+            "labelZh": "上下文窗口满了，第二块被截掉了。"
           }
         ],
         "answer": "b",
@@ -188,39 +188,247 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "第八天，域 1 的最后一课。今天这个对错，在考纲里反复出现，你把它吃透，后面安全和 Claude Code 都用得上。"
+          "text": "假设你们团队做了个理赔付款的 agent，金额超过一条线的理赔，付款之前必须先查一遍欺诈名单。有一天，审计的同事走过来，问了一句：你怎么保证，每一笔都查了？"
         },
         {
           "id": "welcome-02",
-          "text": "一句话先放这儿：有些事，不能靠模型自觉。"
+          "text": "团队想了想，很有底气地答：我们在 prompt 里写了，大写的 IMPORTANT，后面还加了三个感叹号。"
         },
         {
           "id": "welcome-03",
-          "text": "下课的时候，你的循环会多一道检查，你还会看 trace，说出它缺了什么。"
+          "text": "审计点点头，表情一点没变，接着问：那它有没有哪一笔，漏过去？",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-04",
+          "text": "这个问题，今天要正面回答。下课的时候，你会给付款加上一道代码检查。你还会看一份运行记录，说出这个 agent 缺了哪样东西。"
         }
       ]
     },
     {
       "id": "why",
-      "title": "再跑一百次",
+      "title": "为什么靠写不行",
       "phase": "讲解",
       "segments": [
         {
           "id": "why-01",
-          "text": "你在 system prompt 里写，“删文件之前，必须先问用户”。然后跑一百次。来，点一下。"
+          "text": "先说 prompt 为什么保证不了。屏幕上每个格子是一笔理赔，左边这一边，规则只写在 prompt 里：付款之前，必须先查名单。"
         },
         {
           "id": "why-02",
-          "text": "绿的是乖乖问了的，红的是直接删了的。再点一次，漏的格子换了地方，但总会漏。"
+          "text": "点一下，跑一百笔。绿格子是查了名单的，红格子是没查就付了的。这一次，漏了一笔。"
         },
         {
           "id": "why-03",
-          "text": "换到右边，把这条规则写进代码，删除之前先检查。再跑一百次，一次都没漏。"
+          "text": "再点一次，漏掉的格子换了地方，这回是两笔。次数不固定，位置也不固定。"
         },
         {
           "id": "why-04",
-          "text": "模型大多数时候听话。可“大多数时候”这四个字，你敢跟审计说吗？",
+          "text": "原因出在模型怎么写字。它一个词一个词往下写，每一步按概率挑。你那条规则，只是它读到的一大堆文字里的一段，偶尔就被别的内容带偏了。"
+        },
+        {
+          "id": "why-05",
+          "text": "换到右边，同一条规则写进代码：付款工具跑之前，程序先看有没有查过名单。再跑一百笔，一格都没红。不是它的记性变好了，是这段代码根本不管它记不记得。"
+        },
+        {
+          "id": "why-06",
+          "text": "漏的概率很小，和不会漏，是两回事。审计问的是后一种，考试里 must、every time、no exceptions 问的也是后一种。"
+        },
+        {
+          "id": "why-07",
+          "text": "一万笔里漏一笔，概率是很小，可偏偏那一笔，就是审计抽到的那一笔。",
           "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "hookwhat",
+      "title": "hook 是什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "hookwhat-01",
+          "text": "hook 直译是钩子：程序走到某个时刻，会自动叫起你写的一段代码，跟模型想不想没关系。模型想调付款工具，程序走到这一步，你的代码就被叫起来了。"
+        },
+        {
+          "id": "hookwhat-02",
+          "text": "我们按五步走一遍。第一步，事件发生。模型发出调用付款工具的请求，工具还没执行，这个时刻叫 PreToolUse，意思是工具使用之前。"
+        },
+        {
+          "id": "hookwhat-03",
+          "text": "第二步，程序翻登记表，看这个事件上有没有人登记过 hook。你在选项里写的 hooks，就是在这张表上登记。"
+        },
+        {
+          "id": "hookwhat-04",
+          "text": "第三步，matcher 来筛，拿工具名去对。付款工具对得上，hook 就留下。没写 matcher 的 hook，这个事件上的每个工具它都管。"
+        },
+        {
+          "id": "hookwhat-05",
+          "text": "第四步，跑你的函数。它收到工具名和输入参数，然后你想做什么都行：查名单，写日志，调接口。"
+        },
+        {
+          "id": "hookwhat-06",
+          "text": "第五步，函数返回决定。放行就返回一个空对象，要拦就返回 deny 和理由，程序照这个决定往下走。"
+        },
+        {
+          "id": "hookwhat-07",
+          "text": "换个工具，比如查理赔进度。事件照样发生，可 matcher 对不上，hook 直接跳过。点上面第二个标签，自己走一遍。"
+        },
+        {
+          "id": "hookwhat-08",
+          "text": "这和我在循环里自己写个 if 有什么区别？区别在于，程序在固定的时刻保证叫到你，模型想绕也绕不开。"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "几个要认得的事件",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "events-01",
+          "text": "事件有很多，考试里先认七个，按一次运行的时间顺序排。点左边的名字，右边说它什么时候触发、拿来做什么。"
+        },
+        {
+          "id": "events-02",
+          "text": "第一个，UserPromptSubmit。用户一提交问题，模型还没看到之前，它触发。可以检查这个问题能不能问，也可以悄悄补一段背景。"
+        },
+        {
+          "id": "events-03",
+          "text": "第二个，PreToolUse。模型要调工具，参数生成了，工具还没跑，它触发。它能拦下，也能改参数，今天的主角就是它。"
+        },
+        {
+          "id": "events-04",
+          "text": "第三个，PostToolUse。工具成功跑完，结果还没交给模型，它触发。适合记日志、跑格式化。动作已经做完，改不了发生过的事。"
+        },
+        {
+          "id": "events-05",
+          "text": "第四个，PostToolUseFailure。工具开始执行以后出了错，触发的是它，用来记失败、报警，或者告诉模型下一步怎么办。"
+        },
+        {
+          "id": "events-06",
+          "text": "第五个，SubagentStop。子 agent 干完活，它触发，可以记下子 agent 的运行记录。"
+        },
+        {
+          "id": "events-07",
+          "text": "第六个，PreCompact。对话长到要压缩之前，它触发，正好把完整记录存档，免得摘要写完，原文就找不回来。"
+        },
+        {
+          "id": "events-08",
+          "text": "第七个，Stop。agent 答完要停下来的时候，它触发。可以存状态，也可以拦住，比如测试还没过，让它接着做。"
+        },
+        {
+          "id": "events-09",
+          "text": "不用背整张表。题目描述某个时刻，你能说出是哪个事件，就够了。"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "拦下付款的 hook",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "code-01",
+          "text": "来看怎么写。左边是一个 hook 函数，点代码或者数字，看对应的一块。函数有三个参数：事件内容，调用编号，还有一个预留的 context。"
+        },
+        {
+          "id": "code-02",
+          "text": "先取工具的输入。参数叫 inp，里面有 tool_name 和 tool_input。取出 tool_input，就知道模型这次想付多少钱，付哪一笔理赔。"
+        },
+        {
+          "id": "code-03",
+          "text": "接着对账，看这一笔查过没有。CHECKED 是你自己的程序记的账：查欺诈名单的工具一跑完，就把理赔号放进去。hook 只负责对账，不替模型去查。"
+        },
+        {
+          "id": "code-04",
+          "text": "金额不超过上限，或者已经查过，就返回空对象。意思是我没意见，后面的权限流程照常走。注意，空对象不等于批准，它只是不表态。"
+        },
+        {
+          "id": "code-05",
+          "text": "没查过，就返回 deny。里面三样：事件名，决定，还有理由。理由是给模型看的，写清楚，它才知道该去查名单。"
+        },
+        {
+          "id": "code-06",
+          "text": "最后是登记。hooks 是个字典，键是事件名，大小写要拼对，值是一组 HookMatcher。"
+        },
+        {
+          "id": "code-07",
+          "text": "matcher 写工具名。这里写 pay_claim，就只有付款工具会触发。如果工具从 MCP 服务接进来，名字前面还有 mcp__ 加服务名。"
+        },
+        {
+          "id": "code-08",
+          "text": "跑一遍看看。十八万的付款，没查过名单，hook 拦下。模型读到理由，转头去查名单，再付一次，这回放行。没有一步靠它的自觉。"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "几种决定，和谁说了算",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "decision-01",
+          "text": "hook 返回值里，最要紧的是决定。PreToolUse 有四种。allow 放行，deny 拦下，ask 请人确认，defer 先把这次调用挂起来，以后再接着做。"
+        },
+        {
+          "id": "decision-02",
+          "text": "同一个事件上，可以登记好几个 hook，它们同时跑。意见不一样，听谁的？点每一行换换它们的决定，看结果。"
+        },
+        {
+          "id": "decision-03",
+          "text": "规则是 deny 压过 defer，defer 压过 ask，ask 压过 allow。只要有一个 hook 说 deny，另外两个都说 allow，这笔付款也不会执行。"
+        },
+        {
+          "id": "decision-04",
+          "text": "除了拦和放，hook 还能改参数。返回 updatedInput，程序就拿你改过的输入去跑工具。比如模型漏填了理赔号，你按客户记录补上。"
+        },
+        {
+          "id": "decision-05",
+          "text": "updatedInput 是整个换掉，没改的字段也要原样带上，不然缺的字段就真没了。放行还是请人确认，配上 allow 或 ask 来表态。"
+        },
+        {
+          "id": "decision-06",
+          "text": "最后说 PostToolUse。它在工具跑完之后才触发，钱已经付出去了，改不了这件事，只能记账，或者在结果后面补一句提示。"
+        },
+        {
+          "id": "decision-07",
+          "text": "所以题干要求必须在动作之前拦住，答案就是 PreToolUse。后面的 hook，是补救和记录。"
+        }
+      ]
+    },
+    {
+      "id": "holes",
+      "title": "hook 的三个洞",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "holes-01",
+          "text": "hook 再可靠，也有够不到的地方。点上面四个标签，各走一遍。先看理赔：付款有两个工具，pay_claim 付到账户，wire_payout 走银行转账。"
+        },
+        {
+          "id": "holes-02",
+          "text": "刚才的 matcher 只写了 pay_claim。付款被拦以后，模型换了条路，调 wire_payout，目的一样，名字不同。matcher 对不上，hook 不会被叫起来，转账直接执行。修法朴素：写成 pay_claim|wire_payout，或者不写 matcher。"
+        },
+        {
+          "id": "holes-03",
+          "text": "文件操作上，同一个洞更常见。你想保护 .env，matcher 写成 Write|Edit。可模型也能用 Bash 执行 echo，写进同一个文件。matcher 只认工具名，所以要把 Bash 也盖进去，或者用沙箱限制能写哪里。"
+        },
+        {
+          "id": "holes-04",
+          "text": "第二个洞，是 hook 自己出错，比如查名单的接口超时，函数抛了异常。你可能以为会拦下，其实默认相反。动作照常进行，只多一条 hook_callback_failed 警告。"
+        },
+        {
+          "id": "holes-05",
+          "text": "守门的 hook 要反过来：在 matcher 上设 onFailure 为 block。回调出错，这次动作就被挡下。函数里自己 catch 了异常再返回空对象，系统会当成没出错，照样放行。"
+        },
+        {
+          "id": "holes-06",
+          "text": "第三个洞，是异步 hook。它返回 async 为 true，意思是程序别等我，继续往下走。这样的 hook 只适合记日志、发通知，拦不住，也改不了。"
+        },
+        {
+          "id": "holes-07",
+          "text": "三个洞放在一起：工具没盖全，出错默认放行，异步拦不住。以后检查自己写的 hook，就照这三个问一遍。"
         }
       ]
     },
@@ -231,38 +439,27 @@
       "segments": [
         {
           "id": "where-01",
-          "text": "那是不是什么都写成 hook？也不用。你来分一分，六条要求，四个地方。"
+          "text": "洞找到了，那是不是所有要求都写成 hook？也不用。屏幕上六条要求，你来分到四个地方：prompt，调用前 hook，调用后 hook，权限规则加 hook。"
         },
         {
           "id": "where-02",
-          "text": "听题干里的词：语气、风格，写 prompt。动手之前要查，用调用前的 hook。做完都要记一笔，用调用后的。永远不许碰的，用权限规则，再加 hook。"
+          "text": "放 prompt 的是偏好。口气轻松一点，摘要尽量短，偶尔偏一点不会出事，代码也写不出“轻松”。"
         },
         {
           "id": "where-03",
-          "text": "考试也是这么出的。一个选项说“在 prompt 里标成最重要”，一个说“调用前拦下”。题干里有“没有例外”，就选会拦的那个。"
-        }
-      ]
-    },
-    {
-      "id": "doctor",
-      "title": "五种毛病，怎么认",
-      "phase": "讲解",
-      "segments": [
-        {
-          "id": "doctor-01",
-          "text": "换个本事，看 trace。trace 就是它每一步做了什么的记录。你来当医生，看图，选它缺什么。"
+          "text": "放调用前 hook 的，是动作之前必须满足的条件，比如付款之前必须查名单。钱付出去就收不回来，所以只能在前面拦。"
         },
         {
-          "id": "doctor-02",
-          "text": "第一张，工具一轮接一轮停不下来，缺终止控制。第二张，文字后面明明有工具调用，代码却走了，是终止判断写错了。"
+          "id": "where-04",
+          "text": "放调用后 hook 的，是做完以后必须办的事：每次付款之后写一条审计记录，每次调用留一条日志。它们不拦谁，只保证每次都发生。"
         },
         {
-          "id": "doctor-03",
-          "text": "第三张，主线被大段原文塞满，缺 subagent 隔离。第四张，昨天问过今天又问，缺跨会话的记忆。"
+          "id": "where-05",
+          "text": "最后是永远不许的。删库的命令，谁让跑都不行，没有商量。用权限规则列进禁止，再用 hook 兜一层，两边都挡。"
         },
         {
-          "id": "doctor-04",
-          "text": "第五张，跑到后面忘了开头的要求，缺上下文管理。注意四和五都叫“忘”，一个是隔了一天，一个是同一次聊太长。"
+          "id": "where-06",
+          "text": "考试也是这么出的。一个选项说在 prompt 里标成最重要，一个说调用前拦下。题干里有“没有例外”，就选会拦的那个。"
         }
       ]
     },
@@ -273,7 +470,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "理赔 agent，金额超过一条线，付款之前必须查欺诈名单，没有例外。测试的时候，它偶尔会跳过。你怎么改？"
+          "text": "回到审计问的那件事。金额超过一条线的理赔，付款之前必须查欺诈名单，没有例外。可测试的时候，agent 偶尔会直接去付款。"
+        },
+        {
+          "id": "check-02",
+          "text": "四个改法摆在这里，你选哪个？想想哪一个，是不管模型记不记得，都会发生的？"
         }
       ],
       "practice": {
@@ -281,22 +482,22 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对。四个里面，只有它每一次都能拦住。没查过名单，付款工具就跑不起来。"
+            "text": "对。四个里面，只有它每一次都能拦住。没有查名单的记录，付款工具就跑不起来，模型记不记得，都不影响结果。"
           },
           "wrong:prompt": {
-            "text": "挪到最上面、标成关键，它会更常照做。可监管要的是没有例外，“更常”够吗？"
+            "text": "挪到最上面，标成关键，它会更常照做。可监管要的是没有例外，这个办法只能让漏的次数少一点，换不来零。"
           },
           "wrong:model": {
-            "text": "更强的模型，漏得少一点，还是会漏。有没有一种办法，根本不靠它记得？"
+            "text": "更强的模型，漏得会少一些，但它还是在按概率写字，保证不了一次都不漏。有没有一种办法，根本不用靠它记得？"
           },
           "wrong:examples": {
-            "text": "范例也是提高概率。想想刚才那一百个格子，哪一边一次都没红？"
+            "text": "范例也是在提高概率。想想刚才那一百个格子，哪一边，一格都没有红？"
           },
           "other": {
             "text": "差一点。找那个不管模型记不记得，都会发生的办法。"
           },
           "revealed": {
-            "text": "答案是 D。付款工具前面加一个 hook，没有欺诈检查的记录，就拦下来。"
+            "text": "答案是 D。付款工具前面加一个 hook，没有欺诈检查的记录，就拦下来。其余三个都只是让它更常照做。"
           }
         }
       }
@@ -308,19 +509,244 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "打开第五天的天气循环，我在工具前面加一个检查。用户问，“明天要不要带伞？”，没说城市。"
+          "text": "回到第五天的天气循环。它是你自己写的，没有 SDK 替你叫 hook。所以执行工具之前，我们自己调一个函数，叫 before_tool。"
         },
         {
           "id": "demo-02",
-          "text": "模型调工具，城市是空的。检查把它拦下，没有跑工具，而是交回一条错误：“城市不能为空，请给一个城市名。”"
+          "text": "用户问：明天要不要带伞？他没说城市。模型想查天气，可是城市那一栏，填了个空字符串。"
         },
         {
           "id": "demo-03",
-          "text": "下一轮，模型自己回头问用户，“你在哪个城市？”。看到了吗，拦下不是打断，是给它一个改的机会。"
+          "text": "before_tool 一看城市是空的，就不让工具跑。它改交回一条错误：城市不能为空，请给一个城市名，比如 Brisbane。这条错误要标上 is_error 为 true。"
         },
         {
           "id": "demo-04",
-          "text": "再看另一种写法，拦下就抛异常。循环当场崩掉，用户什么都没等到。"
+          "text": "模型读到这条错误，知道少了什么，下一轮就回头问用户：你在哪个城市？拦下不是打断它，是给它一次改的机会。"
+        },
+        {
+          "id": "demo-05",
+          "text": "再看另一种写法：检查一发现问题，就抛异常。循环当场崩掉，用户什么都没等到。拦下以后，要把错误当工具结果交回去，别抛异常。"
+        },
+        {
+          "id": "demo-06",
+          "text": "和 SDK 有个区别。用 SDK 时，你返回 deny 和理由，程序替你变成交给模型的结果。自己写循环，这一步得你亲手做：造一个 tool_result，标上 is_error。"
+        },
+        {
+          "id": "demo-07",
+          "text": "错误写得越具体，模型改得越准。只写一个“失败”，它只能瞎猜；写明哪里不对，再给个对的例子，一轮就改过来。"
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "title": "第一张：停不下来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "stop-01",
+          "text": "后半节换个本事：看 trace，也就是 agent 每一步做了什么的记录。第一张，同一个查天气的工具，一轮接一轮被调用，到第三十多轮还在跑。你先选，它缺哪一样？"
+        },
+        {
+          "id": "stop-02",
+          "text": "原因很直白。模型每一轮都觉得再查一次更稳妥，只要它还在发工具调用，你的循环就接着跑。循环本身没装刹车，只是听模型的。"
+        },
+        {
+          "id": "stop-03",
+          "text": "缺的叫终止控制。除了按 stop_reason 判断，还要给循环加最大轮数，再加一个花费上限。碰到哪一条就停，并把现状如实告诉用户。"
+        },
+        {
+          "id": "stop-04",
+          "text": "这张容易和下一张混。这张是停不下来，下一张是停得太早，一个刹车没装，一个刹车装错了位置。"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "title": "第二张：话没说完就停了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "judge-01",
+          "text": "第二张。模型先写了一句“我帮你查一下订单”，后面紧跟一个查订单的工具调用。结果应用显示完那句话，循环就结束了，工具一次都没跑。"
+        },
+        {
+          "id": "judge-02",
+          "text": "为什么会这样？一条响应里可以有好几块内容，文字是一块，工具调用是另一块。你的代码只看了第一块，见是文字，就当成答完了。"
+        },
+        {
+          "id": "judge-03",
+          "text": "修法是改看 stop_reason。它是 tool_use，就说明还没完，要去执行工具，把结果交回去；是 end_turn，才算答完。第一块是什么类型，不能拿来判断。"
+        },
+        {
+          "id": "judge-04",
+          "text": "它和上一张的区别在方向：上一张是该停没停，这张是不该停却停了。用户看到的现象，是话说了一半，事情没办。"
+        },
+        {
+          "id": "judge-05",
+          "text": "考试常给一段代码：第一块是文本就 break。你要能指出，该看的是 stop_reason。"
+        }
+      ]
+    },
+    {
+      "id": "isolate",
+      "title": "第三张：被原文塞满",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "isolate-01",
+          "text": "第三张。主线里先是一行要求，后面是一大段又一大段报告原文，要求只占窄窄的一条。每多读一份，整个运行就更慢，也更贵。"
+        },
+        {
+          "id": "isolate-02",
+          "text": "为什么会这样？主线的对话是一路累积的，读进来的每一页原文都留在里面，之后每一轮请求都要再带一遍。真正有用的，也许只是其中一句结论。"
+        },
+        {
+          "id": "isolate-03",
+          "text": "缺的是 subagent 隔离。读报告这件活交给 subagent，它在自己的上下文窗口里读，干完只把摘要交回来。原文留在它那边，不进主线。"
+        },
+        {
+          "id": "isolate-04",
+          "text": "你可能会想，我自己做个摘要不行吗？可原文已经读进主线了，摘要是事后补的。隔离的意义，是原文一开始就不进来。"
+        },
+        {
+          "id": "isolate-05",
+          "text": "这张和后面那张，都是越来越慢。区别在塞进来的是什么：这里是工具读回来的原文，后面是聊了太多轮。"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "第四张：隔天又问",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "memory-01",
+          "text": "第四张。周一，客户说了自己在布里斯班，也就是在哪个时区。周二重新开一次对话，agent 又问：请问你在哪个时区？"
+        },
+        {
+          "id": "memory-02",
+          "text": "原因很简单：新开的会话是一个全新的上下文窗口，昨天说过的话根本不在里面。模型没有忘，是压根没读到。"
+        },
+        {
+          "id": "memory-03",
+          "text": "缺的是跨会话记忆。把要留住的东西，比如时区、称呼，写到对话外面的存储里，下次开始时读回来，放在开头。"
+        },
+        {
+          "id": "memory-04",
+          "text": "把昨天整段聊天塞回去也能凑合，可很快又塞满。只存要紧的几条更好。"
+        },
+        {
+          "id": "memory-05",
+          "text": "怎么和下一张分？看时间：隔了一天，换了一次对话，是这张；同一次对话里聊着聊着忘了，是下一张。"
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "第五张：聊长了忘",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "context-01",
+          "text": "第五张。第一轮，用户约定，以后叫他陈老师。聊到第三十轮，agent 开口就是“好的，小陈”。同一次对话，前后不一致。"
+        },
+        {
+          "id": "context-02",
+          "text": "原因是对话越长，窗口里的东西越多，早先那句要求只占很小一块。旧的工具结果和客套话占满了位置，回答质量就容易往下掉。"
+        },
+        {
+          "id": "context-03",
+          "text": "这里缺的是上下文窗口管理，办法有三种。第一种是压缩，英文叫 compaction。Claude 把较早的几轮写成一段摘要，换掉原来的内容，窗口就腾出来了。"
+        },
+        {
+          "id": "context-04",
+          "text": "第二种，清掉旧的工具结果。读过的文件内容、搜索结果，模型用完就不需要了。API 会把最旧的换成占位文字，这叫 context editing。"
+        },
+        {
+          "id": "context-05",
+          "text": "第三种，把关键要求放在稳定的位置，比如 system prompt。称呼这种从头到尾都要遵守的约定放在那里，每一轮都在最前面，不会越滚越远。"
+        }
+      ]
+    },
+    {
+      "id": "forget",
+      "title": "两种忘，怎么分",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "forget-01",
+          "text": "这两张都叫“忘”，放在一起比一比，考试最喜欢把它们摆在一块。点上面的标签，各走一遍。"
+        },
+        {
+          "id": "forget-02",
+          "text": "先看同一次对话里忘的。那条要求早就在窗口里，只是后来的内容越堆越多，把它淹没了。所以药是管理窗口：压缩，清旧结果，把要求放稳。"
+        },
+        {
+          "id": "forget-03",
+          "text": "再看隔天忘的。昨天那句话，根本不在今天的窗口里，新的会话是从空白开始的。所以药是跨会话记忆：存到外面，下次读回来。"
+        },
+        {
+          "id": "forget-04",
+          "text": "一个是话太多，找不到，像书桌太乱；一个是话压根没带来，像根本没带书。",
+          "tone": "humor"
+        },
+        {
+          "id": "forget-05",
+          "text": "分辨的办法只有一个：问自己，那句话现在，在不在这个窗口里。在，但被淹没，是上下文管理。不在，是跨会话记忆。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：先看 trace",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "看一段考试里常见的材料，是订阅退订客服的运行记录。屏幕上三行：第二轮用户说了一句话，中间十几轮来回，最后一轮 agent 开口。"
+        },
+        {
+          "id": "exam-02",
+          "text": "先别急着选，找线索。用户第二轮说得很明白，别再给我优惠。第三十一轮，agent 偏偏又提了二十个点的折扣。"
+        },
+        {
+          "id": "exam-03",
+          "text": "再看左边，三行是同一个会话编号，所以是同一次对话，不是隔天重开的。跨会话记忆就排除了。"
+        },
+        {
+          "id": "exam-04",
+          "text": "再看中间，这十几轮全是 get_invoice，每次都返回一大堆账单文字。旧账单对现在毫无用处，却占满了窗口，那句要求被挤到了很远的地方。"
+        },
+        {
+          "id": "exam-05",
+          "text": "题干最后会用英文问，哪个改法最能避免这种情况。先下诊断：同一次对话，话被淹没了，缺上下文管理。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "诊断完了，来看四个选项，点一个看原因。第一个是给循环加最大轮数。轮数管的是什么时候停，可这个 agent 并没有停不下来。"
+        },
+        {
+          "id": "options-02",
+          "text": "第二个，把偏好存起来，下次会话读回来。这是跨会话记忆的药，药没问题，病不对：忘事发生在同一次对话里。"
+        },
+        {
+          "id": "options-03",
+          "text": "第三个，看 stop_reason，别看第一块。这是修终止判断的，agent 话说一半没下文了才用得上。这里它一直在正常说话。"
+        },
+        {
+          "id": "options-04",
+          "text": "第四个，把那句要求放在稳定的位置，再清掉旧的账单结果。它管的是窗口里留什么，和病对得上：账单腾走了，要求也不再被埋。"
+        },
+        {
+          "id": "options-05",
+          "text": "遇到看 trace 的题，顺序就是这样：先找时间，同一次还是隔天；再找现象，停不停、话说完没有、什么塞满了；最后看选项。"
         }
       ]
     },
@@ -331,11 +757,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你。先给你的循环定一条检查，再写拦下以后交回去的那句话。"
+          "text": "现在你自己动手。先给你的循环，也就是第五天那个天气循环，定一条检查：什么情况下，不让工具跑。"
         },
         {
           "id": "practice-02",
-          "text": "后面三段现象，你来认病。一句一句看，线索都在时间和位置上。"
+          "text": "拦下以后，要交回去一句话。想想模型读到它，能不能知道哪里不对，下一步怎么办。最好带一个对的例子。"
+        },
+        {
+          "id": "practice-03",
+          "text": "后面三段现象，要你来认病。线索都在时间和位置上：是隔了一天，还是同一次对话里？塞满的是对话，还是工具读回来的原文？"
         }
       ],
       "practice": {
@@ -343,22 +773,22 @@
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "这道检查今天就能装上。试的时候故意触发一次，看模型收到错误以后，会不会自己改过来。"
+            "text": "这道检查今天就能装上。试的时候，故意触发一次，看模型收到错误以后，会不会自己改过来。三段现象你也认对了，分别缺跨会话记忆、上下文管理、subagent 隔离。"
           },
           "wrong:message": {
-            "text": "这句话太短，模型看了不知道怎么改。写清哪里不对，再给一个对的例子。"
+            "text": "这句话太短了，模型读了不知道怎么改。写清楚哪里不对，再给一个对的例子，比如城市要写成 Brisbane 这样。"
           },
           "wrong:timezone": {
-            "text": "隔了一天才忘的，不是聊太长。昨天说的话，今天根本没读回来。"
+            "text": "隔了一天才忘的，不是聊太长。昨天说的话，今天的新会话里根本没有读回来，缺的是存在外面的记忆。"
           },
           "wrong:name": {
-            "text": "同一次聊天里忘的。开头的约定，被后面三十轮冲淡了。"
+            "text": "这是同一次聊天里忘的。开头的约定被后面三十轮的内容冲淡了，要管的是窗口，不是存到外面。"
           },
           "wrong:repo": {
-            "text": "整个仓库都读进了主线。这些原文，非得放在主线里吗？"
+            "text": "整个仓库都读进了主线，这些原文，非得放在主线里吗？交给 subagent 去读，只带回摘要。"
           },
           "other": {
-            "text": "再看一眼现象，它是在什么时候出的问题？"
+            "text": "再看一眼现象，它是在什么时候出的问题？隔了一天，还是同一次对话里？"
           },
           "revealed": {
             "text": "你看我这一份。城市为空就拦，错误里带一个能照着写的例子。三段现象，分别缺跨会话记忆、上下文管理、subagent 隔离。"
@@ -367,21 +797,25 @@
       }
     },
     {
-      "id": "pitfalls",
-      "title": "这三段检查，哪行有问题",
+      "id": "traps",
+      "title": "三段检查，找出坏行",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三段代码，每段有一行会坑你。你先点出来。第一段，拦下就抛异常，循环崩了。改成把错误交回去。"
+          "id": "traps-01",
+          "text": "三段代码，每段有一行会坑你。第一段是 SDK 的 hook，没查过名单就 raise 一个异常。听着像在拦，可回调出错默认是放行，这笔付款照样付出去。要返回 deny。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二段，错误交回去了，却没标成错误。模型以为那句话是天气。"
+          "id": "traps-02",
+          "text": "第二段，自己写的循环。错误交回去了，可 is_error 写成了 False，模型以为那句话就是正常的结果。要把它标成真的错误。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三段最隐蔽，城市空着，就偷偷填一个。用户在珀斯，你给他报布里斯班的雨。"
+          "id": "traps-03",
+          "text": "第三段最隐蔽。理赔号没填，就偷偷用上一笔的号顶上，付款成功了，却付给了另一个人。该拦就拦，别替它猜。"
+        },
+        {
+          "id": "traps-04",
+          "text": "三段都是同一个毛病的变形：该拦的时候，没拦住，或者拦了却没把原因交给模型。"
         }
       ]
     },
@@ -392,19 +826,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "带走三句话。第一句，prompt 管偏好，hook 管必须。"
+          "text": "回到审计问的那件事：你怎么保证，每一笔都查了？现在你可以这么答：付款工具前面有一个 hook，没有欺诈检查的记录，就拦下，模型记不记得，都一样。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，拦下以后，把错误交回去，让它自己改。"
+          "text": "再补一句：matcher 把两个付款工具都盖住了，回调出错也设成拦下。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，看 trace 先认病。停不下来、停早了、塞满了、隔天忘、聊长了忘，五样，各有各的药。"
+          "text": "后半节你学会了看运行记录：停不下来，话没说完就停，被原文塞满，隔天又问，聊长了忘。五种现象，各缺一样东西，先认病再开药。"
         },
         {
           "id": "wrap-04",
-          "text": "域 1 学完了，给自己鼓个掌。明天回到第一天那个“显示完成”的 bug，我们把它讲透。"
+          "text": "域 1 到这里就学完了。明天换到域 2，回到你第一天见过的那个“显示完成”的 bug，我们把它讲透。"
         }
       ]
     }

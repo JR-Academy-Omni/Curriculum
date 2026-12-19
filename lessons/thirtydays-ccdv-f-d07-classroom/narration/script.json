@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 7 · 拆给 subagent，选谁来跑循环",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 24,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "拆给 subagent 只有两个理由：隔离上下文，和并行",
-      "它只知道你写给它的话，交接写全四样：目标、标准、已知信息、输出格式",
-      "谁来跑循环，看约束：数据放哪、谁来运维、审批怎么做"
+      "拆只有两个理由：隔离上下文，和并行；代价是它看不到主线，也不一定更省钱",
+      "交接写全六样，收回来要能合并、补得上、抽得了查",
+      "谁来跑循环，看约束：审批、数据放哪、谁运维、嵌不嵌进你的进程"
     ],
     "quiz": [
       {
-        "id": "q1-parallel",
-        "slideId": "when",
-        "question": "Which job benefits most from being split across subagents?",
-        "questionZh": "哪件事最适合拆给几个 subagent？",
+        "id": "q1-merge",
+        "slideId": "merge",
+        "question": "A main agent sends three batches of contracts to three subagents. Two return one line per contract. The third returns nothing because it hit a rate limit. What should the main agent do before it writes the summary?",
+        "questionZh": "主 agent 把三批合同派给三个 subagent。两个按每份一行交回了结果，第三个因为限流什么也没交回。写总结之前，主 agent 该怎么做？",
         "options": [
           {
             "id": "a",
-            "label": "Editing one paragraph in three rounds with the same author.",
-            "labelZh": "和同一位作者来回三轮改一段话。"
+            "label": "Write the summary from the two finished batches and report the third batch as having no risks.",
+            "labelZh": "用两批完成的结果写总结，并把第三批报告为没有风险。"
           },
           {
             "id": "b",
-            "label": "Reading 60 independent interview transcripts and returning one line for each.",
-            "labelZh": "读 60 份互不相关的访谈记录，每份带回一行。"
+            "label": "Note the missing batch, send only that batch again, and spot-check some lines.",
+            "labelZh": "记下缺的是哪一批，只重派这一批，再抽查几行结果。"
           },
           {
             "id": "c",
-            "label": "Answering one short question.",
-            "labelZh": "回答一个简短的问题。"
+            "label": "Assume the missing batch would have looked like the average of the other two batches.",
+            "labelZh": "假定缺的那一批和另外两批的平均情况差不多。"
           },
           {
             "id": "d",
-            "label": "A negotiation where each step depends on the last.",
-            "labelZh": "每一步都依赖上一步的谈判。"
+            "label": "Ask the two finished subagents to guess what the third subagent would have found.",
+            "labelZh": "让两个已完成的 subagent 猜第三个会找到什么。"
           }
         ],
         "answer": "b",
-        "explanation": "互不依赖可以并行，原文很长、主线只要一行，又能隔离上下文。两个理由都占了。",
-        "explanationEn": "The pieces are independent, so they can run in parallel, and the long texts stay out of the main context."
+        "explanation": "没有结果不等于没有风险。要记下缺的是哪一批，只重派这一批，合并前再抽查几行对照原文。",
+        "explanationEn": "No result is not the same as no risk. Note the missing batch, re-run only that batch, and spot-check lines against the source before merging."
       },
       {
-        "id": "q2-handoff",
-        "slideId": "handoff",
-        "question": "A subagent's output is off-topic. Its task says only \"Review these files.\" What should be fixed first?",
-        "questionZh": "subagent 答非所问。给它的任务只有一句“看看这些文件”。先改什么？",
+        "id": "q2-parallel",
+        "slideId": "para",
+        "question": "A team reads 200 independent documents with eight subagents in parallel instead of one after another. What changes most?",
+        "questionZh": "一个团队用八个 subagent 并行读 200 份互不相关的文件，而不是一份接一份地读。变化最大的是什么？",
         "options": [
           {
             "id": "a",
-            "label": "Use a more capable model.",
-            "labelZh": "换个更强的模型。"
+            "label": "The total token spend falls to about one eighth of what the sequential run cost.",
+            "labelZh": "总的 token 花费降到顺序读的大约八分之一。"
           },
           {
             "id": "b",
-            "label": "Run it several times and keep the best answer.",
-            "labelZh": "多跑几次，挑最好的。"
+            "label": "Each subagent gets a larger context window than the main agent has.",
+            "labelZh": "每个 subagent 的上下文窗口都比主 agent 的大。"
           },
           {
             "id": "c",
-            "label": "Paste the whole main conversation into it.",
-            "labelZh": "把主线整段对话贴给它。"
+            "label": "Every document is read more carefully because each subagent sees fewer of them.",
+            "labelZh": "每个 subagent 看得少，所以每份文件读得更仔细。"
           },
           {
             "id": "d",
-            "label": "Write the goal, known facts, criteria and output format into the task.",
-            "labelZh": "把目标、已知信息、标准和输出格式写进任务。"
+            "label": "The work finishes sooner, but the total token spend does not shrink.",
+            "labelZh": "活儿更早做完，总的 token 花费并不会变少。"
           }
         ],
         "answer": "d",
-        "explanation": "它只知道任务里写的那一句。先把交接写全，再谈换不换模型。",
-        "explanationEn": "It knows only what the task says. Complete the handoff before touching the model."
+        "explanation": "并行省的是等待的时间。八个 subagent 合起来读的还是那 200 份，外加每批的交接说明。",
+        "explanationEn": "Parallel work saves waiting time. The eight subagents still read all 200 documents between them, plus their handoffs."
       },
       {
-        "id": "q3-bank",
-        "slideId": "runtime",
-        "question": "A bank needs a ready-made agent loop, but the process and its tools must run on servers the bank operates. Which option fits?",
-        "questionZh": "银行想要现成的 agent 循环，但进程和工具必须跑在自己运维的服务器上。选哪个？",
+        "id": "q3-description",
+        "slideId": "config",
+        "question": "A team defines a subagent named contract-reviewer, but the main agent never hands it any work. Which field should they check first?",
+        "questionZh": "一个团队定义了名为 contract-reviewer 的 subagent，主 agent 却从不把活交给它。先查哪个字段？",
         "options": [
           {
             "id": "a",
-            "label": "The Agent SDK, hosted by the bank.",
-            "labelZh": "由银行自己部署的 Agent SDK。"
+            "label": "description, because the main agent reads it to decide when to delegate.",
+            "labelZh": "description，主 agent 靠它判断什么时候该派活。"
           },
           {
             "id": "b",
-            "label": "Managed Agents with the default cloud sandbox.",
-            "labelZh": "用默认云沙箱的 Managed Agents。"
+            "label": "model, because only a larger model can be picked for delegated work in the session.",
+            "labelZh": "model，只有更大的模型才会被派到活。"
           },
           {
             "id": "c",
-            "label": "Claude in each employee's browser.",
-            "labelZh": "每个员工在浏览器里用 Claude。"
+            "label": "tools, because a subagent must be given Bash before the main agent will pick it.",
+            "labelZh": "tools，subagent 必须有 Bash，主 agent 才会选它。"
           },
           {
             "id": "d",
-            "label": "Any option; the constraint is irrelevant.",
-            "labelZh": "都行，这个条件没影响。"
+            "label": "name, because the name has to match the title of the task the main agent is doing.",
+            "labelZh": "name，它必须和主 agent 手头任务的标题一致。"
           }
         ],
         "answer": "a",
-        "explanation": "Agent SDK 给你现成的循环，进程跑在你自己的环境里。默认的 Managed Agents 沙箱在 Anthropic 那边。",
-        "explanationEn": "The Agent SDK brings the loop and runs in a process you operate. The default Managed Agents sandbox is hosted by Anthropic."
+        "explanation": "Claude 看 description 来决定什么时候派活。写得含糊，就不知道该不该用它。",
+        "explanationEn": "Claude uses the description to decide when to delegate. A vague one gives it no reason to pick this subagent."
       },
       {
-        "id": "q4-noops",
-        "slideId": "runtime",
-        "question": "A three-person team wants long-running agents and has nobody to operate servers. Which option fits best?",
-        "questionZh": "三个人的团队想跑长时间的 agent，没人能运维服务器。哪个最合适？",
+        "id": "q4-selfhost",
+        "slideId": "managed",
+        "question": "A small team wants tasks that run for hours without anyone operating the agent loop, but tool execution must stay on hardware the company owns. Which option fits best?",
+        "questionZh": "一个小团队想跑要几个小时的任务，没人去运维 agent 循环，但工具必须在公司自己的硬件上执行。哪个最合适？",
         "options": [
           {
             "id": "a",
-            "label": "Write the loop and the job queue themselves.",
-            "labelZh": "自己写循环和任务队列。"
+            "label": "Managed Agents with the default cloud sandbox hosted by Anthropic.",
+            "labelZh": "用 Anthropic 托管的默认云端沙箱的 Managed Agents。"
           },
           {
             "id": "b",
-            "label": "Buy more monitors.",
-            "labelZh": "多买几台显示器。"
+            "label": "A hand-written loop that comes with its own job queue and retry logic.",
+            "labelZh": "自己写循环，再配任务队列和重试逻辑。"
           },
           {
             "id": "c",
-            "label": "Claude Managed Agents.",
-            "labelZh": "Claude Managed Agents。"
+            "label": "Managed Agents with a self-hosted sandbox.",
+            "labelZh": "用自托管沙箱的 Managed Agents。"
           },
           {
             "id": "d",
-            "label": "Run it by hand every morning.",
-            "labelZh": "每天早上手动跑。"
+            "label": "The Agent SDK inside a process that the team operates itself.",
+            "labelZh": "在团队自己运维的进程里用 Agent SDK。"
           }
         ],
         "answer": "c",
-        "explanation": "没人运维、要长时间跑，约束指向托管：循环和默认沙箱都由平台来跑。",
-        "explanationEn": "No operations staff and long-running work point to the hosted option, which runs the loop and the default sandbox."
+        "explanation": "循环交给平台托管，没人运维；工具跑在自己机器上的沙箱里，数据不出门。",
+        "explanationEn": "The platform runs the loop, so nobody operates it, while the sandbox on owned hardware keeps tool execution in-house."
       },
       {
-        "id": "q5-isolation",
-        "slideId": "why",
-        "question": "Why does handing long reports to subagents help the main agent keep to its criteria?",
-        "questionZh": "把长报告交给 subagent 去读，为什么能让主 agent 守住标准？",
+        "id": "q5-unsure",
+        "slideId": "handoff",
+        "question": "A contract-review subagent quietly marks unclear clauses as no risk. Which line added to the task handoff prevents this?",
+        "questionZh": "合同审查的 subagent 会悄悄把看不清的条款标成没风险。往交接说明里加哪一句最能避免？",
         "options": [
           {
             "id": "a",
-            "label": "Subagents always use a larger model.",
-            "labelZh": "subagent 用的模型更大。"
+            "label": "Be very careful and think harder about every single clause in every contract.",
+            "labelZh": "每份合同的每一条都要非常仔细，多想一想。"
           },
           {
             "id": "b",
-            "label": "The main context holds only short summaries.",
-            "labelZh": "主上下文里只有短摘要。"
+            "label": "If a clause is unclear, list it as needs review.",
+            "labelZh": "条款看不清，就标成待确认，不要猜。"
           },
           {
             "id": "c",
-            "label": "Subagents rewrite the criteria for each report.",
-            "labelZh": "subagent 会重写标准。"
+            "label": "Report at most five clauses for each contract you read.",
+            "labelZh": "每份合同最多报五条。"
           },
           {
             "id": "d",
-            "label": "Reports are deleted from disk.",
-            "labelZh": "报告从硬盘上删掉了。"
+            "label": "Use exactly the same wording for every clause that you report back.",
+            "labelZh": "报告的每一条都用完全一样的措辞。"
           }
         ],
         "answer": "b",
-        "explanation": "原文留在 subagent 那边，主线只收摘要，最初的标准不会被几十万字冲淡。",
-        "explanationEn": "The raw text stays with the subagent. The main context stays small, so the criteria are not buried."
+        "explanation": "告诉它拿不准时怎么报告，主 agent 才知道哪几条要找人复查。叮嘱“仔细点”没有这个效果。",
+        "explanationEn": "Telling it how to report doubt lets the main agent see which clauses need a second look. Asking it to be careful does not."
       }
     ],
     "next": "Day 8 · 必须做到的事交给 hook，从 trace 看缺了什么"
@@ -188,15 +188,19 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "昨天我们说了什么时候用 agent。今天往下走一步：一个 agent 忙不过来，怎么拆？"
+          "text": "先看一份已经跑歪的结果。法务部的小周把两百份供应商合同交给一个 agent，让它标出风险条款，前一百一十九份都交得很漂亮。"
         },
         {
           "id": "welcome-02",
-          "text": "还有一个问题，这个循环到底谁来跑，你自己，还是交给平台？"
+          "text": "可从第一百二十份开始，同样写着“期满自动续约三年”的条款，再也没有被标出来。标准没有改，合同的写法也没变，这是怎么回事？"
         },
         {
           "id": "welcome-03",
-          "text": "两个问题考试都爱考，都是看约束选答案。下课的时候，你手里会有一张拆分图，每条线上写着交接要带的东西。"
+          "text": "今天要解决两个问题。第一个，agent 读得太多会跑歪，该怎么拆给 subagent；第二个，agent 的循环由谁来跑，你自己写，用 Agent SDK，还是交给托管服务？"
+        },
+        {
+          "id": "welcome-04",
+          "text": "这两个问题，考试都爱出成看约束选答案的题。下课时你手里会有一张拆分图，每条线上写了什么、为什么写，你得能讲给刚接手的同事听。"
         }
       ]
     },
@@ -207,19 +211,81 @@
       "segments": [
         {
           "id": "why-01",
-          "text": "一个研究 agent，要看五十家供应商有没有合规风险。你来当它，点一下，读一家。注意盯着上面那张评判标准。"
+          "text": "我们回到那两百份合同。你来当这个 agent，点一下读一份，眼睛盯着上面那张评判标准：无上限赔偿、单方解约、自动续约超过一年。"
         },
         {
           "id": "why-02",
-          "text": "读着读着，杯子满了，最早的评判标准被挤得快看不见了。它不是变笨了，是杯子里全是年报。"
+          "text": "agent 读过的东西，不会自己消失。每份合同的全文，都留在它的上下文窗口里，而窗口是有限的，读得越多就越满。"
         },
         {
           "id": "why-03",
-          "text": "换个办法：每家交给一个 subagent 去读，只带回一小条摘要。再点点看，读完五十家，标准还在最上面。"
+          "text": "读到第一百二十份前后，窗口里堆满了合同原文，最前面那三行标准被压到了很远的地方。它没有变笨，只是开头那几句话，在一大堆字里占的分量越来越小，所以这回没认出自动续约。"
         },
         {
           "id": "why-04",
-          "text": "这就是拆的第一个理由，隔离上下文。第二个理由是并行，五十家互不相干，可以同时读。就这两个，没有第三个。"
+          "text": "换个读法。每一批合同交给一个 subagent，它读完只带回一张短清单。再点点看，主线里只剩下清单，标准一直稳稳地待在最上面。"
+        },
+        {
+          "id": "why-05",
+          "text": "这就是拆的第一个理由，隔离上下文。可是隔开的到底是什么，又要付出什么代价？"
+        }
+      ]
+    },
+    {
+      "id": "iso",
+      "title": "隔离了什么，代价是什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "iso-01",
+          "text": "subagent 是什么？说白了，就是主 agent 临时派出去的帮手。它有自己的上下文窗口、自己的 system prompt，还有自己能用的那几样工具。"
+        },
+        {
+          "id": "iso-02",
+          "text": "它是从空白开始的。主线里聊过什么、读过哪些文件，它一概看不到，只认主 agent 写给它的那份任务说明。"
+        },
+        {
+          "id": "iso-03",
+          "text": "拿合同走一遍。主 agent 把第 1 到 70 份交给它，说明里写了要找什么。它自己一份一份地读，翻过的原文都留在它自己的窗口里。"
+        },
+        {
+          "id": "iso-04",
+          "text": "读完以后，它只把结论交回来，比如“C-017，第 9 条，自动续约三年”这样的几行。读的过程，不会进主线。"
+        },
+        {
+          "id": "iso-05",
+          "text": "所以主线每多一批，只多几行清单，而不是七十份合同的全文。这就是隔离。"
+        },
+        {
+          "id": "iso-06",
+          "text": "可它有代价。它看不到主线，说明里没写的东西，它就是不知道。而且每个 subagent 都要自己花 token，总量不一定变少，有时还会更多。"
+        }
+      ]
+    },
+    {
+      "id": "para",
+      "title": "并行：省的是什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "para-01",
+          "text": "并行是拆的第二个理由。两百份合同互不相干，第一份的结论不会影响第一百份，所以完全可以分给几个 subagent 同时读。"
+        },
+        {
+          "id": "para-02",
+          "text": "看这里，点一下“分 4 批”，再点“分 8 批”。上面那根表示用时的条，越来越短。"
+        },
+        {
+          "id": "para-03",
+          "text": "可是下面那根表示花费的条，一点没缩。八个 subagent 合起来读的还是两百份，再加上每批的交接说明，只会多不会少。并行省的是等待的时间，不是钱。"
+        },
+        {
+          "id": "para-04",
+          "text": "并行有个前提：批和批之间互不依赖。要是第二批得等第一批的结果才能开工，它们就只能排队。把右边那个开关打开，用时马上退了回去。"
+        },
+        {
+          "id": "para-05",
+          "text": "还有个实际的限制：同一时刻能跑的 subagent 有上限。Claude Code 里默认至少能同时跑二十个，超了再派会报错，所以两百份合同，也不是派两百个。"
         }
       ]
     },
@@ -230,16 +296,55 @@
       "segments": [
         {
           "id": "when-01",
-          "text": "那什么时候别拆？子任务之间要来回对细节的时候。你来判断四件事。"
+          "text": "拆有好处，也不是什么都能拆。拆开以后，每个 subagent 都是一座孤岛，彼此看不到，主线也只能收到它们交回来的结论。"
         },
         {
           "id": "when-02",
-          "text": "顺便说一句，“拆开看着更专业”，不算理由。",
-          "tone": "humor"
+          "text": "下面五件事，先自己判断，拆还是别拆。选错了没关系，它会给你线索。"
         },
         {
           "id": "when-03",
-          "text": "我们对一下。互不相干、原文很长的，拆。要来回商量、一步靠一步的，别拆，拆完信息来回丢，比不拆还糟。"
+          "text": "官方文档的判断挺直接。要来回商量、几个阶段共用大量上下文、只是个小改动，或者很在意速度，就留在主线里。因为 subagent 一开始是空白的，光是摸清背景，就要花时间。"
+        },
+        {
+          "id": "when-04",
+          "text": "反过来，输出一大堆而你不想全看、能单独做完、最后只要个摘要的活，才适合拆。几个人同时改同一份文件就不行，下一页走一遍。"
+        },
+        {
+          "id": "when-05",
+          "text": "拆成六个 agent 的架构图，画出来确实好看。可惜好看，不算理由。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "broke",
+      "title": "拆坏的一个例子",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "broke-01",
+          "text": "来走一个拆坏了的例子。法务部要把供应商合同模板改一版：第 8 条改赔偿上限，第 3 条改名词定义，第 12 条改续约期限。"
+        },
+        {
+          "id": "broke-02",
+          "text": "小周图省事，派了三个 subagent，一人改一条，改的却是同一份模板文件。点下一步，看每一位做了什么。"
+        },
+        {
+          "id": "broke-03",
+          "text": "A 改第 8 条，写成“赔偿上限不超过合同金额”。同时 B 在改第 3 条，把“合同金额”重新定义成了“年费”。两个人互相看不到，谁也不知道对方动了什么。"
+        },
+        {
+          "id": "broke-04",
+          "text": "C 改完第 12 条，保存时写回了整份文件，A 刚写进去的改动，就这样被盖掉了。"
+        },
+        {
+          "id": "broke-05",
+          "text": "合在一起，“合同金额”到底指什么，没人说得清，条文还前后矛盾。省下的时间，要花更多的时间补回来。"
+        },
+        {
+          "id": "broke-06",
+          "text": "不拆会怎样？一个 agent 先定义名词，再写赔偿，再写续约，每一步都接着上一步。慢一点，可是前后一致。步步相依的活，别拆。"
         }
       ]
     },
@@ -250,19 +355,105 @@
       "segments": [
         {
           "id": "handoff-01",
-          "text": "拆完最常见的毛病是答非所问。很多人第一反应是换个更强的模型。先等等，看看你给它写了什么。"
+          "text": "拆完以后最常见的毛病，是 subagent 答非所问。很多人的第一反应是换个更强的模型，先等一等，看看你到底给它写了什么。"
         },
         {
           "id": "handoff-02",
-          "text": "subagent 看不到主线的对话。你没写的，它就不知道。现在只有一句“看看这些合同”，看右边，它交回来的是什么。"
+          "text": "我们先打开“目标”。没有它，右边只有一句“排版很整齐”：它不知道你要什么，只好挑自己觉得有意思的讲。写上目标，它才开始找风险。"
         },
         {
           "id": "handoff-03",
-          "text": "把四样一个一个加上：目标、标准、已知信息、输出格式。每加一样，它交回来的东西就变一次。"
+          "text": "有了目标，它去找“有点高的违约金”，可你没说多高算高，它只能凭感觉。把“标准”打开，三种风险写清楚，这个问题就没有了。"
         },
         {
           "id": "handoff-04",
-          "text": "四样齐了，一份能直接用的结果。模型没换，换的是交接。"
+          "text": "接着是已知信息。这批合同是我方采购的，主线知道，subagent 不知道。不写的话，它可能站到供应商那一边，替对方说话。"
+        },
+        {
+          "id": "handoff-05",
+          "text": "再来是输出格式。写成六页散文，内容都对，主 agent 也没法把七十份合同并到一起。固定成每份一行，编号、位置、类型、原文，才合得起来。"
+        },
+        {
+          "id": "handoff-06",
+          "text": "这四样是基本功，还有两样最容易漏。第一样，不要做什么，比如不要改合同、不要给法律意见。不写的话，它很热心，会顺手把条款改写一遍。"
+        },
+        {
+          "id": "handoff-07",
+          "text": "第二样，拿不准的时候怎么报告。你不说，它遇到看不懂的条款就会悄悄选一边，你永远不知道哪条是猜的。让它标成“待确认”，主 agent 才知道该复查哪里。"
+        },
+        {
+          "id": "handoff-08",
+          "text": "六样都写上，交回来的才是能直接合并的结果。模型没有换，换的是交接。"
+        }
+      ]
+    },
+    {
+      "id": "merge",
+      "title": "收回来怎么合",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "merge-01",
+          "text": "三批结果要收回来，合成一份总结。能合起来的前提，是每个 subagent 交回来的格式一模一样，这就是前面把输出格式写死的原因。"
+        },
+        {
+          "id": "merge-02",
+          "text": "现在假设出了意外：批 2 被限流打断，什么也没交回来。点下一步，看主 agent 怎么处理。"
+        },
+        {
+          "id": "merge-03",
+          "text": "最危险的做法，是把另外两批直接合并，再写一句“第 71 到 140 份没有风险”。其实这些合同根本没被读过。没有结果，不等于没有风险。"
+        },
+        {
+          "id": "merge-04",
+          "text": "官方文档说，subagent 被限流或服务器出错打断，主 agent 会拿到没做完的输出或失败信息。都要当成“没做完”。"
+        },
+        {
+          "id": "merge-05",
+          "text": "对的做法是清点。每批应该回多少份、实际回了多少，对一下，就知道缺的是哪一批，然后只重派那一批。"
+        },
+        {
+          "id": "merge-06",
+          "text": "合并之前，再抽查几份，把交回来的行对着原文看一眼。报告也只是一段文字，合同里要是藏着一句指令，不会因为写进报告就有了权力，要当材料，别当命令。"
+        },
+        {
+          "id": "merge-07",
+          "text": "收回来的这一步，说到底就是：能合并，补得上，信得过。"
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "title": "把它写成配置",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "config-01",
+          "text": "拆分图落到代码里，每个 subagent 就是一份小配置。在 Claude Code 里，它是 .claude/agents 下的一个文件。在 Agent SDK 里，字段交给 agents 参数，再允许 Agent 这个工具，主 agent 才派得出活。"
+        },
+        {
+          "id": "config-02",
+          "text": "先看第一行，name，也就是它的名字，必填。主 agent 和你要点名的时候，都靠这个名字。"
+        },
+        {
+          "id": "config-03",
+          "text": "第二行 description 最关键，也是必填的。Claude 靠它判断什么时候该把活交给这个 subagent。写得含糊，比如“帮忙看合同”，主 agent 就没有理由想起它。想让它更主动，可以写上 use proactively，细节放进 prompt。"
+        },
+        {
+          "id": "config-04",
+          "text": "tools 决定它手里有什么。这里只给了 Read、Grep、Glob，只能读，不能改。不写这一行，它会继承全部可用的工具。给了 Bash，它仍能用命令改文件，想真的只读，别给 Bash。"
+        },
+        {
+          "id": "config-05",
+          "text": "model 是可选的。可以写 sonnet、opus、haiku、fable 这样的别名，也可以写完整 ID 或 inherit。不写，通常跟着主线走。简单的批量活，可换便宜些的。"
+        },
+        {
+          "id": "config-06",
+          "text": "分隔线下面，是它自己的 system prompt。常驻的规矩写这里，比如只标任务点名的风险、拿不准写“待确认”、不许改合同。这批合同是哪些、我方是谁，每次都变的，放进任务说明。"
+        },
+        {
+          "id": "config-07",
+          "text": "最后一个小坑：字段名要写对，像 maxTurns 这样的驼峰，大小写不能错。写错了不会报错，只是被悄悄忽略。字段不起作用时，先查拼写。"
         }
       ]
     },
@@ -273,19 +464,121 @@
       "segments": [
         {
           "id": "runtime-01",
-          "text": "第二个问题，谁来跑循环。三种方式。你先点一条约束，看它指向哪一种。"
+          "text": "第二个问题，循环谁来跑，答案有三种。点上面的标签，一种一种看。"
         },
         {
           "id": "runtime-02",
-          "text": "第一种，自己用 Messages API 写循环。什么都归你管，适合审批特别、每一步都要按公司规矩来的。"
+          "text": "第一种，自己写循环。你用 Messages API 发请求，模型想用工具，就回你一个 tool_use。你的代码去执行，再把结果发回去，一圈圈转到它说完。"
         },
         {
           "id": "runtime-03",
-          "text": "第二种，Agent SDK。循环和上下文管理是现成的，但进程跑在你自己的环境里。数据和工具不能离开自己的机器，就看它。"
+          "text": "官方的客户端 SDK 里，还有个目前是 beta 的 tool runner，能替你转这个圈。不过它仍是你的代码，跑在你的进程里，所以算自己写。"
         },
         {
           "id": "runtime-04",
-          "text": "第三种，Claude Managed Agents。循环由平台跑，默认沙箱也在平台。没人运维、要跑很久，就看它。官方现在也支持把沙箱放到你自己的机器上，题目给了什么约束，就按什么选。"
+          "text": "第二种，Agent SDK。说白了，是把 Claude Code 里的那个 agent 当成库来用。你在自己的 Python 或 TypeScript 程序里调用它。读写文件、跑命令的内置工具，权限、会话、hooks、subagents，它都自带，进程跑在你自己的环境里。"
+        },
+        {
+          "id": "runtime-05",
+          "text": "第三种，Claude Managed Agents。agent 的循环由 Anthropic 托管，你定义 agent、选好环境，再发消息、收事件。它适合一跑就是几分钟到几个小时的任务，目前是 beta。"
+        },
+        {
+          "id": "runtime-06",
+          "text": "三种没有高低之分，只是活儿的分法不同。接下来把“谁管什么”摆成一张表。"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "title": "谁管什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "who-01",
+          "text": "把三种方式放进一张表，每一行问一个问题。点一行，看三种方式各自的答案。"
+        },
+        {
+          "id": "who-02",
+          "text": "第一行，循环谁来转。自己写，是你的代码。Agent SDK，是现成的那套 agent 循环。Managed Agents，是 Anthropic 托管的。"
+        },
+        {
+          "id": "who-03",
+          "text": "第二行，工具谁来执行。自己写，工具是你的函数，得你自己接。Agent SDK 的内置工具，在你的环境里跑。Managed Agents 的工具跑在沙箱里，沙箱可以在云端，也可以在你自己的机器上。"
+        },
+        {
+          "id": "who-04",
+          "text": "第三行，进程跑在哪。前两种，都在你自己运维的环境里。托管的这一种，循环在 Anthropic 那边，只有沙箱，你可以选放在哪。"
+        },
+        {
+          "id": "who-05",
+          "text": "第四行，会话存在哪。Messages API 不记事，每次都要带上完整历史，所以自己写时由你保存。Agent SDK 把会话存成你机器上的文件。Managed Agents 存在服务端，留到你删除为止。"
+        },
+        {
+          "id": "who-06",
+          "text": "所以题目里那些“数据不能出内网”“没人运维”的说法，其实是在问这四行里，哪几行必须攥在你手里。"
+        }
+      ]
+    },
+    {
+      "id": "managed",
+      "title": "Managed Agents 的几个细节",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "managed-01",
+          "text": "Managed Agents 值得多讲几句，因为考试里的约束，大多落在它的几个细节上。点上面的标签，一个一个看。"
+        },
+        {
+          "id": "managed-02",
+          "text": "先说默认的云端沙箱。它是 Anthropic 管的隔离环境，预装了常用软件包，也能联网。agent 可以在里面读写文件、跑命令、搜索网页。没人运维，选它最省事。"
+        },
+        {
+          "id": "managed-03",
+          "text": "再说自己的沙箱，英文叫 self-hosted sandbox。循环还是 Anthropic 在跑，可工具执行放到了你自己基础设施上的沙箱里。为的是合规，或者数据必须留在某个地方。"
+        },
+        {
+          "id": "managed-04",
+          "text": "第三个细节是会话数据。会话是有状态的，对话历史、沙箱状态和产出都存在服务端，保留到你删除为止。也因为这样，它目前不适用零数据保留，也不在 HIPAA BAA 的覆盖范围里。"
+        },
+        {
+          "id": "managed-05",
+          "text": "最后，它目前是 beta。请求要带上 managed-agents-2026-04-01 这个请求头，官方 SDK 会自动带。beta 期间行为可能调整，上线前要留意。"
+        }
+      ]
+    },
+    {
+      "id": "constraints",
+      "title": "五条约束，该选谁",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "constraints-01",
+          "text": "现在用约束来挑方案。左边五条约束，点一条，右边会告诉你该选谁，也会说另外两种差在哪。"
+        },
+        {
+          "id": "constraints-02",
+          "text": "第一条，审批和日志，每一步都要按公司的规矩来。每一步都要你说了算，就自己写循环，想在哪一步停、记什么，都由你定。Agent SDK 有 hooks 和权限，也能做不少，可规矩细到每一步时，自己写最直接。"
+        },
+        {
+          "id": "constraints-03",
+          "text": "第二条，工具和数据不能离开自己的机器。这一条要多看一眼题目：想要现成的循环，又要循环在你的进程里，选 Agent SDK。只要求工具在你的机器上跑，循环可以托管，那就是 Managed Agents 配自己的沙箱。"
+        },
+        {
+          "id": "constraints-04",
+          "text": "第三条，团队没人运维，任务要跑几个小时。循环和云端沙箱都由平台管，选 Managed Agents。自己写循环，得先造队列、重试和状态保存，这些活恰恰没人做。"
+        },
+        {
+          "id": "constraints-05",
+          "text": "第四条，只要一次问答，不需要调用工具。那用不着 agent 循环，直接调一次 Messages API 就够了。拿 Agent SDK 回答一个问题，像开着卡车去买一瓶牛奶。",
+          "tone": "humor"
+        },
+        {
+          "id": "constraints-06",
+          "text": "第五条，必须是 Python 进程，嵌进现有的应用。Agent SDK 本来就是个库，能直接在 Python 程序里用，进程由你自己运维。Managed Agents 的循环不在你的进程里。"
+        },
+        {
+          "id": "constraints-07",
+          "text": "最后提醒一句，“哪个新用哪个”从来不是答案。几个选项往往都能做，要挑的是：满足硬约束，又最省事的那一个。"
         }
       ]
     },
@@ -296,7 +589,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "你再看那个研究 agent。它把每家的年报全文都读进主上下文，到第二十家就不按最初的标准打分了。哪个改法最直接？"
+          "text": "回到一开始那个问题，换成一个更小的版本。研究 agent 把五十家供应商的年报全文都读进了主上下文，读到第二十家，就不按最初的标准打分了。哪个改法最直接？"
+        },
+        {
+          "id": "check-02",
+          "text": "给你一个线索：先想想，是什么把标准挤没的，再想想，能不能让那些东西压根不进主线。"
         }
       ],
       "practice": {
@@ -307,16 +604,16 @@
             "text": "对。原文留在外面，主线只收摘要。别忘了后半句，标准要写进每一份交接里，不然它就按自己的理解来。"
           },
           "wrong:repeat": {
-            "text": "每读一份就重复一遍标准，杯子还是越来越满，只是标准也跟着占地方。想想怎么让年报别进来。"
+            "text": "每读一份就重复一遍标准，窗口还是越装越满，只是标准也跟着占地方。想想怎么让年报别进来。"
           },
           "wrong:window": {
-            "text": "更大的杯子，能多装几家。五十家读完呢？年报还是全堆在主线里。"
+            "text": "更大的窗口，能多装几家。可五十家读完呢？年报还是全堆在主线里。"
           },
           "wrong:user": {
             "text": "让用户自己拆问题，等于把活推回去了。再想想，年报全文真的需要进主线吗？"
           },
           "other": {
-            "text": "差一点。想想刚才那只杯子，是什么把标准挤没的？"
+            "text": "差一点。想想刚才那个窗口，是什么把标准挤没的？"
           },
           "revealed": {
             "text": "答案是 C。每份年报交给一个 subagent，只带回固定格式的短摘要，并把评判标准写进交接。"
@@ -331,23 +628,97 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "我来画一张。法务要从两百份供应商合同里找出风险条款，最后出一份摘要。"
+          "text": "我来画那张拆分图。还是那两百份合同，最后要出一份摘要。中间一个主 agent，下面三个 subagent，一人一批。"
         },
         {
           "id": "demo-02",
-          "text": "中间是主 agent，负责分合同、收结果、写最后那一份。下面是几个 subagent，一人一批。"
+          "text": "主 agent 管三件事：分合同，收结果，写总结。它自己不读合同全文，窗口里只有清单。"
         },
         {
           "id": "demo-03",
-          "text": "线上写交接。目标：找出这批合同里的风险条款。标准：无上限赔偿、单方解约、自动续约超过一年。"
+          "text": "现在写每条线上的交接，你照着一行一行抄就行。第一行，目标：找出这批合同里的风险条款。第二行，标准：无上限赔偿、单方解约、自动续约超过一年。"
         },
         {
           "id": "demo-04",
-          "text": "已知信息：我方是采购方。输出格式：每份一行，合同编号、条款位置、风险类型、原文一句。"
+          "text": "第三行，已知信息：我方是采购方，为的是让它站对立场。第四行，输出格式：每份一行，编号、条款位置、风险类型、原文一句，为的是合并时对得上。"
         },
         {
           "id": "demo-05",
-          "text": "最后问自己一句，这些子任务之间要对细节吗？不用，每份合同自己看自己的。那就拆，合理。"
+          "text": "第五行，不要做的事：不改合同，不给法律意见。第六行，拿不准怎么办：标成“待确认”，不要猜。这两行，就是前面说的常漏的两样。"
+        },
+        {
+          "id": "demo-06",
+          "text": "收回来的时候，主 agent 按批清点，缺哪批重派哪批，再抽查几份对照原文。"
+        },
+        {
+          "id": "demo-07",
+          "text": "最后问自己一句：这些子任务之间，要不要对细节？不用，每份合同自己看自己的。那就拆，既能并行，主线也干净。"
+        }
+      ]
+    },
+    {
+      "id": "exam1",
+      "title": "考题：交接里缺了什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam1-01",
+          "text": "来看一道找缺口的题。有个团队把四百条应用商店评论，交给四个 subagent 并行整理，要找出提到崩溃的评论。"
+        },
+        {
+          "id": "exam1-02",
+          "text": "每个 subagent 拿到的交接说明是这样的。目标，找出崩溃的反馈。已知信息，iOS 版本 4.2。输出格式，每条评论一行。"
+        },
+        {
+          "id": "exam1-03",
+          "text": "结果合起来一看，对不上。第一批把“卡顿”算成崩溃，第二批只算闪退。同一条评论，在不同批里得到了不同的结论。"
+        },
+        {
+          "id": "exam1-04",
+          "text": "题目问的是，交接里缺了哪一样。先别急着看选项，问问自己：它们为什么会各判各的？"
+        },
+        {
+          "id": "exam1-05",
+          "text": "选项 A，换更强的模型。判断也许更细，可没人告诉它们什么算崩溃，它们还是各凭理解。"
+        },
+        {
+          "id": "exam1-06",
+          "text": "选项 C，把主 agent 的整段对话贴过去，会把窗口塞满，违背了隔离的初衷。选项 D，再加第五个 subagent 重读一遍，也只是多一份各凭理解的结论。"
+        },
+        {
+          "id": "exam1-07",
+          "text": "剩下选项 B，在每份交接里写清什么算崩溃反馈。缺的就是标准，写上去，四批用同一把尺子，结果才合得起来。"
+        }
+      ]
+    },
+    {
+      "id": "exam2",
+      "title": "考题：选哪种运行方式",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam2-01",
+          "text": "第二道是运行方式的题。一家物流公司有个现成的 Python 服务，想在里面嵌一个 agent。它要能读写文件、跑命令，要有权限确认和 hooks，跑在自己的服务器上，还不想自己写循环。"
+        },
+        {
+          "id": "exam2-02",
+          "text": "先把要求圈出来：Python 服务，内置的文件和命令工具，权限和 hooks，自己的服务器，不自己写循环。五条要求，选项得全都满足。"
+        },
+        {
+          "id": "exam2-03",
+          "text": "选项 A，Managed Agents 配默认云端沙箱。它的循环和沙箱都在 Anthropic 那边，不在这个 Python 服务里。"
+        },
+        {
+          "id": "exam2-04",
+          "text": "选项 B，用 Messages API 加 tool runner 自己写。tool runner 只替你转循环，读写文件、权限确认这些，还得自己一件件写。能做，可不是最省事的。"
+        },
+        {
+          "id": "exam2-05",
+          "text": "选项 D，在终端里手动用 Claude Code。它是给日常交互用的，没法嵌进一个正在运行的服务里。"
+        },
+        {
+          "id": "exam2-06",
+          "text": "剩下选项 C，Agent SDK。它是库，能在 Python 程序里调用，自带内置工具、权限和 hooks。进程在你自己的服务器上，五条都满足。"
         }
       ]
     },
@@ -358,11 +729,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你了。就用合同这个任务，或者你自己工作里一个要读很多东西的任务。先说清为什么拆，再写交接。"
+          "text": "现在你自己来。用合同这个任务，或者你工作里一个要读很多东西的任务，把拆分图写出来。"
         },
         {
           "id": "practice-02",
-          "text": "写交接的时候，想象对面是一个刚来的同事，什么背景都不知道。最后选谁来跑循环，按约束选。"
+          "text": "写的时候，想象对面坐着一个什么背景都不知道的新同事。对方拿着你写的这几行，能不能直接开工？再想想，缺了一批怎么办。"
+        },
+        {
+          "id": "practice-03",
+          "text": "最后选谁来跑循环，按约束选，别按新旧选。页面上有七步，一步一步做。"
         }
       ],
       "practice": {
@@ -379,7 +754,13 @@
             "text": "太短了，新同事看不懂。写清楚什么算、什么不算，最好带一个具体的例子。"
           },
           "wrong:format": {
-            "text": "格式再具体一点。每份交回几行？每行有哪几项？"
+            "text": "格式再具体一点。每份交回几行？每行有哪几项？合并的时候要对得上。"
+          },
+          "wrong:limits": {
+            "text": "还差一点。不要做什么，和拿不准怎么报告，是两件事，两样都要写进去。"
+          },
+          "wrong:merge": {
+            "text": "没有结果，不等于没有风险。想想缺了一批以后，主 agent 该先做什么。"
           },
           "wrong:run": {
             "text": "再读一遍约束：合同不能离开公司的机器，又想要现成的循环。哪一种两条都满足？"
@@ -388,27 +769,31 @@
             "text": "再看看题目里的约束是什么。"
           },
           "revealed": {
-            "text": "你看我这一份。理由是隔离和并行，标准写了三种风险，格式是每份一行，用 Agent SDK 跑在自己的环境里。"
+            "text": "你看我这一份。理由是隔离和并行。标准写了三种风险，格式是每份一行，另有不要做的和待确认。缺的批次重派，用 Agent SDK 跑在自己的环境里。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三个会绕远路的想法",
+      "id": "traps",
+      "title": "换了三次模型，还是不对",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三句话，行还是不行，你来判。第一句，“subagent 答非所问，换个更强的模型”。先别，先看交接写了几样。"
+          "id": "traps-01",
+          "text": "最后看一段 trace。主 agent 给 subagent 换了三次模型，从 haiku 到 sonnet 再到 opus。它交回来的，还是一句答非所问的话。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二句，“每份合同互不相干，分头读”。这句行，既能并行，主线也干净。"
+          "id": "traps-02",
+          "text": "三次都没用，该先看哪里？不是模型那一行，而是 task 那一行：整个任务说明，只有一句 Review these files。目标、标准、格式，一样没有。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三句，“选运行方式，哪个新用哪个”。不行。看数据放哪、谁来运维、审批怎么做。"
+          "id": "traps-03",
+          "text": "点点左边那几种办法。换一次，换三次，结果都一样，因为它读到的，始终是同一句话。"
+        },
+        {
+          "id": "traps-04",
+          "text": "只有补交接说明才管用。补上目标、标准、已知信息和格式，再加上不要做的和拿不准的，原来的模型多半就够用了。"
         }
       ]
     },
@@ -419,19 +804,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "带走三句话。第一句，拆只有两个理由，隔离上下文，和并行。"
+          "text": "把今天那张拆分图摆在面前，想象身边坐着一位刚接手的同事。这位同事问你：为什么要拆？你得能答出两条：别让原文把标准冲淡，几批互不相干可以同时做。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，它只知道你写给它的，目标、标准、已知信息、输出格式，写全。"
+          "text": "接着问：每条线上为什么写这些？目标、标准、已知信息、格式，是让它知道要什么。不要做的和拿不准的，是让它别热心过头，也别悄悄猜。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，谁来跑循环，看约束，不看新旧。"
+          "text": "还会问：收回来以后呢？格式固定才合得起来，缺的批次要重派，结果要抽查，没有结果绝不能当成没有风险。"
         },
         {
           "id": "wrap-04",
-          "text": "下课前五道小题。明天讲 agent 里最要紧的一道保险，hook，还有怎么从一段 trace 看出它缺了什么。"
+          "text": "最后一个问题，循环为什么选这一种？你能指着一条硬约束回答，就算真的学会了。下课前有五道小题，明天讲 hook。"
         }
       ]
     }

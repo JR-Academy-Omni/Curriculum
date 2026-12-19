@@ -97,7 +97,7 @@ export function ExamQuestion({ practiceId, en, zh, options }: { practiceId: stri
       {(outcome || revealed) && (
         <p className={`reply ${done ? "right" : "wrong"}`} role="status">
           {isClassroom
-            ? (done ? "对，先找根因，再选修法" : "再想想，这一项改到根因了吗？")
+            ? (outcome === "correct" ? "选对了。另外几项错在哪，也说说看" : revealed ? "看一下标出来的这一项" : "这一项不对，再读一遍题目")
             : teacherReply(practiceId, revealed && !outcome ? "revealed" : outcome!)}
         </p>
       )}
