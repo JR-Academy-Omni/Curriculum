@@ -20,6 +20,10 @@ Usage:
   the cap (exit 2), so the Owner's cap is a hard stop.
 - The Idempotency-Key is derived from deck, clip and text, so retrying the same line never bills twice.
 - Rate limited (VOICE_RATE_LIMITED / 429 with that code): waits 65 s and retries the same line, up to 5 times.
+- Generation failed (VOICE_GENERATION_FAILED, or the earlier request is stuck in VOICE_REQUEST_PENDING_RECONCILIATION):
+  waits 30 s and retries
+  with a new Idempotency-Key (suffix -r1, -r2), at most twice; each retry counts towards the cap; then stops.
+- Network drop (DNS, reset, timeout): waits 60 s and retries the same line with the same key.
   Quota exhausted or any other error: stops and prints the code. Never switches voice or provider.
 - Records provider, model, voice, text hash, audio hash and time in public/audio/manifest.json and sets
   narration voice fields, so stale audio can be detected when the script changes.
@@ -76,7 +80,8 @@ def main():
             sys.exit(2)
         key = "cls-" + sha(f"{script['deckId']}|{cid}|{text}")[:40]
         body = json.dumps({"text": text, "model": MODEL, "voice": VOICE, "response_format": "mp3"}).encode()
-        for attempt in range(6):
+        regenerations = 0
+        for attempt in range(8):
             req = urllib.request.Request(API_BASE + ROUTE, data=body, method="POST", headers={
                 "Authorization": f"Bearer {token}", "Content-Type": "application/json", "Idempotency-Key": key})
             try:
@@ -87,8 +92,27 @@ def main():
                 detail = e.read().decode(errors="replace")[:300]
                 if "VOICE_RATE_LIMITED" in detail and attempt < 5:
                     print(f"  rate limited on {cid}, waiting 65 s"); time.sleep(65); continue
+                if ("VOICE_GENERATION_FAILED" in detail or "VOICE_REQUEST_PENDING_RECONCILIATION" in detail) and regenerations < 2:
+                    regenerations += 1
+                    # The failed generation may still be billed, so it counts towards the cap.
+                    ledger["used"] += len(text)
+                    ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1))
+                    if ledger["used"] + len(text) > cap:
+                        print(f"BLOCKED_CAP used={ledger['used']} +{len(text)} > {cap}")
+                        sys.exit(2)
+                    key = f"{key[:40]}-r{regenerations}"
+                    print(f"  generation failed on {cid}, new generation in 30 s"); time.sleep(30); continue
                 print(f"STOP {cid}: HTTP {e.code} {detail}")
                 sys.exit(1)
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                # Network drop (DNS, reset, timeout): same key, so a request that did land is not billed twice.
+                if attempt < 7:
+                    print(f"  network error on {cid} ({e}), retrying in 60 s"); time.sleep(60); continue
+                print(f"STOP {cid}: network {e}")
+                sys.exit(1)
+        else:
+            print(f"STOP {cid}: no audio after 8 attempts")
+            sys.exit(1)
         (out / f"{cid}.mp3").write_bytes(audio)
         ledger["used"] += len(text)
         ledger["calls"].append({"deck": script["deckId"], "clip": cid, "chars": len(text),
