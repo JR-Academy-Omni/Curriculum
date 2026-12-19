@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d03-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 3 · 单 agent 还是多 agent：coordinator 和 subagent 的边界",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 3,
+    "lessonId": "day-03",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-03.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "多 agent 不是默认：先问能不能预先切干净，再问值不值那份 token",
+      "subagent 是全新对话，只有最终消息回流，通信只经 coordinator",
+      "报告缺了一整块，先查 coordinator 的任务分解"
+    ],
+    "next": "Day 4 · 派 subagent：上下文要显式交给它",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "cost",
+        "question": "A learning platform wants to answer the question \"When does the next cohort of the Data Analytics course start?\" Someone proposes a coordinator with three specialised subagents. Which response is best?",
+        "questionZh": "一个学习平台要回答“数据分析课下一期什么时候开班？”，有人提议用一个 coordinator 加三个专门的 subagent。哪个回应最好？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Agree, because subagents work in a clean context and are therefore always more accurate.",
+            "labelZh": "同意，subagent 在干净的上下文里工作，所以总是更准。"
+          },
+          {
+            "id": "b",
+            "label": "Agree, because parallel subagents will lower the latency of a single lookup.",
+            "labelZh": "同意，并行的 subagent 能降低单次查询的延迟。"
+          },
+          {
+            "id": "c",
+            "label": "Disagree, because one tool call answers it and a team only adds token cost.",
+            "labelZh": "不同意：一次工具调用就能回答，多 agent 只会多花 token。"
+          },
+          {
+            "id": "d",
+            "label": "Disagree, because subagents are not allowed to call tools.",
+            "labelZh": "不同意，因为 subagent 不允许调用工具。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "一次工具调用就能回答的单步查询，上多 agent 只增加成本和出错环节。A 把“干净的上下文”当成在任何任务上都更准的理由，B 的并行对单次查询没有意义，D 与事实不符，subagent 可以配置自己的工具。",
+        "explanationEn": "A single lookup needs one tool call. Adding agents only adds token cost and more places to fail. Subagents can have their own tools, and a clean context does not make a simple lookup more accurate."
+      },
+      {
+        "id": "q2",
+        "slideId": "hole",
+        "question": "A multi-agent system produces interview briefings. Every subagent returns a complete, well-sourced result, yet no briefing ever covers the company's engineering culture. Where should you look first?",
+        "questionZh": "一个多 agent 系统生成面试简报。每个 subagent 交回的结果都完整、有出处，可没有一份简报提到公司的工程文化。先查哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The coordinator's task decomposition, which may never assign that topic.",
+            "labelZh": "coordinator 的任务分解，可能从来没把这个维度派给任何人。"
+          },
+          {
+            "id": "b",
+            "label": "The wording of the search queries used by the news subagent.",
+            "labelZh": "新闻 subagent 的搜索关键词。"
+          },
+          {
+            "id": "c",
+            "label": "The synthesis step, by replacing it with a stronger model.",
+            "labelZh": "汇总步骤，换一个更强的模型。"
+          },
+          {
+            "id": "d",
+            "label": "The token limits of the subagents, since their long outputs may have been cut off.",
+            "labelZh": "subagent 的 token 上限，长输出可能被截断。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "每个 subagent 的结果都完整，说明缺口出在分工：那一路根本没被派出去。B、C 针对的是某个执行环节，拿到的仍是同样残缺的任务。D 的截断会表现为已有内容被截掉，而不是整个维度缺失。",
+        "explanationEn": "Every result is complete, so the gap comes from the split: nobody was assigned that topic. Fixing a later step still works from the same incomplete set of tasks."
+      },
+      {
+        "id": "q3",
+        "slideId": "route",
+        "question": "In a research system, the \"technical blog\" subagent needs a list of names found by the \"LinkedIn\" subagent. What is the correct way to get it?",
+        "questionZh": "研究系统里，“技术博客”subagent 需要“LinkedIn”subagent 找到的名单。正确的拿法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The technical blog subagent asks the LinkedIn subagent directly.",
+            "labelZh": "技术博客 subagent 直接问 LinkedIn subagent。"
+          },
+          {
+            "id": "b",
+            "label": "Both subagents write to one shared conversation history that each of them can read.",
+            "labelZh": "两个 subagent 写进一份共享的对话历史，互相读取。"
+          },
+          {
+            "id": "c",
+            "label": "The technical blog subagent inherits the LinkedIn subagent's findings automatically.",
+            "labelZh": "技术博客 subagent 自动继承 LinkedIn subagent 的发现。"
+          },
+          {
+            "id": "d",
+            "label": "The result returns to the coordinator, which puts the names in the next prompt.",
+            "labelZh": "结果回到 coordinator，由它把名单写进下一段 prompt。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "subagent 之间不直接通信，所有信息经 coordinator 流转，由它把需要的内容写进下一个 subagent 的 prompt。A 违反了边界，B、C 都假设 subagent 之间共享上下文，而每个 subagent 都是一段全新的对话。",
+        "explanationEn": "Subagents do not talk to each other or share context. Results return to the coordinator, which writes what is needed into the next subagent's prompt."
+      },
+      {
+        "id": "q4",
+        "slideId": "hire",
+        "question": "A coordinator is configured to spawn subagents, but the calls are not being approved automatically. Which configuration problem is the most likely?",
+        "questionZh": "一个 coordinator 配置好了要派 subagent，可这些调用没有被自动放行。最可能是哪里配错了？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The subagents lack a system prompt.",
+            "labelZh": "subagent 没有 system prompt。"
+          },
+          {
+            "id": "b",
+            "label": "The coordinator's allowedTools does not include the Agent tool.",
+            "labelZh": "coordinator 的 allowedTools 里没有 Agent 这个工具。"
+          },
+          {
+            "id": "c",
+            "label": "The subagents' final messages are too long.",
+            "labelZh": "subagent 的最终消息太长。"
+          },
+          {
+            "id": "d",
+            "label": "The coordinator was not given exactly the same tools as its subagents.",
+            "labelZh": "coordinator 没有和 subagent 一样的工具。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "coordinator 通过 Agent 工具生成 subagent，allowedTools 里没有 Agent，调用就不会被自动放行。A 和 C 与放行无关，D 也不是必要条件。",
+        "explanationEn": "A coordinator spawns subagents through the Agent tool. If Agent is missing from allowedTools, those calls are not auto-approved."
+      },
+      {
+        "id": "q5",
+        "slideId": "hire",
+        "question": "Your logs show a subagent call named \"Task\" in an older tool list, while newer code emits \"Agent\". How should your code that detects subagent invocations behave?",
+        "questionZh": "日志里，旧的工具清单把 subagent 调用叫“Task”，新代码里叫“Agent”。检测 subagent 调用的代码该怎么写？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Treat only \"Agent\" as a subagent call, because \"Task\" is a completely different tool.",
+            "labelZh": "只认“Agent”，因为“Task”是另一个工具。"
+          },
+          {
+            "id": "b",
+            "label": "Treat only \"Task\" as a subagent call, because it is the official name.",
+            "labelZh": "只认“Task”，因为它才是正式名字。"
+          },
+          {
+            "id": "c",
+            "label": "Recognise both names, because the tool was renamed and old records remain.",
+            "labelZh": "两个名字都认，因为 Task 改名成了 Agent，旧名还会出现。"
+          },
+          {
+            "id": "d",
+            "label": "Ignore both names and detect subagents by the length of the prompt.",
+            "labelZh": "两个都不认，按 prompt 的长短来判断。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "这个工具在 Claude Code v2.1.63 从 Task 改名为 Agent，但工具清单和权限拒绝记录里仍可能留着旧名，检测时两个名字都要认。A、B 各漏了一边，D 没有依据。",
+        "explanationEn": "The tool was renamed from Task to Agent in Claude Code v2.1.63, but the old name can still appear in some lists, so match both."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "一个人干，还是派一队",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "一个人干，还是派一队",
+          "text": "你好，我是小飞老师。昨天我们讲了一个循环怎么停。一个循环，就是一个 agent。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "一个人干，还是派一队",
+          "text": "今天往上走一层。任务很大的时候，你要不要派出一队 agent，各干各的？"
+        },
+        {
+          "id": "welcome-03",
+          "title": "一个人干，还是派一队",
+          "text": "考场上，这里最容易被“显得很高级”的选项带偏。下课以后，你用两句话就能判断，这个需求该不该上多 agent。"
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "title": "先站在最低的那一级",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "stairs-01",
+          "title": "先站在最低的那一级",
+          "text": "先说 Anthropic 官方的态度。先找最简单的方案，不够用了，才加复杂度。"
+        },
+        {
+          "id": "stairs-02",
+          "title": "先站在最低的那一级",
+          "text": "你看这个楼梯。最下面，把单次调用写好，配上检索和几个例子，很多需求到这里就够了。"
+        },
+        {
+          "id": "stairs-03",
+          "title": "先站在最低的那一级",
+          "text": "再往上是 workflow，步骤由你的代码写死。再往上才是 agent，流程由模型自己决定。"
+        },
+        {
+          "id": "stairs-04",
+          "title": "先站在最低的那一级",
+          "text": "多 agent 在最高一级。所以第一条判据，从最低那级站起，顶不住了，再往上走一步。"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "title": "第一问：能不能预先切干净",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "split-01",
+          "title": "第一问：能不能预先切干净",
+          "text": "那什么时候值得上？看一个情景。有位学员要面试一家墨尔本的公司，想做一份情报。"
+        },
+        {
+          "id": "split-02",
+          "title": "第一问：能不能预先切干净",
+          "text": "要看员工评价，看技术博客，看在职员工背景，还要看近期新闻。这四路，谁也不用等谁。"
+        },
+        {
+          "id": "split-03",
+          "title": "第一问：能不能预先切干净",
+          "text": "你切到“派四个”看看。一个 coordinator 拆任务，四个 subagent 同时出发，回来再汇总。"
+        },
+        {
+          "id": "split-04",
+          "title": "第一问：能不能预先切干净",
+          "text": "这就是第一问，能不能预先切干净。要是每一步都得等上一步，派再多人，也只能站着排队。"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "title": "第二问：值不值那份成本",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cost-01",
+          "title": "第二问：值不值那份成本",
+          "text": "第二问，算钱。Anthropic 做过一个多 agent 研究系统，他们公开写过一个数。"
+        },
+        {
+          "id": "cost-02",
+          "title": "第二问：值不值那份成本",
+          "text": "和普通对话比，这种系统大约多用十五倍的 token。你点一下，看看十五倍有多大一堆。"
+        },
+        {
+          "id": "cost-03",
+          "title": "第二问：值不值那份成本",
+          "text": "学员问“下期几号开班”，一次工具调用就有答案。你派一队人去查，等于点一杯奶茶，来了一个车队。",
+          "tone": "humor"
+        },
+        {
+          "id": "cost-04",
+          "title": "第二问：值不值那份成本",
+          "text": "任务的价值，要高到值回这笔成本，才用。考场上看到“更稳更专业”这种理由，你先停一下。"
+        }
+      ]
+    },
+    {
+      "id": "hire",
+      "title": "coordinator 靠什么派人",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "hire-01",
+          "title": "coordinator 靠什么派人",
+          "text": "决定上多 agent 了，边界就得守住。第一条，coordinator 靠什么派人？"
+        },
+        {
+          "id": "hire-02",
+          "title": "coordinator 靠什么派人",
+          "text": "靠一个叫 Agent 的工具。所以它的 allowedTools 里，要写上 Agent。你把它拨掉看看，派活就不会自动放行了。"
+        },
+        {
+          "id": "hire-03",
+          "title": "coordinator 靠什么派人",
+          "text": "还有个小坑。这个工具以前叫 Task，后来改名叫 Agent，有些工具清单里还留着旧名字。你写检测代码，两个名字都要认。"
+        }
+      ]
+    },
+    {
+      "id": "wall",
+      "title": "subagent 面前有一堵墙",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wall-01",
+          "title": "subagent 面前有一堵墙",
+          "text": "第二条，subagent 跑在一段全新的对话里。你可以想象，它和 coordinator 之间有一堵墙。"
+        },
+        {
+          "id": "wall-02",
+          "title": "subagent 面前有一堵墙",
+          "text": "你一张一张点，看哪些东西过得去。派活时写的那段 prompt，过得去。项目里的 CLAUDE.md，它也读得到。"
+        },
+        {
+          "id": "wall-03",
+          "title": "subagent 面前有一堵墙",
+          "text": "coordinator 聊过的历史，过不去。coordinator 的 system prompt，过不去。别的 subagent 查到了什么，也过不去。"
+        },
+        {
+          "id": "wall-04",
+          "title": "subagent 面前有一堵墙",
+          "text": "还有反过来的方向。它干完活，只有最后那条消息会回来。脏活留在墙那边，你的上下文就干净了。"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "title": "谁也别绕过 coordinator",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "route-01",
+          "title": "谁也别绕过 coordinator",
+          "text": "第三条，通信只走 coordinator。查博客的那位，需要在职员工的名单。让他们俩直接说，不是更快吗？"
+        },
+        {
+          "id": "route-02",
+          "title": "谁也别绕过 coordinator",
+          "text": "你看看直连以后的样子。线一多，谁告诉了谁什么，你就看不见了，也没人决定下一步。"
+        },
+        {
+          "id": "route-03",
+          "title": "谁也别绕过 coordinator",
+          "text": "走 coordinator，多绕一步，可每条消息都看得见，要不要再派一轮，也由它说了算。"
+        },
+        {
+          "id": "route-04",
+          "title": "谁也别绕过 coordinator",
+          "text": "考试里出现“让 subagent 之间直接要信息”，你就知道，那是干扰项。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：三步连环",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：三步连环",
+          "text": "停一下，考你两句。第一句，你看左边这三步，每一步都要等上一步的结果。该派几个 agent？"
+        }
+      ],
+      "practice": {
+        "id": "chain-of-three",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，一个就够。三步是一条链，派三个人，两个人都在干等。切不干净，就别拆。"
+          },
+          "wrong:three": {
+            "text": "你想一步一个人，听着很整齐。可第二个人要等第一个人，第三个人要等第二个人，哪有并行？"
+          },
+          "wrong:coord": {
+            "text": "多了一个 coordinator，成本上去了，链条还是那条链。它一步也没变快。"
+          },
+          "wrong:model": {
+            "text": "换模型解决不了这个问题。你先看看，这三步能不能同时开工？"
+          },
+          "other": {
+            "text": "先问自己，这三步能不能同时开工？"
+          },
+          "revealed": {
+            "text": "答案是一个 agent 按顺序做。每一步都要等上一步，拆开也没法并行。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：谁说了算",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：谁说了算",
+          "text": "第二句。查新闻的 subagent 发现了一条新线索，值得再查一轮。这一轮，由谁来决定？"
+        }
+      ],
+      "practice": {
+        "id": "who-decides",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，线索先回到 coordinator，由它决定要不要再派一轮。它手里才有全局。"
+          },
+          "wrong:self": {
+            "text": "它只看得见自己那一路，不知道这条线索别人是不是已经查了。让它先把线索交回来。"
+          },
+          "wrong:peer": {
+            "text": "subagent 之间不直接说话。这条线索，得先回到中间那个人手里。"
+          },
+          "wrong:user": {
+            "text": "这种小决定都去问人，人就累死了。系统里本来就有一个管分工的角色，你想想是谁。"
+          },
+          "other": {
+            "text": "想想谁手里有全局。"
+          },
+          "revealed": {
+            "text": "答案是 coordinator。线索跟着最终消息回来，由它决定要不要再派。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：先列清单，再派活",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：先列清单，再派活",
+          "text": "我来搭一遍这个面试情报系统，你看着。第一步，我先不派人，我问自己，一份合格的情报要覆盖哪几块？"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：先列清单，再派活",
+          "text": "列出来，四块。清单先列全，这一步决定了报告有多宽，最值得你花心思。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：先列清单，再派活",
+          "text": "第二步，派活。四个 subagent，每人拿到自己那一路的任务说明，同时出发。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：先列清单，再派活",
+          "text": "第三步，收。每一路只交回一条最终消息，中间翻了多少网页，留在它自己那边。"
+        },
+        {
+          "id": "demo-05",
+          "title": "老师演示：先列清单，再派活",
+          "text": "第四步，coordinator 汇总。哪一块不够，由它再派一轮。"
+        }
+      ]
+    },
+    {
+      "id": "hole",
+      "title": "老师演示：报告缺了一整块",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "hole-01",
+          "title": "老师演示：报告缺了一整块",
+          "text": "现在出事了。报告交出来，技术栈那一块是空的。你会先去怪谁？"
+        },
+        {
+          "id": "hole-02",
+          "title": "老师演示：报告缺了一整块",
+          "text": "你点开每一路看看。评价、在职员工、新闻，都完整。每个人的活都干得很扎实。"
+        },
+        {
+          "id": "hole-03",
+          "title": "老师演示：报告缺了一整块",
+          "text": "干活的人没问题，那问题就在分工。根本没有人被派去查技术栈。"
+        },
+        {
+          "id": "hole-04",
+          "title": "老师演示：报告缺了一整块",
+          "text": "所以修的地方，是 coordinator 的任务分解，补上这一路。你记住，缺一整块，先查切分，别急着换人。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：派一个，还是派一队",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：派一个，还是派一队",
+          "text": "现在轮到你。五个需求，一张一张来，你判断派一个 agent，还是派一队。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：派一个，还是派一队",
+          "text": "判的时候就问两句。能不能预先切干净？值不值那份成本？慢慢想，我等你。"
+        }
+      ],
+      "practice": {
+        "id": "one-or-team",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "五个都判对了。你会发现，大多数需求一个 agent 就够，值得上一队的，都是能并行、又有价值的大活。"
+          },
+          "wrong:date": {
+            "text": "查一个日期，一次工具调用就有答案。你派一队人，能让这个日期更准吗？"
+          },
+          "wrong:brief": {
+            "text": "这四路谁也不用等谁，切得很干净，报告的价值也够高。这正是该派一队的时候。"
+          },
+          "wrong:mail": {
+            "text": "就改一封邮件，拆给几个人，语气反而对不齐。一个人从头写到尾更好。"
+          },
+          "wrong:vendors": {
+            "text": "五家供应商，五份资料，互相不影响，可以同时查。你再想想。"
+          },
+          "wrong:chain": {
+            "text": "先有订单，才知道查哪个快递，这是一条链。派再多人，也得排队。"
+          },
+          "other": {
+            "text": "先问能不能切，再问值不值。"
+          },
+          "revealed": {
+            "text": "我分好了，你对照看一遍。能同时开工、又值得花钱的，才派一队。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：把线连对",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：把线连对",
+          "text": "第二件事，画分工图。中间是 coordinator，四周是四个 subagent。哪些线该连，你就点哪一条。"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：把线连对",
+          "text": "提醒你一句，有几条线看着很方便，其实不该有。点错了没关系，我会告诉你为什么。"
+        }
+      ],
+      "practice": {
+        "id": "wire-the-team",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张图对了。四条线，全部从中间出发，也全部回到中间。考场上你脑子里有这张图，通信题就不会错。"
+          },
+          "wrong:rim": {
+            "text": "这条线连的是两个 subagent。它们之间不直接说话，要传的东西，先交回中间。"
+          },
+          "other": {
+            "text": "从 coordinator 出发的线，才该连。"
+          },
+          "revealed": {
+            "text": "四条线都从 coordinator 出发，任务交出去，结论交回来。外圈的线，一条也不要。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三句话，你说对不对",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三句话，你说对不对",
+          "text": "再说三个坑。我念一句，你说对不对，点完看看实情。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三句话，你说对不对",
+          "text": "第一句，任务一复杂，就该上多 agent。不对，官方的态度是从简单开始。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三句话，你说对不对",
+          "text": "第二句，报告缺了一块，换个更强的 subagent。不对，缺一整块，多半是没人被派去。"
+        },
+        {
+          "id": "verify-04",
+          "title": "三句话，你说对不对",
+          "text": "第三句，subagent 看得到前面聊过什么。也不对，你没写进 prompt，它就不知道。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，多 agent 不是默认。先问切不切得干净，再问值不值那份 token。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，subagent 是全新的对话，只有最后一条消息回来，所有通信都经过 coordinator。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，报告缺了一整块，先查 coordinator 是怎么拆的。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天，我们就讲那张派活的便条。你写得好不好，直接决定它干得对不对。别走，还有五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "今天的两个判据，都能在官方文章里找到。第一篇，看他们自己的研究系统是怎么拆的。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二个是代码，很短。你先读“什么时候用”那一节，再看主控怎么把活分出去。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d06-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 6 · Hook：它能拦什么，拦不住什么",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 6,
+    "lessonId": "day-06",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-06.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "要拦在前：PreToolUse 能 deny；PostToolUse 拦不住，只能补充或改写模型看到的输出",
+      "几个 hook 意见不同，听最严的：deny > defer > ask > allow",
+      "Claude Code 的 hook 脚本，默认 exit 2 才拦得住，exit 1 照跑"
+    ],
+    "next": "Day 7 · 拆任务与会话：接着用、分叉还是另起",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "money",
+        "question": "A finance team wants to guarantee that no transfer above the approved limit is ever executed. Which design meets this?",
+        "questionZh": "财务团队要保证，超过批准限额的转账一笔都不会执行。哪种设计能做到？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A PostToolUse hook that reverses the transfer if it exceeds the limit.",
+            "labelZh": "用 PostToolUse hook，超过限额就把转账撤回来。"
+          },
+          {
+            "id": "b",
+            "label": "A system prompt rule stating the limit, repeated at the end of every single message.",
+            "labelZh": "在 system prompt 里写明限额，每条消息末尾再重复一遍。"
+          },
+          {
+            "id": "c",
+            "label": "A PreToolUse hook on the transfer tool that denies amounts over the limit.",
+            "labelZh": "用 PreToolUse hook，超过限额的转账直接 deny。"
+          },
+          {
+            "id": "d",
+            "label": "A second model call that reviews each transfer after it is sent.",
+            "labelZh": "转账发出后，再调用一次模型逐笔复查。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "PreToolUse 在工具执行之前触发，deny 让工具根本不会跑。A、D 都发生在转账之后，副作用已经出现，B 是概率性手段。",
+        "explanationEn": "PreToolUse runs before the tool, so deny means the transfer never happens. Anything after the transfer is too late, and a prompt rule stays probabilistic."
+      },
+      {
+        "id": "q2",
+        "slideId": "exit",
+        "question": "You write a Claude Code PreToolUse hook script that detects a forbidden command, prints the reason to stderr, and exits with code 1. What happens to the command?",
+        "questionZh": "你写了一个 Claude Code 的 PreToolUse hook 脚本，发现禁用命令后，把原因写到 stderr，然后用 1 退出。那条命令会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It still runs, because only exit code 2 blocks the action.",
+            "labelZh": "照样执行，因为只有 2 才会拦住动作。"
+          },
+          {
+            "id": "b",
+            "label": "It is blocked, because any non-zero exit code blocks.",
+            "labelZh": "被拦住，因为任何非零退出码都会拦。"
+          },
+          {
+            "id": "c",
+            "label": "It is blocked only if the reason is printed to stdout instead.",
+            "labelZh": "只有把原因写到 stdout 才会被拦住。"
+          },
+          {
+            "id": "d",
+            "label": "It runs only after the user confirms.",
+            "labelZh": "用户确认以后才会执行。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "在 Claude Code 里，只有 exit 2 才是阻断，exit 1 是非阻断错误，动作照样继续。B 是常见的误解，C 搞反了：exit 2 时 stderr 才会回传给模型，D 与 exit code 的语义无关。",
+        "explanationEn": "By default only exit code 2 blocks. Exit 1 is a non-blocking error, so the command goes on."
+      },
+      {
+        "id": "q3",
+        "slideId": "clean",
+        "question": "Three internal systems return dates as Unix timestamps, ISO strings with time zones, and plain local dates. The agent often miscalculates deadlines. What is the best fix?",
+        "questionZh": "三个内部系统返回的日期，有 Unix 时间戳，有带时区的 ISO 字符串，还有只写本地日期的。agent 经常算错截止时间。最好的修法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add a sentence to the system prompt asking the model to convert dates carefully.",
+            "labelZh": "在 system prompt 里加一句，让模型换算日期时仔细一点。"
+          },
+          {
+            "id": "b",
+            "label": "Use a PreToolUse hook to deny any tool call that might return an unusual date format.",
+            "labelZh": "用 PreToolUse hook，拒绝任何会返回奇怪日期格式的工具调用。"
+          },
+          {
+            "id": "c",
+            "label": "Increase the loop's maximum number of iterations.",
+            "labelZh": "把循环的最大轮数调高。"
+          },
+          {
+            "id": "d",
+            "label": "Use a PostToolUse hook to rewrite the output into one date format.",
+            "labelZh": "用 PostToolUse hook 把输出统一成一种日期格式。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "PostToolUse 可以用 updatedToolOutput 改写模型看到的输出，把格式统一后再交给模型。A 是概率性手段，B 的 PreToolUse 发生在工具返回之前，看不到输出，C 与此无关。",
+        "explanationEn": "PostToolUse can rewrite the output the model sees, so dates arrive in one format. PreToolUse runs before there is any output."
+      },
+      {
+        "id": "q4",
+        "slideId": "rank",
+        "question": "Two PreToolUse hooks match the same call. One returns allow and the other returns deny. What is the overall outcome?",
+        "questionZh": "两个 PreToolUse hook 同时命中一次调用，一个返回 allow，另一个返回 deny。最后结果是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The call is allowed, because the first hook to answer wins.",
+            "labelZh": "放行，因为先回答的那个 hook 说了算。"
+          },
+          {
+            "id": "b",
+            "label": "The call is denied, because deny outranks allow.",
+            "labelZh": "拒绝，因为 deny 压过 allow。"
+          },
+          {
+            "id": "c",
+            "label": "The call is deferred automatically.",
+            "labelZh": "自动挂起，等以后再处理。"
+          },
+          {
+            "id": "d",
+            "label": "The call runs, and the user is asked afterwards.",
+            "labelZh": "先执行，执行完再问用户。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "多个 hook 命中时优先级是 deny 大于 defer 大于 ask 大于 allow，只要有一个 deny，整体否决。",
+        "explanationEn": "The strictest answer wins: deny, then defer, then ask, then allow."
+      },
+      {
+        "id": "q5",
+        "slideId": "demo2",
+        "question": "Which requirement is best handled by the system prompt rather than a hook?",
+        "questionZh": "哪条要求更适合写进 system prompt，而不是写成 hook？",
+        "options": [
+          {
+            "id": "a",
+            "label": "\"Answer in a friendly, concise tone and put the conclusion first.\"",
+            "labelZh": "“语气友好简洁，先说结论。”"
+          },
+          {
+            "id": "b",
+            "label": "\"No refund may run before the customer's identity is verified.\"",
+            "labelZh": "“没验证客户身份，任何退款都不许执行。”"
+          },
+          {
+            "id": "c",
+            "label": "\"Refunds above the approval threshold must go to a human.\"",
+            "labelZh": "“超过审批上限的退款，必须交给人处理。”"
+          },
+          {
+            "id": "d",
+            "label": "\"Never run rm -rf in the production directory.\"",
+            "labelZh": "“永远不许在生产目录里运行 rm -rf。”"
+          }
+        ],
+        "answer": "a",
+        "explanation": "语气和结构属于偏好，偶尔偏离可以接受，写进 prompt 即可。B、C、D 都是单次失败就出事的硬要求，要用确定性的 hook。",
+        "explanationEn": "Tone and structure are preferences, where an occasional slip is fine. The other three go wrong the first time they are missed, so they need a deterministic hook."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "一前一后，差一道门",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "一前一后，差一道门",
+          "text": "你好，我是小飞老师。昨天我们在退款前面装了一道门，今天就把这道门拆开看。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "一前一后，差一道门",
+          "text": "它叫 hook。agent 跑到某个固定的时刻，插进来一段你自己的代码。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "一前一后，差一道门",
+          "text": "考试最爱考它的方向。一个在工具前面，一个在工具后面，前面的能拦，后面的拦不住。今天你把这一件事弄清楚，就赚了。"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "title": "工具跑之前，和跑之后",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "line-01",
+          "title": "工具跑之前，和跑之后",
+          "text": "你看这条线，中间是工具，真正干活的那一下。"
+        },
+        {
+          "id": "line-02",
+          "title": "工具跑之前，和跑之后",
+          "text": "左边是 PreToolUse，工具还没跑。这时候你说不行，它就真的不跑。"
+        },
+        {
+          "id": "line-03",
+          "title": "工具跑之前，和跑之后",
+          "text": "右边是 PostToolUse，工具跑完了，结果都拿到手了。这时候你能补一句话，能改模型看到的内容，就是没法让它没发生过。"
+        }
+      ]
+    },
+    {
+      "id": "four",
+      "title": "前面这道门，有四种回答",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "four-01",
+          "title": "前面这道门，有四种回答",
+          "text": "PreToolUse 要给一个回答，叫 permissionDecision，一共四种，你一格一格点。"
+        },
+        {
+          "id": "four-02",
+          "title": "前面这道门，有四种回答",
+          "text": "deny，不许跑。把原因也写上，模型才知道接下来该干嘛。"
+        },
+        {
+          "id": "four-03",
+          "title": "前面这道门，有四种回答",
+          "text": "ask，先停下，问问人。"
+        },
+        {
+          "id": "four-04",
+          "title": "前面这道门，有四种回答",
+          "text": "allow，放行。放行的同时，还能把参数改安全一点。"
+        },
+        {
+          "id": "four-05",
+          "title": "前面这道门，有四种回答",
+          "text": "defer，先挂起来，等以后再接着办。"
+        }
+      ]
+    },
+    {
+      "id": "rank",
+      "title": "好几道门一起说话，听谁的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rank-01",
+          "title": "好几道门一起说话，听谁的",
+          "text": "要是有好几个 hook 同时管着一个工具，意见还不一样呢？"
+        },
+        {
+          "id": "rank-02",
+          "title": "好几道门一起说话，听谁的",
+          "text": "你把它们的回答换一换看看。规则就一条，谁最严，听谁的。"
+        },
+        {
+          "id": "rank-03",
+          "title": "好几道门一起说话，听谁的",
+          "text": "deny 最大，然后是 defer，再是 ask，最后是 allow。只要有一个说不行，那就是不行。"
+        },
+        {
+          "id": "rank-04",
+          "title": "好几道门一起说话，听谁的",
+          "text": "就像全家投票吃什么，九个人说火锅，有一个人说他拉肚子，那就喝粥。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "钱已经出去了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "money-01",
+          "title": "钱已经出去了",
+          "text": "来看考试里最会骗人的一个选项。“用 PostToolUse，去阻止一笔违规转账。”听着挺合理，对吧？"
+        },
+        {
+          "id": "money-02",
+          "title": "钱已经出去了",
+          "text": "你把门装在后面，按一下转账。看见没有，钱先出去了，门才开始检查。它顶多记一笔账。"
+        },
+        {
+          "id": "money-03",
+          "title": "钱已经出去了",
+          "text": "换到前面再按一次。钱还在，转账根本没跑。"
+        },
+        {
+          "id": "money-04",
+          "title": "钱已经出去了",
+          "text": "所以你看到“一次都不能有”这种要求，就往前找。"
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "title": "后面这道门，用来收拾数据",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "clean-01",
+          "title": "后面这道门，用来收拾数据",
+          "text": "那后面这道门没用吗？有用，它很会收拾东西。"
+        },
+        {
+          "id": "clean-02",
+          "title": "后面这道门，用来收拾数据",
+          "text": "你看，三个系统回来三种日期。一串数字，一个带时区的，还有一个只写了几月几号。模型自己换算，很容易错。"
+        },
+        {
+          "id": "clean-03",
+          "title": "后面这道门，用来收拾数据",
+          "text": "装上 PostToolUse，用 updatedToolOutput 把它们改成一种写法。模型看到的，就是整整齐齐的。"
+        },
+        {
+          "id": "clean-04",
+          "title": "后面这道门，用来收拾数据",
+          "text": "你注意，它没拦任何东西，只是改了模型看到什么。"
+        }
+      ]
+    },
+    {
+      "id": "more-hooks",
+      "title": "还有两个，混个脸熟",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "more-hooks-01",
+          "title": "还有两个，混个脸熟",
+          "text": "还有两个名字，你认得就行。SubagentStop，subagent 收工的时候触发，正好检查它交回来的东西。"
+        },
+        {
+          "id": "more-hooks-02",
+          "title": "还有两个，混个脸熟",
+          "text": "Stop，整个 agent 停下来的时候触发，适合把进度存起来。"
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "title": "脚本退出时，报哪个数",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exit-01",
+          "title": "脚本退出时，报哪个数",
+          "text": "在 Claude Code 里，hook 常常就是一段脚本。脚本怎么告诉它“拦住”？靠退出时报的那个数。"
+        },
+        {
+          "id": "exit-02",
+          "title": "脚本退出时，报哪个数",
+          "text": "你点 exit 1 看看。很多人写脚本，失败就写 1。结果呢，命令照跑不误。"
+        },
+        {
+          "id": "exit-03",
+          "title": "脚本退出时，报哪个数",
+          "text": "换成 exit 2。拦住了，你写在标准错误里的原因，也会送到模型面前。"
+        },
+        {
+          "id": "exit-04",
+          "title": "脚本退出时，报哪个数",
+          "text": "exit 0 是一切正常。它还有另一条路，在输出里写一段 JSON，回答 deny，一样能拦。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：已经发生了",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：已经发生了",
+          "text": "停一下，考你两句。第一句，PostToolUse 发现刚才那笔转账违规了。这个时候，它还能做什么？"
+        }
+      ],
+      "practice": {
+        "id": "after-the-fact",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。它能告诉模型这笔有问题，也能记下来让人去查。撤回，它做不到。"
+          },
+          "wrong:undo": {
+            "text": "钱已经到别人那边了，一个 hook 没法让它没发生过。"
+          },
+          "wrong:deny": {
+            "text": "deny 是前面那道门的回答。现在工具都跑完了，没有东西可以拒绝了。"
+          },
+          "wrong:retry": {
+            "text": "再跑一遍，就是再转一次。你想想，这会更好吗？"
+          },
+          "other": {
+            "text": "工具已经跑完了，想想它手里还剩什么。"
+          },
+          "revealed": {
+            "text": "它能补一句话给模型，或者记一笔账。已经发生的事，它撤不回来。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：改一改再放行",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：改一改再放行",
+          "text": "第二句。模型要把文件写到正式目录，你不想拦死它，只想把路径换成临时目录。该怎么回答？"
+        }
+      ],
+      "practice": {
+        "id": "fix-the-input",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，放行，顺手把参数改了。工具跑起来的时候，用的是你改过的路径。"
+          },
+          "wrong:deny": {
+            "text": "拦死了，它就写不成了。题目里说了，你不想拦死它。"
+          },
+          "wrong:out": {
+            "text": "那是改工具跑完以后的结果。文件早就写进正式目录了。"
+          },
+          "wrong:exit": {
+            "text": "exit 1 连拦都拦不住，更不会帮你改路径。"
+          },
+          "other": {
+            "text": "你想让它跑，又想换个路径，想想哪个回答能带上新参数。"
+          },
+          "revealed": {
+            "text": "回答 allow，同时带上 updatedInput，把路径换掉。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：退款前面那道门",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：退款前面那道门",
+          "text": "我来写退款前面那道门，你跟着一行一行看。先说管谁，只管退款这个工具。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：退款前面那道门",
+          "text": "第一个检查，这次对话里，身份验过没有？没验，deny。原因写清楚，“请先完成身份验证”。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：退款前面那道门",
+          "text": "第二个检查，金额超没超？超了，ask，转给人点头。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：退款前面那道门",
+          "text": "都过了，allow。你看，顺序也有讲究，最严的放最前面。"
+        }
+      ]
+    },
+    {
+      "id": "demo2",
+      "title": "老师演示：查订单后面那道门",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo2-01",
+          "title": "老师演示：查订单后面那道门",
+          "text": "再写后面这道，管的是查订单的工具。订单系统回来的状态是个数字，3。"
+        },
+        {
+          "id": "demo2-02",
+          "title": "老师演示：查订单后面那道门",
+          "text": "3 是什么意思？你不知道，模型也不知道，它会猜。"
+        },
+        {
+          "id": "demo2-03",
+          "title": "老师演示：查订单后面那道门",
+          "text": "我在后面这道门里，把 3 换成“已开课”，把日期换成一种写法。"
+        },
+        {
+          "id": "demo2-04",
+          "title": "老师演示：查订单后面那道门",
+          "text": "前面那道管能不能做，后面这道管模型看到什么。至于语气、先说结论，我不写 hook，写进 prompt 就好。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：这件事放哪儿",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：这件事放哪儿",
+          "text": "轮到你了。六条要求，每一条你来放。前面那道门，后面那道门，还是写进 prompt？"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：这件事放哪儿",
+          "text": "先想错一次行不行，再想它是在工具前，还是工具后。"
+        }
+      ],
+      "practice": {
+        "id": "front-back-prompt",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "六条都放对了。前面管能不能做，后面管看到什么，偏好交给 prompt。"
+          },
+          "wrong:limit": {
+            "text": "超了限额，就得在钱出去之前停下来。放后面，来不及。"
+          },
+          "wrong:dates": {
+            "text": "日期要等工具跑完才有。没跑之前，你拿什么去改？"
+          },
+          "wrong:tone": {
+            "text": "语气偶尔偏一点没关系。为它写一段代码，以后还得养着。"
+          },
+          "wrong:rm": {
+            "text": "删掉就没了。这种事，得在它动手之前拦住。"
+          },
+          "wrong:mask": {
+            "text": "手机号是工具跑完才返回的。你要改的，是模型看到的那一份。"
+          },
+          "wrong:first": {
+            "text": "先说结论还是先说原因，是偏好，错了也不出事。"
+          },
+          "other": {
+            "text": "先问错一次行不行，再问是在工具前还是工具后。"
+          },
+          "revealed": {
+            "text": "我放好了。要拦的在前，要改结果的在后，偏好写进 prompt。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：这道门为什么拦不住",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：这道门为什么拦不住",
+          "text": "同事写了一道门，想拦住 rm -rf，可命令照跑。你来看，毛病出在哪两行？点出来。"
+        }
+      ],
+      "practice": {
+        "id": "broken-hook",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "两处都找到了。门装到了后面，退出的数也报错了。改成 PreToolUse，再改成 exit 2，它就拦得住了。"
+          },
+          "wrong:matcher": {
+            "text": "这行没错，它管的就是跑命令的工具。"
+          },
+          "wrong:grep": {
+            "text": "这行也对，它确实在找危险的命令。"
+          },
+          "wrong:echo": {
+            "text": "原因写到标准错误里，写对了。等退出的数改对，模型就能看到它。"
+          },
+          "other": {
+            "text": "一处在时机，一处在退出的那个数。"
+          },
+          "revealed": {
+            "text": "第一处，PostToolUse 要换成 PreToolUse。第二处，exit 1 要换成 exit 2。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，翻过来看",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，翻过来看",
+          "text": "再说三个坑。第一个，拿后面那道门去拦东西。已经发生的事，拦不住。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，翻过来看",
+          "text": "第二个，什么都想写成 hook。语气、排版，交给 prompt 就好。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，翻过来看",
+          "text": "第三个，用 exit 1 想拦住命令。你记住那个数，2。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，要拦，在前面。后面那道门，只能补充，或者改模型看到的。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，几道门意见不一样，最严的说了算。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，Claude Code 的脚本里，默认只有 exit 2 才拦得住。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天讲两件事，大任务怎么拆，会话是接着用、分叉，还是重新开一个。先把五道小题做了。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "今天的退出码，考前一定回来看一眼第二条，官方列了一张表，每个数是什么意思。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第三条是个三分多钟的短片。看文档看累了，就拿它换换脑子。"
+        }
+      ]
+    }
+  ]
+}

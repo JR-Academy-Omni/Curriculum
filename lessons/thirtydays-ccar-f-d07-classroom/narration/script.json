@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d07-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 7 · 拆任务与会话：接着用、分叉还是另起",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 7,
+    "lessonId": "day-07",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-07.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "先列覆盖清单再拆；不用等的并行，要等的排队",
+      "会话只看一条：之前读到的东西，现在还算不算数",
+      "没怎么变就 resume 并说明改了什么，想试多条路就 fork，大改过就新开加摘要"
+    ],
+    "next": "Day 8 · 工具描述：模型靠它选工具",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "tell",
+        "question": "You investigated a performance issue in a repository yesterday and want to continue today. Only two files have changed since then. What is the best approach?",
+        "questionZh": "昨天你在一个仓库里查性能问题，今天想接着查。这期间只有两个文件改过。最好怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Start a brand-new session and rediscover everything from scratch.",
+            "labelZh": "新开一个会话，从头再摸索一遍。"
+          },
+          {
+            "id": "b",
+            "label": "Fork the session so that the two changed files are isolated.",
+            "labelZh": "分叉会话，让改过的两个文件被隔离开。"
+          },
+          {
+            "id": "c",
+            "label": "Resume the session and tell the agent which two files changed.",
+            "labelZh": "接着用旧会话，告诉它哪两个文件改过了。"
+          },
+          {
+            "id": "d",
+            "label": "Resume the session and say nothing, because the agent will notice the changes by itself.",
+            "labelZh": "接着用旧会话，什么都不说，它自己会发现变化。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "大体没变的情况适合 --resume，同时要明确告诉它哪几个文件变了，让它只重看这几个。A 浪费已有的上下文，B 分叉用于并行比较不同方案，D 它记得的是改之前的内容，不会自己察觉。",
+        "explanationEn": "Most of the old context still holds, so resume. Name the two changed files so the agent re-reads only those; it will not notice them by itself."
+      },
+      {
+        "id": "q2",
+        "slideId": "sessions",
+        "question": "You have finished analysing a codebase and want to try two different refactoring strategies independently from the same starting point, then compare the results. What fits best?",
+        "questionZh": "你分析完一个代码库，想从同一个起点，分别试两种重构方案，再比较结果。哪个最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Resume the same session twice.",
+            "labelZh": "把同一个会话恢复两次。"
+          },
+          {
+            "id": "b",
+            "label": "Start two brand-new sessions that share no context at all.",
+            "labelZh": "开两个全新的会话，互相没有共同的上下文。"
+          },
+          {
+            "id": "c",
+            "label": "Ask a single session to do both strategies one after the other in the same thread.",
+            "labelZh": "让一个会话在同一条对话里先后做完两种方案。"
+          },
+          {
+            "id": "d",
+            "label": "Fork the session so each strategy runs on its own branch.",
+            "labelZh": "分叉会话，让每种方案各走一条线。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "fork_session 从同一个起点分出两条互不干扰的线，适合比较两种方案。A 会把两种尝试混在一条历史里，B 丢掉了已经做完的分析，C 让第二个方案受第一个的影响。",
+        "explanationEn": "A fork keeps the finished analysis and gives each strategy its own branch, so the two attempts do not affect each other."
+      },
+      {
+        "id": "q3",
+        "slideId": "stale",
+        "question": "Last week's session contains many file reads. Since then, the team reorganised the directory structure and rewrote most of the files involved. What should you do?",
+        "questionZh": "上周的会话里读过很多文件。之后团队重排了目录，相关文件大多重写了。你该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Start a new session with a summary of conclusions that still hold.",
+            "labelZh": "新开会话，带上仍然成立的结论摘要。"
+          },
+          {
+            "id": "b",
+            "label": "Resume the old session, because the model remembers the whole codebase.",
+            "labelZh": "恢复旧会话，因为模型记得整个代码库。"
+          },
+          {
+            "id": "c",
+            "label": "Fork the old session and continue from there.",
+            "labelZh": "分叉旧会话，从那里继续。"
+          },
+          {
+            "id": "d",
+            "label": "Resume the old session and ask it to ignore anything that looks outdated to it.",
+            "labelZh": "恢复旧会话，让它忽略看起来过时的内容。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "旧的工具结果已经过期，带着结论摘要新开会话更可靠。B、C、D 都会继续沿用过期的文件内容，而模型记得的是改动之前的版本。",
+        "explanationEn": "The old tool results are out of date. A fresh session with a summary of what still holds is safer than building on stale file contents."
+      },
+      {
+        "id": "q4",
+        "slideId": "demo",
+        "question": "A migration plan has four steps: (1) inventory the existing tests, (2) read the new framework's configuration requirements, (3) migrate the tests, (4) run everything and confirm that no test was lost. Which pair of steps can run in parallel?",
+        "questionZh": "一个迁移计划有四步：一，清点现有的测试；二，读新框架的配置要求；三，迁移测试；四，全部跑一遍，确认一个测试都没丢。哪两步可以并行？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Steps 1 and 3.",
+            "labelZh": "第一步和第三步。"
+          },
+          {
+            "id": "b",
+            "label": "Steps 1 and 2.",
+            "labelZh": "第一步和第二步。"
+          },
+          {
+            "id": "c",
+            "label": "Steps 3 and 4.",
+            "labelZh": "第三步和第四步。"
+          },
+          {
+            "id": "d",
+            "label": "Steps 2 and 4.",
+            "labelZh": "第二步和第四步。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "第 1、2 步互不需要对方的结果，可以并行。第 3 步要等前两步都清楚才能开始，第 4 步必须等第 3 步做完，所以 A、C、D 都把有依赖的步骤放到了一起。",
+        "explanationEn": "Steps 1 and 2 do not need each other's results. Step 3 waits for both, and step 4 waits for step 3."
+      },
+      {
+        "id": "q5",
+        "slideId": "plan",
+        "question": "A team must migrate 45 files to a new library, with several possible approaches and architecture implications. Which workflow is the best fit?",
+        "questionZh": "一个团队要把 45 个文件迁到新的库，有好几种可行做法，还牵涉架构。哪种工作方式最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Explore and choose an approach in plan mode, then execute.",
+            "labelZh": "先用 plan mode 摸清情况、选定做法，再执行。"
+          },
+          {
+            "id": "b",
+            "label": "Edit the files immediately and adjust the approach whenever something breaks.",
+            "labelZh": "立刻动手改文件，出了问题再调整做法。"
+          },
+          {
+            "id": "c",
+            "label": "Use plan mode for everything, including one-line fixes.",
+            "labelZh": "所有事都用 plan mode，包括一行的小修复。"
+          },
+          {
+            "id": "d",
+            "label": "Avoid planning altogether, because exploration pollutes the main context.",
+            "labelZh": "不要做计划，因为摸索会弄脏主对话的上下文。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "改动大、有多种做法、涉及架构、文件多，适合先用 plan mode 看清楚，再直接执行。B 容易返工，C 把 plan mode 用在了范围清楚的小改动上，D 的探索输出可以交给 Explore subagent 隔离，不是不做计划的理由。",
+        "explanationEn": "A large change with several approaches deserves a look before editing. Plan mode explores without changing files; then you execute the chosen plan."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "第一域，今天收尾",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "第一域，今天收尾",
+          "text": "你好，我是小飞老师。今天第一域收尾，讲两件你每天都会碰到的事。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "第一域，今天收尾",
+          "text": "一件，大任务怎么拆开。另一件，昨天的会话，今天还能不能接着用。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "第一域，今天收尾",
+          "text": "下课以后，给你一个大活，你能说清谁先谁后。给你一个旧会话，你一句话就能决定，接着用，分叉，还是重新开。"
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "title": "先列清单，再派活",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "list-01",
+          "title": "先列清单，再派活",
+          "text": "先说拆。前几天你已经知道了，报告缺一整块，多半是没人被派去。那怎么防着它？"
+        },
+        {
+          "id": "list-02",
+          "title": "先列清单，再派活",
+          "text": "你看这份选课报告，要讲四样，学分、开课学期、先修条件、往届评价。凭感觉拆，派出去三个人，先修条件就漏了。"
+        },
+        {
+          "id": "list-03",
+          "title": "先列清单，再派活",
+          "text": "换一个顺序。先把四样写成清单，再一样一样对着派。哪一格空着，你一眼就看见了。"
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "title": "只问一句：我要等谁吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wait-01",
+          "title": "只问一句：我要等谁吗",
+          "text": "清单有了，再看先后。对每一块，你就问一句，我开工之前，要等别人的结果吗？"
+        },
+        {
+          "id": "wait-02",
+          "title": "只问一句：我要等谁吗",
+          "text": "要改一个函数，得先查出谁在用它，再决定改哪些文件，最后才动手。你硬让三个人同时开工看看。"
+        },
+        {
+          "id": "wait-03",
+          "title": "只问一句：我要等谁吗",
+          "text": "后面两个人手里什么都没有，只能瞎做，做完还得重来。"
+        },
+        {
+          "id": "wait-04",
+          "title": "只问一句：我要等谁吗",
+          "text": "不用等的，一起走。要等的，就老老实实排队。"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "先看清楚，还是直接动手",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "plan-01",
+          "title": "先看清楚，还是直接动手",
+          "text": "还有一种拆法，把“看清楚”和“动手”分开。"
+        },
+        {
+          "id": "plan-02",
+          "title": "先看清楚，还是直接动手",
+          "text": "要动四十五个文件，做法还有好几种，你先用 plan mode。它只看，不改，方案定了再动手。"
+        },
+        {
+          "id": "plan-03",
+          "title": "先看清楚，还是直接动手",
+          "text": "一个文件里的小毛病，报错写得明明白白，那就直接改。"
+        },
+        {
+          "id": "plan-04",
+          "title": "先看清楚，还是直接动手",
+          "text": "要是探路的时候翻出来一大堆东西，交给 Explore subagent，让它带一段摘要回来。"
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "title": "旧会话还能不能用",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "sessions-01",
+          "title": "旧会话还能不能用",
+          "text": "再说会话。判断只有一条，它之前读到的东西，现在还算不算数？"
+        },
+        {
+          "id": "sessions-02",
+          "title": "旧会话还能不能用",
+          "text": "还算数，就接着用，这叫 resume。昨天查了一半，代码基本没动，接着查。"
+        },
+        {
+          "id": "sessions-03",
+          "title": "旧会话还能不能用",
+          "text": "算数，可是你想试两条路，那就分叉，叫 fork。从同一个起点走出两条线，各聊各的。不过分开的只是对话，硬盘上的文件还是同一份。"
+        },
+        {
+          "id": "sessions-04",
+          "title": "旧会话还能不能用",
+          "text": "不算数了，就重新开一个，把确认过的结论写成摘要，带过去。"
+        }
+      ]
+    },
+    {
+      "id": "tell",
+      "title": "接着用，也要说一句",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tell-01",
+          "title": "接着用，也要说一句",
+          "text": "接着用的时候，有一句话你别省。昨晚同事改了两个文件，它不会自己知道。"
+        },
+        {
+          "id": "tell-02",
+          "title": "接着用，也要说一句",
+          "text": "你直接告诉它，哪两个改了，只重看这两个。不用从头再来一遍。"
+        }
+      ]
+    },
+    {
+      "id": "stale",
+      "title": "它都记得，可记的是旧的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "stale-01",
+          "title": "它都记得，可记的是旧的",
+          "text": "考试里最诱人的错项，就是这句，“接着用吧，反正它都记得。”"
+        },
+        {
+          "id": "stale-02",
+          "title": "它都记得，可记的是旧的",
+          "text": "你拖一拖这根条，看看代码改了多少。改得少，旧记忆还能用。"
+        },
+        {
+          "id": "stale-03",
+          "title": "它都记得，可记的是旧的",
+          "text": "改得多了呢？它记得清清楚楚，可记的全是昨天的样子。它越自信，错得越远。"
+        },
+        {
+          "id": "stale-04",
+          "title": "它都记得，可记的是旧的",
+          "text": "就像拿着三年前的菜单去点菜，你说得特别流利，老板就是端不出来。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：一行的小毛病",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：一行的小毛病",
+          "text": "停一下，考你两句。第一句，报错指得很清楚，就一个文件，改一行。你怎么干？"
+        }
+      ],
+      "practice": {
+        "id": "one-liner",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，直接改。范围这么清楚，先做计划反而更慢。"
+          },
+          "wrong:plan": {
+            "text": "plan mode 留给改动大、做法多的活。就一行，还要先写方案吗？"
+          },
+          "wrong:team": {
+            "text": "一行代码，派一队人去查。你想想，是不是有点夸张？"
+          },
+          "wrong:fork": {
+            "text": "分叉是想试两条路的时候用的。这里只有一条路。"
+          },
+          "other": {
+            "text": "范围已经很清楚了，想想最短的那条路。"
+          },
+          "revealed": {
+            "text": "直接改就行。改动小、范围清楚，用不着先做计划。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：它老提一个旧名字",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：它老提一个旧名字",
+          "text": "第二句。你接着用昨天的会话，它却一直在说一个旧函数名，可同事早上已经改名了。你漏了哪一步？"
+        }
+      ],
+      "practice": {
+        "id": "old-name",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，没告诉它哪个文件变了。说一句，它重看一遍就对了。"
+          },
+          "wrong:compact": {
+            "text": "压缩只会让内容变短，旧名字还是旧名字。"
+          },
+          "wrong:model": {
+            "text": "换个模型，读到的还是昨天那份内容。"
+          },
+          "wrong:fresh": {
+            "text": "就改了一个文件，没必要全部推倒重来。"
+          },
+          "other": {
+            "text": "它手里那份文件是什么时候读的？"
+          },
+          "revealed": {
+            "text": "你漏了一句话，告诉它哪个文件改过了，让它重看。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：把迁移拆开",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：把迁移拆开",
+          "text": "我来拆一个真活，把整个代码库的测试，从旧框架搬到新框架。先列清单，你跟我一起问，搬好了是什么样？"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：把迁移拆开",
+          "text": "第一排，两件事，数清楚现在有哪些测试，弄明白新框架怎么配置。谁也不等谁，一起走。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：把迁移拆开",
+          "text": "第二排，动手搬。它得等前面两件都有结果。顺手也能把配置文档更新了，这件只等配置弄明白。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：把迁移拆开",
+          "text": "最后，全部跑一遍，对一对数量，确认一个测试都没丢。"
+        }
+      ]
+    },
+    {
+      "id": "week",
+      "title": "老师演示：这一周的会话",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "week-01",
+          "title": "老师演示：这一周的会话",
+          "text": "再看这一周，会话我是怎么管的。周一，开一个会话，把情况摸清楚。"
+        },
+        {
+          "id": "week-02",
+          "title": "老师演示：这一周的会话",
+          "text": "周二，同事只改了两个文件。我接着用，告诉它是哪两个。"
+        },
+        {
+          "id": "week-03",
+          "title": "老师演示：这一周的会话",
+          "text": "周三，我想比两种搬法，一种逐个搬，一种先写个适配层。分叉，两条线各走各的。"
+        },
+        {
+          "id": "week-04",
+          "title": "老师演示：这一周的会话",
+          "text": "周四，有人把目录整个重排了。旧会话里读到的，基本都作废。我把结论写成摘要，重新开一个。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：谁先，谁后",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：谁先，谁后",
+          "text": "现在你来排。给网站换一个支付接口，五步，哪一步现在就能开工，你就点哪一步。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：谁先，谁后",
+          "text": "每点一步，先问它那句话，你要等谁吗？有两步，是可以一起走的。"
+        }
+      ],
+      "practice": {
+        "id": "order-the-work",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "排对了。前两步谁也不等谁，一起走，后面三步，一个等一个。"
+          },
+          "wrong:find": {
+            "text": "它谁也不用等，可以早点走。"
+          },
+          "wrong:docs": {
+            "text": "它谁也不用等，可以早点走。"
+          },
+          "wrong:choose": {
+            "text": "还不知道哪里在用，也没读过新接口，你拿什么定方案？"
+          },
+          "wrong:change": {
+            "text": "方案都没定，现在动手，大概率要返工。"
+          },
+          "wrong:test": {
+            "text": "还没改呢，测的就是旧的。"
+          },
+          "other": {
+            "text": "问它一句，你开工之前，要等谁的结果吗？"
+          },
+          "revealed": {
+            "text": "我排好了。先摸清楚，再定方案，再动手，最后测。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：接着用，分叉，还是重开",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：接着用，分叉，还是重开",
+          "text": "再来五个旧会话，你来判。接着用，分叉，还是重新开？"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：接着用，分叉，还是重开",
+          "text": "还是那一句，它之前读到的东西，现在还算不算数？"
+        }
+      ],
+      "practice": {
+        "id": "which-session",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "五个都判对了。以后打开电脑，你先问自己这句话，再决定点哪个。"
+          },
+          "wrong:half": {
+            "text": "代码一点没动，它读到的全都算数。接着来就好。"
+          },
+          "wrong:two": {
+            "text": "想比两种做法，又不想让它们互相影响。你想想，哪个能从同一个起点分开？"
+          },
+          "wrong:moved": {
+            "text": "目录都重排了，它记得的路径，一大半打不开。"
+          },
+          "wrong:few": {
+            "text": "就变了两个文件，大部分还算数。告诉它重看那两个就行。"
+          },
+          "wrong:rewrite": {
+            "text": "上个月读的代码，现在重写了。带着旧内容往下推，越推越偏。"
+          },
+          "other": {
+            "text": "它之前读到的，现在还算数吗？"
+          },
+          "revealed": {
+            "text": "我判好了。没怎么变，接着用。想试两条路，分叉。大改过，重新开，带上摘要。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，划掉它",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，划掉它",
+          "text": "再说三个坑。第一个，凭感觉拆。先写清单，你才看得见哪里空着。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，划掉它",
+          "text": "第二个，为了快，把要排队的硬凑到一起。省下来的时间，全花在返工上。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，划掉它",
+          "text": "第三个，什么时候都 resume。方便，不等于对。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，先列清单再拆，不用等的一起走，要等的排队。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，会话只看一条，之前读到的，现在还算不算数。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，没怎么变就接着用，想试两条路就分叉，大改过就重新开，带上摘要。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "第一域讲完了，这是占分最多的一块，你已经拿下来了。明天进第二域，先讲工具描述。来，五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "接着用、分叉这几个词，官方放在同一页里讲，就是第一条，你看完就不会再搞混。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第三条是个短片，讲几个小时的长会话怎么不跑偏，挑你有空的时候看。"
+        }
+      ]
+    }
+  ]
+}

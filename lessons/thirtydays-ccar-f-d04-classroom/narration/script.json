@@ -1,0 +1,678 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d04-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 4 · 派 subagent：上下文要显式交给它",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 4,
+    "lessonId": "day-04",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-04.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "subagent 手里只有派活那段 prompt，历史、system prompt、别人的结果都拿不到",
+      "便条写三样：对象在哪、前面发现了什么、要交回什么",
+      "工具只给够用的，description 写清什么时候用它"
+    ],
+    "next": "Day 5 · 关卡：哪些步骤必须强制，怎么交接",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "newbie",
+        "question": "A coordinator spawns a subagent to review a contract and the subagent answers: \"I don't know which contract to review or what the previous step found.\" What is the most likely cause?",
+        "questionZh": "coordinator 派一个 subagent 去审合同，它回答：“我不知道该审哪份合同，也不知道前一步发现了什么。”最可能的原因是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The subagent's context was compacted before it started.",
+            "labelZh": "subagent 的上下文在开始前就被压缩了。"
+          },
+          {
+            "id": "b",
+            "label": "The subagent should have asked a sibling subagent for the information it was missing.",
+            "labelZh": "subagent 应该去问另一个 subagent 要缺的信息。"
+          },
+          {
+            "id": "c",
+            "label": "The subagent lacks the Read tool, so it cannot see the contract.",
+            "labelZh": "subagent 没有 Read 工具，所以看不到合同。"
+          },
+          {
+            "id": "d",
+            "label": "The spawning prompt left out the file path and the earlier findings.",
+            "labelZh": "派活的 prompt 漏写了文件路径和前面的发现。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "subagent 是全新的对话，coordinator 派活的 prompt 是唯一通道，没写进去的它就不知道。A 假设它继承了历史，实际上它不继承。B 违反了 subagent 之间不直连的边界。C 缺工具会表现为读不了一个已经告诉它的文件，不是不知道文件是哪个。",
+        "explanationEn": "A subagent starts a fresh conversation and the spawning prompt is the only channel. If the path and findings are not written there, it cannot know them."
+      },
+      {
+        "id": "q2",
+        "slideId": "three",
+        "question": "Which information can a coordinator rely on a subagent to have WITHOUT including it in the spawning prompt?",
+        "questionZh": "派活的 prompt 里不写，coordinator 能指望 subagent 自己就有哪些信息？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The coordinator's system prompt.",
+            "labelZh": "coordinator 的 system prompt。"
+          },
+          {
+            "id": "b",
+            "label": "None of the history, system prompt, or sibling results.",
+            "labelZh": "聊天历史、system prompt 和别人的结果，一样都没有。"
+          },
+          {
+            "id": "c",
+            "label": "The complete results of all sibling subagents that finished earlier.",
+            "labelZh": "先做完的其他 subagent 的全部结果。"
+          },
+          {
+            "id": "d",
+            "label": "The coordinator's conversation history up to the moment of spawning.",
+            "labelZh": "派活那一刻之前，coordinator 的全部对话历史。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "subagent 拿不到 coordinator 的对话历史、system prompt，也拿不到其他 subagent 的结果，只有 prompt 字符串。A、C、D 都假设了某种继承。",
+        "explanationEn": "An ordinary subagent gets none of the coordinator's history, system prompt or sibling results. Whatever it needs from them has to be written into the prompt."
+      },
+      {
+        "id": "q3",
+        "slideId": "file",
+        "question": "You are writing a subagent definition file for .claude/agents/. Which fields are required in the frontmatter?",
+        "questionZh": "你在 .claude/agents/ 里写一个 subagent 定义文件。frontmatter 里哪些字段是必填的？",
+        "options": [
+          {
+            "id": "a",
+            "label": "name, description, and tools",
+            "labelZh": "name、description 和 tools"
+          },
+          {
+            "id": "b",
+            "label": "name, description, tools, and model",
+            "labelZh": "name、description、tools 和 model"
+          },
+          {
+            "id": "c",
+            "label": "name and description",
+            "labelZh": "name 和 description"
+          },
+          {
+            "id": "d",
+            "label": "description and model",
+            "labelZh": "description 和 model"
+          }
+        ],
+        "answer": "c",
+        "explanation": "必填字段只有 name 和 description，tools 和 model 是可选的。A、B 把可选字段当成必填，D 漏了 name。",
+        "explanationEn": "Only name and description are required. tools and model are optional."
+      },
+      {
+        "id": "q4",
+        "slideId": "desc",
+        "question": "A team's db-migration-reviewer subagent is almost never invoked, even when users ask to review migration scripts. Its description reads \"A helpful assistant.\" What is the best first fix?",
+        "questionZh": "有个团队的 db-migration-reviewer 几乎从不被调用，哪怕用户明说要审迁移脚本。它的 description 写着“一个乐于助人的助手”。最先该改什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rewrite the description to say when this subagent should be used.",
+            "labelZh": "把 description 改成什么时候该用它。"
+          },
+          {
+            "id": "b",
+            "label": "Add model: haiku to the frontmatter.",
+            "labelZh": "在 frontmatter 里加 model: haiku。"
+          },
+          {
+            "id": "c",
+            "label": "Remove its tools field so it has access to everything.",
+            "labelZh": "删掉 tools 字段，让它什么都能用。"
+          },
+          {
+            "id": "d",
+            "label": "Move the file to ~/.claude/agents/.",
+            "labelZh": "把文件挪到 ~/.claude/agents/。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Claude 靠 description 判断什么时候委派，含糊的描述让它判断不出该找谁。B 只改变用哪个模型，C 扩大了权限但不影响是否被选中，D 只是换了作用域。",
+        "explanationEn": "Claude uses the description to decide when to delegate. A vague one gives it nothing to match. The other changes affect the model, the permissions or the scope."
+      },
+      {
+        "id": "q5",
+        "slideId": "tools",
+        "question": "A subagent will analyse a payments module and report suspicious timeout handling. Which setup follows the principle of giving the subagent only what it needs?",
+        "questionZh": "一个 subagent 要分析付款模块，报告可疑的超时处理。哪种配置只给了它需要的东西？",
+        "options": [
+          {
+            "id": "a",
+            "label": "All available tools, so that it can fix whatever it finds along the way without asking.",
+            "labelZh": "给全部工具，发现什么就能顺手修什么。"
+          },
+          {
+            "id": "b",
+            "label": "No tools at all, with the full source code pasted into the prompt.",
+            "labelZh": "一个工具都不给，把全部源码贴进 prompt。"
+          },
+          {
+            "id": "c",
+            "label": "Read and search tools, with the directory, known findings, and report format in the prompt.",
+            "labelZh": "只给读取和搜索，prompt 写明目录、已知线索和交回格式。"
+          },
+          {
+            "id": "d",
+            "label": "Write and shell tools only, so that it can run the code itself and patch anything that looks wrong.",
+            "labelZh": "只给写文件和 shell，让它自己跑代码，再改它觉得不对的地方。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "纯分析的活只需要读取和搜索的工具，同时 prompt 里要写清路径、已知线索和交回的格式。A、D 给了不必要的写入或执行能力，B 既不现实，也没有解决说明里该写什么的问题。",
+        "explanationEn": "An analysis task needs only read and search tools, plus a prompt with the path, known findings and the format to return."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "那张派活的便条",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "那张派活的便条",
+          "text": "你好，我是小飞老师。昨天说了，subagent 面前有一堵墙，过得去的，只有派活那段 prompt。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "那张派活的便条",
+          "text": "今天我们就专门写这段 prompt。你可能觉得，不就一段任务说明嘛，值得讲一天？"
+        },
+        {
+          "id": "welcome-03",
+          "title": "那张派活的便条",
+          "text": "值得。多 agent 出毛病，很多时候不是 subagent 笨，是便条没写清楚。下课以后，你能写出一张让人直接开工的便条。"
+        }
+      ]
+    },
+    {
+      "id": "newbie",
+      "title": "他第一天上班",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "newbie-01",
+          "title": "他第一天上班",
+          "text": "你把 subagent 想成一位新同事，今天第一天上班。他没开过前面的会，也没看过聊天记录。"
+        },
+        {
+          "id": "newbie-02",
+          "title": "他第一天上班",
+          "text": "你去问他三个问题试试。前面查到哪了，用户要什么，哪些方向已经排除了，他全都不知道。"
+        },
+        {
+          "id": "newbie-03",
+          "title": "他第一天上班",
+          "text": "他不是摸鱼，是真没人告诉他。换成你第一天上班，也只会坐在那儿微笑。",
+          "tone": "humor"
+        },
+        {
+          "id": "newbie-04",
+          "title": "他第一天上班",
+          "text": "他手里，只有你递过去的那张便条。便条上没写的，他就是不知道。"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "title": "便条上，三样不能少",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "three-01",
+          "title": "便条上，三样不能少",
+          "text": "那便条上写什么？第一，对象在哪，写清路径和名字。第二，前面发现了什么。第三，交回什么。"
+        },
+        {
+          "id": "three-02",
+          "title": "便条上，三样不能少",
+          "text": "你擦掉一样，看看会出什么事。没有路径，它只能回来问你，或者自己随便挑一个。"
+        },
+        {
+          "id": "three-03",
+          "title": "便条上，三样不能少",
+          "text": "没有前面的结论，它从头再查一遍，还可能得出相反的结论。"
+        },
+        {
+          "id": "three-04",
+          "title": "便条上，三样不能少",
+          "text": "没写交回什么，这一样最多人漏。它回你一大段故事，你要的那个数，偏偏不在里面。"
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "title": "一张便条的结果，怎么到下一张",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "relay-01",
+          "title": "一张便条的结果，怎么到下一张",
+          "text": "如果几件事互相独立，你可以一次派出好几个。每个人的便条，都要自己写完整。"
+        },
+        {
+          "id": "relay-02",
+          "title": "一张便条的结果，怎么到下一张",
+          "text": "可要是技术博客那一路，需要在职员工的名单呢？你跟着我走一遍。"
+        },
+        {
+          "id": "relay-03",
+          "title": "一张便条的结果，怎么到下一张",
+          "text": "在职员工那一路先回来，名单交到 coordinator 手里。"
+        },
+        {
+          "id": "relay-04",
+          "title": "一张便条的结果，怎么到下一张",
+          "text": "coordinator 挑出有用的，写进下一张便条。你看，信息是靠人抄过去的，不会自己飘过去。"
+        }
+      ]
+    },
+    {
+      "id": "file",
+      "title": "给它建一张岗位卡",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "file-01",
+          "title": "给它建一张岗位卡",
+          "text": "便条写好了，再看另一半，这个 subagent 能干什么。在 Claude Code 里，每个 subagent 是一个 Markdown 文件。"
+        },
+        {
+          "id": "file-02",
+          "title": "给它建一张岗位卡",
+          "text": "它放在项目的 .claude/agents 目录下。你自己所有项目都想用的，就放到用户目录。"
+        },
+        {
+          "id": "file-03",
+          "title": "给它建一张岗位卡",
+          "text": "文件开头有几行设置。你记住，必填的只有两个，name 和 description。"
+        },
+        {
+          "id": "file-04",
+          "title": "给它建一张岗位卡",
+          "text": "tools 和 model 是可选的。一个管它能用什么工具，一个管它用哪个模型。"
+        }
+      ]
+    },
+    {
+      "id": "desc",
+      "title": "description 是写给 Claude 看的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "desc-01",
+          "title": "description 是写给 Claude 看的",
+          "text": "这里有个容易混的点。description 不是给人看的备注，Claude 靠它决定，什么时候把活派给谁。"
+        },
+        {
+          "id": "desc-02",
+          "title": "description 是写给 Claude 看的",
+          "text": "你看，学员说“帮我审一下迁移脚本”。岗位卡上写着“一个帮忙的助手”，Claude 看了，不知道该找它。"
+        },
+        {
+          "id": "desc-03",
+          "title": "description 是写给 Claude 看的",
+          "text": "改成“审查数据库迁移脚本时使用”，一下就对上了。"
+        },
+        {
+          "id": "desc-04",
+          "title": "description 是写给 Claude 看的",
+          "text": "考试里看到“这个 subagent 总是没被调用”，你先去看 description 写清楚没有。"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "工具给得越少，出事范围越小",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tools-01",
+          "title": "工具给得越少，出事范围越小",
+          "text": "再看 tools。一个只负责读代码、做分析的 subagent，你给它读文件和搜索，就够了。"
+        },
+        {
+          "id": "tools-02",
+          "title": "工具给得越少，出事范围越小",
+          "text": "你把写文件打开看看，再把跑命令打开。圈子一下就大了，它万一判断错了，影响的就是真东西。"
+        },
+        {
+          "id": "tools-03",
+          "title": "工具给得越少，出事范围越小",
+          "text": "所以记住这句，只给够用的。"
+        }
+      ]
+    },
+    {
+      "id": "pile",
+      "title": "脏活留在它那边",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pile-01",
+          "title": "脏活留在它那边",
+          "text": "最后说一句，为什么要费这个劲用 subagent。设想你在一个陌生的代码库里，查一个横跨二十个文件的 bug。"
+        },
+        {
+          "id": "pile-02",
+          "title": "脏活留在它那边",
+          "text": "你自己翻，二十个文件全堆进主对话，很快就塞满了。"
+        },
+        {
+          "id": "pile-03",
+          "title": "脏活留在它那边",
+          "text": "交给 subagent 呢？它在自己的窗口里翻，最后只带一段结论回来。你的桌面还是干净的。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：它为什么白干",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：它为什么白干",
+          "text": "停一下，考你两句。第一句，数据库慢查询明明已经排除了，subagent 又花了半天去查它。便条上少了哪一样？"
+        }
+      ],
+      "practice": {
+        "id": "missing-part",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，少了前面的发现。你没告诉它哪些方向排除了，它只好从头来。"
+          },
+          "wrong:path": {
+            "text": "它找到了该查的地方，路径没问题。你想想，它为什么会重复别人做过的事？"
+          },
+          "wrong:format": {
+            "text": "交回什么没写清，坏在报告上。现在坏的是，它把查过的又查了一遍。"
+          },
+          "wrong:model": {
+            "text": "换哪个模型，它也猜不到你已经排除过什么。"
+          },
+          "other": {
+            "text": "想想它重复了谁做过的事。"
+          },
+          "revealed": {
+            "text": "少的是前面的发现。已经排除了什么，也要写进便条。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：桌面快堆满了",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：桌面快堆满了",
+          "text": "第二句。主对话里全是搜索结果，可你还得再翻二十个文件，才能找到原因。这时候，怎么办最好？"
+        }
+      ],
+      "practice": {
+        "id": "messy-desk",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。翻找的过程留在它那边，主对话只收到一段结论。"
+          },
+          "wrong:window": {
+            "text": "桌子换大一点，还是会堆满。你想想，这些翻过的东西，非得留在这张桌子上吗？"
+          },
+          "wrong:ask": {
+            "text": "光让它小心一点，搜索结果还是会进主对话。"
+          },
+          "wrong:write": {
+            "text": "写文件的权限，和桌面堆满没有关系，还多了一份风险。"
+          },
+          "other": {
+            "text": "想想翻找的过程，该留在谁那边。"
+          },
+          "revealed": {
+            "text": "交给一个 subagent 去翻，只让它带结论回来。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：一句话，改成一张便条",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：一句话，改成一张便条",
+          "text": "我来演示一下。退款接口偶尔超时，有人派了这么一句，“去分析一下退款模块”。你站在新同事的位置读一遍，哪个目录？分析什么？"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：一句话，改成一张便条",
+          "text": "我来改。第一行，对象在哪。src/refund 目录，重点看调支付网关的文件。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：一句话，改成一张便条",
+          "text": "第二行，已经知道什么。超时集中在晚上对账的时候，慢查询已经排除了。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：一句话，改成一张便条",
+          "text": "第三行，这次做什么。找出没设超时、或者重试没有上限的地方。"
+        },
+        {
+          "id": "demo-05",
+          "title": "老师演示：一句话，改成一张便条",
+          "text": "第四行，交回什么。每个可疑位置，给文件、行号和理由。没发现问题，也要说看过哪几处。"
+        },
+        {
+          "id": "demo-06",
+          "title": "老师演示：一句话，改成一张便条",
+          "text": "最后限定工具，只给读取和搜索。同一件事，你看，这才叫派活。"
+        }
+      ]
+    },
+    {
+      "id": "manifest",
+      "title": "老师演示：流程太长，靠一张清单",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "manifest-01",
+          "title": "老师演示：流程太长，靠一张清单",
+          "text": "再补一招。流程很长，中途断了要接着跑，怎么办？考纲点名的做法，叫状态清单，英文是 manifest。"
+        },
+        {
+          "id": "manifest-02",
+          "title": "老师演示：流程太长，靠一张清单",
+          "text": "每个 agent 把自己做到哪一步，写到约好的位置。"
+        },
+        {
+          "id": "manifest-03",
+          "title": "老师演示：流程太长，靠一张清单",
+          "text": "coordinator 恢复的时候，先读清单，再把需要的那几句，写进每个人的新便条。"
+        },
+        {
+          "id": "manifest-04",
+          "title": "老师演示：流程太长，靠一张清单",
+          "text": "你注意，清单是 coordinator 的记忆。subagent 还是只看自己那张便条。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：把便条写完整",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：把便条写完整",
+          "text": "现在轮到你。付款通知偶尔会发两遍，你要派一个 subagent 去查。一行一行，选出新同事看得懂的那一句。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：把便条写完整",
+          "text": "每选一句，你都问自己，第一天上班的人，读完能直接开工吗？选好以后，可以复制带走。"
+        }
+      ],
+      "practice": {
+        "id": "write-the-note",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张便条合格了。他不用回头问你一句话，就能开工。你把它复制走，换成自己的项目。"
+          },
+          "wrong:where": {
+            "text": "“那个模块”是哪个模块？他没听过你们前面的聊天。给他一个能直接打开的位置。"
+          },
+          "wrong:known": {
+            "text": "这句话他读完，还是不知道该避开什么。写上你已经看到的，和已经排除的。"
+          },
+          "wrong:todo": {
+            "text": "太宽了，他不知道做到哪里算完。把这次要找的东西，说得具体一点。"
+          },
+          "wrong:back": {
+            "text": "你想要的是文件和行号，这句话只会换来一段故事。"
+          },
+          "other": {
+            "text": "换成第一天上班的人，再读一遍。"
+          },
+          "revealed": {
+            "text": "我写好了一张，你逐行对照。对象、线索、任务、交回什么，一样不少。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：给它哪些工具",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：给它哪些工具",
+          "text": "便条写好了，你再给它配工具。还是刚才那个活，只查原因，不动手改。五样工具，哪些给，哪些不给？"
+        }
+      ],
+      "practice": {
+        "id": "give-tools",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "配好了。读和搜给它，写文件、跑命令、退款，都别给。它要是判断错了，也弄不坏东西。"
+          },
+          "wrong:read": {
+            "text": "不让它读文件，它就只能靠猜了。这个得给。"
+          },
+          "wrong:grep": {
+            "text": "它得找出哪些地方调了通知接口，没有搜索，就要一个文件一个文件翻。"
+          },
+          "wrong:edit": {
+            "text": "这次只查原因，不动手改。给了写文件，它可能顺手就改了。"
+          },
+          "wrong:bash": {
+            "text": "跑命令能做的事太多了，查个原因用不上。"
+          },
+          "wrong:refund": {
+            "text": "查重复通知，为什么要能退款？这个工具一出手，动的就是钱。"
+          },
+          "other": {
+            "text": "只查原因，不动手改，你再想想。"
+          },
+          "revealed": {
+            "text": "读取和搜索给它，其他三样都不给。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，别踩",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，别踩",
+          "text": "再说三个坑，你点开看看。第一个，以为它记得前面聊过的。普通的 subagent，一句都没继承。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，别踩",
+          "text": "第二个，让 subagent 找同伴要信息。通信只走 coordinator，这种选项直接排除。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，别踩",
+          "text": "第三个，工具给得太宽。只查原因的活，别给它动手的本事。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，它手里只有那张便条，没写的，它都不知道。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，便条写三样。对象在哪，前面发现了什么，要交回什么。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，工具只给够用的，description 写清什么时候用它。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天是第一段的关卡日。哪些步骤必须强制，什么时候交给人，你跟我一起画一张退款流程图。先别走，做完五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "今天最值得看的是第一条。subagent 能继承什么、拿不到什么，官方列得清清楚楚。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第三条是官方公开的主控 prompt。你看它怎么要求把任务说明写全，再回头改改你自己那张。"
+        }
+      ]
+    }
+  ]
+}

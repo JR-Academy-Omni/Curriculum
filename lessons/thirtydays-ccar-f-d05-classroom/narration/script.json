@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d05-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 5 · 关卡 · 多步流程：哪些步骤必须强制，怎么交接",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 5,
+    "lessonId": "day-05",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-05.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "错一次不能接受的，用程序强制；偏好写进 prompt",
+      "转人工只看三件事：他要求了、政策没写、真的推不动了",
+      "交接带上事实、已做的步骤和停下的原因"
+    ],
+    "next": "Day 6 · Hook：能拦什么，拦不住什么",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "leak",
+        "question": "A support agent is told in its system prompt to \"always verify the customer's identity before processing a refund\", yet occasionally it skips the check. The business says a refund without verification must never happen. What is the best change?",
+        "questionZh": "system prompt 里写了“退款前一定要验证身份”，可 agent 偶尔会跳过。业务方说，没验证就退款，绝对不能发生。最好怎么改？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Repeat the instruction in the refund tool's description and add a few examples so it is harder to miss.",
+            "labelZh": "在退款工具的描述里再写一遍，并加几个例子，让它更难忘记。"
+          },
+          {
+            "id": "b",
+            "label": "Add a PreToolUse hook that denies the refund call until identity is verified.",
+            "labelZh": "加一个 PreToolUse hook，没验证身份就拒绝退款调用。"
+          },
+          {
+            "id": "c",
+            "label": "Add a PostToolUse hook that flags unverified refunds for review after they run.",
+            "labelZh": "加一个 PostToolUse hook，退完以后把没验证的标出来复查。"
+          },
+          {
+            "id": "d",
+            "label": "Ask the model to rate its own confidence and only refund when it is above 90%.",
+            "labelZh": "让模型给自己的信心打分，高于 90% 才退款。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "要求是“绝不能发生”，必须用确定性机制，PreToolUse 在工具执行前拦截。A 仍是概率性手段，C 触发时钱已经转出，D 的自报信心校准很差，不能当硬门槛。",
+        "explanationEn": "\"Must never happen\" needs a deterministic gate before the tool runs. Prompt wording stays probabilistic, a PostToolUse hook fires after the money has moved, and self-rated confidence is badly calibrated."
+      },
+      {
+        "id": "q2",
+        "slideId": "hand",
+        "question": "A learner writes: \"This is the third time my refund has been delayed, I want to talk to a person.\" What should the agent do?",
+        "questionZh": "学员写道：“这是我的退款第三次被拖延了，我要找真人谈。”agent 该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Investigate the refund status first, then offer a human if the problem remains.",
+            "labelZh": "先调查退款状态，问题还在再提供人工。"
+          },
+          {
+            "id": "b",
+            "label": "Calm the customer and keep trying to resolve it for as long as possible.",
+            "labelZh": "安抚他，并尽可能久地继续尝试解决。"
+          },
+          {
+            "id": "c",
+            "label": "Ask the customer to rate how upset they are before deciding.",
+            "labelZh": "先让他给自己的生气程度打分，再决定。"
+          },
+          {
+            "id": "d",
+            "label": "Hand off to a human right away, without further investigation.",
+            "labelZh": "立刻转给人工，不再调查。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "学员明确要求真人，应立即转，不先调查。A、B 都是在拖延已经明说的要求，C 把情绪分数当触发条件，也不对。",
+        "explanationEn": "The learner explicitly asked for a person, so hand off at once. Investigating first or stalling ignores a clear request, and an anger score is not a trigger."
+      },
+      {
+        "id": "q3",
+        "slideId": "blank",
+        "question": "A learner asks for a refund 40 days after purchase, and the written policy clearly states a 30-day refund window. How should the agent handle it?",
+        "questionZh": "学员在购买 40 天后申请退款，书面政策写明退款窗口是 30 天。agent 该怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Answer from the policy, because the written rule covers this case.",
+            "labelZh": "直接按政策答复，规则已经覆盖了这种情况。"
+          },
+          {
+            "id": "b",
+            "label": "Escalate to a human, because any refund outside the window needs approval.",
+            "labelZh": "转人工，因为窗口之外的任何退款都需要批准。"
+          },
+          {
+            "id": "c",
+            "label": "Make an exception because the learner sounds upset.",
+            "labelZh": "破例，因为学员听起来很难过。"
+          },
+          {
+            "id": "d",
+            "label": "Escalate because the case is a policy gap.",
+            "labelZh": "转人工，因为这是政策空白。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "政策白纸黑字写明了窗口，这是违反政策，不是政策空白，agent 直接按政策答复。B、D 把两者混为一谈，C 用情绪当依据。",
+        "explanationEn": "The written policy already answers this, so it is a violation, not a gap. Escalate only when the policy says nothing about the case."
+      },
+      {
+        "id": "q4",
+        "slideId": "slip",
+        "question": "When a refund case is handed to a human reviewer, which handoff content is best?",
+        "questionZh": "一单退款要交给人工审核。哪种交接内容最好？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A single sentence saying that the customer has a problem.",
+            "labelZh": "一句话，说学员有问题。"
+          },
+          {
+            "id": "b",
+            "label": "The complete raw conversation, without any summary, so that the reviewer can see every single message that was exchanged.",
+            "labelZh": "完整的原始对话，不做任何整理，让审核的人能看到说过的每一句话。"
+          },
+          {
+            "id": "c",
+            "label": "A short summary of what was checked and why it stopped, plus key facts and promises made.",
+            "labelZh": "一段小结：查过什么、为什么停下，加上关键事实和已经答应过的事。"
+          },
+          {
+            "id": "d",
+            "label": "Only the customer's name, so the human can start fresh.",
+            "labelZh": "只给学员的名字，让人工从头开始。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "接手的人需要能直接往下做的信息：已做的步骤、停下的原因，加上客户 ID、课程、金额、日期和已承诺的内容。A、D 信息太少，会让学员重复一遍。B 没有整理，接手的人要自己从头翻。",
+        "explanationEn": "The reviewer needs to continue the work: what was checked, why it stopped, and the facts, including promises already made."
+      },
+      {
+        "id": "q5",
+        "slideId": "card",
+        "question": "A research system's final briefing never mentions the company's technology stack, although every subagent returned a complete result for the tasks it was given. Which statement is the most accurate diagnosis?",
+        "questionZh": "一个研究系统的最终简报从没提过公司的技术栈，可每个 subagent 都完整交回了分给它的任务。哪个诊断最准确？",
+        "options": [
+          {
+            "id": "a",
+            "label": "One subagent is weak and should be replaced with a stronger model.",
+            "labelZh": "有一个 subagent 太弱，该换更强的模型。"
+          },
+          {
+            "id": "b",
+            "label": "The coordinator never assigned the technology stack to anyone.",
+            "labelZh": "coordinator 从没派过技术栈这一路，问题在任务分解。"
+          },
+          {
+            "id": "c",
+            "label": "The subagents should have talked to each other to find the missing topic by themselves.",
+            "labelZh": "subagent 之间应该互相沟通，找出缺的主题。"
+          },
+          {
+            "id": "d",
+            "label": "The iteration limit of the agent loop is too low.",
+            "labelZh": "agent 循环的轮数上限太低。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "每个 subagent 都完整交付了被分配的任务，缺口出在分工：coordinator 没有给技术栈切一路。A 和 D 针对的是执行环节，C 违反了 subagent 之间不直连、通信经 coordinator 的规则。",
+        "explanationEn": "Every assigned task was completed, so the gap is in the split: nobody was given that topic."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "第一段的关卡日",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "第一段的关卡日",
+          "text": "你好，我是小飞老师。走到第五天了，今天是第一段的关卡日。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "第一段的关卡日",
+          "text": "今天我们拿一个退款流程，从头走到尾。哪一步要卡死，哪一步放手，哪一步叫人来，你都要说得出理由。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "第一段的关卡日",
+          "text": "下课以后，你会有一张退款流程图，一份交接清单，还有判据卡的第一页。"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "title": "只问一句：错一次，能不能接受",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "question-01",
+          "title": "只问一句：错一次，能不能接受",
+          "text": "今天从头到尾，就一个问题。这件事，错一次，能不能接受？"
+        },
+        {
+          "id": "question-02",
+          "title": "只问一句：错一次，能不能接受",
+          "text": "能接受，写进 prompt，引导它就够了。你点第一格看看。"
+        },
+        {
+          "id": "question-03",
+          "title": "只问一句：错一次，能不能接受",
+          "text": "不能接受，就用程序卡住，别指望它记得。"
+        },
+        {
+          "id": "question-04",
+          "title": "只问一句：错一次，能不能接受",
+          "text": "还有一种，连程序都不该替人决定，那就停下来，交给人。"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "title": "看后果，不看重不重要",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "price-01",
+          "title": "看后果，不看重不重要",
+          "text": "那怎么知道能不能接受？你就看，错了会怎么样。"
+        },
+        {
+          "id": "price-02",
+          "title": "看后果，不看重不重要",
+          "text": "查开班时间，错了顶多再查一次，agent 自己来就行。"
+        },
+        {
+          "id": "price-03",
+          "title": "看后果，不看重不重要",
+          "text": "办退款、改绑定邮箱，动的是钱和账户。先验身份，超了金额还得有人批。"
+        },
+        {
+          "id": "price-04",
+          "title": "看后果，不看重不重要",
+          "text": "问签证合不合规呢？答错了有法律风险。agent 就该说，这个请你找持牌顾问，别自己编一个听着专业的答案。"
+        }
+      ]
+    },
+    {
+      "id": "leak",
+      "title": "为什么 prompt 里写一句不够",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "leak-01",
+          "title": "为什么 prompt 里写一句不够",
+          "text": "很多人第一反应，在 system prompt 里写一句，“退款前务必验证身份”。行不行？"
+        },
+        {
+          "id": "leak-02",
+          "title": "为什么 prompt 里写一句不够",
+          "text": "你看这些小点，每一个是一次退款。写了那句话，绝大多数都照做了，可总有漏过去的。"
+        },
+        {
+          "id": "leak-03",
+          "title": "为什么 prompt 里写一句不够",
+          "text": "prompt 是概率。它能把漏的压得很少，压不到零。而退款这种事，漏一次就是钱。"
+        },
+        {
+          "id": "leak-04",
+          "title": "为什么 prompt 里写一句不够",
+          "text": "换成程序卡住，你再看，一个也漏不过去。"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "在工具前面，装一道门",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "gate-01",
+          "title": "在工具前面，装一道门",
+          "text": "程序怎么卡？在退款工具执行之前，插一道门。它叫 PreToolUse hook。"
+        },
+        {
+          "id": "gate-02",
+          "title": "在工具前面，装一道门",
+          "text": "门上有两把锁。身份验过没有？金额超没超？你把它们拨一拨。"
+        },
+        {
+          "id": "gate-03",
+          "title": "在工具前面，装一道门",
+          "text": "身份没验，门就返回 deny，退款根本不会跑，还会告诉模型，先去把身份验了。"
+        },
+        {
+          "id": "gate-04",
+          "title": "在工具前面，装一道门",
+          "text": "金额超了，停下来等人点头。两把锁都开，才放行。hook 的细节，我们明天专门讲。"
+        }
+      ]
+    },
+    {
+      "id": "sides",
+      "title": "重要，不等于必须强制",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "sides-01",
+          "title": "重要，不等于必须强制",
+          "text": "这里很多人会卡住，觉得重要的事，都该上锁。"
+        },
+        {
+          "id": "sides-02",
+          "title": "重要，不等于必须强制",
+          "text": "你看左边这一堆，退款超额、转账风控、身份没验证，错一次就出事，上锁。"
+        },
+        {
+          "id": "sides-03",
+          "title": "重要，不等于必须强制",
+          "text": "右边这一堆，语气、排版、先说结论，偶尔跑偏，改回来就好，写进 prompt。"
+        },
+        {
+          "id": "sides-04",
+          "title": "重要，不等于必须强制",
+          "text": "要是回复少了个感叹号，程序都要拦下来，那学员等回复，能等到下一期开班。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "title": "就三种情况，交给人",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "hand-01",
+          "title": "就三种情况，交给人",
+          "text": "再说交给人。什么时候转？看规则，不看情绪，就三种。"
+        },
+        {
+          "id": "hand-02",
+          "title": "就三种情况，交给人",
+          "text": "第一种，学员明确说要找人。立刻转，别先来一句“让我帮你试试”。"
+        },
+        {
+          "id": "hand-03",
+          "title": "就三种情况，交给人",
+          "text": "第二种，政策压根没写这种情况。agent 没有依据，转。"
+        },
+        {
+          "id": "hand-04",
+          "title": "就三种情况，交给人",
+          "text": "第三种，它真的试过了，推不动了，转。"
+        }
+      ]
+    },
+    {
+      "id": "blank",
+      "title": "没写，和不行，是两回事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "blank-01",
+          "title": "没写，和不行，是两回事",
+          "text": "考试很爱考这一对。政策没写，和政策写了不行，是两回事。"
+        },
+        {
+          "id": "blank-02",
+          "title": "没写，和不行，是两回事",
+          "text": "学员买了四十天，来退款。政策上写着，三十天以内。白纸黑字，不行就是不行，照着回答，不用转人工。"
+        },
+        {
+          "id": "blank-03",
+          "title": "没写，和不行，是两回事",
+          "text": "再看另一种。学员说，我和朋友合买的一个名额，能退一半吗？你翻遍政策，没有这一条。这才叫空白，这才转。"
+        }
+      ]
+    },
+    {
+      "id": "trap",
+      "title": "这几种理由，别拿来转人工",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "trap-01",
+          "title": "这几种理由，别拿来转人工",
+          "text": "还有几个错项，你一看到就划掉。第一个，他很生气，所以转人工。生气的人，问的可能是个很简单的问题。"
+        },
+        {
+          "id": "trap-02",
+          "title": "这几种理由，别拿来转人工",
+          "text": "第二个，让模型给自己打个信心分，低了就转。它给自己打的分，很不准。"
+        },
+        {
+          "id": "trap-03",
+          "title": "这几种理由，别拿来转人工",
+          "text": "还有一种，一搜出来三个同名的学员。别挑一个看着最像的，多问一句邮箱或者订单号。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：他很生气",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：他很生气",
+          "text": "停一下，考你两句。第一句，一位学员火气很大，问的是“我的课到底几点开始”。agent 该怎么办？"
+        }
+      ],
+      "practice": {
+        "id": "angry-easy",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。先接住他的情绪，再把时间告诉他。几秒钟就解决了，比让他排队等人强。"
+          },
+          "wrong:esc": {
+            "text": "他没说要找人，问题也不难。把他转走，他反而要多等一会儿。"
+          },
+          "wrong:score": {
+            "text": "情绪打分，和这个问题难不难，没有关系。"
+          },
+          "wrong:policy": {
+            "text": "几点开始，课表上写着呢，这不是政策空白。"
+          },
+          "other": {
+            "text": "看他问的是什么，别看他多大声。"
+          },
+          "revealed": {
+            "text": "安抚一句，直接回答。生气不是转人工的理由。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：三个王伟",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：三个王伟",
+          "text": "第二句。学员说他叫王伟，要改绑定的邮箱，你一搜，出来三个王伟。接下来怎么办？"
+        }
+      ],
+      "practice": {
+        "id": "same-name",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，多问一个能认出他的信息。一句话的事，就不会改错人。"
+          },
+          "wrong:recent": {
+            "text": "最近活跃的，不一定是他。改错了，别人的账号就被动了。"
+          },
+          "wrong:human": {
+            "text": "还没到推不动的时候，你只差一个信息，问一句就有了。"
+          },
+          "wrong:all": {
+            "text": "三个一起改？那有两个人会莫名其妙登不上去。"
+          },
+          "other": {
+            "text": "你只差一个信息，想想怎么拿到它。"
+          },
+          "revealed": {
+            "text": "问他邮箱或者订单号，认准是谁，再动手。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：给每一步贴上标签",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：给每一步贴上标签",
+          "text": "我来画一遍退款流程，你看我怎么给每一步贴标签。第一步，查订单。读操作，交给模型。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：给每一步贴上标签",
+          "text": "第二步，验身份。这是门槛，程序卡住。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：给每一步贴上标签",
+          "text": "第三步，对照政策。还是模型来，prompt 里写清楚政策在哪查。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：给每一步贴上标签",
+          "text": "第四步，看金额。没超，执行。超了，程序拦下来，停在这里等人。"
+        },
+        {
+          "id": "demo-05",
+          "title": "老师演示：给每一步贴上标签",
+          "text": "第五步，人来批。带上交接单，他一看就能接着做。最后告诉学员结果，措辞交给 prompt。"
+        }
+      ]
+    },
+    {
+      "id": "slip",
+      "title": "老师演示：交接单上写什么",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "slip-01",
+          "title": "老师演示：交接单上写什么",
+          "text": "停下来等人的时候，你交过去什么？只说一句“学员有问题，请处理”，接手的人只能从头问起。"
+        },
+        {
+          "id": "slip-02",
+          "title": "老师演示：交接单上写什么",
+          "text": "我会写这几样。他是谁，报的什么课，多少钱，哪天付的。"
+        },
+        {
+          "id": "slip-03",
+          "title": "老师演示：交接单上写什么",
+          "text": "已经答应过他什么。这条最容易忘，忘了就要闹矛盾。"
+        },
+        {
+          "id": "slip-04",
+          "title": "老师演示：交接单上写什么",
+          "text": "最后，前面查过什么，为什么停在这一步。你看，接手的人，读完就能往下做。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：每一步，谁来保证",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：每一步，谁来保证",
+          "text": "现在轮到你。换一个流程，学员要更换课程。六步，一步一步看，你说谁来保证。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：每一步，谁来保证",
+          "text": "还是那一句，错一次，能不能接受？"
+        }
+      ],
+      "practice": {
+        "id": "who-guards",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "六步都贴对了。硬的地方硬，软的地方软，该有人的地方有人。"
+          },
+          "wrong:find": {
+            "text": "查一下课表，错了再查一次就行。用得着上锁吗？"
+          },
+          "wrong:verify": {
+            "text": "换错了人的课，麻烦就大了。没验身份，这一步不能放行。"
+          },
+          "wrong:tone": {
+            "text": "语气偶尔偏一点，不会出事。写进 prompt 就够了。"
+          },
+          "wrong:diff": {
+            "text": "补差价的上限，超一次就是真金白银。这种事，交给程序判断。"
+          },
+          "wrong:blank": {
+            "text": "政策里没写，模型和程序都没有依据。这时候该谁来定？"
+          },
+          "wrong:ask": {
+            "text": "他都开口要找人了，你还让模型接着聊吗？"
+          },
+          "other": {
+            "text": "问自己，错一次，能不能接受。"
+          },
+          "revealed": {
+            "text": "我贴好了。错得起的给 prompt，错不起的给程序，没依据的交给人。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：这张交接单，哪几句没用",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：这张交接单，哪几句没用",
+          "text": "第二件事。这是 agent 写给同事的一张交接单，有三句，接手的人读了也没用。你把它们点出来。"
+        }
+      ],
+      "practice": {
+        "id": "fix-the-slip",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三句都揪出来了。剩下的这几行，接手的人读完就能做，学员也不用再说一遍。"
+          },
+          "wrong:id": {
+            "text": "学员编号有用，接手的人靠它找到这个人。"
+          },
+          "wrong:money": {
+            "text": "金额和日期，是他做决定要看的，得留着。"
+          },
+          "wrong:promise": {
+            "text": "答应过什么，这条最不能删。删了，学员就得重新吵一遍。"
+          },
+          "wrong:why": {
+            "text": "为什么停在这一步，写得很清楚，留着。"
+          },
+          "other": {
+            "text": "你站在接手的人那边，读一读这句能用来干什么。"
+          },
+          "revealed": {
+            "text": "这三句都没告诉他能用的东西。换成查过什么、结果是什么，就有用了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "card",
+      "title": "判据卡：第一页",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "card-01",
+          "title": "判据卡：第一页",
+          "text": "最后收一下这五天。五个问题，你先在心里答，再点开对一对。"
+        },
+        {
+          "id": "card-02",
+          "title": "判据卡：第一页",
+          "text": "循环靠什么停？看 stop_reason。"
+        },
+        {
+          "id": "card-03",
+          "title": "判据卡：第一页",
+          "text": "什么时候上多 agent？切得干净，也值得那份钱。"
+        },
+        {
+          "id": "card-04",
+          "title": "判据卡：第一页",
+          "text": "他们怎么说话？全走 coordinator。"
+        },
+        {
+          "id": "card-05",
+          "title": "判据卡：第一页",
+          "text": "便条写什么？对象、已知、交回什么。"
+        },
+        {
+          "id": "card-06",
+          "title": "判据卡：第一页",
+          "text": "什么强制，什么交给人？你就问那句，错一次，能不能接受。"
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，你来判",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，你来判",
+          "text": "再说三个坑。第一句，绝不能发生的事，就在 prompt 里多强调几遍。不对，要用程序。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，你来判",
+          "text": "第二句，模型信心低于六十分，就转人工。也不对，它给自己打的分不准。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，你来判",
+          "text": "第三句，交接的时候，把整段聊天原样丢过去。还是不对，你要给一份整理好的。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，错一次能不能接受，决定用 prompt，还是用程序。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，转人工只看三件事。他要求了，政策没写，真的推不动了。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，交出去的时候，带上事实，带上做过什么，带上为什么停。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "第一段走完了，你已经把 agent 的骨架搭起来了。明天讲 hook，它能拦什么，拦不住什么。先做完五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "今天的两份官方内容，讲的都是怎么停下来等人。第一份看文档，第二份看代码。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二份是拿报销审批做的，和你今天画的图很像，你对照着看，特别清楚。"
+        }
+      ]
+    }
+  ]
+}
