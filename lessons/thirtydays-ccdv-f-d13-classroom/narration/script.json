@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 13 · Claude 是怎么写出答案的",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 21,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "窗口里什么都算：规则、工具定义、历史、这次的输入，还有输出",
-      "同样的问题，每次写法可能不同；要稳，靠格式、范例和校验",
-      "effort 和档位，配得上任务就好：简单的调低，难的调高"
+      "每个 token 都是抽出来的，要稳靠约束和校验，测试多跑几次",
+      "窗口装整份请求和整个回答，每轮重发历史；断了先读 stop_reason",
+      "推理按输出计费，看不到也收费；effort 配得上任务，换模型要重测"
     ],
     "quiz": [
       {
-        "id": "q1-flaky",
-        "slideId": "next",
-        "question": "A test case passes on Monday and fails on Tuesday. Nothing in the code, the prompt or the model changed. What explains it best?",
-        "questionZh": "一个用例周一过了，周二没过。代码、提示词、模型都没变。最合理的解释是？",
+        "id": "q1-sample",
+        "slideId": "flaky",
+        "question": "A team moves its refund assistant to Claude Opus 5.5 and keeps temperature set to 0 so that results repeat exactly. What happens?",
+        "questionZh": "一个团队把退款助手迁到 Claude Opus 5.5，还留着 temperature 等于 0，想让结果一模一样。会发生什么？",
         "options": [
           {
             "id": "a",
-            "label": "The API rejected Tuesday's request.",
-            "labelZh": "周二的请求被 API 拒绝了。"
+            "label": "The request runs, and results now repeat exactly on every run.",
+            "labelZh": "请求能跑，而且结果从此每次都一模一样。"
           },
           {
             "id": "b",
-            "label": "The context window became smaller overnight.",
-            "labelZh": "上下文窗口一夜之间变小了。"
+            "label": "The API rejects it with a 400 error.",
+            "labelZh": "API 直接回 400，拒绝这个请求。"
           },
           {
             "id": "c",
-            "label": "The same input can produce different outputs.",
-            "labelZh": "同样的输入，输出可能不同。"
+            "label": "The request runs, but the model quietly ignores the value.",
+            "labelZh": "请求能跑，不过模型悄悄忽略了这个值。"
           },
           {
             "id": "d",
-            "label": "Test cases expire after one day and must be recreated.",
-            "labelZh": "用例过一天就失效，要重建。"
-          }
-        ],
-        "answer": "c",
-        "explanation": "输出本来就会有变化。跑一次过了，不说明它稳，多跑几次看通过率。",
-        "explanationEn": "Output varies between runs. One pass does not prove a case is stable, so run it several times."
-      },
-      {
-        "id": "q2-tools",
-        "slideId": "window",
-        "question": "An agent has 40 tools attached. Even a one-line message costs many input tokens. Why?",
-        "questionZh": "一个 agent 挂了 40 个工具。用户只发一行字，输入 token 也很多。为什么？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Tool definitions are sent with every request.",
-            "labelZh": "工具定义每次请求都会带上。"
-          },
-          {
-            "id": "b",
-            "label": "Short messages are padded to a fixed minimum length.",
-            "labelZh": "短消息会被补到固定长度。"
-          },
-          {
-            "id": "c",
-            "label": "Output tokens are counted as input.",
-            "labelZh": "输出 token 被算成了输入。"
-          },
-          {
-            "id": "d",
-            "label": "Tools are billed only when they are called.",
-            "labelZh": "工具只在被调用时才计费。"
-          }
-        ],
-        "answer": "a",
-        "explanation": "工具的名字、说明、参数，每一轮都要发一遍。用不上的就别挂。",
-        "explanationEn": "Names, descriptions and schemas travel with every request. Attach only the tools you need."
-      },
-      {
-        "id": "q3-stable",
-        "slideId": "demo",
-        "question": "An extraction step returns valid JSON eight times out of ten. Which change is most likely to make it dependable?",
-        "questionZh": "一个提取步骤，十次里有八次 JSON 是好的。怎么改最可能让它稳下来？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Run it once and trust the result.",
-            "labelZh": "只跑一次，信它。"
-          },
-          {
-            "id": "b",
-            "label": "Use structured outputs and validate the result.",
-            "labelZh": "用结构化输出，再校验结果。"
-          },
-          {
-            "id": "c",
-            "label": "Ask the model to be less random.",
-            "labelZh": "让模型别那么随机。"
-          },
-          {
-            "id": "d",
-            "label": "Raise the output limit so that there is room for extra words.",
-            "labelZh": "调高输出上限，给多余的话留位置。"
+            "label": "The model stops thinking, so replies come back much faster.",
+            "labelZh": "模型不再推理，所以回答快了很多。"
           }
         ],
         "answer": "b",
-        "explanation": "把形状约束住，再由代码检查一遍。光靠叮嘱，稳不了。",
-        "explanationEn": "Constrain the shape and check it in code. Asking nicely does not make output dependable."
+        "explanation": "Claude 4.7 以后的模型不收 temperature、top_p、top_k，传非默认值直接 400。想稳，靠结构化输出、范例和代码校验。",
+        "explanationEn": "Newer models do not accept temperature, top_p or top_k, and a non-default value returns a 400. Stabilise output with structured outputs, examples and validation."
       },
       {
-        "id": "q4-longchat",
-        "slideId": "window",
-        "question": "A support chat gets slower and more expensive with every turn, although each question is short. What is the cause?",
-        "questionZh": "一个客服对话，每多聊一轮就更慢更贵，明明每次问得都很短。原因是什么？",
+        "id": "q2-resend",
+        "slideId": "grow",
+        "question": "A support chat with a refund assistant shows input_tokens of 1,800, 2,500, 3,300 and 4,200 on four turns. Each user message is short. Why does the input keep growing?",
+        "questionZh": "一个退款助手的客服对话，四轮的 input_tokens 依次是 1,800、2,500、3,300、4,200。每条用户消息都很短。为什么输入一直在涨？",
         "options": [
           {
             "id": "a",
-            "label": "The model learns from the chat and needs more time.",
-            "labelZh": "模型在从对话里学习，需要更多时间。"
+            "label": "The model keeps its own memory of the chat, and that memory is billed as input.",
+            "labelZh": "模型自己记着这段对话，这份记忆按输入计费。"
           },
           {
             "id": "b",
-            "label": "Short questions cost more than long ones.",
-            "labelZh": "短问题比长问题贵。"
+            "label": "The tokenizer assigns more tokens to messages that arrive later in a conversation.",
+            "labelZh": "越晚到的消息，分词器切出的 token 越多。"
           },
           {
             "id": "c",
-            "label": "The service limits speed after ten turns.",
-            "labelZh": "十轮之后服务会限速。"
+            "label": "Each answer is padded to match the length of the previous one, so the total grows.",
+            "labelZh": "每个回答都被补到和上一个一样长，所以总量在涨。"
           },
           {
             "id": "d",
-            "label": "The whole history is sent again on each turn.",
-            "labelZh": "每一轮都把全部历史重发一遍。"
+            "label": "The API is stateless, so every request carries the whole history again.",
+            "labelZh": "API 默认不记事，每次请求都把完整历史再带一遍。"
           }
         ],
         "answer": "d",
-        "explanation": "API 不记历史，每轮都要重发。聊得越长，带的东西越多。",
-        "explanationEn": "The API is stateless, so every turn resends the history, which keeps growing."
+        "explanation": "Messages API 默认是无状态的，每一轮都要把完整历史重发，所以输入逐轮变长。历史太长时，要靠压缩等办法瘦身。",
+        "explanationEn": "The Messages API is stateless by default, so each request resends the whole history and the input grows every turn. Long chats need compaction or similar."
       },
       {
-        "id": "q5-hard",
-        "slideId": "knob",
-        "question": "A planning assistant gives quick but careless answers to hard scheduling problems. Effort is set to low. What should be tried first?",
-        "questionZh": "一个排班助手，碰到难题答得很快，也很草率。effort 设的是 low。先试什么？",
+        "id": "q3-hidden",
+        "slideId": "thinkcost",
+        "question": "A team sets thinking display to omitted so that the reasoning text is not returned, hoping this lowers the bill. What is the effect on cost?",
+        "questionZh": "一个团队把 thinking 的 display 设成 omitted，不再返回推理文字，希望账单降下来。对费用有什么影响？",
         "options": [
           {
             "id": "a",
-            "label": "Raise the effort, then compare results on test cases.",
-            "labelZh": "调高 effort，再用测试用例对比。"
+            "label": "It drops, because tokens that are not shown are not generated at all.",
+            "labelZh": "会降，因为没显示的 token 压根没有生成。"
           },
           {
             "id": "b",
-            "label": "Remove the test cases.",
-            "labelZh": "把测试用例删掉。"
+            "label": "It drops, because only the visible tokens are billed as output.",
+            "labelZh": "会降，因为只有看得见的 token 才按输出计费。"
           },
           {
             "id": "c",
-            "label": "Set a lower output limit so that answers become shorter.",
-            "labelZh": "调低输出上限，让回答更短。"
+            "label": "No change. The model still thinks, and those tokens are billed as output.",
+            "labelZh": "没有变化。模型照样推理，这些 token 照样按输出计费。"
           },
           {
             "id": "d",
-            "label": "Add more tools.",
-            "labelZh": "多挂几个工具。"
+            "label": "It doubles, because the reasoning is regenerated and billed again on the next turn.",
+            "labelZh": "会翻倍，因为推理在下一轮会重新生成、重新计费。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "display 只决定你能看到什么，计费看模型内部真正想了多少。想知道花了多少，读 usage 里的 output_tokens_details.thinking_tokens。",
+        "explanationEn": "Display only changes what you can see. Billing follows the reasoning the model actually generated, which usage.output_tokens_details.thinking_tokens reports."
+      },
+      {
+        "id": "q4-toobig",
+        "slideId": "maxvswin",
+        "question": "An application sends 2.4 million tokens of documents to a model whose context window is 1M tokens. What does the API do?",
+        "questionZh": "一个应用把 240 万 token 的文档发给窗口为 1M token 的模型。API 会怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It returns a 400 error: the prompt is too long.",
+            "labelZh": "回 400 错误：prompt 太长。"
+          },
+          {
+            "id": "b",
+            "label": "It reads the first million tokens and silently drops the rest.",
+            "labelZh": "读前一百万个 token，剩下的悄悄丢掉。"
+          },
+          {
+            "id": "c",
+            "label": "It answers, then stops early with stop_reason max_tokens.",
+            "labelZh": "先回答，再以 stop_reason 为 max_tokens 提前停下。"
+          },
+          {
+            "id": "d",
+            "label": "It summarizes the oldest messages for you and carries on.",
+            "labelZh": "替你把最早的消息压成摘要，接着往下跑。"
           }
         ],
         "answer": "a",
-        "explanation": "难题给的功夫不够。调高 effort，跑一遍用例，看值不值多出来的时间和钱。",
-        "explanationEn": "The task needs more work than low effort allows. Raise it and check the gain on test cases."
+        "explanation": "输入本身就比窗口大，所有模型都直接回 400（prompt is too long）。输入装得下、写到一半窗口满了，才是 model_context_window_exceeded。",
+        "explanationEn": "If the input alone exceeds the window, every model returns a 400 (prompt is too long). Running out of window mid-reply ends with model_context_window_exceeded."
+      },
+      {
+        "id": "q5-switch",
+        "slideId": "effortvs",
+        "question": "A team switches from Claude Sonnet 5 to Claude Sonnet 5.5 and keeps its old effort setting. What should it do before shipping?",
+        "questionZh": "一个团队把 Claude Sonnet 5 换成 Claude Sonnet 5.5，旧的 effort 设置原样保留。上线前该做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Nothing. A given effort level means the same amount of thinking on every model.",
+            "labelZh": "什么也不用做。同一个档位在每个模型上的思考量都一样。"
+          },
+          {
+            "id": "b",
+            "label": "Rerun its evals at several levels, because levels are calibrated per model.",
+            "labelZh": "用评测多测几档，因为每个模型的档位校准不同。"
+          },
+          {
+            "id": "c",
+            "label": "Raise max_tokens to the maximum, because effort now sets the output length.",
+            "labelZh": "把 max_tokens 调到最大，因为 effort 现在决定输出长度。"
+          },
+          {
+            "id": "d",
+            "label": "Lower effort one step on every request, because the new model always thinks more.",
+            "labelZh": "每个请求都降一档，因为新模型总是想得更多。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "文档说 Sonnet 5.5 的档位校准和 Sonnet 5 不同，同一档的思考量不一样。换模型就重新跑评测，别照抄旧设置。",
+        "explanationEn": "The docs say Sonnet 5.5 levels are calibrated differently from Sonnet 5, so a level does not mean the same thinking. Rerun your evals on the new model."
       }
     ],
     "next": "Day 14 · 选档位，和把升级当发布"
@@ -188,16 +188,20 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "换个话题。昨天好好的用例，今天不过了。你翻遍代码，什么都没改。"
+          "text": "假如你负责一个退款工单助手，上线第一周，三条抱怨接连找上来。周二，测试组说同一张工单，周一能过，周二就不过了，谁也没改过代码。"
         },
         {
           "id": "welcome-02",
-          "text": "先别怀疑人生，也别怀疑同事。",
-          "tone": "humor"
+          "text": "周四，客服说有张工单聊到后面，回复一轮比一轮慢，月底的账单也跟着涨。周五，运营又来了：只是问一句这单能不能退，居然要等好几秒。"
         },
         {
           "id": "welcome-03",
-          "text": "今天讲 Claude 是怎么写出一个答案的。弄懂四件事，这类怪事你一眼就能说出原因。"
+          "text": "三个部门，三条抱怨，没有一条是夸奖。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-04",
+          "text": "你觉得这是同一个毛病吗？先别下结论。今天我们顺着 Claude 写出一个答案的过程，一站一站走过去，每一站解释一条抱怨。下课前，你要能对三条抱怨各说出原因，再说出该拧哪个旋钮。"
         }
       ]
     },
@@ -208,42 +212,264 @@
       "segments": [
         {
           "id": "next-01",
-          "text": "它写字，是一小块一小块往下接的，这一小块叫 token。每一步，都有好几个候选，有的可能性大，有的小。"
+          "text": "先从最底下说起。Claude 写字，不是整句整句生成的，而是一小块一小块往后接，这一小块就叫 token。"
         },
         {
           "id": "next-02",
-          "text": "你来挑几次。点一下，它接一个词。同一句开头，这次是这样，下次就换了样。"
+          "text": "token 不一定是一个字或一个词，可能是半个词，也可能是一个标点。同一段话切成多少块，还要看用的是哪一代分词器，所以别靠心算去估。"
         },
         {
           "id": "next-03",
-          "text": "所以，同样的问题问两遍，答案可以不一样。这不是坏了，它就是这么写的。"
+          "text": "想知道一段内容有多少 token，用官方的 token 计数接口去量。文档给了一个参考：现在的分词器下，一百万 token 大约是五十五万个英文单词，比老模型装得少。"
         },
         {
           "id": "next-04",
-          "text": "那能不能把随机关掉？新一点的 Claude 模型，连那个温度旋钮都不收了。要稳，得靠别的办法，等会儿做给你看。"
+          "text": "再看它怎么挑下一块。屏幕上这一排是候选，条越长，可能性越大。点一下，它就按这个可能性抽一个。"
+        },
+        {
+          "id": "next-05",
+          "text": "可能性大的更容易被抽中，可不是每次都抽中最大的。第一遍写成“你好，退款会在三天内到账”，第二遍就变成了“你好，这笔钱预计三个工作日到账”。"
+        }
+      ]
+    },
+    {
+      "id": "flaky",
+      "title": "同一个输入，两种写法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "flaky-01",
+          "text": "回到周二那条抱怨。同一张工单，同样的提示词，周一过，周二不过，代码没动，模型也没换。"
+        },
+        {
+          "id": "flaky-02",
+          "text": "原因就在上一页：每一块 token 都是从候选里抽出来的，所以同一个输入，两次写出来的话可能不一样。这不是出了故障，是它写字的方式。"
+        },
+        {
+          "id": "flaky-03",
+          "text": "你可能会想，那把随机关掉不就行了？以前的模型有 temperature、top_p、top_k 这几个旋钮可以拧。可是 Claude 4.7 以后的模型，传一个非默认的值，请求直接回 400。"
+        },
+        {
+          "id": "flaky-04",
+          "text": "用 2026 年 10 月 21 日这个版本的 API，不管传什么值都是 400。所以现在没有“关掉随机”这个开关，官方的说法是：这几个参数别传，想引导行为，就靠提示词。"
+        },
+        {
+          "id": "flaky-05",
+          "text": "就算有这个开关，写代码的人也不该赌哪一次能一模一样，得换个思路。要稳，靠的是四样：结构化输出把形状定死，范例告诉它想要的样子，代码校验结果，不对就重试。"
+        },
+        {
+          "id": "flaky-06",
+          "text": "测试也要换规矩。一个用例别只跑一次，多跑几次，看通过率，下一页我们就这么做。点点右边每一项，看它管什么，管不了什么。"
+        }
+      ]
+    },
+    {
+      "id": "tenruns",
+      "title": "同一个用例，跑十次",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "tenruns-01",
+          "text": "我拿退款工单来做个对照：从客户留言里抽出订单号和退款金额，要 JSON。先跑一次，过了。你会不会觉得，这下稳了？"
+        },
+        {
+          "id": "tenruns-02",
+          "text": "假如跑十次，页面上这十格就是可能出现的样子。有两次，JSON 外面多了一句“以下是结果”，解析器读不懂，直接失败。十次里八次通过。"
+        },
+        {
+          "id": "tenruns-03",
+          "text": "这里模型没有答错，它只是多客气了一句。可你的代码要的是纯 JSON，多一个字都读不了。一次通过看不出来，十次才露馅。"
+        },
+        {
+          "id": "tenruns-04",
+          "text": "第一样，打开结构化输出，把形状定死，输出必须符合你给的 schema。同样假如跑十次，就只剩一次翻车，这回是金额抽错了，形状已经没问题。"
+        },
+        {
+          "id": "tenruns-05",
+          "text": "第二样，加一个范例，让它看到金额该怎么抽。再来十次，画面上是全过。你看，没有谁去关随机，只是把输出约束住，再让代码检查一遍。"
+        },
+        {
+          "id": "tenruns-06",
+          "text": "还有一个细节要记住。结构化输出管的是形状，前提是它正常写完。碰到 refusal，或者被 max_tokens 截断，输出可能不符合 schema。所以先看 stop_reason 是不是 end_turn，再去解析。"
         }
       ]
     },
     {
       "id": "window",
-      "title": "这个箱子，装了多少",
+      "title": "这个箱子，装了什么",
       "phase": "讲解",
       "segments": [
         {
           "id": "window-01",
-          "text": "第二件，窗口。一次请求就是一个箱子，规则、工具定义、历史、你这句话，都往里装，连它的回答也占地方。"
+          "text": "先把箱子画出来。一次请求就是一个箱子，窗口就是这个箱子的大小，Claude 这一次能看到的一切，都得装在里面。"
         },
         {
           "id": "window-02",
-          "text": "点一下“再聊一轮”，看箱子。你只说了一句话，可前面所有的话，又重新装了一遍。"
+          "text": "最先放进去的是 system prompt，也就是你写的规则，后面是工具定义。每个工具的名字、说明和参数，都占着位置。"
         },
         {
           "id": "window-03",
-          "text": "再打开“挂四十个工具”。一个都没用，光说明书就占了一大块，而且每一轮都要付钱。"
+          "text": "接着是全部历史：每一条用户消息、每一次回答、每一个 tool_result。你发的图片和文档也算，它们同样会换算成 token。"
         },
         {
           "id": "window-04",
-          "text": "所以聊得越久越慢、越贵。还有一条顺手记住：写出来的 token，比读进去的贵。"
+          "text": "最后是这一次要写的回答。它也在箱子里，要是开着 thinking，推理的那一段也算在里面。"
+        },
+        {
+          "id": "window-05",
+          "text": "所以窗口装的不只是你输入的字，而是整份请求，加上整个回答。每次响应里的 usage 字段，会告诉你这一次一共用了多少。"
+        }
+      ]
+    },
+    {
+      "id": "grow",
+      "title": "越聊越长",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "grow-01",
+          "text": "我们来走三轮。第一轮，客户说订单到现在还没退款。请求里只有规则、工具说明和这一句话，箱子还很空。"
+        },
+        {
+          "id": "grow-02",
+          "text": "助手回了一段。第二轮，客户补上了订单号，你的代码要把第一轮的问和答，连同这一句，一起重新发过去。因为这个接口默认不记事，每次请求都得带上完整的历史。"
+        },
+        {
+          "id": "grow-03",
+          "text": "点“再聊一轮”，盯着这条色带。每聊一轮，新增的只有最右边一小块，可前面所有的内容都又装了一遍，所以越聊越慢，账单也越来越高。"
+        },
+        {
+          "id": "grow-04",
+          "text": "那一直聊下去，箱子满了会怎样？分两种。输入本身就比窗口大，请求直接回 400，提示 prompt is too long，所有模型都这样。"
+        },
+        {
+          "id": "grow-05",
+          "text": "另一种，输入装得下，可写到一半，窗口被填满了。这时 stop_reason 变成 model_context_window_exceeded。Claude 4.5 以后的模型是这样，你拿到的是被截断的内容，更早的模型则直接报错。"
+        },
+        {
+          "id": "grow-06",
+          "text": "现在大多数 Claude 模型有一百万 token 的窗口，可大不等于该塞满。token 越多，越慢越贵。文档还提醒，内容太长以后，准确度和找信息的能力会下降，这叫 context rot。"
+        },
+        {
+          "id": "grow-07",
+          "text": "所以长对话要想办法瘦身。官方首推服务端的 compaction，它会把前面的内容压成摘要，先记个名字。"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "工具说明，每次都带着",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tools-01",
+          "text": "退款助手挂了四十个工具：查订单、查物流、查政策、发邮件，每个工具都有名字、说明和参数的 schema。"
+        },
+        {
+          "id": "tools-02",
+          "text": "这些定义，每次请求都得带上，哪怕客户这一句只有“你好”。拖一下滑杆，看每一轮开头被占掉多少。"
+        },
+        {
+          "id": "tools-03",
+          "text": "一个工具都没调用，也照样占位，也照样计入输入 token。没用的工具就别挂，真要挂很多，办法是让工具延后加载，比如 tool search，第 20、21 天细讲。"
+        },
+        {
+          "id": "tools-04",
+          "text": "那开 prompt caching 呢？缓存能让重复的前缀便宜很多，可它们仍然占着窗口。缓存改的是价钱，不是位置。"
+        }
+      ]
+    },
+    {
+      "id": "maxvswin",
+      "title": "两条线，别混",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "maxvswin-01",
+          "text": "先把两个名字分清，它们听着都像“最多能写多少”。窗口是整个箱子的大小，max_tokens 是你给这一次回答划的线。"
+        },
+        {
+          "id": "maxvswin-02",
+          "text": "max_tokens 是你在请求里设的硬上限，写到这条线就停，哪怕窗口还空着一大片。这时 stop_reason 是 max_tokens，客户看到的是半句话。"
+        },
+        {
+          "id": "maxvswin-03",
+          "text": "窗口到顶是另一回事。输入加上正在写的回答，把箱子填满了。这时 stop_reason 变成 model_context_window_exceeded。回答同样被截断。"
+        },
+        {
+          "id": "maxvswin-04",
+          "text": "还有一种，输入本身就比窗口大，请求连门都进不去，直接回 400。"
+        },
+        {
+          "id": "maxvswin-05",
+          "text": "所以看到回答断了，先读 stop_reason，看是谁在说了算。前一种调高 max_tokens，后两种得缩短输入。最新这几个模型，同步接口里单次最多写 128K token，这是 max_tokens 能设的天花板。"
+        }
+      ]
+    },
+    {
+      "id": "thinking",
+      "title": "回答之前，先想一想",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "thinking-01",
+          "text": "再往下一站：thinking。Claude 动笔写答案之前，会先在心里推理一段，这一段推理会作为 thinking 块出现在响应里。"
+        },
+        {
+          "id": "thinking-02",
+          "text": "推理不是白送的。这些 token 按输出计费，也算进 max_tokens。屏幕上这条杠就是 max_tokens，先看简单的问题，推理只占了一小截。"
+        },
+        {
+          "id": "thinking-03",
+          "text": "换成复杂的退款计算，推理占了大半，答案只分到剩下的一点。要是 max_tokens 设得太小，答案写到一半就被截断。这时 stop_reason 是 max_tokens。"
+        },
+        {
+          "id": "thinking-04",
+          "text": "有人在考场上想得太久，卷子只写了开头，模型也一样。",
+          "tone": "humor"
+        },
+        {
+          "id": "thinking-05",
+          "text": "所以开着 thinking 的时候，max_tokens 要留余地。文档特别提醒：按不带推理的回答来定上限，遇到难题常常不够。"
+        },
+        {
+          "id": "thinking-06",
+          "text": "想多久，是谁定的？现在是 adaptive thinking，模型看这一次请求有多难，自己决定想不想、想多少。简单问题可能一个 thinking 块都没有。所以别写“每条回复都以 thinking 块开头”这样的代码。"
+        },
+        {
+          "id": "thinking-07",
+          "text": "新一代模型里，有的把推理一直开着，关不掉，比如 Opus 5.5 和 Fable 5.2。在 Opus 5.5 上传 disabled，会直接回 400。具体能不能关，以你用的那个模型的文档为准。"
+        }
+      ]
+    },
+    {
+      "id": "thinkcost",
+      "title": "看不到，照样收费",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "thinkcost-01",
+          "text": "很多模型默认不把推理的原文还给你，响应里的 thinking 字段是空的，或者只有一份摘要。你看屏幕上这个空字符串，就是这种情况。"
+        },
+        {
+          "id": "thinkcost-02",
+          "text": "可看不到，不等于没花钱。不管 display 设成 summarized 还是 omitted，计费都一样。计费的是模型内部真正想了多少，摘要本身不另外收钱。"
+        },
+        {
+          "id": "thinkcost-03",
+          "text": "想知道到底想了多少，读 usage 里的 thinking_tokens。它放在 output_tokens_details 下面。因为推理本来就是输出的一部分，所以它永远不会比 output_tokens 大。"
+        },
+        {
+          "id": "thinkcost-04",
+          "text": "这是排查“怎么这么贵”的第一站。可见的回答只有三行，output_tokens 却很大。多半是推理占了大头，先看它，再决定调 effort 还是调 max_tokens。"
+        },
+        {
+          "id": "thinkcost-05",
+          "text": "还有一个规矩，和工具有关。你把 tool_result 送回去的时候，要把整个 thinking 块原样带上。里面的 signature 一个字都别改。因为 API 靠这个签名，验证它确实是模型写的。"
+        },
+        {
+          "id": "thinkcost-06",
+          "text": "新一轮用户消息进来以后，旧的推理块要不要留，由模型决定：有的自动保留，有的自动去掉。你不用自己剪，原样传回去，API 会处理。"
         }
       ]
     },
@@ -254,19 +480,62 @@
       "segments": [
         {
           "id": "knob-01",
-          "text": "第三件，effort，就是这一次让它花多少功夫。拖一下，从低到高，看时间和效果。"
+          "text": "三条抱怨里的最后一条，简单题要等好几秒，该轮到 effort 了。effort 是你在 output_config 里设的一个值。它的意思是：这一次请求，希望 Claude 在整个回答上花多少功夫。"
         },
         {
           "id": "knob-02",
-          "text": "给工单分五类，这么简单的活，拉到最高，时间翻着跟头涨，对的还是那些。"
+          "text": "一共五档：low、medium、high、xhigh、max。先拿“这单能不能退”这种简单活，把滑杆从 low 拖到 max，你看，答案一直没变，时间却一路往上涨。"
         },
         {
           "id": "knob-03",
-          "text": "换成排三十个人的班，拉到最低，秒回，可漏了两个人的休假。"
+          "text": "换成难的：一位客户的退款牵涉三张订单、两种货币，要算出该退多少。拉到 low，很快就回了，可漏掉了一项运费。拉到 high，才算清楚。"
         },
         {
           "id": "knob-04",
-          "text": "它回答之前会先想，想的过程也算输出，也花钱。所以不是越高越好，是配得上就好。"
+          "text": "每一档大概管什么？low 最省，适合简单任务和子任务。medium 在速度、成本和质量之间折中。high 给复杂推理和难的代码。"
+        },
+        {
+          "id": "knob-05",
+          "text": "xhigh 是为超过半小时的长任务准备的，max 不设限，往往只多一点点提升，却又慢又贵。所以不是越高越好，是配得上就好。"
+        },
+        {
+          "id": "knob-06",
+          "text": "effort 管的不只是 thinking，而是所有输出 token：回答的文字，还有工具调用的参数。低档会更少调用工具、话更精简，高档会多调几次，也解释得更细。"
+        },
+        {
+          "id": "knob-07",
+          "text": "还有一点要记牢，它是一种信号，不是硬上限。low 的时候碰到足够难的题，它照样会想，只是比高档想得少。真想卡死上限，那是 max_tokens 的事。"
+        }
+      ]
+    },
+    {
+      "id": "effortvs",
+      "title": "三个旋钮，各管什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "effortvs-01",
+          "text": "现在手边有好几个旋钮，容易混。effort 管的是花多少功夫，max_tokens 管的是最多写多少，换模型管的是整体能力和价格。"
+        },
+        {
+          "id": "effortvs-02",
+          "text": "看到又慢又贵，多半是简单任务配得太用力，先降 effort。碰到回答被截断，要先看那些回答需不需要推理：需要，就调高 max_tokens；其实是想多了，就调低 effort。"
+        },
+        {
+          "id": "effortvs-03",
+          "text": "难任务答得草率，先把 effort 往上调，再测一遍。调到更高还不够，才考虑换更强的模型。文档对 Opus 5.5 的建议就是这样：评测在更高 effort 下还是不行，再去看 Fable 5.2。"
+        },
+        {
+          "id": "effortvs-04",
+          "text": "反过来，任务简单、量又大，换成 Haiku 5.5 这类又快又便宜的模型，往往比硬压一个大模型更合适。"
+        },
+        {
+          "id": "effortvs-05",
+          "text": "有个坑：换了模型，档位的意思会变。Opus 5.5 默认 medium，Sonnet 5.5 默认 high。文档还特别说，Sonnet 5.5 的档位校准和 Sonnet 5 不同。所以换模型要重新跑评测，不能照抄旧设置。"
+        },
+        {
+          "id": "effortvs-06",
+          "text": "想让回答写得短一点，别指望 effort，那是提示词的事。文档在 Opus 5 和 Fable 5.2 上都提醒过，改 effort 不一定能让回复变短。点一点，看每件事该找哪个旋钮。"
         }
       ]
     },
@@ -277,26 +546,30 @@
       "segments": [
         {
           "id": "match-01",
-          "text": "来，四种怪事，你对上原因。都是考题里的样子。"
+          "text": "来，你把几件怪事对上原因，都是考题里的样子。四个格子：每次写法不同，每次都重发，功夫没配对，到顶被截断。"
         },
         {
           "id": "match-02",
-          "text": "时过时不过，是每次写法不同。越聊越慢，是历史在变长。简单题等半天，是功夫花多了。"
+          "text": "点一件，选一个格子，选错了会抖一下。拿不准的时候，先问自己：这件事是每次请求都会有的，还是只在某一次出现？"
         },
         {
           "id": "match-03",
-          "text": "话说一半断了，是碰到输出上限，去看 stop_reason。你看，绕回第四天了。"
+          "text": "最后一个格子里的事，要先去读 stop_reason。看它是 max_tokens，修法是放宽上限。要是 model_context_window_exceeded，就得缩短输入。"
         }
       ]
     },
     {
       "id": "check",
-      "title": "只分五类，要等好几秒",
+      "title": "只问能不能退，要等好几秒",
       "phase": "提问",
       "segments": [
         {
           "id": "check-01",
-          "text": "一个工单分类服务，只分五类。用户说，每次都要等好几秒。一看配置，最强的档位，effort 也开得很高。你怎么改？"
+          "text": "回到周五那条抱怨。退款助手只负责判断这单能不能退，用的是最强的档位，effort 也开得很高，运营说每次要等好几秒。"
+        },
+        {
+          "id": "check-02",
+          "text": "四个改法，你选哪个？选之前先想想，时间到底花在哪儿了。"
         }
       ],
       "practice": {
@@ -307,43 +580,74 @@
             "text": "对。后半句最要紧：换完跑一遍用例，准确率没掉，才算改好。不测就降，是在赌。"
           },
           "wrong:stream": {
-            "text": "流式让等待看着短一点，可它还是在为一道简单题想半天。能不能让它别想那么多？"
+            "text": "流式能让等待看着短一点，可它还是在为一道简单题想半天。能不能让它别想那么多？"
           },
           "wrong:examples": {
-            "text": "范例能帮它分得更准，可现在的问题是慢。时间花在哪儿了？"
+            "text": "范例能帮它判得更准，可现在的问题是慢。时间花在哪儿了？"
           },
           "wrong:limit": {
-            "text": "上限再大，也不会更快。它慢，是因为想得太多。"
+            "text": "上限再大，也不会更快。它慢，是因为功夫花多了，不是因为写不下。"
           },
           "other": {
             "text": "差一点。想想刚才那根滑杆，简单的活，该拉到哪儿？"
           },
           "revealed": {
-            "text": "答案是 B。调低 effort，或者换快一点的档位，再用测试用例确认准确率。"
+            "text": "答案是 B。调低 effort，或者换快一点的模型，再用测试用例确认准确率没掉。"
           }
         }
       }
     },
     {
-      "id": "demo",
-      "title": "同一个用例，跑十次",
-      "phase": "演示",
+      "id": "exam",
+      "title": "考试怎么考：先看材料",
+      "phase": "讲解",
       "segments": [
         {
-          "id": "demo-01",
-          "text": "我拿一个用例，从留言里抽退款金额和订单号，要 JSON。先跑一次，过了。你会以为它稳了，对吧？"
+          "id": "exam-01",
+          "text": "看一份考试里常见的材料：一次请求的配置，加上响应里的 usage。模型是 Opus 5.5，max_tokens 是 2000，effort 是 high。"
         },
         {
-          "id": "demo-02",
-          "text": "跑满十次。有两次，JSON 外面多了一句“以下是结果”，解析就失败了。十次里，八次通过。"
+          "id": "exam-02",
+          "text": "响应的 stop_reason 是 max_tokens，可见的回答只有半句话。再看 usage：输入 3200，输出正好 2000。其中 thinking_tokens 有 1900。"
         },
         {
-          "id": "demo-03",
-          "text": "我加第一样，结构化输出，形状先定死。再加第二样，一个范例。再跑十次，全过。"
+          "id": "exam-03",
+          "text": "先别急着选。把这几行读成一个故事：输入才三千多，窗口有一百万，离满还远；output_tokens 刚好等于上限，说明它是被你设的线拦住的。"
         },
         {
-          "id": "demo-04",
-          "text": "你注意，我没有去关什么随机。我把输出约束住，再加上校验，它就稳了。"
+          "id": "exam-04",
+          "text": "而且 2000 里有 1900 花在推理上，答案只分到一百来个。题干最后问 most likely explanation 和 best fix。意思是最可能的原因，加上最好的修法，两样都要对。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "选项是英文的，我们一个个用中文过。先看第一个：the context window was full，窗口满了，得缩短输入。看着像对的。"
+        },
+        {
+          "id": "options-02",
+          "text": "可材料里输入才三千多，窗口有一百万，离满差得远。窗口真满了，结束原因得是 model_context_window_exceeded。材料里写的是 max_tokens，对不上。"
+        },
+        {
+          "id": "options-03",
+          "text": "第二个：thinking tokens are free，不占 max_tokens。这个想法很诱人，可它说反了。推理 token 按输出计费，也算进 max_tokens，材料里的 1900 个就是它们。"
+        },
+        {
+          "id": "options-04",
+          "text": "第三个：推理花掉了大部分预算，撞上 max_tokens，该调高上限，或者调低 effort。这个对。两种修法对应两种情况：需要推理，就放宽上限；其实想多了，就降一档。"
+        },
+        {
+          "id": "options-05",
+          "text": "第四个：被限速了，等一等再试。限速会返回 429 错误，而不是半句话加一个 max_tokens，所以对不上。"
+        },
+        {
+          "id": "options-06",
+          "text": "以后遇到这类题，就这么读。先看 stop_reason，再看 output_tokens 和 thinking_tokens。最后核对窗口和上限，点点每个选项，看看原因。"
         }
       ]
     },
@@ -354,11 +658,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你。挑一个你应用里的用例，想好什么样算对，再定跑几次。"
+          "text": "现在轮到你的用例。挑一个你应用里的，想好什么样算对，再定跑几次。"
         },
         {
           "id": "practice-02",
-          "text": "最后用自己的话写一句，想让结果稳，你会靠什么？"
+          "text": "真做的时候，先跑十次记下通过几次，再加结构化输出和一个范例，代码里再校验一遍，然后再跑十次。两个数字放在一起，比讲多少道理都管用。"
+        },
+        {
+          "id": "practice-03",
+          "text": "页面上这四步，帮你把想法写清楚。写完以后，今晚就可以去跑。"
         }
       ],
       "practice": {
@@ -372,13 +680,13 @@
             "text": "跑一次，可能刚好碰上对的那次。想看它稳不稳，得多来几次。"
           },
           "wrong:fix": {
-            "text": "叮嘱和手气，都稳不了它。想想刚才我加的那两样东西。"
+            "text": "叮嘱和手气，都稳不了它。想想刚才我加的那两样东西，再加上代码这一道关。"
           },
           "wrong:window": {
-            "text": "再想想那个箱子，这些东西里，有没有哪样是不装进去的？"
+            "text": "再想想那个箱子，这些东西里，有没有哪样是根本没发出去的？"
           },
           "other": {
-            "text": "回想一下那十个格子，是什么让最后两个红的变绿了？"
+            "text": "回想一下那十个格子，是什么让最后几个红的变绿了？"
           },
           "revealed": {
             "text": "你看我这一份。抽订单号和金额，跑十次，加结构化输出和范例，代码再查一遍。"
@@ -387,21 +695,48 @@
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三个想当然",
+      "id": "traps",
+      "title": "同事的三条建议",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "翻过来看三个想当然。第一个，跑一次过了，就算过了。我们刚才看到了，十次里有两次会翻车。"
+          "id": "traps-01",
+          "text": "假如工程师小周给退款助手提了一个优化，评论区留了三条建议。现在你来当审阅的人，一条条改成对的。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二个，工具挂着，反正没用就不要钱。每一轮都在付说明书的钱。"
+          "id": "traps-02",
+          "text": "第一条：把 temperature 设成 0，输出就稳了。新一代模型会直接回 400，改成结构化输出、范例和代码校验，再多跑几次看通过率。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三个，什么活都开最高。贵，慢，简单的活一点没变好。"
+          "id": "traps-03",
+          "text": "第二条：把 max_tokens 调到最大，窗口就变大了，能多装历史。窗口多大是模型定的，max_tokens 只管这一次最多写多少，历史太长，要靠压缩这类办法。"
+        },
+        {
+          "id": "traps-04",
+          "text": "第三条：把推理设成 omitted，看不到就不用付钱。看不到只是不显示，推理的 token 照样按输出计费，想查就读 thinking_tokens。"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "三条抱怨，你来说",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "recap-01",
+          "text": "三条抱怨还挂在这里。你先对着第一条说出来：它是哪个机制，该怎么改？说完，再点开对答案。"
+        },
+        {
+          "id": "recap-02",
+          "text": "第一条，时过时不过。原因是每个 token 都是抽出来的，同一个输入两次可能不同。修法是结构化输出、范例和代码校验，测试多跑几次看通过率。"
+        },
+        {
+          "id": "recap-03",
+          "text": "第二条，越聊越慢。原因是每一轮都把全部历史、工具说明重发一遍，输入越来越长。修法是把没用的工具撤掉，长对话做压缩，必要时重开话题。"
+        },
+        {
+          "id": "recap-04",
+          "text": "第三条，简单题等好几秒。原因是 effort 配得太高，推理的 token 也要时间。修法是调低 effort 或换更快的模型，再用用例确认准确率没掉。"
         }
       ]
     },
@@ -412,19 +747,15 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "带走三句话。第一句，窗口里什么都算，工具说明、历史，全占地方。"
+          "text": "串起来讲一遍。Claude 一块一块往后接，每一块都是抽出来的，所以同样的输入可能不同，稳要靠约束和校验。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，每次写法可能不同，要稳，靠格式、范例、校验。"
+          "text": "箱子里装的是整份请求加整个回答，推理也在里面，看不到也收费。窗口和 max_tokens 是两条线，断了先读 stop_reason。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，effort 配得上任务就好。"
-        },
-        {
-          "id": "wrap-04",
-          "text": "你先做五道小题。明天讲怎么选档位，还有，模型升级这件事，为什么不能一拍脑袋就换。"
+          "text": "effort 是配得上任务的信号，不是上限，换了模型要重新测。下面做五道小题，明天讲怎么选档位，还有，为什么模型升级不能一拍脑袋就换。"
         }
       ]
     }

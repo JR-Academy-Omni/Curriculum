@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 15 · 读懂账单，放对缓存断点",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 25,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "usage 四个数：没走缓存的输入、写缓存、读缓存、输出。先找大头",
-      "缓存看前缀：工具、system、messages，从头开始一字不差才算命中",
-      "稳定的放前面，会变的放后面；一直不命中，就去前缀里找会变的东西"
+      "usage 里的 input_tokens 只是断点后面那一截，总输入要把三个输入字段加起来",
+      "写缓存贵一点，读缓存便宜很多；读得够多才赚，只用一次的前缀，缓存反而更贵",
+      "断点放在最后一块不变的内容后面，会变的挪到断点之后；读缓存是零，就去前缀里找"
     ],
     "quiz": [
       {
-        "id": "q1-layers",
-        "slideId": "breaks",
-        "question": "A request has tool definitions that rarely change, a manual updated weekly, and a customer profile that changes per session. Which caching layout fits best?",
-        "questionZh": "一个请求里，工具定义几乎不变，手册每周更新，客户资料每次会话都变。缓存怎么放最合适？",
+        "id": "q1-total",
+        "slideId": "fields",
+        "question": "A response reports input_tokens 120, cache_creation_input_tokens 0, cache_read_input_tokens 18,000 and output_tokens 300. How many input tokens did the model process for this request?",
+        "questionZh": "一次回答的 usage：input_tokens 120，cache_creation_input_tokens 0，cache_read_input_tokens 18,000，output_tokens 300。这次请求，模型一共处理了多少输入 token？",
         "options": [
           {
             "id": "a",
-            "label": "Put the profile first so that it is always fresh.",
-            "labelZh": "把客户资料放最前面，保证是新的。"
+            "label": "120",
+            "labelZh": "120"
           },
           {
             "id": "b",
-            "label": "Breakpoints after the tools and after the manual; profile last.",
-            "labelZh": "工具后面一个断点，手册后面一个，客户资料放最后。"
+            "label": "18,000",
+            "labelZh": "18,000"
           },
           {
             "id": "c",
-            "label": "No caching at all, because one of the three parts changes every session.",
-            "labelZh": "完全不用缓存，因为有一块每次都变。"
+            "label": "18,120",
+            "labelZh": "18,120"
           },
           {
             "id": "d",
-            "label": "One breakpoint after the profile.",
-            "labelZh": "只在客户资料后面放一个断点。"
-          }
-        ],
-        "answer": "b",
-        "explanation": "从稳到变往后排，每段末尾一个断点。手册更新了，工具那一段还能命中。",
-        "explanationEn": "Order the parts from stable to changing and mark each stable part. A manual update then keeps the tools cached."
-      },
-      {
-        "id": "q2-output",
-        "slideId": "bill",
-        "question": "Usage shows that output tokens are 80 percent of a service's cost, and cache reads already work well. What should the team work on?",
-        "questionZh": "账单显示，输出占了费用的 80%，缓存命中已经很好。团队该从哪下手？",
-        "options": [
-          {
-            "id": "a",
-            "label": "More cache breakpoints.",
-            "labelZh": "再加缓存断点。"
-          },
-          {
-            "id": "b",
-            "label": "A larger context window.",
-            "labelZh": "换更大的上下文窗口。"
-          },
-          {
-            "id": "c",
-            "label": "Shorter, fixed-format answers.",
-            "labelZh": "让回答更短、格式固定。"
-          },
-          {
-            "id": "d",
-            "label": "Sending the same request twice to warm the cache.",
-            "labelZh": "同一个请求发两遍，把缓存焐热。"
+            "label": "18,420, counting the output tokens too",
+            "labelZh": "18,420，把输出也算进去"
           }
         ],
         "answer": "c",
-        "explanation": "大头是输出，就从输出省。缓存省的是输入，这里已经没多少可省了。",
-        "explanationEn": "Most of the cost is output, so make the output shorter. Caching only helps with input."
+        "explanation": "总输入是三个输入字段相加：120 加 0 加 18,000，等于 18,120。输出不算输入。input_tokens 只是断点后面那一截。",
+        "explanationEn": "Total input is input_tokens plus cache_creation_input_tokens plus cache_read_input_tokens, so 18,120. Output tokens are not input, and input_tokens alone covers only what follows the last breakpoint."
       },
       {
-        "id": "q3-order",
-        "slideId": "prefix",
-        "question": "A team adds one new tool in the middle of the tool list. The next request misses the cache completely. Why?",
-        "questionZh": "团队在工具列表中间加了一个新工具。下一个请求缓存全没命中。为什么？",
+        "id": "q2-once",
+        "slideId": "estimate",
+        "question": "A team marks a 10,000-token prefix for a 5-minute cache, but every prefix is used by one request and never again. Compared with no caching, the input cost is:",
+        "questionZh": "团队给一段一万 token 的前缀标了五分钟缓存，可每段前缀只有一次请求用到，之后再没出现过。和不用缓存比，输入费用会：",
         "options": [
           {
             "id": "a",
-            "label": "Tools come first in the prefix, so everything after them changed too.",
-            "labelZh": "工具排在前缀最前面，后面的全都跟着变了。"
+            "label": "Higher: the write costs 1.25 times and nothing is read.",
+            "labelZh": "更高：写入是 1.25 倍，又没有任何读取。"
           },
           {
             "id": "b",
-            "label": "Tools can never be cached.",
-            "labelZh": "工具永远不能缓存。"
+            "label": "The same, since breakpoints cost nothing.",
+            "labelZh": "一样，因为断点本身不收费。"
           },
           {
             "id": "c",
-            "label": "The cache allows only ten tools.",
-            "labelZh": "缓存最多允许十个工具。"
+            "label": "Lower, because writes are cheaper than normal input.",
+            "labelZh": "更低，因为写入比普通输入便宜。"
           },
           {
             "id": "d",
-            "label": "The new tool has no description, so the API turns caching off.",
-            "labelZh": "新工具没有说明，API 就关掉了缓存。"
+            "label": "Lower by about 90 percent, as cache reads cost 0.1 times.",
+            "labelZh": "低大约九成，因为读缓存只要 0.1 倍。"
           }
         ],
         "answer": "a",
-        "explanation": "顺序是工具、system、messages。前面动一个字，后面都要重写。",
-        "explanationEn": "The order is tools, system, messages. A change near the front invalidates everything behind it."
+        "explanation": "断点本身不收费，可写入要付 1.25 倍。没有人来读，就一次便宜都没占到，账单比不用缓存还高。",
+        "explanationEn": "Breakpoints themselves are free, but a 5-minute write costs 1.25 times the base input price. With no reads there is no saving, so the bill ends up higher."
       },
       {
-        "id": "q4-short",
+        "id": "q3-parallel",
         "slideId": "zero",
-        "question": "A 300-token system prompt is marked for caching. There is no error, but cache reads and writes are both 0. What is the most likely reason?",
-        "questionZh": "一段 300 token 的 system prompt 标了缓存。没报错，但缓存的读和写都是 0。最可能的原因是？",
+        "question": "Ten identical requests are sent at the same moment, and the first one has not started responding yet. Almost all of them show cache_read_input_tokens 0. What is the likely cause?",
+        "questionZh": "十个前缀完全相同的请求同时发出，第一个还没开始返回。几乎所有请求的 cache_read_input_tokens 都是 0。最可能的原因是什么？",
         "options": [
           {
             "id": "a",
-            "label": "The API key has no permission to use caching.",
-            "labelZh": "API key 没有缓存权限。"
+            "label": "Cache entries are never shared between requests.",
+            "labelZh": "缓存记录从来不在请求之间共用。"
           },
           {
             "id": "b",
-            "label": "The cache was full.",
-            "labelZh": "缓存满了。"
+            "label": "Parallel requests are blocked from reading caches.",
+            "labelZh": "并行请求不允许读缓存。"
           },
           {
             "id": "c",
-            "label": "Caching works only for messages written in English.",
-            "labelZh": "缓存只对英文消息有效。"
+            "label": "The prefix was shorter than the minimum length.",
+            "labelZh": "前缀没到最低长度。"
           },
           {
             "id": "d",
-            "label": "The prefix is below the minimum length.",
-            "labelZh": "前缀没到最低长度。"
+            "label": "An entry exists only after the first response starts, so wait for it.",
+            "labelZh": "记录要等第一个响应开始才有，应该先等它。"
           }
         ],
         "answer": "d",
-        "explanation": "每个模型都有最低可缓存长度，不够长就照常处理，不缓存，也不报错。",
-        "explanationEn": "Each model has a minimum cacheable length. Shorter prefixes are processed without caching and without an error."
+        "explanation": "缓存记录要等第一个响应开始以后才可用。想让并行请求命中，先等第一个开始返回，再发其余的。",
+        "explanationEn": "A cache entry becomes available only after the first response starts. To get hits on parallel requests, wait for that first response before sending the rest."
       },
       {
-        "id": "q5-growing",
-        "slideId": "breaks",
-        "question": "A long chat reuses its whole history on each turn. Where should the cache breakpoint go?",
-        "questionZh": "一个很长的对话，每轮都要重复带上全部历史。缓存断点该放哪？",
+        "id": "q4-ttl",
+        "slideId": "ttl",
+        "question": "A back-office tool sends one request every 12 minutes during working hours. Each request starts with the same 25,000-token policy document. Which change stops it from rewriting the cache every time?",
+        "questionZh": "一个后台工具上班时间每 12 分钟发一次请求，每次开头都是同一份两万五千 token 的制度文档。怎么改，才不会每次都重写缓存？",
         "options": [
           {
             "id": "a",
-            "label": "At the end of the latest message, moving forward each turn.",
-            "labelZh": "放在最新一条消息末尾，每轮往后挪。"
+            "label": "Add a fourth breakpoint after the user question.",
+            "labelZh": "在用户问题后面再加第四个断点。"
           },
           {
             "id": "b",
-            "label": "Only after the first message, and it should never move again.",
-            "labelZh": "只放在第一条消息后面，再也不动。"
+            "label": "Use the 1-hour duration on the policy block.",
+            "labelZh": "给制度文档那块用一小时的缓存。"
           },
           {
             "id": "c",
-            "label": "Before the tools.",
-            "labelZh": "放在工具前面。"
+            "label": "Move the policy text into the user message each time.",
+            "labelZh": "每次把制度文本挪进用户消息里。"
           },
           {
             "id": "d",
-            "label": "Nowhere, because chats cannot be cached.",
-            "labelZh": "不放，对话没法缓存。"
+            "label": "Raise max_tokens so that each response takes longer.",
+            "labelZh": "调大 max_tokens，让每次回答更久。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "默认寿命五分钟，间隔十二分钟，每次都已经过期。一小时版写入贵一些，可一次写入能撑过好几次请求。",
+        "explanationEn": "The default lifetime is 5 minutes, so a 12-minute gap always finds the entry expired. The 1-hour duration costs more to write but survives many requests."
+      },
+      {
+        "id": "q5-choice",
+        "slideId": "zero",
+        "question": "Between two requests with the same tools, system prompt and messages, a developer changes tool_choice from auto to a specific tool. What happens to the cached prefix?",
+        "questionZh": "两次请求的工具、system、消息都一样，开发者只把 tool_choice 从 auto 改成指定某个工具。缓存的前缀会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tools and system stay cached; the messages part is rewritten.",
+            "labelZh": "工具和 system 仍然命中，只有 messages 部分重写。"
+          },
+          {
+            "id": "b",
+            "label": "Everything is invalidated, tools included.",
+            "labelZh": "全部失效，包括工具。"
+          },
+          {
+            "id": "c",
+            "label": "Nothing changes, because tool_choice is not part of the prompt.",
+            "labelZh": "没有变化，因为 tool_choice 不属于提示词。"
+          },
+          {
+            "id": "d",
+            "label": "Only the system prompt is invalidated.",
+            "labelZh": "只有 system 失效。"
           }
         ],
         "answer": "a",
-        "explanation": "断点跟着对话往后走，前面那些说过的话，每一轮都能从缓存里读。",
-        "explanationEn": "A moving breakpoint lets each turn read the earlier conversation from the cache."
+        "explanation": "按文档的失效表，tool_choice 只影响 messages 那一层，tools 和 system 的缓存还在。",
+        "explanationEn": "In the invalidation table, a tool_choice change affects only the messages level. The tools and system caches remain valid."
       }
     ],
     "next": "Day 16 · 长会话：先裁，再压"
@@ -188,15 +188,59 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "账单来了，比上个月贵。会议室里马上有人说，“上缓存！”。"
+          "text": "周一的会上，财务把账单投到大屏幕上，这个月 Claude 的费用，比上个月高了一大截。话音刚落，后排有人喊：“上缓存！”"
         },
         {
           "id": "welcome-02",
-          "text": "先坐下。钱花在哪儿还没看呢，药就开好了？"
+          "text": "喊得很有底气，可我想请你先看一张 usage。这是客服应用的一次回答，没走缓存的输入两万零二百，写缓存零，读缓存零，输出四百。"
         },
         {
           "id": "welcome-03",
-          "text": "今天先看账单，再放缓存。下课带走一份你自己的账，和一个放对了的断点。"
+          "text": "这个应用的做法很朴素：每次提问，都把同一本产品手册原样带上。手册两万 token，是我们为了好算而设的数，后面所有的账，都用这一套数字。"
+        },
+        {
+          "id": "welcome-04",
+          "text": "后排那位同事的做法，有点像没量尺寸就先订西装，也许合身，也许袖子短一截。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-05",
+          "text": "所以今天顺着账单走一遍。先读 usage，再算缓存省多少，然后学放断点，最后学查它不命中。下课的时候，我们回到这间会议室，投那一票。"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "title": "usage 里的四个数",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "fields-01",
+          "text": "每个回答里都带着一个 usage，里面四个数。屏幕上这四个标签，你点哪个，就看哪个字段。先从 input_tokens 说起，因为它最容易被读错。"
+        },
+        {
+          "id": "fields-02",
+          "text": "这个名字叫输入，听起来像你发出去的全部。其实它只是最后一个断点后面的那一截。我们的手册后面放了断点，所以它只装着那句两百 token 的问题。"
+        },
+        {
+          "id": "fields-03",
+          "text": "第二个是 cache_creation_input_tokens，这次写进缓存的部分。手册第一次出现，两万 token 就记在这里。写缓存比普通输入贵：五分钟的缓存是 1.25 倍，一小时的缓存是 2 倍。"
+        },
+        {
+          "id": "fields-04",
+          "text": "第三个是 cache_read_input_tokens，从缓存里读出来的部分，也是最便宜的。大多数模型按基础输入价的 0.1 倍算。有几个模型更低，比如 Sonnet 5.5 是 0.05 倍，具体看文档里的价格表。"
+        },
+        {
+          "id": "fields-05",
+          "text": "第四个是 output_tokens，输出，连 thinking 也算在里面。它按输出价算，文档里那几张价格表，输出价大约是输入价的五倍。缓存对输出一点作用也没有。"
+        },
+        {
+          "id": "fields-06",
+          "text": "那这一次请求，模型一共读了多少输入？三个输入字段加起来：没走缓存的，加写进去的，加读出来的。这次是两百，加零，加两万，一共两万零两百。"
+        },
+        {
+          "id": "fields-07",
+          "text": "要是你只盯着 input_tokens，就会看到两百，以为这次只花了两百个 token 的钱。真相是，那两万个在读缓存那一格里，只是价格低了很多。这个误读，是考试里最爱挖的坑。"
         }
       ]
     },
@@ -207,19 +251,94 @@
       "segments": [
         {
           "id": "bill-01",
-          "text": "每次回答里都带着一个 usage，四个数：没走缓存的输入，写进缓存的，从缓存读的，还有输出。"
+          "text": "回到会议室。动手之前，先看哪一根最高，药要下在最高的那一根上。屏幕上是三个服务的账单，我们一个一个对。"
         },
         {
           "id": "bill-02",
-          "text": "三个服务，三张账单。你先看哪根最高，再选办法。第一个，同一本手册每次都带，大头是输入，上缓存。"
+          "text": "第一个是手册问答，就是我们的客服应用。输入那根高得吓人，而且是同一本手册一遍遍重复。重复的前缀，对症的药就是缓存。"
         },
         {
           "id": "bill-03",
-          "text": "第二个，大头是输出，报告写得太长。缓存做得再好也没用，让它写短点。"
+          "text": "第二个是写周报，每份要写三千字。这回输出最高，输入反倒很矮。缓存帮不上忙，该做的是限定回答的格式和长度，或者把 effort 调低，让它少想一点。"
         },
         {
           "id": "bill-04",
-          "text": "第三个，量特别大，又没人在等。批处理，半价。你看，大头不一样，药就不一样。"
+          "text": "第三个是夜间打标签，每天四万张，没人守在旁边等。这种活可以丢给批处理，所有用量按标准价的一半算，代价是结果不会马上回来。"
+        },
+        {
+          "id": "bill-05",
+          "text": "还有两种药，柱子上看不出来。简单的活用了最大的模型，比如只给工单分类，可以换小一档，再用评估确认质量没掉。对话越滚越长，留给明天讲。"
+        },
+        {
+          "id": "bill-06",
+          "text": "三个服务统统上缓存，总不会错吧？会错。药不对症，白花力气，有时还要多花钱，下一页就来算。"
+        }
+      ]
+    },
+    {
+      "id": "estimate",
+      "title": "动手之前，先估一估",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "estimate-01",
+          "text": "决定上缓存之前，先估一下能省多少。因为写缓存要多收钱，省得不多的时候，折腾一场不划算。"
+        },
+        {
+          "id": "estimate-02",
+          "text": "公式不长。省下的钱，等于缓存的 token 数，乘以读的次数，再乘以读比普通输入便宜的差价。最后要减掉写缓存多收的那一份。"
+        },
+        {
+          "id": "estimate-03",
+          "text": "代进我们的手册。拿输入价每百万 token 三美元的模型来算。普通输入三美元，读缓存零点三美元，差价二点七美元。写五分钟缓存三点七五美元，多零点七五。"
+        },
+        {
+          "id": "estimate-04",
+          "text": "单位别搞错，价格是每百万 token，手册只有两万。两万是一百万的五十分之一，所以读一次省 2.7 美元的五十分之一，也就是 5.4 美分。写一次多付 0.75 的五十分之一，是 1.5 美分。"
+        },
+        {
+          "id": "estimate-05",
+          "text": "一次写入的加价，读一次就赚回来了，还剩 3.9 美分。我们的客服应用每一千次请求，设有二十次因为过期要重写，其余九百八十次读。省下的是 980 乘 5.4 美分，再减 20 乘 1.5 美分。"
+        },
+        {
+          "id": "estimate-06",
+          "text": "算下来约 52.6 美元。连四百 token 的回答在内，不用缓存是 66.6 美元，加了缓存是 14 美元左右。"
+        },
+        {
+          "id": "estimate-07",
+          "text": "可要是前缀只用一次，就像花钱租了个储物柜，东西存进去，再也没人来取。",
+          "tone": "humor"
+        },
+        {
+          "id": "estimate-08",
+          "text": "这时候缓存反而更贵，白付了 1.25 倍的写入价。所以先估，再动手。你点一点这一页，看读几次才回本。"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "缓存到底是什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "how-01",
+          "text": "缓存是什么？说白了，就是把已经算过的一大段开头存下来。下次请求的开头一模一样，就直接接着用，不必从头再读一遍。"
+        },
+        {
+          "id": "how-02",
+          "text": "这段开头有固定的顺序：先是 tools，再是 system，最后是 messages。三块拼成一条长长的前缀，缓存按这条前缀来对。"
+        },
+        {
+          "id": "how-03",
+          "text": "对的标准很死板：从第一个字开始，一直到断点为止，一字不差，才算命中。多一个空格，也是另一条前缀，这次就要重新写。"
+        },
+        {
+          "id": "how-04",
+          "text": "为什么这么死板？因为存下来的，是模型读完这段前缀之后的计算结果。开头变了，后面接着的结果就全用不上了。"
+        },
+        {
+          "id": "how-05",
+          "text": "点一点这几个流程。第一次没有记录，从头处理再写进去。第二次开头相同，直接读，只处理新问题。差一个空格的那次，整条重算。"
         }
       ]
     },
@@ -230,61 +349,283 @@
       "segments": [
         {
           "id": "prefix-01",
-          "text": "缓存怎么算命中？看前缀。顺序是固定的：工具、system、messages。从头开始，一字不差，才算。"
+          "text": "来试一试这列火车。五节车厢，从左到右：工具、system、手册、历史、这次的问题。你点任意一节，把它改一个字，看后面的车厢怎么办。"
         },
         {
           "id": "prefix-02",
-          "text": "来，点任意一节车厢，改它一个字。看后面的车厢。"
+          "text": "先改最右边这次的问题。前面四节原封不动，全都命中，只有新问题按原价算。"
         },
         {
           "id": "prefix-03",
-          "text": "改最后一节，前面都还在。改第一节，整列全作废。"
+          "text": "再改最左边的工具，哪怕只是改了一个工具的描述。后面每一节都跟着作废，整列车从头重新写。"
         },
         {
           "id": "prefix-04",
-          "text": "所以就一条原则：稳定的放前面，会变的放后面。读缓存大约是原价的一成，写缓存要比原价贵一点，所以写了，就得用得上。"
+          "text": "改中间的手册也是同一个道理。它前面的两节还在，它自己和它后面的，都得重来。读缓存只看前缀，改的那一块重不重要，它不管。"
+        },
+        {
+          "id": "prefix-05",
+          "text": "所以原则只有一条：稳定的放前面，会变的放后面。读缓存便宜，写缓存贵一点，写进去了，就要让它用得上。"
         }
       ]
     },
     {
-      "id": "breaks",
-      "title": "断点，放在哪儿",
+      "id": "write",
+      "title": "写在哪，读在哪",
       "phase": "讲解",
       "segments": [
         {
-          "id": "breaks-01",
-          "text": "断点就是告诉它，缓存到这儿。三种放法，先看一个断点的。点“手册更新了”，整段都要重写。"
+          "id": "write-01",
+          "text": "这一页讲缓存最容易搞错的地方：写和读，是两件不同的事。先说写。你在哪个块上放了 cache_control，缓存就只在这一个位置写一条记录。前面的位置，不会替你写。"
         },
         {
-          "id": "breaks-02",
-          "text": "第二种，分层。工具后面一个，手册后面一个。再更新一次手册，工具那一段还留着。"
+          "id": "write-02",
+          "text": "再说读。请求来了，系统先在你的断点处找记录，找不到，就一块一块往回看，最多看二十块。可它找的是以前写过的记录，不会替你发现哪些内容是稳定的。"
         },
         {
-          "id": "breaks-03",
-          "text": "第三种，跟着走。聊天越聊越长，断点每轮往后挪，前面说过的话，都从缓存里读。"
+          "id": "write-03",
+          "text": "拿我们的请求走一遍。一共四块：工具，规则，手册，最后是用户消息，消息里带着当前时间。假如你顺手把断点放在最后一块上。"
         },
         {
-          "id": "breaks-04",
-          "text": "一次请求，最多放四个断点。别贪，放在不变和会变的交界处。"
+          "id": "write-04",
+          "text": "第一次请求，写进去的，是到第四块为止的整条前缀。第二次，时间变了，第四块对不上，系统往回看第三、第二、第一块。可这三个位置从来没人写过，什么也找不到。"
+        },
+        {
+          "id": "write-05",
+          "text": "结果就是，每一次都重新写，每一次都付写入价，读缓存永远是零。账单比不用缓存还贵。"
+        },
+        {
+          "id": "write-06",
+          "text": "修法是把断点挪到第三块，也就是手册的后面，它是最后一块每次都一样的内容。第二次请求，系统在第三块找到上次写的记录，直接读，只有最后一块按原价算。"
+        }
+      ]
+    },
+    {
+      "id": "single",
+      "title": "断点怎么放：一个",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "single-01",
+          "text": "第一种放法最简单，也最常用：整个稳定的前缀，只在末尾放一个断点。我们的规则和手册合起来两万 token，断点就放在手册这一块的后面。"
+        },
+        {
+          "id": "single-02",
+          "text": "看左边的代码。system 是一串块，规则一块，手册一块。只有手册那块带着 cache_control，它前面的内容，一起算进缓存。"
+        },
+        {
+          "id": "single-03",
+          "text": "用户的问题在 messages 里，排在断点后面，每次不一样，也就每次按普通输入价算。右边点“手册更新了”，看哪些要重写。"
+        },
+        {
+          "id": "single-04",
+          "text": "手册一改，整段全部作废，两万 token 重新写一遍。单个断点适合前缀基本不动的场景。要是几部分变得快慢不一，就轮到下一种放法了。"
+        }
+      ]
+    },
+    {
+      "id": "layered",
+      "title": "断点怎么放：分层",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "layered-01",
+          "text": "第二种放法叫分层。工具和规则很久才改一回，手册一周一改，只放一个断点的话，手册一改，连工具和规则那一段也陪着重写。"
+        },
+        {
+          "id": "layered-02",
+          "text": "分层的办法，是给变化速度不同的每一段，各放一个断点。我们的请求分三段：工具和规则，几乎不动；产品手册，一周一改；当天的促销页，每天换一次。"
+        },
+        {
+          "id": "layered-03",
+          "text": "代码里，三段的最后一块各带一个 cache_control，一共三个断点。一次请求最多放四个，这里还剩一个位置。"
+        },
+        {
+          "id": "layered-04",
+          "text": "右边点“手册更新了”：手册和促销页要重写，最前面那一段仍然从缓存里读。再点“促销换新”，只有最后一段重写。"
+        },
+        {
+          "id": "layered-05",
+          "text": "放在哪里，有个简单的找法。看相邻两块，前面那块比后面那块变得慢，中间就是交界，断点放在慢的那块末尾。断点本身不收费，可它前面的内容，得是真的稳定。"
+        }
+      ]
+    },
+    {
+      "id": "rolling",
+      "title": "断点怎么放：滚动",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rolling-01",
+          "text": "第三种放法叫滚动，专给多轮对话用。聊到第十轮，每一轮都要把前面的话重新带一遍，可那些话一个字都没变。"
+        },
+        {
+          "id": "rolling-02",
+          "text": "办法是让断点跟着对话往后走。最省事的写法叫 automatic caching。你在请求最外层放一个 cache_control，系统自动把断点放在最后一个能缓存的块上。对话变长，它自己往后挪。"
+        },
+        {
+          "id": "rolling-03",
+          "text": "看代码。cache_control 写在 create 这一层，和 model 并排，不用写进任何一个块里。"
+        },
+        {
+          "id": "rolling-04",
+          "text": "第二次请求，系统读到第一轮为止的内容，只把新增的回答和问题写进去。第三次请求再往后挪一格，每一轮都是这样。点一点这几个请求，看颜色怎么变。"
+        },
+        {
+          "id": "rolling-05",
+          "text": "手动也行，每一轮把断点放在最后一块上，原理一样。自动版会占掉一个断点名额，已经有四个手动断点，再加就报 400 错误。"
+        },
+        {
+          "id": "rolling-06",
+          "text": "还有那个二十块的限制：往回找最多看二十块。一轮里新增的块超过二十个，就找不到上一次的记录，这时要在中间多放一个断点。"
+        },
+        {
+          "id": "rolling-07",
+          "text": "最后一个坑：自动放的断点，落在最后一个能缓存的块上。要是最后那块每次都变，比如带时间戳的消息，自动版就会掉进刚才那个坑，读不到。这种情况，改用手动，把断点放在稳定的那一块。"
+        }
+      ]
+    },
+    {
+      "id": "ttl",
+      "title": "缓存能活多久",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "ttl-01",
+          "text": "缓存不是永久的。默认寿命五分钟，到了时间没人来读，这条记录就失效了，下一次请求又要付一次写入价。"
+        },
+        {
+          "id": "ttl-02",
+          "text": "好消息是，每读一次，寿命就重新续五分钟，续期不收钱。客服应用只要五分钟内总有人问，一条记录能一直活着。"
+        },
+        {
+          "id": "ttl-03",
+          "text": "计时从请求开始的那一刻算，不是从回答结束算。假如一个回答流了四分钟，下一个请求就得在回答结束后一分钟左右出发，才赶得上。"
+        },
+        {
+          "id": "ttl-04",
+          "text": "那请求稀稀拉拉的呢？可以选一小时的版本：cache_control 里加一个 ttl，值是 1h。代价是写入价变成基础输入价的两倍，不再是 1.25 倍。"
+        },
+        {
+          "id": "ttl-05",
+          "text": "拿我们的手册算。五分钟版写一次 7.5 美分，一小时版 12 美分，读一次都是 0.6 美分。点一下两种间隔，看一小时里三种做法各花多少。"
+        },
+        {
+          "id": "ttl-06",
+          "text": "每两分钟一次，五分钟版写一次，后面全是读，最便宜。每十分钟一次，五分钟版每次都已过期，要重写六回，反而比不用缓存还贵，一小时版才划算。"
+        },
+        {
+          "id": "ttl-07",
+          "text": "同一个请求里两种寿命可以混用，规矩是长的放前面：一小时的断点，必须出现在五分钟的断点之前。"
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "title": "太短，就不缓存",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "min-01",
+          "text": "有一种情况最气人：断点放了，代码也对，读和写却都是零，API 还不报错。"
+        },
+        {
+          "id": "min-02",
+          "text": "原因是前缀太短。每个模型有最低可缓存长度，不够就当没标，照常处理，不缓存，也不给你一句提示。"
+        },
+        {
+          "id": "min-03",
+          "text": "最低是多少，要看模型，别背，以文档里的表为准。Sonnet 5.5 是 512，Sonnet 4.6 是 1,024，Haiku 4.5 是 4,096。你拖一拖屏幕上的长度，看用量怎么变。"
+        },
+        {
+          "id": "min-04",
+          "text": "怎么发现的？看 usage。cache_creation 和 cache_read 都是零，缓存就没生效，多半是前缀太短。"
+        },
+        {
+          "id": "min-05",
+          "text": "我们的手册两万 token，远远超过。可要是有个小应用，system 只有三百 token，放多少个断点都白搭。"
+        },
+        {
+          "id": "min-06",
+          "text": "常用的前缀只差一点点到最低线，文档的建议是把它补长。读缓存便宜得多，补长之后，总价反而可能更低。"
         }
       ]
     },
     {
       "id": "zero",
-      "title": "读缓存，一直是零",
+      "title": "读缓存一直是零，怎么查",
       "phase": "讲解",
       "segments": [
         {
           "id": "zero-01",
-          "text": "有人说，我放了断点，读缓存还是零。你来修，左边几个办法，挨个试试。"
+          "text": "断点放了，前缀也够长，读缓存还是零。这时别瞎试，照着清单一条一条查，屏幕上有八项，每一项点开，看怎么查。"
         },
         {
           "id": "zero-02",
-          "text": "多发几次，焐不热。多加断点，也没用。前缀里有个请求编号，每次都变，挪到后面，马上就命中。"
+          "text": "第一项，前缀里有没有每次都变的东西：时间戳，请求编号，随机数。办法是把两次请求的前缀逐字对一遍，哪怕只差一个数字。"
         },
         {
           "id": "zero-03",
-          "text": "查的顺序我给你：有没有每次都变的东西，工具的顺序变没变。再看前缀够不够长，隔得是不是太久了，默认五分钟就过期。"
+          "text": "第二项，工具增减、改了描述或者换了顺序。工具排在最前面，它一动，三层缓存全部失效。"
+        },
+        {
+          "id": "zero-04",
+          "text": "第三项，JSON 里字段的顺序。有的语言，比如 Swift 和 Go，转 JSON 时字段顺序是随机的，内容一样，字节不一样，缓存对不上。"
+        },
+        {
+          "id": "zero-05",
+          "text": "第四项，换了模型。每个模型有自己的缓存，切过去的第一次请求，要把整段重新读一遍。"
+        },
+        {
+          "id": "zero-06",
+          "text": "第五项，改了不该改的参数，比如 tool_choice，图片，thinking 的设置，effort。文档有一张失效表，写明每一项影响哪一层，考前看一遍。"
+        },
+        {
+          "id": "zero-07",
+          "text": "第六项，前缀不够长，上一页刚讲过。第七项，过期，两次请求间隔超过五分钟，记录已经没了。"
+        },
+        {
+          "id": "zero-08",
+          "text": "第八项，并发。缓存记录要等第一个响应开始以后才可用，同时发十个请求，后面九个全是未命中。想命中，等第一个开始返回，再发其余的。"
+        },
+        {
+          "id": "zero-09",
+          "text": "有了这个顺序，排查就不慌了。文档里还有 cache diagnostics，让 API 对比前后两次请求，告诉你前缀从哪里对不上。"
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "title": "会变的，往后挪",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "mixed-01",
+          "text": "找到那个会变的东西以后，要把它挪走。挪到哪？答案是断点的后面。只要它排在断点后面，变不变，都碍不到前缀。"
+        },
+        {
+          "id": "mixed-02",
+          "text": "屏幕上这行时间，你可以把它放在四个位置，点一点看。放在 system 最前面，它在断点前面，每次都变，前缀永远对不上，读缓存是零。"
+        },
+        {
+          "id": "mixed-03",
+          "text": "放在手册前面，也不行。它离断点近了一点，可还在断点前面，手册这一整块都被它拖着失效。"
+        },
+        {
+          "id": "mixed-04",
+          "text": "放在手册后面，断点在手册上，这时它在断点之后了。读缓存是两万，时间戳那几个 token，按普通输入价算，一点代价都没有。"
+        },
+        {
+          "id": "mixed-05",
+          "text": "最常见的做法，是直接写进用户消息，和问题放在一起。用户消息本来就每次不同，多这一行，没有额外的损失。"
+        },
+        {
+          "id": "mixed-06",
+          "text": "你可能会问，放进用户消息，模型还看得到吗？看得到，它读到的是同一行字，只是从 system 搬到了对话里。"
+        },
+        {
+          "id": "mixed-07",
+          "text": "同样的道理，适合所有每次都变的东西：当前用户的名字，订单状态，检索回来的片段。统统放在断点之后。"
         }
       ]
     },
@@ -295,7 +636,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "一个客服应用加了缓存，账单一分没降。读缓存每次都是零。代码里，system 第一行是精确到秒的当前时间。你怎么修？"
+          "text": "来一道真题。客服应用加了缓存，账单一分没降，读缓存每次都是零，代码里 system 的第一行是精确到秒的当前时间。"
+        },
+        {
+          "id": "check-02",
+          "text": "你看这四个办法，有的是治标，有的是白忙。哪一个，真的让前缀稳下来？"
         }
       ],
       "practice": {
@@ -303,13 +648,13 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对。时间放到用户消息里，前面那一大段就稳住了，下一次就能命中。"
+            "text": "对。时间放到用户消息里，在断点后面，前面那一大段就稳住了，下一次就能命中。"
           },
           "wrong:warm": {
-            "text": "焐不热的。每一秒，开头都换了，上一次写的缓存，这次对不上。"
+            "text": "焐不热的。每一秒，开头都换了，上一次写的记录，这一次对不上。预热再多次，前缀还是变的。"
           },
           "wrong:more": {
-            "text": "断点再多，第一行变了，后面全跟着作废。先把会变的那行挪走。"
+            "text": "断点再多，第一行变了，后面的全部跟着作废。先把会变的那行挪走。"
           },
           "wrong:remove": {
             "text": "手册是回答要用的，删了就答不准了。真正捣乱的，是第一行。"
@@ -330,19 +675,81 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "我发给你看。第一次，手册末尾放一个断点。写缓存有一大截，读还是零，正常，头一次嘛。"
+          "text": "我来真发四次，每一次的 usage 都留在屏幕上。你盯着三行：没走缓存的输入，写缓存，读缓存。手册末尾放着断点，没有别的花样。"
         },
         {
           "id": "demo-02",
-          "text": "第二次，问题换了，手册没换。读缓存蹿上来了，没走缓存的输入，只剩那句问题。"
+          "text": "第一次，写缓存两万，读缓存零，没走缓存的输入是两百，也就是那句问题。头一回见到这本手册，要写，这很正常。"
         },
         {
           "id": "demo-03",
-          "text": "第三次，我故意在最前面加一行时间。读，归零。整本手册又重写一遍，还多付了写的钱。"
+          "text": "第二次，换了一个问题，手册没动。写缓存是零，读缓存变成两万，没走缓存的输入只剩一百八，也就是新问题的长度。"
         },
         {
           "id": "demo-04",
-          "text": "第四次，把时间挪到问题那边，再发，回来了。这四行数字，你今晚一定要自己看一遍。"
+          "text": "第三次，我在 system 最前面加一行当前时间，手册还是那一本。读缓存回到零，写缓存又是两万零三十，整本手册白白重写，还多付了写入价。"
+        },
+        {
+          "id": "demo-05",
+          "text": "第四次，我把时间挪到问题那边，它排在断点后面了。读缓存重新变成两万，没走缓存的输入是两百二，是问题加时间。"
+        },
+        {
+          "id": "demo-06",
+          "text": "把四行算成钱，回答按四百 token 算。第二次和第四次约 1.3 美分，第一次和第三次约 8.2 美分，差了六倍多，一行时间就能干出这样的事。"
+        }
+      ]
+    },
+    {
+      "id": "exam1",
+      "title": "考试怎么考：看 usage",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam1-01",
+          "text": "现在做两道英文题。第一道，看 usage 找大头。先读材料：一个合同摘要工具，每次请求带一份新合同，大约三万 token，回答是几千字的摘要。"
+        },
+        {
+          "id": "exam1-02",
+          "text": "屏幕上是其中一次的 usage。input_tokens 三万零一百五十，缓存字段都是零，output_tokens 三千二百。题干还写了：每份合同不一样，摘要第二天才有人看。"
+        },
+        {
+          "id": "exam1-03",
+          "text": "先算大头。输入价每百万三美元，输出价十五美元，输入约 9 美分，输出约 4.8 美分，输入占六成多。可大头在输入，不等于缓存就是药，我们逐项看。"
+        },
+        {
+          "id": "exam1-04",
+          "text": "加断点，听起来最顺。可每份合同都不一样，前缀从来不重复，只会白付写入的加价，一次读都没有。缩短摘要是在省输出，输出只占三分之一，就算砍掉一半，也只省 2.4 美分。"
+        },
+        {
+          "id": "exam1-05",
+          "text": "换一个上下文窗口更大的模型，账单不会变小。剩下批处理：摘要第二天才看，没人在等，正是它的用法，输入输出都按一半算，省 6.9 美分。这一题选它。"
+        }
+      ]
+    },
+    {
+      "id": "exam2",
+      "title": "考试怎么考：放断点",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam2-01",
+          "text": "第二道，看请求结构放断点。这是个写作助手的请求，从前往后五块。工具定义两千 token，写作规则八百，一行请求编号，风格指南一万五千，最后是用户的稿子。"
+        },
+        {
+          "id": "exam2-02",
+          "text": "题干问，断点放在哪里，才能让每次请求的大部分内容从缓存里读。先别看选项，自己找一找，哪一块每次都不一样？"
+        },
+        {
+          "id": "exam2-03",
+          "text": "是那行请求编号。它夹在规则和风格指南中间，所以断点前面，已经有一块每次都变的东西了。"
+        },
+        {
+          "id": "exam2-04",
+          "text": "先看两个错的。把断点放在稿子上，听着像“最后一块总该缓存”，可稿子每次都变，系统往回找，找到的全是没写过的位置。只放在工具定义上，两千 token 能读到，那一万五的风格指南就被扔在了外面。"
+        },
+        {
+          "id": "exam2-05",
+          "text": "再看第三个：断点放在风格指南上，可是编号原地不动。编号在断点前面，前缀还是每次都变，读不到。剩下的一个，先把编号挪到稿子那边，再把断点放在风格指南后面，一万七千八百个 token 都能读。选它。"
         }
       ]
     },
@@ -353,11 +760,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你。先写你的服务大头在哪儿，再选药。"
+          "text": "现在你来动手。拿你自己的服务，先写下大头在哪儿，再选药。"
         },
         {
           "id": "practice-02",
-          "text": "然后排一排前缀，稳的在前，变的在后。最后找出那个会捣乱的东西。"
+          "text": "接着把请求的几块排一排，稳的在前，变的在后，再选断点放哪。最后找出那个会捣乱的东西，它绝不能待在断点前面。"
+        },
+        {
+          "id": "practice-03",
+          "text": "怎么算做对？你说得出大头是哪一项，药对得上，断点前面没有一块会变。页面五步，帮你把想法写清楚。"
         }
       ],
       "practice": {
@@ -365,16 +776,16 @@
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "这张单子照着做就行。改完看 usage，读缓存的那个数，要真的涨上去才算。"
+            "text": "这张单子照着做就行。改完看 usage，读缓存那个数，要真的涨上去才算。"
           },
           "wrong:cure": {
-            "text": "再看看这张账单，哪一项最高？药要下在那一项上。"
+            "text": "再看看这张账单，哪一项最高？药要下在那一项上。输出是大头的时候，缓存省不了几个。"
           },
           "wrong:order": {
             "text": "想想哪个几乎不变，哪个每次都变。不变的，站前面。"
           },
           "wrong:break": {
-            "text": "断点前面的都要不变。看看哪个位置，正好在不变和会变的中间。"
+            "text": "断点前面的内容都要不变。看看哪个位置，正好在不变和会变的中间。"
           },
           "wrong:bad": {
             "text": "找那个每次请求都不一样的东西。"
@@ -390,20 +801,20 @@
     },
     {
       "id": "pitfalls",
-      "title": "三行代码，谁在捣乱",
+      "title": "三段代码，各藏一行",
       "phase": "讲解",
       "segments": [
         {
           "id": "pitfalls-01",
-          "text": "三段代码，各有一行让缓存白放了。你来点。第一段，system 第一行就是请求编号。"
+          "text": "三段代码，各有一行让缓存白放了，你来点。第一段，system 的第一行是一个请求编号，每次请求都生成新的。"
         },
         {
           "id": "pitfalls-02",
-          "text": "第二段，工具每次都打乱顺序。东西一样，排队不一样，也算变了。"
+          "text": "第二段，工具每次读出来之后被打乱了顺序。东西一样，排队不一样，字节就不一样，也算变了。"
         },
         {
           "id": "pitfalls-03",
-          "text": "第三段，客户资料排在手册前面。换一个客户，整本手册重写一遍。"
+          "text": "第三段，客户资料排在手册的前面。换一个客户，它变了，后面整本手册要重写一遍。"
         }
       ]
     },
@@ -414,19 +825,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "带走三句话。第一句，先看四个数，找大头，再开药。"
+          "text": "回到那间会议室。后排那位同事喊的缓存，现在能配上一个数字了。每一千次请求，从 66.6 美元降到 14 美元左右，省了将近八成。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，缓存看前缀，从头开始一字不差。"
+          "text": "可账单上还剩一些事。输出那 6 美元，一分没动，现在占了四成多；手册一周一更新，每次更新都要重写一遍，也要算在里面。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，稳的放前面，变的放后面，不命中就去前缀里抓那个会变的。"
+          "text": "对话越滚越长的那部分，缓存管不到，明天讲。没人在等的活，可以交给批处理，再省一半。"
         },
         {
           "id": "wrap-04",
-          "text": "域 5 你学完了。明天进域 6，聊得太久的 agent，忘了你最初说的话，怎么办？"
+          "text": "你手里的服务，也这样算一遍：读 usage，估一估，放断点，看读缓存涨没涨。明天进域 6：聊得太久的对话怎么办？"
         }
       ]
     }

@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 14 · 选档位，和把升级当发布",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 23,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,9 +17,9 @@
   },
   "summary": {
     "takeaways": [
-      "选档位三步：硬条件先筛掉，剩下的拿用例测，达标里挑最便宜的",
-      "一个应用可以混着用：简单的步骤给小模型，难的给大模型",
-      "升级是一次发布：锁 ID、跑回归、慢慢放量、留退路、看停用日期"
+      "选档位：硬条件先筛，用自己的用例测，达标里挑最便宜的",
+      "先调 effort，再考虑换档；一个应用里，简单的步骤给小模型",
+      "升级是一次发布：锁 ID、跑回归、灰度、留退路、盯停用日期"
     ],
     "quiz": [
       {
@@ -54,87 +54,87 @@
         "explanationEn": "A small model can handle the simple step. Confirm it with test cases and leave the final step alone."
       },
       {
-        "id": "q2-adopt",
-        "slideId": "release",
-        "question": "A new model version is released. What is the safest way to bring it into production?",
-        "questionZh": "新的模型版本出来了。怎么放进生产最稳妥？",
+        "id": "q2-effort",
+        "slideId": "effortfirst",
+        "question": "A support bot's reply quality is a little below target on Claude Sonnet 5.5 at its default effort. What should the team try first?",
+        "questionZh": "客服机器人在 Claude Sonnet 5.5 的默认 effort 下，回复质量略低于目标。团队该先试什么？",
         "options": [
           {
             "id": "a",
-            "label": "Switch every service to it today, since newer versions are better.",
-            "labelZh": "今天就全部换上，新的总是更好。"
+            "label": "Raise the effort one level and rerun the same test cases.",
+            "labelZh": "把 effort 调高一档，用同一批用例再测。"
           },
           {
             "id": "b",
-            "label": "Run your regression cases, then roll it out in stages with a way back.",
-            "labelZh": "先跑回归用例，再分批放量，留好退路。"
+            "label": "Move every request in production to the most expensive model right away.",
+            "labelZh": "今天就把所有请求换到最贵的模型。"
           },
           {
             "id": "c",
-            "label": "Never switch, because the current version works.",
-            "labelZh": "永远不换，现在的能用。"
+            "label": "Drop the failing cases so the pass rate looks better.",
+            "labelZh": "把没通过的用例删掉，通过率就好看了。"
           },
           {
             "id": "d",
-            "label": "Wait for the last week before the old version retires.",
-            "labelZh": "等到旧版本停用前最后一周。"
-          }
-        ],
-        "answer": "b",
-        "explanation": "升级当发布做：先测，再分批，能退回。直接换没测过，拖到最后来不及测。",
-        "explanationEn": "Treat the switch as a release: test first, move in stages, and keep a rollback."
-      },
-      {
-        "id": "q3-reason",
-        "slideId": "gates",
-        "question": "Which statement is a complete reason for choosing a model?",
-        "questionZh": "哪句话，是选模型的完整理由？",
-        "options": [
-          {
-            "id": "a",
-            "label": "It meets the two-second limit, passes our cases, and costs least.",
-            "labelZh": "它满足两秒的要求，用例达标，而且最便宜。"
-          },
-          {
-            "id": "b",
-            "label": "It is the most capable model that the provider currently offers to developers.",
-            "labelZh": "它是厂商目前给开发者的最强模型。"
-          },
-          {
-            "id": "c",
-            "label": "Our competitors use it.",
-            "labelZh": "竞争对手在用它。"
-          },
-          {
-            "id": "d",
-            "label": "It was released most recently.",
-            "labelZh": "它是最新发布的。"
+            "label": "Raise max_tokens on every request in the app.",
+            "labelZh": "把每个请求的 max_tokens 都调大。"
           }
         ],
         "answer": "a",
-        "explanation": "说清满足了哪条条件、测过没有、为什么不选别的。“更强”“更新”都不算理由。",
-        "explanationEn": "It names the constraint, the evidence and the cost. Being newer or stronger is not a reason."
+        "explanation": "同一个模型里，effort 是更便宜的旋钮。先调它，再用同一批用例测，还不够才考虑换档。",
+        "explanationEn": "Effort is the cheaper knob inside one model. Tune it first and retest before changing tiers."
+      },
+      {
+        "id": "q3-start",
+        "slideId": "start",
+        "question": "A team is prototyping a high-volume feature that sorts incoming messages into categories. Latency is tight and the budget is small. Which starting approach fits best?",
+        "questionZh": "团队在做一个量很大的功能原型，把进来的消息分到几个类别里，延迟卡得紧，预算也小。哪种起步法最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Start with Claude Fable 5.2 so the prototype is as strong as possible.",
+            "labelZh": "从 Claude Fable 5.2 开始，让原型尽量强。"
+          },
+          {
+            "id": "b",
+            "label": "Wait for a public leaderboard to name a winner before building anything.",
+            "labelZh": "等公开榜单选出冠军，再动手做。"
+          },
+          {
+            "id": "c",
+            "label": "Start with Claude Haiku 5.5 and move up only if tests show a gap.",
+            "labelZh": "从 Claude Haiku 5.5 开始，测出差距再往上加。"
+          },
+          {
+            "id": "d",
+            "label": "Use whichever model the team picked for its last project.",
+            "labelZh": "沿用上个项目选的模型。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "量大、延迟紧、预算小，适合效率优先：先用最便宜最快的那档，用自己的用例测，不够再升。",
+        "explanationEn": "High volume, tight latency and a small budget suit the efficiency-first start. Move up only for a measured gap."
       },
       {
         "id": "q4-fail",
-        "slideId": "demo",
+        "slideId": "five",
         "question": "During regression on a new version, 6 of 200 cases fail that used to pass. What should the team do next?",
         "questionZh": "新版本跑回归，200 条里有 6 条以前能过的不过了。团队下一步该做什么？",
         "options": [
           {
             "id": "a",
-            "label": "Delete the six cases.",
-            "labelZh": "把这六条删掉。"
-          },
-          {
-            "id": "b",
             "label": "Release anyway, because 97 percent is high.",
             "labelZh": "照样发布，97% 已经很高了。"
           },
           {
-            "id": "c",
+            "id": "b",
             "label": "Read the six outputs and decide case by case.",
             "labelZh": "把这六条读一遍，逐条判断。"
+          },
+          {
+            "id": "c",
+            "label": "Delete the six cases from the test set.",
+            "labelZh": "把这六条从用例里删掉。"
           },
           {
             "id": "d",
@@ -142,40 +142,40 @@
             "labelZh": "要求厂商给所有人恢复旧行为。"
           }
         ],
-        "answer": "c",
+        "answer": "b",
         "explanation": "有的要改提示词，有的其实是新答案更好，该更新标准。不读就不知道是哪一种。",
         "explanationEn": "Some need a prompt fix, and some may be better answers that need a new expected result. Read them first."
       },
       {
         "id": "q5-date",
-        "slideId": "demo",
-        "question": "Where should a team get the retirement date of the model they use?",
-        "questionZh": "团队该从哪里查，自己用的模型什么时候停用？",
+        "slideId": "lifecycle",
+        "question": "A team runs Claude through Amazon Bedrock. The deprecations page lists a retirement date for their model. What should they do?",
+        "questionZh": "团队通过 Amazon Bedrock 用 Claude。官方停用页面上给了他们这个模型的退役日期。他们该怎么办？",
         "options": [
           {
             "id": "a",
-            "label": "From the model itself, by asking it in a chat.",
-            "labelZh": "直接在聊天里问模型。"
+            "label": "Treat that date as final, because every platform follows the same retirement schedule for Claude models.",
+            "labelZh": "把这个日期当成最终日期，所有平台都按同一张时间表。"
           },
           {
             "id": "b",
-            "label": "From the provider's deprecations page.",
-            "labelZh": "看厂商的停用页面。"
+            "label": "Ask the model in a chat when it will retire and trust the answer.",
+            "labelZh": "在聊天里问模型什么时候退役，信它的回答。"
           },
           {
             "id": "c",
-            "label": "From an old blog post.",
-            "labelZh": "看一篇旧博客。"
+            "label": "Check the dates that apply to Bedrock, because partner platforms set their own.",
+            "labelZh": "去查适用于 Bedrock 的日期，合作平台有自己的时间表。"
           },
           {
             "id": "d",
-            "label": "From the date printed in their own code comments last year.",
-            "labelZh": "看去年代码注释里写的日期。"
+            "label": "Wait for the email and plan nothing until it arrives.",
+            "labelZh": "等邮件，收到之前什么都不安排。"
           }
         ],
-        "answer": "b",
-        "explanation": "停用日期以官方页面为准，还会更新。问模型、看旧文章，都可能过期。",
-        "explanationEn": "The official deprecations page is current. A model's answer or an old note may be out of date."
+        "answer": "c",
+        "explanation": "官方页面上的日期适用于 Anthropic 自己运营的平台。Bedrock 这类合作平台有自己的退役安排，要去那个平台查。",
+        "explanationEn": "The page dates apply to Anthropic-operated platforms. Partner platforms such as Bedrock set their own schedules."
       }
     ],
     "next": "Day 15 · 读懂账单，放对缓存断点"
@@ -188,62 +188,235 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "“用哪个模型？”，“用最强的呗。”这句话，考试里一分不得，工作里还多花钱。"
+          "text": "假设老板在周会上忽然问你：咱们的客服助手，用的是不是最好的模型？会议室安静了两秒，大家都看着你。"
         },
         {
           "id": "welcome-02",
-          "text": "今天讲两件事：怎么选档位，怎么升级。"
+          "text": "你要是说“是，最强的那个”，老板听着高兴，财务听着心疼。",
+          "tone": "humor"
         },
         {
           "id": "welcome-03",
-          "text": "下课的时候，你手里有一页升级计划，哪天旧版本要停用了，你不慌。"
+          "text": "老板接着问“那账单为什么这么高”，你就接不住了。专业的答法，要从助手的活说起：每次两秒内开口，分三步，分类意图，查订单，写回复。三步难度不同，档位也可以不同。"
+        },
+        {
+          "id": "welcome-04",
+          "text": "今天先讲怎么选档位，再讲升级怎么稳稳地换。下课时你手里有一页升级计划，也能用一分钟把理由讲给老板听。"
+        }
+      ]
+    },
+    {
+      "id": "tiers",
+      "title": "现在有哪几档",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tiers-01",
+          "text": "先认一下眼下的四个档位，屏幕上可以一个个点开。型号和价格以后还会变，所以记每一档擅长什么，不用背数字。"
+        },
+        {
+          "id": "tiers-02",
+          "text": "Claude Fable 5.2 在最左边，官方说它面向要求很高的推理，和跑很久的 agent 工作。输出价每百万 token 四十美元。拿它回复一句“您好”，像请教授来接前台电话。",
+          "tone": "humor"
+        },
+        {
+          "id": "tiers-03",
+          "text": "Claude Opus 5.5 是官方建议多数工作先试的一档，擅长长时间自主写代码和复杂的企业工作。输出价二十美元，助手要是得一路推理，值得测一测。"
+        },
+        {
+          "id": "tiers-04",
+          "text": "Claude Sonnet 5.5 是速度和能力的搭配，目标明确的任务都适合。输出价十美元，延迟是快。客服回复要求明确、天天在跑，常常落在这一档。"
+        },
+        {
+          "id": "tiers-05",
+          "text": "Claude Haiku 5.5 最快也最便宜，输出价从零点五美元起，大约是 Fable 的八十分之一。官方点名分类、抽取、路由，和打下手的子任务。行不行，要测了才知道。"
+        },
+        {
+          "id": "tiers-06",
+          "text": "四档的窗口都是一百万 token，拉开差距的是速度、价格和难题上的本事。考试不考背型号，它给一堆条件，让你判断走哪一档。"
         }
       ]
     },
     {
       "id": "gates",
-      "title": "三道门，走过去的才能选",
+      "title": "六道硬条件",
       "phase": "讲解",
       "segments": [
         {
           "id": "gates-01",
-          "text": "Claude 的模型大致三档：最能干的，均衡的，又快又便宜的。型号和价格会变，以官网为准。考试考的是你怎么选。"
+          "text": "选档位的第一件事，不是比谁聪明，是看有没有硬约束把它挡在门外：做不到，就不能用。屏幕上有六条，每条淘汰一个候选。"
         },
         {
           "id": "gates-02",
-          "text": "第一道门，硬条件。比如两秒之内必须答。打开它，答得太慢的，当场出局。"
+          "text": "第一条是延迟。助手要在两秒内开口。官方说实际速度还看提示词和输出的长短。假如有位工程师小林实测，Opus 要两点六秒，它就出局了。"
         },
         {
           "id": "gates-03",
-          "text": "第二道门，拿你自己的测试用例跑一遍，分数不到线的，出局。"
+          "text": "第二条是成本。回复条数很多时，单价差一点，月底账单就差很多。假如财务只批了 Sonnet 这个价位，Fable 直接出局。"
         },
         {
           "id": "gates-04",
-          "text": "第三道门，剩下的里面，挑最便宜的。这就是完整的理由：满足什么、测过什么、为什么不是别的。"
+          "text": "第三条是窗口。现在四档都是一百万 token，不卡你。可团队要是还用老型号 Haiku 4.5，窗口只有二十万，客户几个月的聊天记录塞不进去。"
+        },
+        {
+          "id": "gates-05",
+          "text": "第四条是必须支持的功能。比如要用 effort 参数，就查文档里的支持列表。列表里有 Haiku 5.5，没有 Haiku 4.5，老 Haiku 出局。"
+        },
+        {
+          "id": "gates-06",
+          "text": "第五条是数据和合规。公司要求客户数据走保证区域的端点。Bedrock 的全球端点是动态路由，只有区域端点才保证数据路由在区域内。"
+        },
+        {
+          "id": "gates-07",
+          "text": "第六条是平台上有没有，公司只批准某个云平台时，要去那里的模型表里查。Mythos 5.2 和 Fable 一样强，却只对通过验证的组织开放。你可能会想，条件会不会漏几条？漏了不怕，下一页的测试会逼出来。"
+        }
+      ]
+    },
+    {
+      "id": "evalpick",
+      "title": "拿自己的用例测",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "evalpick-01",
+          "text": "过了硬约束的候选，靠测试选，不靠听说。拿客服真实的对话和订单问题做一批用例，每一档跑同一批。官方说得直白：用你自己的提示词和数据测，评测集是最重要的一步。"
+        },
+        {
+          "id": "evalpick-02",
+          "text": "每一档记三个数：质量，耗时，花费。屏幕上这张表是小林团队这次测的结果。质量是团队自己的评分，价格一列放官方输出单价，实际花多少还看回复写多长。"
+        },
+        {
+          "id": "evalpick-03",
+          "text": "打开第一道门，两秒内。Fable 要三点一秒，Opus 要两点六秒，都被划掉，只剩 Sonnet 和 Haiku。"
+        },
+        {
+          "id": "evalpick-04",
+          "text": "第二道门，用例九十分以上。Haiku 只有八十六分，出局。这个数是你自己的用例测出来的，别人的结论替你判不了。"
+        },
+        {
+          "id": "evalpick-05",
+          "text": "最后一道门，达标里挑最便宜。只剩 Sonnet，选它。要是两个都达标，就挑价格低的，不去管另一个高几分。"
+        },
+        {
+          "id": "evalpick-06",
+          "text": "网上不是有排行榜吗？榜上测的是别人的题，你的客服对话有自己的行话和语气要求，第一名在你这里可能只排中游。榜单帮你决定先测谁，拍板靠自己的用例。"
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "两种起步法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "start-01",
+          "text": "有了测试办法，下一个问题是从哪一档开始测。官方给了两种起步法，屏幕上点上面的标签，两条路都走一遍。"
+        },
+        {
+          "id": "start-02",
+          "text": "第一种是效率优先：从 Haiku 5.5 开始，用你的用例测透，达标就不动，不达标才往上加。客服助手先让它试，分类过了，写回复差了几分。"
+        },
+        {
+          "id": "start-03",
+          "text": "差几分的那一步换 Sonnet 5.5 再测，这回过了。只有真缺本事的那一步才升档。这适合原型，也适合延迟紧、预算紧、量大而活不难的场景。"
+        },
+        {
+          "id": "start-04",
+          "text": "第二种是能力优先：先用 Opus 5.5，按官方的提示指南调好提示词，确认做得出来。适合复杂推理、要求很细，和准确比价格重要的场景。"
+        },
+        {
+          "id": "start-05",
+          "text": "做得出来再往下省：先把 effort 降一档，再试更省的模型，每一步跑同一批用例。过关就留，不过关就退回。屏幕上最后换到 Sonnet，还是过。"
+        },
+        {
+          "id": "start-06",
+          "text": "Fable 什么时候上？官方说，Opus 用到 xhigh 或 max 还不够，才去 Fable 5.2。它是最后一级台阶，不是起点。怕花冤枉钱选第一种，怕做不出来选第二种。"
+        }
+      ]
+    },
+    {
+      "id": "effortfirst",
+      "title": "先拧 effort，再换档",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "effortfirst-01",
+          "text": "选档位之外，还有第二个旋钮：同一个模型里的 effort。官方文档说，调它往往比换模型更管用。所以顺序是先拧它，测一遍，不够再换档。"
+        },
+        {
+          "id": "effortfirst-02",
+          "text": "最左边是 low，最省最快，能力少一点，适合简单、要快要省的活，比如打下手的子任务。它还会让工具调用变少变简短，查订单的动作也更精简。"
+        },
+        {
+          "id": "effortfirst-03",
+          "text": "medium 是平衡档，适合要在速度、成本和效果之间取平衡的 agent 任务。Opus 5.5 和 Haiku 5.5 不设置时就是它，Fable 和 Sonnet 默认是 high。"
+        },
+        {
+          "id": "effortfirst-04",
+          "text": "high 舍得花 token，适合复杂推理和难的 agent 任务。再往上是 xhigh 和 max，给超过三十分钟的长任务，几乎不设限。客服回复两秒就得开口，基本走不到那里。"
+        },
+        {
+          "id": "effortfirst-05",
+          "text": "要记两点。effort 管回复里所有的 token，包括文字、工具调用和思考，它是行为信号，不是严格的预算。测试办法没变：同一批用例调一档，看质量和花费怎么变。"
         }
       ]
     },
     {
       "id": "route",
-      "title": "不用从头到尾一个模型",
+      "title": "一条流水线，几种大小",
       "phase": "讲解",
       "segments": [
         {
           "id": "route-01",
-          "text": "一个应用，不用只选一个。你看这条流水线，三步，现在每一步都是大模型，费用顶到头了。"
+          "text": "回到客服助手。它每次走三步：判断意图，查订单，写回复。现在三步都用 Opus 5.5，屏幕上三个大圆，费用条顶到头了。"
         },
         {
           "id": "route-02",
-          "text": "点一下每一步，换个大小试试。第一步只是判断用户想干嘛，小的就行。"
-        },
-        {
-          "id": "route-03",
-          "text": "让最强的模型去判断“这是不是退货”，就像请大厨来剥蒜。",
+          "text": "第一步点一下，变小了。判断意图只是把一句话归进退货、查物流、改地址这几类，是官方点名的分类活。让最强的模型干这个，像请大厨来剥蒜。",
           "tone": "humor"
         },
         {
+          "id": "route-03",
+          "text": "第二步查订单，要把订单号变成正确的工具参数，错一位就查错一单。假如测下来 Haiku 偶尔拼错，这一步放中间，Sonnet 就够了。"
+        },
+        {
           "id": "route-04",
-          "text": "最后写回答那步，别省。省过头，质量就掉了。记得，换完要拿用例测。"
+          "text": "最后写回复，客户读到的就是它。刚才测过，达标的是 Sonnet，所以放中圈。三步换完，按输出价粗算，费用只剩原来的三分之一左右。"
+        },
+        {
+          "id": "route-05",
+          "text": "还有两种混搭。第一种先小后大：小模型先答，没把握或检查没过，再交给大一档的。官方叫它 executor 带一个 advisor，多数 token 按便宜的价钱算。"
+        },
+        {
+          "id": "route-06",
+          "text": "第二种是路由：前面放小模型判断难度，简单的留下，难的分给大模型。这和官方说的 orchestrator 带 worker 是一个思路。查物流走快线，复杂投诉走慢线。"
+        },
+        {
+          "id": "route-07",
+          "text": "分错了怎么办？难题被当成简单题，客户拿到的是糊弄的回复。所以要有兜底：小模型不确定，或输出没过检查，就升一档重答。还要盯各档的比例。"
+        }
+      ]
+    },
+    {
+      "id": "reason",
+      "title": "一个完整的理由",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "reason-01",
+          "text": "选完了，还得会说。老板问你为什么，一个完整的理由有三块：选了什么，满足了哪条约束，别的为什么不行。缺哪块，听的人就追问哪块。"
+        },
+        {
+          "id": "reason-02",
+          "text": "拿刚才的结果说：选 Sonnet 5.5，因为它一点六秒、九十三分，两条都满足；Fable 和 Opus 超过两秒，Haiku 只有八十六分。"
+        },
+        {
+          "id": "reason-03",
+          "text": "屏幕上有四句理由，你来判断每句缺了哪块，还是已经完整。每句先问：说了选谁吗？有数字证明达标吗？交代别的为什么出局吗？"
+        },
+        {
+          "id": "reason-04",
+          "text": "这在考试里很管用。选项往往一句话就是一个理由，只有完整的才算数。只说“它更新”“它更强”“同行都在用”的，不算。"
         }
       ]
     },
@@ -254,30 +427,174 @@
       "segments": [
         {
           "id": "release-01",
-          "text": "再说升级。新版本通常更强，可脾气也会变，同一个 prompt，写出来可能更长、更短，格式也不一样。"
+          "text": "再说升级。新版本常常更强，也常常更便宜。助手现在用 Sonnet 4.6，换成 Sonnet 5.5，输出价从十五美元降到十美元。听着没理由不换，对吧？"
         },
         {
           "id": "release-02",
-          "text": "第一种走法，当天就换。往下点，看界面会怎么样。"
+          "text": "可换模型不是换个名字。同样的提示词，回复可能更长、更短，格式也可能不同。三种走法摆在屏幕上，点标签走一遍。"
         },
         {
           "id": "release-03",
-          "text": "第二种，永远不换。听着稳，可旧版本会停用，到那天你只能硬切。"
+          "text": "第一种，看到公告当天就改。没人测过，上线当天客户就来投诉。哪里变了？不知道，只能连夜翻日志。"
         },
         {
           "id": "release-04",
-          "text": "第三种，当成一次发布。先测，分批放，留退路，赶在停用之前做完。慢一点，但每一步你都心里有数。"
+          "text": "第二种，永远不换。日子一直很平静，直到官方公布停用日期。到了那天请求全部失败，你只能连夜硬切，没有测试的时间。"
+        },
+        {
+          "id": "release-05",
+          "text": "第三种，当成发布来做。同一批用例新旧各跑一遍，有问题先修提示词，先放一小部分，没事再放全部，旧配置留着。只有它，每一步你都有数。"
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "title": "更强，也会出事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "drift-01",
+          "text": "更强的模型为什么还会出事？因为你的系统不只靠模型聪明，还靠它保持原来的习惯。会变的有长度、格式、语气、拒答，和调用工具的习惯。"
+        },
+        {
+          "id": "drift-02",
+          "text": "走一个例子。客服页面右边有块回复面板，高度固定，放得下五行。老模型的回复平均三行，新模型更爱解释，同一个问题写成了七行。"
+        },
+        {
+          "id": "drift-03",
+          "text": "代码把回复原样塞进面板，后两行被切掉。最关键的一句“退款三个工作日到账”，恰好在第七行。客户看到半截话，转头就来投诉。"
+        },
+        {
+          "id": "drift-04",
+          "text": "格式也一样。代码用正则抓订单号，老模型总放第一行，新模型改成先打招呼。正则抓不到，结果是空的，后面的流程直接跳过。"
+        },
+        {
+          "id": "drift-05",
+          "text": "还有旧补丁。老模型爱啰嗦，你当年加了一句“回答不得超过两句”。新模型执行得很彻底，连取消条件也省了。习惯换了，补丁就成了问题。"
+        },
+        {
+          "id": "drift-06",
+          "text": "参数也会变。2026 年 10 月 21 日的 API 版本，不再接受 temperature、top_p、top_k。传了就是 400。升级前读官方迁移指南。"
+        },
+        {
+          "id": "drift-07",
+          "text": "拒答和工具调用同理：新模型可能拒答多了，或一次调两个工具，你的代码只处理一个。这些读公告读不出来，只有跑回归才看得到。"
+        }
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "title": "模型的四个状态",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "lifecycle-01",
+          "text": "模型不会一直在。官方给每个模型标了四个状态，屏幕上点开看。分清它们，你才知道该着急，还是该放心。"
+        },
+        {
+          "id": "lifecycle-02",
+          "text": "Active 是正常状态，官方全力支持，也推荐你用。新项目就从这一类里挑。"
+        },
+        {
+          "id": "lifecycle-03",
+          "text": "Legacy 是不再更新，以后可能被标成 Deprecated。它现在还能用，更像一个提醒：该排计划了。"
+        },
+        {
+          "id": "lifecycle-04",
+          "text": "Deprecated 是已宣布退役。模型还能用，可官方不再推荐，会给替换的模型和退役日期，还提醒它可能没有 Active 稳定。"
+        },
+        {
+          "id": "lifecycle-05",
+          "text": "Retired 是真的没了。请求直接失败，Claude API 的 Messages API 返回 404。不是变慢，也不会自动换新模型。"
+        },
+        {
+          "id": "lifecycle-06",
+          "text": "日期去哪查？官方的 model deprecations 页面有张状态表，列着每个模型的状态和退役日期。Active 的写“不早于”某一天，是官方承诺的最早时间。"
+        },
+        {
+          "id": "lifecycle-07",
+          "text": "公开发布的模型，从公布到退役至少六十天。可这些日期适用于 Anthropic 自己运营的平台。Amazon Bedrock 和谷歌管理的那部分，时间表它们自己定。"
+        },
+        {
+          "id": "lifecycle-08",
+          "text": "想知道自己在用哪些旧模型？去 Console 的 Usage 页面点导出，CSV 按 API key 和模型拆开。用云平台的团队，别只看邮件，去那个平台的页面查。"
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "title": "升级五步",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "five-01",
+          "text": "来看升级怎么做稳。屏幕上是助手从 Sonnet 4.6 换到 Sonnet 5.5 的配置，点每一块看它在管什么。官方页面上 4.6 写的是不早于 2027 年 2 月 17 日退役，以你打开那天为准。"
+        },
+        {
+          "id": "five-02",
+          "text": "第一步，锁具体的模型 ID。ID 本身是固定的快照，官方不改它的权重，新版本换新 ID 发布。旧的和新的都写进配置，别用“最新版”这种说法。"
+        },
+        {
+          "id": "five-03",
+          "text": "第二步，回归。同一批用例，新旧 ID 各跑几遍，因为同一个模型每次回复也有细微差别。比通过率、长度、耗时和费用四样，不只看一个总分。"
+        },
+        {
+          "id": "five-04",
+          "text": "第三步，处理差异。没通过的一条条读：有的要改提示词，有的是新回复其实更好，要更新标准答案。直接删用例最糟，等于蒙上自己的眼睛。"
+        },
+        {
+          "id": "five-05",
+          "text": "第四步，灰度。先拿百分之五的客户走新模型，其余照旧，看几天线上指标，再放一半，最后全部。每一段放大前，先定好什么情况才继续。"
+        },
+        {
+          "id": "five-06",
+          "text": "第五步，退路和日期。旧 ID 留在配置里，比例改回零就退回去，不用重新发版。停用日期记进日历，官方页面要定期回头看。"
+        },
+        {
+          "id": "five-07",
+          "text": "缺了哪步会怎样？不锁 ID，说不清换了什么；不回归，问题让客户先发现。不灰度，出事就是全体客户，没有退路，只能硬扛。"
+        }
+      ]
+    },
+    {
+      "id": "alias",
+      "title": "哪些名字会自己动",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "alias-01",
+          "text": "第十二天讲过这件事，今天补一遍，因为它决定升级会不会悄悄发生。哪些名字会自己动？屏幕上一个个放进去。"
+        },
+        {
+          "id": "alias-02",
+          "text": "不会动的：4.6 这一代起，不带日期的 ID，比如 claude-sonnet-5-5，本身就是固定快照。带日期的老 ID 也固定。官方说，同一个 ID 的权重不再更新。"
+        },
+        {
+          "id": "alias-03",
+          "text": "会动的是别名。老型号里，claude-haiku-4-5 不带日期，指向这个版本最新的日期快照，有新的它就跟着走。"
+        },
+        {
+          "id": "alias-04",
+          "text": "Claude Code 里的简称 sonnet、opus、haiku、fable，也指向它当下认定的版本。官方建议用云平台部署时写死版本，换不换由你定。"
+        },
+        {
+          "id": "alias-05",
+          "text": "ID 不动，回复也不会永远一样。官方说路由、安全分类和采样这些服务端的东西会更新，偶尔让行为有小差别。所以回归不只在换 ID 时才跑。"
         }
       ]
     },
     {
       "id": "check",
-      "title": "三个档位，测完了",
+      "title": "一秒内，92 分以上",
       "phase": "提问",
       "segments": [
         {
           "id": "check-01",
-          "text": "一个客服助手，要求两秒内回答，用例分数至少九十。三个档位都测过了，数字在下面。你选哪个？"
+          "text": "来一道题。助手第一步，意图分类，要求一秒内出结果，团队用例至少九十二分。三个档位测完了，数据在左边。"
+        },
+        {
+          "id": "check-02",
+          "text": "有一个分最高，有一个两条都过，还有一个两条都过又最省。你选哪个？选完说说另外两个为什么不行。"
         }
       ],
       "practice": {
@@ -285,22 +602,22 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对。两条都满足的只有它，再想省也没有更便宜的了。说理由的时候，把另外两个为什么不行也说上。"
+            "text": "对。Sonnet 和 Haiku 两条都过，Haiku 更便宜，所以选它。Opus 一点四秒，超过了一秒的限制，第一道门就没过。"
           },
           "wrong:strong": {
-            "text": "分数最高，可它要三秒多。条件写的是两秒，它连第一道门都没过。"
+            "text": "分数最高，可它要一点四秒，条件写的是一秒，连第一道门都没过。"
           },
-          "wrong:cheap": {
-            "text": "又快又便宜，可分数没到九十。省下的钱，够赔客户的投诉吗？"
+          "wrong:mid": {
+            "text": "Sonnet 两条都过了，这没错。可 Haiku 也过了，价格还更低。过门以后，要在达标的里面挑最便宜的。"
           },
           "wrong:skip": {
-            "text": "测都测完了，数据就在眼前。两条要求，一条一条对，看谁都过了？"
+            "text": "测都测完了，数据就在眼前。两条要求，一条一条对，看谁都过了。"
           },
           "other": {
             "text": "差一点。先看时间，再看分数，最后看价钱。"
           },
           "revealed": {
-            "text": "答案是 C。均衡档一点六秒，九十四分，两条都过，也比最强档便宜。"
+            "text": "答案是 C，Haiku。一秒内，九十三分，两条都过，也是达标里最便宜的。"
           }
         }
       }
@@ -312,19 +629,62 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "我写一页升级计划，六行。点每一行看内容。第一行现状，现在锁的是哪个 ID，哪天停用，日期要去官网的停用页面上核对。"
+          "text": "我来写客服助手的升级计划，六行，点每一行看内容。第一行是现状：锁的是 Sonnet 4.6，目标是 Sonnet 5.5。停用日期，去官方页面核对。"
         },
         {
           "id": "demo-02",
-          "text": "第二行回归。同一批用例，新旧两个版本都跑，每条多跑几次，比通过率、长度、时间、费用。"
+          "text": "第二行回归。同一批客服对话，新旧各跑几遍，比通过率、长度、耗时和费用。三步分开记，因为每步的档位可能不同。"
         },
         {
           "id": "demo-03",
-          "text": "第三行差异，没过的一条条看。第四行放量，先一小部分，看几天，再加。"
+          "text": "第三行差异。没通过的一条条看，是提示词要改，还是新回复更好、该更新标准。回复变长的话，核对固定面板放不放得下。"
         },
         {
           "id": "demo-04",
-          "text": "第五行退路，留着旧 ID，一个开关切回去。第六行时间，停用前至少留一个月。就这一页，升级就不是拍脑袋了。"
+          "text": "第四行放量。先百分之五，看几天，再一半，再全部。每次放大前，看投诉量和转人工的比例有没有变。"
+        },
+        {
+          "id": "demo-05",
+          "text": "第五行退路。旧 ID 留在配置里，值班的人改一个比例就能切回去，不用重新发版。"
+        },
+        {
+          "id": "demo-06",
+          "text": "第六行时间。停用日期前至少留一个月，给意外留空当。这页存进仓库，下次有新版本，从第一行照着走，升级就不是拍脑袋了。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：结果表",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "最后一类考题，是一张结果表，让你选一个并讲出理由。材料：夜间任务，从扫描的送货单上抽订单号、金额和日期。没人等结果，要求三百条用例上准确率至少百分之九十五，成本越低越好。"
+        },
+        {
+          "id": "exam-02",
+          "text": "表里四个模型，三列是准确率、耗时和每一千张的费用。先别看选项，把硬条件圈出来：准确率九十五以上。耗时呢？没人等，它不是条件。"
+        },
+        {
+          "id": "exam-03",
+          "text": "一划，一号的百分之九十一出局。剩二、三、四号，挑最便宜的，是二号。到这里心里该有答案了，再对选项。"
+        },
+        {
+          "id": "exam-04",
+          "text": "题干最后一句英文，意思是选哪个、为什么。每个选项都带理由，要连理由一起判。A 项选四号，因为准确率最高。可条件只要九十五，多出的几个点要多花三十美元。"
+        },
+        {
+          "id": "exam-05",
+          "text": "B 项选一号，最快最便宜，是最诱人的陷阱。它真便宜，可准确率没到九十五，第二道门就没过。夜间任务没人等，快对它没价值。"
+        },
+        {
+          "id": "exam-06",
+          "text": "C 项更巧：三号比四号便宜，又比二号准。每个比较都对，可它忘了题目要什么。要的是达标里最便宜，二号已达标，还比三号便宜。"
+        },
+        {
+          "id": "exam-07",
+          "text": "所以选 D 项，二号。它交代了达标的条件，也交代了选它的原因。你可以点每个选项，再读一遍它的理由。"
         }
       ]
     },
@@ -335,11 +695,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "你来写一页。挑一个你在用模型的服务，没有就写我这个客服助手。"
+          "text": "现在你自己动手，给一个你在用模型的服务写这页计划，没有就写我这个客服助手。"
         },
         {
           "id": "practice-02",
-          "text": "先把步骤排好，再写退路和时间。最后想想，里面有没有哪一步，可以换个小一点的模型？"
+          "text": "页面会一步步问你：哪个服务，模型名怎么写，步骤怎么排，出事怎么退，什么时候换完。"
+        },
+        {
+          "id": "practice-03",
+          "text": "顺便想想，里面有没有哪一步很简单，能换小一档的模型？要换的话，你拿什么用例来确认？"
         }
       ],
       "practice": {
@@ -350,16 +714,16 @@
             "text": "这页存进仓库。下次有新版本，你打开它，从第一行开始走。"
           },
           "wrong:id": {
-            "text": "别名会自己动。今天锁住的，明天就不是它了。"
+            "text": "别名会自己动。今天锁住的，明天就不一定是它了。"
           },
           "wrong:order": {
             "text": "顺序再想想。没测过，能先放量吗？出了事，退路得早就备好。"
           },
           "wrong:back": {
-            "text": "再具体一点：怎么切回去，谁来切，多快能切完？"
+            "text": "再具体一点：怎么切回去，谁来切，要多久？"
           },
           "wrong:when": {
-            "text": "写出一个时间。停用日期前留多少天，够你测、够你退？"
+            "text": "写出一个时间。停用日期前留多少天，够你测，也够你退？"
           },
           "other": {
             "text": "想想那三种走法，哪一种每一步都有数？"
@@ -371,21 +735,29 @@
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三句话，行不行",
+      "id": "traps",
+      "title": "三个团队的时间线",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三句话，你来判。第一句，“停用还有一周，这周末换”。不行，来不及测，只能闭着眼睛切。"
+          "id": "traps-01",
+          "text": "最后看三个团队的升级时间线。三个团队用同一个模型，同一个停用日期，只是做事的顺序不同。你在每一条上点“会出事”或“没事”，再看原因。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二句，“分类用小的，写回答用大的”。行，按难度分，测过就放心用。"
+          "id": "traps-02",
+          "text": "A 组公布以后一直没动，退役前一周才想起来。周末改了 ID，直接全量，没时间回归，也来不及灰度。这条会出事，出事时连退路都没有。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三句，“新版本更强，用例就不用跑了”。不行，更强不等于更像原来的样子。"
+          "id": "traps-03",
+          "text": "B 组公布后第三周就开始回归，读差异，改提示词。退役前一个多月开始放量，百分之五，一半，全部，旧 ID 一直留着，稳了才拆。每一步都有数，没事。"
+        },
+        {
+          "id": "traps-04",
+          "text": "C 组乍看最像样：回归做了，灰度也做了。可灰度只看一天就全量，还顺手把旧 ID 从配置里删了。第三天退货类回复出问题，想退回去，配置已经没了。"
+        },
+        {
+          "id": "traps-05",
+          "text": "出事的两条，各缺关键一环：A 缺时间，C 缺退路。每个点单看都可能做对，可断了一环，升级就成了赌运气。"
         }
       ]
     },
@@ -396,19 +768,15 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "带走三句话。第一句，硬条件先筛，用例再测，达标里挑最便宜的。"
+          "text": "回到周会上老板那句话：我们用的是最好的模型吗？现在你有答案了，一分钟就能讲完。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，一个应用可以混着用，简单的给小模型。"
+          "text": "你现在就出声讲一遍，限时一分钟：选了哪一档，满足哪几条要求，另外几档为什么没选。讲顺了，再补一句停用日期在哪天，老板就知道你不是拍脑袋。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，升级是发布，锁 ID、跑回归、慢慢放、留退路、看日期。"
-        },
-        {
-          "id": "wrap-04",
-          "text": "明天我们看账单。钱花在哪儿，缓存断点放哪儿，一个放错，一分钱也省不下来。"
+          "text": "明天看账单。钱到底花在哪些 token 上，缓存断点放在哪里，放错一个位置，一分钱也省不下来。"
         }
       ]
     }
