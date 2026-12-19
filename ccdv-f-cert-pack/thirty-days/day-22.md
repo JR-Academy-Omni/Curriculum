@@ -3,7 +3,7 @@
 - 域：7 Security and Safety（8%）· Prompt Injection and Jailbreak Defense、Deterministic Guardrails and Least Privilege
 - 学完能做到：分清直接注入和间接注入；认出私有数据、不可信内容、外发通道三样齐全的危险组合；搭分层防御和确定性护栏
 - 小练习：在测试网页里藏一句注入，看总结 agent 中不中招；加允许清单检查后再试
-- 时长：约 15 分钟 · 讲课：小飞老师
+- 时长：约 19 分钟 · 讲课：小飞老师
 
 ---
 

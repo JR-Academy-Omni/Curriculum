@@ -379,7 +379,7 @@ function DemoSlide() {
           })}
         </div>
       </div>
-      <p className={`sheet-foot ${show(step, 6)}`}>其余的日子：听 15 分钟，练 30 到 45 分钟</p>
+      <p className={`sheet-foot ${show(step, 6)}`}>其余的日子：听约 22 分钟，练 30 到 45 分钟</p>
     </Frame>
   );
 }

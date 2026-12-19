@@ -1,6 +1,6 @@
 # 30 天突破 CCDV-F · 课程大纲
 
-> Claude Certified Developer – Foundations（考试代码 CCDV-F）的 30 天课。每天一课，一个老师讲 15 分钟左右，讲完当天就做一个小练习。
+> Claude Certified Developer – Foundations（考试代码 CCDV-F）的 30 天课。每天一课，一个老师讲 22 分钟左右（每天 16 到 27 分钟），讲完当天就做一个小练习。
 >
 > 事实来源只有两份：[`../../CLAUDE_CERT_FAMILY.md`](../../CLAUDE_CERT_FAMILY.md)（五门证共用的报名链路和考试政策）和 [`../SYLLABUS_OFFICIAL.md`](../SYLLABUS_OFFICIAL.md)（CCDV-F 的 v1.1 考纲、八个域、权重）。技术讲解沿用本包 `public/outline.json` 各域课时里已经核对过的内容。小测题全部是我们自己出的练习题，不是官方题，也不改写官方样题。
 >
