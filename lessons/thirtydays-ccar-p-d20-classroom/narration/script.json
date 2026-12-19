@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d20-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 20 · 成本账和模型下线",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 20,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-20.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "先拆账，再动刀",
+      "平均数会骗人，去看最贵的那几条",
+      "下线日是硬的，倒着排计划"
+    ],
+    "quiz": [
+      {
+        "id": "q1-tail",
+        "slideId": "demo",
+        "question": "Average cost per request looks normal, but the monthly bill is rising. What should the team look at next?",
+        "questionZh": "单次请求的平均成本看着正常，月账单却在涨。接下来该看什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The colour theme of the cost dashboard",
+            "labelZh": "成本看板的配色"
+          },
+          {
+            "id": "b",
+            "label": "Only the cheapest requests, since they are the most common",
+            "labelZh": "只看最便宜的请求，因为它们最多"
+          },
+          {
+            "id": "c",
+            "label": "How costs are distributed, starting from the most expensive requests",
+            "labelZh": "成本的分布，从最贵的那几条看起"
+          },
+          {
+            "id": "d",
+            "label": "The average again, but measured over a whole year",
+            "labelZh": "还是平均值，不过改成看一整年"
+          }
+        ],
+        "answer": "c",
+        "explanation": "便宜的太多，把贵的给盖住了。排个队，先看最贵的。",
+        "explanationEn": "Averages hide a long tail; sort by cost and inspect the top."
+      },
+      {
+        "id": "q2-gap",
+        "slideId": "cache",
+        "question": "The prefix is identical in every request, but calls arrive hours apart and the cache never hits. What is the likely cause?",
+        "questionZh": "每次请求的前缀一模一样，可两次调用隔了好几个小时，缓存一直不命中。可能的原因是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The model has decided the prefix is not important",
+            "labelZh": "模型觉得这段前缀不重要"
+          },
+          {
+            "id": "b",
+            "label": "The cache expired before the next call",
+            "labelZh": "下一次调用之前，缓存已经过期了"
+          },
+          {
+            "id": "c",
+            "label": "The prefix is too stable to be cached",
+            "labelZh": "前缀太稳定了，没法缓存"
+          },
+          {
+            "id": "d",
+            "label": "The output was longer than the input in the previous call",
+            "labelZh": "上一次的输出比输入长"
+          }
+        ],
+        "answer": "b",
+        "explanation": "缓存有保质期。隔太久再来，就得重新存。",
+        "explanationEn": "Cache entries have a lifetime; long gaps mean a fresh write each time."
+      },
+      {
+        "id": "q3-404",
+        "slideId": "retire",
+        "question": "What happens to API requests that still name a model after its retirement date?",
+        "questionZh": "模型过了下线日，还用它的名字发 API 请求，会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "They fail with an error",
+            "labelZh": "直接报错，请求失败"
+          },
+          {
+            "id": "b",
+            "label": "They are redirected to the newest model automatically",
+            "labelZh": "自动转到最新的模型"
+          },
+          {
+            "id": "c",
+            "label": "They still work, but take longer and cost more",
+            "labelZh": "还能用，只是更慢更贵"
+          },
+          {
+            "id": "d",
+            "label": "They are answered once a day",
+            "labelZh": "每天只回答一次"
+          }
+        ],
+        "answer": "a",
+        "explanation": "没人替你自动换。过了那天，请求就失败了。",
+        "explanationEn": "Requests to retired models fail; on the Claude API this is a 404 error."
+      },
+      {
+        "id": "q4-dateless",
+        "slideId": "pin",
+        "question": "Is the ID claude-opus-5-5, which has no date in it, a pointer that moves to newer models?",
+        "questionZh": "claude-opus-5-5 这个 ID 里没有日期，它会自己指向更新的模型吗？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Yes, it always points to the best model available",
+            "labelZh": "会，它永远指向最好的模型"
+          },
+          {
+            "id": "b",
+            "label": "Yes, but only for customers with large monthly bills",
+            "labelZh": "会，不过只对月账单大的客户"
+          },
+          {
+            "id": "c",
+            "label": "It depends on the temperature setting",
+            "labelZh": "看 temperature 怎么设"
+          },
+          {
+            "id": "d",
+            "label": "No, it is already a fixed snapshot",
+            "labelZh": "不会，它本身就是固定的快照"
+          }
+        ],
+        "answer": "d",
+        "explanation": "从 4.6 这一代开始，不带日期的 ID，本身就是钉住的。会动的，是更早那些别名。",
+        "explanationEn": "From the 4.6 generation on, dateless IDs are pinned snapshots."
+      },
+      {
+        "id": "q5-baseline",
+        "slideId": "practice",
+        "question": "After moving to a new model, why rebuild the evaluation baseline?",
+        "questionZh": "换到新模型以后，为什么要重建评估基线？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because old scores must be deleted by law after a migration",
+            "labelZh": "因为法律要求，迁移后要删掉旧分数"
+          },
+          {
+            "id": "b",
+            "label": "Because output style can shift, so old thresholds and judge calibration may not fit",
+            "labelZh": "输出风格会变，旧的及格线和评委校准可能不合适了"
+          },
+          {
+            "id": "c",
+            "label": "Because the new model cannot read old test cases",
+            "labelZh": "因为新模型读不了旧的测试题"
+          },
+          {
+            "id": "d",
+            "label": "Because it makes the new model look better",
+            "labelZh": "因为这样新模型显得更好"
+          }
+        ],
+        "answer": "b",
+        "explanation": "拿量旧鞋的尺码，去量新鞋，量出来的数会让你很困惑。",
+        "explanationEn": "A new model can change style, so thresholds and judges need re-checking."
+      }
+    ],
+    "next": "Day 21 · 把风险控制写进架构"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "账单和通知",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "第二十天",
+          "text": "第二十天，三分之二啦。累了很正常，记不住也很正常，能听懂今天的，就行。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "两封信",
+          "text": "今天拆两封信。一封，是月底的账单。另一封，通知你，你在用的模型，要下线了。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "别慌",
+          "text": "这两封信，做这行的早晚都会收到。先别慌，也别装没看见。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "title": "先拆账",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "split-01",
+          "title": "三个功能",
+          "text": "先看账单。这家公司有三个功能，客服花了七成，代码审查两成，周报一成。"
+        },
+        {
+          "id": "split-02",
+          "title": "再拆客服",
+          "text": "最大的那块是客服。别急着动刀，点开，再拆一层。"
+        },
+        {
+          "id": "split-03",
+          "title": "原来是输入",
+          "text": "你猜是输出贵？一拆，大头是输入。每次都带着几万 token 的规则和资料，从头读一遍。"
+        }
+      ]
+    },
+    {
+      "id": "cache",
+      "title": "命中率为什么低",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cache-01",
+          "title": "很低",
+          "text": "规则和资料每次都一样，本来该走缓存，便宜得多。可命中率低得可怜，为什么？"
+        },
+        {
+          "id": "cache-02",
+          "title": "三个原因",
+          "text": "常见就三个。开头有会变的东西，隔太久过期了，断点放错了地方。你一个一个点开看。"
+        },
+        {
+          "id": "cache-03",
+          "title": "最便宜的一刀",
+          "text": "这家是第一种，开头写着会员等级和现在几点。挪到后面去，一分钱功能都不用砍。"
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "最贵的那几条",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "平均很正常",
+          "text": "再看代码审查。平均每次，两毛钱，挺正常。我不信平均数，把每一条都排出来。"
+        },
+        {
+          "id": "demo-02",
+          "title": "长尾巴",
+          "text": "看，大部分都矮矮的，右边那几条，窜上天了。平均数，被一大堆便宜的给拉平了。"
+        },
+        {
+          "id": "demo-03",
+          "title": "点开",
+          "text": "我点开最高的这条，看它每一轮在干嘛。读文件，读文件，又读文件，同一个文件，同一段。"
+        },
+        {
+          "id": "demo-04",
+          "title": "修两处",
+          "text": "工具每次只给开头一段，它想看后面，就只好再读一遍。让工具能指定从哪行读起，再加个最大轮数，保险。"
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "title": "把名字钉住",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pin-01",
+          "title": "会动的",
+          "text": "第二封信之前，先问一句，你现在用的模型，名字钉住了吗？早些的模型有别名，别名会自己动。"
+        },
+        {
+          "id": "pin-02",
+          "title": "出新快照",
+          "text": "你点一下，出了个新快照。看，别名悄悄指过去了。你什么都没改，分数却变了。"
+        },
+        {
+          "id": "pin-03",
+          "title": "新的规矩",
+          "text": "从四点六这一代开始，不带日期的名字，本身就是钉住的，不会动。拿不准，就去官方文档查一眼。"
+        }
+      ]
+    },
+    {
+      "id": "retire",
+      "title": "下线日是硬的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "retire-01",
+          "title": "六十天",
+          "text": "好，拆第二封信。公开发布的模型，官方至少提前六十天通知。听着挺久，是吧？"
+        },
+        {
+          "id": "retire-02",
+          "title": "往后拖",
+          "text": "你往右拖，看看日子怎么过。回归，重调，重建基线，切换，一样一样排下来，其实不宽松。"
+        },
+        {
+          "id": "retire-03",
+          "title": "那一天",
+          "text": "拖到最后一天。请求直接报错，没人替你自动换。所以可以推迟，但不能推过这一天。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "财务来了",
+          "text": "来，财务敲门了，这个月怎么花了这么多？你看右边那句话。你选哪种回答，他听完能放心地走？"
+        }
+      ],
+      "practice": {
+        "id": "finance",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，钱在哪儿，为什么，哪天修好。他听得懂，也信得过你。"
+          },
+          "wrong:more": {
+            "text": "他马上会问，多了多少人，多花多少钱？你就卡住了。再选一次。"
+          },
+          "wrong:cheap": {
+            "text": "账还没拆，就先换模型，万一质量掉了呢？再选一次。"
+          },
+          "other": {
+            "text": "你要是财务，你最想听到哪三样？"
+          },
+          "revealed": {
+            "text": "答案是说清楚，钱在哪儿，为什么，哪天修好。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice",
+      "title": "八周，排一张计划",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "接活",
+          "text": "轮到你了。模型八周后下线。新模型九成的题都不差，就是算表格，明显变差。"
+        },
+        {
+          "id": "practice-02",
+          "title": "排",
+          "text": "点卡片，把计划一步步排出来。注意，有两张是坑，别往里放。"
+        }
+      ],
+      "practice": {
+        "id": "migrate-plan",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "排得真稳，还剩两周机动。下线那天，你可以安心去吃午饭。"
+          },
+          "wrong:wait": {
+            "text": "先等等看，等着等着，日子就到了。把它拿掉。"
+          },
+          "wrong:jump": {
+            "text": "不测就切，等于拿客人当测试题。把它拿掉。"
+          },
+          "wrong:order": {
+            "text": "顺序再想想。不先测一遍，你怎么知道要调哪儿？"
+          },
+          "wrong:missing": {
+            "text": "还少了一步。看看手里，还剩哪张没用上？"
+          },
+          "other": {
+            "text": "先点第一步，你连谁在用旧模型，都还不知道呢。"
+          },
+          "revealed": {
+            "text": "计划摆好了，你从左到右看一遍。"
+          }
+        }
+      }
+    },
+    {
+      "id": "stage",
+      "title": "第三次阶段测",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "stage-01",
+          "title": "怎么考",
+          "text": "第四个领域学完了，体检时间。关掉资料，计时，一题不到一分四十五秒。"
+        },
+        {
+          "id": "stage-02",
+          "title": "怎么读",
+          "text": "评估这一块的题，有个小窍门。你先找，题目里说了，什么还没做过。没校准，没重复跑，没测过。"
+        },
+        {
+          "id": "stage-03",
+          "title": "怎么复盘",
+          "text": "多半答案就是，先把它补上。做完还是分三堆，不会的，读漏的，被带跑的。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "三道英文小题。你先找大头在哪儿，再看日子还剩多少。"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。财务下次来敲门，你可以请他坐下，慢慢讲。"
+          },
+          "wrong:q1": {
+            "text": "开头那两样东西，每次都一样吗？"
+          },
+          "wrong:q2": {
+            "text": "他们没动，那是谁动了？"
+          },
+          "wrong:q3": {
+            "text": "哪个计划，既修了问题，又赶得上日子？"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "两封信",
+          "text": "账单，先拆，再看缓存，看最贵的那几条。下线通知，先测，再调，赶在日子前切过去。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面官方的下线页面，建议你收藏，隔段时间瞄一眼。想学分组查账，看那份 Notebook。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "明天",
+          "text": "明天进第五个领域，安全和治理。做完小测，今晚早点睡。"
+        }
+      ]
+    }
+  ]
+}

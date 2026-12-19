@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d16-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 16 · 系统先改哪里，从漏掉的事故倒推监控",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 16,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-16.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "先看时间花在哪，错误出在哪",
+      "找不到资料，换多大的模型都没用",
+      "倒着问：及时发现的话，会是什么信号"
+    ],
+    "quiz": [
+      {
+        "id": "q1-knob",
+        "slideId": "knobs",
+        "question": "Which change lowers latency and cost but does not by itself make answers better?",
+        "questionZh": "哪个改动能降延迟和成本，但本身不会让回答变得更好？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Retrieving more relevant documents",
+            "labelZh": "检索到更相关的文档"
+          },
+          {
+            "id": "b",
+            "label": "Moving to a more capable model",
+            "labelZh": "换成更强的模型"
+          },
+          {
+            "id": "c",
+            "label": "Caching a stable prefix",
+            "labelZh": "缓存稳定的前缀"
+          },
+          {
+            "id": "d",
+            "label": "Rewriting an unclear instruction in the prompt",
+            "labelZh": "把 prompt 里说不清的一句改清楚"
+          }
+        ],
+        "answer": "c",
+        "explanation": "缓存省的是重复读的功夫，它还是读了同样的东西，答案不会因此变好。",
+        "explanationEn": "Caching avoids reprocessing the same prefix; the content the model sees is unchanged."
+      },
+      {
+        "id": "q2-split",
+        "slideId": "latency",
+        "question": "Before deciding how to speed up a slow request, what data do you want first?",
+        "questionZh": "决定怎么给一个慢请求提速之前，你最先想要什么数据？",
+        "options": [
+          {
+            "id": "a",
+            "label": "How the time splits across its steps",
+            "labelZh": "每一步各花了多少时间"
+          },
+          {
+            "id": "b",
+            "label": "How many engineers have worked on it",
+            "labelZh": "有多少工程师做过它"
+          },
+          {
+            "id": "c",
+            "label": "Which model is the newest on the market",
+            "labelZh": "市面上哪个模型最新"
+          },
+          {
+            "id": "d",
+            "label": "How long the system prompt took to write",
+            "labelZh": "system prompt 写了多久"
+          }
+        ],
+        "answer": "a",
+        "explanation": "先看时间花在哪儿，再决定砍哪一刀。",
+        "explanationEn": "A per-step breakdown shows where the time really goes."
+      },
+      {
+        "id": "q3-drift",
+        "slideId": "monitor",
+        "question": "An index update has failed for five days and new products cannot be found. Which signal would have caught it?",
+        "questionZh": "索引更新失败了五天，新商品都搜不到。哪个信号本来能发现它？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The number of people in the support team",
+            "labelZh": "客服团队有多少人"
+          },
+          {
+            "id": "b",
+            "label": "The average length of each customer question",
+            "labelZh": "客户问题的平均长度"
+          },
+          {
+            "id": "c",
+            "label": "The price of one input token",
+            "labelZh": "一个输入 token 的价格"
+          },
+          {
+            "id": "d",
+            "label": "The time since the index was last updated",
+            "labelZh": "距离上次索引更新过了多久"
+          }
+        ],
+        "answer": "d",
+        "explanation": "盯着最后更新时间，第一天就会响。",
+        "explanationEn": "Index freshness is a direct signal for a silently failing update."
+      },
+      {
+        "id": "q4-tool",
+        "slideId": "monitor",
+        "question": "An agent suddenly calls one tool forty times more often than usual. Why watch for this?",
+        "questionZh": "一个 agent 突然把某个工具调用得比平时多四十倍。为什么要盯着这个？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tools wear out when they are used too often",
+            "labelZh": "工具用多了会磨损"
+          },
+          {
+            "id": "b",
+            "label": "It may be stuck in a loop or be misusing the tool",
+            "labelZh": "它可能陷进了循环，或者在乱用工具"
+          },
+          {
+            "id": "c",
+            "label": "Frequent calls always mean that customers are happy",
+            "labelZh": "调用多，说明客户一定很满意"
+          },
+          {
+            "id": "d",
+            "label": "The tool will raise its own price automatically",
+            "labelZh": "工具会自动涨价"
+          }
+        ],
+        "answer": "b",
+        "explanation": "调用的样子突然变了，多半有事。它不报错，可你看得出来。",
+        "explanationEn": "Sudden changes in tool-call patterns often reveal loops or misuse before errors appear."
+      },
+      {
+        "id": "q5-order",
+        "slideId": "demo",
+        "question": "Two fixes are available: one takes an hour and halves latency, the other takes weeks and improves accuracy. Both matter. What is sensible?",
+        "questionZh": "有两个改法：一个花一小时，延迟减半；一个要几周，准确率会变好。两个都重要。怎么安排合理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Do neither until a single perfect fix appears",
+            "labelZh": "都别做，等一个完美的改法"
+          },
+          {
+            "id": "b",
+            "label": "Do only the larger one, since small fixes are never worth it",
+            "labelZh": "只做大的，小改动从来不值得"
+          },
+          {
+            "id": "c",
+            "label": "Ship the quick one now and start the longer one",
+            "labelZh": "快的现在就上，同时开始做慢的"
+          },
+          {
+            "id": "d",
+            "label": "Choose between them by tossing a coin",
+            "labelZh": "抛硬币决定"
+          }
+        ],
+        "answer": "c",
+        "explanation": "便宜又快的先拿下，别让它陪着慢的一起等。",
+        "explanationEn": "Weigh cost and time to effect, not only the size of the problem."
+      }
+    ],
+    "next": "Day 17 · 从业务流程推评估"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "换个模型试试？",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "最后一天",
+          "text": "欢迎来到第十六天。讲完今天，考试里最重的第三个领域，就被你拿下了。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "第一个提议",
+          "text": "系统又慢又不准，大家开会。你猜第一句话是什么？换个更好的模型试试吧。因为它最省事，改一行字就行。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "title": "先看数据",
+          "text": "换完一看，账单翻倍了，问题还在那儿。今天我们学，动刀之前，先看看到底卡在哪儿。"
+        }
+      ]
+    },
+    {
+      "id": "knobs",
+      "title": "四个旋钮",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "knobs-01",
+          "title": "四个旋钮",
+          "text": "你手里有四个旋钮。一个管找资料，找多少，找几遍。太少，答不上来。太多，又慢又乱。"
+        },
+        {
+          "id": "knobs-02",
+          "title": "档位和缓存",
+          "text": "第二个，模型档位，前面讲过。第三个，缓存，能省时间省钱，可它不会让答案变好。你点开比一比。"
+        },
+        {
+          "id": "knobs-03",
+          "title": "怎么调用",
+          "text": "第四个，最容易被忘掉，怎么调用。排着队跑，还是一起跑？很多时候，大头就在这儿。"
+        }
+      ]
+    },
+    {
+      "id": "latency",
+      "title": "时间花在哪儿",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "latency-01",
+          "title": "八秒",
+          "text": "来看一次请求，八秒。别急着想办法，先看它花在哪儿了。"
+        },
+        {
+          "id": "latency-02",
+          "title": "大头",
+          "text": "检索一秒，工具一秒，中间三次模型调用，一个等一个，六秒。看见没有，大头在排队。"
+        },
+        {
+          "id": "latency-03",
+          "title": "一起跑",
+          "text": "这三次，谁也不用等谁的结果，那就一起跑。你点一下，八秒，变四秒。一分钱没多花。"
+        },
+        {
+          "id": "latency-04",
+          "title": "换快的模型",
+          "text": "换个更快的模型，当然也能快，可答案会打折扣。便宜的刀没用完，先别动贵的。"
+        }
+      ]
+    },
+    {
+      "id": "miss",
+      "title": "翻一翻答错的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "miss-01",
+          "title": "十张错题",
+          "text": "再说不准。这儿有十张答错的，你一张一张翻，只看一件事，它手里，有没有那份资料？"
+        },
+        {
+          "id": "miss-02",
+          "title": "六张没有",
+          "text": "六张，压根没找到资料。这时候你换个更大的模型，会怎样？它照样没看见，只是编得更像了。"
+        },
+        {
+          "id": "miss-03",
+          "title": "四张有",
+          "text": "剩下四张，资料在手里，还是答错了。这四张，才轮到去看说明书，看模型。"
+        },
+        {
+          "id": "miss-04",
+          "title": "考题最爱",
+          "text": "考题特别爱在这儿挖坑。题干里悄悄放一句，检索结果里没有相关文档，你看见它，就知道该动哪儿了。"
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "title": "倒着推监控",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "monitor-01",
+          "title": "三天",
+          "text": "第二件事。有个事故，三天以后才被发现。问你，缺了什么监控？"
+        },
+        {
+          "id": "monitor-02",
+          "title": "倒着问",
+          "text": "办法是倒着问。要是当天就发现，会是哪盏灯亮？那盏灯，我们装了吗？"
+        },
+        {
+          "id": "monitor-03",
+          "title": "五盏灯",
+          "text": "这儿有五盏灯，你选一个事故，看看谁会亮。包邮那个，机器全是绿的，亮的是业务和质量。"
+        },
+        {
+          "id": "monitor-04",
+          "title": "最会骗人",
+          "text": "系统一切正常，这句话最会骗人。它只是在很稳定地，说错话。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "没人看",
+          "text": "来，问你一个。监控装了，告警也响了，响在一个四百人的群里，三天没人理。你先补什么？"
+        }
+      ],
+      "practice": {
+        "id": "alarm",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，写清楚，到多少响，响给谁，他第一步做什么。灯亮了，得有人起身。"
+          },
+          "wrong:more": {
+            "text": "再多加几条，群里更吵，更没人看了。再选一次。"
+          },
+          "wrong:tool": {
+            "text": "换个工具，还是响在那个四百人的群里呀。再选一次。"
+          },
+          "other": {
+            "text": "响了，三天没人理。缺的是声音，还是人？"
+          },
+          "revealed": {
+            "text": "答案是给每条关键告警写清楚，阈值，发给谁，第一步做什么。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "又慢又不准，先砍哪刀",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "九秒",
+          "text": "我来排一个。政策问答，九秒，目标四秒。准确率百分之七十八，目标九十。三次调用，一个等一个。"
+        },
+        {
+          "id": "demo-02",
+          "title": "第一刀",
+          "text": "第一刀，怎么调用。判断问题，改写问题，都是小活，合成一次做，两秒半就没了。"
+        },
+        {
+          "id": "demo-03",
+          "title": "第二刀",
+          "text": "第二刀，缓存。规则和政策摘要，每次都一样，别让它次次从头读。"
+        },
+        {
+          "id": "demo-04",
+          "title": "第三刀",
+          "text": "第三刀，检索。错的里面，一半没找到资料。你会问，这明明是最大的问题，怎么排第三？"
+        },
+        {
+          "id": "demo-05",
+          "title": "为什么",
+          "text": "因为它要重建索引，得好几周。前两刀，今天就能上。快的先拿下，慢的同时开工，别让大家干等。"
+        },
+        {
+          "id": "demo-06",
+          "title": "第四刀",
+          "text": "最后，才是说明书，再往后，才轮到给回答那一步换个强点的模型。你看，它排在最末尾。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "只能砍三刀",
+          "text": "轮到你了。一个客服 agent，十秒，还老答错。你只能砍三刀，从七张牌里挑。"
+        },
+        {
+          "id": "practice-02",
+          "title": "一盏灯",
+          "text": "砍完以后，还有一件事。五天没更新的索引，没人发现。你来给它装一盏灯。"
+        }
+      ],
+      "practice": {
+        "id": "three-cuts",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三刀都砍在了要紧的地方，灯也装对了。最贵的那张牌，你一下都没碰。"
+          },
+          "wrong:model": {
+            "text": "那张换大模型，又贵又慢。七成的错误，是因为没找到资料，它帮不上忙。"
+          },
+          "wrong:waste": {
+            "text": "有一刀砍偏了。看看最长的那一段，再看看七成的错误，是因为什么。"
+          },
+          "wrong:light": {
+            "text": "这盏灯，那五天里一直是绿的。想想，哪个数字，第一天就会不对劲？"
+          },
+          "other": {
+            "text": "要挑满三张牌，再砍下去。"
+          },
+          "revealed": {
+            "text": "三刀和那盏灯，都标出来了，你看看理由。"
+          }
+        }
+      }
+    },
+    {
+      "id": "stage",
+      "title": "第二次阶段测",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "stage-01",
+          "title": "怎么考",
+          "text": "第三个领域学完了，又到体检的时候。还是老规矩，关掉资料，计时，一题不到一分四十五秒。"
+        },
+        {
+          "id": "stage-02",
+          "title": "怎么读",
+          "text": "这一块的题，数字特别多。你先找最大的那个数，再看哪个选项，是冲着它去的。"
+        },
+        {
+          "id": "stage-03",
+          "title": "怎么复盘",
+          "text": "做完，错题还是分三堆。不会的，回去看那一天。读漏的，练圈数字。被带跑的，说说它错在哪儿。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "三道英文小题。你先找最大的数，再找冲着它去的那个选项。"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。最重的一个领域，你拿下来了。"
+          },
+          "wrong:q1": {
+            "text": "六成的错误里，它手里有没有答案？"
+          },
+          "wrong:q2": {
+            "text": "最长的那一段，是在干活，还是在排队？"
+          },
+          "wrong:q3": {
+            "text": "系统没报错，那异常藏在哪个数字里？"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "先看再砍",
+          "text": "动刀之前，先看时间花在哪儿，错误出在哪儿。最便宜的那一刀，往往不在模型上。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面那份官方笔记，把两个产品一步步调快，你想练怎么下刀，就看最后的总结。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "犒劳自己",
+          "text": "最重的一块过去了，真的，犒劳一下自己。明天开始讲评估，怎么才算，可以上线了。"
+        }
+      ]
+    }
+  ]
+}

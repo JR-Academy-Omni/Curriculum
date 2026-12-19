@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-p-d18-classroom",
+  "course": "30 天突破 Claude 认证架构师 Professional",
+  "lesson": "Day 18 · LLM-as-judge 的偏差",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "还没有录音。小飞老师一人讲，声音同 30 days 系列（刘飞 2.0）"
+  },
+  "source": {
+    "series": "ccar-p-cert-pack",
+    "day": 18,
+    "note": "依据 ccar-p-cert-pack/thirty-days/day-18.md 切页。练习材料是匠人为这节课写的，不是真实客户资料；所有题目都是匠人自己出的练习题。"
+  },
+  "summary": {
+    "takeaways": [
+      "评委是一把尺子，尺子要先校准",
+      "位置、啰嗦、自我偏好、漂移，四种偏",
+      "看差值，别只看平均分"
+    ],
+    "quiz": [
+      {
+        "id": "q1-both",
+        "slideId": "position",
+        "question": "Each pair is judged in both orders, and the two results disagree. How should that pair be counted?",
+        "questionZh": "每一对正反各评一次，两次结果不一样。这一对该怎么算？",
+        "options": [
+          {
+            "id": "a",
+            "label": "As a win for whichever reply was longer",
+            "labelZh": "谁写得长算谁赢"
+          },
+          {
+            "id": "b",
+            "label": "As two wins, one for each version",
+            "labelZh": "算两次赢，一边一次"
+          },
+          {
+            "id": "c",
+            "label": "As a win for the version that came first",
+            "labelZh": "算排在前面的那个赢"
+          },
+          {
+            "id": "d",
+            "label": "As a tie, or pass it to a person",
+            "labelZh": "算平局，或者交给人来看"
+          }
+        ],
+        "answer": "d",
+        "explanation": "两次说法不一样，说明它自己也没准主意，别硬算。",
+        "explanationEn": "Inconsistent verdicts carry no reliable preference, so treat them as ties or escalate."
+      },
+      {
+        "id": "q2-self",
+        "slideId": "self",
+        "question": "Two configurations are compared, and the judge is the same model that wrote one set of replies. What is the concern?",
+        "questionZh": "比较两种配置，而评委正好就是写其中一组回复的模型。要担心什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It may favour replies written in its own style",
+            "labelZh": "它可能偏爱跟自己一个味儿的回复"
+          },
+          {
+            "id": "b",
+            "label": "It will refuse to read anything written by another model",
+            "labelZh": "它会拒绝读别的模型写的东西"
+          },
+          {
+            "id": "c",
+            "label": "Its scores can only be whole numbers",
+            "labelZh": "它只能打整数分"
+          },
+          {
+            "id": "d",
+            "label": "It will finish too quickly to be trusted",
+            "labelZh": "它评得太快，不可信"
+          }
+        ],
+        "answer": "a",
+        "explanation": "自己人给自己人打分，难免手松。换个评委，再对一遍。",
+        "explanationEn": "Judges can prefer outputs resembling their own, so cross-check with a different judge."
+      },
+      {
+        "id": "q3-average",
+        "slideId": "demo",
+        "question": "Average judge and human scores match closely, yet many individual scores differ. What does this show?",
+        "questionZh": "评委和真人的平均分很接近，可很多单条分数差很多。这说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The judge is accurate and needs no further checks at all",
+            "labelZh": "评委很准，以后不用再查了"
+          },
+          {
+            "id": "b",
+            "label": "Errors in both directions can hide inside an average",
+            "labelZh": "一高一低抵消了，平均数把偏差藏起来了"
+          },
+          {
+            "id": "c",
+            "label": "Human reviewers should copy the judge's scores",
+            "labelZh": "真人应该照着评委的分数打"
+          },
+          {
+            "id": "d",
+            "label": "The test set contains too few languages",
+            "labelZh": "测试题里的语言太少"
+          }
+        ],
+        "answer": "b",
+        "explanation": "有的给高了，有的给低了，一平均，看着刚刚好。所以先看差值。",
+        "explanationEn": "Opposite errors cancel out, so inspect per-item differences rather than the mean."
+      },
+      {
+        "id": "q4-calib",
+        "slideId": "calib",
+        "question": "What is the most reliable way to know whether a judge can be trusted on thousands of replies?",
+        "questionZh": "想知道评委能不能放心去评几千条，最可靠的办法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask the judge how confident it is in itself",
+            "labelZh": "问评委对自己有多大把握"
+          },
+          {
+            "id": "b",
+            "label": "Check that its scores are spread out evenly from 1 to 5",
+            "labelZh": "看它的分数从 1 到 5 是不是均匀"
+          },
+          {
+            "id": "c",
+            "label": "Compare it with human scores on a sample",
+            "labelZh": "抽一批，跟真人打的分对一对"
+          },
+          {
+            "id": "d",
+            "label": "Use it for a year and wait for complaints",
+            "labelZh": "先用一年，等着看有没有投诉"
+          }
+        ],
+        "answer": "c",
+        "explanation": "先拿一小批，跟懂业务的人对一对。对得上，才放它去跑几千条。",
+        "explanationEn": "Agreement with expert labels on a sample is what justifies scaling a judge."
+      },
+      {
+        "id": "q5-when",
+        "slideId": "calib",
+        "question": "When should a judge be calibrated again?",
+        "questionZh": "评委什么时候该重新校准？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only once, on the day it is first created",
+            "labelZh": "只要一次，建好的那天"
+          },
+          {
+            "id": "b",
+            "label": "Before formal evaluations, and after its model or prompt changes",
+            "labelZh": "正式评估之前，还有它的模型或 prompt 变了以后"
+          },
+          {
+            "id": "c",
+            "label": "Never, if its first result was good",
+            "labelZh": "第一次结果好，就再也不用"
+          },
+          {
+            "id": "d",
+            "label": "Whenever a score is lower than the team had hoped",
+            "labelZh": "每次分数低于团队期望的时候"
+          }
+        ],
+        "answer": "b",
+        "explanation": "尺子会变，所以每次要用之前，先量一量尺子。",
+        "explanationEn": "Judges change with model and prompt updates, so recheck agreement regularly."
+      }
+    ],
+    "next": "Day 19 · 两种配置怎么比，trace 怎么读"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "评委也偏心",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "真香",
+          "text": "欢迎回来。昨天说了，没有标准答案的，可以请另一个模型当评委。便宜，快，一下子能评几千条。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "泼冷水",
+          "text": "可我得泼点冷水。评委也是模型，它也偏心。你要是不知道它偏在哪儿，就等于拿一把弯尺子，量了一整年。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "title": "四种偏",
+          "text": "今天认识四种偏心。你认得它，就能治它。"
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "title": "换个座位试试",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "position-01",
+          "title": "坐前面的",
+          "text": "第一种，看座位。两个回复摆在它面前，它老爱选坐在前面的那个。"
+        },
+        {
+          "id": "position-02",
+          "title": "对调",
+          "text": "怎么发现？让它俩换个座位，再问一次。你点一下，看，它又选了前面那个。"
+        },
+        {
+          "id": "position-03",
+          "title": "两次一致",
+          "text": "所以每一对，正着评一次，反着再评一次。两次说法一样，才算数。不一样，算平局。"
+        }
+      ]
+    },
+    {
+      "id": "length",
+      "title": "写得长，就是好？",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "length-01",
+          "title": "同一句话",
+          "text": "第二种，爱啰嗦。你看这条回复，有用的，其实就一句，快递明天到。"
+        },
+        {
+          "id": "length-02",
+          "title": "越写越长",
+          "text": "往右拖，给它加点客套，加点建议，再来个总结。评委的分，一路往上涨。"
+        },
+        {
+          "id": "length-03",
+          "title": "真人呢",
+          "text": "真人的分，一路往下掉。人家只想知道快递几点到，你让他读了三段。"
+        },
+        {
+          "id": "length-04",
+          "title": "改标准",
+          "text": "怎么治？你在标准里写清楚，直接解决问题，加分。无关的话，扣分。"
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "title": "自己人打分",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "self-01",
+          "title": "一个味儿",
+          "text": "第三种，偏爱自己人。两个回复差不多好，可其中一个，正好是它自己那个模型写的。"
+        },
+        {
+          "id": "self-02",
+          "title": "换个评委",
+          "text": "你换一换评委，看看它选谁。甲当评委，就选甲，乙当评委，就选乙。真人看呢？差不多。"
+        },
+        {
+          "id": "self-03",
+          "title": "交叉看",
+          "text": "所以比两个方案的时候，别让选手兼职当裁判。换个评委再评一遍，最后抽一些，请人看。"
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "title": "尺子自己变了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "drift-01",
+          "title": "掉了零点四",
+          "text": "第四种，最会吓人。上个月平均四点二，这个月三点八。大家慌了，系统退步了？"
+        },
+        {
+          "id": "drift-02",
+          "title": "查了半天",
+          "text": "查了半天，系统一行没改。你点开看看评委那一栏，哦，它换版本了。"
+        },
+        {
+          "id": "drift-03",
+          "title": "固定卷子",
+          "text": "治法是，钉住评委的版本，再备一份固定的小卷子，人先打好分。每次开工前，让它先做一遍。"
+        }
+      ]
+    },
+    {
+      "id": "calib",
+      "title": "先校准，再信它",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "calib-01",
+          "title": "大胜",
+          "text": "假设有个团队，比两版客服回复。新版热情，写得长。评委跑了一千条，新版赢了七成。大家准备切换了。"
+        },
+        {
+          "id": "calib-02",
+          "title": "五十条",
+          "text": "上线前，客服主管抽看了五十条，皱了皱眉，说了这么多，客人想知道的在哪儿呢？"
+        },
+        {
+          "id": "calib-03",
+          "title": "叠在一起",
+          "text": "一查，两种偏心叠在一块儿了。爱长的，又偏爱自己人。你把两个都修掉，看看还剩多少。"
+        },
+        {
+          "id": "calib-04",
+          "title": "几乎打平",
+          "text": "几乎打平。四种偏心，一个总开关，就是拿真人的分，常常对一对。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "要客观",
+          "text": "来，问你一个。评分标准只写了一句，打分要客观。每次跑出来的分，都差很多。你先改什么？"
+        }
+      ],
+      "practice": {
+        "id": "rubric",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，五分长什么样，三分长什么样，一档配一个例子。标准清楚了，它才不用猜。"
+          },
+          "wrong:big": {
+            "text": "换个更聪明的评委，它还是得猜，客观，是什么意思。再选一次。"
+          },
+          "wrong:avg": {
+            "text": "多跑几次取平均，是把乱猜的结果，平均了一下。再选一次。"
+          },
+          "other": {
+            "text": "客观这两个字，换你来打分，你知道几分是几分吗？"
+          },
+          "revealed": {
+            "text": "答案是先把标准写清楚，每一档是什么样，再配个例子。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "先算差值",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "平均分",
+          "text": "我来读一组对照。真人平均三点五，评委平均三点五。一模一样，是不是可以收工了？"
+        },
+        {
+          "id": "demo-02",
+          "title": "差值",
+          "text": "别急。我先做一件事，每一条，用评委的分，减去真人的分。你看，高高低低，热闹得很。"
+        },
+        {
+          "id": "demo-03",
+          "title": "找共同点",
+          "text": "然后找共同点。给高了的这几条，有什么一样？按长度排一排。"
+        },
+        {
+          "id": "demo-04",
+          "title": "露馅了",
+          "text": "一排，露馅了。越长，给得越高。越短，给得越低。一高一低，正好抵消，平均数就骗过你了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "当一回侦探",
+          "text": "轮到你当侦探了。十六条会议纪要，每根柱子，是评委比真人多给了多少。"
+        },
+        {
+          "id": "practice-02",
+          "title": "换着法子分",
+          "text": "上面有四种分法，你一个一个点，哪种一分开，两边就不一样高，线索就在那儿。不止一条哦。"
+        }
+      ],
+      "practice": {
+        "id": "find-bias",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "两条线索都让你抓到了，修法也对。这双眼睛，可以去当评委的评委了。"
+          },
+          "wrong:flat": {
+            "text": "有一条你选的，分开看，两边一样高。那就不是它。再点点别的。"
+          },
+          "wrong:one": {
+            "text": "抓到一条了，还有一条躲着呢。四种分法，都点过了吗？"
+          },
+          "wrong:fix": {
+            "text": "线索对了，药没拿对。想想，这一种偏心，该怎么治？"
+          },
+          "other": {
+            "text": "先点几种分法看看，再选出你觉得可疑的。"
+          },
+          "revealed": {
+            "text": "两条线索都标出来了，你点开分法，再看一眼。"
+          }
+        }
+      }
+    },
+    {
+      "id": "quiz",
+      "title": "小测",
+      "phase": "小测",
+      "segments": [
+        {
+          "id": "quiz-01",
+          "title": "三道英文题",
+          "text": "三道英文小题。你先看，是什么一变，分数就跟着变了。"
+        }
+      ],
+      "practice": {
+        "id": "exam-warmup",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "三道都对。下次评委说新版大胜，你会先问一句，谁校准过它？"
+          },
+          "wrong:q1": {
+            "text": "什么变了，结论就跟着变了？"
+          },
+          "wrong:q2": {
+            "text": "问题在回复，还是在给分的标准？"
+          },
+          "wrong:q3": {
+            "text": "这两个月里，真正变了的是谁？"
+          },
+          "other": {
+            "text": "别急，看一眼右边的提示，再选一次。"
+          },
+          "revealed": {
+            "text": "三道题的答案和解析都放在右边了，你慢慢翻。"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "四种偏心",
+          "text": "看座位，爱啰嗦，偏自己人，尺子自己变。治法归到一句，常常跟真人对一对。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "选看",
+          "text": "下面官方那份文档，给评委怎么写标准，几条小建议，你照着抄就行。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "明天",
+          "text": "明天讲，涨了三个点，到底是真的变好，还是运气好。做完小测，歇着去吧。"
+        }
+      ]
+    }
+  ]
+}
