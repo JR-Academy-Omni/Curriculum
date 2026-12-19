@@ -4,11 +4,11 @@
 
 ## 身份
 
-- **中文俗称**: 全栈班 / AI 全栈班 / AI Engineer 全栈班 / 全栈项目班
-- **正式名**: AI Engineer 全栈项目班 Code Bootcamp | Learn to Code
+- **课名**: AI全栈班（owner 2026-12-10 定名，不再带 AI Engineer）
+- **旧称**: 全栈班 / AI Engineer 全栈班 / 全栈项目班；`public/outline.json` 的 `name` 目前还是「AI 全栈产品班 · 线下小班（AI Coding 带练）」
 - **slug**: `web-code-bootcamp-or-learn-to-code-1`（**`-1` 后缀是历史原因，不是 typo，不要去掉**——slug 跟 production 完全对齐，去掉就 sync 不上）
 - **Production trainingId**: `5b4c09298018453ddf51937f`
-- **课程结构**: 多 cohort 持续运营的旗舰大课，production 当前最新是「AI Engineer 全栈项目班 30 期」
+- **期数**: 一期一期滚动开课。当前招生是 31 期（2026-12-20 开课），30 期 2026-05-10 开课。当前期数以官网课程页为准（`jr-academy-web-zh/messages/{zh,en}/customFullStack.json`）
 
 ## 不要搞混的几门课
 
@@ -22,25 +22,13 @@
 ## 历史踩坑记录
 
 - 2026-04-11 之前有人把「编程入门班」的 PRD/README 错放到这个目录。**已于 2026-05-04 清理**。如果再看到本目录里出现 `slug: web-code-bootcamp-or-learn-to-code`（不带 `-1`）、`trainingId: 5b4b5ad403c44f38ca79e74b`、`Course Code weba1801` 字样的 markdown 文档，那不是这门课的内容，需要再次清理或挪走。
-- 多次会话里 AI 把"全栈班"误认为 `ai-engineer-bootcamp`。判断标准只有一个：看 `public/outline.json` 的 `slug` 和 `name` 字段是不是「全栈项目班」。
+- 多次会话里 AI 把"全栈班"误认为 `ai-engineer-bootcamp`。判断标准只有一个：看 `public/outline.json` 的 `slug` 是不是 `web-code-bootcamp-or-learn-to-code-1`；课名改过几次，不要用课名判断。
 
-## 当前状态（2026-05-04 审计）
+## 大纲现状（2026-12-19 核对 `public/outline.json`）
 
-`public/outline.json` 是 production 原始 dump，**还没整理成正常的教学结构**：
-
-- `phases[]` 装的是 3 期 cohort（26 期 .NET / 27 期 .NET 寒假班 / 28 期 Node.js），不是教学阶段——**结构错误，需重构**
-- `totalLessons: 485` 是 3 期加总，不是单期规模
-- production 实际有 8 个 module，本地只截了前 3 个；缺失：Agile Team Project / 用户 Dashboard 与 CRUD / **AI 功能接入与 RAG 强化** / **AI 全栈产品上线与运维** / Career Coaching
-- 485 lesson 全部 `steps[]` 为空、49 个 description 为空
-- 0 个 InteractiveLab / Quest / Wiki / Learn 资源绑定
-- 命中 5+ 处 AI 模板腔违禁词（"深入探讨"/"让我们一起"/"至关重要"）
-
-下一步重构方向（待确认后执行）：
-1. 从 `public/prod-state.json` + production API 拉完整 8 module + 最新 30 期 program 的 lesson
-2. 重新按"教学阶段"划分 phase（不按 cohort），出 markdown 草案
-3. 用户 review 后改 outline.json
-4. 补 description / steps / 资源绑定
-5. SDM Check Diff → Sync
+- 共 170 节课。前 3 个 phase 是教学阶段：Part 1 全栈基础和 AI Coding 上手（第 1–4 周）、Part 2 做出本期产品（第 5–8 周）、Part 3 上线、迭代和 Demo（第 9–11 周）；后面 9 个 phase 是录播自学库。
+- 所有课的 `steps[]` 还是空的，另有 2 节没有 `description`。补内容时从这里开始。
+- `src/` 里的招生 Slide 是旧版 M1–M10 模块结构，和现在的大纲不一致，改招生内容以大纲和官网课程页为准。
 
 ## 静态站结构
 
@@ -48,6 +36,6 @@
 - `public/curriculum.html` — 静态大纲页
 - `public/mp-article/` — 微信公众号文章
 - `public/xhs-posters/` — 小红书海报
-- `public/outline.json` — 数据源（待重构）
+- `public/outline.json` — 课程大纲数据源
 - `public/prod-state.json` — production sync 快照（2026-04-30）
 - `public/backups/` — sync 前安全备份

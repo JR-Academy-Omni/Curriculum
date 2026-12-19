@@ -1,3 +1,8 @@
+## 2026-12-19 · 设计说明改为 JR Craft，更新全栈班说明
+
+- `DESIGN.md`、23 门课的 `DESIGN.md`、AI Engineer 和 AI Programming 的设计说明去掉旧的 3px 黑边加硬阴影，改为 JR Craft（以 `jr-academy-brand` 为准）；各课主题色不变，现有课件和页面没改。
+- `web-code-bootcamp-or-learn-to-code-1/CLAUDE.md` 更新课名、期数和大纲现状，删掉已经完成的 5 月重构计划。
+
 ## 2026-12-19 · 精简 AI 规则文件
 
 - `CLAUDE.md` 删除重复的 Lesson Deck 登记段、通用技术说明、package.json 和目录样板；旧 Neo-Brutalism 说明改为 JR Craft；push 说明与 Owner 2026-10-29 规则一致。

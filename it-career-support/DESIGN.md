@@ -3,7 +3,7 @@
 > 479 节·澳洲 IT 职业全周期·找工/面试/谈薪/晋升
 > 视觉系统所属：**职业 / 职场线**
 
-本文档定义本课程的视觉主色与海报/Slide/页面应用规范。色卡来源：`curriculum/CLAUDE.md`、`curriculum/DESIGN.md`（JR 品牌四色 + Neo-Brutalism 风格）。
+本文档定义本课程的视觉主色与海报/Slide/页面应用规范。色卡来源：`curriculum/CLAUDE.md`、`curriculum/DESIGN.md`（JR 品牌四色 + JR Craft 风格）。
 
 ---
 
@@ -21,11 +21,11 @@
 主色应占画面 ≥ 30%，用作大色块、标题底色或主背景
 
 ═══ 视觉风格 ═══
-Neo-Brutalism 极简扁平：
-- 所有元素 3px 纯黑（#000）边框
-- 卡片 / 按钮 / 标签带 6px×6px 黑色硬阴影（box-shadow: 6px 6px 0 #000）
-- 不要渐变、不要发光、不要拟物质感、不要 3D
-- 转折硬朗、留白干脆、对比强烈
+JR Craft（圆角、柔和、留白干脆）：
+- 卡片：白卡圆角 24px + 柔和投影，或 135° 渐变卡圆角 32–40px 配白字
+- 按钮 / 标签：胶囊形
+- 不用黑色粗边框、直角硬卡、黑色偏移硬阴影
+- 氛围图不放文字和 logo
 
 ═══ 配色规则（搭配主色用）═══
 JR 品牌四色（永远可用）：黑 #000000 / 白 #FFFFFF / 暖背景 #fff1e7 / 深色 #10162F
@@ -48,8 +48,8 @@ JR 品牌四色（永远可用）：黑 #000000 / 白 #FFFFFF / 暖背景 #fff1e
 
 ═══ 输出 ═══
 - 如果是 Midjourney / DALL-E / Imagen / Nano Banana：直接出 PNG，画幅 3:4（小红书）或 9:16（视频号/抖音）
-- 如果是 Claude / GPT 写 HTML：用 inline style，符合上述 Neo-Brutalism 规范，可直接 puppeteer 渲染
-- 如果是 SVG：扁平矢量，路径全部带 stroke="#000" stroke-width="3"
+- 如果是 Claude / GPT 写 HTML：用 inline style，符合上述 JR Craft 规范，可直接 puppeteer 渲染
+- 如果是 SVG：圆角柔和的矢量图形，不加黑色描边
 
 ```
 
@@ -110,20 +110,18 @@ JR 品牌四色（永远可用）：黑 #000000 / 白 #FFFFFF / 暖背景 #fff1e
 | 视频号 / 抖音封面 (1080×1920) | 标题底色 |
 | Slide Deck 章节封面 | `<Slide bg={theme.primary}>` |
 | `public/curriculum.html` 顶部 banner | 整条 banner 背景 |
-| 课程卡片 hover 描边 | `border: 3px solid {primary}` |
+| 课程卡片 | 圆角 24px + `--jc-shadow-card`，主色只做标题或标签底色 |
 | 标签 / Tag | `<Tag bg={primary}>` |
 | 数据图表主柱 | bar / line 主色 |
 
-### Neo-Brutalism 默认外框
+### JR Craft 默认外框
 
-不论主色是什么，沿用 JR 品牌的 Neo-Brutalism 框架：
+不论主色是什么，卡片沿用 JR Craft（`jr-academy-brand/WEB_DESIGN.md`，数值取 `jr-academy-brand/tokens/jr-craft.css`）：
 
 ```css
-border: 3px solid #000;
-box-shadow: 6px 6px 0 #000;
-/* hover: */
-box-shadow: none;
-transform: translate(6px, 6px);
+border: none;
+border-radius: 24px;
+box-shadow: var(--jc-shadow-card);
 ```
 
 ---

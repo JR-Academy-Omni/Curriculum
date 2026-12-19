@@ -3,7 +3,7 @@
 > OpenClaw·进阶·一日深跑（3 大 Skill 落地）
 > 视觉系统所属：**合作品牌线（OpenClaw）**
 
-本文档定义本课程的视觉主色与海报/Slide/页面应用规范。色卡来源：`curriculum/CLAUDE.md`、`curriculum/DESIGN.md`（JR 品牌四色 + Neo-Brutalism 风格）。
+本文档定义本课程的视觉主色与海报/Slide/页面应用规范。色卡来源：`curriculum/CLAUDE.md`、`curriculum/DESIGN.md`（JR 品牌四色 + JR Craft 风格）。
 
 ---
 
@@ -19,11 +19,11 @@
 主色应占画面 ≥ 30%，用作大色块、标题底色或主背景
 
 ═══ 视觉风格 ═══
-Neo-Brutalism 极简扁平：
-- 所有元素 3px 纯黑（#000）边框
-- 卡片 / 按钮 / 标签带 6px×6px 黑色硬阴影（box-shadow: 6px 6px 0 #000）
-- 不要渐变、不要发光、不要拟物质感、不要 3D
-- 转折硬朗、留白干脆、对比强烈
+JR Craft（圆角、柔和、留白干脆）：
+- 卡片：白卡圆角 24px + 柔和投影，或 135° 渐变卡圆角 32–40px 配白字
+- 按钮 / 标签：胶囊形
+- 不用黑色粗边框、直角硬卡、黑色偏移硬阴影
+- 氛围图不放文字和 logo
 
 ═══ 配色规则（搭配主色用）═══
 JR 品牌四色（永远可用）：黑 #000000 / 白 #FFFFFF / 暖背景 #fff1e7 / 深色 #10162F
@@ -47,8 +47,8 @@ JR 品牌四色（永远可用）：黑 #000000 / 白 #FFFFFF / 暖背景 #fff1e
 
 ═══ 输出 ═══
 - 如果是 Midjourney / DALL-E / Imagen / Nano Banana：直接出 PNG，画幅 3:4（小红书）或 9:16（视频号/抖音）
-- 如果是 Claude / GPT 写 HTML：用 inline style，符合上述 Neo-Brutalism 规范
-- 如果是 SVG：扁平矢量，路径全部带 stroke="#000" stroke-width="3"
+- 如果是 Claude / GPT 写 HTML：用 inline style，符合上述 JR Craft 规范
+- 如果是 SVG：圆角柔和的矢量图形，不加黑色描边
 ```
 
 ---
@@ -90,8 +90,8 @@ JR 品牌四色（永远可用）：黑 #000000 / 白 #FFFFFF / 暖背景 #fff1e
 
 - **Header**：`linear-gradient(135deg, #10162f 0%, #E84142 100%)` — 深蓝到深红渐变（4h 版同样配方但用浅红）
 - **Pricing badge**：`#FFDE59` 底 `#000` 字 — AU$299 / 2026-06-21 / 悉尼
-- **3 Skill 卡片**：`#fff5f5` 浅红 wash 底 + 3px 黑边 + 6px 黑硬阴影
-- **CTA "立即报名"**：`#FFDE59` 底 `#000` 字 + 3px 黑边
+- **3 Skill 卡片**：`#fff5f5` 浅红 wash 底 + 圆角 24px + `--jc-shadow-card`
+- **CTA "立即报名"**：胶囊按钮，浅珊瑚 `#FF7A66` 底粗体白字（JR Craft 主按钮）
 - **里程碑 / 装机段**：用 OpenClaw 深红 `#E84142` 配 emoji 🌸 强调（沿用 4h 版的 AI 小花机制）
 
 ---
@@ -100,6 +100,6 @@ JR 品牌四色（永远可用）：黑 #000000 / 白 #FFFFFF / 暖背景 #fff1e
 
 为节省视觉资产开发成本，以下文件**完全复用 4h 版**（`openclaw-workshop/public/`），无需重新设计：
 
-- `styles.css` — 1:1 复用（已包含 Mobile 响应式 + Neo-Brutalism 基础 component）
+- `styles.css` — 1:1 复用（已有手机适配；里面的黑边和硬阴影是旧样式，新页面按 JR Craft 覆盖）
 - `xhs-posters/` 小红书海报 — 基础模板复用 + 替换价格/日期/主色
 - `poster-moments.html` 朋友圈套图 — 同上替换

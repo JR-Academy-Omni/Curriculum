@@ -45,7 +45,7 @@ poster.html
 
 - **纯 HTML + CSS**，不用 React（跟 curriculum 其他页面一致）
 - 复用 `styles.css` 的配色变量和字体
-- Neo-Brutalism 风格：黑色粗边框、offset shadow、bold 色块
+- JR Craft 风格（以 `jr-academy-brand/POSTER_DESIGN.md` 为准）：圆角卡片、柔和投影、胶囊标签，不用黑色粗边框和硬阴影
 - Tab 切换用纯 CSS（`:target` 或少量 vanilla JS）
 - 每个海报卡片有固定尺寸容器，方便截图
 - 移动端响应式（海报本身保持固定比例，容器可滚动）

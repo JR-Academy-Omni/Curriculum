@@ -6,7 +6,7 @@
 
 单节课件以 [.claude/skills/talk-deck/SKILL.md](.claude/skills/talk-deck/SKILL.md) 和 `lessons/_template/` 为准。以下旧 Bootcamp 起步例子不用于创建新 lesson deck；发生视觉或引擎冲突时按 canonical Skill 和模板执行。
 
-这是 JR Academy 所有 Bootcamp Slide Deck 的统一设计规范。**复制 `ai-adoption-bootcamp/src/styles/theme.ts` 和 `ai-adoption-bootcamp/src/components/ui.tsx` 作为起点，不要从零造。**
+这是 JR Academy 所有 Bootcamp Slide Deck 的统一设计规范。**视觉一律用 JR Craft**：以 `jr-academy-brand/COURSE_DESIGN.md` §3 和 `WEB_DESIGN.md` 为准，数值只取 `jr-academy-brand/tokens/jr-craft.css` 的 `--jc-` token；本文件只补充 Bootcamp deck 的工程约定。旧 Bootcamp 的 `theme.ts` / `ui.tsx` 里还是旧的黑边样式，只借用引擎和组件结构，不照抄颜色、边框和阴影。
 
 ---
 
@@ -15,12 +15,12 @@
 | # | 要求 | 不可改 |
 |---|------|--------|
 | 1 | **画布固定 1920×1080（16:9）** | `<Slide>` 容器写死 `width: 1920, height: 1080`，SlideEngine 自动 scale 到屏幕。**禁止把 slide 容器改成 `100vw/100vh` 或别的比例**（4:3、9:16 都不行）。 |
-| 2 | **内容用绝对像素，不用 vw/vh/百分比** | 因为画布是固定 1920×1080 被缩放，写 `vw` 在投影时会失真。字号、间距、宽度全部写 `px`。唯一例外是 `<Title>` 用 `clamp()`（已封装好）。 |
+| 2 | **内容用绝对像素，不用 vw/vh/百分比** | 因为画布是固定 1920×1080 被缩放，写 `vw` 在投影时会失真。字号、间距、宽度全部写 `px`。 |
 | 3 | **只能用 inline style** | 禁止 `styled-components`、`Tailwind`、`CSS Modules`、`@mui/material`、`antd` 等 UI 库。整个 deck 只引 `react` + `framer-motion` 两个运行时依赖。 |
-| 4 | **Neo-Brutalism 视觉风格** | 所有卡片/按钮：黑色 3px 边框 + 偏移阴影 `6px 6px 0 #000`；hover 阴影消失 + 位移；**禁止圆角**（`border-radius: 0`）。 |
-| 5 | **配色不超过 4 种主色** | JR 品牌色 `red / warmBg / dark` 必须保留，再加最多 1-2 个主题色（如 AI 课用 `indigo / teal`）。禁止彩虹屎调色。 |
-| 6 | **字体只用 3 种** | 标题 `Bricolage Grotesque`、正文 `DM Sans`、数据/标签 `Space Mono`。中文 fallback 自动走 `Noto Sans SC`。**不要再引第四种字体**。 |
-| 7 | **第一张是 Cover，最后一张是 CTA** | Cover：深色背景 + JR Logo + 大标题；CTA：深色背景 + 行动按钮 + 联系方式/二维码。中间内容 slide 在浅色（`warmBg / white`）和深色之间交替，避免视觉疲劳。 |
+| 4 | **JR Craft 视觉风格** | 白卡圆角 24 + `--jc-shadow-card`，或渐变卡圆角 32–40；按钮用胶囊形。**不用黑色粗边框、直角硬卡、黑色偏移硬阴影**。 |
+| 5 | **配色不超过 4 种主色** | 底色、文字和五个差距色都取 `--jc-` token，含义固定（见 `COURSE_DESIGN.md` §3）。禁止彩虹屎调色。 |
+| 6 | **字体只用 3 种** | 标题 `Bricolage Grotesque`、正文 `DM Sans`、数据/标签 `JetBrains Mono`（不排中文）。中文 fallback 自动走 `Noto Sans SC`。**不要再引第四种字体**。 |
+| 7 | **第一张是 Cover，最后一张是 CTA** | Cover：JR Logo + 大标题；CTA：行动按钮 + 联系方式/二维码。普通页用 `--jc-canvas`，夜间页不超过三分之一。 |
 | 8 | **Slide 文件命名 `S01_Cover.tsx`、`S02_Problem.tsx`** | 两位数序号 + 下划线 + 描述。**禁止 `Slide1.tsx` / `cover-slide.tsx`** 这种乱命名 —— 翻页顺序靠文件名排序。 |
 
 > **新手验收口诀**：浏览器全屏看 = 整张 slide 居中、无白边、无变形；缩窗口 = 整体等比缩小不裁剪。任何一条不满足说明 ratio 写错了。
@@ -63,53 +63,9 @@ bun                     # 包管理
 
 ---
 
-## 配色板
+## 配色、字体与字号
 
-```typescript
-// src/styles/theme.ts
-export const colors = {
-  red: '#ff5757',       // JR 品牌主色
-  dark: '#10162f',      // 深色背景、按钮
-  yellow: '#FFDE59',    // 强调、高亮
-  green: '#7ED957',     // 成功、数据
-  blue: '#38B6FF',      // 信息、链接
-  purple: '#CB6CE6',    // 装饰
-  orange: '#FF914D',    // 警告、次要强调
-  warmBg: '#fff1e7',    // 默认浅色背景 ← JR 品牌背景
-  darkBg: '#1a1a2e',    // 深色 slide 背景
-  white: '#ffffff',
-  black: '#000000',
-  indigo: '#6366f1',    // AI/Tech 主题
-  teal: '#10b981',      // AI/Tech 辅助
-};
-```
-
-**用法**：Cover 用 `dark/black`；内容 slide 用 `warmBg/white`；CTA 用 `dark`；浅深交替不要连续 3 张同色。
-
----
-
-## 字体
-
-```typescript
-export const fonts = {
-  heading: '"Bricolage Grotesque", "Noto Sans SC", sans-serif',
-  body: '"DM Sans", "Noto Sans SC", sans-serif',
-  mono: '"Space Mono", monospace',
-};
-```
-
-`index.html` 必须引入：
-```html
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-```
-
-| 用途 | 字号 | 字重 |
-|------|------|------|
-| 大标题（Cover/段标题）| `clamp(36px, 5vw, 64px)` | 900 |
-| 副标题 | `clamp(16px, 2vw, 22px)` | 500 |
-| 正文 | 14-16px | 400-500 |
-| 标签 / Badge（mono）| 12-14px | 700 |
-| 数据大字（统计页）| 36-56px | 900 |
+全部以 `jr-academy-brand/tokens/jr-craft.css` 和 `COURSE_DESIGN.md` §3 为准，这里不另列色值。1920×1080 原尺寸下：页面标题 72px（信息密集页不低于 56px），正文不低于 28px，来源和注释不低于 22px，封面标题 96–120px。
 
 ---
 
@@ -131,8 +87,8 @@ export const fonts = {
 - `<Tag bg={color}>` — 小标签 badge
 
 ### 卡片
-- `<Card>` — 大卡片（3px 边框 + 6px 阴影 + hover 动画）
-- `<CardSm>` — 小卡片（2px 边框 + 4px 阴影）
+- `<Card>` — 大卡片（圆角 24 + `--jc-shadow-card`）
+- `<CardSm>` — 小卡片（圆角 24 + 柔和投影）
 
 ### 动画
 - `<Stagger>` + `<StaggerItem>` — 子元素依次出现（0.08s stagger）
@@ -143,10 +99,10 @@ export const fonts = {
 ## 5 种 Slide 模式（直接套用）
 
 ### 1. Cover（封面，第 1 张）
-深色背景 + 倾斜色块装饰 + JR Logo badge + 大号标题 + 黄色高亮关键词 + 副标题（borderLeft）+ 底部 mono 标签行。
+JR Logo + 大号标题 + 珊瑚波浪线强调关键词 + 副标题 + 底部等宽标签行。
 
 ### 2. 数据统计 Slide
-`warmBg` 背景 + `<Inner center>` + `<Title>` + `<Divider center>` + `<Stagger>` 包 3-4 个 `<Card>`（每张大数字 56px / 标题 / 灰色说明）。
+`--jc-canvas` 背景 + `<Inner center>` + `<Title>` + `<Divider center>` + `<Stagger>` 包 3-4 个 `<Card>`（每张大数字 56px / 标题 / 灰色说明）。
 
 ### 3. 左右对比 Slide
 `white` 背景 + `<Inner split>` + 两个 `<Half>`：左半 `<Title> + <Divider> + 说明 + <Tag>`；右半多个 `<Card>` 堆叠 或 `<BulletList>`。
@@ -155,7 +111,7 @@ export const fonts = {
 浅色背景 + `<Inner center>` + `<Title>` + `<Divider center>` + `<Stagger>` 包 3-4 列 `<CardSm>`（emoji + 标题 + 内容）。
 
 ### 5. CTA 结尾（最后一张）
-`dark` 背景 + 旋转圆圈装饰（infinite rotate）+ 大号标题 + 高亮关键词 + 半透明白色副标题 + 按钮组（黄色主按钮 + 白色边框次按钮）+ 底部数据指标行。
+夜间底 `--jc-night` + 大号标题 + 高亮关键词 + 副标题 + 一个主按钮（浅珊瑚胶囊按钮，粗体白字）+ 底部数据指标行。
 
 ---
 
@@ -208,12 +164,10 @@ your-bootcamp/
 
 - [ ] `<Slide>` 容器是 1920×1080（没动过）
 - [ ] 所有字号、间距、宽度用 `px`，没有滥用 `vw/vh/%`
-- [ ] 第一张是 Cover（深色背景 + JR Logo），最后一张是 CTA
-- [ ] 配色 ≤ 4 种主色，浅深交替不连续 3 张同色
-- [ ] 所有卡片有 `border: 3px solid #000` + 偏移阴影
-- [ ] hover 效果：阴影消失 + `translate(4px, 4px)`
-- [ ] 标题用 `clamp()` 响应式字号
-- [ ] 数据/标签用 `Space Mono` 字体
+- [ ] 第一张是 Cover（有 JR Logo），最后一张是 CTA
+- [ ] 配色 ≤ 4 种主色，夜间页不超过三分之一
+- [ ] 卡片是圆角 + `--jc-shadow-card`，没有黑色粗边框和硬阴影
+- [ ] 数据/标签用 `JetBrains Mono` 字体
 - [ ] Slide 文件名是 `S01_xxx.tsx` 格式（两位数序号）
 - [ ] `index.html` 引了 Google Fonts 4 个字体族
 - [ ] `vite.config.ts` 的 `base` 路径正确

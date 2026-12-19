@@ -13,14 +13,13 @@
 
 视觉必须支持本期核心叙事：**从第一周开始，在同一个 CareKind repository 中逐层搭建 production Agent。**
 
-## 2. 两种视觉 Register
+## 2. 视觉风格
 
 | Register | 使用范围 | 视觉规则 |
 |---|---|---|
-| **A · 精致软风（默认）** | 官网、课程大纲、招生页、Cohort 7 主海报、社交媒体主视觉 | 奶油底、1px 暖灰边、18–34px 圆角、柔和多层阴影、紫/珊瑚渐变、真实 3D 技术栈 |
-| **B · Campaign Impact（仅按需）** | 旧海报实验、zine、活动冲击物料、明确指定的 deck | 3px 黑框、硬阴影、方角或小圆角、高对比色块 |
+| **A · 精致软风** | 官网、课程大纲、招生页、Cohort 7 主海报、社交媒体主视觉 | 奶油底、1px 暖灰边、18–34px 圆角、柔和多层阴影、紫/珊瑚渐变、真实 3D 技术栈 |
 
-第七期主视觉统一使用 Register A。旧版 V1–V7 仅作为 Archive，不得继续充当 Current。
+第七期主视觉统一使用上面这一种；第八期起的新物料按 JR Craft（`jr-academy-brand/WEB_DESIGN.md`）做。旧的 3px 黑框加硬阴影（Register B）已停用。旧版 V1–V7 仅作为 Archive，不得继续充当 Current。
 
 ## 3. 色彩系统
 
