@@ -43,7 +43,7 @@ gh workflow run deploy.yml --ref main -f full_deploy=true
 
 ## 执行边界
 
-- 不在本电脑启动 CI、自托管 runner 或 CI worker。
-- 不从本机使用 SSH、SCP、远程 shell 或服务器构建脚本发布。
+- 不在 MacBook 上启动 CI、自托管 runner 或 CI worker。
+- 不从 MacBook 使用 SSH、SCP、远程 shell 或服务器构建脚本发布。
 - 不自动触发、重跑 CI/CD；只有当前任务已明确授权部署才执行发布操作。
 - 不自动删除服务器目录，不将课件定向发布扩展为全站清理。

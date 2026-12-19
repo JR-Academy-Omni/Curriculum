@@ -11,6 +11,7 @@
   - 这些不是访问控制，真要限制访问得另做鉴权。线上没落实的如实写“待修复”。
 - **域名（2026-11-10）**：新链接用 `https://jracademy.ai`，Admin 用 `https://admin.jracademy.ai`，主业务 API 仍是 `https://api.jiangren.com.au`；路径和参数不变，邮件、视频、静态资源等地址不机械替换。旧官网只作跳转来源或历史证据。
 - **push / merge 直接进 main（2026-10-29），但 push main 会触发生产部署**（`.github/workflows/deploy.yml`）。没要求部署就用 `[skip ci]`，推前核实不会触发。
+- **构建和部署全部用 Mac Studio（2026-12-19）**：走 GitHub Actions，跑在 Mac Studio 的自托管 runner 上，不在 MacBook 上跑。现状仍用 GitHub 托管（`ubuntu-latest`），待迁移；仓库还是公开的，接自托管 runner 有安全风险，改成私有或 owner 另行决定之前不接。
 - **`lessons.html` 是全部课件的总目录（2026-12-12）**：查课件先看它，`lessons/` 下每一份都要登记。30 天系列用 `python3 scripts/build-lesson-series.py` 生成；提交前跑 `python3 scripts/check-talk-decks.py --coverage`。
 - **PPT、讲座、课件一律做 HTML 网页版**，用 `/talk-deck`，动手前读完 `.claude/skills/talk-deck/SKILL.md`。不生成 `.pptx`，不用 Canva 替代；PDF 只从验证过的同一份 HTML 打印。单节课件不要用 `bootcamp-curriculum-creator`，那是建完整 Bootcamp 的。
 - **视觉用 JR Craft**（`jr-academy-brand/WEB_DESIGN.md`、`COURSE_DESIGN.md`），工程约定见 `DESIGN.md`。
