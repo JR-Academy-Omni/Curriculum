@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d08-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 8 · 工具描述：模型靠它选工具",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 8,
+    "lessonId": "day-08",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-08.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "模型靠描述选工具：做什么、何时用、参数格式、什么别找我，三四句起步",
+      "工具选错，先改描述，再查 system prompt，不先加例子或上分类器",
+      "相关操作合成少而强的工具，用 action 区分，但这不是排障第一步"
+    ],
+    "next": "Day 9 · 工具报错：让 agent 知道下一步",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "order",
+        "question": "A job-search assistant has two tools, search_job_listings and get_job_details. Descriptions are one short line each, and the assistant often calls get_job_details with a keyword like \"data analyst Brisbane\" instead of calling search_job_listings. What is the most appropriate first step?",
+        "questionZh": "求职助手有两个工具，search_job_listings 和 get_job_details，描述都只有短短一行。它经常拿“data analyst Brisbane”这种关键词去调 get_job_details。最合适的第一步是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add five few-shot examples of keyword searches to the system prompt.",
+            "labelZh": "在 system prompt 里加五个关键词搜索的例子。"
+          },
+          {
+            "id": "b",
+            "label": "Train a classifier that routes each message to one of the tools before the model sees it.",
+            "labelZh": "训练一个分类器，在模型看到消息之前先分好给哪个工具。"
+          },
+          {
+            "id": "c",
+            "label": "Expand both descriptions and state where each tool stops.",
+            "labelZh": "把两段描述写完整，互相写明边界。"
+          },
+          {
+            "id": "d",
+            "label": "Merge both tools into one tool and remove the original two.",
+            "labelZh": "把两个工具合成一个，删掉原来的两个。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "工具选错，先改描述，写清边界。A 没动到根因，B 太重，D 是改架构，不是第一步。",
+        "explanationEn": "One-line descriptions leave nothing to choose by. Fix them first, with a clear boundary."
+      },
+      {
+        "id": "q2",
+        "slideId": "tell",
+        "question": "Which description for a tool named get_exchange_rate gives the model the most useful information?",
+        "questionZh": "工具名叫 get_exchange_rate，哪段描述给模型的信息最有用？",
+        "options": [
+          {
+            "id": "a",
+            "label": "\"Gets exchange rates.\"",
+            "labelZh": "“查汇率。”"
+          },
+          {
+            "id": "b",
+            "label": "\"Returns the latest rate between two currencies. Use it when the user asks what a currency is worth now. Expects codes such as AUD. Does not return past rates.\"",
+            "labelZh": "“返回两种货币的最新汇率。用户问现在值多少时使用。参数用 AUD、CNY 这样的代码。不含历史汇率。”"
+          },
+          {
+            "id": "c",
+            "label": "\"A very important tool. Always call it first whenever the user mentions money, prices, fees, budgets, or payments at any point in the conversation, before you answer anything.\"",
+            "labelZh": "“一个非常重要的工具。用户在对话里任何时候提到钱、价格、费用、预算或付款，都一定要先调用它，再回答用户的任何问题。”"
+          },
+          {
+            "id": "d",
+            "label": "\"get_exchange_rate(from, to) -> float\"",
+            "labelZh": "“get_exchange_rate(from, to) -> float”"
+          }
+        ],
+        "answer": "b",
+        "explanation": "好的描述写清了做什么、何时用、参数格式和限制（不返回什么）。A 太短；C 在催模型调用，没有给判断依据；D 只是函数签名，模型仍不知道何时该用。",
+        "explanationEn": "It says what comes back, when to use the tool, the input format and what it does not cover. A signature or a loud order gives the model nothing to judge by."
+      },
+      {
+        "id": "q3",
+        "slideId": "order",
+        "question": "An agent keeps choosing a profile lookup tool for questions about course progress. Both tool descriptions have already been rewritten with clear boundaries, but the system prompt still says \"Before answering any question, check the learner's account status.\" What should you do next?",
+        "questionZh": "agent 总拿会员资料工具去回答课程进度的问题。两段描述都改清楚了，可 system prompt 里还写着“回答任何问题前，先检查学员的账户状态”。下一步该做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add a routing classifier in front of the agent.",
+            "labelZh": "在 agent 前面加一个路由分类器。"
+          },
+          {
+            "id": "b",
+            "label": "Raise the maximum number of loop iterations.",
+            "labelZh": "把循环的最大轮数调高。"
+          },
+          {
+            "id": "c",
+            "label": "Rename the profile tool to a longer name.",
+            "labelZh": "把会员资料工具的名字改长一点。"
+          },
+          {
+            "id": "d",
+            "label": "Revise that line in the system prompt.",
+            "labelZh": "改掉 system prompt 里那一句。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "描述已经改好后仍偶发选错，下一步查 system prompt 里是否有反向拉扯的指令。A 是过度工程；B 是循环终止相关的参数，和选工具无关；C 的改名帮不上，因为模型是在执行 prompt 里“先查账户”的要求。",
+        "explanationEn": "The descriptions are fine, so look for an instruction that pulls the other way. That line pushes an account lookup before every answer."
+      },
+      {
+        "id": "q4",
+        "slideId": "merge",
+        "question": "A team defines create_ticket, update_ticket, close_ticket, reopen_ticket and assign_ticket as five separate tools. The model sometimes picks the wrong one. Which long-term design follows the guidance on tool granularity?",
+        "questionZh": "一个团队把 create_ticket、update_ticket、close_ticket、reopen_ticket、assign_ticket 做成五个独立工具，模型有时会选错。长期来看，哪种设计符合官方对粒度的建议？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep five tools and add a one-line description to each.",
+            "labelZh": "保留五个工具，各加一行描述。"
+          },
+          {
+            "id": "b",
+            "label": "Combine them into one ticket tool with an action parameter.",
+            "labelZh": "合成一个工单工具，用 action 参数区分。"
+          },
+          {
+            "id": "c",
+            "label": "Add ten more tools, so that every possible case gets a dedicated tool.",
+            "labelZh": "再加十个工具，让每种情况都有专门的一个。"
+          },
+          {
+            "id": "d",
+            "label": "Remove all descriptions and rely on the tool names.",
+            "labelZh": "删掉所有描述，只靠工具名字。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "官方的建议是把相关操作合并成更少、更有能力的工具，用 action 参数区分，减少模型的选择歧义。A 的一句话描述不够；C 让选择更难；D 去掉了模型选择工具最依赖的信息。",
+        "explanationEn": "Grouping related operations into fewer, more capable tools leaves fewer look-alikes to choose between."
+      },
+      {
+        "id": "q5",
+        "slideId": "cheap",
+        "question": "A product manager says: \"The assistant often calls the wrong tool. We should build a separate routing model first.\" Which response best matches the exam's reasoning?",
+        "questionZh": "产品经理说：“助手经常调错工具，我们应该先做一个单独的路由模型。”哪个回应最符合考试的思路？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Agree, because routing models are always more reliable than descriptions.",
+            "labelZh": "同意，因为路由模型总是比描述更可靠。"
+          },
+          {
+            "id": "b",
+            "label": "Agree, but only if the assistant has more than two tools.",
+            "labelZh": "同意，但只在助手有两个以上工具时才这么做。"
+          },
+          {
+            "id": "c",
+            "label": "Disagree, because tool selection cannot be improved once the tools have been deployed.",
+            "labelZh": "不同意，因为工具上线以后，选择就没法再改善了。"
+          },
+          {
+            "id": "d",
+            "label": "Not yet: rewriting the descriptions is the cheapest fix, so try it first.",
+            "labelZh": "先不急：先把描述改清楚，这是成本最低的办法。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "先做成本最低、杠杆最高的一步：改描述。路由模型是额外的基础设施，在描述没写清之前上它是过度工程。A、B 都默认路由模型更好，没有依据；C 说法本身不对，改描述正是上线后最常用的修复。",
+        "explanationEn": "Start with the lowest-cost, highest-leverage fix. A routing model is extra infrastructure while the descriptions are still vague."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "它挑错工具，先别骂它",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "它挑错工具，先别骂它",
+          "text": "你好，我是小飞老师。从今天开始，我们进第二域，讲工具。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "它挑错工具，先别骂它",
+          "text": "你给 agent 配了一堆工具，学员问一句话，它该拿起哪一个？拿错了，后面全错。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "它挑错工具，先别骂它",
+          "text": "它凭什么挑？凭你写的那几句描述。今天你就学会写它，也学会它挑错的时候，先查哪里。"
+        }
+      ]
+    },
+    {
+      "id": "tell",
+      "title": "一段描述，说清四件事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tell-01",
+          "title": "一段描述，说清四件事",
+          "text": "定义一个工具，就三样。名字，描述，还有参数的格式。官方说得很重，描述写得越细，工具用得越准，它是最要紧的一项。"
+        },
+        {
+          "id": "tell-02",
+          "title": "一段描述，说清四件事",
+          "text": "怎么算细？你先写它做什么，会返回哪些东西。"
+        },
+        {
+          "id": "tell-03",
+          "title": "一段描述，说清四件事",
+          "text": "再说什么时候该用它，把用户常问的话写进去。"
+        },
+        {
+          "id": "tell-04",
+          "title": "一段描述，说清四件事",
+          "text": "参数长什么样，也说清楚。比如会员编号，M 开头，后面八位数字。"
+        },
+        {
+          "id": "tell-05",
+          "title": "一段描述，说清四件事",
+          "text": "最后一件最值钱，什么事别来找我，该去找谁。加起来，三四句话起步。"
+        }
+      ]
+    },
+    {
+      "id": "tug",
+      "title": "四个字的描述，它只能猜",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tug-01",
+          "title": "四个字的描述，它只能猜",
+          "text": "来看一个真会发生的事。学员问，“我的课上到哪了？”手边有两个工具，一个写着“查会员资料”，一个写着“查学习进度”。"
+        },
+        {
+          "id": "tug-02",
+          "title": "四个字的描述，它只能猜",
+          "text": "上到哪了，算资料，还是算进度？你看，两边都沾一点，它只能猜。"
+        },
+        {
+          "id": "tug-03",
+          "title": "四个字的描述，它只能猜",
+          "text": "把描述写完整，每一边都写上，什么问题别找我，去找隔壁。你再看，一下就指对了。"
+        },
+        {
+          "id": "tug-04",
+          "title": "四个字的描述，它只能猜",
+          "text": "两个工具的代码一行都没改。改的是说明书，不是机器，这大概是最划算的一次加班。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "merge",
+      "title": "少一点，强一点",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "merge-01",
+          "title": "少一点，强一点",
+          "text": "再说工具该拆多细。很多人觉得，一个动作一个工具，最清楚。"
+        },
+        {
+          "id": "merge-02",
+          "title": "少一点，强一点",
+          "text": "你看这五张小卡，建工单、改工单、关工单，长得都差不多，模型站在那里挑花眼。"
+        },
+        {
+          "id": "merge-03",
+          "title": "少一点，强一点",
+          "text": "官方建议反过来，把相关的合成一个，用 action 这个参数来区分。要挑的少了，就不容易挑错。"
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "title": "名字和返回，也帮它一把",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "names-01",
+          "title": "名字和返回，也帮它一把",
+          "text": "还有两个小习惯。第一个，名字带上是哪家的。GitHub 和 Slack 都有搜索，你前面加个前缀，就不会撞。"
+        },
+        {
+          "id": "names-02",
+          "title": "名字和返回，也帮它一把",
+          "text": "第二个，返回的东西，只给它下一步用得上的。一大串内部编号，它看不懂，还占地方。"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "title": "挑错了，按这个顺序查",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "order-01",
+          "title": "挑错了，按这个顺序查",
+          "text": "今天最值钱的来了。工具挑错了，你先查哪里？"
+        },
+        {
+          "id": "order-02",
+          "title": "挑错了，按这个顺序查",
+          "text": "第一步，打开这几个工具的描述，把边界写清楚。多数时候，到这里就好了。"
+        },
+        {
+          "id": "order-03",
+          "title": "挑错了，按这个顺序查",
+          "text": "第二步，还偶尔出错，就去看 system prompt。里面要是有一句“回答前先查账户状态”，它就会被这句话拉走。"
+        },
+        {
+          "id": "order-04",
+          "title": "挑错了，按这个顺序查",
+          "text": "这两步都做完，才轮到别的办法。"
+        }
+      ]
+    },
+    {
+      "id": "cheap",
+      "title": "为什么不先做那两件事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cheap-01",
+          "title": "为什么不先做那两件事",
+          "text": "产品经理常说两句话。第一句，“多加几个例子吧。”例子加了，描述还是糊的，根子没动，token 倒多了一堆。"
+        },
+        {
+          "id": "cheap-02",
+          "title": "为什么不先做那两件事",
+          "text": "第二句，“前面加个分类器吧。”模型本来就听得懂人话，你绕过它，还多养了一套东西。"
+        },
+        {
+          "id": "cheap-03",
+          "title": "为什么不先做那两件事",
+          "text": "这门考试有条规矩，你记住它。先做成本最低、最管用的那一步。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：哪句最值钱",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：哪句最值钱",
+          "text": "停一下，考你两句。第一句，你在写查退款进度的工具。这四句里，哪一句最能防止它被用错？"
+        }
+      ],
+      "practice": {
+        "id": "best-sentence",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。它告诉模型，什么问题别来找我，该去找谁。这一句就把边界划清楚了。"
+          },
+          "wrong:vital": {
+            "text": "喊得再大声，也没说清什么时候该用。它反而会到处乱用。"
+          },
+          "wrong:sign": {
+            "text": "这是给程序看的，模型还是不知道什么问题该找它。"
+          },
+          "wrong:team": {
+            "text": "谁写的，和什么时候用它，没有关系。"
+          },
+          "other": {
+            "text": "想一想，哪句话能让它和隔壁的工具分开？"
+          },
+          "revealed": {
+            "text": "是划边界的那一句。订单状态别找我，去找 get_order。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：两个都叫 search",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：两个都叫 search",
+          "text": "第二句。你的 agent 同时接了 GitHub 和 Slack，两边都有一个工具叫 search，它老是搞混。先做什么？"
+        }
+      ],
+      "practice": {
+        "id": "same-tool-name",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，名字前面写上是哪一家的。一眼就分开了。"
+          },
+          "wrong:drop": {
+            "text": "去掉一个，它就少了一半本事。问题出在分不清，不在太多。"
+          },
+          "wrong:model": {
+            "text": "换个模型，看到的还是两个 search。"
+          },
+          "wrong:loops": {
+            "text": "多跑几轮，只会多错几次。"
+          },
+          "other": {
+            "text": "两个名字一模一样，你能不能让它一眼分开？"
+          },
+          "revealed": {
+            "text": "加上服务名前缀，github_search 和 slack_search。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：改一段描述",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：改一段描述",
+          "text": "我来改一个。学员说，“订单 74620，我买的冲刺班开通了没？”结果它去查了会员资料。你看原来的描述，“查订单信息”，就这么几个字。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：改一段描述",
+          "text": "第一句，我写上情境。用户给了订单号，想知道开通没有，就用它。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：改一段描述",
+          "text": "第二句，参数。order_id，纯数字。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：改一段描述",
+          "text": "第三句，边界。不返回会员等级和手机号，那些找 get_member_profile。"
+        },
+        {
+          "id": "demo-05",
+          "title": "老师演示：改一段描述",
+          "text": "隔壁那个工具，我也回一句，订单开没开通，别找我。最后再看一眼 system prompt，没有哪句话在往账户上拉。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：写一段完整的描述",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：写一段完整的描述",
+          "text": "轮到你了。这个工具查的是学习进度，一句一句，选出模型看得懂的那一句。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：写一段完整的描述",
+          "text": "选的时候，你就当自己是模型。除了这段话，你什么都不知道。"
+        }
+      ],
+      "practice": {
+        "id": "write-description",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "写好了，四句话，够它做判断了。复制走，照着改你自己的工具。"
+          },
+          "wrong:what": {
+            "text": "这句没说它返回什么。换你来选，你敢选它吗？"
+          },
+          "wrong:when": {
+            "text": "要写学员会怎么问，它才对得上号。"
+          },
+          "wrong:param": {
+            "text": "编号长什么样？不写，它可能把邮箱塞进来。"
+          },
+          "wrong:edge": {
+            "text": "只说别乱用，没说该去找谁。给它指条路。"
+          },
+          "other": {
+            "text": "你就当自己是模型，只看得到这一句。"
+          },
+          "revealed": {
+            "text": "我写好了一段。做什么，什么时候用，参数长什么样，什么别找我，都在里面。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：这回你来当模型",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：这回你来当模型",
+          "text": "反过来，这回你当模型。两个工具，一个搜职位列表，一个看单个职位的详情。"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：这回你来当模型",
+          "text": "学员的话一句一句进来，你来挑。要是哪一句让你犹豫，那就说明描述还得改。"
+        }
+      ],
+      "practice": {
+        "id": "be-the-model",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "五句都没犹豫，说明这两段描述写清楚了。"
+          },
+          "wrong:brisbane": {
+            "text": "他给的是关键词，手里还没有某一个职位的编号。"
+          },
+          "wrong:id": {
+            "text": "职位编号都给你了，他想看的就是那一个。"
+          },
+          "wrong:salary": {
+            "text": "他问的是“这个职位”，已经盯上一个了。"
+          },
+          "wrong:new": {
+            "text": "这周新出的有哪些，是一串，不是一个。"
+          },
+          "wrong:apply": {
+            "text": "要看某一个职位的截止日期，列表里可没有。"
+          },
+          "other": {
+            "text": "他要的是一串，还是某一个？"
+          },
+          "revealed": {
+            "text": "一串的，去搜列表。盯着某一个问的，去看详情。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三句话，你说对不对",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三句话，你说对不对",
+          "text": "再说三个坑。第一句，名字起得好，描述就不用写了。不对，你们团队的叫法，它一个也不知道。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三句话，你说对不对",
+          "text": "第二句，挑错了，先加几个例子。也不对，先改描述。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三句话，你说对不对",
+          "text": "第三句，描述改好了，事情就结束了。还差一步，回头看看 system prompt。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，它靠描述挑工具，三四句起步，边界一定要写。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，挑错了，先改描述，再看 system prompt，别的往后放。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，相关的动作合成一个，用 action 区分。不过这是重新设计，不是救急的第一步。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天讲工具报错。有一对特别像的，查不到，和查失败，考试最爱考。先把五道小题做了。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "你写自己的工具描述时，把第一条打开，一条一条对着查，很快就能找出漏了哪句。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第三条只有三分钟，它把改之前、改之后，真的跑了一遍给你看。"
+        }
+      ]
+    }
+  ]
+}

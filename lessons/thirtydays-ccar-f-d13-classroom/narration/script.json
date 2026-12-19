@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d13-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 13 · 命令、skill，还有只管一类文件的规矩",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 13,
+    "lessonId": "day-13",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-13.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "全队要用的命令和 skill 放项目里并提交；放用户目录只有自己有",
+      "skill 要用了才展开；allowed-tools 是不用再问，不是白名单",
+      "只管一类文件的规矩，写进 .claude/rules 并加上 paths"
+    ],
+    "next": "Day 14 · 先计划，还是直接改",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "clone",
+        "question": "A team wants every developer who clones the repository to have the same /release command. Where should the command or skill live?",
+        "questionZh": "团队希望每个克隆仓库的人都有同一个 /release 命令。这个命令或 skill 该放哪？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In ~/.claude/skills/release on one developer's own machine.",
+            "labelZh": "某一位开发者电脑上的 ~/.claude/skills/release。"
+          },
+          {
+            "id": "b",
+            "label": "In .claude/skills/release/, committed to git.",
+            "labelZh": "仓库里的 .claude/skills/release/SKILL.md，并提交进 git。"
+          },
+          {
+            "id": "c",
+            "label": "In the local scope of the MCP configuration.",
+            "labelZh": "MCP 配置的 local 范围里。"
+          },
+          {
+            "id": "d",
+            "label": "In the first line of CLAUDE.local.md.",
+            "labelZh": "CLAUDE.local.md 的第一行。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "要全队 clone 就有，必须放项目级并提交进 git。A 是个人级，别人拿不到；C 是 MCP 的配置，不是命令；D 的 CLAUDE.local.md 是个人偏好文件，按惯例不进 git。",
+        "explanationEn": "Project-level skills travel with the repository. A user folder stays on one machine, and CLAUDE.local.md is personal."
+      },
+      {
+        "id": "q2",
+        "slideId": "allowed",
+        "question": "A skill's frontmatter contains allowed-tools: Read, Grep. What does this field do?",
+        "questionZh": "一个 skill 的 frontmatter 写着 allowed-tools: Read, Grep。这一行有什么作用？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It prevents the skill from using any other tool except Read and Grep.",
+            "labelZh": "除了 Read 和 Grep，不许它用任何别的工具。"
+          },
+          {
+            "id": "b",
+            "label": "It removes Read and Grep from the tool pool.",
+            "labelZh": "把 Read 和 Grep 从可用工具里去掉。"
+          },
+          {
+            "id": "c",
+            "label": "It lets both run without a permission prompt.",
+            "labelZh": "skill 运行时，用这两样不用再弹权限提示。"
+          },
+          {
+            "id": "d",
+            "label": "It forces Claude to call Read and Grep before anything else.",
+            "labelZh": "强迫 Claude 先调用 Read 和 Grep。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "allowed-tools 是预先批准，让这些工具在 skill 活跃时不再弹权限提示，不是限制。A 把它当成白名单；B 说的是 disallowed-tools；D 它没有强制调用的作用。",
+        "explanationEn": "It pre-approves those tools while the skill is active. Other tools still work, with a prompt. Removing a tool is what disallowed-tools does."
+      },
+      {
+        "id": "q3",
+        "slideId": "switches",
+        "question": "A skill runs a deployment and has side effects, so the team wants it to run only when a person types the command. Which frontmatter setting helps?",
+        "questionZh": "一个 skill 会执行上线，有副作用。团队希望只有人输入命令时它才运行。哪个设置能做到？",
+        "options": [
+          {
+            "id": "a",
+            "label": "disable-model-invocation: true",
+            "labelZh": "disable-model-invocation: true"
+          },
+          {
+            "id": "b",
+            "label": "context: fork",
+            "labelZh": "context: fork"
+          },
+          {
+            "id": "c",
+            "label": "argument-hint: production",
+            "labelZh": "argument-hint: production"
+          },
+          {
+            "id": "d",
+            "label": "description: \"Run only on request\"",
+            "labelZh": "description: \"Run only on request\""
+          }
+        ],
+        "answer": "a",
+        "explanation": "disable-model-invocation 设为 true 后，只允许用户显式调用，禁止模型自动触发。B 是在分出去的 subagent 里运行；C 只是参数提示；D 只是文字描述，不构成开关。",
+        "explanationEn": "With it set to true, only a person can start the skill. fork changes where it runs; a description is just words."
+      },
+      {
+        "id": "q4",
+        "slideId": "scatter",
+        "question": "In a monorepo, .test.ts files sit in more than 40 feature directories. The team wants the testing convention to load only when test files are worked on. Which option fits best?",
+        "questionZh": "一个 monorepo 里，.test.ts 文件散在 40 多个功能文件夹。团队希望测试约定只在处理测试文件时才读进来。哪种最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A separate copy of the convention in a CLAUDE.md in each feature directory.",
+            "labelZh": "每个功能文件夹的 CLAUDE.md 里各抄一份。"
+          },
+          {
+            "id": "b",
+            "label": "The convention in the root CLAUDE.md.",
+            "labelZh": "写在根目录的 CLAUDE.md 里。"
+          },
+          {
+            "id": "c",
+            "label": "A skill that Claude is expected to remember to call.",
+            "labelZh": "做成 skill，指望 Claude 自己想起来调用。"
+          },
+          {
+            "id": "d",
+            "label": "A .claude/rules/ file with paths: \"**/*.test.ts\".",
+            "labelZh": "在 .claude/rules/ 放一个文件，paths 写 **/*.test.ts。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "带 paths 的规则只在读到匹配文件时加载，一个文件管所有目录。A 要维护四十多份拷贝，容易漂移；B 常驻上下文，写组件时也在烧 token；C 不能保证碰到测试文件时就生效。",
+        "explanationEn": "A rule with paths loads only when a matching file is read, and one file covers every folder. Copies drift; the root file loads every time."
+      },
+      {
+        "id": "q5",
+        "slideId": "lamp",
+        "question": "A rules file in .claude/rules/ has no paths field in its frontmatter. When is it loaded?",
+        "questionZh": ".claude/rules/ 里有一个规则文件，frontmatter 里没有 paths。它什么时候读进来？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Always, like .claude/CLAUDE.md.",
+            "labelZh": "每次都读进来，和 .claude/CLAUDE.md 一个级别。"
+          },
+          {
+            "id": "b",
+            "label": "Never, because rules files require paths.",
+            "labelZh": "永远不会，规则文件必须写 paths。"
+          },
+          {
+            "id": "c",
+            "label": "Only when the user types the file name.",
+            "labelZh": "只有用户打出文件名的时候。"
+          },
+          {
+            "id": "d",
+            "label": "Only for files in the same directory as the rules file.",
+            "labelZh": "只对和它同一个文件夹里的文件有效。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "没有 paths 的规则文件是无条件加载的，优先级和 .claude 下的 CLAUDE.md 相同。B、C、D 都不是它的行为。",
+        "explanationEn": "Without paths, a rule loads at launch with the same priority as .claude/CLAUDE.md."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "同一句话，说到第五遍",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "同一句话，说到第五遍",
+          "text": "你好，我是小飞老师。你有没有一段话，每个星期都要跟它说一遍？整理工单，分类，写周报。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "同一句话，说到第五遍",
+          "text": "说到第五遍，你就该把它存起来了。存成 skill，以后打一个斜杠就行。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "同一句话，说到第五遍",
+          "text": "后半节再讲一种规矩，平时不吭声，你一碰到某类文件，它才出来。"
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "title": "把一套做法，存成一个名字",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "skill-01",
+          "title": "把一套做法，存成一个名字",
+          "text": "skill 就是一个文件夹，里面有一份 SKILL.md。你把做法写进去，文件夹叫什么，命令就叫什么。"
+        },
+        {
+          "id": "skill-02",
+          "title": "把一套做法，存成一个名字",
+          "text": "以后你打 /weekly-report，它就照着做。旧的 commands 文件夹，也还能用。"
+        },
+        {
+          "id": "skill-03",
+          "title": "把一套做法，存成一个名字",
+          "text": "它还有个好处。平时只有一句介绍在场，正文不进来，等你叫它了才展开。"
+        },
+        {
+          "id": "skill-04",
+          "title": "把一套做法，存成一个名字",
+          "text": "像那种平时不说话的同事，你一喊他名字，他能讲二十页。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "clone",
+      "title": "队友拉下来，有没有",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "clone-01",
+          "title": "队友拉下来，有没有",
+          "text": "存在哪儿，只有两个选择。放在项目的 .claude/skills，跟着仓库走。"
+        },
+        {
+          "id": "clone-02",
+          "title": "队友拉下来，有没有",
+          "text": "你看，队友把仓库拉下来，就有了。"
+        },
+        {
+          "id": "clone-03",
+          "title": "队友拉下来，有没有",
+          "text": "放在你自己的用户目录里呢？你用得挺开心，队友什么也没有。"
+        },
+        {
+          "id": "clone-04",
+          "title": "队友拉下来，有没有",
+          "text": "所以题目里只要写着全队，你就找项目这一级，还要提交。"
+        }
+      ]
+    },
+    {
+      "id": "switches",
+      "title": "顶上那几行，是开关",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "switches-01",
+          "title": "顶上那几行，是开关",
+          "text": "SKILL.md 顶上有几行开关，考试很爱考。description 写它能干嘛，Claude 靠这句，决定要不要自己用它。"
+        },
+        {
+          "id": "switches-02",
+          "title": "顶上那几行，是开关",
+          "text": "disable-model-invocation 打开，就只有你能叫它。像上线这种事，你不会想让它自作主张吧。"
+        },
+        {
+          "id": "switches-03",
+          "title": "顶上那几行，是开关",
+          "text": "context 写成 fork，它就到另一个房间里去干，只把结果带回来。工单明细再多，也不会堆在你面前。"
+        },
+        {
+          "id": "switches-04",
+          "title": "顶上那几行，是开关",
+          "text": "argument-hint 是个小提示，告诉你后面该跟什么，比如第几周。"
+        }
+      ]
+    },
+    {
+      "id": "allowed",
+      "title": "allowed-tools，不是白名单",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "allowed-01",
+          "title": "allowed-tools，不是白名单",
+          "text": "这一个要单独讲，因为名字太会骗人了。allowed-tools，听着像是只许用这几样，对吧？"
+        },
+        {
+          "id": "allowed-02",
+          "title": "allowed-tools，不是白名单",
+          "text": "不是的。它的意思是，这几样不用再问你，直接用。别的工具照样能用，只是会先问一声。"
+        },
+        {
+          "id": "allowed-03",
+          "title": "allowed-tools，不是白名单",
+          "text": "真想拿走一样，用的是 disallowed-tools。你在考场上看见这两个，先停两秒。"
+        }
+      ]
+    },
+    {
+      "id": "scatter",
+      "title": "四十个文件夹，一条规矩",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "scatter-01",
+          "title": "四十个文件夹，一条规矩",
+          "text": "换个场景。测试文件散在四十多个文件夹里，大家说好了，每个测试都要测到出错的情况。这句话写哪？"
+        },
+        {
+          "id": "scatter-02",
+          "title": "四十个文件夹，一条规矩",
+          "text": "写在根目录的 CLAUDE.md？你写个按钮，它也跟着进来占地方。"
+        },
+        {
+          "id": "scatter-03",
+          "title": "四十个文件夹，一条规矩",
+          "text": "每个文件夹放一份？四十多份，改一次你要改到天黑，总有几份忘了改。"
+        },
+        {
+          "id": "scatter-04",
+          "title": "四十个文件夹，一条规矩",
+          "text": "做成 skill？它不一定想得起来用。三条路，都差一口气。"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "title": "碰到才亮的规矩",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "lamp-01",
+          "title": "碰到才亮的规矩",
+          "text": "正解是放在 .claude/rules 里，顶上写一行 paths，说清楚管哪些文件。"
+        },
+        {
+          "id": "lamp-02",
+          "title": "碰到才亮的规矩",
+          "text": "你看，它现在去读一个按钮文件，规矩没亮，一个字都不占。"
+        },
+        {
+          "id": "lamp-03",
+          "title": "碰到才亮的规矩",
+          "text": "它一读到测试文件，规矩就亮了。四十个文件夹，就这一份。"
+        },
+        {
+          "id": "lamp-04",
+          "title": "碰到才亮的规矩",
+          "text": "那 paths 不写呢？那它就一直亮着，跟 CLAUDE.md 一样，一开工就读进来。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：一月用一次",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：一月用一次",
+          "text": "停一下，考你两句。第一句，团队有份两百行的上线步骤，一个月才用一次。现在写在 CLAUDE.md 里。怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "monthly",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，做成 skill，要用了才展开。平时那两百行，就不用天天背着了。"
+          },
+          "wrong:keep": {
+            "text": "它每次开工都要读这两百行，可二十九天都用不上。"
+          },
+          "wrong:local": {
+            "text": "搬到 CLAUDE.local.md，还是每次都读，而且队友没了。"
+          },
+          "wrong:hook": {
+            "text": "hook 是到点必跑。这是一套要人来叫的步骤。"
+          },
+          "other": {
+            "text": "一个月一次，用得着天天带在身上吗？"
+          },
+          "revealed": {
+            "text": "做成项目里的 skill，用的时候再叫它。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：它进来了吗",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：它进来了吗",
+          "text": "第二句。有条规则，paths 写的是所有 .test.ts 文件。这次你只让它改了 Button.tsx。这条规则，读进来了吗？"
+        }
+      ],
+      "practice": {
+        "id": "is-it-loaded",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，没读进来。它没碰到测试文件，灯就不亮。"
+          },
+          "wrong:start": {
+            "text": "不写 paths 的，才会一开工就读进来。它写了。"
+          },
+          "wrong:half": {
+            "text": "没有读一半这回事，要么亮，要么不亮。"
+          },
+          "wrong:ask": {
+            "text": "不用谁去叫它，它自己看文件名对不对得上。"
+          },
+          "other": {
+            "text": "Button.tsx，对得上 .test.ts 吗？"
+          },
+          "revealed": {
+            "text": "没有。没碰到对得上的文件，它就不进来。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：把周报做成 skill",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：把周报做成 skill",
+          "text": "我来做一个，你跟着我看。每周整理客服工单，写一份周报，就叫 weekly-report。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：把周报做成 skill",
+          "text": "全队都要用，放项目里。介绍我这么写，整理本周工单，生成周报，有人提到周报的时候用。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：把周报做成 skill",
+          "text": "工单明细很长，context 写 fork，让它去别的房间看，回来只交周报。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：把周报做成 skill",
+          "text": "要告诉它第几周，正文里写 $ARGUMENTS 来接。它没什么危险，就不用锁起来了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：写一条碰到才亮的规矩",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：写一条碰到才亮的规矩",
+          "text": "现在你来。就写刚才那条，所有测试文件，都要测到出错的情况。我们一格一格填。"
+        }
+      ],
+      "practice": {
+        "id": "write-rule",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "写好了。一份文件，管住四十多个文件夹，平时还不占地方。"
+          },
+          "wrong:where": {
+            "text": "哪个文件夹，是专门放这种规矩的？"
+          },
+          "wrong:paths": {
+            "text": "要管到所有文件夹里的测试文件，哪一种写法够得着？"
+          },
+          "wrong:body": {
+            "text": "写一句它照着就能做的话。"
+          },
+          "wrong:why": {
+            "text": "想想你现在去改一个按钮，它会怎么样？"
+          },
+          "other": {
+            "text": "放对地方，写清楚管谁，再写一句照着能做的话。"
+          },
+          "revealed": {
+            "text": "我填好了。放 .claude/rules，paths 用两个星号，正文写具体的要求。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：四个家，七位住户",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：四个家，七位住户",
+          "text": "第二件。昨天三个家，今天又多了两个。七条要求，你来给它们找地方。"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：四个家，七位住户",
+          "text": "先问你自己，是天天要用，是只管一类文件，是要的时候才叫，还是必须拦住？"
+        }
+      ],
+      "practice": {
+        "id": "four-homes",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "七位都住对了。这张图你记住，第三域就拿下一大半。"
+          },
+          "wrong:stack": {
+            "text": "它每次开工都用得上。"
+          },
+          "wrong:sql": {
+            "text": "只有碰到数据库迁移文件，才用得上这条。"
+          },
+          "wrong:weekly": {
+            "text": "一周一次，是要人来叫的一套步骤。"
+          },
+          "wrong:env": {
+            "text": "一次都不能发生，得有人真的拦。"
+          },
+          "wrong:css": {
+            "text": "只管样式文件，而且散在各处。"
+          },
+          "wrong:release": {
+            "text": "写版本说明，是要的时候才做的一套活。"
+          },
+          "wrong:lint": {
+            "text": "到了那个点，每次都得跑。"
+          },
+          "other": {
+            "text": "天天用，管一类，要时叫，还是必须拦？"
+          },
+          "revealed": {
+            "text": "我放好了。天天用的写 CLAUDE.md，管一类文件的写规则。要时才叫的做 skill，必须的用 hook 或 deny。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，翻开看看",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，翻开看看",
+          "text": "再说三个坑。第一个，把全队的命令放在自己的用户目录。你好好的，别人打了没反应。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，翻开看看",
+          "text": "第二个，以为 allowed-tools 是白名单。它只是不用再问你。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，翻开看看",
+          "text": "第三个，同一条规矩，复制到几十个文件夹。三个月以后，你手上就有几十个版本。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，全队要用，放项目里，提交。自己用，放用户目录。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，skill 是要用了才展开的，CLAUDE.md 是天天带着的。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，只管一类文件的规矩，放 .claude/rules，写上 paths。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天讲，什么时候先出计划，什么时候直接改。还有改不对的时候，你该怎么说。先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条看讲 rules 的那一节，你写自己那条规矩的时候，照着它的格式来。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条很有意思，是官方用来写 skill 的 skill。你看看它顶上那几行是怎么写的。"
+        }
+      ]
+    }
+  ]
+}

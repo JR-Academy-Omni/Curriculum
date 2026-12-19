@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d09-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 9 · 工具报错：让 agent 知道下一步该干什么",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 9,
+    "lessonId": "day-09",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-09.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "报错写三样：哪一类、能不能重试、一句人看得懂的话，并设 is_error",
+      "只问再试一次会不会好：暂时性的会，参数、业务、权限都不会",
+      "查不到不等于查失败：空结果是成功，不设 is_error"
+    ],
+    "next": "Day 10 · 关卡：工具分给谁，tool_choice 怎么选",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "drawer",
+        "question": "A tool called get_coupon looks up a discount code. A learner enters a code that does not exist in the system. The database responded normally and returned no rows. How should the tool respond?",
+        "questionZh": "工具 get_coupon 用来查优惠码。学员输入了一个系统里不存在的码，数据库正常响应，没有返回任何行。工具该怎么回应？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Return an error with is_error set to true and tell the model to retry.",
+            "labelZh": "返回 is_error 为 true 的错误，让模型重试。"
+          },
+          {
+            "id": "b",
+            "label": "Return a normal result saying that no such coupon was found.",
+            "labelZh": "正常返回，说明没找到这个优惠码。"
+          },
+          {
+            "id": "c",
+            "label": "Return an error with is_error set to true and mark it as a permission failure.",
+            "labelZh": "返回 is_error 为 true 的错误，标成权限失败。"
+          },
+          {
+            "id": "d",
+            "label": "Raise an exception so that the whole agent run stops.",
+            "labelZh": "抛出异常，让整次 agent 运行停下来。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "查询成功但没有匹配，是空结果，不是失败。返回一条正常的“没找到”，agent 就能让学员核对优惠码。A 会让模型白白重试；C 把空结果说成权限问题；D 让整次运行停下，反应过度。",
+        "explanationEn": "The query succeeded and found nothing, so it is an empty result, not an error. Say so plainly and the agent can ask the learner to check the code."
+      },
+      {
+        "id": "q2",
+        "slideId": "kinds",
+        "question": "A refund tool returns an error because the request is outside the 30-day refund window set by policy. Which structured response is most useful to the agent?",
+        "questionZh": "退款工具因为申请超出政策规定的 30 天窗口而返回错误。哪种结构化返回对 agent 最有用？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Category: transient; retryable: true; message: \"Please try again later.\"",
+            "labelZh": "类别：暂时性；可重试；说明：“请稍后再试。”"
+          },
+          {
+            "id": "b",
+            "label": "Category: validation; retryable: true; message: \"Invalid input. Please check every field, correct the values, and submit the request again.\"",
+            "labelZh": "类别：校验；可重试；说明：“输入无效。请检查所有字段、改正数值，再重新提交。”"
+          },
+          {
+            "id": "c",
+            "label": "Category: permission; retryable: false; message: \"Access denied.\"",
+            "labelZh": "类别：权限；不可重试；说明：“拒绝访问。”"
+          },
+          {
+            "id": "d",
+            "label": "Category: business; retryable: false; message: \"The refund window has passed.\"",
+            "labelZh": "类别：业务；不可重试；说明：“已超过退款期。”"
+          }
+        ],
+        "answer": "d",
+        "explanation": "违反政策属于业务错误，应标为不可重试，并给一句能转述给客户的说明。A 会让 agent 反复重试；B 让 agent 去改参数，但参数本身没问题；C 把政策问题说成权限问题。",
+        "explanationEn": "A policy violation is a business error: retrying cannot help, and the agent needs a sentence it can pass on to the learner."
+      },
+      {
+        "id": "q3",
+        "slideId": "kinds",
+        "question": "A subagent calls a shipping-status tool and gets a timeout. According to the guidance for transient errors, what should happen first?",
+        "questionZh": "subagent 调用查物流状态的工具，超时了。按照暂时性错误的处理建议，先做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It retries on its own, then reports what it tried if that fails.",
+            "labelZh": "先自己重试，还不行，就把试过什么报上去。"
+          },
+          {
+            "id": "b",
+            "label": "The subagent immediately tells the user the service is down and stops.",
+            "labelZh": "subagent 立刻告诉用户服务挂了，然后停下。"
+          },
+          {
+            "id": "c",
+            "label": "The subagent silently returns an empty result so that the coordinator can simply carry on.",
+            "labelZh": "subagent 悄悄返回一个空结果，让 coordinator 继续往下走。"
+          },
+          {
+            "id": "d",
+            "label": "The coordinator restarts the whole task from the beginning.",
+            "labelZh": "coordinator 把整个任务从头重新开始。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "暂时性错误先由 subagent 自己消化，解决不了再带着“试过什么、拿到了哪部分结果”报给 coordinator。B 过早放弃；C 把失败伪装成空结果，信息被吞掉；D 浪费已有的进展。",
+        "explanationEn": "A transient error may clear, so the subagent retries locally first. If that fails, it reports what it tried and any partial results."
+      },
+      {
+        "id": "q4",
+        "slideId": "failed",
+        "question": "Which tool error message is the most useful to an agent?",
+        "questionZh": "哪条工具错误信息对 agent 最有用？",
+        "options": [
+          {
+            "id": "a",
+            "label": "\"Error.\"",
+            "labelZh": "“错误。”"
+          },
+          {
+            "id": "b",
+            "label": "\"Operation failed.\"",
+            "labelZh": "“操作失败。”"
+          },
+          {
+            "id": "c",
+            "label": "\"Rate limit exceeded. Retry after 60 seconds.\"",
+            "labelZh": "“访问太频繁，请 60 秒后再试。”"
+          },
+          {
+            "id": "d",
+            "label": "\"Something went wrong on our side, sorry! Please accept our sincere apologies for this.\"",
+            "labelZh": "“我们这边出了点问题，非常抱歉！请接受我们诚挚的歉意。”"
+          }
+        ],
+        "answer": "c",
+        "explanation": "它既说明了原因，也告诉了下一步该怎么办。A、B 没有任何可用信息；D 只有道歉，看不出该不该重试、等多久。",
+        "explanationEn": "It gives the reason and the next step. The others leave the agent guessing whether to retry and when."
+      },
+      {
+        "id": "q5",
+        "slideId": "wrongflag",
+        "question": "A lookup tool for a rare visa category finds no rule and returns \"is_error\": true. The coordinator marks the whole session as a system failure. Which fix addresses the root cause?",
+        "questionZh": "一个查询冷门签证类别的工具没找到规则，却返回 is_error: true，coordinator 把整次会话当成系统故障。哪个修法针对的是根本原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Make the coordinator ignore every is_error from this tool, even when the data source really cannot be reached.",
+            "labelZh": "让 coordinator 忽略这个工具的所有 is_error，哪怕数据源真的够不到。"
+          },
+          {
+            "id": "b",
+            "label": "Return a normal \"no matching rule\" result, and keep is_error for an unreachable source.",
+            "labelZh": "让工具正常返回“没有匹配的规则”，够不到数据源时才用 is_error。"
+          },
+          {
+            "id": "c",
+            "label": "Increase the number of retries for this tool.",
+            "labelZh": "增加这个工具的重试次数。"
+          },
+          {
+            "id": "d",
+            "label": "Replace the tool with a faster database.",
+            "labelZh": "换一个更快的数据库。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "从源头把信号改对：没有匹配是成功的空结果，数据源够不到才是失败。A 会把真正的失败也盖住；C 会让 agent 对一个永远为空的结果反复重试；D 和这个问题无关。",
+        "explanationEn": "Fix the signal at the source. No match is a successful empty result; only an unreachable source is an error. Ignoring all errors would hide real failures too."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "出错不可怕，没说清才可怕",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "出错不可怕，没说清才可怕",
+          "text": "你好，我是小飞老师。昨天讲怎么让它挑对工具，今天讲，工具跑砸了怎么办。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "出错不可怕，没说清才可怕",
+          "text": "工具一定会出错，超时、参数不对、没权限，都会碰上。关键是你怎么告诉它。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "出错不可怕，没说清才可怕",
+          "text": "说得清楚，它自己就知道下一步。说不清楚，它就原地打转，烧你的 token。"
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "title": "一句 failed，等于没说",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "failed-01",
+          "title": "一句 failed，等于没说",
+          "text": "先看这张回执，工具只回了一个词，failed。你要是 agent，你怎么办？"
+        },
+        {
+          "id": "failed-02",
+          "title": "一句 failed，等于没说",
+          "text": "它也不知道。那就再试一次，还是 failed，再试，再试。"
+        },
+        {
+          "id": "failed-03",
+          "title": "一句 failed，等于没说",
+          "text": "换一张。访问太频繁了，六十秒以后再来。你看，有原因，有下一步。它就知道，等一分钟。"
+        },
+        {
+          "id": "failed-04",
+          "title": "一句 failed，等于没说",
+          "text": "别忘了同时标上 is_error，告诉它这是一次失败。"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "title": "回执上，写三样",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "fields-01",
+          "title": "回执上，写三样",
+          "text": "光一句话还不够稳。考纲要你带上三样结构化的信息，我一行一行讲。"
+        },
+        {
+          "id": "fields-02",
+          "title": "回执上，写三样",
+          "text": "第一样，哪一类错。第二样，值不值得再试。第三样，一句人看得懂的话。"
+        },
+        {
+          "id": "fields-03",
+          "title": "回执上，写三样",
+          "text": "字段叫什么名字，你自己起。考试不看名字，看这三样带没带上。"
+        }
+      ]
+    },
+    {
+      "id": "kinds",
+      "title": "只问一句：再试一次，会好吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "kinds-01",
+          "title": "只问一句：再试一次，会好吗",
+          "text": "错误有四类，你只要问一句，再试一次，会不会好？"
+        },
+        {
+          "id": "kinds-02",
+          "title": "只问一句：再试一次，会好吗",
+          "text": "超时、服务暂时没回应，这类会好。先自己重试几次，还不行，再往上报。"
+        },
+        {
+          "id": "kinds-03",
+          "title": "只问一句：再试一次，会好吗",
+          "text": "参数写错了，原样再试，一百次也是错。改了再来。"
+        },
+        {
+          "id": "kinds-04",
+          "title": "只问一句：再试一次，会好吗",
+          "text": "违反政策，比如过了退款期，不会好。别再试，给一句能转告学员的话。"
+        },
+        {
+          "id": "kinds-05",
+          "title": "只问一句：再试一次，会好吗",
+          "text": "没有权限，也不会好。交给有权限的人。"
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "你来按一按重试",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "retry-01",
+          "title": "你来按一按重试",
+          "text": "来，你亲手按一按。先选一种错，再按重试，看它会不会好。"
+        },
+        {
+          "id": "retry-02",
+          "title": "你来按一按重试",
+          "text": "你看超时这种，按到第三次，通了。"
+        },
+        {
+          "id": "retry-03",
+          "title": "你来按一按重试",
+          "text": "换成过了退款期，你按吧，按到手酸，它还是过期。"
+        },
+        {
+          "id": "retry-04",
+          "title": "你来按一按重试",
+          "text": "这就像电梯按钮，按一百下，它也不会来得更快，只有你的手指在进步。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "drawer",
+      "title": "空抽屉，和打不开的抽屉",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "drawer-01",
+          "title": "空抽屉，和打不开的抽屉",
+          "text": "接下来是第二域最爱考的坑，你打起精神。看这两个抽屉。"
+        },
+        {
+          "id": "drawer-02",
+          "title": "空抽屉，和打不开的抽屉",
+          "text": "第一个，你拉开了，里面是空的。这算失败吗？不算，你已经有答案了，里面没有。"
+        },
+        {
+          "id": "drawer-03",
+          "title": "空抽屉，和打不开的抽屉",
+          "text": "第二个，锁着，根本打不开。里面有没有，你不知道。这才叫失败。"
+        },
+        {
+          "id": "drawer-04",
+          "title": "空抽屉，和打不开的抽屉",
+          "text": "所以，查成功了但没有结果，别标 is_error。够不到数据，才标。"
+        }
+      ]
+    },
+    {
+      "id": "wrongflag",
+      "title": "标错了，会一路错下去",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wrongflag-01",
+          "title": "标错了，会一路错下去",
+          "text": "把空的标成失败，会怎么样？你跟着看。学员问一个很冷门的签证类别，库里确实没有这条规则。"
+        },
+        {
+          "id": "wrongflag-02",
+          "title": "标错了，会一路错下去",
+          "text": "工具回了 is_error。它以为没查成，又去查，还是空，再查，还是空。"
+        },
+        {
+          "id": "wrongflag-03",
+          "title": "标错了，会一路错下去",
+          "text": "最后它跟学员说，系统坏了。系统好好的，只是没有这条规则。"
+        },
+        {
+          "id": "wrongflag-04",
+          "title": "标错了，会一路错下去",
+          "text": "修的地方在源头。让工具老老实实回一句，查过了，没有这条规则。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：客服看不了",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：客服看不了",
+          "text": "停一下，考你两句。第一句，工具说，这个客服账号没有权限看别人的订单。agent 下一步该干什么？"
+        }
+      ],
+      "practice": {
+        "id": "no-access",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，权限不会因为多试几次就长出来。交给有权限的人。"
+          },
+          "wrong:wait": {
+            "text": "等一分钟，权限还是没有。这不是一时的毛病。"
+          },
+          "wrong:param": {
+            "text": "订单号没写错，是账号不够资格。"
+          },
+          "wrong:empty": {
+            "text": "不能这么说。订单在不在，它根本没看到。"
+          },
+          "other": {
+            "text": "问自己，再试一次，会好吗？"
+          },
+          "revealed": {
+            "text": "交给有权限的人。重试和改参数，都变不出权限来。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：一个职位也没有",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：一个职位也没有",
+          "text": "第二句。学员搜霍巴特的数据岗位，工具查得好好的，结果是零个。你来替它写，该回什么？"
+        }
+      ],
+      "practice": {
+        "id": "zero-jobs",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。查过了，零个，还写明了查的是什么。agent 就能建议他换个城市。"
+          },
+          "wrong:fail": {
+            "text": "failed 会让它以为没查成，然后一直重试。"
+          },
+          "wrong:retry": {
+            "text": "数据库好好的，过一会儿再查，多半还是零个。"
+          },
+          "wrong:blank": {
+            "text": "什么都不写，它分不清是没查，还是没有。"
+          },
+          "other": {
+            "text": "这一次查询，到底成功了没有？"
+          },
+          "revealed": {
+            "text": "正常返回，写清查了什么，结果是零个。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：一个工具，三种回执",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：一个工具，三种回执",
+          "text": "我来给 lookup_order 写三种返回，你看它们差在哪。第一种，查到了。正常返回，订单号、状态、日期，没有错误字段。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：一个工具，三种回执",
+          "text": "第二种，没查到。查询是成功的，所以不标错。写清楚，订单号 74620，没有对应的订单。它就会请学员核对一下号码。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：一个工具，三种回执",
+          "text": "第三种，超时了。这回真的失败，标上 is_error。类别写 transient，可以重试，再加一句人话。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：一个工具，三种回执",
+          "text": "三种情况，三种信号，它一次也不用猜。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：下一步该怎么走",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：下一步该怎么走",
+          "text": "现在你来分。六张回执递到你手上，每一张，agent 下一步该怎么走？"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：下一步该怎么走",
+          "text": "老办法，先问，这是真的失败吗？再问，再试一次，会好吗？"
+        }
+      ],
+      "practice": {
+        "id": "next-move",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "六张都分对了。以后你写工具，回执上就照着这四条路来写。"
+          },
+          "wrong:email": {
+            "text": "邮箱少了一个 @，原样再发一次，还是不对。"
+          },
+          "wrong:timeout": {
+            "text": "它只是一时没回应。过几秒再来，很可能就通了。"
+          },
+          "wrong:coupon": {
+            "text": "查得好好的，就是没有这张券。没有，也是答案。"
+          },
+          "wrong:window": {
+            "text": "期限过了，试多少次都是过了。你得给学员一句解释。"
+          },
+          "wrong:access": {
+            "text": "权限不够，再试没用，该换个人来。"
+          },
+          "wrong:none": {
+            "text": "查询成功，结果是零条。别把它当成坏了。"
+          },
+          "other": {
+            "text": "先问是不是真失败，再问再试会不会好。"
+          },
+          "revealed": {
+            "text": "我分好了。会好的重试，参数错的改，试也没用的停下，空的不算错。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：写一张好回执",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：写一张好回执",
+          "text": "最后写一张。付款服务超时了，一行一行，选出 agent 看完就知道下一步的那一句。"
+        }
+      ],
+      "practice": {
+        "id": "write-the-error",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张回执合格了。它看完就知道，等三十秒，再试一次。"
+          },
+          "wrong:flag": {
+            "text": "这回是真的没拿到结果。不标出来，它会当成查完了。"
+          },
+          "wrong:kind": {
+            "text": "超时是一时的毛病。写成政策问题，它就不敢再试了。"
+          },
+          "wrong:retry": {
+            "text": "过一会儿很可能就好了，值得再试一次。"
+          },
+          "wrong:message": {
+            "text": "光道歉没用。它想知道出了什么事，多久以后再来。"
+          },
+          "other": {
+            "text": "你就想，agent 看完这一行，知不知道该干什么？"
+          },
+          "revealed": {
+            "text": "我写好了。是失败，是一时的，可以再试，三十秒以后。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，翻过来看",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，翻过来看",
+          "text": "再说三个坑。第一个，没拿到数据，一律标 is_error。看着最稳，其实最坑。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，翻过来看",
+          "text": "第二个，只写一句 failed。它没有原因，也没有下一步。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，翻过来看",
+          "text": "第三个，什么错都重试。你想想，参数错了，再试有用吗？"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，回执写三样，哪一类错，能不能再试，一句人话。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，就问再试一次会不会好。一时的会，其他三类都不会。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，空抽屉不算失败，打不开的才算。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天是第二段的关卡日，讲工具怎么分给不同的 agent，还有 tool_choice。你先把五道小题做了。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "官方文档里，专门有一节讲 is_error，很短，你写自己的工具之前，先读一遍。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "视频只看后面那不到一分钟，讲的就是，报错也是写给模型看的提示。"
+        }
+      ]
+    }
+  ]
+}

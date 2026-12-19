@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d10-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 10 · 关卡 · 工具分给谁，tool_choice 怎么选",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 10,
+    "lessonId": "day-10",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-10.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "工具按职责给，刚好够用；coordinator 要有 Agent 才能派活",
+      "tool_choice：auto 自己定，any 必须用但自己挑，tool 点名，none 不许用",
+      "强制的是某一步，不是每一步；别用 prompt 里一句话当保证"
+    ],
+    "next": "Day 11 · MCP 与内置工具",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "bench",
+        "question": "A research system has a coordinator and a subagent that only checks recent news about a target company. Which tool set is the best fit for the subagent?",
+        "questionZh": "一个研究系统有一个 coordinator，和一个只查目标公司近期新闻的 subagent。哪套工具最适合这个 subagent？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A news search tool and a file-reading tool.",
+            "labelZh": "一个搜新闻的工具，加一个读文件的工具。"
+          },
+          {
+            "id": "b",
+            "label": "Every tool available in the whole system, so that it can handle unexpected needs.",
+            "labelZh": "系统里所有的工具，这样它能应付各种意外需求。"
+          },
+          {
+            "id": "c",
+            "label": "Only the Agent tool, so that it can spawn other subagents.",
+            "labelZh": "只有 Agent 工具，这样它能再派出别的 subagent。"
+          },
+          {
+            "id": "d",
+            "label": "No tools at all, so that it cannot make mistakes.",
+            "labelZh": "一个工具都不给，这样它就不会出错。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "按职责给最少够用的工具：搜新闻和读取结果就够了。B 会增加选错和越权的机会；C 的 Agent 工具是 coordinator 派活用的；D 让它没法完成检索。",
+        "explanationEn": "Give it what the job needs: searching news and reading results. Extra tools add wrong choices and unwanted actions; none at all makes the job impossible."
+      },
+      {
+        "id": "q2",
+        "slideId": "knob",
+        "question": "A support bot must create one ticket for every message. There are four ticket tools with different schemas, and the category is not known in advance. A conversational reply is never acceptable. Which tool_choice value matches the requirement?",
+        "questionZh": "客服机器人必须为每条消息建一张工单。有四个建单工具，结构各不相同，而且事先不知道是哪一类。绝不能只回一段聊天。哪个 tool_choice 符合要求？",
+        "options": [
+          {
+            "id": "a",
+            "label": "auto",
+            "labelZh": "auto"
+          },
+          {
+            "id": "b",
+            "label": "any",
+            "labelZh": "any"
+          },
+          {
+            "id": "c",
+            "label": "tool, naming the refund ticket tool",
+            "labelZh": "tool，指定退款工单那个工具"
+          },
+          {
+            "id": "d",
+            "label": "none",
+            "labelZh": "none"
+          }
+        ],
+        "answer": "b",
+        "explanation": "any 要求必须调某个工具，选哪个由模型决定。A 下模型可能直接回文字；C 会把所有消息都建成退款单；D 禁止调用任何工具。",
+        "explanationEn": "any requires a tool call and lets the model choose which one. auto may reply in plain text, and naming one tool would file everything under that category."
+      },
+      {
+        "id": "q3",
+        "slideId": "pinned",
+        "question": "A pipeline must always run a \"list_changed_files\" tool as its first step, and then let the model decide what else to do. Which setup follows the guidance?",
+        "questionZh": "一条流水线第一步必须永远先跑 list_changed_files，之后让模型自己决定做什么。哪种设置符合建议？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use auto for every turn and add \"always start with list_changed_files\" to the prompt.",
+            "labelZh": "每一轮都用 auto，并在 prompt 里加一句“永远先从 list_changed_files 开始”。"
+          },
+          {
+            "id": "b",
+            "label": "Use any for every turn.",
+            "labelZh": "每一轮都用 any。"
+          },
+          {
+            "id": "c",
+            "label": "Force the named tool on the first turn, then switch back to auto.",
+            "labelZh": "第一轮点名这个工具，之后切回 auto。"
+          },
+          {
+            "id": "d",
+            "label": "Use none on the first turn and auto afterwards.",
+            "labelZh": "第一轮用 none，之后用 auto。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "强制第一步用 tool 加名字，之后切回 auto。A 只是请求，不能保证；B 让后面每一轮都被迫调工具；D 的 none 在第一轮禁止调用，正好相反。",
+        "explanationEn": "Force the named tool for the first step only, then return to auto. A sentence in the prompt is a request, not a guarantee."
+      },
+      {
+        "id": "q4",
+        "slideId": "pinned",
+        "question": "A team set tool_choice to any for the whole life of a customer-service agent. Users now report that the agent never gives a final answer and keeps calling tools. What is the most likely cause?",
+        "questionZh": "一个团队把客服 agent 的 tool_choice 从头到尾都设成 any。现在用户反映，它从不给最终回答，一直在调工具。最可能的原因是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The agent's tool descriptions are too long for the model to read properly.",
+            "labelZh": "agent 的工具描述写得太长了。"
+          },
+          {
+            "id": "b",
+            "label": "The coordinator did not include the Agent tool.",
+            "labelZh": "coordinator 没有配 Agent 这个工具。"
+          },
+          {
+            "id": "c",
+            "label": "The tools have no input_schema.",
+            "labelZh": "这些工具没有 input_schema。"
+          },
+          {
+            "id": "d",
+            "label": "any forces a tool call even on the turn where it should finish.",
+            "labelZh": "该收尾的那一轮，any 也逼它调工具。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "any 每一轮都强制调工具，agent 该收尾的那一轮也被迫再调，所以停不下来。A 和 C 不会造成这种现象；B 影响的是 subagent 的派发，和这里无关。",
+        "explanationEn": "any requires a tool call on every turn, so the agent can never end with a plain text answer."
+      },
+      {
+        "id": "q5",
+        "slideId": "card",
+        "question": "An agent processes refunds. The team needs \"a refund over the limit must never be sent without human approval\" to hold every time. Which approach is the right fit?",
+        "questionZh": "一个 agent 处理退款。团队要求“超过上限的退款，没有人批准绝不能发出”每次都成立。哪种做法合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add the sentence to the system prompt and tell the model that this rule is very important.",
+            "labelZh": "把这句话写进 system prompt，告诉模型它非常重要。"
+          },
+          {
+            "id": "b",
+            "label": "Add a PostToolUse hook that records the refund after it is sent.",
+            "labelZh": "加一个 PostToolUse hook，退款发出后记录下来。"
+          },
+          {
+            "id": "c",
+            "label": "Use a PreToolUse hook that blocks over-limit refunds until approved.",
+            "labelZh": "用 PreToolUse hook，没批准就拦住超限的退款。"
+          },
+          {
+            "id": "d",
+            "label": "Give the refund tool a longer description.",
+            "labelZh": "把退款工具的描述写得更长。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "必须每次都成立、单次失败有后果的事，用 PreToolUse hook 在工具执行前拦住。A 是概率性的引导；B 的 PostToolUse 触发时动作已经发生，拦不住；D 的描述帮不上强制。",
+        "explanationEn": "It must hold every time, so block the call before the tool runs. A prompt only guides, and PostToolUse fires after the money has gone."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "给少了不够，给多了闯祸",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "给少了不够，给多了闯祸",
+          "text": "你好，我是小飞老师。走到第十天，又是一个关卡日。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "给少了不够，给多了闯祸",
+          "text": "前两天，你会写工具描述，也会写报错了。今天解决两件事，这些工具分给谁，还有，要不要逼它用。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "给少了不够，给多了闯祸",
+          "text": "最后我们把第六天到今天的判据，收成第二张卡。"
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "title": "多给一个，它就可能用",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "bench-01",
+          "title": "多给一个，它就可能用",
+          "text": "先说分工具。这位 subagent 只干一件事，看一家公司的近期新闻。"
+        },
+        {
+          "id": "bench-02",
+          "title": "多给一个，它就可能用",
+          "text": "它要搜新闻，要读网页，这两样给它。"
+        },
+        {
+          "id": "bench-03",
+          "title": "多给一个，它就可能用",
+          "text": "你再把发邮件也给它看看。它不一定是故意的，可能就是“好心”顺手发了一封。你的系统，就多了一个意外。"
+        },
+        {
+          "id": "bench-04",
+          "title": "多给一个，它就可能用",
+          "text": "那要是连读网页都拿走呢？它只能瞎猜。所以是按职责给，刚刚好够用。"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "四路人马，各拿各的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "team-01",
+          "title": "四路人马，各拿各的",
+          "text": "放到整个团队里看。四个 subagent，每人只拿自己那一路的检索工具。"
+        },
+        {
+          "id": "team-02",
+          "title": "四路人马，各拿各的",
+          "text": "coordinator 呢？它不去搜，它只拆活、派活、收活。所以它手里最要紧的是 Agent 这个工具。"
+        },
+        {
+          "id": "team-03",
+          "title": "四路人马，各拿各的",
+          "text": "这样分还有个好处，哪一路结果不对，你只查那一路的两三个工具就行。"
+        }
+      ]
+    },
+    {
+      "id": "knob",
+      "title": "一个旋钮，四个档",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "knob-01",
+          "title": "一个旋钮，四个档",
+          "text": "第二件事，tool_choice。你把它想成一个旋钮，管的是，要不要用工具，用哪个，谁说了算。"
+        },
+        {
+          "id": "knob-02",
+          "title": "一个旋钮，四个档",
+          "text": "拧到 auto，它自己看着办。有人说你好，它就回你好，有人问订单，它才去查。"
+        },
+        {
+          "id": "knob-03",
+          "title": "一个旋钮，四个档",
+          "text": "拧到 any，必须用一个，用哪个它来挑。连你好，它也得硬找个工具用。"
+        },
+        {
+          "id": "knob-04",
+          "title": "一个旋钮，四个档",
+          "text": "拧到 tool，再写上名字，就只能用你点名的那一个。拧到 none，一个都不许碰。"
+        },
+        {
+          "id": "knob-05",
+          "title": "一个旋钮，四个档",
+          "text": "所以别给闲聊的客服拧到 any，人家说句早上好，它回手就给你建了张工单。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "title": "问自己三个问题",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "three-01",
+          "title": "问自己三个问题",
+          "text": "四个档怎么选？你就问三个问题。第一个，必须用工具吗？不必，那就 auto。"
+        },
+        {
+          "id": "three-02",
+          "title": "问自己三个问题",
+          "text": "必须用。那第二个问题，用哪个，是不是已经定了？定了，用 tool，写上名字。"
+        },
+        {
+          "id": "three-03",
+          "title": "问自己三个问题",
+          "text": "没定，让它自己挑，用 any。"
+        },
+        {
+          "id": "three-04",
+          "title": "问自己三个问题",
+          "text": "要是这一步根本不想让它碰工具，那就是 none。"
+        }
+      ]
+    },
+    {
+      "id": "pinned",
+      "title": "别把 any 焊死",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pinned-01",
+          "title": "别把 any 焊死",
+          "text": "来看一个很常见的事故。有个团队把 any 一开到底，结果 agent 怎么也停不下来。"
+        },
+        {
+          "id": "pinned-02",
+          "title": "别把 any 焊死",
+          "text": "你想，它该收尾了，想说句“办好了”。可 any 不许它光说话，它只好再找个工具用。"
+        },
+        {
+          "id": "pinned-03",
+          "title": "别把 any 焊死",
+          "text": "所以你要强制的，是某一步，不是每一步。第一步点了名，后面就拧回 auto。"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "写代码时，多看一眼型号",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "model-01",
+          "title": "写代码时，多看一眼型号",
+          "text": "再补一条，跟写代码有关。有几个新模型，像 Opus 5.5，还有 Sonnet 5.5，它们不接受 any 和 tool。你发过去，会直接报 400。"
+        },
+        {
+          "id": "model-02",
+          "title": "写代码时，多看一眼型号",
+          "text": "在它们上面，你用 auto，再给工具加上 strict，然后在代码里检查，它这次到底调了没有。"
+        },
+        {
+          "id": "model-03",
+          "title": "写代码时，多看一眼型号",
+          "text": "考试考的，还是四个档各管什么。这一条，是让你以后动手的时候，少掉一个坑。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：拧到 none",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：拧到 none",
+          "text": "停一下，考你两句。第一句，这一轮的 tool_choice 是 none，学员问，我的订单到哪了？会怎么样？"
+        }
+      ],
+      "practice": {
+        "id": "none-turn",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，它只能用文字回答，查不了。所以这一档，留给不该动工具的那一步。"
+          },
+          "wrong:look": {
+            "text": "旋钮拧到 none 了，一个工具都不许碰，它查不了。"
+          },
+          "wrong:error": {
+            "text": "不会报错，它照样能说话，只是手被绑住了。"
+          },
+          "wrong:first": {
+            "text": "那是点名的那一档。none 正好相反。"
+          },
+          "other": {
+            "text": "none 的意思是，一个工具也不许用。"
+          },
+          "revealed": {
+            "text": "它只会用文字回一句，没法去查订单。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：它在瞎猜",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：它在瞎猜",
+          "text": "第二句。有个 subagent 负责核对报告里的数字，它老是编数字。一看工具清单，没有读文件的工具。毛病在哪？"
+        }
+      ],
+      "practice": {
+        "id": "too-few",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，给少了。核对数字得看得见原文，读文件这一样必须补上。"
+          },
+          "wrong:many": {
+            "text": "清单上本来就没几样，问题不在多。"
+          },
+          "wrong:any": {
+            "text": "逼它用工具也没用，它手里根本没有能读文件的。"
+          },
+          "wrong:prompt": {
+            "text": "写一百遍“别编”，它还是看不见原文。"
+          },
+          "other": {
+            "text": "它要核对数字，最少得能做什么？"
+          },
+          "revealed": {
+            "text": "是工具给少了。没有读文件的工具，它只能猜。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：三个场景，一个一个拧",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：三个场景，一个一个拧",
+          "text": "我来拧三次，你看我怎么想。第一个，聊天客服。有时候要查订单，有时候只是打招呼。不是必须，auto。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：三个场景，一个一个拧",
+          "text": "第二个，发票抽取。每张都要交一份结构化的结果，可普通发票、收据、贷记单，事先不知道是哪种。必须用，没定哪个，any。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：三个场景，一个一个拧",
+          "text": "第三个，代码审查的流水线，第一步永远是拉变更清单。必须用，也定了，tool 点名。第一步走完，拧回 auto。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：这些工具给谁",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：这些工具给谁",
+          "text": "现在你来分工具。桌上有六样，给新闻那一路，给员工评价那一路，给 coordinator，还是谁也不给？"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：这些工具给谁",
+          "text": "每拿起一样，你问一句，它干自己的活，用得上这个吗？"
+        }
+      ],
+      "practice": {
+        "id": "hand-out-tools",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "分得干干净净。每个人刚好够用，多余的谁也没拿。"
+          },
+          "wrong:news": {
+            "text": "谁的活是看近期新闻？这一样就归谁。"
+          },
+          "wrong:agent": {
+            "text": "派活的是谁？只有它用得上 Agent。"
+          },
+          "wrong:mail": {
+            "text": "这个系统只做调研，谁需要发邮件？给了，就可能被用。"
+          },
+          "wrong:review": {
+            "text": "看员工怎么说的那一路，才用得上它。"
+          },
+          "wrong:del": {
+            "text": "调研用不着删文件。放着就是个隐患。"
+          },
+          "wrong:merge": {
+            "text": "四路交回来的结果，最后是谁来读、来汇总？"
+          },
+          "other": {
+            "text": "谁的活，用得上这一样？"
+          },
+          "revealed": {
+            "text": "我分好了。两路各拿各的检索，coordinator 拿 Agent 和读结果，剩下两样谁也不给。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：旋钮拧到哪",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：旋钮拧到哪",
+          "text": "第二件，你来拧旋钮。五个场景，auto，any，tool，还是 none？"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：旋钮拧到哪",
+          "text": "那三个问题还记得吧？必须用吗？定了哪个吗？"
+        }
+      ],
+      "practice": {
+        "id": "turn-the-knob",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "五个都拧对了。考场上碰到 tool_choice，你就走一遍这三个问题。"
+          },
+          "wrong:chat": {
+            "text": "多数时候只是聊天，没必要逼它用工具。"
+          },
+          "wrong:ticket": {
+            "text": "必须建一张，可是哪一类，事先不知道。谁来挑？"
+          },
+          "wrong:perm": {
+            "text": "每次都先走这一个，名字都定了。"
+          },
+          "wrong:sum": {
+            "text": "这一步只要它写总结，你不想让它再去动工具。"
+          },
+          "wrong:invoice": {
+            "text": "一定要有结构化结果，可不知道是哪种票。"
+          },
+          "other": {
+            "text": "先问必须吗，再问定了吗。"
+          },
+          "revealed": {
+            "text": "我拧好了。不必用是 auto，不许用是 none。必须用，没定哪个是 any，定了就是 tool。"
+          }
+        }
+      }
+    },
+    {
+      "id": "card",
+      "title": "判据卡：第二页",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "card-01",
+          "title": "判据卡：第二页",
+          "text": "收一下这五天。五个问题，你先在心里答，再点开对。"
+        },
+        {
+          "id": "card-02",
+          "title": "判据卡：第二页",
+          "text": "想拦住一个动作，装在哪里？工具前面。"
+        },
+        {
+          "id": "card-03",
+          "title": "判据卡：第二页",
+          "text": "旧会话还能不能用？看读过的还算不算数。"
+        },
+        {
+          "id": "card-04",
+          "title": "判据卡：第二页",
+          "text": "它挑错工具，先干嘛？改描述。"
+        },
+        {
+          "id": "card-05",
+          "title": "判据卡：第二页",
+          "text": "查到零条，算不算失败？不算。"
+        },
+        {
+          "id": "card-06",
+          "title": "判据卡：第二页",
+          "text": "必须用工具，可没定哪个？any。"
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，划掉它",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，划掉它",
+          "text": "再说三个坑。第一个，用 auto，再写一句“请务必调用工具”。你这是在拜托它，不是保证。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，划掉它",
+          "text": "第二个，把 any 一开到底，它就收不了尾了。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，划掉它",
+          "text": "第三个，每个 subagent 都发全套工具。给得越多，挑错的机会越多。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，工具按职责给，刚好够用。coordinator 要有 Agent。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，auto 它看着办，any 必须用一个，tool 点名，none 不许碰。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，强制的是某一步，不是每一步。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "三分之一走完了，你已经攒下两页判据卡。明天讲 MCP，还有内置工具怎么挑。先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条是官方的代码本，每一档都真的跑了一遍。你看输出差在哪，比背定义管用。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条里有一段，列了哪些模型不接受强制调用，你写代码之前再查一次。"
+        }
+      ]
+    }
+  ]
+}

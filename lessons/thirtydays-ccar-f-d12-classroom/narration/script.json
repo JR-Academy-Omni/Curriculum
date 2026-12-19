@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d12-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 12 · CLAUDE.md 写在哪，什么才拦得住",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 12,
+    "lessonId": "day-12",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-12.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "几层 CLAUDE.md 叠在一起读，不互相覆盖；两条打架时没有谁赢",
+      "偏好写 CLAUDE.md，禁令写 permissions.deny，到点必跑用 hook",
+      "要看内容才能判断的禁令，用 PreToolUse hook，命中就 exit 2"
+    ],
+    "next": "Day 13 · 命令、skill 和路径规则",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "stack",
+        "question": "A project CLAUDE.md says \"reply in both English and Chinese\", while a teammate's ~/.claude/CLAUDE.md says \"reply in English only\". What happens?",
+        "questionZh": "项目的 CLAUDE.md 写着“用中英双语回复”，某位队友的 ~/.claude/CLAUDE.md 写着“只用英文回复”。会怎么样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The project file always wins because it is the more specific of the two.",
+            "labelZh": "项目的总是赢，因为它更具体。"
+          },
+          {
+            "id": "b",
+            "label": "The user file always wins because it is loaded last.",
+            "labelZh": "个人的总是赢，因为它最后才读进来。"
+          },
+          {
+            "id": "c",
+            "label": "Claude Code reports an error and refuses to start.",
+            "labelZh": "Claude Code 报错，拒绝启动。"
+          },
+          {
+            "id": "d",
+            "label": "Both load, and Claude may follow either one.",
+            "labelZh": "两份都会读进来，冲突时它可能听任何一份。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "所有找到的 CLAUDE.md 都是拼接进上下文，不是覆盖，冲突时没有胜负规则。A、B 都假设有优先级；C 没有这种行为。",
+        "explanationEn": "All CLAUDE.md files are joined into context, and no file overrides another. Avoid contradictory rules."
+      },
+      {
+        "id": "q2",
+        "slideId": "laptop",
+        "question": "Only one teammate's Claude Code replies bilingually as the team requires; everyone else gets English-only replies, although all of them cloned the same repository. What is the most likely cause?",
+        "questionZh": "团队要求双语回复，但只有一位同事的 Claude Code 照做，其他人克隆了同一个仓库，却只得到英文回复。最可能的原因是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The rule lives in that developer's own ~/.claude/CLAUDE.md.",
+            "labelZh": "双语规则写在那位同事自己的 ~/.claude/CLAUDE.md 里。"
+          },
+          {
+            "id": "b",
+            "label": "The bilingual rule lives only in the project CLAUDE.md.",
+            "labelZh": "双语规则只写在项目的 CLAUDE.md 里。"
+          },
+          {
+            "id": "c",
+            "label": "The first developer's settings.json contains a deny rule for replies.",
+            "labelZh": "那位同事的 settings.json 里有一条 deny 规则。"
+          },
+          {
+            "id": "d",
+            "label": "The first developer's hook script exits with code 0.",
+            "labelZh": "那位同事的 hook 脚本以退出码 0 结束。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "只有一个人的机器表现不同，典型根因是规则被写在某个人自己的用户级 CLAUDE.md 里，别人拿不到，需要把它挪到项目级。B 的规则在项目里，所有人都会拿到；C、D 与回复语言无关。",
+        "explanationEn": "A user-level file is not in the repository, so nobody else receives it. Move the rule to the project CLAUDE.md."
+      },
+      {
+        "id": "q3",
+        "slideId": "three",
+        "question": "The team requires that Claude can never run git push. Which placement is the most reliable?",
+        "questionZh": "团队要求 Claude 绝对不能运行 git push。放在哪里最可靠？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A sentence in the project CLAUDE.md saying \"never run git push\".",
+            "labelZh": "项目 CLAUDE.md 里写一句“永远不要 git push”。"
+          },
+          {
+            "id": "b",
+            "label": "A reminder at the top of every prompt typed by developers.",
+            "labelZh": "开发者每次写 prompt 时，都在开头提醒一遍。"
+          },
+          {
+            "id": "c",
+            "label": "An entry in permissions.deny in the project settings.",
+            "labelZh": "项目 settings 的 permissions.deny 里加一条。"
+          },
+          {
+            "id": "d",
+            "label": "A note in ~/.claude/CLAUDE.md on each machine.",
+            "labelZh": "每台电脑的 ~/.claude/CLAUDE.md 里写一条。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "禁令要由客户端强制，放在 permissions.deny。A、B、D 都是引导，模型可能不遵守。",
+        "explanationEn": "A ban must be enforced by the client, so use permissions.deny. The other three only guide the model."
+      },
+      {
+        "id": "q4",
+        "slideId": "soft",
+        "question": "A team wants a formatter to run automatically after every file edit that Claude makes, without relying on Claude to remember. Which mechanism fits?",
+        "questionZh": "团队希望 Claude 每次改完文件，格式化工具都自动运行，不靠 Claude 自己记得。用哪种机制？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A line in CLAUDE.md asking Claude to format files.",
+            "labelZh": "在 CLAUDE.md 里写一句，请它格式化。"
+          },
+          {
+            "id": "b",
+            "label": "A PostToolUse hook that runs the formatter.",
+            "labelZh": "用 PostToolUse hook 运行格式化工具。"
+          },
+          {
+            "id": "c",
+            "label": "A permissions.allow rule for the formatter command.",
+            "labelZh": "给格式化命令加一条 permissions.allow 规则。"
+          },
+          {
+            "id": "d",
+            "label": "A skill with disable-model-invocation set to true.",
+            "labelZh": "写一个 disable-model-invocation 为 true 的 skill。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "“到了某个时点一定要执行”属于每次必跑，用 hook，改完文件后触发 PostToolUse。A 是引导；C 只是免提示放行，不会触发执行；D 的 skill 要有人去调用。",
+        "explanationEn": "It must run at a fixed moment every time, so use a hook. allow only skips the permission prompt; a skill waits for someone to call it."
+      },
+      {
+        "id": "q5",
+        "slideId": "peek",
+        "question": "The rule is: \"Committing is allowed, but never when the staged changes contain an API key.\" Permission rules only see tool names and paths. Which implementation fits?",
+        "questionZh": "规则是：“可以提交，但暂存的改动里有 API key 就不行。”权限规则只看得到工具名和路径。哪种做法合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A permissions.deny rule for the git commit command.",
+            "labelZh": "对 git commit 命令加一条 permissions.deny。"
+          },
+          {
+            "id": "b",
+            "label": "A CLAUDE.md note asking Claude to check for keys.",
+            "labelZh": "在 CLAUDE.md 里写一句，请 Claude 检查密钥。"
+          },
+          {
+            "id": "c",
+            "label": "A @path import that brings a full security guide into the project CLAUDE.md.",
+            "labelZh": "用 @path 把一份安全指南引进 CLAUDE.md。"
+          },
+          {
+            "id": "d",
+            "label": "A PreToolUse hook that checks the content and exits with 2.",
+            "labelZh": "用 PreToolUse hook 检查内容，发现密钥就 exit 2。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "这种禁令要看内容才能判断，权限规则看不到内容，改用 PreToolUse hook，命中就 exit 2 阻断。A 会把所有提交都禁掉；B 是引导；C 只是把文件拆开加载，不强制。",
+        "explanationEn": "Someone has to look inside, and only a hook can. Denying git commit would block every commit."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "它没听话，是你写错地方了",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "它没听话，是你写错地方了",
+          "text": "你好，我是小飞老师。你有没有过这种感觉，规矩写得清清楚楚，它就是不照做？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "它没听话，是你写错地方了",
+          "text": "很多时候不是它笨，是你写错了地方。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "它没听话，是你写错地方了",
+          "text": "今天就解决这一件事，一条规矩，到底写在哪儿才管用。"
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "四层纸，叠在一起",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "layers-01",
+          "title": "四层纸，叠在一起",
+          "text": "CLAUDE.md 能写在四个地方，你把它们想成四张纸。最底下这张，是公司下发的，人人都有。"
+        },
+        {
+          "id": "layers-02",
+          "title": "四层纸，叠在一起",
+          "text": "上面一张是你自己的，在你的用户目录里。你开哪个项目，它都跟着你。"
+        },
+        {
+          "id": "layers-03",
+          "title": "四层纸，叠在一起",
+          "text": "再上面是项目的，跟着仓库走，全队都有。"
+        },
+        {
+          "id": "layers-04",
+          "title": "四层纸，叠在一起",
+          "text": "最上面这张叫 CLAUDE.local.md，只管你自己在这个项目里的小习惯，不提交。"
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "是叠着看，不是盖住",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "stack-01",
+          "title": "是叠着看，不是盖住",
+          "text": "这里有个大陷阱。很多人觉得，项目的会盖掉个人的。没有这回事。"
+        },
+        {
+          "id": "stack-02",
+          "title": "是叠着看，不是盖住",
+          "text": "四张纸是透明的，叠在一起，每个字它都看得见。"
+        },
+        {
+          "id": "stack-03",
+          "title": "是叠着看，不是盖住",
+          "text": "那两句话打架呢？官方说得很直白，它可能随便挑一句。没有谁赢，你别赌。"
+        },
+        {
+          "id": "stack-04",
+          "title": "是叠着看，不是盖住",
+          "text": "就像爸妈同时喊你，一个叫吃饭，一个叫写作业，你挑哪个全看心情。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "title": "为什么只有小林的听话",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "laptop-01",
+          "title": "为什么只有小林的听话",
+          "text": "来看一个特别常见的怪事。团队要求回复中英双语，只有小林的照做，别人的全是英文。"
+        },
+        {
+          "id": "laptop-02",
+          "title": "为什么只有小林的听话",
+          "text": "你猜那条规矩写在哪？写在小林自己的用户目录里。别人拉了仓库，也拿不到。"
+        },
+        {
+          "id": "laptop-03",
+          "title": "为什么只有小林的听话",
+          "text": "把它搬到项目的 CLAUDE.md 里，提交。你看，三台电脑都听话了。"
+        }
+      ]
+    },
+    {
+      "id": "soft",
+      "title": "它是便利贴，不是门锁",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "soft-01",
+          "title": "它是便利贴，不是门锁",
+          "text": "还有更要紧的一层。CLAUDE.md 像贴在屏幕边上的便利贴。它会看，也会尽量照做，可没人能保证。"
+        },
+        {
+          "id": "soft-02",
+          "title": "它是便利贴，不是门锁",
+          "text": "settings 里的权限规则就不一样，那是门锁。它想不想进都没用，你这边的程序直接拦住。"
+        },
+        {
+          "id": "soft-03",
+          "title": "它是便利贴，不是门锁",
+          "text": "hook 呢，像门口的感应器。到了那个点，它一定会响。"
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "title": "一条规矩，先分三类",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "three-01",
+          "title": "一条规矩，先分三类",
+          "text": "所以拿到一条规矩，你先别急着写，先问它是哪一类。"
+        },
+        {
+          "id": "three-02",
+          "title": "一条规矩，先分三类",
+          "text": "最好这样，偶尔没做到也能接受，这是偏好，写 CLAUDE.md。"
+        },
+        {
+          "id": "three-03",
+          "title": "一条规矩，先分三类",
+          "text": "这个动作不许发生，这是禁令，写进权限规则的 deny。"
+        },
+        {
+          "id": "three-04",
+          "title": "一条规矩，先分三类",
+          "text": "到了那个点，每次都要做，这是必跑，用 hook。"
+        }
+      ]
+    },
+    {
+      "id": "peek",
+      "title": "有一种禁令，得打开看看",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "peek-01",
+          "title": "有一种禁令，得打开看看",
+          "text": "有一种禁令比较狡猾。可以提交，但里面有密钥就不行。"
+        },
+        {
+          "id": "peek-02",
+          "title": "有一种禁令，得打开看看",
+          "text": "权限规则只看工具和路径，它不会打开来看。你写 deny，就把所有提交都拦死了。"
+        },
+        {
+          "id": "peek-03",
+          "title": "有一种禁令，得打开看看",
+          "text": "这时候换 PreToolUse 的 hook，让它打开检查。看见密钥，就用 exit 2 拦下来。"
+        },
+        {
+          "id": "peek-04",
+          "title": "有一种禁令，得打开看看",
+          "text": "记得是 2 啊。写成 1，它照样提交。"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "settings 这边，有大小",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "settings-01",
+          "title": "settings 这边，有大小",
+          "text": "你可能会问，那 settings 呢，也是随便挑吗？不是，它有大小。"
+        },
+        {
+          "id": "settings-02",
+          "title": "settings 这边，有大小",
+          "text": "公司的最大，然后是命令行，再是你本地的，项目的，最后才是你个人的。"
+        },
+        {
+          "id": "settings-03",
+          "title": "settings 这边，有大小",
+          "text": "权限规则更特别，各层的会合在一起。哪一层写了 deny，别的层都放不开。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：只想改自己的",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：只想改自己的",
+          "text": "停一下，考你两句。第一句，你想让它在这个项目里回答短一点，又不想影响队友。写在哪？"
+        }
+      ],
+      "practice": {
+        "id": "only-me",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，CLAUDE.local.md，这个项目，只有你。记得别提交。"
+          },
+          "wrong:project": {
+            "text": "写在这里，全队的回答都会变短，队友要来找你了。"
+          },
+          "wrong:user": {
+            "text": "这样你所有的项目都会变短，范围太大了。"
+          },
+          "wrong:managed": {
+            "text": "那是公司统一发的，不归你写。"
+          },
+          "other": {
+            "text": "只管这个项目，又只管你自己，是哪一张纸？"
+          },
+          "revealed": {
+            "text": "写在 CLAUDE.local.md，它只管你在这个项目里。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：拆开就省吗",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：拆开就省吗",
+          "text": "第二句。你的 CLAUDE.md 太长了，你把它拆成五个文件，用 at 符号一个个引进来。一开工，占的地方会变少吗？"
+        }
+      ],
+      "practice": {
+        "id": "split-files",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，一点没少。一开工，五个文件就全展开了，你只是看着整齐。"
+          },
+          "wrong:less": {
+            "text": "听着像会少，可它一启动，就把五个都读进来了。"
+          },
+          "wrong:demand": {
+            "text": "那是 skill 的做法，明天会讲。用 at 引进来的，一开始就读。"
+          },
+          "wrong:lost": {
+            "text": "它不会丢，内容都在，只是一个字也没省。"
+          },
+          "other": {
+            "text": "用 at 引进来的文件，是什么时候读的？"
+          },
+          "revealed": {
+            "text": "一样多。一启动，它们就全读进来了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：双语客服团队的规矩",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：双语客服团队的规矩",
+          "text": "我来分几条，你跟着我想。提交信息写中文。偶尔忘了也不要紧，偏好，放 CLAUDE.md。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：双语客服团队的规矩",
+          "text": "不许读客户的资料文件夹。一次都不行，禁令，放 deny。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：双语客服团队的规矩",
+          "text": "每次改完代码都要排好格式。到点就得跑，放 hook。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：双语客服团队的规矩",
+          "text": "财年从七月一号算。这不是命令，是它每次都用得上的常识，还是放 CLAUDE.md。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：八条规矩，分三处",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：八条规矩，分三处",
+          "text": "现在你来。八条规矩，你一条一条放。"
+        },
+        {
+          "id": "practice-02",
+          "title": "你来做：八条规矩，分三处",
+          "text": "先问，是最好这样，是不许发生，还是到点必跑？"
+        }
+      ],
+      "practice": {
+        "id": "three-homes",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "八条都放对了。考场上这种题，你先分类，答案就剩一个。"
+          },
+          "wrong:beside": {
+            "text": "偶尔放错了地方，天会塌吗？"
+          },
+          "wrong:rm": {
+            "text": "这个动作，一次都不能发生。"
+          },
+          "wrong:fmt": {
+            "text": "保存完就得跑，不能靠它记得。"
+          },
+          "wrong:lead": {
+            "text": "这是说话的习惯，最好这样。"
+          },
+          "wrong:secrets": {
+            "text": "不许读。便利贴拦得住吗？"
+          },
+          "wrong:unit": {
+            "text": "提交之前，每次都要跑。"
+          },
+          "wrong:prod": {
+            "text": "不许改，路径也是固定的。"
+          },
+          "wrong:mail": {
+            "text": "能写日志，但里面有邮箱就不行。得打开看，谁会打开看？"
+          },
+          "other": {
+            "text": "最好这样，不许发生，还是到点必跑？"
+          },
+          "revealed": {
+            "text": "我放好了。偏好写 CLAUDE.md，禁令写 deny，到点必跑的，和要打开看的，用 hook。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：给这份文件看看病",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：给这份文件看看病",
+          "text": "第二件。这是一个团队的 CLAUDE.md，有三句写在这里根本管不住。你把它们点出来。"
+        }
+      ],
+      "practice": {
+        "id": "wrong-home",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "三句都揪出来了。你回去看看自己的那份，多半也有一两句。"
+          },
+          "wrong:ts": {
+            "text": "这是常识，它每次都用得上，放这里正好。"
+          },
+          "wrong:gst": {
+            "text": "这个要常常记着，放这里没毛病。"
+          },
+          "wrong:cn": {
+            "text": "说话的习惯，偶尔忘了也没事，留着吧。"
+          },
+          "other": {
+            "text": "哪几句是一次都不许错的？"
+          },
+          "revealed": {
+            "text": "是这三句。两句不许，该进 deny。一句每次都要，该用 hook。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，对还是不对",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，对还是不对",
+          "text": "再说三个坑，你先判断对不对。第一个，以为写得越具体，就越大。没有大小，都叠在一起。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，对还是不对",
+          "text": "第二个，把禁令写得很大声，还加三个感叹号。它还是便利贴。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，对还是不对",
+          "text": "第三个，hook 里写 exit 1 想拦住。拦不住，得是 2。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，几层 CLAUDE.md 是叠着看的，打架了没有谁赢。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，偏好写 CLAUDE.md，禁令写 deny，到点必跑用 hook。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，要打开来看的禁令，用 PreToolUse，exit 2。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天讲自己做命令和 skill，还有只在某些文件上生效的规矩。先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "这一篇你就看一节，讲几层文件是怎么一起读进来的。今天的标准答案，就从那里来。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "还有一招，你在自己的项目里输入 /context all，看看到底读进来了哪几份。"
+        }
+      ]
+    }
+  ]
+}

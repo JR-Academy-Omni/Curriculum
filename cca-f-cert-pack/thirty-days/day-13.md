@@ -63,7 +63,7 @@ disable-model-invocation，设成 true：只允许用户显式地敲 /名字 去
 
 context，设成 fork：在一个分出去的 subagent 里跑，输出再多，也不会污染主对话。
 
-内容里用 $ARGUMENTS 或者 $1，接收传进来的参数。
+内容里用 $ARGUMENTS 接收传进来的全部参数；要按位置取，从 0 数起，$0 是第一个，$1 是第二个。
 
 ### idea-04 · skill 还是 CLAUDE.md
 

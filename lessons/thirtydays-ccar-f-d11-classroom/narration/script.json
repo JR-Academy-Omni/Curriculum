@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccar-f-d11-classroom",
+  "course": "30 天突破 CCAR-F",
+  "lesson": "Day 11 · MCP，还有内置工具怎么挑",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "model": "jiangren-voice-doubao2",
+    "voice": "liufei-2",
+    "note": "讲稿已定，还没录音"
+  },
+  "source": {
+    "series": "cca-f-cert-pack",
+    "day": 11,
+    "lessonId": "day-11",
+    "note": "旁白按 cca-f-cert-pack/thirty-days/day-11.md 切页"
+  },
+  "summary": {
+    "takeaways": [
+      "一个 server 配一个 client，连接从 host 这边发起；tools 能动手，resources 能看见",
+      "全队共用的 MCP 配置写进项目根的 .mcp.json，token 只写 ${变量名}",
+      "找字用 Grep，找文件名用 Glob，改一点用 Edit，写整份用 Write，跑命令用 Bash"
+    ],
+    "next": "Day 12 · CLAUDE.md 写在哪",
+    "quiz": [
+      {
+        "id": "q1",
+        "slideId": "roles",
+        "question": "An AI application connects to a calendar server, a database server and a ticketing server through MCP. Which description of the architecture is correct?",
+        "questionZh": "一个 AI 应用通过 MCP 接了日历、数据库和工单三个 server。哪种说法正确？",
+        "options": [
+          {
+            "id": "a",
+            "label": "One MCP client holds connections to all three servers and routes requests between them.",
+            "labelZh": "一个 client 连着三个 server，在中间转发请求。"
+          },
+          {
+            "id": "b",
+            "label": "Each server connects to the host on its own, so no client is needed.",
+            "labelZh": "每个 server 自己去连 host，所以不需要 client。"
+          },
+          {
+            "id": "c",
+            "label": "The host creates one client per server, each with its own connection.",
+            "labelZh": "host 为每个 server 各建一个 client，各有一条专属连接。"
+          },
+          {
+            "id": "d",
+            "label": "The host keeps one shared connection and the three servers take turns using it.",
+            "labelZh": "host 只有一条共享连接，三个 server 轮流用。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "host 为每个 server 各建一个 client，每个 client 维护一条专属连接。A 把一对一说成了一对多；B 里 server 主动连 host，方向反了；D 的共享连接不是 MCP 的做法。",
+        "explanationEn": "One client per server, each holding a dedicated connection. The host side starts the connection."
+      },
+      {
+        "id": "q2",
+        "slideId": "secret",
+        "question": "A team wants all developers to use the same Confluence MCP server in Claude Code. The configuration must be committed to the repository and the API token must not be. Which setup is correct?",
+        "questionZh": "团队希望所有人在 Claude Code 里用同一个 Confluence MCP server。配置要提交进仓库，API token 不能提交。哪种做法正确？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Project scope in .mcp.json, with ${CONFLUENCE_TOKEN} set locally.",
+            "labelZh": "project 范围，写在 .mcp.json 里，${CONFLUENCE_TOKEN} 由每个人在本机设置。"
+          },
+          {
+            "id": "b",
+            "label": "User scope on each developer's machine with the token written in the command.",
+            "labelZh": "每个人各自用 user 范围，把 token 写在命令里。"
+          },
+          {
+            "id": "c",
+            "label": "Local scope, with the token committed in a separate file.",
+            "labelZh": "local 范围，token 提交到另一个文件里。"
+          },
+          {
+            "id": "d",
+            "label": "Project scope with the token written in .mcp.json and the file added to .gitignore.",
+            "labelZh": "project 范围，token 写在 .mcp.json 里，再把这个文件加进 .gitignore。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "project scope 的 .mcp.json 设计上就是要提交的，环境变量展开让密钥不进文件。B 和 C 不进版本控制，也没有共享；D 把文件忽略后团队就不再共享，而且明文 token 仍在项目文件里。",
+        "explanationEn": "Project scope is meant to be committed, and variable expansion keeps the token out of the file. Ignoring the file means nobody shares it."
+      },
+      {
+        "id": "q3",
+        "slideId": "gives",
+        "question": "A server wants to give the agent the database schema up front, so that the agent does not have to list and describe every table one by one. Which MCP primitive fits best?",
+        "questionZh": "一个 server 想提前把数据库结构给 agent，让它不用一张张表去列、去问。哪一种最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A prompt template",
+            "labelZh": "prompt 模板"
+          },
+          {
+            "id": "b",
+            "label": "A tool that runs a schema query on demand",
+            "labelZh": "一个按需查询结构的工具"
+          },
+          {
+            "id": "c",
+            "label": "A transport setting",
+            "labelZh": "transport 设置"
+          },
+          {
+            "id": "d",
+            "label": "A resource that exposes the schema",
+            "labelZh": "一个 resource，把结构放出来"
+          }
+        ],
+        "answer": "d",
+        "explanation": "resource 是让 agent 能看见的上下文数据，把 schema 做成 resource 提前给出，可以省掉反复探索。A 是可复用的交互模板；B 要靠 agent 每次去调用；C 管的是连接方式，不是内容。",
+        "explanationEn": "Resources are context data the agent can see. A tool still needs a call every time; transport is only the connection."
+      },
+      {
+        "id": "q4",
+        "slideId": "find",
+        "question": "A developer needs to find every file in a repository whose name ends in .stories.tsx. Which built-in tool is the best fit?",
+        "questionZh": "开发者要找出仓库里所有名字以 .stories.tsx 结尾的文件。哪个内置工具最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Grep",
+            "labelZh": "Grep"
+          },
+          {
+            "id": "b",
+            "label": "Glob",
+            "labelZh": "Glob"
+          },
+          {
+            "id": "c",
+            "label": "Edit",
+            "labelZh": "Edit"
+          },
+          {
+            "id": "d",
+            "label": "Write",
+            "labelZh": "Write"
+          }
+        ],
+        "answer": "b",
+        "explanation": "按文件名模式找文件，用 Glob。A 的 Grep 搜的是文件里的内容；C 用来改文件的局部；D 用来写入整份文件。",
+        "explanationEn": "Glob matches file names by pattern. Grep searches the text inside files; Edit and Write change files."
+      },
+      {
+        "id": "q5",
+        "slideId": "edit",
+        "question": "An agent needs to change one line in a file where the same text appears in three places, and Edit cannot locate a unique match. What is the appropriate approach?",
+        "questionZh": "agent 要改文件里的一行，可同样的文字出现了三处，Edit 找不到唯一的位置。合适的做法是？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run a sed command in Bash on the whole repository.",
+            "labelZh": "用 Bash 对整个仓库跑一条 sed。"
+          },
+          {
+            "id": "b",
+            "label": "Delete the file and let the agent recreate it from memory.",
+            "labelZh": "删掉文件，让 agent 凭记忆重写。"
+          },
+          {
+            "id": "c",
+            "label": "Repeat the same Edit call again and again until it happens to succeed.",
+            "labelZh": "反复调用 Edit，直到碰巧成功。"
+          },
+          {
+            "id": "d",
+            "label": "Read the whole file, then Write the corrected version.",
+            "labelZh": "读出整份文件，再用 Write 保存改好的内容。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "Edit 靠唯一的一段文字定位，定位不了时，退回先 Read 整份、再 Write 写回。A 会波及整个仓库；B 靠记忆重建会丢内容；C 没有改变定位不唯一这个根因。",
+        "explanationEn": "When no unique match can be found, read the whole file and write it back. sed across the repository touches far more than one line."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "写一次，到处能插",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "写一次，到处能插",
+          "text": "你好，我是小飞老师。今天讲 MCP，它没有名字听着那么玄。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "写一次，到处能插",
+          "text": "你把它想成插座的标准。工具做成标准插头，哪个 AI 应用都能插上用。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "写一次，到处能插",
+          "text": "后半节，我们再来挑 Claude Code 自带的几个工具。"
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "title": "只有一个应用用，先别上",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "when-01",
+          "title": "只有一个应用用，先别上",
+          "text": "先说什么时候用。假如只有你自己的一个应用要查库存，那就直接写个工具，最省事。"
+        },
+        {
+          "id": "when-02",
+          "title": "只有一个应用用，先别上",
+          "text": "可要是 Claude Code 想用，桌面版想用，你自己的 app 也想用呢？一个个写三遍，你会疯掉。"
+        },
+        {
+          "id": "when-03",
+          "title": "只有一个应用用，先别上",
+          "text": "这时候用 MCP，写一次，大家都来插。所以你看的是，有几个应用要用它，不是哪个更高级。"
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "title": "接三个，就有三根线",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "roles-01",
+          "title": "接三个，就有三根线",
+          "text": "来看里面的三个角色。最左边是 host，就是 AI 应用本身，比如 Claude Code。"
+        },
+        {
+          "id": "roles-02",
+          "title": "接三个，就有三根线",
+          "text": "你想接一个日历的 server，host 就为它建一个 client。这个 client，只管这一根线。"
+        },
+        {
+          "id": "roles-03",
+          "title": "接三个，就有三根线",
+          "text": "再接一个数据库呢？再建一个 client。接三个，就是三个 client，一对一。"
+        },
+        {
+          "id": "roles-04",
+          "title": "接三个，就有三根线",
+          "text": "还有方向，你别记反。是 host 这边去连 server，不是 server 找上门来。"
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "title": "在身边用线，在远处走网",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wire-01",
+          "title": "在身边用线，在远处走网",
+          "text": "线怎么接，有两种。server 就跑在你这台电脑上，用 stdio，两个程序直接对话，不走网络。"
+        },
+        {
+          "id": "wire-02",
+          "title": "在身边用线，在远处走网",
+          "text": "server 在远处，就用 Streamable HTTP。要登录的，官方推荐用 OAuth。"
+        },
+        {
+          "id": "wire-03",
+          "title": "在身边用线，在远处走网",
+          "text": "还有一种老的叫 SSE，已经不推荐了。你在选项里看见它，多留个心眼。"
+        }
+      ]
+    },
+    {
+      "id": "gives",
+      "title": "能动手的，能看见的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "gives-01",
+          "title": "能动手的，能看见的",
+          "text": "server 能拿出三样东西。第一样 tools，让 agent 能做事，比如查库，建工单。"
+        },
+        {
+          "id": "gives-02",
+          "title": "能动手的，能看见的",
+          "text": "第二样 resources，让 agent 能看见东西。你把数据库有哪些表，提前摆给它看，它就不用一张张去问了。"
+        },
+        {
+          "id": "gives-03",
+          "title": "能动手的，能看见的",
+          "text": "第三样 prompts，是写好的模板，你拿来就能用。考试最爱考前两样，动手，还是看见。"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "这份配置，谁拿得到",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "scope-01",
+          "title": "这份配置，谁拿得到",
+          "text": "好，放到 Claude Code 里来配。配置有三个范围，你只问一句，谁拿得到。"
+        },
+        {
+          "id": "scope-02",
+          "title": "这份配置，谁拿得到",
+          "text": "local，就你自己，就这个项目。你什么都不写，默认就是它。"
+        },
+        {
+          "id": "scope-03",
+          "title": "这份配置，谁拿得到",
+          "text": "project，写在项目根目录的 .mcp.json，跟着仓库走，全队都有。"
+        },
+        {
+          "id": "scope-04",
+          "title": "这份配置，谁拿得到",
+          "text": "user，还是你自己，但你所有的项目都能用。"
+        }
+      ]
+    },
+    {
+      "id": "secret",
+      "title": "配置进仓库，密钥不进",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "secret-01",
+          "title": "配置进仓库，密钥不进",
+          "text": "那问题来了。配置要提交，token 可不能提交，怎么办？"
+        },
+        {
+          "id": "secret-02",
+          "title": "配置进仓库，密钥不进",
+          "text": "你在文件里只写一个名字，用花括号包起来。真正的值，每个人放在自己的电脑上。"
+        },
+        {
+          "id": "secret-03",
+          "title": "配置进仓库，密钥不进",
+          "text": "这样换 token 的时候，仓库一个字都不用改。"
+        },
+        {
+          "id": "secret-04",
+          "title": "配置进仓库，密钥不进",
+          "text": "把 token 直接写进去也行，就是得顺便给全公司发一把你家钥匙。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "title": "找字，还是找名字",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "find-01",
+          "title": "找字，还是找名字",
+          "text": "换个话题，自带的工具。你看这几个文件，Grep 翻的是里面的字，Glob 看的是文件名。"
+        },
+        {
+          "id": "find-02",
+          "title": "找字，还是找名字",
+          "text": "搜 refund，用 Grep。你看，亮的是写着它的那几行。"
+        },
+        {
+          "id": "find-03",
+          "title": "找字，还是找名字",
+          "text": "找所有的测试文件，用 Glob。这回亮的是名字，里面写了什么，它不管。"
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "title": "改一句，还是写整份",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "edit-01",
+          "title": "改一句，还是写整份",
+          "text": "改文件也有两个。Edit 改一小段，它靠一段只出现一次的文字，来认位置。"
+        },
+        {
+          "id": "edit-02",
+          "title": "改一句，还是写整份",
+          "text": "要是同样的话有三处呢？它认不出你要哪一处。你可以多带上下两行，让它变得独一份。"
+        },
+        {
+          "id": "edit-03",
+          "title": "改一句，还是写整份",
+          "text": "还是不行，就把整份读出来，改好，再用 Write 整份写回去。"
+        },
+        {
+          "id": "edit-04",
+          "title": "改一句，还是写整份",
+          "text": "剩下的 Bash 用来跑命令，跑测试。前面几个能干的，你就别找它了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "考考你：队友拿不到",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你：队友拿不到",
+          "text": "停一下，考你两句。第一句，你照着命令加了一个 server，自己用得好好的，队友拉了代码，什么也没有。为什么？"
+        }
+      ],
+      "practice": {
+        "id": "missing-server",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，什么都没写，就是 local，只在你自己这儿。加上 project，它才进 .mcp.json。"
+          },
+          "wrong:env": {
+            "text": "没设环境变量，配置还是在的，只是连不上。现在是连配置都没有。"
+          },
+          "wrong:remote": {
+            "text": "在远处的 server，照样能分享配置。"
+          },
+          "wrong:client": {
+            "text": "client 是 host 自己建的，不用你操心。"
+          },
+          "other": {
+            "text": "你加的时候没写范围，默认是哪一个？"
+          },
+          "revealed": {
+            "text": "默认是 local，只有你自己有。要写明 project。"
+          }
+        }
+      }
+    },
+    {
+      "id": "check2",
+      "title": "再考你：搜漏了",
+      "phase": "课堂提问",
+      "segments": [
+        {
+          "id": "check2-01",
+          "title": "再考你：搜漏了",
+          "text": "第二句。你要找所有用到 pay 这个函数的地方。有个文件把它换了个名字，叫 charge，再导出去。只搜 pay，会怎么样？"
+        }
+      ],
+      "practice": {
+        "id": "renamed",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，用 charge 的那些全漏了。先把它导出的名字列出来，再一个一个搜。"
+          },
+          "wrong:all": {
+            "text": "它搜的是字。别处写的是 charge，字都不一样，搜不到。"
+          },
+          "wrong:glob": {
+            "text": "Glob 看的是文件名，函数叫什么它不知道。"
+          },
+          "wrong:error": {
+            "text": "不会报错，它会安安静静地少给你几条，这才麻烦。"
+          },
+          "other": {
+            "text": "别的文件里，写的是哪个名字？"
+          },
+          "revealed": {
+            "text": "用 charge 的地方会漏掉。先列出导出的名字，再逐个搜。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师演示：给团队接一个知识库",
+      "phase": "老师演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "title": "老师演示：给团队接一个知识库",
+          "text": "我来配一份，你看着。团队有个自己搭的知识库，想让大家的 Claude Code 都能查。"
+        },
+        {
+          "id": "demo-02",
+          "title": "老师演示：给团队接一个知识库",
+          "text": "先写名字，再写类型。它在远处，所以用 http。"
+        },
+        {
+          "id": "demo-03",
+          "title": "老师演示：给团队接一个知识库",
+          "text": "地址写上。token 呢，我只写变量的名字，不写真的值。"
+        },
+        {
+          "id": "demo-04",
+          "title": "老师演示：给团队接一个知识库",
+          "text": "文件放在项目根目录，提交。队友拉下来，第一次用会问一句同不同意，再设好自己的 token，就行了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来做：补完这份配置",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "你来做：补完这份配置",
+          "text": "现在你来。团队要接一个工单系统，在公司的服务器上，全队都要用。我们一行一行补。"
+        }
+      ],
+      "practice": {
+        "id": "write-mcp",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮。这份文件能放心提交，里面一个密钥都没有。"
+          },
+          "wrong:scope": {
+            "text": "全队都要拿得到，哪个范围会跟着仓库走？"
+          },
+          "wrong:type": {
+            "text": "它在公司的服务器上，不在你这台电脑里。"
+          },
+          "wrong:token": {
+            "text": "这个文件要提交的。真的值能写进去吗？"
+          },
+          "wrong:mate": {
+            "text": "他已经有配置了，还缺什么？"
+          },
+          "other": {
+            "text": "想一想，谁要拿得到，它在哪儿，什么不能进仓库。"
+          },
+          "revealed": {
+            "text": "我补好了。project 范围，http，token 只写变量名，队友自己设好那个变量。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice2",
+      "title": "你来做：伸手拿哪个工具",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice2-01",
+          "title": "你来做：伸手拿哪个工具",
+          "text": "第二件，七件小事，你每件挑一个工具。"
+        },
+        {
+          "id": "practice2-02",
+          "title": "你来做：伸手拿哪个工具",
+          "text": "先想想，是找字，找文件名，改一点，写整份，还是跑命令？"
+        }
+      ],
+      "practice": {
+        "id": "pick-tool",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "全对。以后你看它干活，也能看出它有没有拿错工具。"
+          },
+          "wrong:spec": {
+            "text": "你要找的是文件名的样子，还是里面的字？"
+          },
+          "wrong:call": {
+            "text": "函数名写在文件里面，不在文件名上。"
+          },
+          "wrong:port": {
+            "text": "就改一个数字，用不着整份重写。"
+          },
+          "wrong:test": {
+            "text": "这是要跑起来的，不是找，也不是改。"
+          },
+          "wrong:readme": {
+            "text": "这份文件现在还没有，要从头写一整份。"
+          },
+          "wrong:msg": {
+            "text": "报错的那句话，是写在代码里面的字。"
+          },
+          "wrong:dup": {
+            "text": "多带几行还认不出位置，那就读出整份，改好再怎么放回去？"
+          },
+          "other": {
+            "text": "找字，找名字，改一点，写整份，还是跑命令？"
+          },
+          "revealed": {
+            "text": "我分好了。字用 Grep，名字用 Glob，一小段用 Edit，整份用 Write，命令用 Bash。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "三个坑，翻开看看",
+      "phase": "常见错误",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "三个坑，翻开看看",
+          "text": "再说三个坑。第一个，以为一个 client 能连好几个 server。记住，一根线一个。"
+        },
+        {
+          "id": "verify-02",
+          "title": "三个坑，翻开看看",
+          "text": "第二个，想给全队用，却忘了写 project。你自己觉得配好了，队友一脸茫然。"
+        },
+        {
+          "id": "verify-03",
+          "title": "三个坑，翻开看看",
+          "text": "第三个，刚接手一个项目，就让它从头读到尾。先 Grep 找到入口，再顺着往下读。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "今天就记三句",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "今天就记三句",
+          "text": "今天就记三句话。第一句，接几个 server，就有几个 client。tools 能动手，resources 能看见。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "今天就记三句",
+          "text": "第二句，全队共用，写进 .mcp.json，密钥只写变量名。"
+        },
+        {
+          "id": "wrap-03",
+          "title": "今天就记三句",
+          "text": "第三句，找字用 Grep，找名字用 Glob，改一点用 Edit，写整份用 Write。"
+        },
+        {
+          "id": "wrap-04",
+          "title": "今天就记三句",
+          "text": "明天讲 CLAUDE.md。一条规矩，到底写在哪儿才管用？先做五道小题。"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "想自己核对，看这里",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "more-01",
+          "title": "想自己核对，看这里",
+          "text": "第一条看三个范围那一节，有一张表，把你今天记的都列出来了。"
+        },
+        {
+          "id": "more-02",
+          "title": "想自己核对，看这里",
+          "text": "第二条是官方的一小节课，看他们怎么做出一个 resource。分不清那两样的话，你看完就明白了。"
+        }
+      ]
+    }
+  ]
+}
