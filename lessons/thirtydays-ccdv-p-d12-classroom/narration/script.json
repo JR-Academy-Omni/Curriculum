@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d12-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 12 · 回答错了，先查检索",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 12,
+    "lessonId": "ccdv-p-day-12",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-12.md 改成课堂口语；检索分数、同步时间和退款期限是演示用的假设案例。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "先保证找得对，再谈写得好：二三十个真实问题，就能单独评估检索",
+      "权限在查询的时候过滤：看都看不到，才算锁住，写进提示词不算",
+      "回答错了先定位再动手：召回、排序、生成、新鲜度、权限，查检索记录就知道"
+    ],
+    "quiz": [
+      {
+        "id": "q1-honest",
+        "slideId": "honest",
+        "question": "A support assistant answers from a knowledge base. When the knowledge base has no information about a customer's question, the assistant keeps giving a confident answer. Which change best addresses this?",
+        "questionZh": "一个客服助手根据知识库回答问题。知识库里没有相关信息时，它仍然给出很肯定的答案。哪项改动最能解决这个问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Tell it to answer only from the sources, cite them, and say when they do not cover the question",
+            "labelZh": "要求模型只根据提供的资料回答，资料没有覆盖时明确说明，并要求给出引用。"
+          },
+          {
+            "id": "b",
+            "label": "Tell the model to sound confident at all times, so that customers will always trust the reply they receive",
+            "labelZh": "告诉模型永远要听起来很自信，这样客户才会信任回复。"
+          },
+          {
+            "id": "c",
+            "label": "Increase the number of retrieved chunks to the maximum",
+            "labelZh": "把检索的片段数加到最大。"
+          },
+          {
+            "id": "d",
+            "label": "Remove citations to make the answer shorter",
+            "labelZh": "去掉引用，让回答更短。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "知识溯源要求回答建立在提供的资料上并能指回出处，同时允许模型在资料没有答案时直接说没有。要求永远笃定会鼓励编造；多取片段补不出不存在的信息；去掉引用让回答更难核对。",
+        "explanationEn": "Grounding means answers rest on provided material and can point back to it, and the model must be allowed to say there is no answer. Sounding confident encourages invention, retrieving more does not create missing information, and removing citations makes answers harder to verify."
+      },
+      {
+        "id": "q2-five",
+        "slideId": "five",
+        "question": "A user asks about the warranty for a product. The correct warranty document ranks 14th in retrieval, and the system places only the top 5 chunks into the context. The answer misses the warranty terms. Which stage is most likely at fault?",
+        "questionZh": "用户问某个产品的保修条款。正确的保修文档在检索结果里排第 14，系统只把前 5 个片段放进上下文，回答漏掉了保修条款。最可能是哪一段出了问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Generation, because the model ignored the document",
+            "labelZh": "生成，因为模型忽略了这份文档"
+          },
+          {
+            "id": "b",
+            "label": "Recall, because the document was never retrieved",
+            "labelZh": "召回，因为文档从来没被检索到"
+          },
+          {
+            "id": "c",
+            "label": "Permission filtering, because the user may not have the right to see the document",
+            "labelZh": "权限过滤，因为用户可能无权查看这份文档"
+          },
+          {
+            "id": "d",
+            "label": "Ranking or the cut-off, because it was retrieved but left out of the context",
+            "labelZh": "排序或截取数量，因为文档被检索到了，却没进入上下文"
+          }
+        ],
+        "answer": "d",
+        "explanation": "文档出现在检索结果里，说明召回没问题；它排第 14 而只取前 5 条，问题在排序或截取数量。模型根本没看到这份文档，不是生成问题，也没有任何权限问题的迹象。",
+        "explanationEn": "The document appears in the retrieval results, so recall worked. It sits at rank 14 and only the top 5 are used, so the problem is ranking or the cut-off. The model never saw the document, which rules out generation, and nothing indicates a permission issue."
+      },
+      {
+        "id": "q3-pick",
+        "slideId": "pick",
+        "question": "Which task is the best fit for agent-style search rather than a single retrieval step?",
+        "questionZh": "哪个任务最适合 agent 式搜索，而不是一次检索？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Answering \"How many days do I have to request a refund?\" from one short policy page on the site",
+            "labelZh": "根据一页政策回答“我有多少天可以申请退款？”"
+          },
+          {
+            "id": "b",
+            "label": "Investigating a complaint across several systems, where the first search term may be wrong",
+            "labelZh": "调查一起客户投诉，需要拼几个系统的信息，而且第一次的搜索词不一定对。"
+          },
+          {
+            "id": "c",
+            "label": "Looking up a product price from a single catalogue entry",
+            "labelZh": "从一条目录里查产品价格。"
+          },
+          {
+            "id": "d",
+            "label": "Returning a fixed opening-hours message",
+            "labelZh": "返回固定的营业时间消息。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "agent 式搜索让模型自己决定搜什么、看完结果再搜，适合要跨多个来源拼答案的任务。其他三个问题明确，一次检索就能回答，单次检索更便宜、更可预测。",
+        "explanationEn": "Agent-style search lets the model decide what to search and search again after reading results, which suits tasks that span several sources. The other tasks have clear questions answered by one retrieval, where single-step retrieval is cheaper and more predictable."
+      },
+      {
+        "id": "q4-chunkq",
+        "slideId": "chunk",
+        "question": "A chunk reads only \"This rate increases from 2025.\" Searches for refund fees never find it. What helps most?",
+        "questionZh": "有个片段只写着“该比例自 2025 年起上调”。搜索退款手续费时从来找不到它。什么最有用？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use a larger model, so that it can guess which rate the sentence refers to.",
+            "labelZh": "把模型换成更大的，让它自己猜出比例指什么。"
+          },
+          {
+            "id": "b",
+            "label": "Ask the model in the prompt to search much more carefully for refund fees.",
+            "labelZh": "在提示词里要求模型更认真地搜索。"
+          },
+          {
+            "id": "c",
+            "label": "Add its source and topic to the chunk before indexing it.",
+            "labelZh": "索引时给片段补上出处和主题，再做嵌入。"
+          },
+          {
+            "id": "d",
+            "label": "Split the documents into even smaller pieces, with one short sentence in each.",
+            "labelZh": "把文档切得更碎，一句一个片段。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "片段脱离原文后看不出在讲什么，检索自然匹配不上。索引时补一句出处和主题，它才找得到。换模型和改提示词都在检索之后，切得更碎只会更没有上下文。",
+        "explanationEn": "Out of context the sentence does not say what it is about, so a search cannot match it. Adding source and topic before indexing fixes that. A larger model or a new prompt acts after retrieval, and smaller chunks lose even more context."
+      },
+      {
+        "id": "q5-freshq",
+        "slideId": "detective",
+        "question": "An answer quotes last year's policy. The right document was retrieved and ranked second. Which field in the trace should you check next?",
+        "questionZh": "答案引用了去年的政策。正确的文档被检索到了，还排在第二。接下来该查追踪里的哪个字段？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The total number of words in the answer that was sent to the customer.",
+            "labelZh": "回答的总字数。"
+          },
+          {
+            "id": "b",
+            "label": "The time when the chunk was last synced.",
+            "labelZh": "片段最后一次同步的时间。"
+          },
+          {
+            "id": "c",
+            "label": "The time when the customer pressed the send button in the chat window.",
+            "labelZh": "用户点击发送的时间。"
+          },
+          {
+            "id": "d",
+            "label": "The number of output tokens that the model used for this particular answer.",
+            "labelZh": "模型的输出 token 数。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "找到了，排得也靠前，内容却是旧的，问题在新鲜度。同步时间能证明索引有没有跟上政策更新。字数、点击时间和 token 数都说明不了内容新不新。",
+        "explanationEn": "The document was found and ranked well but is out of date, so the issue is freshness. The sync time shows whether the index kept up with the policy. The other fields say nothing about how current the content is."
+      }
+    ],
+    "next": "Day 13 · 200 不等于答对了"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "说错了",
+          "text": "欢迎回来。客户问，企业版多少天能退款？助手特别自信，14 天。可政策上写的是 30 天。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "今天我们不急着骂模型。下课你会有一张定位表，回答错了，是哪一段的锅，怎么查，先修什么。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "祖传秘方",
+          "text": "很多人的祖传修法，是在提示词里加一句，请务必准确。加了两年，加到五句了，还是 14 天。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "title": "一句回答走过的路",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "five-01",
+          "title": "从找到，到说",
+          "text": "一句回答，要走好几段路。第一段，召回，该找的文档，有没有找回来？没找回来，后面全白搭。"
+        },
+        {
+          "id": "five-02",
+          "title": "排在哪",
+          "text": "第二段，排序。找是找到了，排在第 14 位，你只取前 5 条，它等于没来。"
+        },
+        {
+          "id": "five-03",
+          "title": "用得对",
+          "text": "第三段，生成。放进去了，模型看了另一条，或者两条打架，它挑错了。"
+        },
+        {
+          "id": "five-04",
+          "title": "新不新",
+          "text": "第四段，新鲜度。政策上个月改了，索引里还是去年的。它底气十足地念了一遍旧的。"
+        },
+        {
+          "id": "five-05",
+          "title": "该不该看",
+          "text": "第五段，权限。答案是对的，可这个人不该看到。这一段出事，最麻烦。"
+        }
+      ]
+    },
+    {
+      "id": "chunk",
+      "title": "这句话，谁看得懂",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "chunk-01",
+          "title": "孤零零一句",
+          "text": "先说找。文档要切成小块存起来。这一块写着，该比例自 2025 年起上调。你看，谁的比例？"
+        },
+        {
+          "id": "chunk-02",
+          "title": "加一句背景",
+          "text": "你点一下，给它补一句，它来自哪份文档、讲什么。再搜一次，它就排上来了。"
+        },
+        {
+          "id": "chunk-03",
+          "title": "小评估",
+          "text": "怎么知道真的变好了？找二三十个真实问题，写上答案该在哪份文档里，跑一遍看看。不用搭平台。"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "门要装在哪儿",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "gate-01",
+          "title": "装在提示词里",
+          "text": "再说权限。有人是这么做的，全都搜出来，再嘱咐模型一句，别说他不该看的。"
+        },
+        {
+          "id": "gate-02",
+          "title": "看它手里",
+          "text": "你看它手里拿着什么？高管薪酬。都看见了，还指望它守口如瓶？"
+        },
+        {
+          "id": "gate-03",
+          "title": "装在查询里",
+          "text": "换一下，在查询那一刻就按这个人的权限过滤。根本没拿到，就不可能说漏嘴。"
+        }
+      ]
+    },
+    {
+      "id": "honest",
+      "title": "资料里没有呢",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "honest-01",
+          "title": "资料里没有",
+          "text": "那要是资料里没有呢？来，你选一个说法。三种都有人这么写，你当客户，你想听哪句？"
+        },
+        {
+          "id": "honest-02",
+          "title": "只有一半",
+          "text": "如果只查到一半，或者两份资料说法不一样，就把不确定说出来。也可以追问一句，或者转给人。"
+        },
+        {
+          "id": "honest-03",
+          "title": "带出处",
+          "text": "最好每句话都能指回原文。Claude 有引用功能，客户能自己核对，你也能自动检查。"
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "搜一次，还是边搜边想",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pick-01",
+          "title": "两种找法",
+          "text": "找法也有两种。搜一次就回答，又快又便宜。边搜边想，能自己换词再搜，可钱和时间说不准，得给它设个上限。"
+        },
+        {
+          "id": "pick-02",
+          "title": "你来分",
+          "text": "你来分。哪几个问题搜一次就够，哪几个要让它边搜边想？"
+        },
+        {
+          "id": "pick-03",
+          "title": "多数用第一种",
+          "text": "分完你会发现，客服问答，大多数搜一次就够了。别为了显得高级，什么都让它满世界找。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。你们的 HR 助手，一个工程师问休假，回答里冒出了高管薪酬。提示词里明明写了别提。怎么修？"
+        }
+      ],
+      "practice": {
+        "id": "hr-leak",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。门装在查询那儿，受限的文档压根进不来。"
+          },
+          "wrong:louder": {
+            "text": "声音再大，它手里还是攥着那份薪酬表。怎么让它根本拿不到？"
+          },
+          "wrong:audit": {
+            "text": "日志能告诉你昨天漏了，可薪酬已经传遍整个办公室了。"
+          },
+          "wrong:fewer": {
+            "text": "少拿几份，万一那份正好排第一呢？概率小，不等于锁住。"
+          },
+          "other": {
+            "text": "想想门应该装在哪儿，是它看到以前，还是看到以后？"
+          },
+          "revealed": {
+            "text": "答案是查询时按提问者的权限过滤。看不到，才不会说漏。"
+          }
+        }
+      }
+    },
+    {
+      "id": "detective",
+      "title": "14 天是哪儿来的",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "detective-01",
+          "title": "翻记录",
+          "text": "回到开头那个案子。客户说 14 天不对，咱们翻检索记录。你来当侦探，点出那一行不对劲的。"
+        },
+        {
+          "id": "detective-02",
+          "title": "一段一段排",
+          "text": "找回来了，排第二，也用上了。那前三段都没毛病。再看同步时间，半年前。政策是上个月改的。"
+        },
+        {
+          "id": "detective-03",
+          "title": "怎么修",
+          "text": "所以错在新鲜度，修的是更新管线，跟提示词一点关系没有。最后把这个问题放进评估表，以后每次改动都跑一遍。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来断案",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你断案了。一共七个坏回答，每个都只有一个真凶，五段里挑一段。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先断一个",
+          "text": "我先说个窍门。先问文档找到没有，再问排得靠不靠前，再问用对没有。一段一段往后排，别跳。"
+        },
+        {
+          "id": "practice-03",
+          "title": "看证据",
+          "text": "断错了也没事，我会告诉你该看哪条证据。最后一个小心点，它的答案是对的。"
+        }
+      ],
+      "practice": {
+        "id": "triage",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "七个案子全破了。以后有人说模型又胡说，你先问他，检索记录呢？"
+          },
+          "wrong:recall": {
+            "text": "先看一眼，它到底有没有出现在检索结果里？出现过，就不是没找到。"
+          },
+          "wrong:rank": {
+            "text": "排序管的是找到了却没放进去。这条线索说的是这个吗？"
+          },
+          "wrong:gen": {
+            "text": "先别怪模型。对的材料，有没有送到它手上？"
+          },
+          "wrong:fresh": {
+            "text": "同步时间没问题的话，就不是旧内容的锅。再看一眼线索。"
+          },
+          "wrong:perm": {
+            "text": "这个人能不能看这份文档？能看，就不是权限的事。"
+          },
+          "other": {
+            "text": "从头走一遍，找到没有，排在哪儿，用对没有，新不新，该不该看。"
+          },
+          "revealed": {
+            "text": "老师把案子都断了。你看，每一个都是查记录查出来的，没有一个是猜的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "祖传秘方",
+          "text": "你听这三句。第一句，提示词里加一句请务必准确。文档都没找回来，它拿什么准确？"
+        },
+        {
+          "id": "verify-02",
+          "title": "已经嘱咐了",
+          "text": "第二句，已经嘱咐它别说了。嘱咐不是锁，门要装在查询那儿。"
+        },
+        {
+          "id": "verify-03",
+          "title": "要专业",
+          "text": "第三句，不管怎样都给个明确答案，显得专业。资料里没有，它就只能编了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。先保证找得对，再谈写得好。权限在查询时过滤。回答错了，先翻记录，定位了再动手。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "域 2 到这里学完了，最重的一块，你扛下来了。明天讲怎么看见线上。请求全是 200，客户还在骂，为什么？明天见。"
+        }
+      ]
+    }
+  ]
+}

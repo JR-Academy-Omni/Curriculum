@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d03-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 3 · 八个域的地图，把 F 的前提补齐",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 3,
+    "lessonId": "ccdv-p-day-03",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-03.md 改成课堂口语；权重以 SYLLABUS_OFFICIAL.md 为准，停止原因、缓存和批处理对照 Claude 官方文档。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "时间跟着权重走：域 1 加域 2 是 37%，约 22 题；其余六个域加起来 63%，一个都别扔",
+      "前面动一个字节，后面全作废：缓存按工具、系统提示、消息的顺序对前缀",
+      "读选项先闻味道：加大力度、换地方出问题、事后补救、答非所问，多半不是它"
+    ],
+    "quiz": [
+      {
+        "id": "q1-prefix",
+        "slideId": "prefix",
+        "question": "A team submits 500 requests through the batch API and gets results back in a different order from how they were submitted. How should they match each result to its request?",
+        "questionZh": "团队通过批处理 API 提交了 500 个请求，返回顺序和提交顺序不一样。怎么把每个结果对回它的请求？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Sort the results by the time they finished.",
+            "labelZh": "按结果完成的时间排序。"
+          },
+          {
+            "id": "b",
+            "label": "Use the custom_id supplied with each request.",
+            "labelZh": "用每个请求自带的 custom_id。"
+          },
+          {
+            "id": "c",
+            "label": "Assume that the results always come back in the order in which they were submitted.",
+            "labelZh": "假定顺序永远和提交时一致。"
+          },
+          {
+            "id": "d",
+            "label": "Re-send the batch as a streaming request.",
+            "labelZh": "把这批请求改成流式再发一遍。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "批处理是异步的，结果的顺序不保证，所以每个请求都带 custom_id，用它把结果对回请求。按完成时间排序或者假设顺序一致都会对错，改成流式发送则违背了用批处理的初衷。",
+        "explanationEn": "Batch results are asynchronous and their order is not guaranteed, so each request carries a custom_id that is used to map results back to requests. Sorting by finish time or assuming an order produces mismatches, and re-sending as streaming defeats the purpose of batching."
+      },
+      {
+        "id": "q2-caching",
+        "slideId": "prefix",
+        "question": "A request caches its tool definitions, system prompt and earlier messages. A developer edits the description of one tool. Which cached parts can still be reused on the next request?",
+        "questionZh": "一个请求缓存了工具定义、系统提示和之前的消息。开发者改了其中一个工具的说明。下一次请求还能复用哪些缓存？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The system prompt and the earlier messages.",
+            "labelZh": "系统提示和之前的消息都能。"
+          },
+          {
+            "id": "b",
+            "label": "Only the earlier messages, because they did not change.",
+            "labelZh": "只有之前的消息能。"
+          },
+          {
+            "id": "c",
+            "label": "All of them, because tool text is never part of a cache.",
+            "labelZh": "全部能，工具说明不进缓存。"
+          },
+          {
+            "id": "d",
+            "label": "None, because the change comes before everything else.",
+            "labelZh": "都不能，从头开始就对不上了。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "缓存按工具、系统提示、消息的顺序对前缀。工具排在最前面，它一变，后面的前缀全都对不上了。",
+        "explanationEn": "The prefix is matched in the order tools, system prompt, messages. Tools come first, so a change there breaks the match for everything after it."
+      },
+      {
+        "id": "q3-map",
+        "slideId": "map",
+        "question": "About how many of the 60 scored questions come from Domains 1 and 2 together, given their weights of 17% and 20%?",
+        "questionZh": "域 1 占 17%，域 2 占 20%。60 道计分题里，大约有几道来自这两个域？",
+        "options": [
+          {
+            "id": "a",
+            "label": "About 12",
+            "labelZh": "约 12 道"
+          },
+          {
+            "id": "b",
+            "label": "About 30",
+            "labelZh": "约 30 道"
+          },
+          {
+            "id": "c",
+            "label": "About 22",
+            "labelZh": "约 22 道"
+          },
+          {
+            "id": "d",
+            "label": "About 37",
+            "labelZh": "约 37 道"
+          }
+        ],
+        "answer": "c",
+        "explanation": "两个域合计 37%，60 乘 37% 约 22 题。官方只给百分比，所以这是估计值。12 只是域 2 单独的题数，37 是把百分比当成了题数。",
+        "explanationEn": "Together the two domains are 37% of scored content, and 37% of 60 is about 22. The guide publishes only percentages, so this is an estimate. 12 is Domain 2 alone, and 37 confuses the percentage with a count."
+      },
+      {
+        "id": "q4-toolloop",
+        "slideId": "nine",
+        "question": "Your service calls Claude with tools and the response ends with stop_reason \"tool_use\". What should your code do next?",
+        "questionZh": "你的服务带着工具调用 Claude，返回的 stop_reason 是 tool_use。代码下一步该做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run the tool, send back a tool_result, and continue the loop.",
+            "labelZh": "执行工具，把结果用 tool_result 送回去，继续循环。"
+          },
+          {
+            "id": "b",
+            "label": "Send the text so far to the customer and close the conversation.",
+            "labelZh": "把现有文字直接发给客户，会话结束。"
+          },
+          {
+            "id": "c",
+            "label": "Raise max_tokens and submit the same request again.",
+            "labelZh": "调大 max_tokens，把同一个请求再发一遍。"
+          },
+          {
+            "id": "d",
+            "label": "Treat it as a server error and wait before retrying.",
+            "labelZh": "当成服务端错误，等一会儿再试。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "tool_use 的意思是模型在等你执行工具。执行完把结果送回去，循环才会继续。直接结束，客户拿到的是半截回答；它既不是截断，也不是错误。",
+        "explanationEn": "tool_use means the model is waiting for you to run a tool. Returning the result lets the loop continue. Ending here leaves half an answer; it is neither truncation nor an error."
+      },
+      {
+        "id": "q5-smell",
+        "slideId": "tags",
+        "question": "A support assistant often answers from an outdated policy page. Which proposed change works on the cause rather than adding effort or recording the damage?",
+        "questionZh": "客服助手经常照着过期的政策页回答。哪一个改动是对着原因去的，而不是加大力度或事后记一笔？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use a larger model so that it reads each page more carefully.",
+            "labelZh": "换一个更大的模型，让它更小心。"
+          },
+          {
+            "id": "b",
+            "label": "Count every month how many customers complained about outdated answers.",
+            "labelZh": "每个月统计一次客户投诉了多少条过期答案。"
+          },
+          {
+            "id": "c",
+            "label": "Ask the same question three times and keep the majority answer.",
+            "labelZh": "同一个问题问三遍，取多数答案。"
+          },
+          {
+            "id": "d",
+            "label": "Refresh the index when a policy changes and retire the old version.",
+            "labelZh": "政策更新时同步更新索引，并移走旧版本。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "问题出在资料是旧的，所以要让资料跟着政策更新。换大模型、多问几遍都是加大力度，统计投诉是事后补救，旧页面还在那里。",
+        "explanationEn": "The source is stale, so the fix is to keep it current. A larger model and repeated questions add effort, and counting complaints only records the damage."
+      }
+    ],
+    "next": "Day 4 · 要不要拆成多个 agent"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "接上昨天",
+          "text": "欢迎回来。前两天你看清了考试，也把报名和日历理好了。今天是打地基的最后一节，打完就要动真格的了。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "下课的时候你手里有两样东西。一张八个域的地图，告诉你时间往哪儿花。还有一张体检单，告诉你 F 的底子哪里漏风。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "漏风不丢人",
+          "text": "先说好，体检单上有几个星号一点都不丢人。现在发现漏风，总比考场上着凉强。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "title": "八个域有多大",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "map-01",
+          "title": "八块地",
+          "text": "看这条街，八栋楼就是八个域，楼越宽，分越多。你随便点一栋，看看它占多少，大概几道题。"
+        },
+        {
+          "id": "map-02",
+          "title": "最大的两栋",
+          "text": "最宽的是域 2，占 20%，讲可靠性、限流和检索。接着是域 1，占 17%，讲 agent 怎么搭。这两栋加起来 37%，差不多 22 道题。"
+        },
+        {
+          "id": "map-03",
+          "title": "中间那一片",
+          "text": "可是你别只盯着它俩。剩下六栋单看都不大，合起来有 63%，快 38 道题。好多人就是把这一片放着，到考场才发现题目一道接一道。"
+        },
+        {
+          "id": "map-04",
+          "title": "是估计",
+          "text": "题数是拿 60 道计分题乘权重算出来的。官方只公布百分比，所以它是估计，不是保证。"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "时间往哪儿花",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "plan-01",
+          "title": "只剩两天",
+          "text": "给你出个难题。复习到最后只剩两天，域 6 和域 7 都没看，先给谁？"
+        },
+        {
+          "id": "plan-02",
+          "title": "先看权重",
+          "text": "光看权重，域 7 占 11%，域 6 占 8%，那先给域 7，对吧？别急，把你第一天填的自评也放上来。"
+        },
+        {
+          "id": "plan-03",
+          "title": "再看自评",
+          "text": "你拨一下右边的开关。域 7 你线上天天做，域 6 你连碰都没碰过，那就反过来，先补域 6。权重是起点，你自己的底子才说了算。"
+        }
+      ]
+    },
+    {
+      "id": "nine",
+      "title": "F 的九条前提",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "nine-01",
+          "title": "官方怎么说",
+          "text": "官方不要求你先考 F，可它说得很清楚，F 的范围算已知。意思就是题目不再教你，直接踩在上面出。"
+        },
+        {
+          "id": "nine-02",
+          "title": "三组九条",
+          "text": "我把它收成九条，分三排。上面一排是 API 的基本功，中间是省钱和批量，下面是工具和搭法。"
+        },
+        {
+          "id": "nine-03",
+          "title": "先看第一排",
+          "text": "点开停止原因看看。七种停法，每一种该怎么接着办，你得张口就来。第 8 天整节课都站在这一条上。"
+        },
+        {
+          "id": "nine-04",
+          "title": "搭法",
+          "text": "再看最后一个，三种搭法。循环握在你手里，还是交给平台，好多题的差别就藏在这儿。"
+        },
+        {
+          "id": "nine-05",
+          "title": "不用今天补完",
+          "text": "哪一条你看着心虚，先记住它的位置。待会儿做体检，咱们再排哪天补。"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "它不记得上一句",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "memory-01",
+          "title": "客户追问",
+          "text": "来看一个最基本、也最容易忘的。客户上一句问退款，这一句只说了五个字，那多久到账。模型一脸茫然，你说哪个那？",
+          "tone": "humor"
+        },
+        {
+          "id": "memory-02",
+          "title": "只发一句",
+          "text": "因为 Messages API 不替你记事。你只发这一句，它看到的世界就只有这一句。"
+        },
+        {
+          "id": "memory-03",
+          "title": "带上历史",
+          "text": "点一下右边，把前面的对话一起带上。看，它马上就接住了。每次请求都要把历史带全，对话状态归你管。"
+        }
+      ]
+    },
+    {
+      "id": "prefix",
+      "title": "动一个字节会怎样",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "prefix-01",
+          "title": "一条长队",
+          "text": "再来看缓存。你的请求像一条长队，工具站最前面，然后是系统提示，最后是消息。缓存从队头开始，一个一个对。"
+        },
+        {
+          "id": "prefix-02",
+          "title": "点一下试试",
+          "text": "你挑一段，点它，假装里面改了一个字节。看到没？从它开始，后面全灭了。"
+        },
+        {
+          "id": "prefix-03",
+          "title": "改哪儿最贵",
+          "text": "改最后一条消息，前面都还在，便宜。改了工具，整条队重来，最贵。所以不常变的放前面，老在变的放后面。"
+        },
+        {
+          "id": "prefix-04",
+          "title": "批处理",
+          "text": "顺带记一句批处理。它便宜一半，可是结果回来不按顺序，要靠 custom_id 对号入座。"
+        }
+      ]
+    },
+    {
+      "id": "tags",
+      "title": "闻出错误选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tags-01",
+          "title": "四种味道",
+          "text": "Professional 的题有个特点，四个选项看着都能做。可错的那些，常常有味道。我给你四个瓶子，先认认名字。"
+        },
+        {
+          "id": "tags-02",
+          "title": "怎么认",
+          "text": "加大力度，就是多试几次、换个更大的。换地方出问题，是把麻烦搬个家。事后补救，是出了事再记一笔。答非所问，是事没错，可题目没问它。"
+        },
+        {
+          "id": "tags-03",
+          "title": "你来贴",
+          "text": "场景是工单助手高峰期老报 429。下面一个一个来，你闻一闻，丢进对应的瓶子里。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来，把今天两样东西一起用上。工单助手上线后，缓存命中率一下子掉了，因为有人在系统提示最前面加了当前时间。读一遍英文，你会怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "cache-prefix",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。队头每次都不一样，后面就永远对不上。把时间戳挪到后面去，前缀就回来了。"
+          },
+          "wrong:bigger": {
+            "text": "这就是加大力度的味道。模型换大了，队头的时间戳照样每次都变，账单还更贵。想想是谁在动前缀？"
+          },
+          "wrong:logging": {
+            "text": "日志能告诉你它掉了，可不会让它回来。这是事后补救。再看看那一行时间戳，它站在队伍的哪儿？"
+          },
+          "wrong:off": {
+            "text": "关掉以后是没有命中率这回事了，可每次都按全价付。这叫把麻烦搬个家。再选一次。"
+          },
+          "other": {
+            "text": "回想刚才那条长队，从改动的地方开始，后面全灭。那会变的东西该站哪儿？"
+          },
+          "revealed": {
+            "text": "答案是把时间戳挪到稳定前缀的后面。别的三个，一个在用力，一个在记账，一个在搬家，都没碰到根子。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice",
+      "title": "给自己做个体检",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。九条前提一条一条来，先别看答案，合上文档，用自己的话说三句。"
+        },
+        {
+          "id": "practice-02",
+          "title": "三句话",
+          "text": "第一句说它是什么，第二句说它有什么规矩，第三句说它在你自己的系统里长什么样。第三句说不出来，多半是只背了个名词。"
+        },
+        {
+          "id": "practice-03",
+          "title": "老师先来",
+          "text": "拿缓存打个样。它从头对前缀，前面变一点后面全作废，所以我们系统提示里的日期得往后挪。三句，齐了。"
+        },
+        {
+          "id": "practice-04",
+          "title": "诚实一点",
+          "text": "说完翻开对一对，再老实点一个。讲不出的我给你标星，顺手排好哪天之前补。开始吧，没人看着你。"
+        }
+      ],
+      "practice": {
+        "id": "premise-check",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "九条都过了一遍，这张体检单很值钱。有星号的，照着旁边那一天去补，像还账一样，一笔一笔来。"
+          },
+          "wrong:blank": {
+            "text": "还有几条没说呢。空着的先开口说三句，说得磕磕巴巴也算数，再翻开对。"
+          },
+          "other": {
+            "text": "从你最有把握的那一条开始，说顺了，后面就快了。"
+          },
+          "revealed": {
+            "text": "老师帮你排了一份参考。停止原因和缓存最该先补，后面好几天都要用到它们。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "当成保证",
+          "text": "最后说几句大家常说的话，你听听像不像自己。第一句，域 2 肯定考 12 题。真不一定，12 是咱们估的。"
+        },
+        {
+          "id": "verify-02",
+          "title": "只看两个域",
+          "text": "第二句，只看域 1 和域 2 就够了。那六个域合起来 63%，说扔就扔，心可真大。"
+        },
+        {
+          "id": "verify-03",
+          "title": "扫一眼",
+          "text": "第三句，F 的东西我扫一眼就行。说不出三句话，就是没吃透。"
+        },
+        {
+          "id": "verify-04",
+          "title": "一天补完",
+          "text": "第四句，今晚把九条全补完。别，先补停止原因和缓存，其余的，学到哪个域再补哪条。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天带走三句。时间跟着权重走，八个域都要有底。缓存从队头对起，前面动了后面全作废。读选项先闻味道，用力的、搬家的、记账的，多半不是它。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "地基打好了，真不容易。明天开始进域 1，第一个问题就很扎心，你那个 agent，真的需要拆成好几个吗？我们明天见。"
+        }
+      ]
+    }
+  ]
+}

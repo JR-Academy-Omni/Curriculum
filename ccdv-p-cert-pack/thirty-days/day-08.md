@@ -45,7 +45,7 @@ Claude 的响应，有两层要看。第一层，HTTP 状态码。第二层，�
 
 stop_reason 是 max_tokens，输出到上限被截断了。注意，这不是错误。你把同一个请求原样再发一次，只会再被截断一次。要做的是提高上限、续写，或者让任务输出更短。
 
-stop_reason 是 refusal，模型拒绝了这个请求。原样重试没有用。要按拒绝的类别处理：改走人工、换一条合规的路径，或者告诉用户。
+stop_reason 是 refusal，模型拒绝了这个请求。原样重试没有用。要先读 stop_details 里的类别再处理：官方文档说，很多时候换一个 Claude 模型重试能拿到回答（有专门的拒绝后备机制）；不适合换的，改走人工，或者告诉用户。
 
 stop_reason 是 pause_turn，服务端工具的循环暂停了。把响应原样带回去继续。
 
@@ -54,7 +54,7 @@ stop_reason 是 tool_use，等你执行工具。执行，然后把结果回传�
 **idea-04 · 一条判断规则**
 这么多种，怎么记？底稿给了一条很简单的规则：先看是不是这次请求能改变结果。
 
-限流和过载，等一等会好。截断和拒绝，等多久结果都一样。请求错误和权限错误，重试只是在浪费额度。
+限流和过载，等一等会好。截断和拒绝，原样重发，等多久结果都一样。请求错误和权限错误，重试只是在浪费额度。
 
 你看，分类的目的不是背表格，是为了回答一个问题：重试有没有意义。
 
@@ -222,10 +222,10 @@ SDK 重试，应用重试，网关再重试，一个请求最坏变成四十八�
 ### 小结 · wrap
 
 **wrap-01 · 今天就记住这几句**
-失败有两层：状态码和 stop_reason。先问这次请求能不能改变结果。限流和过载等一等会好；截断和拒绝等多久都一样；请求错误和权限错误重试只是浪费额度。重试要退避加抖动，尊重 retry-after，只在一层做，有副作用的带幂等键，还要有超时预算。
+失败有两层：状态码和 stop_reason。先问这次请求能不能改变结果。限流和过载等一等会好；截断和拒绝原样重发，等多久都一样；请求错误和权限错误重试只是浪费额度。重试要退避加抖动，尊重 retry-after，只在一层做，有副作用的带幂等键，还要有超时预算。
 
 **wrap-02 · 明天见**
-明天是第 9 天，接着讲 2.1 的下半场：依赖真的挂了怎么办。降级阶梯怎么排，熔断器怎么开关，备用模型、区域、平台为什么不能想当然地互相替代，以及为什么截断和拒绝不能送到备用路径去。今天辛苦了，把那张七个桶的表写完吧。
+明天是第 9 天，接着讲 2.1 的下半场：依赖真的挂了怎么办。降级阶梯怎么排，熔断器怎么开关，备用模型、区域、平台为什么不能想当然地互相替代，以及为什么截断和拒绝不能混进故障备用路径。今天辛苦了，把那张七个桶的表写完吧。
 
 ## 课后小测
 
@@ -256,8 +256,8 @@ C. HTTP 529 overloaded_error
 D. HTTP 200 with stop_reason: "max_tokens"
 
 - Answer: B, D
-- Explanation: A refusal and a truncation will repeat for an identical request, so they need a different handling: a human or compliant path for refusals, and a higher limit, continuation or shorter output for truncation. A 429 and a 529 are temporary conditions that can clear with backoff.
-- 解析：拒绝和截断对同一个请求会重复出现，要换处理方式：拒绝走人工或合规路径，截断要提高上限、续写或缩短输出。429 和 529 是临时状况，退避后有可能恢复。
+- Explanation: A refusal and a truncation will repeat for an identical request, so they need a different handling: reading stop_details and then a fallback model, a human or a message to the user for refusals, and a higher limit, continuation or shorter output for truncation. A 429 and a 529 are temporary conditions that can clear with backoff.
+- 解析：拒绝和截断对同一个请求会重复出现，要换处理方式：拒绝先读 stop_details，按类别换模型、走人工或告诉用户，截断要提高上限、续写或缩短输出。429 和 529 是临时状况，退避后有可能恢复。
 
 ---
 

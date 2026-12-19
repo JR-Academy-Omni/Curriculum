@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d10-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 10 · 没挂，但是不够用",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 10,
+    "lessonId": "ccdv-p-day-10",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-10.md 改成课堂口语；额度和请求画像都是练习用的假设值，不是任何账户的真实额度。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "三个表，哪个先到头就 429：请求数、输入 token、输出 token，取最小的那个",
+      "缓存命中也能提吞吐：多数当前模型，从缓存读的不算进输入额度",
+      "先想不加额度的办法：令牌桶、排队有上限、不急的走批处理，最后才是加额度"
+    ],
+    "quiz": [
+      {
+        "id": "q1-gauges",
+        "slideId": "gauges",
+        "question": "A model's rate limits for your organization are 2,000 RPM, 300,000 ITPM and 60,000 OTPM. Each request has about 6,000 input tokens, none cached, and about 400 output tokens. What is the maximum number of requests per minute, and which dimension limits it?",
+        "questionZh": "你们组织在某个模型上的额度是 2,000 RPM、300,000 ITPM、60,000 OTPM。每次请求约 6,000 输入 token（没有缓存）和约 400 输出 token。每分钟最多能跑多少次请求，受哪个维度限制？",
+        "options": [
+          {
+            "id": "a",
+            "label": "150 requests per minute, limited by output tokens",
+            "labelZh": "每分钟 150 次，受输出 token 限制"
+          },
+          {
+            "id": "b",
+            "label": "50 requests per minute, limited by input tokens",
+            "labelZh": "每分钟 50 次，受输入 token 限制"
+          },
+          {
+            "id": "c",
+            "label": "2,000 requests per minute, limited by request count",
+            "labelZh": "每分钟 2,000 次，受请求数限制"
+          },
+          {
+            "id": "d",
+            "label": "750 requests per minute, limited by input tokens",
+            "labelZh": "每分钟 750 次，受输入 token 限制"
+          }
+        ],
+        "answer": "b",
+        "explanation": "把每个额度除以每次请求的用量：请求数 2,000，输入 300,000 除以 6,000 等于 50，输出 60,000 除以 400 等于 150。最小的 50 就是上限，瓶颈在输入 token。其他选项选了不是最小的维度，或者算错了。",
+        "explanationEn": "Divide each limit by the per-request usage: 2,000 requests, 300,000 / 6,000 = 50 for input, and 60,000 / 400 = 150 for output. The smallest value, 50, is the ceiling and input tokens are the bottleneck. The other options pick a dimension that is not the lowest or miscalculate."
+      },
+      {
+        "id": "q2-lanes",
+        "slideId": "lanes",
+        "question": "A nightly job labels 40,000 records. It is not time-critical, but it currently runs through the same real-time path as customer-facing requests and triggers 429 errors for those customers. Which change is most appropriate?",
+        "questionZh": "一个夜间任务要给 40,000 条记录打标签。它不着急，但现在和面向客户的请求走同一条实时路径，让那些客户收到 429。哪种改动最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run it through the batch interface, and rely on the order of the results to match them to the records.",
+            "labelZh": "用批处理接口跑，靠结果的顺序来对应记录。"
+          },
+          {
+            "id": "b",
+            "label": "Keep the job on the real-time path but retry every 429 immediately.",
+            "labelZh": "留在实时路径上，但每个 429 都立刻重试。"
+          },
+          {
+            "id": "c",
+            "label": "Run it through the batch interface and match results by custom_id.",
+            "labelZh": "用批处理接口跑，再用 custom_id 把结果对回记录。"
+          },
+          {
+            "id": "d",
+            "label": "Reduce the number of customers using the service during the night.",
+            "labelZh": "减少夜间使用这项服务的客户数量。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "批处理异步、成本更低，而且不占在线流量的限流额度，适合不着急的任务。批处理结果的顺序不保证，所以要用 custom_id 对回原始记录。",
+        "explanationEn": "Batch processing is asynchronous, cheaper and does not consume the online rate limit, which suits a job that is not time-critical. The order of batch results is not guaranteed, so custom_id is how you match them back."
+      },
+      {
+        "id": "q3-cacheq",
+        "slideId": "cache",
+        "question": "Input tokens are the bottleneck, and most of each prompt is a stable prefix. Which change raises throughput without a higher limit on most current models?",
+        "questionZh": "瓶颈在输入 token，而且每次提示里大部分是固定前缀。在多数当前模型上，哪种改动能不加额度就提高吞吐？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Raise the cache hit rate, since cache reads do not count toward ITPM.",
+            "labelZh": "提高缓存命中，缓存读取不计入 ITPM。"
+          },
+          {
+            "id": "b",
+            "label": "Cut the max_tokens setting in half, since it is charged against the input limit.",
+            "labelZh": "把输出上限 max_tokens 调小一半。"
+          },
+          {
+            "id": "c",
+            "label": "Split each request into two, so that each one carries half of the question and the whole prefix.",
+            "labelZh": "把每个请求拆成两个，各带一半问题。"
+          },
+          {
+            "id": "d",
+            "label": "Retry at once whenever a 429 appears, without waiting for the limit to reset.",
+            "labelZh": "429 出现时立刻重试，不等待。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "多数当前模型从缓存读取的 token 不计入输入额度，所以命中越高，每个请求占用越少。max_tokens 管的是输出，拆成两个请求会把前缀算两遍，立刻重试只会继续撞限流。",
+        "explanationEn": "On most current models cached reads do not count toward the input limit, so a higher hit rate lets more requests through. The max_tokens setting concerns output, splitting sends the prefix twice, and instant retries hit the same limit."
+      },
+      {
+        "id": "q4-backpressure",
+        "slideId": "bucket",
+        "question": "At peak time the request queue grows without limit, and in the end almost every request times out. What should the team add?",
+        "questionZh": "高峰期请求队列无限增长，最后几乎每个请求都超时。团队该加什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A much longer timeout, so that every request in the queue can wait its turn.",
+            "labelZh": "更长的超时时间，让每个请求都能等到。"
+          },
+          {
+            "id": "b",
+            "label": "A second queue that holds whatever does not fit into the first one.",
+            "labelZh": "第二个队列，用来装第一个装不下的请求。"
+          },
+          {
+            "id": "c",
+            "label": "Less monitoring of the queue, to save some of the overhead at peak time.",
+            "labelZh": "关掉队列监控，省下一些开销。"
+          },
+          {
+            "id": "d",
+            "label": "A maximum queue length, with a clear refusal or fallback when it is full.",
+            "labelZh": "队列长度上限，满了就明确拒绝或降级。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "没有上限的队列会把延迟推给每一个人。设上限，满了就明确拒绝或走降级，已经排上的请求才来得及完成。更长的超时和第二个队列只是把堆积藏起来。",
+        "explanationEn": "An unbounded queue spreads delay to everyone. A limit with a clear refusal or fallback lets accepted requests finish in time. Longer timeouts and a second queue only hide the backlog."
+      },
+      {
+        "id": "q5-headerq",
+        "slideId": "headers",
+        "question": "A team wants to know which limit will run out first, before any 429 appears. What should it monitor?",
+        "questionZh": "团队想在 429 出现之前就知道哪个额度会先用完。该监控什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The total number of 429 errors that were returned during each day.",
+            "labelZh": "每天 429 错误的总数。"
+          },
+          {
+            "id": "b",
+            "label": "The CPU usage on the servers that send the requests to the API.",
+            "labelZh": "服务器的 CPU 使用率。"
+          },
+          {
+            "id": "c",
+            "label": "The number of complaints that customers submit in a typical week.",
+            "labelZh": "用户每周提交的投诉数量。"
+          },
+          {
+            "id": "d",
+            "label": "The remaining values in the anthropic-ratelimit response headers.",
+            "labelZh": "每次响应里 anthropic-ratelimit 各项的剩余量。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "响应头分别给出请求数、输入和输出 token 的剩余量，能提前看到哪个在往下掉。429 总数是事后的，而且不说明是哪个维度。",
+        "explanationEn": "The headers report what remains for requests, input tokens and output tokens, so the team can see which one is falling. A count of 429s arrives after the fact and does not name the dimension."
+      }
+    ],
+    "next": "Day 11 · MCP 服务器也是生产依赖"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "不够用",
+          "text": "欢迎回来。昨天讲挂了怎么办，今天这个更日常。没挂，就是不够用，429 一天比一天多。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "下课你会自己算一笔账。给你一份额度，你说得出每分钟最多跑几次，卡在哪儿，不加钱怎么抬上去。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "三个人过安检",
+          "text": "你去机场，值机很快，登机口很空，就安检排了两百米。你跟值机的人吵，有用吗？限流也是这样，先找对队伍。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "gauges",
+      "title": "三个表，哪个先到头",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "gauges-01",
+          "title": "三个表",
+          "text": "限流有三个表。每分钟多少次请求，多少输入 token，多少输出 token。随便哪一个到头，都是 429。"
+        },
+        {
+          "id": "gauges-02",
+          "title": "拖一下",
+          "text": "你拖一下，慢慢加请求。额度是我假设的。看，请求数才用了一点点，输入那个表已经满了。"
+        },
+        {
+          "id": "gauges-03",
+          "title": "别猜",
+          "text": "所以碰到 429，别张口就说请求太多。先看是哪个表满了，办法完全不一样。"
+        }
+      ]
+    },
+    {
+      "id": "headers",
+      "title": "油表就在响应头里",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "headers-01",
+          "title": "早就写着",
+          "text": "怎么知道哪个表快满了？响应头里每次都写着。上限多少，还剩多少，几点补满。"
+        },
+        {
+          "id": "headers-02",
+          "title": "找一找",
+          "text": "这是一次响应的头。你来找，哪一行在告诉你，马上要出事了？"
+        },
+        {
+          "id": "headers-03",
+          "title": "提前响",
+          "text": "把剩余量画成线，见底之前就告警。别等 429 来了才知道，那就像车熄火了才看油表。"
+        }
+      ]
+    },
+    {
+      "id": "cache",
+      "title": "同一份额度，多跑一倍半",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "cache-01",
+          "title": "先算一遍",
+          "text": "来算今天的重头戏。一次请求输入 12,000，输出 800。输入这一关，每分钟只能过 50 次。"
+        },
+        {
+          "id": "cache-02",
+          "title": "开缓存",
+          "text": "这 12,000 里，有 9,000 每次都一样。你把缓存命中拉上去看看。多数当前模型，从缓存读的不算进输入额度。"
+        },
+        {
+          "id": "cache-03",
+          "title": "换了瓶颈",
+          "text": "看，一路涨到 125，停住了。再拉也不动，为什么？因为现在卡住的是输出，换队伍了。"
+        }
+      ]
+    },
+    {
+      "id": "bucket",
+      "title": "给自己装个水龙头",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "bucket-01",
+          "title": "令牌桶",
+          "text": "与其撞了墙再退，不如自己先管住。这叫令牌桶，桶里按固定速度滴水，发一个请求，舀走一瓢。"
+        },
+        {
+          "id": "bucket-02",
+          "title": "试试看",
+          "text": "你连着点几下发送。桶空了，后面的就去排队。队伍也有上限，满了就明说，请稍后再来。"
+        },
+        {
+          "id": "bucket-03",
+          "title": "别无限排",
+          "text": "队伍要是没有上限，最后所有人一起超时。满了就说不，这叫背压，其实是最有礼貌的做法。"
+        }
+      ]
+    },
+    {
+      "id": "lanes",
+      "title": "有人在等吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "lanes-01",
+          "title": "一个问题",
+          "text": "还有一招特别省，把不急的挪走。怎么判断？就问一句，有没有人坐在屏幕前面等？"
+        },
+        {
+          "id": "lanes-02",
+          "title": "你来分",
+          "text": "没人等的，走批处理。半价，用的是另外一份额度。来，你分一分。"
+        },
+        {
+          "id": "lanes-03",
+          "title": "对回去",
+          "text": "批处理回来的顺序不保证。每条带上 custom_id，回来照着号认领，就像取衣服的牌子。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。你看，一个大客户每晚灌一大堆工单打标签，小客户的在线回复就开始 429。标签不着急。怎么改最好？"
+        }
+      ],
+      "practice": {
+        "id": "night-batch",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。不急的挪走，急的各有各的桶，大客户再怎么灌也挤不到别人。"
+          },
+          "wrong:backoff": {
+            "text": "小客户退得再漂亮，座位还是被人占着。谁该挪一挪？"
+          },
+          "wrong:slower": {
+            "text": "retry-after 是服务端告诉你的，不是你拿去管别人的。再看看谁不着急。"
+          },
+          "wrong:bigger": {
+            "text": "换了大车，路还是那么宽，油费倒贵了。"
+          },
+          "other": {
+            "text": "两件事，谁不着急可以挪走，谁会挤到谁？"
+          },
+          "revealed": {
+            "text": "答案是标签走批处理，在线流量每个租户一个桶。一个挪走，一个隔开。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice",
+      "title": "算你的吞吐上限",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了，换一组数。每分钟 2,000 次，输入 480,000，输出 120,000。一次请求，输入 8,000，输出 600。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先算一个",
+          "text": "我先算请求数这个表，2,000 次，很宽。剩下两个你来除，三个数里，挑最小的。"
+        },
+        {
+          "id": "practice-03",
+          "title": "再开缓存",
+          "text": "然后把缓存打开，8,000 里有 5,000 命中。再算一遍，看看是不是换了瓶颈。"
+        }
+      ],
+      "practice": {
+        "id": "throughput",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "算得对，办法也对路。下次有人说加额度，你先把这张表放桌上。"
+          },
+          "wrong:blank": {
+            "text": "还有没算的。别怕，就是除法，拿计算器按一下。"
+          },
+          "wrong:input": {
+            "text": "再除一次，480,000 除以 8,000。"
+          },
+          "wrong:output": {
+            "text": "输出这个表，用 120,000 除以 600。"
+          },
+          "wrong:neck": {
+            "text": "三个表，哪个先到头听哪个的。所以要挑最小的。"
+          },
+          "wrong:cached": {
+            "text": "命中的 5,000 不算了，剩下 3,000。重新除一下，再和输出那个比一比。"
+          },
+          "wrong:move": {
+            "text": "现在卡住的是输出。这一招压的是它吗？"
+          },
+          "other": {
+            "text": "先分清这一格问的是哪个表，再拿额度除以一次的用量。"
+          },
+          "revealed": {
+            "text": "这是老师算的。从 60 到 160，一分钱额度没加，瓶颈从输入换到了输出。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "请求太多",
+          "text": "听三句。第一句，429，肯定是请求太多了。你看响应头了吗？"
+        },
+        {
+          "id": "verify-02",
+          "title": "批处理更快",
+          "text": "第二句，批处理又便宜，在线的也走它吧。它可能要等很久，屏幕前那位等不起。"
+        },
+        {
+          "id": "verify-03",
+          "title": "先排着",
+          "text": "第三句，队伍不设上限，先排着再说。排到最后，是大家一起超时。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。三个表，哪个先到头听哪个。缓存命中，也能提吞吐。先想不加额度的办法。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "十天了，三分之一走完了，你比第一天能打多了。明天讲 MCP 服务器，还有一次改动怎么安安稳稳地上线。明天见。"
+        }
+      ]
+    }
+  ]
+}

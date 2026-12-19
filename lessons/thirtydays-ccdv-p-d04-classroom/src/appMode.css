@@ -1,0 +1,86 @@
+/*
+ * AI 课堂 in the AI 匠人 app (`?shell=app`), shared by every lesson. Nothing here applies on the
+ * website: `.app-mode` / `.layout-phone` are only set when the app opens the deck.
+ *
+ * The app owns the lesson's voice, captions, paging, practice feedback and quiz, so the deck shows
+ * only the slide. Portrait (`.layout-phone`): the slide is drawn 560 px wide (scaled to the phone),
+ * as tall as the app's stage, one column (phoneLayout.ts derives that from styles.css), and scrolls
+ * when a slide is taller than the stage. Sideways (`.layout-wide`): the usual 16:9 slide.
+ * A lesson's own phone fixes go at the end of its styles.css as `.layout-phone …` rules.
+ */
+
+.app-mode { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+.app-mode .slide-head, .app-mode .review-nav { display: none; }
+.app-mode .slide { padding-top: 56px; }
+
+.layout-phone .deck-canvas, .layout-phone .slide { width: var(--deck-w); height: var(--deck-h); }
+.layout-phone .slide { padding: 22px 26px 0; }
+.layout-phone .slide-body {
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding-top: 0; padding-bottom: 28px; gap: 0;
+}
+.layout-phone .slide-body::-webkit-scrollbar { display: none; }
+/* A slide body scrolls on the phone: its parts keep their natural height instead of sharing the slide's. */
+.layout-phone .slide-body > * { flex: 0 0 auto; min-height: 0; }
+.layout-phone .slide-body * { max-width: 100%; }
+.layout-phone .slide-body img, .layout-phone .slide-body svg, .layout-phone .slide-body video { height: auto; }
+
+.layout-phone .eyebrow { font-size: 22px; padding: 6px 16px; margin-bottom: 12px; }
+.layout-phone .slide-title { font-size: 44px; line-height: 1.2; margin: 0 0 22px; text-wrap: balance; }
+.layout-phone .hero-title { font-size: 56px; margin: 0 0 18px; }
+.layout-phone .lead { font-size: 28px; margin: 0 0 24px; }
+
+.layout-phone .welcome, .layout-phone .split, .layout-phone .practice, .layout-phone .roles { gap: 24px; align-items: stretch; }
+.layout-phone .goals, .layout-phone .takeaways { gap: 16px; }
+.layout-phone .goal { min-height: 0; padding: 24px 26px; gap: 10px; }
+.layout-phone .goal strong { font-size: 34px; }
+.layout-phone .goal p { font-size: 25px; }
+.layout-phone .wrap { gap: 20px; }
+.layout-phone .wrap .goal { min-height: 0; }
+.layout-phone .meta-chips { flex-wrap: wrap; gap: 10px; }
+.layout-phone .role { padding: 26px 28px; gap: 14px; }
+.layout-phone .role p, .layout-phone .note { font-size: 27px; }
+.layout-phone .note { padding: 18px 22px; }
+.layout-phone .note b { white-space: normal; }
+.layout-phone .outcome-card { padding: 26px 26px; gap: 12px; }
+.layout-phone .outcome-card li { grid-template-columns: 120px minmax(0, 1fr); }
+.layout-phone .condition { grid-template-columns: 150px minmax(0, 1fr); gap: 14px; padding: 12px 14px; }
+.layout-phone .conditions { padding: 18px 20px; }
+.layout-phone .people { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.layout-phone .person { height: 92px; font-size: 24px; }
+.layout-phone .timeline li { grid-template-columns: 130px minmax(0, 1fr); }
+.layout-phone .task { padding: 20px 24px; }
+.layout-phone .task p { font-size: 28px; }
+
+/* Tables keep their columns and fit the width: smaller cells, words may wrap. */
+.layout-phone .slide-body table { width: 100%; table-layout: auto; }
+.layout-phone .slide-body table th, .layout-phone .slide-body table td { padding: 10px 12px; font-size: 22px; overflow-wrap: anywhere; }
+.layout-phone .orders caption { font-size: 22px; }
+
+/* Choices and checks are tapped with a thumb. */
+.layout-phone .choices { flex-wrap: wrap; gap: 12px; }
+.layout-phone .choice { min-width: 0; height: auto; min-height: 72px; padding: 14px 24px; font-size: 26px; line-height: 1.35; }
+.layout-phone .checklist li { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 14px 16px; }
+.layout-phone .checklist .tick { width: 52px; height: 52px; }
+.layout-phone .checklist .not-yet { grid-column: 2; justify-self: start; font-size: 22px; padding: 8px 18px; }
+.layout-phone .copy-box { padding: 18px 20px; }
+.layout-phone .copy-btn { font-size: 24px; padding: 12px 28px; }
+.layout-phone .copy-text { font-size: 24px; }
+.layout-phone .verdict { font-size: 24px; padding: 12px 18px; }
+
+/* Code and the editor wrap instead of running off the side. */
+.layout-phone .code { font-size: 26px; padding: 20px 22px; overflow-wrap: anywhere; }
+.layout-phone .editor-text, .layout-phone .editor-input { font-size: 26px; }
+.layout-phone .editor-input { height: 200px; }
+.layout-phone .run-btn { font-size: 24px; height: 60px; }
+.layout-phone .chat-text { font-size: 24px; min-height: 0; }
+.layout-phone .next-card { padding: 22px 26px; }
+.layout-phone .next-title { font-size: 32px; }
+.layout-phone .data-note { margin-top: 20px; font-size: 24px; padding: 18px 22px; }
+
+/* Step flows (读资料 → 起草 → 检查 …) run top to bottom on the phone. */
+.layout-phone .flow { flex-direction: column; gap: 6px; }
+.layout-phone .flow-step { flex: none; flex-direction: row; justify-content: space-between; align-items: baseline; padding: 14px 20px; text-align: left; }
+.layout-phone .flow-arrow { transform: rotate(90deg); line-height: 1; }
+/* Long codes (SOURCE_DENIED, file names) break inside a table cell instead of squeezing its neighbours. */
+.layout-phone .slide-body table code, .layout-phone .slide-body table .mono { word-break: break-all; }

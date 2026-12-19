@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d15-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 15 · 一百万条，你只读二十条",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 15,
+    "lessonId": "ccdv-p-day-15",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-15.md 改成课堂口语；轮数、条数和占比都是演示用的假设值。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "读一条：从后往前找第一个不对的，再看它当时看到了什么",
+      "读一百万条：先分组找异常，再偏着抽，出错的、点踩的全留下",
+      "给失败贴标签、排个榜，条数和花费都要看，标签自己也要抽查"
+    ],
+    "quiz": [
+      {
+        "id": "q1-back",
+        "slideId": "back",
+        "question": "When reading a problematic agent trace, what is the best first step?",
+        "questionZh": "读一条有问题的 agent trace 时，最好的第一步是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Read every one of the turns in order, starting from the beginning of the trace",
+            "labelZh": "从头开始按顺序读每一轮。"
+          },
+          {
+            "id": "b",
+            "label": "Delete the trace and send the request again, to see whether it succeeds this time",
+            "labelZh": "删掉这条 trace，重试请求。"
+          },
+          {
+            "id": "c",
+            "label": "Work backwards to find the first turn that looks wrong",
+            "labelZh": "从最后往前找，找到第一个输出或工具调用看起来不对的轮次。"
+          },
+          {
+            "id": "d",
+            "label": "Check only how the final answer is worded, because that is what the customer saw",
+            "labelZh": "只检查最终答案的措辞。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "从后往前找，能找到第一个出错的那一轮，再去看模型当时看到了什么。从头顺序读又慢又容易被带偏，重试会丢掉证据，最终措辞只是结果。",
+        "explanationEn": "Working backwards from the end finds the first turn where things went wrong, and that is where to inspect what the model saw. Reading everything in order is slow and distracting, retrying loses the evidence, and the final wording is only the consequence."
+      },
+      {
+        "id": "q2-sample",
+        "slideId": "sample",
+        "question": "Which sampling policy is best for analysing quality problems in a high-volume agent service?",
+        "questionZh": "对一个高流量的 agent 服务，分析质量问题时哪种抽样策略最好？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep all failed, disliked, long-tail and low-scoring traces, plus a share of normal ones",
+            "labelZh": "出错、点踩、耗时或成本在长尾、评分低的全部保留，正常的按比例随机抽。"
+          },
+          {
+            "id": "b",
+            "label": "Keep a uniform random 1% of all traces and discard the rest, so that the sample stays fair",
+            "labelZh": "均匀随机保留全部 trace 的 1%，其余丢掉。"
+          },
+          {
+            "id": "c",
+            "label": "Keep only the traces that were recorded during the first hour of each day, every day",
+            "labelZh": "只保留每天第一个小时的 trace。"
+          },
+          {
+            "id": "d",
+            "label": "Keep only the traces of requests that succeeded, because those show how it should work",
+            "labelZh": "只保留成功的 trace。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "问题样本本来就少，纯随机抽样会被正常样本淹没。出问题的全量保留、正常的按比例抽，既保住该读的，又有对照基线。其余选项要么丢掉问题样本，要么没有代表性。",
+        "explanationEn": "Problem traces are rare, so uniform random sampling can bury them under normal traces. Keeping all problem traces and sampling normal ones preserves what needs to be read while keeping a baseline. The other options hide the problems or discard them."
+      },
+      {
+        "id": "q3-sawq",
+        "slideId": "saw",
+        "question": "An agent quotes the wrong refund policy at turn 4. What should you inspect first?",
+        "questionZh": "一个 agent 在第 4 轮引用了错误的退款政策。应该先检查什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The release date of the model and its position in public rankings.",
+            "labelZh": "模型的发布日期和它的市场排名。"
+          },
+          {
+            "id": "b",
+            "label": "Whether the system prompt contains a sentence that asks for accuracy.",
+            "labelZh": "系统提示里有没有写“请务必准确”。"
+          },
+          {
+            "id": "c",
+            "label": "The tone of the reply that the customer received in the last turn.",
+            "labelZh": "最后一轮回复用的语气。"
+          },
+          {
+            "id": "d",
+            "label": "The full input of that turn, with the retrieved text.",
+            "labelZh": "那一轮模型收到的完整输入，包括检索结果。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "多数看起来像模型犯错的情况，是输入里带了错的或缺的信息。先把那一轮的完整输入摆出来，再判断责任在检索还是在模型。",
+        "explanationEn": "Many apparent model mistakes come from wrong or missing information in the input. Look at the full input of that turn first, then decide whether retrieval or the model is at fault."
+      },
+      {
+        "id": "q4-loopq",
+        "slideId": "five",
+        "question": "A trace shows the same search tool called nine times in a row with nearly identical parameters. What does it suggest?",
+        "questionZh": "一条 trace 里，同一个搜索工具用几乎相同的参数连着调用了九次。这说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The cache hit rate of this task must be extremely high.",
+            "labelZh": "缓存命中率非常高。"
+          },
+          {
+            "id": "b",
+            "label": "The agent is stuck in a loop.",
+            "labelZh": "agent 卡在循环里了。"
+          },
+          {
+            "id": "c",
+            "label": "The customer must have sent the same message nine times in a row.",
+            "labelZh": "用户把同一句话发了九次。"
+          },
+          {
+            "id": "d",
+            "label": "The model is checking its answer nine times, which is normal behavior.",
+            "labelZh": "模型正在正常地核对答案。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "同一个工具、相近参数、连续多次，是循环的典型特征。它没有得到新信息，却一直在花 token。该查工具返回了什么，并给循环设上限。",
+        "explanationEn": "The same tool with nearly the same parameters many times in a row is the typical sign of a loop. No new information arrives while tokens are spent. Check what the tool returns and cap the loop."
+      },
+      {
+        "id": "q5-rankq",
+        "slideId": "rank",
+        "question": "Loops cause 15% of failures but most of the wasted cost. How should the team set priorities?",
+        "questionZh": "循环只占失败的 15%，却占了大部分浪费的成本。团队该怎么排优先级？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Always rank by the number of failures, because it is the simplest rule.",
+            "labelZh": "永远只按条数排序。"
+          },
+          {
+            "id": "b",
+            "label": "Weigh both count and cost.",
+            "labelZh": "同时看条数和花费。"
+          },
+          {
+            "id": "c",
+            "label": "Ignore the loops, because they are the rarest type of failure on the list.",
+            "labelZh": "忽略循环，因为它最少见。"
+          },
+          {
+            "id": "d",
+            "label": "Wait until loops also reach 43% of failures, and only then start to fix them.",
+            "labelZh": "等循环也涨到 43% 再处理。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "占比和成本是两个维度。条数少的类别可能单条非常贵，排优先级要把两列放在一起看。",
+        "explanationEn": "Share and cost are separate dimensions. A rare type of failure can be very expensive per trace, so look at both columns when setting priorities."
+      }
+    ],
+    "next": "Day 16 · 全是 200，却悄悄变差"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "一百万条",
+          "text": "欢迎回来。告警响了，你打开记录，一天，一百万条。你的时间，够读二十条。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "今天就学挑这二十条。下课你会看着一张表，说出哪个版本、哪个租户出了事，该翻哪几条。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "捞针",
+          "text": "从头开始读，那叫大海捞针。我们不捞，我们先把海水抽干一点。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "title": "一条记录，从哪儿读起",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "back-01",
+          "title": "九轮",
+          "text": "先学读一条。这个任务走了九轮，最后答错了。从第一轮开始读？你试试从后面往前点。"
+        },
+        {
+          "id": "back-02",
+          "title": "往前退",
+          "text": "第九轮错了，第八轮也错了，再往前。每一轮都问一句，到这儿还对吗？"
+        },
+        {
+          "id": "back-03",
+          "title": "找到头一个",
+          "text": "停。第四轮，头一个不对的就在这儿。后面那五轮，都是被它带歪的。"
+        }
+      ]
+    },
+    {
+      "id": "saw",
+      "title": "它当时看到了什么",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "saw-01",
+          "title": "先别骂模型",
+          "text": "第四轮，客户问企业版能不能退，它说能，30 天内。错了。你是不是想说，这模型真不靠谱？"
+        },
+        {
+          "id": "saw-02",
+          "title": "摆出来看",
+          "text": "你点开，看看它那一轮看到了什么。检索给它的，是个人版的政策。它照着念，一个字没念错。"
+        },
+        {
+          "id": "saw-03",
+          "title": "先疑输入",
+          "text": "记住这个顺序，先怀疑它看到的，再怀疑它。不然提示词改一百遍，还是错。"
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "title": "五个问题，挨个问",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "five-01",
+          "title": "前两个",
+          "text": "我们把它串成五句话。哪一轮开始歪的？它那时看到了什么？刚才这两句，你已经会了。"
+        },
+        {
+          "id": "five-02",
+          "title": "工具说了啥",
+          "text": "第三句，工具回了什么。空的、报错的、一大坨的、过期的，都能把后面带歪。"
+        },
+        {
+          "id": "five-03",
+          "title": "有没有转圈",
+          "text": "第四句，有没有转圈。同一个工具，差不多的参数，连着查了六遍，就是卡住了。"
+        },
+        {
+          "id": "five-04",
+          "title": "钱花在哪",
+          "text": "第五句，钱花在哪。一条四十轮的任务，常常两三轮就吃掉一大半。"
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "title": "怎么抽，才抽得到",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "sample-01",
+          "title": "真随机",
+          "text": "再来读一堆。这里四百条，坏的只有四条。你随机抽二十条，看看能抽到几条坏的？"
+        },
+        {
+          "id": "sample-02",
+          "title": "基本没有",
+          "text": "多按几次。是不是常常一条都没有？然后你就高高兴兴写，系统没问题。"
+        },
+        {
+          "id": "sample-03",
+          "title": "偏着抽",
+          "text": "换一种。报错的、点踩的、特别慢的，先全留下，再随便抽几条正常的做对照。这下，都在你手里了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。每天一百万条，点踩慢慢多了，告警一次没响。你只能读几十条，怎么找原因？"
+        }
+      ],
+      "practice": {
+        "id": "million",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。先分组缩小范围，再偏着抽。读的还是几十条，可条条有用。"
+          },
+          "wrong:first": {
+            "text": "最早那五十条，只能告诉你早起的客户过得怎么样。"
+          },
+          "wrong:random": {
+            "text": "刚才那二十条你也抽过了，抽到几条坏的？"
+          },
+          "wrong:wait": {
+            "text": "客户不一定会再告诉你，他可能直接走了。"
+          },
+          "other": {
+            "text": "人读不过来的时候，先让数据帮你把范围缩小。"
+          },
+          "revealed": {
+            "text": "答案是先分组，再从最异常的那组里偏着抽，出错和点踩的全留。"
+          }
+        }
+      }
+    },
+    {
+      "id": "rank",
+      "title": "先修哪一个",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "rank-01",
+          "title": "贴标签",
+          "text": "一千条失败的，每条贴个标签，数一数。检索没找到，最多，43%。先修它？"
+        },
+        {
+          "id": "rank-02",
+          "title": "换一列看",
+          "text": "你切到花费看看。转圈的只占 15%，可一条顶人家好多条，钱全烧在它身上。"
+        },
+        {
+          "id": "rank-03",
+          "title": "两列都看",
+          "text": "先修哪个，你心里有数了吧？再提醒一句，标签是机器贴的，也会贴错，抽几十条核对一下。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你来看这张表",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。上面是一整天的数据，两个版本，再按租户切开。先算，再下结论。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先算一个",
+          "text": "我先算一个。老版本一万八千次，拒绝 450 次，2.5%。新版本你来，340 除以两千。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格，写下你要翻哪些记录，为什么是它们。别写随便看看。"
+        }
+      ],
+      "practice": {
+        "id": "table",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "漂亮。一百万条，你缩到了一个版本、一个租户。剩下的，读二十条就够。"
+          },
+          "wrong:blank": {
+            "text": "还有没填的。没结论，就别急着去翻记录。"
+          },
+          "wrong:rate": {
+            "text": "再按一遍，340 除以 2,000，是多少？"
+          },
+          "wrong:who": {
+            "text": "看第二张表，330 次拒绝，落在谁头上？"
+          },
+          "wrong:pick": {
+            "text": "光看正常的，看不出问题。光看坏的，也没个对照。"
+          },
+          "wrong:ask": {
+            "text": "想想第四轮那件事，先看它看到了什么，还是先怪它？"
+          },
+          "other": {
+            "text": "先算比例，再找人。版本，租户，一层一层往下切。"
+          },
+          "revealed": {
+            "text": "这是老师的分析。你看，三句话，一条条都指着数字。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "随机最公平",
+          "text": "你听听这三句。第一句，随机抽最公平。看整体，行。找毛病，你得偏心一点。"
+        },
+        {
+          "id": "verify-02",
+          "title": "读了三条",
+          "text": "第二句，我读了三条，都是检索的问题。三条，是碰巧还是真的？先分组数一数。"
+        },
+        {
+          "id": "verify-03",
+          "title": "照着榜单修",
+          "text": "第三句，榜单出来了，照着修。标签贴歪了，你就认认真真，修了个不存在的问题。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。读一条，从后往前。读一堆，先分组再偏着抽。贴标签排个榜，条数和花费都看。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "域 3 学完了，又拿下一块。明天进调试，一切都是 200，回答却一天比一天差，你从哪一层查起？明天见。"
+        }
+      ]
+    }
+  ]
+}

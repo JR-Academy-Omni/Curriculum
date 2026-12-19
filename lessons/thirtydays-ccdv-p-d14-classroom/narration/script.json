@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d14-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 14 · 半夜三点，该叫醒谁",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 14,
+    "lessonId": "ccdv-p-day-14",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-14.md 改成课堂口语；耗时、比例和倍数都是演示用的假设值，叫人的线由团队自己定。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "告警对着客户的难受，不对着机器的难受，响了就要有人能动手",
+      "看预算烧得多快：几小时见底就叫人，慢慢烧就开张工单",
+      "质量也要有告警，还要按版本切开看，不然坏了没人通知你"
+    ],
+    "quiz": [
+      {
+        "id": "q1-wake",
+        "slideId": "wake",
+        "question": "Which alert is most appropriate to page an on-call engineer in the middle of the night?",
+        "questionZh": "哪条告警最适合在半夜叫醒值班工程师？",
+        "options": [
+          {
+            "id": "a",
+            "label": "One of the servers has been using more than 80% of its CPU for the last ten minutes",
+            "labelZh": "一台服务器的 CPU 使用率超过 80%。"
+          },
+          {
+            "id": "b",
+            "label": "The total number of log lines has doubled since the same hour of the previous day",
+            "labelZh": "日志总行数翻了一倍。"
+          },
+          {
+            "id": "c",
+            "label": "One single request took noticeably longer than the average request of the day",
+            "labelZh": "有一个请求比平均耗时更长。"
+          },
+          {
+            "id": "d",
+            "label": "Task completion is below target and will use up the error budget within hours",
+            "labelZh": "任务完成率低于目标，而且按现在的速度，几个小时内就会用完错误预算。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "叫人的告警应该对着用户能感受到的症状，并且有人能处理。任务完成率的错误预算快速消耗符合这一点。单台服务器 CPU 高、日志量翻倍、一次请求变慢，不一定是用户可见的问题。",
+        "explanationEn": "Pages should target symptoms that users feel and that someone can act on. A fast-burning error budget on the completion rate qualifies. A single high-CPU server, more log lines, or one slow request are not necessarily user-facing problems."
+      },
+      {
+        "id": "q2-drift",
+        "slideId": "drift",
+        "question": "A new model version was released to replace the old one. Error rate and latency look unchanged. Which monitoring practice is most likely to reveal a behavior change?",
+        "questionZh": "新版模型上线替换了旧版。错误率和延迟看起来都没变。哪种监控做法最可能发现行为变化？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Check only the average response time, because a change in behavior always makes requests slower",
+            "labelZh": "只看平均响应时间。"
+          },
+          {
+            "id": "b",
+            "label": "Compare the distributions of output length, refusals, tool calls and quality scores before and after",
+            "labelZh": "比较更新前后的输出长度、拒绝率、工具调用次数和在线质量评分的分布。"
+          },
+          {
+            "id": "c",
+            "label": "Count the total number of requests that the service received before and after the new version",
+            "labelZh": "统计请求总数。"
+          },
+          {
+            "id": "d",
+            "label": "Review the disk usage of the servers, since longer answers would take up more space there",
+            "labelZh": "检查服务器的磁盘使用。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "模型更新后，输出长度、拒绝率、工具调用次数、质量评分的分布可能变化，而错误率和延迟不变，所以要把更新前后的分布并排比较。平均响应时间、请求总数、磁盘使用都反映不了行为变化。",
+        "explanationEn": "After a model update, output length, refusal rate, tool call count and quality score distributions can shift without any change in error rate or latency, so they should be compared before and after the update. Average response time, request count and disk usage do not capture behavior changes."
+      },
+      {
+        "id": "q3-burnq",
+        "slideId": "burn",
+        "question": "The goal is that 99% of requests meet the target over 30 days. In the last hour, 10% missed it. What does this mean?",
+        "questionZh": "目标是 30 天内 99% 的请求达标。过去一小时有 10% 没达标。这说明什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is only one hour of data, so nothing needs to be done before the end of the month.",
+            "labelZh": "只有一小时的数据，所以在月底之前什么都不用做。"
+          },
+          {
+            "id": "b",
+            "label": "The goal has already failed, and it should be lowered to 90% as soon as possible.",
+            "labelZh": "目标已经失败，应该马上把它降到 90%。"
+          },
+          {
+            "id": "c",
+            "label": "The budget burns ten times too fast and lasts about three days.",
+            "labelZh": "预算的消耗速度是允许值的 10 倍，大约三天就会用完。"
+          },
+          {
+            "id": "d",
+            "label": "There is 90% of the budget left, which means that there is no risk at all right now.",
+            "labelZh": "预算还剩 90%，所以完全没有风险。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "允许 1% 不达标，现在是 10%，消耗速度是 10 倍。30 天的预算按这个速度约 3 天用完，应该马上处理，而不是等月底或降低目标。",
+        "explanationEn": "The budget allows 1% to miss the target, and 10% is ten times that rate. A 30-day budget would last about three days, so act now instead of waiting or lowering the goal."
+      },
+      {
+        "id": "q4-tailq",
+        "slideId": "tail",
+        "question": "Average latency looks fine, but some users complain about long waits. Which number should the team watch?",
+        "questionZh": "平均延迟看起来正常，但有些用户抱怨等很久。团队应该看哪个数？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The 95th and 99th percentile latency.",
+            "labelZh": "95 分位和 99 分位延迟。"
+          },
+          {
+            "id": "b",
+            "label": "The average latency over a whole month instead of a single day.",
+            "labelZh": "一个月的平均延迟。"
+          },
+          {
+            "id": "c",
+            "label": "The latency of the fastest request that was served on that day.",
+            "labelZh": "最快的那个请求的延迟。"
+          },
+          {
+            "id": "d",
+            "label": "The amount of memory that the servers use while they handle requests.",
+            "labelZh": "服务器的内存用量。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "平均值会掩盖长尾。高分位数才反映等得最久的那部分用户。把平均的时间拉长，只会更看不见长尾。",
+        "explanationEn": "An average hides the long tail, while high percentiles describe the users who wait the longest. Averaging over a longer period hides them even more."
+      },
+      {
+        "id": "q5-costq",
+        "slideId": "four",
+        "question": "The monthly bill is up 40%, but traffic is flat. What should the team look at first?",
+        "questionZh": "月账单涨了 40%，流量却没变。团队应该先看什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The CPU temperature of every server in the data center over the last month.",
+            "labelZh": "机房里每台服务器的 CPU 温度。"
+          },
+          {
+            "id": "b",
+            "label": "Switch to a smaller model at once, to bring the total down before asking why.",
+            "labelZh": "换一个更小的模型，先把总数压下来。"
+          },
+          {
+            "id": "c",
+            "label": "The shift schedule of the support team for the month in question.",
+            "labelZh": "客服团队这个月的排班表。"
+          },
+          {
+            "id": "d",
+            "label": "Cost by tenant, feature and route, and the cache hit rate.",
+            "labelZh": "按租户、功能和路由切开的成本，以及缓存命中率。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "成本失控通常出在某条路由、某个租户，或者缓存命中率下降。先切开看清楚是谁涨了，再决定怎么改。没找到原因就换模型，可能伤到质量又没修好问题。",
+        "explanationEn": "A cost jump usually comes from one route, one tenant or a lower cache hit rate. Break the cost down first. Switching models before knowing the cause can hurt quality without fixing it."
+      }
+    ],
+    "next": "Day 15 · 一百万条，你只读二十条"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "电话响了",
+          "text": "欢迎回来。半夜三点，值班电话响了。你爬起来一看，某台机器 CPU 有点高。没有客户受影响。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "今天讲怎么让该响的响，不该响的闭嘴。下课你会写出三条告警，可靠性一条，成本一条，质量一条。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "烟雾报警器",
+          "text": "有的告警像我家那个烟雾报警器，煎个蛋就叫。后来我把电池抠了。你想想，真着火那天怎么办？",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "four",
+      "title": "四块表，各看各的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "four-01",
+          "title": "可靠性",
+          "text": "先说看什么，四块表。第一块，可靠性，它还在好好干活吗？报错、截断、拒绝、工具失败，都看比例。"
+        },
+        {
+          "id": "four-02",
+          "title": "性能",
+          "text": "第二块，性能，客户等了多久。首个字多久出来，一共多久，一个任务转几圈。"
+        },
+        {
+          "id": "four-03",
+          "title": "成本",
+          "text": "第三块，成本，钱花哪儿了。按租户、按功能切开。成本失控，常常是一条路由出了事。"
+        },
+        {
+          "id": "four-04",
+          "title": "质量",
+          "text": "第四块，质量，答得对不对。前三块全绿，它也可能悄悄在往下掉。最该看，最没人看。"
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "title": "平均值会骗人",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "tail-01",
+          "title": "平均 4.8 秒",
+          "text": "来看一百个请求，平均 4.8 秒。听着还行吧？领导看了也点头。"
+        },
+        {
+          "id": "tail-02",
+          "title": "换个看法",
+          "text": "你切到 95 分位看看。三十秒。原来有十个人，对着转圈的图标，等了半分钟。"
+        },
+        {
+          "id": "tail-03",
+          "title": "记住长尾",
+          "text": "这十个人不会写邮件夸你平均值不错。所以别只看平均，看 95 分位、99 分位。"
+        }
+      ]
+    },
+    {
+      "id": "burn",
+      "title": "预算烧得多快",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "burn-01",
+          "title": "什么是预算",
+          "text": "定个目标，99% 的请求，八秒内出首个字。那剩下的 1%，就是允许你出错的额度，管一个月。"
+        },
+        {
+          "id": "burn-02",
+          "title": "拉一下",
+          "text": "你来拉。这一小时里，有百分之几没做到？看右边那根蜡烛，还能烧多久。"
+        },
+        {
+          "id": "burn-03",
+          "title": "20% 和 2%",
+          "text": "20% 没做到，是平时的二十倍，一天半就烧光，马上叫人。2% 呢，能撑十五天，开张工单，明天再说。"
+        }
+      ]
+    },
+    {
+      "id": "wake",
+      "title": "叫醒，还是明天再说",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wake-01",
+          "title": "一个问题",
+          "text": "现在你是排班的人。每来一件事，问自己一句，现在把人叫起来，他能做点什么吗？"
+        },
+        {
+          "id": "wake-02",
+          "title": "你来分",
+          "text": "叫醒他，开工单，还是放进周报？你来分。猜错了也没事，反正这回吵醒的不是你。"
+        },
+        {
+          "id": "wake-03",
+          "title": "异常用量",
+          "text": "有个租户一夜翻了八倍，这种别拖。要么他的程序疯了，要么钥匙被人偷了。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。告警写着，一小时 429 超过 100 次就叫人。每天凌晨三点准时响，可客户一点事没有。你来改，怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "page",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。看比例，看基线，再看客户难不难受。三样都对上，才配半夜打电话。"
+          },
+          "wrong:raise": {
+            "text": "凌晨是安静了，可白天真出事，它也不响了。"
+          },
+          "wrong:mute": {
+            "text": "这就是抠电池。真着火那天，谁知道？"
+          },
+          "wrong:weekly": {
+            "text": "周一看报表才发现，上周三晚上着过火。"
+          },
+          "other": {
+            "text": "同样 100 次，中午和凌晨是一回事吗？客户又在不在意？"
+          },
+          "revealed": {
+            "text": "答案是看比例、看基线，叫人的条件绑在客户感受得到的指标上。"
+          }
+        }
+      }
+    },
+    {
+      "id": "drift",
+      "title": "换了模型，什么都没报警",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "drift-01",
+          "title": "一切正常",
+          "text": "换了个新版本的模型。报错没涨，耗时没变，平均回复长度，也一样。没事了？"
+        },
+        {
+          "id": "drift-02",
+          "title": "并排看",
+          "text": "你把新旧两个版本叠在一起看。看最右边，多出来一撮特别长的。平均值没动，两头都翘起来了。"
+        },
+        {
+          "id": "drift-03",
+          "title": "比的是形状",
+          "text": "所以换了版本，要比的是整个形状。长度、拒绝率、调了几次工具、评分，前后摆在一起看。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写三条告警",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。给工单助手写三条告警。每条都要说清楚，看什么，到什么程度，叫醒以后先干嘛。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写质量那条。新版本的评分通过率，比这七天的基线低 5 个点，连着 30 分钟，就叫人。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格，写你们自己最该有的那条。想想上次出事，是告警先响的，还是客户先骂的？"
+        }
+      ],
+      "practice": {
+        "id": "alerts",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这三条我敢设。响的每一次，都有人知道该干嘛。"
+          },
+          "wrong:blank": {
+            "text": "空着的那格，就是半夜最吵的那个。"
+          },
+          "wrong:rel": {
+            "text": "固定的次数，高峰和凌晨意思完全不一样。换成比例看看。"
+          },
+          "wrong:cost": {
+            "text": "总数涨了，然后呢？你得看得出是谁花的。"
+          },
+          "wrong:qual": {
+            "text": "报错不动，不代表答得对。质量这条，要看评分。"
+          },
+          "wrong:slice": {
+            "text": "新版本那一小股，混进总数里就淡了。"
+          },
+          "wrong:first": {
+            "text": "调查一下，半夜三点你让他调查什么？给他一个能马上做的动作。"
+          },
+          "other": {
+            "text": "想象你自己刚被叫醒，眼睛还没睁开，这句话能照着做吗？"
+          },
+          "revealed": {
+            "text": "这是老师写的。你看，每条后面都跟着一个动作。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "多多益善",
+          "text": "你听听这三句。第一句，告警多配点，保险。天天响，响一个月，就没人看了。"
+        },
+        {
+          "id": "verify-02",
+          "title": "质量不好量",
+          "text": "第二句，质量不好量，先不配了。粗糙的评分，也比没有强。它是唯一会告诉你变差了的。"
+        },
+        {
+          "id": "verify-03",
+          "title": "总数没事",
+          "text": "第三句，灰度期间总数没事。你忘啦？新版本才占一点点，坏了也冲淡了。回滚条件，一样要按版本看。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。告警对着客户的难受。看预算烧得多快。质量也要报警，按版本看。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "明天，告警真响了。一天一百万条记录，你只有时间读二十条，读哪二十条？明天见，今晚别开着手机睡。"
+        }
+      ]
+    }
+  ]
+}

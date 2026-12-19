@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d13-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 13 · 200 不等于答对了",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 13,
+    "lessonId": "ccdv-p-day-13",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-13.md 改成课堂口语；日志里的数字是演示用的假设值。缓存字段的含义按官方 Prompt caching 文档讲。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "200 只说明请求回来了：停止原因、用量、版本，也要一起记下来",
+      "一次任务一条 trace，编号要跟着跨服务传下去，线索才不断",
+      "元数据全记，全文抽样还要受控，密钥永远不进日志"
+    ],
+    "quiz": [
+      {
+        "id": "q1-envelopes",
+        "slideId": "envelopes",
+        "question": "A support agent returns HTTP 200 for every request, yet customers complain that some answers end mid-sentence. Which field would most directly reveal this in telemetry?",
+        "questionZh": "一个客服 agent 的每个请求都返回 HTTP 200，但客户抱怨有些回答在句子中间就断了。遥测里的哪个字段最能直接看出这一点？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The total response time of each request, measured from start to finish",
+            "labelZh": "总响应时间"
+          },
+          {
+            "id": "b",
+            "label": "The stop_reason on each model call",
+            "labelZh": "每次模型调用记录的 stop_reason"
+          },
+          {
+            "id": "c",
+            "label": "The tenant label that shows which customer sent the request",
+            "labelZh": "租户标签"
+          },
+          {
+            "id": "d",
+            "label": "The number of times that the request was retried by the SDK",
+            "labelZh": "重试次数"
+          }
+        ],
+        "answer": "b",
+        "explanation": "回答在半句话里被截断，是输出被截断，会体现在 stop_reason（例如 max_tokens）上，而 HTTP 状态码仍是 200。响应时间、租户标签和重试次数都看不出截断。",
+        "explanationEn": "A response cut off mid-sentence is a truncated output, shown by a stop_reason such as max_tokens, while the HTTP status stays 200. Response time, tenant and retry count do not show truncation."
+      },
+      {
+        "id": "q2-tree",
+        "slideId": "tree",
+        "question": "An agent calls an internal order API during a task, but engineers cannot see what happened inside that API on the task's trace. What is the most likely instrumentation gap?",
+        "questionZh": "一个 agent 在任务中调用了内部订单 API，但工程师在这个任务的 trace 上看不到 API 内部发生了什么。最可能缺了什么埋点？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The model identifier is not logged",
+            "labelZh": "没有记录模型标识"
+          },
+          {
+            "id": "b",
+            "label": "Full response text is not stored",
+            "labelZh": "没有保存回复全文"
+          },
+          {
+            "id": "c",
+            "label": "The sampling rate is set too low",
+            "labelZh": "采样率设得太低"
+          },
+          {
+            "id": "d",
+            "label": "The trace ID is not propagated across the service boundary",
+            "labelZh": "trace ID 没有跨服务边界传递"
+          }
+        ],
+        "answer": "d",
+        "explanation": "trace ID 没有跨服务传递，下游服务产生的 span 就接不到这条 trace 上，线索在调用处断掉。记录模型标识或存全文都接不上下游 span；采样率低会丢整条 trace，而不是只断一处。",
+        "explanationEn": "When the trace ID is not passed to the downstream service, spans created there cannot be attached to the task's trace, and the trail ends at the call. Logging the model identifier or storing full text does not connect downstream spans, and a low sampling rate would drop whole traces rather than break one."
+      },
+      {
+        "id": "q3-cacheq",
+        "slideId": "read",
+        "question": "After a release, cost per request jumps. Cache reads fall to zero and cache writes rise. Which other field helps you find the cause fastest?",
+        "questionZh": "一次发布后，单次请求的成本突然上涨。缓存读取降到零，缓存写入上升。哪个字段最能帮你快速找到原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The prompt and tool set version on each request.",
+            "labelZh": "每个请求的提示词版本和工具集版本。"
+          },
+          {
+            "id": "b",
+            "label": "The browser model that the customer used to open the chat window.",
+            "labelZh": "客户浏览器的型号。"
+          },
+          {
+            "id": "c",
+            "label": "The number of characters in the question that the customer typed.",
+            "labelZh": "客户问题的字符数。"
+          },
+          {
+            "id": "d",
+            "label": "The data center where the server that sent the request is located.",
+            "labelZh": "服务器所在的机房。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "缓存命中要求前缀完全一致。版本字段能指出哪次改动动了前缀，缓存读写字段说明从什么时候开始失效。其他几项都和前缀无关。",
+        "explanationEn": "A cache hit needs an identical prefix. The version fields show which change altered it, and the cache fields show when hits stopped. The other items have no effect on the prefix."
+      },
+      {
+        "id": "q4-sizeq",
+        "slideId": "fields",
+        "question": "The input of an agent grows sharply after one tool call. Which field on the tool call would show why?",
+        "questionZh": "一次工具调用之后，agent 的输入突然变大。工具调用上的哪个字段能说明原因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The length of the name that was given to the tool.",
+            "labelZh": "工具名字的长度。"
+          },
+          {
+            "id": "b",
+            "label": "The day of the week on which the tool was called.",
+            "labelZh": "调用发生在星期几。"
+          },
+          {
+            "id": "c",
+            "label": "The size of the result.",
+            "labelZh": "返回结果的大小。"
+          },
+          {
+            "id": "d",
+            "label": "The name of the developer who originally wrote the tool.",
+            "labelZh": "工具作者的姓名。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "工具返回的内容会原样进入上下文。返回大小能一眼看出某次调用塞回来一大块内容，下一轮输入就跟着涨。",
+        "explanationEn": "The result goes into the context, so a very large result makes the next input grow. Recording its size shows this at once."
+      },
+      {
+        "id": "q5-secretq",
+        "slideId": "text",
+        "question": "A tool call includes an access token in its parameters. How should it be logged?",
+        "questionZh": "一次工具调用的参数里带着访问令牌。日志该怎么记？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Remove the token before anything is written to the log.",
+            "labelZh": "写日志之前就把令牌去掉。"
+          },
+          {
+            "id": "b",
+            "label": "Log it as it is, and let only the on-call engineers read the log.",
+            "labelZh": "原样记下来，只给值班的人看。"
+          },
+          {
+            "id": "c",
+            "label": "Log it for now, and clean up all of the stored tokens once at the end of each month.",
+            "labelZh": "先记下来，到月底统一清理。"
+          },
+          {
+            "id": "d",
+            "label": "Log it only for requests that failed, because those are the ones that engineers read.",
+            "labelZh": "只在出错的请求里记录它。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "密钥永远不进日志。限制权限、事后清理、只在出错时记录，都意味着它已经落盘过。正确做法是落盘前过滤掉。",
+        "explanationEn": "Secrets never go into logs. Restricted access, later cleanup or logging only failures all mean the token was stored. Filter it out before writing."
+      }
+    ],
+    "next": "Day 14 · 半夜三点，该叫醒谁"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "全是绿的",
+          "text": "欢迎回来。看板上一片绿，全是 200。可客服群已经炸了，客户说回答只有半句。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "今天讲记什么。下课你会有一张字段表，哪些要记，哪些要打码，哪些碰都不能碰。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "体温计",
+          "text": "只看状态码，就像量体温只看体温计亮没亮。亮了，没坏。那他发不发烧呢？不知道。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "envelopes",
+      "title": "四个信封，都写着 200",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "envelopes-01",
+          "title": "看外面",
+          "text": "来，桌上四个信封。外面盖的章一模一样，200，成功。你觉得里面都是好消息？"
+        },
+        {
+          "id": "envelopes-02",
+          "title": "拆开看",
+          "text": "你一个一个拆。半句话的，拒绝了的，绕了十二圈才回来的。只有一封，是真的答好了。"
+        },
+        {
+          "id": "envelopes-03",
+          "title": "章在里面",
+          "text": "所以光记外面的章没用。里面那行停止原因，才告诉你它是怎么停下来的。"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "title": "一次模型调用，记四组",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "fields-01",
+          "title": "是谁",
+          "text": "那记什么呢？分四组，好记。第一组，是谁。模型、提示词版本、工具集版本，出了事能对上是哪次改动。"
+        },
+        {
+          "id": "fields-02",
+          "title": "用了多少",
+          "text": "第二组，用了多少。输入、输出，还有缓存写了多少、读了多少。账单就靠它。"
+        },
+        {
+          "id": "fields-03",
+          "title": "怎么停的",
+          "text": "第三组，怎么停的。停止原因、重试几次、最后的状态码，再加一个请求编号，找官方帮忙时要用。"
+        },
+        {
+          "id": "fields-04",
+          "title": "替谁花的",
+          "text": "第四组，多久，替谁。首个字等了多久，一共多久，哪个租户，哪个功能。月底老板问钱花哪儿了，你就翻这里。"
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "title": "一次任务，一棵树",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "tree-01",
+          "title": "根在这儿",
+          "text": "再来看怎么串起来。客户问一句话，是树根。下面挂着每一轮模型、每一次工具。"
+        },
+        {
+          "id": "tree-02",
+          "title": "断了",
+          "text": "你看订单服务那儿，断了。只知道调用发出去，八秒后回来。这八秒里干了什么？一片黑。"
+        },
+        {
+          "id": "tree-03",
+          "title": "传下去",
+          "text": "你点一下，把 trace 编号传过去。亮了吧？原来有七秒，卡在一条慢查询上。"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "title": "全文，记不记",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "text-01",
+          "title": "最有用也最敏感",
+          "text": "吵得最凶的来了。客户和模型说的原话，记不记？查问题特别有用，可里面有邮箱，有订单，有人家的委屈。"
+        },
+        {
+          "id": "text-02",
+          "title": "你来分",
+          "text": "你来分三堆。全都记，抽一点记还要锁起来，还有永远别记。想清楚再放。"
+        },
+        {
+          "id": "text-03",
+          "title": "分层",
+          "text": "这就叫分层。考试里看到把所有对话全文都记下来方便排查，又有隐私要求，基本就是错的。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。有个客户签了零数据保留，研发说，全文都记下来，方便排查，存 90 天。你怎么定？"
+        }
+      ],
+      "practice": {
+        "id": "zdr-log",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。这个客户的内容一个字不留，排查靠编号，别人家的照样查得动。"
+          },
+          "wrong:restrict": {
+            "text": "锁得再紧，它也已经落在你硬盘上了。人家要的是不留。"
+          },
+          "wrong:delete": {
+            "text": "那这 90 天呢？第一天就已经违约了。"
+          },
+          "wrong:nothing": {
+            "text": "怕噎着就不吃饭了。别的客户出了事，你拿什么查？"
+          },
+          "other": {
+            "text": "抓住一句话，他的内容不能留，不是谁的都不能记。"
+          },
+          "revealed": {
+            "text": "答案是这个租户只记元数据，加一个不含内容的编号。别的租户分层记。"
+          }
+        }
+      }
+    },
+    {
+      "id": "read",
+      "title": "两天的记录，放一起看",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "read-01",
+          "title": "昨天",
+          "text": "给你看两条记录，同一种请求，昨天和今天的。昨天这条，八千六百个 token 是从缓存里读的，便宜。"
+        },
+        {
+          "id": "read-02",
+          "title": "翻到今天",
+          "text": "你翻到今天。读缓存，零。写缓存，八千八。钱一下就上去了，可状态码，还是 200。"
+        },
+        {
+          "id": "read-03",
+          "title": "对上是谁",
+          "text": "再往上看一行，提示词版本，十四变成了十五。破案了，新版动了开头，缓存全废。就靠这两行字段。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写你的字段表",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。给工单助手写一张字段表，六格。每一格，都想一想半夜被叫醒的那个人。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写一条，工具调用。除了名字和耗时，我还记返回大小。查一张订单回来 61,000 字节，一眼就知道不对。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格自己写。你们现在的日志，缺哪个字段？别写都挺好，真的都挺好，你不会来上这课。"
+        }
+      ],
+      "practice": {
+        "id": "fields",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张表能用了。明天定告警，每一条都从这里面拿。"
+          },
+          "wrong:blank": {
+            "text": "还空着呢。没记下来的东西，出事那天谁也变不出来。"
+          },
+          "wrong:model": {
+            "text": "只有状态码和耗时？那半句话的回答，你永远发现不了。"
+          },
+          "wrong:tool": {
+            "text": "参数里可能带着令牌。记之前，先把它滤掉。"
+          },
+          "wrong:trace": {
+            "text": "各记各的，线索到服务门口就断了。编号得跟着走。"
+          },
+          "wrong:body": {
+            "text": "想想那些原话里有什么，谁能看，放多久？"
+          },
+          "wrong:zdr": {
+            "text": "这个客户要的是内容不留。加密了，也还是留了。"
+          },
+          "other": {
+            "text": "拿一个问题去试它，这个字段，将来能回答什么？"
+          },
+          "revealed": {
+            "text": "这是老师的表。每个字段后面，都有一个它要回答的问题。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "都是绿的",
+          "text": "你听听这三句。第一句，全是 200，没问题。截断、拒绝、绕圈，哪个不是 200？"
+        },
+        {
+          "id": "verify-02",
+          "title": "先都记着",
+          "text": "第二句，先全文都记着，以后再说。以后，就是客户的律师来找你说。"
+        },
+        {
+          "id": "verify-03",
+          "title": "名字随便",
+          "text": "第三句，字段名各写各的。三个服务三种叫法，到时候你先写半天转换。OpenTelemetry 有统一的名字，照着用。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。200 不等于答对了。一次任务一条 trace，编号传到底。元数据全记，全文受控，密钥不碰。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "字段有了，咱们明天拿它来叫人。半夜三点，什么事值得把人从床上拽起来，什么事不值得？明天见。"
+        }
+      ]
+    }
+  ]
+}

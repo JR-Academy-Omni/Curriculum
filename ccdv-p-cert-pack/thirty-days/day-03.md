@@ -62,7 +62,7 @@
 
 **steps-02 · 第一组：API 的基本功**
 
-第一条，Messages API 是无状态的。每次请求都要带完整的历史，对话状态归你自己管。第二条，工具调用循环。stop_reason 是 tool_use 的时候，你要去执行工具，把结果用 tool_result 送回去，一直循环，直到 stop_reason 变成 end_turn。第三条，停止原因。end_turn、max_tokens、tool_use、stop_sequence、pause_turn、refusal，这六个你要认得，每个代表什么、拿到以后怎么处理，都要讲得出来。域 2 的整个可靠性考点，会建立在这一条上。
+第一条，Messages API 是无状态的。每次请求都要带完整的历史，对话状态归你自己管。第二条，工具调用循环。stop_reason 是 tool_use 的时候，你要去执行工具，把结果用 tool_result 送回去，一直循环，直到 stop_reason 变成 end_turn。第三条，停止原因。end_turn、max_tokens、tool_use、stop_sequence、pause_turn、refusal、model_context_window_exceeded，这七个你要认得，每个代表什么、拿到以后怎么处理，都要讲得出来。域 2 的整个可靠性考点，会建立在这一条上。
 
 第四条，结构化输出。用 schema 约束输出，工具参数用 strict。
 

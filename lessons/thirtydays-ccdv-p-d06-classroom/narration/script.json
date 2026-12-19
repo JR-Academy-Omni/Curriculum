@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d06-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 6 · 这件事，要不要上 agent",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 6,
+    "lessonId": "ccdv-p-day-06",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-06.md 改成课堂口语；路径统计、分支数和限流额度都是练习用的假设值。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "从最简单的往上加：一次调用，再工作流，最后才是 agent",
+      "收回还是放开，看数据：走哪条路、花多少钱、在哪儿出错，三样一起看",
+      "只动有数据支持的那一段：其余保持固定，小流量先跑，不退步再放量"
+    ],
+    "quiz": [
+      {
+        "id": "q1-ladder",
+        "slideId": "ladder",
+        "question": "A team's order-processing agent follows an identical seven-step sequence for almost every order. Traces show occasional skipped steps and a cost per order that varies threefold. Which change best addresses both symptoms?",
+        "questionZh": "某团队的订单处理 agent，几乎每一单都走同样的七步。追踪显示它偶尔跳步，单笔成本能差三倍。哪项改动最能同时解决这两个问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Give the agent a stronger model so that it skips fewer of the seven steps.",
+            "labelZh": "换更强的模型，让它少跳步。"
+          },
+          {
+            "id": "b",
+            "label": "Turn the sequence into a code-driven workflow with model calls only where language matters.",
+            "labelZh": "把固定顺序改成代码驱动的工作流，只在需要理解语言的步骤各调一次模型。"
+          },
+          {
+            "id": "c",
+            "label": "Add a second agent that checks whether the first agent has skipped any of the steps.",
+            "labelZh": "再加一个 agent，检查第一个有没有跳步。"
+          },
+          {
+            "id": "d",
+            "label": "Increase the maximum number of agent turns.",
+            "labelZh": "提高 agent 的最大轮数。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "几乎每个订单都走同样的七步，说明这个顺序是代码而不是决策。写成工作流后顺序固定，不会跳步，成本也可预测。换更强的模型、加一个检查用的 agent 都是加成本却没动根因，放宽轮数只会让成本区间更大。",
+        "explanationEn": "When the steps are the same for nearly every order, the sequence is code, not a decision. A code-driven workflow makes the order fixed, so skipped steps disappear and cost becomes predictable. A stronger model and a checker agent add cost without fixing the cause, and more turns only widens the cost range."
+      },
+      {
+        "id": "q2-loosenq",
+        "slideId": "loosen",
+        "question": "Which production finding best supports handing one step of a fixed workflow to the model?",
+        "questionZh": "下面哪条线上数据，最能支持把固定流程里的某一步交给模型？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Rules keep growing, yet many unusual cases still end with a person.",
+            "labelZh": "规则越加越多，仍有大量特例走不下去、转给人工。"
+          },
+          {
+            "id": "b",
+            "label": "More than 90% of all tasks follow exactly the same path through the system.",
+            "labelZh": "超过九成的任务走同一条路径。"
+          },
+          {
+            "id": "c",
+            "label": "Cost per task has become more predictable over the last month of traffic.",
+            "labelZh": "最近一个月，单个任务的成本更稳定了。"
+          },
+          {
+            "id": "d",
+            "label": "Several people on the team feel that an agent sounds more advanced.",
+            "labelZh": "同事觉得 agent 听起来更先进。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "规则不断增加仍覆盖不了特例，说明路径事先写不全，才值得让模型判断。路径统一、成本稳定都指向保持固定，听起来先进不是依据。",
+        "explanationEn": "Rules that keep growing and still miss cases show that the path cannot be written in advance. A shared path and stable cost both favour a fixed flow, and sounding advanced is not evidence."
+      },
+      {
+        "id": "q3-scale",
+        "slideId": "scale",
+        "question": "A design review notes that the architecture depends on a recently released feature of the Claude API. The company also needs to run on a cloud platform and has a zero data retention agreement. What should the team check before committing to the design?",
+        "questionZh": "设计依赖一项刚发布的 Claude API 功能。公司还要在某个云平台上运行，并签了零数据保留协议。定稿之前该核对什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whether the feature has a catchy name in the platform's documentation.",
+            "labelZh": "平台文档里，这项功能的名字是否好记。"
+          },
+          {
+            "id": "b",
+            "label": "Nothing, because every platform releases each feature at the same time as the Anthropic API.",
+            "labelZh": "什么都不用查，各平台和 Anthropic API 同时上线功能。"
+          },
+          {
+            "id": "c",
+            "label": "Only whether the model has a larger context window on the target platform.",
+            "labelZh": "只看目标平台上模型的上下文窗口是不是更大。"
+          },
+          {
+            "id": "d",
+            "label": "Whether the feature exists on that platform and works under zero data retention.",
+            "labelZh": "这项功能在目标平台上有没有，在零数据保留下能不能用。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "各平台的功能上线时间、可用的 beta 和配额管理可能不同，需要平台替你存状态的功能，在零数据保留下也可能用不了。所以定稿前这两件事都要核对，窗口大小和这两条约束无关。",
+        "explanationEn": "Feature availability can differ across platforms, and features that need stored state may be unavailable under zero data retention. Both must be checked before committing; the context window is a different question."
+      },
+      {
+        "id": "q4-noisy",
+        "slideId": "tenants",
+        "question": "One tenant's nightly batch uses almost the whole organization rate limit, and small tenants start getting 429 errors. What fixes this most directly?",
+        "questionZh": "一个租户夜里跑批量，几乎用光了整个组织的限流额度，小租户开始收到 429。最直接的办法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "More frequent retries in the clients of the small tenants that are failing.",
+            "labelZh": "让小租户在客户端更频繁地重试。"
+          },
+          {
+            "id": "b",
+            "label": "A stronger model for every tenant, so that each request needs fewer turns.",
+            "labelZh": "给所有租户换一个更强的模型。"
+          },
+          {
+            "id": "c",
+            "label": "A separate limit for each tenant, plus one overall limit.",
+            "labelZh": "给每个租户单独设上限，外面再加一个总上限。"
+          },
+          {
+            "id": "d",
+            "label": "Asking the small tenants that see errors to use the product only during the day.",
+            "labelZh": "让出错的小租户改到白天再用。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "问题是一个租户占掉了共用额度。每个租户有自己的上限，大客户就只能用自己那一份。更频繁的重试会让限流更严重，换模型和改时间都没碰到原因。",
+        "explanationEn": "One tenant is using up a shared limit, so each tenant needs its own cap. Faster retries make rate limiting worse, and a new model or a new schedule leaves the cause in place."
+      },
+      {
+        "id": "q5-detour",
+        "slideId": "traces",
+        "question": "Detours are 2% of tasks but 44% of failures. The team has not read those traces yet. What should it do next?",
+        "questionZh": "绕路的任务只占 2%，却占了失败的 44%。团队还没看过这些追踪。下一步该做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ignore them, because only 2% of the tasks are affected in any given month.",
+            "labelZh": "忽略它们，因为只占 2%。"
+          },
+          {
+            "id": "b",
+            "label": "Rewrite the whole system as a single model call before the next release.",
+            "labelZh": "马上把整个系统重写成一次调用。"
+          },
+          {
+            "id": "c",
+            "label": "Read those traces and find out why they detour.",
+            "labelZh": "抽读这些追踪，弄清楚为什么会绕路。"
+          },
+          {
+            "id": "d",
+            "label": "Double the token budget for the tasks that take a detour so they can finish.",
+            "labelZh": "给绕路的任务加一倍预算。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "原因还不知道，先读追踪。可能是检索缺内容，也可能真的需要现场决策，两种情况的修法完全不同。重写或加预算都是在没有依据的时候动手。",
+        "explanationEn": "The cause is unknown, so read the traces first. Missing knowledge and a real need for runtime decisions call for different fixes. A rewrite or a bigger budget acts without evidence."
+      }
+    ],
+    "next": "Day 7 · 上下文是行李箱，别塞满"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "先退一步",
+          "text": "欢迎回来。前面一直在讲怎么拆、怎么接，今天退一步问一句，这件事，到底要不要上 agent？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "下课你会有一份判断，看着一组线上统计，说清楚哪一段该收回来，哪一段可以放开。考试问的就是这个。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "装修",
+          "text": "选重了有多贵？就像为了挂一幅画，请了一支装修队。画是挂上去了，账单你不太敢看。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "ladder",
+      "title": "三层台阶",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "ladder-01",
+          "title": "第一层",
+          "text": "先记一个顺序，从最简单的往上加。第一层，一次调用。分类、抽取、写摘要，一进一出，最便宜，也最好验。"
+        },
+        {
+          "id": "ladder-02",
+          "title": "第二层",
+          "text": "第二层，工作流。先干什么后干什么，你的代码说了算。每一步都能单独测。"
+        },
+        {
+          "id": "ladder-03",
+          "title": "第三层",
+          "text": "第三层才是 agent，下一步走哪儿，模型自己定。路能走很远，可花多少钱、走多久，你事先说不准。"
+        },
+        {
+          "id": "ladder-04",
+          "title": "台阶要钱",
+          "text": "你每上一层，就多交出去一点控制权。所以要有理由才往上走，理由只有一个，路真的要到现场才知道。"
+        }
+      ]
+    },
+    {
+      "id": "signals",
+      "title": "收回来，还是放开",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "signals-01",
+          "title": "系统在跑了",
+          "text": "更难的是系统已经在跑了。该收回成固定流程，还是该放开给模型？别凭感觉，看信号。"
+        },
+        {
+          "id": "signals-02",
+          "title": "你来分",
+          "text": "这六条，都是线上能看到的。你来判断，哪条说明该收回，哪条说明该放开。"
+        },
+        {
+          "id": "signals-03",
+          "title": "收紧一点",
+          "text": "分完你会发现一个规律。路都一样，就收回来。路怎么写都写不全，才放开。"
+        }
+      ]
+    },
+    {
+      "id": "tenants",
+      "title": "大客户一来，别人就没得用",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "tenants-01",
+          "title": "先看额度",
+          "text": "规模大了，还有别的麻烦。假设你们的限流，每分钟一共 1,000 次请求，一百多个客户一起用。"
+        },
+        {
+          "id": "tenants-02",
+          "title": "跑批量",
+          "text": "夜里有个大客户跑批量，一分钟发了 900 次。来，你点一下。剩下那些小客户，什么都没做错，一片 429。"
+        },
+        {
+          "id": "tenants-03",
+          "title": "加个桶",
+          "text": "再点一下，给每个客户一个自己的桶，最多 50 次。大客户再怎么灌，也只能用自己那一份。"
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "另外三条约束",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "scale-01",
+          "title": "换平台",
+          "text": "除了多客户，还有三条要过一遍。第一条，平台。同一个功能，在 Bedrock 和 Google Cloud 上，上线时间可能不一样，先查再用。"
+        },
+        {
+          "id": "scale-02",
+          "title": "零数据保留",
+          "text": "第二条，零数据保留。需要平台替你存东西的功能，很可能就用不了。题干里一出现合规两个字，先排除，再比较。"
+        },
+        {
+          "id": "scale-03",
+          "title": "模型分层",
+          "text": "第三条，模型分层。分类用小模型，难的推理用大模型。但你要记得，每多一个模型，就多一套评估要养。"
+        }
+      ]
+    },
+    {
+      "id": "traces",
+      "title": "看一组路径统计",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "traces-01",
+          "title": "先看占比",
+          "text": "来，咱们真看一组。假设这个月跑了 2,000 个任务，按走的路分三堆。第一堆 1,860 个，占 93%，走的全是同一条路。"
+        },
+        {
+          "id": "traces-02",
+          "title": "再看钱",
+          "text": "换成钱来看。绕路的只有 40 个，才占 2%，可账单里它占了 11%。平均数一看，根本看不出来。"
+        },
+        {
+          "id": "traces-03",
+          "title": "最后看失败",
+          "text": "再换成失败。主路 100 个里错一个多，绕路的 100 个里错 60 个。你看，毛病全窝在这一小堆里。"
+        },
+        {
+          "id": "traces-04",
+          "title": "结论要具体",
+          "text": "所以别只写五个字，改成工作流。要写，前两条路固定下来，绕路的 40 条，先翻追踪，看它为什么绕。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "换你来。这个工单助手放养了一个月，94% 的任务走同样三步，钱忽高忽低，错都出在选知识源那一步。第一件事做什么？"
+        }
+      ],
+      "practice": {
+        "id": "tighten",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。三个信号都指着同一个方向，收回来，而且只收该收的那一段。"
+          },
+          "wrong:budget": {
+            "text": "钱加上去了，它照样乱走，照样选错，只是账单更厚了。"
+          },
+          "wrong:single": {
+            "text": "政策都不查了，拿什么回客户？这是把一个问题换成更大的问题。"
+          },
+          "wrong:tools": {
+            "text": "它就是挑花了眼才选错的，你又给它端上来几盘。再想想。"
+          },
+          "other": {
+            "text": "先看 94% 这个数，它在告诉你，这几步是代码，还是决策？"
+          },
+          "revealed": {
+            "text": "答案是把常见三步固定下来，只在追踪支持的地方留着选择权。路都一样，那就是代码，不是决策。"
+          }
+        }
+      }
+    },
+    {
+      "id": "loosen",
+      "title": "放开，也只放一小步",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "loosen-01",
+          "title": "反过来看",
+          "text": "再看一个反方向的。假设退款流程写死了 14 条分支，每个月还在加，可还是有 18% 的单子走不下去，最后转人工。"
+        },
+        {
+          "id": "loosen-02",
+          "title": "放哪一步",
+          "text": "信号到了，该放开。可放哪一步？你点点看，这五步里，哪一步敢交给模型？"
+        },
+        {
+          "id": "loosen-03",
+          "title": "钱不放",
+          "text": "只放中间那一步，让它判断这个例外该走哪条路。真正退钱的手，还是固定流程和审批。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写一份判断",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。就用刚才那组统计，2,000 个任务，三堆路径。写一份判断，有人问你凭什么，你拿得出来。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写一条，占比。1,860 除以 2,000，93%，超过九成。有算式，有结论，别人就没法跟你抬杠。"
+        },
+        {
+          "id": "practice-03",
+          "title": "怎么上线",
+          "text": "最后两格别省，其他的不动，再写清楚小流量怎么比。填完叫我。"
+        }
+      ],
+      "practice": {
+        "id": "verdict",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这份判断站得住。有算式，有范围，还有退路。你们组谁看了都能照着做。"
+          },
+          "wrong:blank": {
+            "text": "还空着几格。一份没写完的判断，开会的时候最吃亏。"
+          },
+          "wrong:share": {
+            "text": "只说很多，别人会问，多少？写成算式，谁都能验。"
+          },
+          "wrong:fail": {
+            "text": "主路错的个数看着也不少，可它基数大。换成比例再看一眼。"
+          },
+          "wrong:move": {
+            "text": "动得太大了。数据只支持那一段，别的先别碰。"
+          },
+          "wrong:detour": {
+            "text": "还不知道它为什么绕，就先动手了？也许只是政策库里缺了一篇文章。"
+          },
+          "wrong:ship": {
+            "text": "一次全切，要是退步了，连跟谁比都不知道。"
+          },
+          "other": {
+            "text": "想想开会的时候，对面那个人一定会问，你凭什么？"
+          },
+          "revealed": {
+            "text": "这是老师写的一份。你看它每一条，后面都跟着一个数。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "更智能",
+          "text": "看看这三句。第一句，用 agent 更智能。更智能不是理由，路要到现场才知道，这才是理由。"
+        },
+        {
+          "id": "verify-02",
+          "title": "平均成本",
+          "text": "第二句，平均成本挺正常的。平均数最会藏事儿，你把路拆开，再看每一条。"
+        },
+        {
+          "id": "verify-03",
+          "title": "全部重写",
+          "text": "第三句，干脆全部重写吧。看到这种选项，先按住自己的手。哪一段有数据，就只动哪一段。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。从最简单的往上加。收回还是放开，看路径、看钱、看失败。只动有数据支持的那一段，小流量先跑。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "今天没什么新名词，考的是判断力。明天讲上下文，窗口再大也是个行李箱，塞满了你拖不动。明天见。"
+        }
+      ]
+    }
+  ]
+}

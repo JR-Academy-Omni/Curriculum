@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d11-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 11 · 改一个字，也算一次发布",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 11,
+    "lessonId": "ccdv-p-day-11",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-11.md 改成课堂口语；评估条数、灰度时长和投诉数都是演示用的假设值。模型标识的固定规则按官方文档 Model IDs and versioning 讲。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "MCP 服务器是生产依赖：有清单、有超时、用当事人的权限，不用万能账号",
+      "工具说明也是提示词：改一句，模型的行为就可能变，一样要过评估",
+      "一次只动一样，先评估、再灰度、到线自动回滚，旧版本随时切得回来"
+    ],
+    "quiz": [
+      {
+        "id": "q1-identity",
+        "slideId": "identity",
+        "question": "A team runs an agent that calls a remote MCP server on behalf of individual users. Which design best follows least privilege?",
+        "questionZh": "某团队的 agent 代表不同用户调用远程 MCP 服务器。哪种设计最符合最小权限？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use tokens scoped to the acting user, so downstream systems apply that user's permissions",
+            "labelZh": "用限定在当前用户范围内的令牌认证，下游看到的就是这个用户的权限。"
+          },
+          {
+            "id": "b",
+            "label": "The agent uses a single service account with broad permissions for all users",
+            "labelZh": "所有用户共用一个权限很大的服务账号。"
+          },
+          {
+            "id": "c",
+            "label": "The agent uses the MCP server owner's personal token and relies on the prompt to avoid sensitive data",
+            "labelZh": "用 MCP 服务器所有者的个人令牌，靠提示词避开敏感数据。"
+          },
+          {
+            "id": "d",
+            "label": "The agent skips authentication for read-only tools to reduce latency",
+            "labelZh": "只读工具跳过认证，减少延迟。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "agent 代表用户操作时，令牌要按用户划定范围，下游才能按这个用户的权限放行。万能服务账号会让任何用户通过 agent 看到不该看的数据；个人令牌加提示词约束不是访问控制；跳过认证等于没有控制。",
+        "explanationEn": "Production MCP calls made on behalf of a user should carry credentials scoped to that user, so downstream permissions apply. A broad service account lets any user reach data they should not see. A personal token and a prompt instruction are not access control, and skipping authentication removes the control entirely."
+      },
+      {
+        "id": "q2-roadq",
+        "slideId": "road",
+        "question": "A new prompt version passed the offline evaluation. What is the safest next step?",
+        "questionZh": "新版提示词通过了离线评估。最安全的下一步是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Switch all of the traffic at once late at night, when the fewest people are online.",
+            "labelZh": "在深夜一次切换全部流量，用户最少。"
+          },
+          {
+            "id": "b",
+            "label": "Delete the old version right away, so that nobody confuses the two of them.",
+            "labelZh": "直接删掉旧版本，免得混淆。"
+          },
+          {
+            "id": "c",
+            "label": "Give it a small share of live traffic beside the old version.",
+            "labelZh": "先给它一小部分真实流量，和旧版并排比。"
+          },
+          {
+            "id": "d",
+            "label": "Wait for another month and see whether anyone on the team raises an objection.",
+            "labelZh": "再等一个月，看看有没有人反对。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "离线评估只能代表评估集。小比例灰度让新旧版本在真实流量上并排比较，出问题影响也小。一次全切没有对比，删掉旧版本就没法回滚。",
+        "explanationEn": "Offline results only cover the evaluation set. A small canary compares both versions on real traffic and limits the damage. A full switch allows no comparison, and deleting the old version removes the way back."
+      },
+      {
+        "id": "q3-rest",
+        "slideId": "rest",
+        "question": "A tool call to an internal order service times out. What should the agent loop do?",
+        "questionZh": "调用内部订单服务的工具超时了。agent 循环应该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Retry silently in a loop until the service responds",
+            "labelZh": "在循环里静默重试，直到服务有响应。"
+          },
+          {
+            "id": "b",
+            "label": "End the whole task and discard the conversation",
+            "labelZh": "结束整个任务，丢掉对话。"
+          },
+          {
+            "id": "c",
+            "label": "Fill in a plausible order status so that the conversation can continue",
+            "labelZh": "填一个看起来合理的订单状态，让对话继续。"
+          },
+          {
+            "id": "d",
+            "label": "Return a clear error with is_error set, so the model can adapt or tell the user",
+            "labelZh": "把清楚的错误作为工具结果返回，带上 is_error，让模型换个办法或如实告诉用户。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "工具失败要把清楚的错误作为工具结果带 is_error 交还给模型，让它换办法或如实告诉用户。无限静默重试会让循环挂住，丢弃任务浪费工作，编造订单状态会给用户错误信息。",
+        "explanationEn": "A tool failure should be handed back to the model as a clear error result with is_error, which lets it choose another path or report the problem. Silent infinite retries hang the loop, discarding the task wastes work, and inventing a status gives the user false information."
+      },
+      {
+        "id": "q4-descq",
+        "slideId": "words",
+        "question": "A developer adds two sentences to a tool description. Unit tests pass. What should happen before release?",
+        "questionZh": "开发者给一个工具的说明加了两句话。单元测试都通过了。发布前该做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Release it directly, because no code logic was changed by the edit.",
+            "labelZh": "直接发布，因为没有改动任何代码逻辑。"
+          },
+          {
+            "id": "b",
+            "label": "Run the evaluation set, because the model reads the description.",
+            "labelZh": "在评估集上跑一遍，因为模型会读到这段说明。"
+          },
+          {
+            "id": "c",
+            "label": "Ask one more developer to check the grammar and spelling of the new text.",
+            "labelZh": "只请另一位开发者检查语法和错别字。"
+          },
+          {
+            "id": "d",
+            "label": "Give the tool a new name at the same time, so that the model notices the edit.",
+            "labelZh": "给这个工具换一个新名字，好让模型注意到。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "工具说明会进入模型的上下文，可能改变它什么时候调用、怎么调用。单元测试看不出这种变化，要用评估集。同时改名等于又多动了一样。",
+        "explanationEn": "The description goes into the context and can change when and how the tool is called. Unit tests do not show that, so use the evaluation set. Renaming the tool adds a second change."
+      },
+      {
+        "id": "q5-cohort",
+        "slideId": "canary",
+        "question": "A canary gets 5% of traffic. The overall error rate barely moves, yet customers on the new version complain. What was missed?",
+        "questionZh": "灰度版本拿到 5% 的流量。总体错误率几乎没动，可新版本上的客户在投诉。漏看了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A larger model that would hide the problem from these customers.",
+            "labelZh": "更大的模型。"
+          },
+          {
+            "id": "b",
+            "label": "Metrics split by version.",
+            "labelZh": "按版本分开的指标。"
+          },
+          {
+            "id": "c",
+            "label": "An overall average that is recalculated and shown once every hour.",
+            "labelZh": "每小时一次的总体平均值。"
+          },
+          {
+            "id": "d",
+            "label": "A longer system prompt that covers the cases customers complained about.",
+            "labelZh": "更长的系统提示。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "新版本只占 5%，它的变化会被另外 95% 冲淡。新旧版本各看一行才看得出差别，总体平均算得再勤也一样被稀释。",
+        "explanationEn": "With only 5% of traffic, the new version is diluted by the other 95%. One line per version shows the gap, while an overall average hides it however often it is refreshed."
+      }
+    ],
+    "next": "Day 12 · 回答错了，先查检索"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "改一个字",
+          "text": "欢迎回来。今天讲一件很多人吃过亏的事。代码一行没动，测试全绿，线上的回答却变了。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "下课你会写出一页发布单，给工单助手换模型。怎么把关，先放多少，坏了怎么退，都写在上面。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "装修师傅",
+          "text": "你请人来换个灯泡，他顺手把水管也改了。第二天厨房漏水，他说，灯是亮的呀。我们今天就不当这种师傅。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "plugin",
+      "title": "电脑上的插件，生产里的依赖",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "plugin-01",
+          "title": "在你电脑上",
+          "text": "先说 MCP 服务器。在你自己电脑上，它就是个插件，装上去多几个工具，真香。"
+        },
+        {
+          "id": "plugin-02",
+          "title": "到了生产",
+          "text": "你点一下生产环境。它会宕机，会变慢，会改接口，还能碰到客户的真数据。跟数据库是一类东西。"
+        },
+        {
+          "id": "plugin-03",
+          "title": "要有清单",
+          "text": "所以第一条很朴素，连了哪些、什么版本、有哪些工具，写成清单放进仓库。有人问你，十秒钟答得上来。"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "title": "工具说明，也是提示词",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "words-01",
+          "title": "它会读的",
+          "text": "工具的名字、说明、参数，模型全都会读。你改的不是注释，是它看到的话。"
+        },
+        {
+          "id": "words-02",
+          "title": "加两句试试",
+          "text": "来，给查订单这个工具，好心多加两句说明。你点一下，看右边这八个问题，哪些开始多查一次？"
+        },
+        {
+          "id": "words-03",
+          "title": "一样过评估",
+          "text": "代码没动，测试全绿，调用多了，账单厚了。所以改工具说明，跟改提示词一样，要过评估。"
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "用谁的身份去查",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "identity-01",
+          "title": "万能账号",
+          "text": "再来看身份。图省事，给 agent 一个管理员账号。你点一下，看看租户 A 的客服，能看到什么？"
+        },
+        {
+          "id": "identity-02",
+          "title": "换成本人",
+          "text": "全看见了，别人家的订单也在里面。换成代表他本人的令牌，下游只给他该看的。"
+        },
+        {
+          "id": "identity-03",
+          "title": "一句话",
+          "text": "记住，权限要在下游那一头守住。提示词里写别看，不算锁。"
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "title": "还有三件小事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rest-01",
+          "title": "要有超时",
+          "text": "工具卡了二十秒，用户就陪着干等。每次调用都要有超时，失败了带上 is_error 交回去，让模型换条路。"
+        },
+        {
+          "id": "rest-02",
+          "title": "要审过",
+          "text": "第三方的服务器，它说的话会进你的上下文。接之前先审，接上以后，也当外来的话听。"
+        },
+        {
+          "id": "rest-03",
+          "title": "别全挂上",
+          "text": "工具别全挂上，用得着的再加载。你用好几个平台的话，再写张对照表，改一处，查几处。"
+        }
+      ]
+    },
+    {
+      "id": "switches",
+      "title": "一次动几样",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "switches-01",
+          "title": "四样东西",
+          "text": "一个应用的表现，由四样东西定。提示词、模型、工具、检索的内容。哪样动了，都可能变。"
+        },
+        {
+          "id": "switches-02",
+          "title": "你来发布",
+          "text": "你来当发布的人。想动哪几样就打开，然后按发布。第二天投诉来了，看你说不说得清，是谁的锅。"
+        },
+        {
+          "id": "switches-03",
+          "title": "只动一样",
+          "text": "现在只开一个再发一次。你看，一下就清楚了。这是今天最值钱的一句，一次只动一样。"
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "title": "上线的五步",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "road-01",
+          "title": "排个顺序",
+          "text": "一次改动，怎么安安稳稳走到线上？五步，打乱了，你来排。"
+        },
+        {
+          "id": "road-02",
+          "title": "条件先写好",
+          "text": "第四步要多说一句。推进和回滚的条件，白天就写好。半夜两点，谁都不该临场发挥。"
+        },
+        {
+          "id": "road-03",
+          "title": "版本要固定",
+          "text": "模型标识也要固定。从 4.6 这一代起，官方的标识本身就是固定版本。老一点的短别名，会悄悄指到新快照。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。你们周三一次发了两样，换了模型，还改了工具说明。第二天退款拒绝率涨了，谁的锅？以后怎么避免？"
+        }
+      ],
+      "practice": {
+        "id": "two-changes",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。分开发，或者分得开地退。出了事，一查就知道找谁。"
+          },
+          "wrong:reviewers": {
+            "text": "十个人看，代码也都是对的。行为变了，光看改动看不出来。"
+          },
+          "wrong:dashboard": {
+            "text": "看板能告诉你涨了，说不出是谁干的。再看看哪个能把两样拆开？"
+          },
+          "wrong:askmodel": {
+            "text": "它连你昨天发了版都不知道，只会编一个听着很像的理由。"
+          },
+          "other": {
+            "text": "问题出在两样绑在了一起，哪个选项能把它们拆开？"
+          },
+          "revealed": {
+            "text": "答案是分开发，或者能各自回滚，每样都过评估集。别的办法都只是看得更清楚，没拆开。"
+          }
+        }
+      }
+    },
+    {
+      "id": "canary",
+      "title": "先放一小股",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "canary-01",
+          "title": "看总数",
+          "text": "先放 5% 的流量给新版本。你看总的拒绝率，10.4%，跟平时的 10% 差不多，好像没事？"
+        },
+        {
+          "id": "canary-02",
+          "title": "按版本切开",
+          "text": "你点一下，按版本分开看。老的 10%，新的 18%，快翻倍了。刚才是被那 95% 给冲淡了。"
+        },
+        {
+          "id": "canary-03",
+          "title": "自动退",
+          "text": "到线就自动切回老版本，不用等谁批准。而且要一起退，模型退了，提示词没退，那是谁都没测过的组合。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写一页发布单",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。给工单助手换一个模型版本，写一页发布单。把关、灰度、回滚，一格一格来。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写一条，把关。40 条硬线用例一条都不许错，比如没审批不许往外发邮件。这种没得商量。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一格",
+          "text": "最后一格问你，退回去要一起退哪几样？很多人写到这儿才发现，还真没想过。"
+        }
+      ],
+      "practice": {
+        "id": "release",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张单子我敢签字。什么时候进，什么时候退，半夜不用打电话问人。"
+          },
+          "wrong:blank": {
+            "text": "还空着几格。发布单上的空格，就是出事时的沉默。"
+          },
+          "wrong:what": {
+            "text": "一次动了几样？坏了你分得清是谁吗？"
+          },
+          "wrong:gate": {
+            "text": "差不多是多少？写成数字，机器才能替你把关。"
+          },
+          "wrong:canary": {
+            "text": "步子太大了。先让一小股走过去，看看桥结不结实。"
+          },
+          "wrong:look": {
+            "text": "新版本才占 5%，混在总数里，它坏了你也看不见。"
+          },
+          "wrong:back": {
+            "text": "看情况，就是没人敢按。写死三个指标，到线就退。"
+          },
+          "other": {
+            "text": "这一格，想想出事那天，看这张单子的人能不能直接照着做。"
+          },
+          "revealed": {
+            "text": "这是老师写的一页。你看，全是数字，没有一个形容词。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "只是文字",
+          "text": "你听这三句。第一句，就改了几个字，不用测。那几个字，模型可是一个一个读进去的。"
+        },
+        {
+          "id": "verify-02",
+          "title": "晚上全切",
+          "text": "第二句，晚上人少，一次全切过去。人少，出错的样本也少，第二天早上才炸。"
+        },
+        {
+          "id": "verify-03",
+          "title": "退了一半",
+          "text": "第三句，模型退回去了，没事了。提示词呢？只退一半，更吓人。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。MCP 服务器当生产依赖管。工具说明也是提示词，改了要过评估。一次只动一样，随时退得回来。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "明天讲知识库。客户问退款期限，它张口就说 14 天，其实是 30 天。咱们当一回侦探，看错在哪一段。明天见。"
+        }
+      ]
+    }
+  ]
+}

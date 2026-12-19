@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d08-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 8 · 失败也分好几种",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 8,
+    "lessonId": "ccdv-p-day-08",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-08.md 改成课堂口语；10,000 次调用的分布和 10 秒预算是演示用的假设值。拒绝之后的处理按官方文档 Refusals and fallback 讲。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "失败有两层：先看状态码，再看 200 里面的 stop_reason",
+      "先问一句，同样的请求再来一次，结果会变吗：会变才重试，不会变就换做法",
+      "重试要守规矩：退避加抖动、听 retry-after、只留一层、别超过用户能等的时间"
+    ],
+    "quiz": [
+      {
+        "id": "q1-again",
+        "slideId": "again",
+        "question": "A client calls the API and receives a 400 invalid_request_error because a required field is missing. The team's wrapper retries it with exponential backoff and jitter up to five times. What is the right behavior?",
+        "questionZh": "客户端调用 API，因为缺一个必填字段收到 400 invalid_request_error。团队的封装代码用带抖动的指数退避重试，最多五次。正确的做法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep the retries, since backoff with jitter always succeeds in the end.",
+            "labelZh": "继续重试，退避加抖动最后总会成功。"
+          },
+          {
+            "id": "b",
+            "label": "Retry on a backup platform, because the primary platform is rejecting it.",
+            "labelZh": "换到备用平台重试，因为主平台在拒绝它。"
+          },
+          {
+            "id": "c",
+            "label": "Do not retry; fix the request, because it will fail again.",
+            "labelZh": "不重试，先把请求改对，因为同样的请求还会失败。"
+          },
+          {
+            "id": "d",
+            "label": "Retry once after reading the retry-after header.",
+            "labelZh": "读一下 retry-after 响应头，再重试一次。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "400 说明请求本身有问题，等多久结果都一样，重试只是浪费额度。备用平台也会拒绝同样有问题的请求；retry-after 用来对付限流，对 400 没有意义。",
+        "explanationEn": "A backup platform will reject the same malformed request, and retry-after is meant for rate limits, not for a malformed request."
+      },
+      {
+        "id": "q2-stack",
+        "slideId": "stack",
+        "question": "A request passes through the SDK (default retries enabled), an application wrapper configured for three retries, and a gateway configured for three retries. During a brief overload, request volume to the API multiplies. What is the best fix?",
+        "questionZh": "一个请求先经过 SDK（默认重试开着），再经过设了三次重试的应用封装，还有设了三次重试的网关。一次短暂过载里，打向 API 的请求成倍增加。最好的修法是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Let one layer own retries, limit the others, and keep a time budget.",
+            "labelZh": "选一层负责重试，其余关掉或限制，并设一个总时间预算。"
+          },
+          {
+            "id": "b",
+            "label": "Raise the retry count at the gateway so it absorbs more errors.",
+            "labelZh": "把网关的重试次数加大，让它吸收更多错误。"
+          },
+          {
+            "id": "c",
+            "label": "Add a fourth retry layer in a queue service.",
+            "labelZh": "在队列服务里再加第四层重试。"
+          },
+          {
+            "id": "d",
+            "label": "Remove all of the idempotency keys, since they are what causes the duplicate requests.",
+            "labelZh": "去掉所有幂等键，因为是它们造成了重复请求。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "多层重试会相互相乘，一个失败的请求会在服务最吃力的时候变成几十次调用，所以只留一层负责重试，并设超时预算。增加层数或次数只会更糟；幂等键是防止重复副作用的，不是造成重复请求的原因。",
+        "explanationEn": "Stacked retry layers multiply each other, so one failing request can become dozens of calls at the moment the service is struggling. Only one layer should retry, within a time budget. More layers or higher counts make it worse, and idempotency keys protect against duplicate side effects rather than causing them."
+      },
+      {
+        "id": "q3-refuse",
+        "slideId": "inside",
+        "question": "A request returns HTTP 200 with stop_reason \"refusal\". What is the right first step?",
+        "questionZh": "一个请求返回 HTTP 200，stop_reason 是 \"refusal\"。正确的第一步是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Resend the identical request to the same model until it gives an answer.",
+            "labelZh": "把一模一样的请求再发给同一个模型，直到它回答。"
+          },
+          {
+            "id": "b",
+            "label": "Treat the response as a success and store the empty reply on the customer's ticket.",
+            "labelZh": "当成成功，把空回复存进工单。"
+          },
+          {
+            "id": "c",
+            "label": "Wait for the time given in the retry-after header and then send it once more.",
+            "labelZh": "等 retry-after 写的时间过去，再发一次。"
+          },
+          {
+            "id": "d",
+            "label": "Read the category in stop_details, then choose a path for it.",
+            "labelZh": "读 stop_details 里的类别，再选对应的处理路径。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "拒绝是一次正常响应，不是故障，等多久都不会变。先看类别，再决定换备用模型、改提示词还是转人工。retry-after 是限流时才看的。",
+        "explanationEn": "A refusal is a normal response, so waiting does not change it. The category tells you whether to use a fallback model, change the prompt or hand over to a person. The retry-after header belongs to rate limits."
+      },
+      {
+        "id": "q4-jitterq",
+        "slideId": "jitter",
+        "question": "After an overload, every client retries at exactly 1, 2 and 4 seconds, and the service goes down again each time. What should be added?",
+        "questionZh": "过载之后，所有客户端都精确地在第 1、2、4 秒重试，服务每次都再次被打垮。该加什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "More retries for every client, until the service is able to absorb the load.",
+            "labelZh": "更多次重试，直到服务接得住。"
+          },
+          {
+            "id": "b",
+            "label": "A random jitter on each wait.",
+            "labelZh": "给每次等待加一点随机抖动。"
+          },
+          {
+            "id": "c",
+            "label": "A fixed retry every second for all of the clients at the same time.",
+            "labelZh": "所有客户端统一改成每秒重试一次。"
+          },
+          {
+            "id": "d",
+            "label": "Smaller requests, so that they arrive at the service more quickly.",
+            "labelZh": "把请求改小，好让它们更快到达。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "问题在于大家同时回来。随机抖动把重试错开，刚恢复的服务才撑得住。增加次数和统一间隔都会让冲击更集中。",
+        "explanationEn": "The clients come back together. Jitter spreads the retries out so that a recovering service can cope. More retries or one shared interval keep the spikes."
+      },
+      {
+        "id": "q5-budgetq",
+        "slideId": "budget",
+        "question": "A feature must answer within 10 seconds. Each call takes about 4 seconds, with waits of 1 and then 2 seconds between attempts. How many retries fit?",
+        "questionZh": "某功能必须在 10 秒内给出答复。每次调用约 4 秒，两次尝试之间先等 1 秒、再等 2 秒。最多放得下几次重试？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Two retries, because the waits between attempts are short.",
+            "labelZh": "两次，只要等待够短。"
+          },
+          {
+            "id": "b",
+            "label": "One retry.",
+            "labelZh": "一次。"
+          },
+          {
+            "id": "c",
+            "label": "Three retries, because that is a common default in client libraries.",
+            "labelZh": "三次，这是常见的默认值。"
+          },
+          {
+            "id": "d",
+            "label": "No retry at all, because any second attempt goes past the limit.",
+            "labelZh": "一次都不行，任何重试都会超时。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "一次重试是 4 加 1 加 4，共 9 秒，放得下。两次就是 4 加 1 加 4 加 2 加 4，共 15 秒，超过预算，应该改走备用做法。",
+        "explanationEn": "One retry takes 4 + 1 + 4 = 9 seconds and fits. Two take 4 + 1 + 4 + 2 + 4 = 15 seconds and do not, so the feature should switch to its fallback behaviour instead."
+      }
+    ],
+    "next": "Day 9 · 变差，但别倒下"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "进域 2",
+          "text": "欢迎回来。今天进域 2，占 20%，整张卷子最重的一块。第一课，先把失败分清楚。"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "下课你手里会有七个桶。一次调用回来，是好是坏，该丢哪个桶，下一步干什么，清清楚楚。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "电梯按钮",
+          "text": "你看过有人等电梯，一直猛按按钮吗？好多系统就是这么重试的。电梯没快，按钮先坏了。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "信封一层，信里一层",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "layers-01",
+          "title": "看信封",
+          "text": "一次调用回来，像收到一封信。信封上是状态码，429、529、400，一眼就看得到。"
+        },
+        {
+          "id": "layers-02",
+          "title": "拆开看",
+          "text": "可信封写着 200，不代表信里是好消息。拆开看 stop_reason，可能写到一半被截断了，也可能它拒绝了。"
+        },
+        {
+          "id": "layers-03",
+          "title": "只看信封的人",
+          "text": "你们的监控要是只数非 200，截断和拒绝就全隐身了。看板一片绿，客户在骂人。"
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "title": "再来一次，会变吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "again-01",
+          "title": "一个问题",
+          "text": "这么多种，怎么记？不用背。只问一个问题，同样的请求，等一会儿再发一次，结果会变吗？"
+        },
+        {
+          "id": "again-02",
+          "title": "你来分",
+          "text": "来，八封信，一封一封拆。会变的丢左边，再发一百次也一样的丢右边。"
+        },
+        {
+          "id": "again-03",
+          "title": "看规律",
+          "text": "分完你看，左边全是对面太忙，右边全是信的内容本身。忙可以等，内容得自己改。"
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "title": "200 里面的四种情况",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "inside-01",
+          "title": "截断",
+          "text": "右边这几种，各有各的治法。截断，是你给的输出上限不够。加上限，接着写，或者让它写短点。"
+        },
+        {
+          "id": "inside-02",
+          "title": "拒绝",
+          "text": "拒绝呢，先读 stop_details，看它是哪一类。官方支持换一个备用模型再试，也可以转人工。就是别原样再发给同一个。"
+        },
+        {
+          "id": "inside-03",
+          "title": "暂停和工具",
+          "text": "这两个根本不是失败。pause_turn，原样带回去让它接着干。tool_use，是它在等你干活呢。"
+        }
+      ]
+    },
+    {
+      "id": "jitter",
+      "title": "别一起回来",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "jitter-01",
+          "title": "一起退避",
+          "text": "该重试的，也有讲究。过载了，大家都说等 1 秒、2 秒、4 秒再来。你看，到点了，又一起来了。"
+        },
+        {
+          "id": "jitter-02",
+          "title": "错开",
+          "text": "点一下，加点抖动，每个人随机错开一点。服务才喘得过气。"
+        },
+        {
+          "id": "jitter-03",
+          "title": "听人家的",
+          "text": "要是响应里写着 retry-after，就照它说的等。人家都告诉你几点开门了，别提前来砸门。"
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "一个请求，变成 48 个",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "stack-01",
+          "title": "三层都重试",
+          "text": "再来看一个很常见的事故。SDK 自己会试三次，你的代码外面又包了三次，网关也来三次。"
+        },
+        {
+          "id": "stack-02",
+          "title": "乘起来",
+          "text": "猜猜最坏是多少？不是加，是乘。3 乘 4 乘 4，一个请求，打出去 48 次。偏偏还是在人家最忙的时候。"
+        },
+        {
+          "id": "stack-03",
+          "title": "留一层",
+          "text": "你来关。只留一层负责重试，其他都关掉，看数字怎么掉下来。"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "用户等得起几次",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "budget-01",
+          "title": "十秒",
+          "text": "还有一个上限，是用户的耐心。假设这个功能 10 秒内要给答复，一次调用 4 秒。"
+        },
+        {
+          "id": "budget-02",
+          "title": "排一排",
+          "text": "你加一次重试看看，4 加 1 加 4，9 秒，刚好。再加一次，15 秒，人早走了。"
+        },
+        {
+          "id": "budget-03",
+          "title": "怎么办",
+          "text": "超了就别硬试，直接走备用的做法，给个简单点的答复。这个明天细讲。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。你看，一个生成报告的服务，收到 200，里面写着 max_tokens，代码就把原样的请求再发三遍。该怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "max-tokens",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。它没坏，只是纸不够长。换张长点的纸，或者写短一点。"
+          },
+          "wrong:count": {
+            "text": "一百次也是一百份写到一半的报告。再想想，是什么没变？"
+          },
+          "wrong:backoff": {
+            "text": "退避是对付忙的。它回了 200，一点都不忙。看看信里写了什么。"
+          },
+          "wrong:backup": {
+            "text": "上限是你自己给的，换谁来写，纸都是那么长。"
+          },
+          "other": {
+            "text": "信封是 200，拆开看 stop_reason，它在告诉你什么不够了？"
+          },
+          "revealed": {
+            "text": "答案是不再原样重发，去提高上限、接着写，或者让它写短一点。截断不是故障。"
+          }
+        }
+      }
+    },
+    {
+      "id": "logs",
+      "title": "翻一周的日志",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "logs-01",
+          "title": "一万次",
+          "text": "咱们翻一周日志，假设一共 1 万次。有 600 次进了重试，你点开看看里面都是什么。"
+        },
+        {
+          "id": "logs-02",
+          "title": "一半是白试",
+          "text": "限流和过载，300 次，该重试。另外 300 次，截断、拒绝、请求写错了，试几遍都没用。"
+        },
+        {
+          "id": "logs-03",
+          "title": "九百次",
+          "text": "每个试三遍，就是 900 次白打的调用。好多团队第一次数完，都不太想说话。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "七个桶，各干什么",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。七个桶，每个桶写一句下一步。最容易的两个，成功和等工具，我先不说，你顺手填掉。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一个",
+          "text": "我先写限流这个，读 retry-after，等够了再来。你看，是一个具体动作，不是处理一下。"
+        },
+        {
+          "id": "practice-03",
+          "title": "写完",
+          "text": "写的时候一直问自己那句话，再来一次会变吗？填好了叫我。"
+        }
+      ],
+      "practice": {
+        "id": "buckets",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "七个桶都有了着落。以后半夜告警响，你先问掉进哪个桶，就不慌了。"
+          },
+          "wrong:blank": {
+            "text": "还有桶是空的。线上没写动作的桶，最后都会掉进无限重试。"
+          },
+          "wrong:tool": {
+            "text": "它在等你呢，这是正常流程，不是失败。"
+          },
+          "wrong:limit": {
+            "text": "马上再发，只会再撞一次墙。人家在响应头里写了几秒以后再来。"
+          },
+          "wrong:over": {
+            "text": "过载的时候，最怕大家一起回来。间隔和错开，都想到了吗？"
+          },
+          "wrong:cut": {
+            "text": "纸不够长，再写一遍还是不够长。"
+          },
+          "wrong:refuse": {
+            "text": "同一个模型，同一句话，答案不会变。先看看它为什么拒绝。"
+          },
+          "wrong:bad": {
+            "text": "信写错了，寄一百遍也是错的。先改信。"
+          },
+          "other": {
+            "text": "拿不准就回到那个问题，同样的请求再来一次，会变吗？"
+          },
+          "revealed": {
+            "text": "这是老师填的七个桶。你重点看截断和拒绝，它们的状态码都是 200。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "只看信封",
+          "text": "听几句耳熟的。第一句，都是 200，没问题啊。你拆开看了吗？"
+        },
+        {
+          "id": "verify-02",
+          "title": "统统重试",
+          "text": "第二句，反正失败了就重试三次。哪种失败？这三次里，可能两次是白花钱。"
+        },
+        {
+          "id": "verify-03",
+          "title": "每层都加",
+          "text": "第三句，多包一层重试，更保险。保险到 48 次，人家就真起不来了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。两层都要看，状态码和 stop_reason。再来一次会变才重试。重试要退避、要错开、只留一层。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "那要是人家真起不来了呢？等多久都没用呢？明天讲怎么变差，但不倒下。明天见。"
+        }
+      ]
+    }
+  ]
+}

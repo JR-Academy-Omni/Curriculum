@@ -82,7 +82,7 @@ B 是加大力度，限制访问权限，并没有改变内容已经落盘这个
 ```text
 span: model_call（挂在根 span 下，第 3 轮）
 model: 模型标识 B    prompt_version: v14    toolset_version: v6
-input_tokens: 9,200    output_tokens: 420
+input_tokens: 600    output_tokens: 420
 cache_write_tokens: 0    cache_read_tokens: 8,600
 stop_reason: end_turn
 ttft_ms: 900    total_ms: 4,100
@@ -91,7 +91,7 @@ request_id: （平台返回的请求 ID）
 tenant: A    feature: refund    route: ticket-reply
 ```
 
-第一件事：缓存。这次请求的缓存读取是 8,600，输入是 9,200，也就是说大部分前缀是命中的，成本和延迟都友好。假设下一天的记录里，缓存读取突然变成 0，缓存写入变成了 8,800，而且 prompt_version 从 v14 变成了 v15。你立刻能猜到：新版本动了前缀，缓存全部失效，有人在系统提示的开头加了一段东西。这就是缓存诊断字段的用处：把「命中率掉了」这件事，对应到「是哪次变更」。
+第一件事：缓存。这次请求的缓存读取是 8,600，没走缓存的输入只有 600（input_tokens 不含缓存读写，总输入是三项相加），也就是说大部分前缀是命中的，成本和延迟都友好。假设下一天的记录里，缓存读取突然变成 0，缓存写入变成了 8,800，而且 prompt_version 从 v14 变成了 v15。你立刻能猜到：新版本动了前缀，缓存全部失效，有人在系统提示的开头加了一段东西。这就是缓存诊断字段的用处：把「命中率掉了」这件事，对应到「是哪次变更」。
 
 第二件事：成本归集。tenant、feature、route 这三个标签，让你月底能回答「这笔钱花在哪」。假设租户 A 的 refund 功能，本周输入 token 比上周翻了一倍，你不用翻代码，直接按这三个标签分组就能看到。
 

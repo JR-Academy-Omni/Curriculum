@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d05-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 5 · 长任务断了，怎么接上",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 5,
+    "lessonId": "ccdv-p-day-05",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-05.md 改成课堂口语；100 步、40 分钟、第 73 步被杀，是为了算账设的假设值。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "状态放在进程外面：只存和模型无关的事实，做完哪步、工具回了什么、订单现在怎样",
+      "检查点防重做，幂等键防重做出事：两层都要，中间那道缝才补得上",
+      "等人批准是一条记录，不是一个睡着的进程：恢复时核对，批的还是不是原来那笔"
+    ],
+    "quiz": [
+      {
+        "id": "q1-code",
+        "slideId": "code",
+        "question": "A task step charges a customer's card. The process may crash and the step may run twice during recovery. Which approach prevents a double charge?",
+        "questionZh": "有一步要从客户的卡上扣款。进程可能崩溃，恢复时这一步可能跑两次。怎样避免重复扣款？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Build the key from the task ID and step number, and let the payment system deduplicate on it.",
+            "labelZh": "用任务 ID 加步骤号拼出固定的幂等键，让支付系统按键去重。"
+          },
+          {
+            "id": "b",
+            "label": "Generate a random UUID for every attempt and send it along with the charge request.",
+            "labelZh": "每次尝试都生成一个随机 UUID，跟着扣款请求一起发。"
+          },
+          {
+            "id": "c",
+            "label": "Retry the charge until a success message is received from the payment system.",
+            "labelZh": "一直重试，直到收到成功消息。"
+          },
+          {
+            "id": "d",
+            "label": "Store the result only in the memory of the process that made the charge.",
+            "labelZh": "结果只存在进程内存里。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "用任务 ID 加步骤号这样的确定性键，每次重试都一样，下游才能认出重复并返回原结果。随机键每次都不同，去重失效；盲目重试更容易重复扣款；只存在内存里，重启就没了。",
+        "explanationEn": "A deterministic key such as task ID plus step number is the same on every retry, so the downstream system can recognise the repeat and return the original result. A random key differs on each attempt and defeats deduplication, blind retries make double charges more likely, and in-memory state is lost on restart."
+      },
+      {
+        "id": "q2-ck",
+        "slideId": "four",
+        "question": "A task may still be running when the team upgrades the model. What belongs in its checkpoint?",
+        "questionZh": "团队升级模型时，任务可能还在跑。检查点里该放什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Intermediate content that only the original model version is able to interpret.",
+            "labelZh": "只有原来那个模型版本才读得懂的中间内容。"
+          },
+          {
+            "id": "b",
+            "label": "A complete copy of the heap memory of the process, taken at the last step.",
+            "labelZh": "进程堆内存的一份完整拷贝。"
+          },
+          {
+            "id": "c",
+            "label": "A single note saying that the task is about half finished.",
+            "labelZh": "只放一句“任务进行到一半”。"
+          },
+          {
+            "id": "d",
+            "label": "Finished steps, tool results and the current order state.",
+            "labelZh": "已完成的步骤、工具结果和订单当前状态。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "检查点要存与模型无关的事实，换了版本也读得懂。只有旧模型懂的内容和内存拷贝都迁移不了，“进行到一半”则没法知道该从哪一步接。",
+        "explanationEn": "Checkpoints should hold model-independent facts that any version can use. Content tied to one model and raw memory do not carry over, and a vague note does not say which step comes next."
+      },
+      {
+        "id": "q3-host",
+        "slideId": "host",
+        "question": "A team has a zero-data-retention requirement and must control exactly where session state is stored. Which option fits best?",
+        "questionZh": "团队有零数据保留的要求，还必须精确控制会话状态存在哪里。哪个选择最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use Managed Agents, because the platform stores the session and handles everything for the team.",
+            "labelZh": "用 Managed Agents，因为平台存会话、什么都管。"
+          },
+          {
+            "id": "b",
+            "label": "Run the agent loop in their own service, using the Messages API, and store state themselves.",
+            "labelZh": "在自己的服务里用 Messages API 跑循环，状态自己存。"
+          },
+          {
+            "id": "c",
+            "label": "Keep the state only in the context window of the model while the task is running.",
+            "labelZh": "状态只放在模型的上下文窗口里。"
+          },
+          {
+            "id": "d",
+            "label": "Ask users to re-submit the whole task after each interruption.",
+            "labelZh": "每次中断后，让用户重新提交整个任务。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "自己托管循环，流程和状态存放位置都由你控制，适合数据驻留和零数据保留的要求。Managed Agents 适合不想自己维护循环、状态和沙箱的团队，但这道题的约束指向另一边。只靠上下文窗口或让用户重新提交，都不是持久执行。",
+        "explanationEn": "Self-hosting the loop gives full control over flow and where state lives, which suits data-residency and zero-data-retention requirements. Managed Agents suit teams that prefer not to maintain the loop, state and sandbox, but the constraint here points the other way. Context-only state and resubmission do not provide durable execution."
+      },
+      {
+        "id": "q4-gapq",
+        "slideId": "gap",
+        "question": "A refund succeeds, but the process dies before the checkpoint is written. On recovery the step runs again with the same idempotency key. What happens?",
+        "questionZh": "退款成功了，但进程在写检查点之前死掉。恢复后，这一步带着同一个幂等键再跑一次。会发生什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The customer receives a second refund, because the checkpoint for that step is missing.",
+            "labelZh": "客户被退了第二次款。"
+          },
+          {
+            "id": "b",
+            "label": "The task can never continue, because no checkpoint was written for that step.",
+            "labelZh": "因为没有检查点，任务永远无法继续。"
+          },
+          {
+            "id": "c",
+            "label": "The payment system recognises the key and returns the first result.",
+            "labelZh": "支付系统认出这个键，返回原来的结果。"
+          },
+          {
+            "id": "d",
+            "label": "The payment system reverses the first refund and then issues a completely new one.",
+            "labelZh": "支付系统撤销第一次退款，再退一次。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "检查点没写上，所以这一步会再执行一次。可它带的是同一个键，下游按键去重，直接还回第一次的结果，客户只收到一次退款。",
+        "explanationEn": "With no checkpoint the step runs again, but the key is the same, so the downstream system deduplicates and returns the first result. The customer is refunded once."
+      },
+      {
+        "id": "q5-changed",
+        "slideId": "approve",
+        "question": "A manager approved a $200 refund. Two days later the task resumes and finds that the order now asks for $300. What should it do?",
+        "questionZh": "经理批准了一笔 200 元的退款。两天后任务恢复，发现订单现在要退 300 元。该怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Refund $300, because this order has already been approved by the manager.",
+            "labelZh": "按 300 元退，因为这一单已经批过了。"
+          },
+          {
+            "id": "b",
+            "label": "Refund $200 now and add the other $100 later without telling anyone about the change.",
+            "labelZh": "先退 200 元，剩下 100 元以后再悄悄补上。"
+          },
+          {
+            "id": "c",
+            "label": "Stop and send the changed request for a new approval.",
+            "labelZh": "停下来，把新请求重新送审。"
+          },
+          {
+            "id": "d",
+            "label": "Let the model judge whether the manager would probably agree to the new amount.",
+            "labelZh": "让模型判断经理大概会不会同意。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "批准对应的是当时那个请求。内容变了，旧批准就不能用在新请求上，要重新送审。让模型替经理判断，等于绕过了审批。",
+        "explanationEn": "An approval covers the request that was shown. Once the amount changes, the old approval does not apply and the new request needs its own. Letting the model decide bypasses the gate."
+      }
+    ],
+    "next": "Day 6 · 到底要不要上 agent"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "又见面了",
+          "text": "欢迎回来。昨天你把活儿派出去了，今天讲个扎心的。跑到一半，断了，怎么办？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "我们要一起答一道题。钱已经退了，回复还没发，进程被杀了，客户会怎么样？下课你会有一张恢复表，专门回答它。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "周五部署",
+          "text": "你们有没有周五下午发过版？一发，正在跑的任务全断了，然后整个组一起翻日志对账。今天就是为了让这种周五少一点。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "four",
+      "title": "断了以后的四个问题",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "four-01",
+          "title": "断是常态",
+          "text": "先接受一件事，长任务一定会断，所以四个问题要提前答好。第一个，状态放哪？放在进程外面。只放内存里，一重启就全没了。"
+        },
+        {
+          "id": "four-02",
+          "title": "从哪接着跑",
+          "text": "第二个，从哪接着跑？靠检查点。做完一步有意义的，就记一笔，回来从最后那笔往下接。"
+        },
+        {
+          "id": "four-03",
+          "title": "换了模型呢",
+          "text": "第三个，中途换了模型版本，接得上吗？所以只记事实，做完了哪步，工具回了什么。别记只有老模型看得懂的东西。"
+        },
+        {
+          "id": "four-04",
+          "title": "重做会不会出事",
+          "text": "第四个，也是最要命的，重做一遍会不会出事？查订单多查一次没关系。钱多退一次，你试试？"
+        }
+      ]
+    },
+    {
+      "id": "grain",
+      "title": "检查点切多细",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "grain-01",
+          "title": "算一笔",
+          "text": "来算一笔。假设一个任务 100 步，跑 40 分钟，每步 24 秒。走到第 73 步，进程没了。"
+        },
+        {
+          "id": "grain-02",
+          "title": "你来调",
+          "text": "你点一点，看看多久记一次，要白干多久。从头来，29 分钟。每 25 步记一次，9 分钟。步步都记，24 秒。"
+        },
+        {
+          "id": "grain-03",
+          "title": "别太细",
+          "text": "那干脆步步都记？也不是。一步只要 1 秒，记一笔要 2 秒，就亏了。常见的做法是，一次工具调用加它的结果，记一笔。"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "先查，再做，再落盘",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "code-01",
+          "title": "拼一个键",
+          "text": "这段代码不长，我们一行一行看。第一行，任务号加步骤号，拼成一个键。重试多少次，这个键都一样。"
+        },
+        {
+          "id": "code-02",
+          "title": "先查",
+          "text": "动手之前先查一下，这一步做过没有？做过了，直接拿上次的结果，不再做第二遍。"
+        },
+        {
+          "id": "code-03",
+          "title": "再做",
+          "text": "没做过，才去调工具。你看，那个键也一起递给下游了。"
+        },
+        {
+          "id": "code-04",
+          "title": "落盘",
+          "text": "拿到结果，先写下来，再往下走。顺序别反了。"
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "title": "杀在哪一刻",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "gap-01",
+          "title": "有道缝",
+          "text": "你可能会问，都查过了，干嘛还要把键递给下游？因为这里有道缝。钱退成功了，正要记，啪，断电了。"
+        },
+        {
+          "id": "gap-02",
+          "title": "你来杀",
+          "text": "来，你当一回坏人。选一个时刻，把进程杀掉，看客户收到几次退款，几封回复。"
+        },
+        {
+          "id": "gap-03",
+          "title": "关掉键",
+          "text": "再把幂等键关掉，杀在那道缝里，看看会怎样？钱退了两次。这两层，少一层都不行。"
+        }
+      ]
+    },
+    {
+      "id": "host",
+      "title": "循环放哪儿跑",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "host-01",
+          "title": "两种取舍",
+          "text": "接着说，这个循环放哪儿跑？自己写，控制权全归你，恢复逻辑也全归你。用 Managed Agents，循环和会话平台替你管。"
+        },
+        {
+          "id": "host-02",
+          "title": "你来分",
+          "text": "没有谁更高级，看约束。下面六条要求，你来分，哪条指向自己托管，哪条指向平台托管？"
+        },
+        {
+          "id": "host-03",
+          "title": "记住",
+          "text": "会话存在平台上，所以碰到零数据保留、数据必须放自己家的，先把这条核对清楚。"
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "title": "等人点头",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "approve-01",
+          "title": "别睡着等",
+          "text": "还有一种断，是故意的。退款超了额度，要等主管点头，可能等两天。千万别让进程睡在那儿等。"
+        },
+        {
+          "id": "approve-02",
+          "title": "存成一条记录",
+          "text": "把状态存好，进程放走，系统里只留一条记录，写着等谁批准什么。批准来了，再把任务叫起来。"
+        },
+        {
+          "id": "approve-03",
+          "title": "核对一下",
+          "text": "叫起来以后，先别急着退。你看这笔，批的是 200，这两天订单改成 300 了。你点点看，该不该放行？"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。超额退款要等经理批，通常一两天。下面四种做法，哪个最好？读的时候想一句话，状态放在哪儿了？"
+        }
+      ],
+      "practice": {
+        "id": "approval-wait",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。状态存好，进程放走，回来还记得核对。两件事都想到了。"
+          },
+          "wrong:sleep": {
+            "text": "你们明天发一次版，它就醒不过来了。状态还在内存里呢，再看看。"
+          },
+          "wrong:poll": {
+            "text": "它没睡，可还是占着进程，一重启照样没。多查几次，解决不了状态放哪儿。"
+          },
+          "wrong:auto": {
+            "text": "那还审批什么？闸门自己开了。再看看哪个选项，人不点头，钱就不动。"
+          },
+          "other": {
+            "text": "抓住两件事，等的这两天状态在哪儿，回来以后核对什么。"
+          },
+          "revealed": {
+            "text": "答案是存好状态、放走进程、回来先核对的那一个。它是唯一一个，部署十次也不怕的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "practice",
+      "title": "画你的恢复表",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。退款流程四步，查订单，判政策，退款，回复。你来填这张恢复表，一格一格来。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一格",
+          "text": "我先填一格。查订单是读，断了再查一次就行，不用键。简单吧？难的在后面。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后那题",
+          "text": "最后一格就是开场那道题。退款成功，回复没发，进程没了，客户会怎样？填完叫我看。"
+        }
+      ],
+      "practice": {
+        "id": "recovery",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张表填得很稳。两种断法你都想到了，拿去贴在你们退款流程旁边吧。"
+          },
+          "wrong:blank": {
+            "text": "还有格子空着。先按自己的想法选一个，错了我告诉你为什么。"
+          },
+          "wrong:read": {
+            "text": "它只是看一眼，又不改东西。多看一次，谁也不会来找你。"
+          },
+          "wrong:key": {
+            "text": "这个键每次都会变，下游认不出来是同一笔。想一个重试十次也不变的。"
+          },
+          "wrong:when": {
+            "text": "没做就记成做完了，一断，钱就永远没退。先做，拿到结果，马上记。"
+          },
+          "wrong:store": {
+            "text": "换个模型版本，这东西就读不懂了。只记事实。"
+          },
+          "wrong:wait": {
+            "text": "一部署，它就没了。想想等待的时候，系统里应该只剩下什么？"
+          },
+          "wrong:gap": {
+            "text": "再推一遍。检查点没记上，会再调一次退款，可它带着同一个键，支付系统会怎么办？"
+          },
+          "other": {
+            "text": "拿不准的那一格，先问自己，这一步多做一遍，会不会有人找上门？"
+          },
+          "revealed": {
+            "text": "这是老师填的。你重点看最后一格，两种断法，客户都只收到一次退款、一封回复。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "有检查点了",
+          "text": "看看这几句。我写了检查点，稳了。别忘了那道缝，要动钱、要发信的，还得带上键。"
+        },
+        {
+          "id": "verify-02",
+          "title": "原样存下来",
+          "text": "把模型中间想的也原样存下来吧。换个版本读不懂，存事实就好。"
+        },
+        {
+          "id": "verify-03",
+          "title": "查不出来",
+          "text": "最后这句最常见，任务恢复过？没人说啊。每次恢复都记一行，从哪儿接的，用的什么模型、什么提示词版本。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。状态放进程外面，只存事实。检查点和幂等键，两层都要。等人批准，存成一条记录，回来先核对。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "前五天走完了，真不容易。明天退一步，问个朴素的问题，这件事到底要不要上 agent？我们看数据说话，明天见。"
+        }
+      ]
+    }
+  ]
+}

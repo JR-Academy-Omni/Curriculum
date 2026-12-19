@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-p-d09-classroom",
+  "course": "30 天突破 CCDV-P",
+  "lesson": "Day 9 · 变差，但别倒下",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-p",
+    "day": 9,
+    "lessonId": "ccdv-p-day-09",
+    "note": "依据 ccdv-p-cert-pack/thirty-days/day-09.md 改成课堂口语；熔断参数和 1,100 次失败是演示用的假设值。拒绝能不能换模型重试，按官方文档 Refusals and fallback 讲。课堂提问和小测为本课自写，不取自官方样题。尚未配音。"
+  },
+  "summary": {
+    "takeaways": [
+      "依赖挂了，系统变差，不是倒下：由轻到重排好四档，每一档都告诉用户",
+      "熔断器替你忍住手：连着失败就断开，过一会儿放几个请求去试探",
+      "备用路径是另一套：提示词、额度、缓存、功能都要先评估，定期演练"
+    ],
+    "quiz": [
+      {
+        "id": "q1-breaker",
+        "slideId": "breaker",
+        "question": "A circuit breaker for the primary model path has opened after repeated failures. Thirty seconds later it allows a few trial requests through. What is this state called, and what should happen next?",
+        "questionZh": "主模型路径连续失败，熔断器已经断开。三十秒后，它放了几个试探请求过去。这个状态叫什么，接下来应该怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Half-open; if the trial requests succeed the breaker closes, and if they fail it opens again.",
+            "labelZh": "半开；试探成功就关上恢复，失败就再次断开。"
+          },
+          {
+            "id": "b",
+            "label": "Closed; all traffic resumes at once and failures are no longer counted by the breaker at all.",
+            "labelZh": "关闭；所有流量恢复，不再统计失败。"
+          },
+          {
+            "id": "c",
+            "label": "Open; the breaker stays open permanently until an engineer comes back and resets it by hand.",
+            "labelZh": "断开；一直断着，直到工程师手动重置。"
+          },
+          {
+            "id": "d",
+            "label": "Half-open; the trial requests are sent to the backup path instead of the primary one, to keep it safe.",
+            "labelZh": "半开；试探请求送去备用路径，而不是主路径。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "断开一段时间后，熔断器放少量请求去试探依赖：成功就回到正常，失败就再断开一段时间。",
+        "explanationEn": "After the break period the breaker lets a small number of trial requests reach the dependency. Success returns it to normal operation, failure reopens it for another waiting period."
+      },
+      {
+        "id": "q2-spare",
+        "slideId": "spare",
+        "question": "A team plans a backup deployment of its Claude application on a second cloud platform. Which action best reduces the risk of a failed failover?",
+        "questionZh": "某团队计划把 Claude 应用在第二个云平台上再部署一份作为备用。哪个做法最能降低切换失败的风险？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Assume that the second platform has identical features, and skip testing until an incident occurs.",
+            "labelZh": "假设第二个平台功能完全一样，等出事再测。"
+          },
+          {
+            "id": "b",
+            "label": "Copy the primary configuration to the backup without changes, because model identifiers are the same everywhere.",
+            "labelZh": "把主路径的配置原样拷过去，因为各处模型标识都一样。"
+          },
+          {
+            "id": "c",
+            "label": "Evaluate it early, check its features, and rehearse the switch.",
+            "labelZh": "提前评估备用路径，核对它支持哪些功能，并定期演练切换。"
+          },
+          {
+            "id": "d",
+            "label": "Keep the backup unused so that its cache stays fresh.",
+            "labelZh": "让备用一直闲着，好让它的缓存保持新鲜。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "各平台的功能、模型标识、区域、额度和缓存行为都可能不同，备用路径必须提前评估并定期演练。",
+        "explanationEn": "Features, model identifiers, regions, quotas and caching behave differently across platforms, so a backup must be evaluated beforehand and rehearsed regularly."
+      },
+      {
+        "id": "q3-routeq",
+        "slideId": "route",
+        "question": "Which failure is the best candidate for automatic failover to a backup path?",
+        "questionZh": "哪种失败最适合自动切到备用路径？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A 200 response in which the stop_reason is \"max_tokens\" and the text is cut.",
+            "labelZh": "响应 200，但 stop_reason 是 \"max_tokens\"。"
+          },
+          {
+            "id": "b",
+            "label": "A 400 response caused by a wrong parameter name in one of the tool calls.",
+            "labelZh": "返回 400，因为工具的参数名写错了。"
+          },
+          {
+            "id": "c",
+            "label": "A 401 response that appears because the API key for the service has expired.",
+            "labelZh": "返回 401，因为密钥已经过期。"
+          },
+          {
+            "id": "d",
+            "label": "A run of 529 overloaded_error responses.",
+            "labelZh": "主路径持续返回 529 overloaded_error。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "过载是主路径自己的状况，换条路有可能避开。截断来自输出上限，400 来自请求写错，401 来自密钥，换到备用路径同样会失败，要各自去修。",
+        "explanationEn": "Overload belongs to the primary path, so another path may avoid it. Truncation comes from the output limit, the 400 from the request and the 401 from the key, so those need their own fixes."
+      },
+      {
+        "id": "q4-tellq",
+        "slideId": "tell",
+        "question": "During an outage the assistant shows a cached policy answer from yesterday. What should the interface do?",
+        "questionZh": "故障期间，助手给出了昨天缓存的政策答复。界面该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Say nothing, because users might worry if they learn that there is a problem.",
+            "labelZh": "什么都不说，免得用户担心。"
+          },
+          {
+            "id": "b",
+            "label": "Say that the answer is from earlier and will be updated.",
+            "labelZh": "说明这是之前的答复，恢复后会更新。"
+          },
+          {
+            "id": "c",
+            "label": "Show the full error code and the stack trace so that users can report the fault.",
+            "labelZh": "显示完整的错误代码和堆栈信息。"
+          },
+          {
+            "id": "d",
+            "label": "Change the date on the answer to today so that the page looks consistent.",
+            "labelZh": "把日期改成今天，看起来更一致。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "用户要知道看到的是旧内容，才能决定要不要等。什么都不说或者改日期，会让人把旧答复当成最新的，堆栈信息对用户没有用。",
+        "explanationEn": "People need to know that the content is older so they can decide whether to wait. Silence or a changed date makes an old answer look current, and a stack trace does not help a customer."
+      },
+      {
+        "id": "q5-ladderq",
+        "slideId": "ladder",
+        "question": "The backup path is also running short of quota. Which step keeps the main flow alive at the lowest cost to users?",
+        "questionZh": "备用路径的额度也快不够了。哪一步能以对用户最小的影响保住主流程？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Turn off every feature of the assistant until both paths have fully recovered.",
+            "labelZh": "停掉所有功能，等完全恢复。"
+          },
+          {
+            "id": "b",
+            "label": "Pause non-essential features such as automatic tagging.",
+            "labelZh": "先暂停自动打标签这类非关键功能。"
+          },
+          {
+            "id": "c",
+            "label": "Put every new ticket into a queue and handle all of them the next day.",
+            "labelZh": "让所有新工单排队到明天。"
+          },
+          {
+            "id": "d",
+            "label": "Raise the number of retries on both of the paths until some requests succeed.",
+            "labelZh": "提高两条路径上的重试次数。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "先关掉非关键功能，把剩下的额度留给起草回复这条主线，用户影响最小。全部停掉和全部排队都太重，增加重试只会更快耗光额度。",
+        "explanationEn": "Pausing non-essential work leaves the remaining quota for drafting replies. Stopping everything or queuing every ticket is far heavier, and more retries use up the quota faster."
+      }
+    ],
+    "next": "Day 10 · 没挂，但是不够用"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "title": "真挂了",
+          "text": "欢迎回来。昨天说的都是等等会好。今天说等也没用的，人家真挂了，你的系统是倒下，还是变差？"
+        },
+        {
+          "id": "welcome-02",
+          "title": "今天拿走什么",
+          "text": "下课你会有一张降级阶梯，一组熔断参数，还有一份演练计划。半夜出事，照着做就行。"
+        },
+        {
+          "id": "welcome-03",
+          "title": "停电",
+          "text": "商场停电了，扶梯不会消失，它就是变成了楼梯。走着累点，可谁都能下楼。今天就学怎么当扶梯。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "ladder",
+      "title": "一档一档往下走",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "ladder-01",
+          "title": "从轻到重",
+          "text": "变差也有讲究，要一档一档来。先用户几乎没感觉的，再到明显变慢的。"
+        },
+        {
+          "id": "ladder-02",
+          "title": "你来排",
+          "text": "这四档打乱了，你来排。从最轻的开始点，排错了我会说为什么。"
+        },
+        {
+          "id": "ladder-03",
+          "title": "停在前两档",
+          "text": "排完你看，越往下，用户越难受。咱们设计的时候，就是想办法让大部分故障，停在前两档。"
+        }
+      ]
+    },
+    {
+      "id": "breaker",
+      "title": "熔断器，替你忍住手",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "breaker-01",
+          "title": "别猛打",
+          "text": "上游都躺下了，你的几千个请求还在挨个去敲门，等超时，再敲。它更起不来，你自己也跟着堵死。"
+        },
+        {
+          "id": "breaker-02",
+          "title": "断开",
+          "text": "来，你来发请求。连着失败 5 次，开关啪一下断开，后面的请求不去敲门了，直接走降级。"
+        },
+        {
+          "id": "breaker-03",
+          "title": "试探",
+          "text": "等 30 秒，它会半开，放 3 个过去试试。都成功，就恢复。失败一个，再断开。你把上游修好，走一遍看看。"
+        }
+      ]
+    },
+    {
+      "id": "spare",
+      "title": "备用路径是另一套",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "spare-01",
+          "title": "提示词",
+          "text": "第一档里说换到备用模型，听着像保险。可它是另一套东西。主路上调好的提示词，换了模型，格式可能就变了。"
+        },
+        {
+          "id": "spare-02",
+          "title": "缓存和额度",
+          "text": "缓存也带不过去，第一批请求全要重新付钱。额度呢，很可能比主路小得多，流量一来，又是 429。"
+        },
+        {
+          "id": "spare-03",
+          "title": "功能",
+          "text": "最要命的是功能。你依赖的那一项，备用平台上可能压根没有。你愿意在半夜三点发现这件事吗？"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "title": "什么该送去备用",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "route-01",
+          "title": "别一股脑",
+          "text": "好多团队写得很顺手，没成功的都送去备用。结果截断的送过去，还是截断，白花一份钱。"
+        },
+        {
+          "id": "route-02",
+          "title": "你来分",
+          "text": "来，你当调度。六种失败，哪些送去备用，哪些自己处理，哪些先看一眼再说？"
+        },
+        {
+          "id": "route-03",
+          "title": "拒绝这一类",
+          "text": "注意拒绝。官方支持换备用模型再试，可它不是系统坏了。先看类别，单独走一条路，别跟过载混在一起。"
+        }
+      ]
+    },
+    {
+      "id": "tell",
+      "title": "降级了，跟用户说一声",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tell-01",
+          "title": "怎么说",
+          "text": "还有件事，好多人忘。降级了，得跟用户说一声。可怎么说，也有讲究。"
+        },
+        {
+          "id": "tell-02",
+          "title": "你来挑",
+          "text": "缓存的旧答案拿出来用了，页面上写哪句？你点点看，用户看到会怎么想。"
+        },
+        {
+          "id": "tell-03",
+          "title": "还要回来",
+          "text": "每一档还要写好，什么时候退回去，谁来确认。不然系统会一直停在降级里，没人发现。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "课堂提问",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "title": "考考你",
+          "text": "来道题。你看这个团队，所有失败都送去备用，包括截断和拒绝。成功率只有 61%，账单还涨了。该怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "backup-all",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。限流、过载、服务端出错，换条路真的可能好。剩下的，各找各的医生。"
+          },
+          "wrong:second": {
+            "text": "写到一半的，换两个人写，还是写到一半。只是多付了一份钱。"
+          },
+          "wrong:more": {
+            "text": "试五次，是把同一个没用的动作做五遍。先想想，送过去的都是些什么？"
+          },
+          "wrong:hide": {
+            "text": "体温计扔了，烧就退了吗？再看一眼那 39%，里面装的是谁。"
+          },
+          "other": {
+            "text": "先把送过去的请求分一分，哪些换条路真的会好？"
+          },
+          "revealed": {
+            "text": "答案是只送那些换条路可能会好的。截断去加上限，拒绝先看类别，各走各的。"
+          }
+        }
+      }
+    },
+    {
+      "id": "rate",
+      "title": "73% 是怎么来的",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "rate-01",
+          "title": "看着不稳",
+          "text": "算笔账。假设这天有 1,100 次失败送去了备用，成功 800 次。看板上写着 73%，老板问，备用是不是不行？"
+        },
+        {
+          "id": "rate-02",
+          "title": "拆开看",
+          "text": "你点一下拆开。800 次过载和限流，全成功。另外 300 次全是截断，送过去一次都没成。"
+        },
+        {
+          "id": "rate-03",
+          "title": "谁的错",
+          "text": "所以备用好好的，是咱们送错了人。指标难看的时候，先看分母里都是谁。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "写你的降级方案",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "title": "怎么做",
+          "text": "到你了。给工单助手写一页降级方案，阶梯、熔断、怎么跟用户说、多久演练一次。"
+        },
+        {
+          "id": "practice-02",
+          "title": "老师先写一条",
+          "text": "我先写一条，什么时候切备用。主路径持续 529 或者 429，才切。写清楚触发条件，半夜就不用吵了。"
+        },
+        {
+          "id": "practice-03",
+          "title": "最后一条",
+          "text": "最后一条是演练，别写有空再说。写个日子，写上查什么。好了叫我看。"
+        }
+      ],
+      "practice": {
+        "id": "degrade",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这一页可以进运行手册了。半夜被叫醒的那个同事，会谢谢你的。"
+          },
+          "wrong:blank": {
+            "text": "还空着几格。半夜出事的时候，空着的那格就是要吵架的那格。"
+          },
+          "wrong:switch": {
+            "text": "抖一下就切，来回横跳，两边都不安稳。等它持续坏，再切。"
+          },
+          "wrong:off": {
+            "text": "这可是主线。停了它，这个助手还剩什么？"
+          },
+          "wrong:tell": {
+            "text": "用户会把旧答案当成最新的。一句人话说清楚就行。"
+          },
+          "wrong:fuse": {
+            "text": "没有试探，你怎么知道它什么时候好了？总不能靠人盯着。"
+          },
+          "wrong:drill": {
+            "text": "没演练过的备用，等于没有。"
+          },
+          "other": {
+            "text": "换个角度，半夜三点被叫醒的人是你，你希望这一页上写着什么？"
+          },
+          "revealed": {
+            "text": "这是老师写的一页。你看每一条都有条件、有数字，不靠临场发挥。"
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "title": "别踩这几个坑",
+      "phase": "易错",
+      "segments": [
+        {
+          "id": "verify-01",
+          "title": "有备用了",
+          "text": "听三句。第一句，我们有备用平台，稳的。上次切过去是什么时候？"
+        },
+        {
+          "id": "verify-02",
+          "title": "悄悄的",
+          "text": "第二句，先给旧答案，别让用户发现。发现的那天，比挂掉还难收场。"
+        },
+        {
+          "id": "verify-03",
+          "title": "多试几次",
+          "text": "第三句，连着失败，那就多试几次。重试是再来一次，熔断是先别碰它，这是两回事。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结和明天",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "title": "带走三句",
+          "text": "今天三句话。依赖挂了，系统变差，别倒下。熔断器替你忍住手。备用路径是另一套，要评估，要演练。"
+        },
+        {
+          "id": "wrap-02",
+          "title": "明天见",
+          "text": "明天换个日常的麻烦，没挂，就是不够用。我们算算额度，看看不加钱能多跑多少。明天见。"
+        }
+      ]
+    }
+  ]
+}
