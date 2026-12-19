@@ -42,5 +42,11 @@ export const LINKS = [
     "title": "Trace with OpenTelemetry",
     "note": "看怎么读一个 span，先把单条读顺",
     "url": "https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/observability/opentelemetry_tracing.ipynb"
+  },
+  {
+    "kind": "官方文档",
+    "title": "OpenTelemetry · Sampling",
+    "note": "头部抽样和尾部抽样，各自适合什么",
+    "url": "https://opentelemetry.io/docs/concepts/sampling/"
   }
 ];
