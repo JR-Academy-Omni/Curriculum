@@ -25,7 +25,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 3,
-    "explanation": "结论碰巧对了，依据却是编的。在医院里，这两样一样要紧。"
+    "explanation": "结论碰巧对了，可依据是编的，这在医疗里照样会出事，所以有据可依要单独评。"
   },
   {
     "id": "q2",
@@ -50,7 +50,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 0,
-    "explanation": "最怕漏，就盯着漏。还要说清，在哪批合同上测，达到多少。"
+    "explanation": "业务上最怕的是漏，所以标准要盯着漏掉多少来写，还要说清是在哪批合同上测、要达到多少。"
   },
   {
     "id": "q3",
@@ -75,7 +75,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 2,
-    "explanation": "没请坏人来试过，就不知道门好不好撬。"
+    "explanation": "只测过准确率和延迟，没有拿恶意输入试过，自然不知道它会被文件里的一句话骗走内部信息。"
   }
 ];
 

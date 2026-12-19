@@ -50,7 +50,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 3,
-    "explanation": "七秒半都在排队。一起跑，不多花钱，答案也不变差。"
+    "explanation": "三个调用加起来占了七秒半，却互不依赖。让它们一起跑，不多花钱，答案也不会变差。"
   },
   {
     "id": "q3",
@@ -75,7 +75,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 0,
-    "explanation": "机器好好的，话却说错了。这种事，只有看业务数字，看回答，才发现得了。"
+    "explanation": "机器一切正常，只是话说错了。这种问题不会触发任何系统告警，只有盯着业务数字和回答质量才发现得了。"
   }
 ];
 

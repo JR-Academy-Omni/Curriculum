@@ -25,7 +25,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 3,
-    "explanation": "开头一变，后面全白存。挪个位置，不用换模型，也不用砍功能。"
+    "explanation": "开头一变，后面整段都对不上缓存。把会变的内容挪到后面就行，不用换模型，也不用砍功能。"
   },
   {
     "id": "q2",
@@ -50,7 +50,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 0,
-    "explanation": "钉住了，换不换、什么时候换，都由你说了算。"
+    "explanation": "钉住了版本，什么时候换、换不换，都由团队自己决定，不会在背后被换掉。"
   },
   {
     "id": "q3",
@@ -75,7 +75,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 2,
-    "explanation": "差在哪儿就补哪儿，补完再测。日子是死的，计划倒着排。"
+    "explanation": "新模型哪里变差就补哪里，补完再测，同时从下线日往回倒排时间，这样既修了问题，又赶得上日子。"
   }
 ];
 

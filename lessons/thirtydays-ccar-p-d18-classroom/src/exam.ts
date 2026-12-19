@@ -50,7 +50,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 2,
-    "explanation": "尺子量错了东西，就改尺子。改完，再跟真人对一遍。"
+    "explanation": "评委奖励的是长度，不是解决问题，所以要改的是评分标准，改完以后再跟真人对一遍，看分数对不对得上。"
   },
   {
     "id": "q3",
@@ -75,7 +75,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 1,
-    "explanation": "被量的没变，量的尺子换了。先查尺子。"
+    "explanation": "被评的系统没变，变的是评委的版本，所以分数掉了不能先怪系统，要先用固定样本检查评委。"
   }
 ];
 

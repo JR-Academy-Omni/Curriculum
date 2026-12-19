@@ -25,7 +25,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 2,
-    "explanation": "还不知道尺子抖多少，就别急着读刻度。"
+    "explanation": "还不知道同一个配置自己会抖多少，就不能把这四个点的差别当成改进。"
   },
   {
     "id": "q2",
@@ -50,7 +50,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 0,
-    "explanation": "分开改，同一批题，多跑几遍。三样齐了，才知道是谁的功劳。"
+    "explanation": "分开改，用同一批题，每个再多跑几遍。这三样都齐了，才分得清功劳是谁的。"
   },
   {
     "id": "q3",
@@ -75,7 +75,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 3,
-    "explanation": "模型拿到的就是空的，它没说谎。是工具把坏消息藏起来了。"
+    "explanation": "模型拿到的本来就是一个空列表，它没有说谎。真正的问题是工具把权限错误藏了起来，只返回了空。"
   }
 ];
 

@@ -8,8 +8,8 @@ export const EXAM_ITEMS: ExamItem[] = [
     "questionZh": "SLA 草稿写着：“所有政策问题的回答，100% 准确。”怎么改最好？",
     "options": [
       {
-        "label": "Change the number to 99.9% and leave everything else in the sentence as it is",
-        "labelZh": "改成 99.9%，别的不动"
+        "label": "Change the number to 99.9%, present it to every customer as a firm guarantee, and leave everything else in the sentence as it is",
+        "labelZh": "改成 99.9%，对每个客户都当成铁板钉钉的保证，句子里别的都不动"
       },
       {
         "label": "Set a measured target on a maintained test set, with human review for high-risk answers",
@@ -33,8 +33,8 @@ export const EXAM_ITEMS: ExamItem[] = [
     "questionZh": "一份 ADR 比了功能和价格，选定了部署方式。银行有数据驻留的要求，ADR 里一个字没提。最大的缺口是什么？",
     "options": [
       {
-        "label": "It compares too few vendors for a decision of this size and importance to the bank",
-        "labelZh": "比的厂商太少"
+        "label": "It compares only two vendors and does not explain why the other available vendors, which many banks already use for similar projects, were left out",
+        "labelZh": "只比了两家厂商，没解释为什么把别的可选厂商，包括不少银行已经在用的，排除在外"
       },
       {
         "label": "It should always choose the cheapest option",
@@ -75,7 +75,7 @@ export const EXAM_ITEMS: ExamItem[] = [
       }
     ],
     "answer": 0,
-    "explanation": "半夜三点，人找不到，纸还在。写下来的步骤，才不会离职。"
+    "explanation": "半夜三点，原来的人找不到了，纸还在。步骤写在纸上，换了人也照样能照着做。"
   }
 ];
 
