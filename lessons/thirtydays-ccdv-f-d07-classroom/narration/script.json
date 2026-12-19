@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d07-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 7 · 拆给 subagent，选谁来跑循环",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 7,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-07.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "拆给 subagent 只有两个理由：隔离上下文，和并行",
+      "它只知道你写给它的话，交接写全四样：目标、标准、已知信息、输出格式",
+      "谁来跑循环，看约束：数据放哪、谁来运维、审批怎么做"
+    ],
+    "quiz": [
+      {
+        "id": "q1-parallel",
+        "slideId": "when",
+        "question": "Which job benefits most from being split across subagents?",
+        "questionZh": "哪件事最适合拆给几个 subagent？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Editing one paragraph in three rounds with the same author.",
+            "labelZh": "和同一位作者来回三轮改一段话。"
+          },
+          {
+            "id": "b",
+            "label": "Reading 60 independent interview transcripts and returning one line for each.",
+            "labelZh": "读 60 份互不相关的访谈记录，每份带回一行。"
+          },
+          {
+            "id": "c",
+            "label": "Answering one short question.",
+            "labelZh": "回答一个简短的问题。"
+          },
+          {
+            "id": "d",
+            "label": "A negotiation where each step depends on the last.",
+            "labelZh": "每一步都依赖上一步的谈判。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "互不依赖可以并行，原文很长、主线只要一行，又能隔离上下文。两个理由都占了。",
+        "explanationEn": "The pieces are independent, so they can run in parallel, and the long texts stay out of the main context."
+      },
+      {
+        "id": "q2-handoff",
+        "slideId": "handoff",
+        "question": "A subagent's output is off-topic. Its task says only \"Review these files.\" What should be fixed first?",
+        "questionZh": "subagent 答非所问。给它的任务只有一句“看看这些文件”。先改什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Use a more capable model.",
+            "labelZh": "换个更强的模型。"
+          },
+          {
+            "id": "b",
+            "label": "Run it several times and keep the best answer.",
+            "labelZh": "多跑几次，挑最好的。"
+          },
+          {
+            "id": "c",
+            "label": "Paste the whole main conversation into it.",
+            "labelZh": "把主线整段对话贴给它。"
+          },
+          {
+            "id": "d",
+            "label": "Write the goal, known facts, criteria and output format into the task.",
+            "labelZh": "把目标、已知信息、标准和输出格式写进任务。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "它只知道任务里写的那一句。先把交接写全，再谈换不换模型。",
+        "explanationEn": "It knows only what the task says. Complete the handoff before touching the model."
+      },
+      {
+        "id": "q3-bank",
+        "slideId": "runtime",
+        "question": "A bank needs a ready-made agent loop, but the process and its tools must run on servers the bank operates. Which option fits?",
+        "questionZh": "银行想要现成的 agent 循环，但进程和工具必须跑在自己运维的服务器上。选哪个？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The Agent SDK, hosted by the bank.",
+            "labelZh": "由银行自己部署的 Agent SDK。"
+          },
+          {
+            "id": "b",
+            "label": "Managed Agents with the default cloud sandbox.",
+            "labelZh": "用默认云沙箱的 Managed Agents。"
+          },
+          {
+            "id": "c",
+            "label": "Claude in each employee's browser.",
+            "labelZh": "每个员工在浏览器里用 Claude。"
+          },
+          {
+            "id": "d",
+            "label": "Any option; the constraint is irrelevant.",
+            "labelZh": "都行，这个条件没影响。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Agent SDK 给你现成的循环，进程跑在你自己的环境里。默认的 Managed Agents 沙箱在 Anthropic 那边。",
+        "explanationEn": "The Agent SDK brings the loop and runs in a process you operate. The default Managed Agents sandbox is hosted by Anthropic."
+      },
+      {
+        "id": "q4-noops",
+        "slideId": "runtime",
+        "question": "A three-person team wants long-running agents and has nobody to operate servers. Which option fits best?",
+        "questionZh": "三个人的团队想跑长时间的 agent，没人能运维服务器。哪个最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Write the loop and the job queue themselves.",
+            "labelZh": "自己写循环和任务队列。"
+          },
+          {
+            "id": "b",
+            "label": "Buy more monitors.",
+            "labelZh": "多买几台显示器。"
+          },
+          {
+            "id": "c",
+            "label": "Claude Managed Agents.",
+            "labelZh": "Claude Managed Agents。"
+          },
+          {
+            "id": "d",
+            "label": "Run it by hand every morning.",
+            "labelZh": "每天早上手动跑。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "没人运维、要长时间跑，约束指向托管：循环和默认沙箱都由平台来跑。",
+        "explanationEn": "No operations staff and long-running work point to the hosted option, which runs the loop and the default sandbox."
+      },
+      {
+        "id": "q5-isolation",
+        "slideId": "why",
+        "question": "Why does handing long reports to subagents help the main agent keep to its criteria?",
+        "questionZh": "把长报告交给 subagent 去读，为什么能让主 agent 守住标准？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Subagents always use a larger model.",
+            "labelZh": "subagent 用的模型更大。"
+          },
+          {
+            "id": "b",
+            "label": "The main context holds only short summaries.",
+            "labelZh": "主上下文里只有短摘要。"
+          },
+          {
+            "id": "c",
+            "label": "Subagents rewrite the criteria for each report.",
+            "labelZh": "subagent 会重写标准。"
+          },
+          {
+            "id": "d",
+            "label": "Reports are deleted from disk.",
+            "labelZh": "报告从硬盘上删掉了。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "原文留在 subagent 那边，主线只收摘要，最初的标准不会被几十万字冲淡。",
+        "explanationEn": "The raw text stays with the subagent. The main context stays small, so the criteria are not buried."
+      }
+    ],
+    "next": "Day 8 · 必须做到的事交给 hook，从 trace 看缺了什么"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "昨天我们说了什么时候用 agent。今天往下走一步：一个 agent 忙不过来，怎么拆？"
+        },
+        {
+          "id": "welcome-02",
+          "text": "还有一个问题，这个循环到底谁来跑，你自己，还是交给平台？"
+        },
+        {
+          "id": "welcome-03",
+          "text": "两个问题考试都爱考，都是看约束选答案。下课的时候，你手里会有一张拆分图，每条线上写着交接要带的东西。"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "title": "为什么要拆",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "why-01",
+          "text": "一个研究 agent，要看五十家供应商有没有合规风险。你来当它，点一下，读一家。注意盯着上面那张评判标准。"
+        },
+        {
+          "id": "why-02",
+          "text": "读着读着，杯子满了，最早的评判标准被挤得快看不见了。它不是变笨了，是杯子里全是年报。"
+        },
+        {
+          "id": "why-03",
+          "text": "换个办法：每家交给一个 subagent 去读，只带回一小条摘要。再点点看，读完五十家，标准还在最上面。"
+        },
+        {
+          "id": "why-04",
+          "text": "这就是拆的第一个理由，隔离上下文。第二个理由是并行，五十家互不相干，可以同时读。就这两个，没有第三个。"
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "title": "这几件事，拆不拆",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "when-01",
+          "text": "那什么时候别拆？子任务之间要来回对细节的时候。你来判断四件事。"
+        },
+        {
+          "id": "when-02",
+          "text": "顺便说一句，“拆开看着更专业”，不算理由。",
+          "tone": "humor"
+        },
+        {
+          "id": "when-03",
+          "text": "我们对一下。互不相干、原文很长的，拆。要来回商量、一步靠一步的，别拆，拆完信息来回丢，比不拆还糟。"
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "它只知道你写的这几行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "handoff-01",
+          "text": "拆完最常见的毛病是答非所问。很多人第一反应是换个更强的模型。先等等，看看你给它写了什么。"
+        },
+        {
+          "id": "handoff-02",
+          "text": "subagent 看不到主线的对话。你没写的，它就不知道。现在只有一句“看看这些合同”，看右边，它交回来的是什么。"
+        },
+        {
+          "id": "handoff-03",
+          "text": "把四样一个一个加上：目标、标准、已知信息、输出格式。每加一样，它交回来的东西就变一次。"
+        },
+        {
+          "id": "handoff-04",
+          "text": "四样齐了，一份能直接用的结果。模型没换，换的是交接。"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "title": "这个循环，谁来跑",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "runtime-01",
+          "text": "第二个问题，谁来跑循环。三种方式。你先点一条约束，看它指向哪一种。"
+        },
+        {
+          "id": "runtime-02",
+          "text": "第一种，自己用 Messages API 写循环。什么都归你管，适合审批特别、每一步都要按公司规矩来的。"
+        },
+        {
+          "id": "runtime-03",
+          "text": "第二种，Agent SDK。循环和上下文管理是现成的，但进程跑在你自己的环境里。数据和工具不能离开自己的机器，就看它。"
+        },
+        {
+          "id": "runtime-04",
+          "text": "第三种，Claude Managed Agents。循环由平台跑，默认沙箱也在平台。没人运维、要跑很久，就看它。官方现在也支持把沙箱放到你自己的机器上，题目给了什么约束，就按什么选。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "读到第二十家就忘了",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "你再看那个研究 agent。它把每家的年报全文都读进主上下文，到第二十家就不按最初的标准打分了。哪个改法最直接？"
+        }
+      ],
+      "practice": {
+        "id": "suppliers",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。原文留在外面，主线只收摘要。别忘了后半句，标准要写进每一份交接里，不然它就按自己的理解来。"
+          },
+          "wrong:repeat": {
+            "text": "每读一份就重复一遍标准，杯子还是越来越满，只是标准也跟着占地方。想想怎么让年报别进来。"
+          },
+          "wrong:window": {
+            "text": "更大的杯子，能多装几家。五十家读完呢？年报还是全堆在主线里。"
+          },
+          "wrong:user": {
+            "text": "让用户自己拆问题，等于把活推回去了。再想想，年报全文真的需要进主线吗？"
+          },
+          "other": {
+            "text": "差一点。想想刚才那只杯子，是什么把标准挤没的？"
+          },
+          "revealed": {
+            "text": "答案是 C。每份年报交给一个 subagent，只带回固定格式的短摘要，并把评判标准写进交接。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "我画一张拆分图",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "我来画一张。法务要从两百份供应商合同里找出风险条款，最后出一份摘要。"
+        },
+        {
+          "id": "demo-02",
+          "text": "中间是主 agent，负责分合同、收结果、写最后那一份。下面是几个 subagent，一人一批。"
+        },
+        {
+          "id": "demo-03",
+          "text": "线上写交接。目标：找出这批合同里的风险条款。标准：无上限赔偿、单方解约、自动续约超过一年。"
+        },
+        {
+          "id": "demo-04",
+          "text": "已知信息：我方是采购方。输出格式：每份一行，合同编号、条款位置、风险类型、原文一句。"
+        },
+        {
+          "id": "demo-05",
+          "text": "最后问自己一句，这些子任务之间要对细节吗？不用，每份合同自己看自己的。那就拆，合理。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "画你的拆分图",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你了。就用合同这个任务，或者你自己工作里一个要读很多东西的任务。先说清为什么拆，再写交接。"
+        },
+        {
+          "id": "practice-02",
+          "text": "写交接的时候，想象对面是一个刚来的同事，什么背景都不知道。最后选谁来跑循环，按约束选。"
+        }
+      ],
+      "practice": {
+        "id": "split-map",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张图能用了。读一遍你写的标准和格式，问自己：一个什么都不知道的同事，拿到它能开工吗？能，就算写好了。"
+          },
+          "wrong:why": {
+            "text": "有一条不算理由。拆的理由只有两个：别让大段原文进主线，和可以同时做。"
+          },
+          "wrong:criteria": {
+            "text": "太短了，新同事看不懂。写清楚什么算、什么不算，最好带一个具体的例子。"
+          },
+          "wrong:format": {
+            "text": "格式再具体一点。每份交回几行？每行有哪几项？"
+          },
+          "wrong:run": {
+            "text": "再读一遍约束：合同不能离开公司的机器，又想要现成的循环。哪一种两条都满足？"
+          },
+          "other": {
+            "text": "再看看题目里的约束是什么。"
+          },
+          "revealed": {
+            "text": "你看我这一份。理由是隔离和并行，标准写了三种风险，格式是每份一行，用 Agent SDK 跑在自己的环境里。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三个会绕远路的想法",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三句话，行还是不行，你来判。第一句，“subagent 答非所问，换个更强的模型”。先别，先看交接写了几样。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二句，“每份合同互不相干，分头读”。这句行，既能并行，主线也干净。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三句，“选运行方式，哪个新用哪个”。不行。看数据放哪、谁来运维、审批怎么做。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "带走三句话。第一句，拆只有两个理由，隔离上下文，和并行。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，它只知道你写给它的，目标、标准、已知信息、输出格式，写全。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，谁来跑循环，看约束，不看新旧。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "下课前五道小题。明天讲 agent 里最要紧的一道保险，hook，还有怎么从一段 trace 看出它缺了什么。"
+        }
+      ]
+    }
+  ]
+}

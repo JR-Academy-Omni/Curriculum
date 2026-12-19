@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d04-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 4 · stop_reason：HTTP 200 不等于答完了",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 4,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-04.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "HTTP 200 只说明请求成功了，不说明回答是完整的",
+      "每种停法各有一条路：收下、带回去继续、当作没写完、别原样重试",
+      "拿到响应先看它为什么停，没见过的值要报警，不要默默放行"
+    ],
+    "quiz": [
+      {
+        "id": "q1-truncate",
+        "slideId": "cut",
+        "question": "A summary ends in the middle of a sentence. The status is 200 and stop_reason is \"max_tokens\". Which change addresses the cause?",
+        "questionZh": "摘要停在半句话。状态码 200，stop_reason 是 max_tokens。哪个改法对着根因？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Add \"always finish every sentence\" to the prompt.",
+            "labelZh": "在 prompt 里写“每句话都写完”。"
+          },
+          {
+            "id": "b",
+            "label": "Retry the identical request.",
+            "labelZh": "把同样的请求再发一次。"
+          },
+          {
+            "id": "c",
+            "label": "Check the network for dropped packets.",
+            "labelZh": "查网络有没有丢包。"
+          },
+          {
+            "id": "d",
+            "label": "Raise max_tokens or ask for less.",
+            "labelZh": "调高 max_tokens，或者让它写短一点。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "stop_reason 已经告诉你了：写到上限被截断。给够空间，或者让它写短一点。原样重试，上限还在那里。",
+        "explanationEn": "The stop reason already says it: output hit the limit. Give it room or ask for less. An identical retry meets the same limit."
+      },
+      {
+        "id": "q2-refusal",
+        "slideId": "six",
+        "question": "A response comes back with stop_reason \"refusal\". What should the application do?",
+        "questionZh": "响应的 stop_reason 是 refusal。程序该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Send the identical request again, up to five more times.",
+            "labelZh": "同样的请求最多再发五次。"
+          },
+          {
+            "id": "b",
+            "label": "Explain it to the user or use a planned fallback.",
+            "labelZh": "向用户说明，或者走事先安排好的备用方案。"
+          },
+          {
+            "id": "c",
+            "label": "Raise max_tokens and retry.",
+            "labelZh": "调高 max_tokens 再试。"
+          },
+          {
+            "id": "d",
+            "label": "Treat it as a network error and back off.",
+            "labelZh": "当网络错误，退避重试。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "refusal 是模型没有答应这个请求，不是网络抖动。原样重发没有意义；说明、转人工，或者按官方文档换一个备用模型。",
+        "explanationEn": "A refusal is not a network blip. Repeating it unchanged is pointless; explain, escalate, or use a fallback model as the docs describe."
+      },
+      {
+        "id": "q3-two-tools",
+        "slideId": "demo",
+        "question": "A response has stop_reason \"tool_use\" and two tool_use blocks. The application runs only the first tool and sends one result back. What happens next?",
+        "questionZh": "响应的 stop_reason 是 tool_use，里面有两块 tool_use。程序只跑了第一个，只交了一个结果。接下来会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The request is rejected as invalid.",
+            "labelZh": "请求被当成无效请求退回来。"
+          },
+          {
+            "id": "b",
+            "label": "The second tool runs on the server.",
+            "labelZh": "第二个工具会在服务端跑。"
+          },
+          {
+            "id": "c",
+            "label": "Claude merges the two calls.",
+            "labelZh": "Claude 把两次调用合并。"
+          },
+          {
+            "id": "d",
+            "label": "Nothing; the second call is optional.",
+            "labelZh": "没事，第二个可有可无。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "每一块 tool_use 都要有自己的 tool_result。少一个，下一次请求就会被当成无效请求退回来。",
+        "explanationEn": "Every tool_use block needs its own tool_result. Leave one out and the next request is rejected as invalid."
+      },
+      {
+        "id": "q4-pause",
+        "slideId": "six",
+        "question": "A request that uses web search returns stop_reason \"pause_turn\". What should the code do?",
+        "questionZh": "一个用了网页搜索的请求返回 pause_turn。代码该怎么做？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Show the text to the user as the final answer.",
+            "labelZh": "把文字当最终答案给用户。"
+          },
+          {
+            "id": "b",
+            "label": "Start a new conversation.",
+            "labelZh": "新开一段对话。"
+          },
+          {
+            "id": "c",
+            "label": "Send the assistant content back unchanged and continue.",
+            "labelZh": "把 assistant 内容原样带回去，接着请求。"
+          },
+          {
+            "id": "d",
+            "label": "Report an outage.",
+            "labelZh": "报告服务故障。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "pause_turn 是服务端工具的循环到了一轮的上限，活还没干完。把这次的内容原样带回去，它会接着做。",
+        "explanationEn": "pause_turn means the server-side tool loop hit its iteration limit. Send the content back and it carries on."
+      },
+      {
+        "id": "q5-unknown",
+        "slideId": "demo",
+        "question": "Your handler covers every stop_reason you know. A new value appears after an update. What should the default branch do?",
+        "questionZh": "你的代码处理了所有认识的 stop_reason。升级后冒出一个没见过的值。默认分支该做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Treat it as end_turn.",
+            "labelZh": "当成 end_turn。"
+          },
+          {
+            "id": "b",
+            "label": "Log it, raise an alert, and do not mark the answer complete.",
+            "labelZh": "记日志、报警，不把回答标成已完成。"
+          },
+          {
+            "id": "c",
+            "label": "Delete the conversation.",
+            "labelZh": "删掉对话。"
+          },
+          {
+            "id": "d",
+            "label": "Retry until it goes away.",
+            "labelZh": "一直重试到它消失。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "默默当成功，就是“显示已完成、其实断了”的来源。没见过的值要让人知道。",
+        "explanationEn": "Silently treating it as success is how \"marked complete but cut off\" happens. Make unknown values visible."
+      }
+    ],
+    "next": "Day 5 · 手写一个工具调用循环"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "昨天我们把一次请求拆开看了。今天看回来的那一头，响应。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "响应里有一个字段，你每次都该读，很多人却从来不读。它告诉你：这次它为什么停下来。"
+        },
+        {
+          "id": "welcome-03",
+          "text": "今天我只想让你养成一个习惯：拿到响应，先看它为什么停。下课时，你手里会有一段按停止原因分流的处理方案。"
+        }
+      ]
+    },
+    {
+      "id": "envelopes",
+      "title": "三个信封都写着 200",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "envelopes-01",
+          "text": "这里有三个响应，信封上都盖着 200。看着都挺好，对吧？你一个一个拆开看看。"
+        },
+        {
+          "id": "envelopes-02",
+          "text": "第一个，正常写完。第二个，写到一半断了。第三个，它没有答应这个请求。"
+        },
+        {
+          "id": "envelopes-03",
+          "text": "三个都是 200。只看状态码，你会把半截话和一句拒绝，都当成“好了”交给用户。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "title": "你来当 max_tokens",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "cut-01",
+          "text": "来，你来当一次 max tokens。拖这个滑块，它就是这一次最多能写多少。"
+        },
+        {
+          "id": "cut-02",
+          "text": "往左拖，JSON 写到一半就断了，括号都没合上。看右边，停止原因变成了 max tokens，状态码还是 200。"
+        },
+        {
+          "id": "cut-03",
+          "text": "往右拖到够用，它自己写完，停止原因变回 end turn。所以“JSON 意外结束”这种报错，先来看这里。"
+        }
+      ]
+    },
+    {
+      "id": "six",
+      "title": "每种停法，走哪条路",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "six-01",
+          "text": "停法就这么几种，记住各走哪条路就行。你先试着分一分，一张一张来。"
+        },
+        {
+          "id": "six-02",
+          "text": "收下的有两种：end turn，它自己说完了；stop sequence，碰到了你自己设的停止词，按你的设计处理。"
+        },
+        {
+          "id": "six-03",
+          "text": "带回去接着请求的也是两种。tool use，你执行工具，把结果带回去。pause turn，服务端工具跑太久，先歇一下，你原样带回去让它继续。"
+        },
+        {
+          "id": "six-04",
+          "text": "没写完的：max tokens。官方文档里还有一种，把上下文窗口写满了，也当作没写完处理。"
+        },
+        {
+          "id": "six-05",
+          "text": "最后是 refusal，它没答应。别原样重发。给用户一个说明、转人工，或者按官方的做法换一个备用模型。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "几十条 JSON 解析失败",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "考考你。合同摘要服务要求输出 JSON，每天有几十条解析失败，报错都说 JSON 意外结束，状态码全是 200。你先查什么？"
+        }
+      ],
+      "practice": {
+        "id": "json-end",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对，先看它为什么停。十有八九是写到上限被截断了。然后再决定，是给够空间，还是让摘要短一点。"
+          },
+          "wrong:parser": {
+            "text": "解析库没毛病，是交给它的 JSON 本来就没写完。想想是谁让它停在半路的？"
+          },
+          "wrong:retry": {
+            "text": "同样的输入、同样的上限，再发一次大概率还是断在那里。先弄清楚它为什么停。"
+          },
+          "wrong:model": {
+            "text": "先别怀疑模型。这几十条响应里，有一个字段已经把原因写出来了。"
+          },
+          "other": {
+            "text": "差一点。想想刚才拖滑块的时候，是哪个字段跟着变了？"
+          },
+          "revealed": {
+            "text": "答案是 C，先看失败那几条的 stop_reason。如果是 max_tokens，就是写到上限被截断，JSON 才没合上。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "十几行，把路都铺好",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "我写一段分流给你看，就十几行。拿到响应，第一件事，取停止原因。"
+        },
+        {
+          "id": "demo-02",
+          "text": "说完了，或者碰到停止词，就把文字交出去。"
+        },
+        {
+          "id": "demo-03",
+          "text": "要调工具，就把每一块 tool use 都执行掉，结果按 id 放进下一条 user 消息。是每一块，不是第一块。"
+        },
+        {
+          "id": "demo-04",
+          "text": "暂停了，原样带回去。没写完，记日志、标成不完整，别假装完整。没答应，就给说明或者转人工。"
+        },
+        {
+          "id": "demo-05",
+          "text": "最后这一行最容易被省掉：没见过的值，记日志，报警。别让它悄悄溜过去。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "跑出一次截断",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你了。先猜，再去跑：把 max tokens 设成 50，让它详细解释 HTTP 的几种缓存头。你觉得会拿到什么？"
+        },
+        {
+          "id": "practice-02",
+          "text": "猜完以后，去你的代码里真跑一遍，记下状态码和停止原因。最后一步，写下你项目里现在漏掉了哪几种停法。"
+        }
+      ],
+      "practice": {
+        "id": "truncate-once",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这份方案齐了。去把漏掉的那几种补上，再加一个兜底。“显示完成、其实断了”这个 bug，以后就不会找上你。"
+          },
+          "wrong:status": {
+            "text": "不会报错的。请求本身成功了，只是没写完，所以状态码还是 200。"
+          },
+          "wrong:reason": {
+            "text": "想想刚才的滑块。50 个 token 不够写完，它是被谁叫停的？"
+          },
+          "wrong:cut": {
+            "text": "直接给用户，或者原样再发，都没解决问题。没写完就要当没写完处理。"
+          },
+          "wrong:tools": {
+            "text": "每一块 tool_use 都要有结果。少交一个，下一次请求就会被退回来。"
+          },
+          "other": {
+            "text": "再看一眼题目，是在问哪一种停法？"
+          },
+          "revealed": {
+            "text": "你看我这一份。状态码 200，停止原因 max_tokens，标成不完整，两个工具都执行。照着它去查你自己的代码。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三段代码，各有一行坏的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三段代码，每段坏了一行，你来点。第一段，看到 200 就把文字交出去了。没写完和没答应，也都是 200。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二段，没答应也放进重试。重试一百次，答案一样，钱倒是花了一百次。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三段，工具只跑了第一个。一次响应里可以有好几块 tool use，每一块都要执行，都要交结果。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "好，带走三句话。第一句，200 只说明请求成功，不说明回答完整。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第二句，每种停法各有一条路：收下、带回去继续、当作没写完、别原样重试。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "第三句，拿到响应先看它为什么停，没见过的值要报警。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "下课前有五道小题。明天我们把“要调工具”这一条展开，手写一个完整的循环。"
+        }
+      ]
+    }
+  ]
+}
