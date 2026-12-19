@@ -1,3 +1,7 @@
+## 2026-12-19 · CCAO-F 30 天课：Day 1、Day 2 互动课件
+
+- 新增 `lessons/thirtydays-ccao-f-d01-classroom` 和 `thirtydays-ccao-f-d02-classroom`（各 9 页，单独打开时末尾多一页小测）：六域立体柱图、报名的门、六要素拼装、演示核对、动手练习和小测都能点；没有声音也能翻页和互动，手机竖屏单独打开是一列排版。未配音、未部署。
+
 ## 2026-12-19 · CCDV-F 30 天课：Day 1、Day 2 互动课件
 
 - 新增 `lessons/thirtydays-ccdv-f-d01-classroom`（10 页）和 `thirtydays-ccdv-f-d02-classroom`（11 页）：讲稿按页切好，提问、自评表、报名清单、5 道小测都能点。未配音、未部署。
