@@ -175,7 +175,8 @@ workflow。步骤固定：抽取、比对、标红。每一步可以单独测试
    - 为什么看：今天要选的模式，名字和图都从这里来。
    - 打开方式：点链接到官网看，免费
 
-3. **视频 · Tool, skill, or subagent? Decomposing an agent that outgrew its prompt**（Anthropic 官方 YouTube，全长 45:06）
-   - 看哪段：全片
-   - 为什么看：一个长胖了的 agent，怎么拆成工具、skill 和 subagent。想看现场取舍就看这场。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/mWvtOHlZM-I>，原视频：<https://www.youtube.com/watch?v=mWvtOHlZM-I>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Tool, skill, or subagent? Decomposing an agent that outgrew its prompt**（Anthropic 官方 YouTube，全长 45:06）
+  - 为什么值得看：一个长胖了的 agent，怎么拆成工具、skill 和 subagent。想看现场取舍就看这场。
+  - 原视频：<https://www.youtube.com/watch?v=mWvtOHlZM-I>

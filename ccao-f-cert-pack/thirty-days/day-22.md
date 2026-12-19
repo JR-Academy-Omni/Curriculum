@@ -155,12 +155,13 @@ Google Drive 里放的多是文档。Gmail 不一样，邮箱里什么都有：�
 
 ## 今天配套的官方内容
 
-1. **视频 · Getting started with connectors in Claude.ai**（Anthropic 官方 YouTube，全长 3:43）
-   - 看哪段：全片
-   - 为什么看：不到四分钟，看连上以后到底是什么样子。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/_jjSS0qGFbI>，原视频：<https://www.youtube.com/watch?v=_jjSS0qGFbI>
-
-2. **官方课程 · [Connecting your tools（Claude 101）](https://academy.claude.com/courses/claude-101/connecting-your-tools)**（Claude Academy，整节官方标注 15 分钟）
+1. **官方课程 · [Connecting your tools（Claude 101）](https://academy.claude.com/courses/claude-101/connecting-your-tools)**（Claude Academy，整节官方标注 15 分钟）
    - 看哪里：「Security and permissions」
    - 为什么看：连之前先看它能读到什么，这一节讲权限。
    - 打开方式：点链接到官网看，免费，不登录也能看
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Getting started with connectors in Claude.ai**（Anthropic 官方 YouTube，全长 3:43）
+  - 为什么值得看：不到四分钟，看连上以后到底是什么样子。
+  - 原视频：<https://www.youtube.com/watch?v=_jjSS0qGFbI>

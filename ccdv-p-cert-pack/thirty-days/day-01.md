@@ -236,7 +236,8 @@ D. A student who has finished a Messages API tutorial.
    - 为什么看：先看官方对几张证的说明，确认自己该考哪一张。
    - 打开方式：点链接到官网看
 
-2. **视频 · Building the future of agentic infrastructure**（Anthropic 官方 YouTube，全长 16:33）
-   - 看哪段：全片
-   - 为什么看：P 考的是上线以后。听做平台的人聊 agent 真跑起来要操心什么，十几分钟进入状态。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/ksfm6jeTg3Q>，原视频：<https://www.youtube.com/watch?v=ksfm6jeTg3Q>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Building the future of agentic infrastructure**（Anthropic 官方 YouTube，全长 16:33）
+  - 为什么值得看：P 考的是上线以后。听做平台的人聊 agent 真跑起来要操心什么，十几分钟进入状态。
+  - 原视频：<https://www.youtube.com/watch?v=ksfm6jeTg3Q>

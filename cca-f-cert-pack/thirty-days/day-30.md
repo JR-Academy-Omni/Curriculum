@@ -211,7 +211,8 @@
    - 为什么看：考完先记下证书到期日，续证办法在这页找得到。
    - 打开方式：点链接到官网看
 
-2. **视频 · Reflecting on a year of Claude Code**（Anthropic 官方 YouTube，全长 18:07）
-   - 看哪段：全片
-   - 为什么看：考完放松看看：Claude Code 的负责人回顾这一年怎么走过来的，也想想你下一步要做什么。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/Hth_tLaC2j8>，原视频：<https://www.youtube.com/watch?v=Hth_tLaC2j8>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Reflecting on a year of Claude Code**（Anthropic 官方 YouTube，全长 18:07）
+  - 为什么值得看：考完放松看看：Claude Code 的负责人回顾这一年怎么走过来的，也想想你下一步要做什么。
+  - 原视频：<https://www.youtube.com/watch?v=Hth_tLaC2j8>

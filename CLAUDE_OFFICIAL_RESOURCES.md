@@ -7,20 +7,18 @@
 | 类别 | 能怎么用 | 有多少 | 举两个 |
 |---|---|---|---|
 | ① 开源许可 | 下载放进课程，带许可证和来源 | 8 个仓库，已下载 31 份学习文件 | claude-cookbooks（MIT）、anthropics/skills（Apache-2.0） |
-| ② YouTube 官方视频 | 用 YouTube 播放器嵌入，不下载 | 167 个视频，用了 53 个 | Claude Code 101、Building more effective AI agents |
+| ② YouTube 官方视频 | 推荐观看，只放链接，不下载 | 167 个视频，用了 53 个 | Claude Code 101、Building more effective AI agents |
 | ③ 只放链接 | 链接加一句话说明，不下载、不抄原文 | 30 门 Academy 课、4 个仓库、课里另外用到的 86 个页面 | Claude 101、Claude Code 文档 |
 
 每天用了哪几项，看各门课 `thirty-days/day-XX.md` 最后的「今天配套的官方内容」。
 
-### 收费课里放视频，要先过这一关
+### YouTube 怎么用
 
-YouTube 允许嵌入，但[开发者政策](https://developers.google.com/youtube/terms/developer-policies)另有一条：不得向用户收费才让看嵌入的视频（原文：“must not charge users to watch content in an embedded YouTube player”）。这五门课是收费课，所以：
+YouTube 视频都是推荐观看，不是课程正文（owner 2026-12-19 定）。
 
-- 付费墙后面的页面，放“去 YouTube 看”的原视频链接，这样最稳。
-- 要嵌播放器，就放在不付费也能打开的页面。
-- 不遮挡播放器，不去掉 YouTube 标志，不下载、不转存视频。
-
-课文里两种地址都写了。正式接到网页前，由 owner 定用哪种。
+- 只放原视频链接，课程页里不放播放器，不下载、不转存。
+- 写清时长和为什么值得看；只推荐其中一段的，链接直接跳到那个时间点。
+- 学习步骤、作业和小测都不能要求先看视频，不看也能学完。
 
 ## 二、授权依据
 
@@ -28,7 +26,7 @@ YouTube 允许嵌入，但[开发者政策](https://developers.google.com/youtub
 |---|---|---|---|
 | Claude Academy | “we don’t offer content licensing or provide courses to host internally. You’re welcome to link to Claude Academy courses from your own site or learning platform instead.” | [Academy FAQ](https://academy.claude.com/help/faq) | ③ |
 | Academy 的 10 门 AI Fluency 类课程 | 页面标明 CC BY-NC-SA 4.0，禁止商业用途；我们的课收费 | 各课程页 | ③ |
-| YouTube | “You may also show YouTube videos through the embeddable YouTube player”；不得下载 | [YouTube 条款](https://www.youtube.com/t/terms) | ② |
+| YouTube | 不得下载视频；[开发者政策](https://developers.google.com/youtube/terms/developer-policies)还规定，不得向用户收费才让看嵌入的视频。所以只放链接 | [YouTube 条款](https://www.youtube.com/t/terms) | ② |
 | Claude 文档、官网文章、帮助和隐私中心 | 没有给出转载许可；条款写明保留全部权利，也不许抓取 | [Consumer Terms](https://www.anthropic.com/legal/consumer-terms) | ③ |
 | 考试指南和官方样题 | Anthropic 版权材料，本目录一律只给链接 | [CLAUDE_CERT_FAMILY.md](./CLAUDE_CERT_FAMILY.md) | ③ |
 
@@ -93,13 +91,7 @@ YouTube 允许嵌入，但[开发者政策](https://developers.google.com/youtub
 
 ## 四、②类：YouTube 官方视频
 
-下面 167 个都逐个核对过：上传者是 Anthropic 或 Claude 官方频道，允许嵌入。“能搜到”写“否”的，是官方没公开列出、但放在频道公开播放列表里的视频，官方以后可能调整，上线前再点开看一遍。
-
-嵌入代码（把 `VIDEO_ID` 换掉，`start` 是从第几秒开始）：
-
-```html
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/VIDEO_ID?start=0" title="视频标题" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-```
+下面 167 个都逐个核对过：上传者是 Anthropic 或 Claude 官方频道。“能搜到”写“否”的，是官方没公开列出、但放在频道公开播放列表里的视频，官方以后可能调整，上线前再点开看一遍。
 
 ### Introduction to evals（@claude）
 
@@ -355,7 +347,7 @@ YouTube 允许嵌入，但[开发者政策](https://developers.google.com/youtub
 [Claude Academy](https://academy.claude.com) 取代了原来的 anthropic.skilljar.com。公开课 30 门，共 525 个课节页，另有 146 篇教程。
 
 - **要登录吗**：看课不用登录。登录免费的 Claude 账号，才会保存进度和徽章。
-- **视频放在哪**：页面里的播放器是动态加载的，没查到视频文件放在哪个平台。Claude Code 101、Claude Code in Action、Introduction to evals、Tool use、Agent Skills 和 AI Fluency 的视频，官方 YouTube 上也有，要嵌入就用 YouTube 那份。
+- **视频放在哪**：页面里的播放器是动态加载的，没查到视频文件放在哪个平台。Claude Code 101、Claude Code in Action、Introduction to evals、Tool use、Agent Skills 和 AI Fluency 的视频，官方 YouTube 上也有，推荐观看时放 YouTube 链接。
 - Academy 可能还有不对外公开的课，这里只列公开的。
 
 | 课程 | 课节 | 官方标注时长 | 视频 | 授权 | 用在哪门 |
@@ -507,10 +499,9 @@ YouTube 允许嵌入，但[开发者政策](https://developers.google.com/youtub
 
 ## 七、拿不准、等 owner 定的
 
-1. 收费课里嵌 YouTube 播放器，可能碰到“不得收费观看”那条。见第一节。
-2. AI Fluency 类课程和 anthropics/courses 都是“禁止商业用途”。想在收费课里直接用原文，要先拿到 Anthropic 书面同意。官方 YouTube 上的 AI Fluency 视频说明里也写着同一个许可，课里只用原视频链接和官方播放器，没有下载。
-3. claude-agent-sdk-demos 只有 README 写了 MIT，没有许可证文件，先只放链接。
-4. 没公开列出的 YouTube 视频（上面“能搜到”为“否”的 25 个），官方可能随时改成不能看。
+1. AI Fluency 类课程和 anthropics/courses 都是“禁止商业用途”。想在收费课里直接用原文，要先拿到 Anthropic 书面同意。官方 YouTube 上的 AI Fluency 视频说明里也写着同一个许可，课里只放原视频链接，没有下载。
+2. claude-agent-sdk-demos 只有 README 写了 MIT，没有许可证文件，先只放链接。
+3. 没公开列出的 YouTube 视频（上面“能搜到”为“否”的 25 个），官方可能随时改成不能看。
 
 ## 附录：30 门 Academy 课程的章节
 

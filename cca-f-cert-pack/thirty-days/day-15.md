@@ -202,18 +202,19 @@ PR 又推了新提交，我重跑审查，把上一次的发现一并给它，�
 
 ## 今天配套的官方内容
 
-1. **视频 · Claude Code on Every Pull Request: Code Review and the GitHub Action**（Anthropic 官方 YouTube，全长 3:16）
-   - 看哪段：全片
-   - 为什么看：让 Claude 看每个 PR 的两条路：托管的 Code Review，或者自己配 GitHub Action。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/nVGcWczH8fk>，原视频：<https://www.youtube.com/watch?v=nVGcWczH8fk>
-   - 配套图文课：[GitHub Actions and Code Review（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/github-actions-and-code-review)，官方标注 6 分钟
-
-2. **官方 工作流文件 · pr-review-comprehensive.yml**（anthropics/claude-code-action，MIT 许可，预留 10 分钟）
+1. **官方 工作流文件 · pr-review-comprehensive.yml**（anthropics/claude-code-action，MIT 许可，预留 10 分钟）
    - 看哪里：整份
    - 为什么看：拿现成的工作流对照你设计的流水线：触发条件、权限、参数各写在哪。
    - 放在哪：[`official/claude-code-action/pr-review-comprehensive.yml`](../official/claude-code-action/pr-review-comprehensive.yml)，原文件：<https://github.com/anthropics/claude-code-action/blob/1fc5034ff1e9c0c71974fbf7459e0f1b4e5f7ac2/examples/pr-review-comprehensive.yml>
 
-3. **官方文档 · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless)**（Claude Code文档，预留 10 分钟）
+2. **官方文档 · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless)**（Claude Code文档，预留 10 分钟）
    - 看哪里：「Examples」
    - 为什么看：非交互运行的参数用法，做段测前扫一遍。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Claude Code on Every Pull Request: Code Review and the GitHub Action**（Anthropic 官方 YouTube，全长 3:16）
+  - 为什么值得看：让 Claude 看每个 PR 的两条路：托管的 Code Review，或者自己配 GitHub Action。
+  - 原视频：<https://www.youtube.com/watch?v=nVGcWczH8fk>
+  - 配套图文课：[GitHub Actions and Code Review（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/github-actions-and-code-review)，官方标注 6 分钟

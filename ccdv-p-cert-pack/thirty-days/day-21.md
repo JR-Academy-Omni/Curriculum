@@ -199,8 +199,9 @@ E. Switch every route to a smaller model before checking quality on an evaluatio
    - 为什么看：官方一步步把一个理赔 agent 的成本降下来。先看“动手之前”那节，别乱砍。
    - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/cost_optimization/cost_optimization.ipynb>
 
-3. **视频 · Cut the cost of tool-heavy workflows**（Anthropic 官方 YouTube，全长 3:45）
-   - 看哪段：全片
-   - 为什么看：工具多的流程怎么省钱，不到四分钟。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/gccCX7-qkvk>，原视频：<https://www.youtube.com/watch?v=gccCX7-qkvk>
-   - 配套图文课：[Cut the cost of tool-heavy workflows（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/cut-the-cost-of-tool-heavy-workflows)，官方标注 15 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Cut the cost of tool-heavy workflows**（Anthropic 官方 YouTube，全长 3:45）
+  - 为什么值得看：工具多的流程怎么省钱，不到四分钟。
+  - 原视频：<https://www.youtube.com/watch?v=gccCX7-qkvk>
+  - 配套图文课：[Cut the cost of tool-heavy workflows（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/cut-the-cost-of-tool-heavy-workflows)，官方标注 15 分钟

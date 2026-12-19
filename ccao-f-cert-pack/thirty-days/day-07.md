@@ -182,7 +182,8 @@ Claude 回了一段，带着三个数字，两条来源。其中一条写着“�
    - 为什么看：五分钟短片讲模型为什么会编，还编得很自信。先懂原因，再练今天的找茬。
    - 打开方式：点链接到官网看，免费，不登录也能看
 
-2. **视频 · What is sycophancy in AI models?**（Anthropic 官方 YouTube，全长 6:08）
-   - 看哪段：全片
-   - 为什么看：你说什么它都附和，也是一种不可靠。这段讲怎么认出来。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/nvbq39yVYRk>，原视频：<https://www.youtube.com/watch?v=nvbq39yVYRk>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **What is sycophancy in AI models?**（Anthropic 官方 YouTube，全长 6:08）
+  - 为什么值得看：你说什么它都附和，也是一种不可靠。这段讲怎么认出来。
+  - 原视频：<https://www.youtube.com/watch?v=nvbq39yVYRk>

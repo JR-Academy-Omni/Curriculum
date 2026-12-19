@@ -156,8 +156,9 @@ Claude 回得不错。它指出：批准请假涉及员工权益，拒绝请假�
    - 为什么看：官方研究发现，不懂行的时候最难看出 AI 的错。这正是过度委托的风险所在。
    - 打开方式：点链接到官网看，免费，不登录也能看
 
-2. **视频 · Lesson 10: A closer look at Diligence · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 6:51）
-   - 看哪段：全片
-   - 为什么看：换个角度再看一遍：把关键一步收回来，就是在尽自己那份责任。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/QbLf2zb3oPc>，原视频：<https://www.youtube.com/watch?v=QbLf2zb3oPc>
-   - 配套图文课：[A closer look at Diligence（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence)，官方标注 20 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Lesson 10: A closer look at Diligence · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 6:51）
+  - 为什么值得看：第 9 天也推荐过它。今天换个角度听：把关键一步收回来，就是在尽自己那份责任。
+  - 原视频：<https://www.youtube.com/watch?v=QbLf2zb3oPc>
+  - 配套图文课：[A closer look at Diligence（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence)，官方标注 20 分钟

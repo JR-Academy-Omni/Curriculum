@@ -173,13 +173,14 @@ Skills，是把指令、脚本和资料打成一个包，模型需要的时候�
 
 ## 今天配套的官方内容
 
-1. **视频 · How Claude Code Works**（Anthropic 官方 YouTube，全长 2:50）
-   - 看哪段：全片
-   - 为什么看：三分钟复习 agent 循环，再去读今天的 trace 会顺很多。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/6bs5b4FltCU>，原视频：<https://www.youtube.com/watch?v=6bs5b4FltCU>
-   - 配套图文课：[How Claude Code works（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/how-claude-code-works)，官方标注 5 分钟
-
-2. **官方文档 · [How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop)**（Claude Code文档，预留 10 分钟）
+1. **官方文档 · [How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop)**（Claude Code文档，预留 10 分钟）
    - 看哪里：「The loop at a glance」
    - 为什么看：哪一步在想、哪一步在调工具、为什么停，这里有一张完整的流程。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **How Claude Code Works**（Anthropic 官方 YouTube，全长 2:50）
+  - 为什么值得看：三分钟不到，把 agent 循环演一遍。基础有点生疏的话，看看会更踏实。
+  - 原视频：<https://www.youtube.com/watch?v=6bs5b4FltCU>
+  - 配套图文课：[How Claude Code works（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/how-claude-code-works)，官方标注 5 分钟

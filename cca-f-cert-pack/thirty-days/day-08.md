@@ -186,18 +186,19 @@
 
 ## 今天配套的官方内容
 
-1. **视频 · Creating tools that Claude picks**（Anthropic 官方 YouTube，全长 3:17）
-   - 看哪段：全片
-   - 为什么看：三分钟看完“描述写单薄了会怎样”，它真的把改写前后的选工具结果跑了一遍。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/GqHhQGou3sE>，原视频：<https://www.youtube.com/watch?v=GqHhQGou3sE>
-   - 配套图文课：[Creating tools that Claude picks（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/creating-tools-that-claude-picks)，官方标注 9 分钟
-
-2. **官方文档 · [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)**（Claude 平台文档，预留 10 分钟）
+1. **官方文档 · [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)**（Claude 平台文档，预留 10 分钟）
    - 看哪里：「Best practices for tool definitions」
    - 为什么看：写今天的完整版描述时，一条条照着查漏。
    - 打开方式：点链接到官网看，免费
 
-3. **官方文章 · [Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)**（Anthropic 工程博客，预留 10 分钟）
+2. **官方文章 · [Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)**（Anthropic 工程博客，预留 10 分钟）
    - 看哪里：「Choosing the right tools for agents」
    - 为什么看：该合并还是该拆开，看官方的取舍理由。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Creating tools that Claude picks**（Anthropic 官方 YouTube，全长 3:17）
+  - 为什么值得看：三分钟看完“描述写单薄了会怎样”，它真的把改写前后的选工具结果跑了一遍。
+  - 原视频：<https://www.youtube.com/watch?v=GqHhQGou3sE>
+  - 配套图文课：[Creating tools that Claude picks（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/creating-tools-that-claude-picks)，官方标注 9 分钟

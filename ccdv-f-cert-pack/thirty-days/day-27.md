@@ -179,7 +179,9 @@
    - 为什么看：先排除请求本身写错，这里列了最常见的几种。
    - 打开方式：点链接到官网看，免费
 
-2. **视频 · Building more effective AI agents**（Anthropic 官方 YouTube，全长 18:58）
-   - 看哪段：从 14:15「Common agent failure modes」
-   - 为什么看：官方讲 agent 常怎么坏，不到一分钟，拿来对你的失败分类表。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/uhJJgc-0iTQ?start=855>，原视频：<https://www.youtube.com/watch?v=uhJJgc-0iTQ&t=855s>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Building more effective AI agents**（Anthropic 官方 YouTube，全长 18:58）
+  - 为什么值得看：官方聊 agent 常怎么坏，不到一分钟。可以看看和你的失败分类表有没有撞上。
+  - 推荐片段：从 14:15「Common agent failure modes」
+  - 原视频：<https://www.youtube.com/watch?v=uhJJgc-0iTQ&t=855s>

@@ -143,13 +143,14 @@
 
 ## 今天配套的官方内容
 
-1. **视频 · Lesson 7: Effective prompting techniques (Deep Dive) · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 11:54）
-   - 看哪段：全片
-   - 为什么看：域 1 还在丢分就重看这一段，只挑你做错的写法记。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/2YCaBqP8muw>，原视频：<https://www.youtube.com/watch?v=2YCaBqP8muw>
-   - 配套图文课：[Effective prompting techniques（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques)，官方标注 15 分钟
-
-2. **官方教程 · [Anthropic Education Report: How people check Claude's work](https://academy.claude.com/tutorials/discernment-toolkit)**（Claude Academy，整节官方标注 10 分钟）
+1. **官方教程 · [Anthropic Education Report: How people check Claude's work](https://academy.claude.com/tutorials/discernment-toolkit)**（Claude Academy，整节官方标注 10 分钟）
    - 看哪里：整节
    - 为什么看：域 2 还在丢分就看这篇，把检查办法补进你的清单。
    - 打开方式：点链接到官网看，免费，不登录也能看
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Lesson 7: Effective prompting techniques (Deep Dive) · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 11:54）
+  - 为什么值得看：域 1 还在丢分，又看腻了文字，就听听这段，只挑你做错的写法记。
+  - 原视频：<https://www.youtube.com/watch?v=2YCaBqP8muw>
+  - 配套图文课：[Effective prompting techniques（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques)，官方标注 15 分钟

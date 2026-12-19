@@ -264,8 +264,9 @@ Domain 3，先分清是规则、做法、还是计算，再分清是换档位还
    - 为什么做：先做咱们的阶段测试。想再练练手，可以做 Claude 101 的官方课程测验，它不是认证考题。
    - 打开方式：点链接到官网看，免费；登录免费的 Claude 账号才会保存成绩
 
-2. **视频 · Lesson 3B: Capabilities & limitations · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 7:20）
-   - 看哪段：全片
-   - 为什么看：域 2 错得多，就把“它擅长什么、不擅长什么”这段再看一遍。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/W5cga7xipRI>，原视频：<https://www.youtube.com/watch?v=W5cga7xipRI>
-   - 配套图文课：[Capabilities & limitations（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations)，官方标注 9 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Lesson 3B: Capabilities & limitations · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 7:20）
+  - 为什么值得看：域 2 错得多，又不想再刷题？听听这段讲“它擅长什么、不擅长什么”，换个说法也许就通了。
+  - 原视频：<https://www.youtube.com/watch?v=W5cga7xipRI>
+  - 配套图文课：[Capabilities & limitations（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations)，官方标注 9 分钟

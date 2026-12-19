@@ -191,12 +191,13 @@ A，再改一轮，说清楚“请按第一版”。B，换成更强的模型继
 
 ## 今天配套的官方内容
 
-1. **视频 · Projects are now a conversation with Claude**（Anthropic 官方 YouTube，全长 1:23）
-   - 看哪段：全片
-   - 为什么看：现在的 Project 更像一场一直开着的对话。看完你会更清楚：什么活值得放进 Project，什么活新开一个对话就行。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/5qt_aGyAsKk>，原视频：<https://www.youtube.com/watch?v=5qt_aGyAsKk>
-
-2. **官方课程 · [Working Memory（AI capabilities and limitations）](https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory)**（Claude Academy，整节官方标注 25 分钟）
+1. **官方课程 · [Working Memory（AI capabilities and limitations）](https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory)**（Claude Academy，整节官方标注 25 分钟）
    - 看哪里：整节
    - 为什么看：为什么聊久了会忘前面说的？弄懂这个，就知道什么时候该重开。
    - 打开方式：点链接到官网看，免费，不登录也能看
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Projects are now a conversation with Claude**（Anthropic 官方 YouTube，全长 1:23）
+  - 为什么值得看：现在的 Project 更像一场一直开着的对话。一分多钟，看看它在画面上长什么样。
+  - 原视频：<https://www.youtube.com/watch?v=5qt_aGyAsKk>

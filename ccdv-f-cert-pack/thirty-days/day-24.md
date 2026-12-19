@@ -184,19 +184,19 @@ Headless 进 CI，配好四件事：权限、上限、输出格式、密钥。
 
 ## 今天配套的官方内容
 
-1. **视频 · Claude Code Permission Modes: When to Run Hands-Off with Auto Mode**（Anthropic 官方 YouTube，全长 2:41）
-   - 看哪段：全片
-   - 为什么看：权限模式一个个讲，听完再按“够用里最小”去选。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/IS6larFJBK8>，原视频：<https://www.youtube.com/watch?v=IS6larFJBK8>
-   - 配套图文课：[Permission modes（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/permission-modes)，官方标注 5 分钟
-
-2. **视频 · Automate Claude Code with Routines and Headless Mode**（Anthropic 官方 YouTube，全长 3:08）
-   - 看哪段：全片
-   - 为什么看：headless 和定时任务怎么用，三分钟。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/7u366zBuUTM>，原视频：<https://www.youtube.com/watch?v=7u366zBuUTM>
-   - 配套图文课：[Scheduled tasks and headless（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/routines-and-headless)，官方标注 7 分钟
-
-3. **官方 工作流文件 · claude.yml**（anthropics/claude-code-action，MIT 许可，预留 10 分钟）
+1. **官方 工作流文件 · claude.yml**（anthropics/claude-code-action，MIT 许可，预留 10 分钟）
    - 看哪里：整份
    - 为什么看：真能用的 CI 配置，找一找权限和触发条件写在哪。
    - 放在哪：[`official/claude-code-action/claude.yml`](../official/claude-code-action/claude.yml)，原文件：<https://github.com/anthropics/claude-code-action/blob/1fc5034ff1e9c0c71974fbf7459e0f1b4e5f7ac2/examples/claude.yml>
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Claude Code Permission Modes: When to Run Hands-Off with Auto Mode**（Anthropic 官方 YouTube，全长 2:41）
+  - 为什么值得看：权限模式一个个讲过去，不到三分钟，比光看名字好记。
+  - 原视频：<https://www.youtube.com/watch?v=IS6larFJBK8>
+  - 配套图文课：[Permission modes（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/permission-modes)，官方标注 5 分钟
+
+- **Automate Claude Code with Routines and Headless Mode**（Anthropic 官方 YouTube，全长 3:08）
+  - 为什么值得看：headless 和定时任务怎么用，三分钟。
+  - 原视频：<https://www.youtube.com/watch?v=7u366zBuUTM>
+  - 配套图文课：[Scheduled tasks and headless（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/routines-and-headless)，官方标注 7 分钟

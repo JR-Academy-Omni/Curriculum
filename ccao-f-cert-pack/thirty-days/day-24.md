@@ -172,8 +172,9 @@ Claude 回得挺全，指出发邮件这一步撤不回，评价讲师影响到�
    - 为什么看：今天的用例判断要对照它。重点看禁止的用途，以及高风险场景要加什么要求。
    - 打开方式：点链接到官网看
 
-2. **视频 · Lesson 3B: Capabilities & limitations · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 7:20）
-   - 看哪段：全片
-   - 为什么看：先知道它能力的边，再谈适不适合交给它。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/W5cga7xipRI>，原视频：<https://www.youtube.com/watch?v=W5cga7xipRI>
-   - 配套图文课：[Capabilities & limitations（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations)，官方标注 9 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Lesson 3B: Capabilities & limitations · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 7:20）
+  - 为什么值得看：想多了解一点它能力的边在哪，可以听听这段，判断适不适合交给它时心里更有底。
+  - 原视频：<https://www.youtube.com/watch?v=W5cga7xipRI>
+  - 配套图文课：[Capabilities & limitations（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations)，官方标注 9 分钟

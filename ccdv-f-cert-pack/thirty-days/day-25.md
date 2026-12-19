@@ -160,14 +160,14 @@ Plugin：把上面这些打包在一起分发。让整个团队一次装好同�
 
 ## 今天配套的官方内容
 
-1. **视频 · How skills compare to other Claude Code features**（Anthropic 官方 YouTube，全长 3:01）
-   - 看哪段：全片
-   - 为什么看：今天要在八样东西里选，先用它把最容易混的几样分开。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/IgNN4v0BJdU>，原视频：<https://www.youtube.com/watch?v=IgNN4v0BJdU>
-   - 配套图文课：[Skills vs. other Claude Code features（Introduction to agent skills）](https://academy.claude.com/courses/introduction-to-agent-skills/skills-vs-other-claude-code-features)，官方标注 6 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
 
-2. **视频 · Claude Code Plugins: Package a Setup and Ship It to Your Team**（Anthropic 官方 YouTube，全长 3:09）
-   - 看哪段：全片
-   - 为什么看：打包成 plugin 发给全队，三分钟看完整套流程。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/DJNaTOFIQPs>，原视频：<https://www.youtube.com/watch?v=DJNaTOFIQPs>
-   - 配套图文课：[Plugins（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/plugins)，官方标注 7 分钟
+- **How skills compare to other Claude Code features**（Anthropic 官方 YouTube，全长 3:01）
+  - 为什么值得看：八样东西里最容易混的就那几样，这三分钟专门讲它们的区别。
+  - 原视频：<https://www.youtube.com/watch?v=IgNN4v0BJdU>
+  - 配套图文课：[Skills vs. other Claude Code features（Introduction to agent skills）](https://academy.claude.com/courses/introduction-to-agent-skills/skills-vs-other-claude-code-features)，官方标注 6 分钟
+
+- **Claude Code Plugins: Package a Setup and Ship It to Your Team**（Anthropic 官方 YouTube，全长 3:09）
+  - 为什么值得看：打包成 plugin 发给全队，三分钟看完整套流程。
+  - 原视频：<https://www.youtube.com/watch?v=DJNaTOFIQPs>
+  - 配套图文课：[Plugins（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/plugins)，官方标注 7 分钟

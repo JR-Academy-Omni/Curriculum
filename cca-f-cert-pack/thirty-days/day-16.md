@@ -199,7 +199,8 @@
    - 为什么看：把“仔细一点”换成能检查的要求，官方的写法对比在这里。
    - 打开方式：点链接到官网看，免费
 
-2. **视频 · Claude Code Review, explained**（Anthropic 官方 YouTube，全长 6:57）
-   - 看哪段：全片
-   - 为什么看：Anthropic 做 Code Review 的两位负责人讲，怎么让 agent 报出来的问题值得信。听完再改你的 review prompt。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/ghg9q7ptPtg>，原视频：<https://www.youtube.com/watch?v=ghg9q7ptPtg>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Claude Code Review, explained**（Anthropic 官方 YouTube，全长 6:57）
+  - 为什么值得看：Anthropic 做 Code Review 的两位负责人聊，怎么让 agent 报出来的问题值得信。吃饭的时候听正合适。
+  - 原视频：<https://www.youtube.com/watch?v=ghg9q7ptPtg>

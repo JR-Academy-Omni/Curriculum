@@ -164,18 +164,19 @@ trace 里五种现象，对应五种缺失：终止控制、终止判断、subag
 
 ## 今天配套的官方内容
 
-1. **视频 · Hooks in Claude Code**（Anthropic 官方 YouTube，全长 3:21）
-   - 看哪段：全片
-   - 为什么看：三分多钟看懂 hook 为什么算“必须做到”。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/IkaPHiMDazM>，原视频：<https://www.youtube.com/watch?v=IkaPHiMDazM>
-   - 配套图文课：[Hooks（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/hooks)，官方标注 6 分钟
-
-2. **官方 代码 · hooks.py**（anthropics/claude-agent-sdk-python，MIT 许可，预留 10 分钟）
+1. **官方 代码 · hooks.py**（anthropics/claude-agent-sdk-python，MIT 许可，预留 10 分钟）
    - 看哪里：整份
    - 为什么看：把拦截和补充信息两种写法各找出来，跑不跑都行，先读懂。
    - 放在哪：[`official/claude-agent-sdk-python/examples/hooks.py`](../official/claude-agent-sdk-python/examples/hooks.py)，原文件：<https://github.com/anthropics/claude-agent-sdk-python/blob/1988d83c66b805b6cb46e9745731fe487549d2a5/examples/hooks.py>
 
-3. **官方文档 · [Observability with OpenTelemetry](https://code.claude.com/docs/en/agent-sdk/observability)**（Claude Code文档，预留 10 分钟）
+2. **官方文档 · [Observability with OpenTelemetry](https://code.claude.com/docs/en/agent-sdk/observability)**（Claude Code文档，预留 10 分钟）
    - 看哪里：「Read agent traces」
    - 为什么看：从 trace 里找缺了什么，先知道 trace 长什么样。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Hooks in Claude Code**（Anthropic 官方 YouTube，全长 3:21）
+  - 为什么值得看：三分多钟看懂 hook 为什么算“必须做到”。
+  - 原视频：<https://www.youtube.com/watch?v=IkaPHiMDazM>
+  - 配套图文课：[Hooks（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/hooks)，官方标注 6 分钟

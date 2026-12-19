@@ -169,12 +169,13 @@ Domain 1 到这里讲完了。明天进 Domain 2，从选模型档位开始。�
 
 ## 今天配套的官方内容
 
-1. **视频 · Caching, harnesses, and advisors: Building on Claude at GitHub scale**（Anthropic 官方 YouTube，全长 26:15）
-   - 看哪段：全片
-   - 为什么看：GitHub 讲缓存和 harness 怎么扛住大流量，边听边猜：哪个组件会先倒？
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/y5TmF_6o6xk>，原视频：<https://www.youtube.com/watch?v=y5TmF_6o6xk>
-
-2. **官方 Notebook · Cost Optimization on the Claude API**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+1. **官方 Notebook · Cost Optimization on the Claude API**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
    - 看哪里：「Before you start optimizing」
    - 为什么看：钱花在哪，先量再砍。官方的顺序值得抄。
    - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/cost_optimization/cost_optimization.ipynb>
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Caching, harnesses, and advisors: Building on Claude at GitHub scale**（Anthropic 官方 YouTube，全长 26:15）
+  - 为什么值得看：GitHub 讲缓存和 harness 怎么扛住大流量，边听边猜：哪个组件会先倒？
+  - 原视频：<https://www.youtube.com/watch?v=y5TmF_6o6xk>

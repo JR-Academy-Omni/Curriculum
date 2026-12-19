@@ -176,13 +176,14 @@
 
 ## 今天配套的官方内容
 
-1. **视频 · Creating tools that Claude picks**（Anthropic 官方 YouTube，全长 3:17）
-   - 看哪段：全片
-   - 为什么看：官方把单薄的描述改完再测一遍，看选对率怎么变。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/GqHhQGou3sE>，原视频：<https://www.youtube.com/watch?v=GqHhQGou3sE>
-   - 配套图文课：[Creating tools that Claude picks（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/creating-tools-that-claude-picks)，官方标注 9 分钟
-
-2. **官方文章 · [Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)**（Anthropic 工程博客，预留 15 分钟）
+1. **官方文章 · [Writing effective tools for agents — with agents](https://www.anthropic.com/engineering/writing-tools-for-agents)**（Anthropic 工程博客，预留 15 分钟）
    - 看哪里：「Returning meaningful context from your tools」「Optimizing tool responses for token efficiency」
    - 为什么看：返回什么、返回多少，两节讲完。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Creating tools that Claude picks**（Anthropic 官方 YouTube，全长 3:17）
+  - 为什么值得看：官方把单薄的描述改完再测一遍，看选对率怎么变。
+  - 原视频：<https://www.youtube.com/watch?v=GqHhQGou3sE>
+  - 配套图文课：[Creating tools that Claude picks（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/creating-tools-that-claude-picks)，官方标注 9 分钟

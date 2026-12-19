@@ -204,8 +204,9 @@ CCAR-F 的报名只走一个地方：Anthropic Partner Academy。这个平台不
    - 为什么看：考试在 Pearson VUE 考，线上监考和考场的入口都从这里看。先认个门，不急着约。
    - 打开方式：点链接到官网看
 
-3. **视频 · How Claude Code Works**（Anthropic 官方 YouTube，全长 2:50）
-   - 看哪段：全片
-   - 为什么看：还没开始学 agent 就先看这三分钟：收集上下文、动手、验证，后面 29 天都围着这个循环转。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/6bs5b4FltCU>，原视频：<https://www.youtube.com/watch?v=6bs5b4FltCU>
-   - 配套图文课：[How Claude Code works（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/how-claude-code-works)，官方标注 5 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **How Claude Code Works**（Anthropic 官方 YouTube，全长 2:50）
+  - 为什么值得看：三分钟不到，就讲一个循环：收集上下文、动手、验证。后面 29 天都围着它转，想先有个画面感就看看。
+  - 原视频：<https://www.youtube.com/watch?v=6bs5b4FltCU>
+  - 配套图文课：[How Claude Code works（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/how-claude-code-works)，官方标注 5 分钟

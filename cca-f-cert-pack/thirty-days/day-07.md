@@ -203,13 +203,14 @@
    - 为什么看：接着用、恢复、分叉，三个词放在一起讲，直接对上今天的三选一。
    - 打开方式：点链接到官网看，免费
 
-2. **视频 · Steering Claude Code Through Hours-Long Sessions: Plan Mode, Compact, Rewind, Goals**（Anthropic 官方 YouTube，全长 3:45）
-   - 看哪段：全片
-   - 为什么看：长会话怎么不跑偏：先出计划，再用压缩、回退和目标来掌舵。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/RWH3Z0ROCVc>，原视频：<https://www.youtube.com/watch?v=RWH3Z0ROCVc>
-   - 配套图文课：[Steering long sessions（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions)，官方标注 6 分钟
-
-3. **官方文档 · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**（Claude 平台文档，预留 10 分钟）
+2. **官方文档 · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**（Claude 平台文档，预留 10 分钟）
    - 看哪里：「Chain complex prompts」
    - 为什么看：看官方现在怎么建议拆多步任务。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Steering Claude Code Through Hours-Long Sessions: Plan Mode, Compact, Rewind, Goals**（Anthropic 官方 YouTube，全长 3:45）
+  - 为什么值得看：长会话怎么不跑偏：先出计划，再用压缩、回退和目标来掌舵。
+  - 原视频：<https://www.youtube.com/watch?v=RWH3Z0ROCVc>
+  - 配套图文课：[Steering long sessions（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/steering-long-sessions)，官方标注 6 分钟

@@ -231,17 +231,18 @@ D. Remove the structured return format so the worker can respond freely.
 
 ## 今天配套的官方内容
 
-1. **视频 · Tool, skill, or subagent? Decomposing an agent that outgrew its prompt**（Anthropic 官方 YouTube，全长 45:06）
-   - 看哪段：全片
-   - 为什么看：现场把一个四百多行 prompt 的 agent 拆开，每拆一步都跑评估。有空看全，没空先看前十分钟。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/mWvtOHlZM-I>，原视频：<https://www.youtube.com/watch?v=mWvtOHlZM-I>
-
-2. **官方文章 · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)**（Anthropic 工程博客，预留 10 分钟）
+1. **官方文章 · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)**（Anthropic 工程博客，预留 10 分钟）
    - 看哪里：「Benefits of a multi-agent system」
    - 为什么看：多 agent 换来什么、又多花了什么，拆之前先算这笔账。
    - 打开方式：点链接到官网看，免费
 
-3. **官方 Notebook · Orchestrator-Workers Workflow**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
+2. **官方 Notebook · Orchestrator-Workers Workflow**（anthropics/claude-cookbooks，MIT 许可，预留 15 分钟）
    - 看哪里：「Limitations & Considerations」
    - 为什么看：代码跑通不难，难的是这一节写的限制。
    - 放在哪：[`official/claude-cookbooks/patterns/agents/orchestrator_workers.ipynb`](../official/claude-cookbooks/patterns/agents/orchestrator_workers.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/patterns/agents/orchestrator_workers.ipynb>
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Tool, skill, or subagent? Decomposing an agent that outgrew its prompt**（Anthropic 官方 YouTube，全长 45:06）
+  - 为什么值得看：现场把一个四百多行 prompt 的 agent 拆开，每拆一步都跑评估。片子有点长，看前十分钟也有收获。
+  - 原视频：<https://www.youtube.com/watch?v=mWvtOHlZM-I>

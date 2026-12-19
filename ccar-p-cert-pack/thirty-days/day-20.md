@@ -197,7 +197,8 @@ Domain 4 讲完了，第四段也结束了。明天进 Domain 5，治理、安�
    - 为什么看：模型要下线，先查谁还在用，再排迁移。
    - 打开方式：点链接到官网看，免费
 
-3. **视频 · Architecting for model step-changes: A fireside with Vercel's Guillermo Rauch**（Anthropic 官方 YouTube，全长 27:15）
-   - 看哪段：全片
-   - 为什么看：Vercel 讲架构怎么设计，换模型时才不用推倒重来。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/bJKdXhnw7NU>，原视频：<https://www.youtube.com/watch?v=bJKdXhnw7NU>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Architecting for model step-changes: A fireside with Vercel's Guillermo Rauch**（Anthropic 官方 YouTube，全长 27:15）
+  - 为什么值得看：Vercel 讲架构怎么设计，换模型时才不用推倒重来。
+  - 原视频：<https://www.youtube.com/watch?v=bJKdXhnw7NU>

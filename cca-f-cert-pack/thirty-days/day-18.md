@@ -195,13 +195,14 @@ schema 能保证：这里有个 total 字段，它的类型是数字。可它保
    - 为什么看：从摘要到分类都用工具调用拿 JSON。最后一节讲字段事先不知道怎么办，场景六很可能用得上。
    - 放在哪：[`official/claude-cookbooks/tool_use/extracting_structured_json.ipynb`](../official/claude-cookbooks/tool_use/extracting_structured_json.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/tool_use/extracting_structured_json.ipynb>
 
-2. **视频 · Strict tool use: Stop rejecting your own calls**（Anthropic 官方 YouTube，全长 4:33）
-   - 看哪段：全片
-   - 为什么看：`strict` 开和不开各跑一遍，再讲上线前要查什么。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/iX5OdlZnmec>，原视频：<https://www.youtube.com/watch?v=iX5OdlZnmec>
-   - 配套图文课：[Strict tool use: Stop rejecting your own calls（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/strict-tool-use)，官方标注 10 分钟
-
-3. **官方文档 · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)**（Claude 平台文档，预留 10 分钟）
+2. **官方文档 · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)**（Claude 平台文档，预留 10 分钟）
    - 看哪里：「Invalid outputs」
    - 为什么看：用了 schema 也不是万事大吉，哪些情况仍会出错看这里。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Strict tool use: Stop rejecting your own calls**（Anthropic 官方 YouTube，全长 4:33）
+  - 为什么值得看：`strict` 开和不开各跑一遍，再讲上线前要查什么。
+  - 原视频：<https://www.youtube.com/watch?v=iX5OdlZnmec>
+  - 配套图文课：[Strict tool use: Stop rejecting your own calls（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/strict-tool-use)，官方标注 10 分钟

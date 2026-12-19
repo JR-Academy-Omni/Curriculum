@@ -195,13 +195,14 @@ E. Change the prompt and the model together to find the cause faster
 
 ## 今天配套的官方内容
 
-1. **视频 · Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
-   - 看哪段：全片
-   - 为什么看：三分钟讲完怎么发现质量在滑。返回全是 200 的时候，靠的就是这些。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/qpSyAg0_lHY>，原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY>
-   - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟
-
-2. **官方文档 · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)**（Claude 平台文档，预留 10 分钟）
+1. **官方文档 · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)**（Claude 平台文档，预留 10 分钟）
    - 看哪里：「What a refusal looks like」
    - 为什么看：拒绝也是一种“成功的失败”，先学会认它。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
+  - 为什么值得看：三分钟讲完怎么发现质量在滑。返回全是 200 的时候，靠的就是这些。
+  - 原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY>
+  - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟

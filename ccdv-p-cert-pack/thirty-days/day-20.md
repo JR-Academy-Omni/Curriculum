@@ -182,13 +182,14 @@ E. A/B comparisons only need to track the metric the team wants to improve
 
 ## 今天配套的官方内容
 
-1. **视频 · Evaluating and improving Replit Agent at scale**（Anthropic 官方 YouTube，全长 27:42）
-   - 看哪段：全片
-   - 为什么看：Replit 讲他们的评估怎么跟上真实用户。今天的抽样、用户信号都能在里面找到影子。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/snroDwX1-JU>，原视频：<https://www.youtube.com/watch?v=snroDwX1-JU>
+### 推荐观看（选看，不看也能完成今天的内容）
 
-2. **视频 · Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
-   - 看哪段：从 1:57「Catching drift in production」
-   - 为什么看：时间不够就只看这一段，抽样查漂移的做法很具体。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/qpSyAg0_lHY?start=117>，原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY&t=117s>
-   - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟
+- **Evaluating and improving Replit Agent at scale**（Anthropic 官方 YouTube，全长 27:42）
+  - 为什么值得看：Replit 讲他们的评估怎么跟上真实用户。今天的抽样、用户信号都能在里面找到影子。
+  - 原视频：<https://www.youtube.com/watch?v=snroDwX1-JU>
+
+- **Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
+  - 为什么值得看：嫌上面那场太长，就看这一分钟，抽样查漂移的做法很具体。
+  - 推荐片段：从 1:57「Catching drift in production」
+  - 原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY&t=117s>
+  - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟

@@ -151,13 +151,14 @@
 
 ## 今天配套的官方内容
 
-1. **视频 · Lesson 4: A closer look at Delegation · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 5:49）
-   - 看哪段：全片
-   - 为什么看：哪些给 AI、哪些留给人，五分多钟给你一套判断办法，今天的四条标准就更好记了。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/EljzyfdYkrc>，原视频：<https://www.youtube.com/watch?v=EljzyfdYkrc>
-   - 配套图文课：[A closer look at Delegation（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation)，官方标注 20 分钟
-
-2. **官方课程 · [Project planning and Delegation（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/project-planning-and-delegation)**（Claude Academy，整节官方标注 3 分钟）
+1. **官方课程 · [Project planning and Delegation（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/project-planning-and-delegation)**（Claude Academy，整节官方标注 3 分钟）
    - 看哪里：「Step 3: Task breakdown and delegation analysis」
    - 为什么看：有一张可以直接填的分工步骤，拿你自己的工作填一遍。
    - 打开方式：点链接到官网看，免费，不登录也能看
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Lesson 4: A closer look at Delegation · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 5:49）
+  - 为什么值得看：哪些给 AI、哪些留给人，五分多钟给你一套判断办法，今天的四条标准就更好记了。
+  - 原视频：<https://www.youtube.com/watch?v=EljzyfdYkrc>
+  - 配套图文课：[A closer look at Delegation（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation)，官方标注 20 分钟

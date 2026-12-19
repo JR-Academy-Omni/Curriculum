@@ -149,18 +149,19 @@ B。固定的步骤和输出样式，是 Skill 的位置。C 也有人选，但�
 
 ## 今天配套的官方内容
 
-1. **视频 · What are skills?**（Anthropic 官方 YouTube，全长 2:54）
-   - 看哪段：全片
-   - 为什么看：教一次，以后它自己照做。三分钟看懂 Skill 能帮你把流程固定下来。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/bjdBVZa66oU>，原视频：<https://www.youtube.com/watch?v=bjdBVZa66oU>
-   - 配套图文课：[What are skills?（Introduction to agent skills）](https://academy.claude.com/courses/introduction-to-agent-skills/what-are-skills)，官方标注 9 分钟
-
-2. **官方教程 · [Teach Claude your way of working using skills](https://academy.claude.com/tutorials/teach-claude-your-way-of-working-using-skills)**（Claude Academy，整节官方标注 10 分钟）
+1. **官方教程 · [Teach Claude your way of working using skills](https://academy.claude.com/tutorials/teach-claude-your-way-of-working-using-skills)**（Claude Academy，整节官方标注 10 分钟）
    - 看哪里：整节
    - 为什么看：用大白话讲怎么把自己的做事方法交给 Claude，不用写代码。
    - 打开方式：点链接到官网看，免费，不登录也能看
 
-3. **官方 Skill 文件 · internal-comms**（anthropics/skills，Apache-2.0 许可，预留 10 分钟）
+2. **官方 Skill 文件 · internal-comms**（anthropics/skills，Apache-2.0 许可，预留 10 分钟）
    - 看哪里：整份
    - 为什么看：一份真实的内部沟通 skill，文字都看得懂。看它怎么把“写周报”拆成别人也能接手的步骤。
    - 放在哪：[`official/anthropics-skills/skills/internal-comms/SKILL.md`](../official/anthropics-skills/skills/internal-comms/SKILL.md)，原文件：<https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/internal-comms/SKILL.md>
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **What are skills?**（Anthropic 官方 YouTube，全长 2:54）
+  - 为什么值得看：教一次，以后它自己照做。三分钟看懂 Skill 能帮你把流程固定下来。
+  - 原视频：<https://www.youtube.com/watch?v=bjdBVZa66oU>
+  - 配套图文课：[What are skills?（Introduction to agent skills）](https://academy.claude.com/courses/introduction-to-agent-skills/what-are-skills)，官方标注 9 分钟

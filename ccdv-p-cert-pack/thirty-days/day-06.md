@@ -209,7 +209,9 @@ D. Only whether the model has a larger context window on the target platform.
    - 为什么看：从简单往复杂走的顺序，官方也这么教。
    - 打开方式：点链接到官网看，免费，不登录也能看
 
-2. **视频 · Building more effective AI agents**（Anthropic 官方 YouTube，全长 18:58）
-   - 看哪段：6:40–9:30「The evolution of workflows and agents」和「The value of simple agent architectures」
-   - 为什么看：两段连着听，三分钟不到，讲的就是“别急着放开”。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/uhJJgc-0iTQ?start=400>，原视频：<https://www.youtube.com/watch?v=uhJJgc-0iTQ&t=400s>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Building more effective AI agents**（Anthropic 官方 YouTube，全长 18:58）
+  - 为什么值得看：两段连着听，三分钟不到，讲的就是“别急着放开”。
+  - 推荐片段：6:40–9:30「The evolution of workflows and agents」和「The value of simple agent architectures」
+  - 原视频：<https://www.youtube.com/watch?v=uhJJgc-0iTQ&t=400s>

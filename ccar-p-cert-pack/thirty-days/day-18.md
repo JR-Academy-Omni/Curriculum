@@ -177,13 +177,15 @@ teacher: 小飞老师
 
 ## 今天配套的官方内容
 
-1. **视频 · Build a minimum viable eval**（Anthropic 官方 YouTube，全长 4:44）
-   - 看哪段：从 2:41「LLM judge prompt and verdict」
-   - 为什么看：看一个评审 prompt 长什么样，再想位置、啰嗦这些偏差会从哪钻进来。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/UiC4gbDGnoU?start=161>，原视频：<https://www.youtube.com/watch?v=UiC4gbDGnoU&t=161s>
-   - 配套图文课：[Build a minimum viable eval（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval)，官方标注 15 分钟
-
-2. **官方文档 · [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)**（Claude 平台文档，预留 10 分钟）
+1. **官方文档 · [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests)**（Claude 平台文档，预留 10 分钟）
    - 看哪里：「Tips for LLM-based grading」
    - 为什么看：官方给评审写法的几条建议，拿来修今天的例子。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Build a minimum viable eval**（Anthropic 官方 YouTube，全长 4:44）
+  - 为什么值得看：看一个评审 prompt 长什么样，再想位置、啰嗦这些偏差会从哪钻进来。
+  - 推荐片段：从 2:41「LLM judge prompt and verdict」
+  - 原视频：<https://www.youtube.com/watch?v=UiC4gbDGnoU&t=161s>
+  - 配套图文课：[Build a minimum viable eval（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval)，官方标注 15 分钟

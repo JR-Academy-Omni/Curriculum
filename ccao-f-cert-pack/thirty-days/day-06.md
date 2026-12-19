@@ -177,13 +177,14 @@ Claude 回了 7 条。我不看格式，先拿纪要对。
 
 ## 今天配套的官方内容
 
-1. **视频 · Lesson 8: A closer look at Discernment · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 5:23）
-   - 看哪段：全片
-   - 为什么看：拿到输出先别急着用。五分多钟，教你从结果、过程、表现三个角度判断。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/Y0KidGr9Z2Y>，原视频：<https://www.youtube.com/watch?v=Y0KidGr9Z2Y>
-   - 配套图文课：[A closer look at Discernment（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment)，官方标注 20 分钟
-
-2. **官方教程 · [Anthropic Education Report: How people check Claude's work](https://academy.claude.com/tutorials/discernment-toolkit)**（Claude Academy，整节官方标注 10 分钟）
+1. **官方教程 · [Anthropic Education Report: How people check Claude's work](https://academy.claude.com/tutorials/discernment-toolkit)**（Claude Academy，整节官方标注 10 分钟）
    - 看哪里：「Building your discernment toolkit」
    - 为什么看：里面有能直接照做的检查办法，拿今天的三份输出试一遍。
    - 打开方式：点链接到官网看，免费，不登录也能看
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Lesson 8: A closer look at Discernment · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 5:23）
+  - 为什么值得看：拿到输出先别急着用。五分多钟，教你从结果、过程、表现三个角度判断。
+  - 原视频：<https://www.youtube.com/watch?v=Y0KidGr9Z2Y>
+  - 配套图文课：[A closer look at Discernment（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment)，官方标注 20 分钟

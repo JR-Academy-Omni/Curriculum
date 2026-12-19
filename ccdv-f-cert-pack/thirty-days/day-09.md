@@ -151,8 +151,10 @@ stop_reason 在 message_delta 里；没收到 message_stop，就是不完整。
    - 为什么看：事件顺序和 `message_delta` 都在这一节，边看边画一遍顺序。
    - 打开方式：点链接到官网看，免费
 
-2. **视频 · Streaming tool calls: No more frozen spinners**（Anthropic 官方 YouTube，全长 3:24）
-   - 看哪段：从 1:10「Buffering partial JSON fragments」
-   - 为什么看：工具输入是一片片来的，看它怎么攒齐了再解析。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/S1LrVAQ96nU?start=70>，原视频：<https://www.youtube.com/watch?v=S1LrVAQ96nU&t=70s>
-   - 配套图文课：[Streaming tool calls: No more frozen spinners（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/streaming-tool-calls)，官方标注 8 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Streaming tool calls: No more frozen spinners**（Anthropic 官方 YouTube，全长 3:24）
+  - 为什么值得看：工具输入是一片片来的，看它怎么攒齐了再解析。
+  - 推荐片段：从 1:10「Buffering partial JSON fragments」
+  - 原视频：<https://www.youtube.com/watch?v=S1LrVAQ96nU&t=70s>
+  - 配套图文课：[Streaming tool calls: No more frozen spinners（Tool use with the Messages API）](https://academy.claude.com/courses/tool-use-with-the-messages-api/streaming-tool-calls)，官方标注 8 分钟

@@ -161,12 +161,13 @@ system prompt 两种病：太松越界，太紧卡死。好的 prompt 讲清范�
 
 ## 今天配套的官方内容
 
-1. **视频 · The prompting playbook**（Anthropic 官方 YouTube，全长 33:49）
-   - 看哪段：全片
-   - 为什么看：2026 年的 prompt 讲座，专讲 agent 系统里怎么写。对着你今天诊断的 system prompt 看。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/G2B0YWuJUgI>，原视频：<https://www.youtube.com/watch?v=G2B0YWuJUgI>
-
-2. **官方文档 · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**（Claude 平台文档，预留 10 分钟）
+1. **官方文档 · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**（Claude 平台文档，预留 10 分钟）
    - 看哪里：「General principles」
    - 为什么看：选技巧之前，先用这一节排除“根本没写清楚”。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **The prompting playbook**（Anthropic 官方 YouTube，全长 33:49）
+  - 为什么值得看：2026 年的 prompt 讲座，专讲 agent 系统里怎么写。今天诊断 system prompt 意犹未尽，就接着看它。
+  - 原视频：<https://www.youtube.com/watch?v=G2B0YWuJUgI>

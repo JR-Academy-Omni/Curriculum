@@ -212,13 +212,14 @@ settings.json 的作用域，和 CLAUDE.md 相反，是有严格优先级的。�
 
 ## 今天配套的官方内容
 
-1. **视频 · Writing a CLAUDE.md That Claude Actually Follows**（Anthropic 官方 YouTube，全长 2:40）
-   - 看哪段：全片
-   - 为什么看：先分清哪些规则适合放 CLAUDE.md，哪些是硬底线要换地方放。和今天的十条分类练习完全对得上。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/o9-NIQF9tNw>，原视频：<https://www.youtube.com/watch?v=o9-NIQF9tNw>
-   - 配套图文课：[Writing a CLAUDE.md that Claude actually follows（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows)，官方标注 7 分钟
-
-2. **官方文档 · [How Claude remembers your project](https://code.claude.com/docs/en/memory)**（Claude Code文档，预留 10 分钟）
+1. **官方文档 · [How Claude remembers your project](https://code.claude.com/docs/en/memory)**（Claude Code文档，预留 10 分钟）
    - 看哪里：「How CLAUDE.md files load」
    - 为什么看：几层文件怎么一起加载，这一节就是标准答案的来源。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Writing a CLAUDE.md That Claude Actually Follows**（Anthropic 官方 YouTube，全长 2:40）
+  - 为什么值得看：先分清哪些规则适合放 CLAUDE.md，哪些是硬底线要换地方放。和今天的十条分类练习完全对得上。
+  - 原视频：<https://www.youtube.com/watch?v=o9-NIQF9tNw>
+  - 配套图文课：[Writing a CLAUDE.md that Claude actually follows（Claude Code in action）](https://academy.claude.com/courses/claude-code-in-action/a-claude-md-that-follows)，官方标注 7 分钟

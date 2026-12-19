@@ -170,8 +170,9 @@
    - 为什么看：Project 的设置都在哪改，排查时按这篇一项项翻。
    - 打开方式：点链接到官网看
 
-2. **视频 · Troubleshooting skills**（Anthropic 官方 YouTube，全长 3:37）
-   - 看哪段：全片
-   - 为什么看：Skill 不触发、加载不出来、互相打架，各怎么查。画面用的是 Claude Code，排查思路一样适用。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/YBa1cwaG7is>，原视频：<https://www.youtube.com/watch?v=YBa1cwaG7is>
-   - 配套图文课：[Troubleshooting skills（Introduction to agent skills）](https://academy.claude.com/courses/introduction-to-agent-skills/troubleshooting-skills)，官方标注 8 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Troubleshooting skills**（Anthropic 官方 YouTube，全长 3:37）
+  - 为什么值得看：Skill 不触发、加载不出来、互相打架，各怎么查。画面用的是 Claude Code，排查思路一样适用。
+  - 原视频：<https://www.youtube.com/watch?v=YBa1cwaG7is>
+  - 配套图文课：[Troubleshooting skills（Introduction to agent skills）](https://academy.claude.com/courses/introduction-to-agent-skills/troubleshooting-skills)，官方标注 8 分钟

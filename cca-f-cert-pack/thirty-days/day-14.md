@@ -196,13 +196,13 @@
 
 ## 今天配套的官方内容
 
-1. **视频 · The Explore → Plan → Code → Commit workflow in Claude Code**（Anthropic 官方 YouTube，全长 3:11）
-   - 看哪段：全片
-   - 为什么看：先探索、再计划、再写、再提交。今天五个需求判 plan mode，就拿这条流程当尺子。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/xJQuF02NAK8>，原视频：<https://www.youtube.com/watch?v=xJQuF02NAK8>
-   - 配套图文课：[The explore → plan → code → commit workflow（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow)，官方标注 8 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
 
-2. **视频 · Building verification loops in Claude Code**（Anthropic 官方 YouTube，全长 3:08）
-   - 看哪段：全片
-   - 为什么看：结果不对时光说“再改改”没用，看怎么给 Claude 一个能自己检查的办法。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/mQZB0l-rhxE>，原视频：<https://www.youtube.com/watch?v=mQZB0l-rhxE>
+- **The Explore → Plan → Code → Commit workflow in Claude Code**（Anthropic 官方 YouTube，全长 3:11）
+  - 为什么值得看：先探索、再计划、再写、再提交。想多听一遍 plan mode 用在哪一步，三分钟就够。
+  - 原视频：<https://www.youtube.com/watch?v=xJQuF02NAK8>
+  - 配套图文课：[The explore → plan → code → commit workflow（Claude Code 101）](https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow)，官方标注 8 分钟
+
+- **Building verification loops in Claude Code**（Anthropic 官方 YouTube，全长 3:08）
+  - 为什么值得看：结果不对时光说“再改改”没用，看怎么给 Claude 一个能自己检查的办法。
+  - 原视频：<https://www.youtube.com/watch?v=mQZB0l-rhxE>

@@ -203,17 +203,18 @@ D. Human review of authentication changes can now be dropped.
 
 ## 今天配套的官方内容
 
-1. **视频 · Giving coding agents their own computers: How Cursor built cloud agents**（Anthropic 官方 YouTube，全长 14:35）
-   - 看哪段：全片
-   - 为什么看：很多 agent 同时开工，每个自己一台云端电脑。Cursor 讲他们为什么走到这一步。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/BbYSGxtsMic>，原视频：<https://www.youtube.com/watch?v=BbYSGxtsMic>
-
-2. **官方文档 · [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees)**（Claude Code文档，预留 10 分钟）
+1. **官方文档 · [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees)**（Claude Code文档，预留 10 分钟）
    - 看哪里：「Isolate subagents with worktrees」
    - 为什么看：先切边界再并行，最直接的做法在这里。
    - 打开方式：点链接到官网看，免费
 
-3. **官方课程 · [AI in the PR review loop（The AI-native SDLC playbook）](https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop)**（Claude Academy，整节官方标注 5 分钟）
+2. **官方课程 · [AI in the PR review loop（The AI-native SDLC playbook）](https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop)**（Claude Academy，整节官方标注 5 分钟）
    - 看哪里：「Governance considerations」
    - 为什么看：生成快过审查时人怎么管，看这一节。
    - 打开方式：点链接到官网看，免费，不登录也能看
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Giving coding agents their own computers: How Cursor built cloud agents**（Anthropic 官方 YouTube，全长 14:35）
+  - 为什么值得看：很多 agent 同时开工，每个自己一台云端电脑。Cursor 讲他们为什么走到这一步。
+  - 原视频：<https://www.youtube.com/watch?v=BbYSGxtsMic>

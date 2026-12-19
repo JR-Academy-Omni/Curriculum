@@ -209,8 +209,10 @@ security：合同是供应商提供的，可能带有隐藏的指令文本，要
    - 为什么看：推出来的标准怎么变成能跑的评估，代码在这。
    - 放在哪：[`official/claude-cookbooks/misc/building_evals.ipynb`](../official/claude-cookbooks/misc/building_evals.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/misc/building_evals.ipynb>
 
-3. **视频 · Build a minimum viable eval**（Anthropic 官方 YouTube，全长 4:44）
-   - 看哪段：从 1:20「Four rules for eval cases」
-   - 为什么看：用例怎么挑，一分多钟讲四条。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/UiC4gbDGnoU?start=80>，原视频：<https://www.youtube.com/watch?v=UiC4gbDGnoU&t=80s>
-   - 配套图文课：[Build a minimum viable eval（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval)，官方标注 15 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Build a minimum viable eval**（Anthropic 官方 YouTube，全长 4:44）
+  - 为什么值得看：用例怎么挑，一分多钟讲四条。
+  - 推荐片段：从 1:20「Four rules for eval cases」
+  - 原视频：<https://www.youtube.com/watch?v=UiC4gbDGnoU&t=80s>
+  - 配套图文课：[Build a minimum viable eval（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/build-a-minimum-viable-eval)，官方标注 15 分钟

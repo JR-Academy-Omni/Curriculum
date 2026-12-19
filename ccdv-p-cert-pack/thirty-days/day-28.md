@@ -215,7 +215,8 @@ D. The reviewer reads the draft and agrees it looks safe.
    - 为什么看：放量评审前，再走一遍它的“打分再决定”，然后写你自己的放量和回退计划。
    - 放在哪：[`official/claude-cookbooks/managed_agents/CMA_prompt_versioning_and_rollback.ipynb`](../official/claude-cookbooks/managed_agents/CMA_prompt_versioning_and_rollback.ipynb)，原文件：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/managed_agents/CMA_prompt_versioning_and_rollback.ipynb>
 
-2. **视频 · Architecting for model step-changes: A fireside with Vercel's Guillermo Rauch**（Anthropic 官方 YouTube，全长 27:15）
-   - 看哪段：全片
-   - 为什么看：Vercel 讲新模型出来当天怎么接得住，适合补“换模型”那类题。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/bJKdXhnw7NU>，原视频：<https://www.youtube.com/watch?v=bJKdXhnw7NU>
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Architecting for model step-changes: A fireside with Vercel's Guillermo Rauch**（Anthropic 官方 YouTube，全长 27:15）
+  - 为什么值得看：听 Vercel 聊新模型出来当天怎么接得住。“换模型”那类题总觉得抽象，这里有真实的例子。
+  - 原视频：<https://www.youtube.com/watch?v=bJKdXhnw7NU>

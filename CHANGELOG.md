@@ -1,3 +1,8 @@
+## 2026-12-19 · Claude 五门认证课：YouTube 改为推荐观看
+
+- 五门课 30 天里的 75 条官方 YouTube 视频移到每天末尾的「推荐观看」，只留原视频链接，删掉嵌入地址；推荐语改成不看也能完成当天内容。旁白正文和其他官方内容没动。未部署。
+- `CLAUDE_OFFICIAL_RESOURCES.md` 的 YouTube 用法改为推荐观看、只放链接（owner 2026-12-19）。
+
 ## 2026-12-19 · 设计说明改为 JR Craft，更新全栈班说明
 
 - `DESIGN.md`、23 门课的 `DESIGN.md`、AI Engineer 和 AI Programming 的设计说明去掉旧的 3px 黑边加硬阴影，改为 JR Craft（以 `jr-academy-brand` 为准）；各课主题色不变，现有课件和页面没改。

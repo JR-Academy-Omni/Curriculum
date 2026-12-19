@@ -176,13 +176,14 @@ Claude 的模型大致分三档：能力最强的，均衡的，最快最便宜�
 
 ## 今天配套的官方内容
 
-1. **视频 · When to use what model**（Anthropic 官方 YouTube，全长 4:46）
-   - 看哪段：全片
-   - 为什么看：官方拿 50 份项目报告比三个模型，先定准确率底线，再挑最省的。今天的选型步骤它演了一遍。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/FWtxyIlkIGc>，原视频：<https://www.youtube.com/watch?v=FWtxyIlkIGc>
-   - 配套图文课：[When to use what model（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model)，官方标注 10 分钟
-
-2. **官方文档 · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)**（Claude 平台文档，预留 10 分钟）
+1. **官方文档 · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)**（Claude 平台文档，预留 10 分钟）
    - 看哪里：「Decide whether to upgrade or change models」
    - 为什么看：升级模型当发布来做，这一节可以当检查表。
    - 打开方式：点链接到官网看，免费
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **When to use what model**（Anthropic 官方 YouTube，全长 4:46）
+  - 为什么值得看：官方拿 50 份项目报告比三个模型，先定准确率底线，再挑最省的。想看选型真跑起来什么样，就看它。
+  - 原视频：<https://www.youtube.com/watch?v=FWtxyIlkIGc>
+  - 配套图文课：[When to use what model（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/when-to-use-what-model)，官方标注 10 分钟

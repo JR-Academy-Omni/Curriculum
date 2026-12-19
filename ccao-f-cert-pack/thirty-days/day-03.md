@@ -166,8 +166,9 @@ Claude 回了一份五个部分的大纲。我看的第一件事：成本有没�
    - 为什么看：大任务为什么要拆、什么时候才值得拆，官方说得很短。页面是给开发者写的，只看这一节就够。
    - 打开方式：点链接到官网看，免费
 
-2. **视频 · Lesson 6: A closer look at Description · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 4:21）
-   - 看哪段：全片
-   - 为什么看：把要做什么、怎么做、怎么配合你都说清楚，拆完的每一步才接得上。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/DmgujoZ1mmk>，原视频：<https://www.youtube.com/watch?v=DmgujoZ1mmk>
-   - 配套图文课：[A closer look at Description（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description)，官方标注 15 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Lesson 6: A closer look at Description · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 4:21）
+  - 为什么值得看：把要做什么、怎么做、怎么配合你都说清楚，拆完的每一步才接得上。
+  - 原视频：<https://www.youtube.com/watch?v=DmgujoZ1mmk>
+  - 配套图文课：[A closer look at Description（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description)，官方标注 15 分钟

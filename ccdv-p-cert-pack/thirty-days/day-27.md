@@ -209,12 +209,13 @@ D. An individual engineer's preferred terminal theme.
    - 为什么看：哪些由组织定死，哪些留给个人，一节讲清。
    - 打开方式：点链接到官网看，免费
 
-2. **视频 · How auto mode works with Claude Code**（Anthropic 官方 YouTube，全长 5:42）
-   - 看哪段：全片
-   - 为什么看：没人盯着时谁来把关？看自动模式里那个单独的分类器怎么判断。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/b8SV4U6fEIc>，原视频：<https://www.youtube.com/watch?v=b8SV4U6fEIc>
-
-3. **官方 代码 · max_budget_usd.py**（anthropics/claude-agent-sdk-python，MIT 许可，预留 10 分钟）
+2. **官方 代码 · max_budget_usd.py**（anthropics/claude-agent-sdk-python，MIT 许可，预留 10 分钟）
    - 看哪里：整份
    - 为什么看：给无人值守的任务装个花费上限，代码很短。
    - 放在哪：[`official/claude-agent-sdk-python/examples/max_budget_usd.py`](../official/claude-agent-sdk-python/examples/max_budget_usd.py)，原文件：<https://github.com/anthropics/claude-agent-sdk-python/blob/1988d83c66b805b6cb46e9745731fe487549d2a5/examples/max_budget_usd.py>
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **How auto mode works with Claude Code**（Anthropic 官方 YouTube，全长 5:42）
+  - 为什么值得看：没人盯着时谁来把关？看自动模式里那个单独的分类器怎么判断。
+  - 原视频：<https://www.youtube.com/watch?v=b8SV4U6fEIc>

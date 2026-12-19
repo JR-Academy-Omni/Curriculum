@@ -167,17 +167,19 @@ MCP。多个 agent、多个团队共用同一个系统，包成一个 MCP server
 
 ## 今天配套的官方内容
 
-1. **视频 · Building with MCP and the Claude API**（Anthropic 官方 YouTube，全长 25:59）
-   - 看哪段：14:20–18:20「Best practices for managing context and tools with MCP」
-   - 为什么看：工具一多上下文就撑爆，四分钟讲怎么管。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/aZLr962R6Ag?start=860>，原视频：<https://www.youtube.com/watch?v=aZLr962R6Ag&t=860s>
-
-2. **官方文档 · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)**（Claude 平台文档，预留 10 分钟）
+1. **官方文档 · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)**（Claude 平台文档，预留 10 分钟）
    - 看哪里：「How tool search works」
    - 为什么看：渐进式发现怎么实现，看这一节就能画出来。
    - 打开方式：点链接到官网看，免费
 
-3. **官方课程 · [How is a multiplayer agent different from traditional AI tools?（Building effective human-agent teams (beta)）](https://academy.claude.com/courses/building-effective-human-agent-teams/how-multiplayer-agents-differ)**（Claude Academy，整节官方标注 8 分钟）
+2. **官方课程 · [How is a multiplayer agent different from traditional AI tools?（Building effective human-agent teams (beta)）](https://academy.claude.com/courses/building-effective-human-agent-teams/how-multiplayer-agents-differ)**（Claude Academy，整节官方标注 8 分钟）
    - 看哪里：整节
    - 为什么看：多人多 agent 一起干活时会多出哪些问题，八分钟读完。
    - 打开方式：点链接到官网看，免费，不登录也能看
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Building with MCP and the Claude API**（Anthropic 官方 YouTube，全长 25:59）
+  - 为什么值得看：工具一多上下文就撑爆，四分钟讲怎么管。
+  - 推荐片段：14:20–18:20「Best practices for managing context and tools with MCP」
+  - 原视频：<https://www.youtube.com/watch?v=aZLr962R6Ag&t=860s>

@@ -168,13 +168,14 @@ Claude 写得很顺，里面有一句：“试用期内按月发放 80% 的薪�
 
 ## 今天配套的官方内容
 
-1. **视频 · Lesson 10: A closer look at Diligence · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 6:51）
-   - 看哪段：全片
-   - 为什么看：最后署名的是你。看看对结果负责具体要做哪几件事。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/QbLf2zb3oPc>，原视频：<https://www.youtube.com/watch?v=QbLf2zb3oPc>
-   - 配套图文课：[A closer look at Diligence（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence)，官方标注 20 分钟
-
-2. **官方教程 · [Writing an AI diligence statement](https://academy.claude.com/tutorials/writing-an-ai-diligence-statement)**（Claude Academy，整节官方标注 15 分钟）
+1. **官方教程 · [Writing an AI diligence statement](https://academy.claude.com/tutorials/writing-an-ai-diligence-statement)**（Claude Academy，整节官方标注 15 分钟）
    - 看哪里：「Five elements to include」
    - 为什么看：交付物要说明用了 AI，可以照这五项写。
    - 打开方式：点链接到官网看，免费，不登录也能看
+
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Lesson 10: A closer look at Diligence · AI Fluency: Framework & Foundations Course**（Anthropic 官方 YouTube，全长 6:51）
+  - 为什么值得看：最后署名的是你。看看对结果负责具体要做哪几件事。
+  - 原视频：<https://www.youtube.com/watch?v=QbLf2zb3oPc>
+  - 配套图文课：[A closer look at Diligence（AI Fluency: Framework and foundations）](https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence)，官方标注 20 分钟

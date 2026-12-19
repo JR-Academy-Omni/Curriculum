@@ -186,8 +186,10 @@ Domain 3 讲完了，恭喜你，最重的一块拿下了。明天进 Domain 4�
    - 为什么看：官方把两个产品一步步调快，最后的总结按“想要什么结果”列出该动哪一处，正好练“先砍哪刀”。
    - 打开方式：文件较大，直接在 GitHub 上看：<https://github.com/anthropics/claude-cookbooks/blob/6456e20168a6041444f863c702f8b742497b27a1/latency_optimization/latency_optimization.ipynb>
 
-2. **视频 · Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
-   - 看哪段：从 1:57「Catching drift in production」
-   - 为什么看：从没人发现的事故往回推，缺的往往就是这种抽样检查。
-   - 嵌入地址：<https://www.youtube-nocookie.com/embed/qpSyAg0_lHY?start=117>，原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY&t=117s>
-   - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟
+### 推荐观看（选看，不看也能完成今天的内容）
+
+- **Evals in production: CI, batch, and drift**（Anthropic 官方 YouTube，全长 3:00）
+  - 为什么值得看：从没人发现的事故往回推，缺的往往就是这种抽样检查。
+  - 推荐片段：从 1:57「Catching drift in production」
+  - 原视频：<https://www.youtube.com/watch?v=qpSyAg0_lHY&t=117s>
+  - 配套图文课：[Evals in production: CI, batch, and drift（Introduction to evals）](https://academy.claude.com/courses/introduction-to-evals/evals-in-production)，官方标注 10 分钟
