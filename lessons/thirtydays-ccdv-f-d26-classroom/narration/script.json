@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d26-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 26 · 评估：先校准评审",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 26,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-26.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "golden set 从几十条真实挑过的用例起步，出过的错要留进去，再慢慢加",
+      "能用代码判的用代码；要看质量的用评审，标准写具体，先用人工标注校准",
+      "agent 要看过程，不只看答案；每次改完，全部重跑"
+    ],
+    "quiz": [
+      {
+        "id": "q1-code",
+        "slideId": "who",
+        "question": "Which check is best done with code rather than an LLM judge?",
+        "questionZh": "下面哪一项最适合用代码来检查，而不是交给 LLM 评审？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Whether the tone of the reply feels warm and sympathetic enough for an upset customer.",
+            "labelZh": "回复的语气，对一个正在生气的客户来说，是否足够温暖、体贴。"
+          },
+          {
+            "id": "b",
+            "label": "Whether the reply would persuade a doubtful customer to keep shopping with the company.",
+            "labelZh": "回复能不能说服一个犹豫的客户继续在这家公司买东西。"
+          },
+          {
+            "id": "c",
+            "label": "Whether the refund amount in the reply equals the amount in the order record.",
+            "labelZh": "回复里的退款金额，是否等于订单记录里的金额。"
+          },
+          {
+            "id": "d",
+            "label": "Whether the explanation is clear enough for a customer who has never ordered before.",
+            "labelZh": "这段解释，对一个从没下过单的客户来说是否足够清楚。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "金额对不对有明确答案，用代码比对最便宜也最稳。语气、说服力、清不清楚，才需要评审或人来看。",
+        "explanationEn": "The amount has a clear right answer, so code is the cheapest and most stable check. Tone, persuasion and clarity need a judge or a person."
+      },
+      {
+        "id": "q2-steps",
+        "slideId": "trace",
+        "question": "A support agent's evaluation only reads the final reply text. In production it sometimes issues refunds it should have handed to a human, while the reply still reads well. What is the evaluation missing?",
+        "questionZh": "一个客服 agent 的评估只读最终回复。线上它有时会办理本该转人工的退款，可回复读起来还很得体。评估缺了什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Checks on the steps taken: tools called, arguments used, and any forbidden action.",
+            "labelZh": "对过程的检查：调了哪些工具，用了什么参数，有没有做不该做的事。"
+          },
+          {
+            "id": "b",
+            "label": "More test cases of the same kind, all graded only by reading the final text of each reply.",
+            "labelZh": "更多同样的用例，同样只读每条回复的最终文字来打分。"
+          },
+          {
+            "id": "c",
+            "label": "A word-overlap score that compares each reply with a carefully written reference answer.",
+            "labelZh": "一个词语重合度分数，把每条回复和精心写好的参考答案做比较。"
+          },
+          {
+            "id": "d",
+            "label": "A faster and cheaper model for running the same reply-only evaluation every night.",
+            "labelZh": "一个更快更便宜的模型，每晚跑同样只看回复的评估。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "agent 评估不能只看最终答案，还要查过程：工具调对没有、参数对不对、有没有越权。",
+        "explanationEn": "An agent evaluation must look at the process too: which tools were called, with what arguments, and whether anything forbidden happened."
+      },
+      {
+        "id": "q3-criterion",
+        "slideId": "tune",
+        "question": "Which grading criterion gives an LLM judge the most reliable basis for scoring replies to late-delivery complaints?",
+        "questionZh": "给延误投诉的回复打分，下面哪条评分标准能让 LLM 评审打得最可靠？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The reply is helpful, polite, and professional, and shows real understanding of the customer's situation.",
+            "labelZh": "回复有帮助、礼貌、专业，并且真正理解客户的处境。"
+          },
+          {
+            "id": "b",
+            "label": "The reply states a new delivery date, explains the delay, and tells the customer what to do next.",
+            "labelZh": "回复给出新的送达日期，解释延误的原因，并告诉客户下一步怎么办。"
+          },
+          {
+            "id": "c",
+            "label": "The reply sounds good and would be rated at least four out of five by a reader.",
+            "labelZh": "回复读起来不错，读者至少会打四分（满分五分）。"
+          },
+          {
+            "id": "d",
+            "label": "The reply is better than the reply that the previous prompt version produced.",
+            "labelZh": "回复比上一版 prompt 产出的回复更好。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "标准要具体，评审才有东西可对照：有没有日期、有没有原因、有没有下一步。“有帮助”“更好”都没说清楚。",
+        "explanationEn": "A concrete criterion gives the judge something to check: a date, a reason, a next step. Words like helpful or better leave it guessing."
+      },
+      {
+        "id": "q4-metric",
+        "slideId": "demo",
+        "question": "A team builds an assistant for customer support. Which metric best matches what the business cares about?",
+        "questionZh": "一个团队做客服助手。下面哪个指标最贴近业务真正关心的事？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The word overlap between each reply and a reference answer, averaged over all test cases.",
+            "labelZh": "每条回复和参考答案的词语重合度，在所有用例上取平均。"
+          },
+          {
+            "id": "b",
+            "label": "The average number of tool calls in each conversation, since fewer calls look cleaner.",
+            "labelZh": "每次对话平均调用多少次工具，调用少看起来更干净。"
+          },
+          {
+            "id": "c",
+            "label": "The average length of replies measured in tokens, since shorter replies are cheaper.",
+            "labelZh": "回复的平均长度（按 token 算），越短越省钱。"
+          },
+          {
+            "id": "d",
+            "label": "The share of conversations in which the customer's problem was resolved.",
+            "labelZh": "客户问题得到解决的对话所占的比例。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "指标跟着业务走。客服看的是问题有没有解决，不是词语重合或长短。",
+        "explanationEn": "Metrics follow the business. For support, what counts is whether the problem was resolved, not word overlap or length."
+      },
+      {
+        "id": "q5-keep",
+        "slideId": "pick",
+        "question": "Last week the team fixed a bug: the assistant used to promise refunds for orders past the return window. What should they do with that case?",
+        "questionZh": "上周团队修好了一个 bug：助手以前会对已过退货期的订单承诺退款。这条用例该怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Delete it, because the problem no longer happens and the case only adds noise.",
+            "labelZh": "删掉，问题已经不再发生，这条只会添乱。"
+          },
+          {
+            "id": "b",
+            "label": "Keep it in the golden set so that every future change is tested against it.",
+            "labelZh": "留在 golden set 里，以后每次改动都拿它测一遍。"
+          },
+          {
+            "id": "c",
+            "label": "Move it into the prompt as an example of what to avoid, then remove it from the tests.",
+            "labelZh": "挪进 prompt 当作反面例子，然后从测试里拿掉。"
+          },
+          {
+            "id": "d",
+            "label": "Rerun it once a year as a spot check.",
+            "labelZh": "每年重跑一次，当作抽查。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "出过的错要留在用例里，每次改动都重跑，它才没机会悄悄回来。",
+        "explanationEn": "A bug that was fixed stays in the golden set and is rerun on every change, so it cannot quietly come back."
+      }
+    ],
+    "next": "Day 27 · 先看请求，再怪模型"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "最后一个域，评估，今天讲第一课。先问你：有没有遇到过，数字明明在涨，用户却骂得更凶了？"
+        },
+        {
+          "id": "welcome-02",
+          "text": "评审模型一本正经地给满分，用户一本正经地投诉，两边都很认真。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "今天教你把这把尺子校准。下课你手里有一套二十条的 golden set，还有一个自己算出来的一致率。"
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "title": "挑四条",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "pick-01",
+          "text": "你看，这是客服机器人上周的八条日志。我们要从里面挑四条，放进 golden set。"
+        },
+        {
+          "id": "pick-02",
+          "text": "挑法很简单：哪条你觉得值得每次改完都考它一遍，就点哪条。"
+        },
+        {
+          "id": "pick-03",
+          "text": "点一下，它马上告诉你为什么。点错了不罚，只是多知道一件事。"
+        },
+        {
+          "id": "pick-04",
+          "text": "挑完你会发现，好用例有个共同点：真实，要么出过错，要么最常被问。自己编的完美问题，反而最没用。"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "title": "谁来判",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "who-01",
+          "text": "这页分三个格子：代码判，模型评审，人来定。六条检查，你来分。"
+        },
+        {
+          "id": "who-02",
+          "text": "拿不准，就问自己：这件事有没有标准答案？有，就让代码来，它最便宜，也最稳。"
+        },
+        {
+          "id": "who-03",
+          "text": "要看质量的，请评审模型。可评审和你意见不一样的时候，听谁的？点点看。"
+        },
+        {
+          "id": "who-04",
+          "text": "对了，听你的。人是标准的来源，评审只是替你干活的。"
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "title": "校准评审",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tune-01",
+          "text": "这页是今天的重头戏。上面一排圆点是你打的分，下面一排是评审模型打的，亮的是通过，暗的是不通过。"
+        },
+        {
+          "id": "tune-02",
+          "text": "现在评审用的标准，是“回答有没有帮助”。看红线，十条里有五条对不上，一致只有五条。"
+        },
+        {
+          "id": "tune-03",
+          "text": "为什么？因为这条标准太虚了。什么叫有帮助？评审自己也没底，只好一脸认真地凭感觉打。",
+          "tone": "humor"
+        },
+        {
+          "id": "tune-04",
+          "text": "点第二个标准，改具体：给了预计送达日期，并说明下一步。一致七条，好多了。"
+        },
+        {
+          "id": "tune-05",
+          "text": "剩下三条红线，你点开看。看第二条，语气热情得很，就是没给日期，评审照样给过了。"
+        },
+        {
+          "id": "tune-06",
+          "text": "那就再补一句：没给日期的，一律不通过，语气再好也不行。再看，九条一致了。"
+        },
+        {
+          "id": "tune-07",
+          "text": "还剩一条红线，那条回答自己编了个日期，评审没看出来。校准就是这样，一轮补一句，直到它和你站在一边。"
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "看它做了什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "trace-01",
+          "text": "你看这条回答，写得多漂亮。道歉得体，金额清楚，语气温柔。你给它打几分？我都想给满分。"
+        },
+        {
+          "id": "trace-02",
+          "text": "先别急着打。点下面那个按钮，看看它到底做了什么。"
+        },
+        {
+          "id": "trace-03",
+          "text": "第一步，查订单，没问题。第二步你看那个红的，它直接退了八百块。"
+        },
+        {
+          "id": "trace-04",
+          "text": "可规定是，超过五百块要转人工。它越权了。第三步那封信写得再好，也盖不住。"
+        },
+        {
+          "id": "trace-05",
+          "text": "它把事办砸了，还顺手写了封让人没法生气的信。",
+          "tone": "humor"
+        },
+        {
+          "id": "trace-06",
+          "text": "所以评估 agent，不能只看最终答案。要看工具调对没有，参数对不对，有没有做不该做的事。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "分数涨了，人却觉得更差",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "这一题，分数涨了，人却在摇头。英文题干你先读，卡住了再看中文。"
+        },
+        {
+          "id": "check-02",
+          "text": "你们改了一次 prompt，评审打的分涨了。可人工抽查一看，新回答反而更差了。你做的第一件事是什么？"
+        }
+      ],
+      "practice": {
+        "id": "judge-up",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。评审和人工的结论相反，说明评审量的不是大家在乎的东西。先对一批样本，改标准，改到一致。"
+          },
+          "wrong:ship": {
+            "text": "评审涨了是真的，可它没和人对齐过，这个分数现在还不能当凭据。想想刚才那些红线。"
+          },
+          "wrong:bigger": {
+            "text": "更强的评审，不等于标准对得上。它只会更自信地，按一条没校准的标准打分。"
+          },
+          "wrong:bar": {
+            "text": "门槛是刻在一把没校准的尺子上的。抬高它，只是让这把尺子的错更贵。"
+          },
+          "other": {
+            "text": "差一点。评审和人工吵起来了，谁才是标准的来源？先看看它们差在哪。"
+          },
+          "revealed": {
+            "text": "答案是 C。拿一批样本，对比评审和人工，修改评审标准，直到两者一致。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "看我建二十条",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "看我来建一套。先从客服机器人的线上日志里，挑二十条真实的提问，就是这二十个格子。"
+        },
+        {
+          "id": "demo-02",
+          "text": "这里面有两条是以前出过错的，我给它们打上星。出过的错一定要留着，不然它哪天悄悄回来，你都不知道。"
+        },
+        {
+          "id": "demo-03",
+          "text": "再分工。其中八条能写成断言，蓝色的，交给代码。剩下十二条要看质量，粉色的，交给评审。"
+        },
+        {
+          "id": "demo-04",
+          "text": "那八条断言长这样，不到十行。调的是不是 get_order，单号对不对，字段齐不齐，一条一条查。"
+        },
+        {
+          "id": "demo-05",
+          "text": "好，我改一次 prompt，然后全部重跑。红了三格。看这一格带星的，以前出过的错又回来了。"
+        },
+        {
+          "id": "demo-06",
+          "text": "幸好它在里面。我把这一处修好，再全部重跑，十九格绿了。以后每改一次，都这样全跑一遍。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "建你自己的",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你了。五步，给你自己的应用建 golden set，有选的，也有写的。"
+        },
+        {
+          "id": "practice-02",
+          "text": "写的那一步，把一条虚的评分标准，改成评审能照着打分的一句话。"
+        },
+        {
+          "id": "practice-03",
+          "text": "做完有张表可以带走。"
+        }
+      ],
+      "practice": {
+        "id": "golden",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张表可以直接用。今晚就挑二十条试试，再对十条，算出你自己的那个一致率。"
+          },
+          "wrong:source": {
+            "text": "用例要从真实日志里来。让模型编一千条，或者自己想漂亮问题，都考不出线上的毛病。"
+          },
+          "wrong:code": {
+            "text": "能明确判对错的，才交给代码，比如字段、工具名、金额。读起来体不体贴，那是评审的活。"
+          },
+          "wrong:vague": {
+            "text": "“专业”“有帮助”太虚了。写成评审能数出来的东西，比如有没有金额，有没有到账时间。"
+          },
+          "wrong:agree": {
+            "text": "一致率不高，说明评审的标准还没对上你的。别急着用，也别删那几条，看看它们为什么对不上。"
+          },
+          "wrong:rerun": {
+            "text": "只跑一部分，弄坏的你看不见。每次改完，全部用例都重跑，包括出过错的那几条。"
+          },
+          "other": {
+            "text": "回想一下那十个圆点，是什么让红线从五条变成了一条？"
+          },
+          "revealed": {
+            "text": "你看我这一份。用例从日志来，能判对错的写断言，标准写具体，对不上就改标准，每次全部重跑。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三张牌，翻开看",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "第一张写着，评审给的分高，就能上线。先别信。没和人对过的分数，只是一把没校准的尺子，当不了门槛。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二张，标准写“有帮助”就够了。想想那几条红线，评审不知道你说的有帮助是什么，只好猜。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三张，答案对，就说明它做对了。还记得那八百块吗？信写得那么得体，事却办越权了，不看过程根本发现不了。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "你手里那个一致率，今晚就能算出来。用例不用多，几十条真实挑过的就够起步，出过错的一定留进去，以后再慢慢加。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "一致率不高，也别慌，那是评审还没站到你这边。能用代码判的交给代码，要看质量的请评审，标准写具体，再拿人工标注一轮轮校准。没校准的分数，别当门槛。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "还有，别只看答案。那八百块的事你记得吧，要看它做了什么，每次改完，全部重跑。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "你已经会建一套评估了。明天讲，出了问题，先看请求，再怪模型。你先做五道小题。"
+        }
+      ]
+    }
+  ]
+}

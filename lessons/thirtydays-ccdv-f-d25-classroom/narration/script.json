@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d25-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 25 · 团队的重复活，交给谁",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 25,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-25.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "必须每次发生的事用 hook，别再靠 CLAUDE.md 记着",
+      "一直要知道的放 CLAUDE.md 或规则，偶尔要会做的做成 Skill；对话被淹用 subagent，外部系统用 MCP",
+      "全组一套，打成 plugin 再发；设了版本号，每次发布都要加版本"
+    ],
+    "quiz": [
+      {
+        "id": "q1-notes",
+        "slideId": "ask",
+        "question": "A team follows a detailed twelve-step process to write release notes, about once a month. Where is the best place for that process?",
+        "questionZh": "一个团队写发布说明有十二步的详细做法，大约一个月用一次。这套做法放哪里最合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In CLAUDE.md, so that Claude reads all twelve steps at the start of every session.",
+            "labelZh": "放进 CLAUDE.md，让 Claude 每次开工都读完这十二步。"
+          },
+          {
+            "id": "b",
+            "label": "In a Skill, so it loads only when release notes come up.",
+            "labelZh": "做成 Skill，写发布说明的时候才加载。"
+          },
+          {
+            "id": "c",
+            "label": "In a hook that fires after every file edit in the project.",
+            "labelZh": "做成 hook，项目里每改一次文件就触发一次。"
+          },
+          {
+            "id": "d",
+            "label": "In a subagent that stays active in the background all day.",
+            "labelZh": "做成 subagent，整天在后台待命。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "一个月才用一次的做法，适合按需加载的 Skill。放进 CLAUDE.md 会每次开工都占着上下文。",
+        "explanationEn": "A process used about once a month fits a Skill, which loads on demand. In CLAUDE.md it would take up context in every session."
+      },
+      {
+        "id": "q2-paths",
+        "slideId": "demo",
+        "question": "A team has naming rules that apply only to files under the api/ directory. How can they keep those rules out of the context when Claude works elsewhere?",
+        "questionZh": "一个团队有一套命名规则，只管 api/ 目录下的文件。怎样让 Claude 在别处干活时不背这套规则？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Put them at the top of the project CLAUDE.md so that they are always seen.",
+            "labelZh": "写在项目 CLAUDE.md 最上面，让它一直看得到。"
+          },
+          {
+            "id": "b",
+            "label": "Create a Skill and ask each developer to run it by hand before editing.",
+            "labelZh": "做成 Skill，让每个开发者改文件前手动运行。"
+          },
+          {
+            "id": "c",
+            "label": "Write a rules file with a paths pattern that matches api/ files.",
+            "labelZh": "写一个规则文件，用 paths 匹配 api/ 下的文件。"
+          },
+          {
+            "id": "d",
+            "label": "Add a hook that renames every file after Claude saves it.",
+            "labelZh": "加一个 hook，Claude 每次存完文件就给它改名。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "规则文件可以用 paths 限定只对某些文件生效，碰到 api/ 才加载。放进 CLAUDE.md 则每次都背着。",
+        "explanationEn": "A rules file can use paths so that it applies only to matching files, which keeps it out of the context elsewhere."
+      },
+      {
+        "id": "q3-plugin",
+        "slideId": "outside",
+        "question": "Twenty engineers need the same Skills, hooks, and MCP setup, and new versions must reach everyone. What is the best way to share it?",
+        "questionZh": "二十位工程师要用同一套 Skill、hook 和 MCP 配置，新版本还要让每个人都收到。怎么分发最好？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask each engineer to copy the files from a shared folder and adapt them by hand.",
+            "labelZh": "让每个人从共享文件夹里拷文件，再自己改。"
+          },
+          {
+            "id": "b",
+            "label": "Paste the whole setup into each engineer's personal user-level CLAUDE.md file.",
+            "labelZh": "把整套内容贴进每个人自己的用户级 CLAUDE.md。"
+          },
+          {
+            "id": "c",
+            "label": "Email the files to everyone whenever something changes and ask them to replace the old ones.",
+            "labelZh": "每次有改动就把文件发邮件给大家，请他们替换旧的。"
+          },
+          {
+            "id": "d",
+            "label": "Bundle it into a plugin and share it through a marketplace.",
+            "labelZh": "打包成 plugin，通过 marketplace 分发。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "plugin 把 Skill、hook、subagent、MCP 打成一包，一次装好。设了 version 的话，每次发布都要加版本号，别人才收得到更新。",
+        "explanationEn": "A plugin bundles Skills, hooks, subagents and MCP into one package. If a version is set, raise it on each release so that others receive the update."
+      },
+      {
+        "id": "q4-subagent",
+        "slideId": "sort",
+        "question": "Reviewing a pull request means reading dozens of files, and the notes flood the main conversation. What keeps the main session clean?",
+        "questionZh": "审一个 PR 要读几十个文件，读到的东西把主对话淹了。怎样让主会话保持清爽？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hand the review to a subagent that returns only its findings.",
+            "labelZh": "把审查交给 subagent，只让它带回结论。"
+          },
+          {
+            "id": "b",
+            "label": "Move the review steps into CLAUDE.md so that they are always loaded.",
+            "labelZh": "把审查步骤写进 CLAUDE.md，让它一直加载。"
+          },
+          {
+            "id": "c",
+            "label": "Attach an MCP server that stores the file contents somewhere else.",
+            "labelZh": "接一个 MCP server，把文件内容存到别处。"
+          },
+          {
+            "id": "d",
+            "label": "Turn the review into a hook that runs after every edit.",
+            "labelZh": "做成 hook，每次编辑后都跑一遍。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "subagent 有自己的上下文，读文件的过程留在里面，只把结果带回主对话。",
+        "explanationEn": "A subagent has its own context. The file reading stays there and only the result comes back to the main conversation."
+      },
+      {
+        "id": "q5-mcp",
+        "slideId": "outside",
+        "question": "Developers keep copying ticket details by hand from a web-based tracker into the chat. What should the team add so that Claude can read the tracker directly?",
+        "questionZh": "开发者老是手动从网页版工单系统里复制内容粘贴进对话。要让 Claude 直接读到工单，该加什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A longer section in CLAUDE.md that describes what the tracker looks like.",
+            "labelZh": "在 CLAUDE.md 里多写一段，描述工单系统长什么样。"
+          },
+          {
+            "id": "b",
+            "label": "A Skill that explains how the ticket fields are laid out.",
+            "labelZh": "一个 Skill，讲解工单字段是怎么排的。"
+          },
+          {
+            "id": "c",
+            "label": "A subagent whose name matches the tracker.",
+            "labelZh": "一个名字和工单系统相同的 subagent。"
+          },
+          {
+            "id": "d",
+            "label": "An MCP server that connects Claude Code to the tracker.",
+            "labelZh": "一个把 Claude Code 连到工单系统的 MCP server。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "要读 Claude 看不见的外部系统，就接 MCP。说明和 Skill 只是文字，数据还得靠人去抄。",
+        "explanationEn": "To read an external system that Claude cannot see, connect an MCP server. Instructions and Skills are only text, so people would still copy the data by hand."
+      }
+    ],
+    "next": "Day 26 · 评估：先校准评审"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "今天第 25 天，再过五天就结课了。能走到这儿真不容易，你自己都该鼓个掌。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "同一句话你对 Claude 说到第三遍，它还是回一句“好的，记住了”，下回开口，照样一脸新鲜。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "说到第三遍，就别再说了，换个办法。今天带你一样一样挑，下课你手里有一张自己团队的配置表。"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "书包越塞越鼓",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "ask-01",
+          "text": "你看中间这个书包，它就是 CLAUDE.md。Claude 每次开工，都得先把整个书包背一遍。"
+        },
+        {
+          "id": "ask-02",
+          "text": "右边这些东西，你点一个，就往书包里塞一个。别客气，使劲塞。"
+        },
+        {
+          "id": "ask-03",
+          "text": "看，书包越来越鼓。最上面那条“金额一律用整数分”，才是最要紧的，字却越来越淡。官方建议 CLAUDE.md 控制在两百行以内，早超了。"
+        },
+        {
+          "id": "ask-04",
+          "text": "现在点“把偶尔用的搬去 Skill”。你看，书包一下子瘪了，那条要紧的又亮起来了。"
+        },
+        {
+          "id": "ask-05",
+          "text": "所以分东西，就问三个问题。一直要知道吗？偶尔才要会做吗？每次都必须发生吗？"
+        }
+      ]
+    },
+    {
+      "id": "sure",
+      "title": "说明和 hook",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "sure-01",
+          "text": "看这十个格子，每一格都是 Claude 改了一次文件。我们想要的，是每改一次，格式化就跑一遍。"
+        },
+        {
+          "id": "sure-02",
+          "text": "先看左边，这条要求只写在 CLAUDE.md 里。点“改满十次”，亮的是跑了的，灰的就是忘了。"
+        },
+        {
+          "id": "sure-03",
+          "text": "再切到 hook。改文件这件事一发生，脚本就跑。你看，十格全亮了。"
+        },
+        {
+          "id": "sure-04",
+          "text": "CLAUDE.md 像贴在冰箱上的便利贴，你很自觉，可有时候你也会忘。hook 像冰箱门里的灯，门一开它就亮。",
+          "tone": "humor"
+        },
+        {
+          "id": "sure-05",
+          "text": "漏两次只是画出来给你看的，别去记这个次数。要看清的是：一个靠它尽量照做，一个靠事件固定触发。"
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "title": "分一分",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "sort-01",
+          "text": "来，动手分一分。每张卡片，你想想它是一直要知道、偶尔要会做、必须每次发生，还是会把对话淹掉。"
+        },
+        {
+          "id": "sort-02",
+          "text": "再点下面对应的格子。点错了它会提醒你，慢慢来。"
+        },
+        {
+          "id": "sort-03",
+          "text": "还有个老朋友，slash command，就是手动敲一下就触发的固定提示。现在它已经并进 Skill 了，Skill 也能用斜杠加名字触发。老的 commands 文件还能用，考纲里单列着，认得它就行。"
+        },
+        {
+          "id": "sort-04",
+          "text": "分完了。你看，只有一直要知道的，才配住进 CLAUDE.md 和规则文件，别的各回各家。"
+        }
+      ]
+    },
+    {
+      "id": "outside",
+      "title": "剩下两件",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "outside-01",
+          "text": "还剩两件事。第一件，要从 Claude 看不见的地方拿东西，比如工单系统，那就接一个 MCP。"
+        },
+        {
+          "id": "outside-02",
+          "text": "第二件，全组二十个人要用同一套，那就打成 plugin。看这个箱子，把 Skill、hook、MCP、subagent 四块点进去。"
+        },
+        {
+          "id": "outside-03",
+          "text": "点封箱，盖上版本号。你看，右边二十个同事的格子一下子全亮了，颜色一模一样。"
+        },
+        {
+          "id": "outside-04",
+          "text": "再换成“各自复制文件”。有人拷到一半，有人用着旧的，颜色五花八门，出了事谁也说不清是哪一版。"
+        },
+        {
+          "id": "outside-05",
+          "text": "还有个小细节。你改了箱子里的东西，没加版本号就发，点一下按钮看看，格子还是老样子，别人收不到更新。"
+        },
+        {
+          "id": "outside-06",
+          "text": "给它加上新的版本号，再发一次。你看，二十个格子才一起换新。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "改 migrations 之前",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "这道题的故事发生在 migrations 目录。英文题干你先自己读，卡住了再对照中文。"
+        },
+        {
+          "id": "check-02",
+          "text": "你们组有条规矩：改 migrations 目录之前，必须先跑检查脚本，一次都不能漏。现在写在 CLAUDE.md 里，上个月漏了两次。你怎么改？"
+        }
+      ],
+      "practice": {
+        "id": "migrations",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。“一次都不能漏”，就是 hook 的信号。PreToolUse 的 hook 在动作发生之前跑检查，不通过就拦下，不靠谁记不记得。"
+          },
+          "wrong:louder": {
+            "text": "写得再大声，它还是说明，Claude 会尽量照做，不保证。上个月漏的那两次，也是白纸黑字写着的。"
+          },
+          "wrong:skill": {
+            "text": "Skill 是用到才加载的一套做法，用不用得上，还得看那一刻。你要的是每次都发生，想想有没有更硬的办法。"
+          },
+          "wrong:agent": {
+            "text": "subagent 是拿来分担读很多文件的活的，它自己也是照指令办事，拦不住谁。你要的是动作发生之前就拦下。"
+          },
+          "other": {
+            "text": "差一点。抓住那个词：“一次都不能漏”。什么东西，是事件一到就固定执行的？"
+          },
+          "revealed": {
+            "text": "答案是 hook。PreToolUse 的 hook 在改文件之前跑检查，不通过就拦下。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "给后端小组配一套",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "我拿一个后端小组来配。左边是他们天天碰到的六件活，右边先空着。看我一件一件放。"
+        },
+        {
+          "id": "demo-02",
+          "text": "第一件，代码风格和目录约定。天天都要知道，放进项目的 CLAUDE.md。"
+        },
+        {
+          "id": "demo-03",
+          "text": "第二件，只管 api 目录的命名规则。写成规则文件，加上 paths，碰到 api 下的文件才加载，别的目录不用背它。"
+        },
+        {
+          "id": "demo-04",
+          "text": "第三件，事故复盘。一年写不了几回，做成 Skill，要写的时候才拿出来。"
+        },
+        {
+          "id": "demo-05",
+          "text": "第四件，提交前跑 lint。必须每次都跑，挂成 hook。"
+        },
+        {
+          "id": "demo-06",
+          "text": "第五件，review 一个 PR 要读几十个文件。派给 subagent，它自己去读，只把结论带回来，主对话不会被淹。"
+        },
+        {
+          "id": "demo-07",
+          "text": "再加一件，查工单。那是 Claude 看不见的系统，接一个 MCP。"
+        },
+        {
+          "id": "demo-08",
+          "text": "好，这一整套怎么给新同事？看，我把它们框起来，打成 plugin，盖上版本号。新同事装一次，就和全组一样了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "配你们组的一套",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你了。这回是给你自己的团队配，一共五步，有选的，也有写的。"
+        },
+        {
+          "id": "practice-02",
+          "text": "写的那一步，挑一件你们组真有的重复活，别去想别人家的。"
+        },
+        {
+          "id": "practice-03",
+          "text": "做完会有一张表，你可以复制带走，明天接着用。"
+        }
+      ],
+      "practice": {
+        "id": "team-kit",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这张表可以直接贴进团队文档。回头再看一眼，有没有哪件“必须每次”的事，还躺在 CLAUDE.md 里。"
+          },
+          "wrong:must": {
+            "text": "说明写得再狠，也只是尽量照做。必须每次发生的事，要靠事件一到就执行的东西。"
+          },
+          "wrong:bag": {
+            "text": "书包里只该留一直要知道的。想想那条被淹掉的“整数分”，它旁边挤着多少偶尔才用的东西。"
+          },
+          "wrong:flood": {
+            "text": "读几十个文件的活，该派给有自己上下文的助手。它读完，只把结果带回来。"
+          },
+          "wrong:reason": {
+            "text": "写清三样：哪件活，用哪种方式，为什么。理由里带上“一直要、偶尔用、每次必须”里的一个词，就算说到点上了。"
+          },
+          "wrong:share": {
+            "text": "各自复制，今天还一样，下个月就各是各的了。想想那个盖了版本号的箱子。"
+          },
+          "other": {
+            "text": "回想一下那个书包，哪些东西该一直背着，哪些该搬走？"
+          },
+          "revealed": {
+            "text": "你看我这一份。必须每次的用 hook，读很多文件的派 subagent。偶尔才用的做 Skill，全组一套打成 plugin。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三句话，你来判",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三句话，你来判。第一句，“说明写得越狠，Claude 就越不会漏”。不行，说明只是尽量照做，必须的事交给 hook。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二句，“工单系统连不上，写份更详细的 Skill 就行”。不行，Skill 是一套做法，Claude 还是看不见那个系统，要接 MCP。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三句，“plugin 设了版本号，每次发布都要往上加”。行，不加的话，别人手里永远是老的。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "看看你刚做好的那张表。明天最值得先动手的，是那件必须每次发生的事，别再让 CLAUDE.md 去记着，挂成 hook。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "书包也顺手瘦一瘦。常驻的留下，偶尔才用的搬去 Skill。读很多文件的派 subagent，要看外面的系统就接 MCP。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "还有，全组一套的，打成 plugin 发出去。设了版本号，每次发布都要加，别人才收得到。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "域 3 到这儿讲完了。明天开始最后一个域，评估，从怎么给评审校准讲起。你先做五道小题。"
+        }
+      ]
+    }
+  ]
+}

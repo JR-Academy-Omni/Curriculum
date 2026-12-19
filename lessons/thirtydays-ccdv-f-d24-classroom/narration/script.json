@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d24-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 24 · Claude Code：模式和 headless",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 24,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-24.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "会话四个动作：接着、挑一次、压缩、清空；长期的规矩写进 CLAUDE.md",
+      "权限模式选够用里最小的；bypassPermissions 只放在隔离的容器里",
+      "headless 进流水线：dontAsk，允许清单，轮数和花费上限，JSON 输出"
+    ],
+    "quiz": [
+      {
+        "id": "q1-plan",
+        "slideId": "modes",
+        "question": "You want Claude Code to study a risky refactor and show you a plan before it edits any file. Which permission mode fits?",
+        "questionZh": "你想让 Claude Code 先研究一个有风险的重构，在改任何文件之前先给你一份方案。哪种权限模式合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "acceptEdits, which approves common file edits automatically",
+            "labelZh": "acceptEdits，常见的文件修改自动通过"
+          },
+          {
+            "id": "b",
+            "label": "bypassPermissions, which skips almost every permission check",
+            "labelZh": "bypassPermissions，几乎跳过所有权限检查"
+          },
+          {
+            "id": "c",
+            "label": "plan, which researches and proposes before changing files",
+            "labelZh": "plan，先研究、提方案，再改文件"
+          },
+          {
+            "id": "d",
+            "label": "dontAsk, which refuses anything that is not on the allowlist",
+            "labelZh": "dontAsk，不在允许清单里的一律拒绝"
+          }
+        ],
+        "answer": "c",
+        "explanation": "plan 模式先读、先想、给方案，你批准以前，一般改不了文件。大改动之前用它。",
+        "explanationEn": "Plan mode researches and proposes first. Before you approve the plan, file edits are generally blocked."
+      },
+      {
+        "id": "q2-edits",
+        "slideId": "pickmode",
+        "question": "You watch a session closely. You want fewer prompts for file edits, but shell commands should still ask first. Which mode fits?",
+        "questionZh": "你在旁边盯着一个会话。想让改文件少问几次，但跑命令前还是要问。哪种模式合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "acceptEdits, which lets common file operations through",
+            "labelZh": "acceptEdits，常见文件操作直接通过"
+          },
+          {
+            "id": "b",
+            "label": "plan, which blocks editing until you approve a proposal",
+            "labelZh": "plan，批准方案之前不让改文件"
+          },
+          {
+            "id": "c",
+            "label": "dontAsk, which turns every unlisted action into a refusal",
+            "labelZh": "dontAsk，没列进清单的操作一律拒绝"
+          },
+          {
+            "id": "d",
+            "label": "auto, which hands each decision over to a classifier",
+            "labelZh": "auto，每个决定都交给分类器"
+          }
+        ],
+        "answer": "a",
+        "explanation": "acceptEdits 只放行改文件、建目录这类常见操作，别的命令还是会问你。",
+        "explanationEn": "acceptEdits lets common file operations through, while other commands still ask."
+      },
+      {
+        "id": "q3-week",
+        "slideId": "session",
+        "question": "A session has been open since Monday across unrelated tasks, and its answers are drifting. What is the best fix?",
+        "questionZh": "一个会话从周一开到现在，塞过好几件不相干的事，回答开始跑偏。最好怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep the long session going, and repeat the important instructions in every message.",
+            "labelZh": "接着用这个长会话，每条消息都把重要的话再说一遍。"
+          },
+          {
+            "id": "b",
+            "label": "Switch to bypassPermissions so that the session stops asking you questions.",
+            "labelZh": "改用 bypassPermissions，让它别再问你问题。"
+          },
+          {
+            "id": "c",
+            "label": "Raise the effort level so that it can reason through the whole old history.",
+            "labelZh": "调高 effort，让它把整段旧历史想明白。"
+          },
+          {
+            "id": "d",
+            "label": "Use /clear when the task changes, and keep lasting rules in CLAUDE.md.",
+            "labelZh": "任务换了就 /clear，长期的规矩写进 CLAUDE.md。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "不相干的旧内容会把新任务带偏。换任务就清空重开，要长期记住的写进 CLAUDE.md。",
+        "explanationEn": "Unrelated history pulls new work off course. Clear when the task changes, and put lasting rules in CLAUDE.md."
+      },
+      {
+        "id": "q4-json",
+        "slideId": "build",
+        "question": "A pipeline script must read the result of a headless Claude Code run and decide whether the step passed. Which option gives it a machine-readable result?",
+        "questionZh": "流水线脚本要读 headless 运行的结果，判断这一步过没过。哪个做法能给它机器可读的结果？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Print the answer as plain text and let the script search for the word DONE.",
+            "labelZh": "输出普通文字，让脚本去找 DONE 这个词。"
+          },
+          {
+            "id": "b",
+            "label": "Pass --output-format json and parse the result in the script.",
+            "labelZh": "加 --output-format json，在脚本里解析结果。"
+          },
+          {
+            "id": "c",
+            "label": "Add --bare so that the output becomes shorter and easier to read.",
+            "labelZh": "加 --bare，让输出变短、更好读。"
+          },
+          {
+            "id": "d",
+            "label": "Use --continue so that the script can reuse the previous run's output.",
+            "labelZh": "用 --continue，脚本直接复用上一次的输出。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "要机器读，就让它输出 JSON，或者 stream-json。靠在文字里找词，哪天措辞一变就坏了。",
+        "explanationEn": "Ask for JSON or stream-json when a machine reads the result. Searching free text breaks as soon as the wording changes."
+      },
+      {
+        "id": "q5-loop",
+        "slideId": "build",
+        "question": "A headless job loops for hundreds of turns before anyone notices the bill. Which setting was missing?",
+        "questionZh": "一个 headless 任务转了几百轮，直到账单出来才有人发现。缺的是哪项设置？",
+        "options": [
+          {
+            "id": "a",
+            "label": "--permission-mode dontAsk, so that it stops asking questions",
+            "labelZh": "--permission-mode dontAsk，让它别再提问"
+          },
+          {
+            "id": "b",
+            "label": "--output-format stream-json, so that every turn is logged",
+            "labelZh": "--output-format stream-json，每一轮都记下来"
+          },
+          {
+            "id": "c",
+            "label": "--max-turns, and --max-budget-usd as a cost ceiling",
+            "labelZh": "--max-turns，再加 --max-budget-usd 当花费上限"
+          },
+          {
+            "id": "d",
+            "label": "--allowedTools with a short read-only list of tools",
+            "labelZh": "--allowedTools，给一份只读的短清单"
+          }
+        ],
+        "answer": "c",
+        "explanation": "轮数上限和花费上限，是给它自己停下来的刹车。权限和输出格式管不了它转多久。",
+        "explanationEn": "A turn limit and a budget cap are the brakes. Permissions and output format do not control how long it runs."
+      }
+    ],
+    "next": "Day 25 · 团队的重复活，交给谁"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "你让它改一个文件，它问你，要不要？你点 yes。它又要跑个命令，要不要？你再点 yes。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "一下午点下来，累的不是 Claude，是你的食指。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "今天讲三件事：怎么管会话，怎么按需要给权限，怎么让它在流水线里自己干活。下课时你手里有一份自己的 headless 清单。"
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "title": "会话，四个按键",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "session-01",
+          "text": "先管会话。你看，左边是四个处境，右边是四个按键。每个处境，你选一个按键。"
+        },
+        {
+          "id": "session-02",
+          "text": "第一个，昨晚关了终端，今天想接着最近那一次。按 --continue，它直接接上最近的会话。"
+        },
+        {
+          "id": "session-03",
+          "text": "第二个，上周有两次对话，你想挑其中一次回去。这回用 --resume，它让你从历史里挑。"
+        },
+        {
+          "id": "session-04",
+          "text": "第三个，聊了很久，上下文快满了，可前面的重点还要用。按 /compact，把它压一压，留下要紧的。"
+        },
+        {
+          "id": "session-05",
+          "text": "最后一个，换了个全新的任务，旧的话一句也不要。按 /clear，清空重开。长期的规矩别靠聊天记着，写进 CLAUDE.md，新会话一开就读得到。"
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "权限旋钮",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "modes-01",
+          "text": "看这一排，六种模式。会话里按 Shift+Tab，就能切换。先看 default，界面上叫 Manual。读文件直接跑，别的大多先问你。"
+        },
+        {
+          "id": "modes-02",
+          "text": "再点 acceptEdits。改文件、建目录这些常见操作，自动通过。你看，改文件那一盏变绿了，可跑命令和删目录，还是问你。"
+        },
+        {
+          "id": "modes-03",
+          "text": "plan 最有意思。它先研究，写方案。看改文件那一盏，亮的是粉色，意思是先给方案，你批准以前，一般改不了文件。它会读文件，也会跑些探索用的命令，所以不是什么都不碰。"
+        },
+        {
+          "id": "modes-04",
+          "text": "auto，由一个分类器审查每个操作，安全的放行，可疑的拦下，你不用一个个点。新版本的交互会话，一打开就是它。想用 Manual，得自己选。"
+        },
+        {
+          "id": "modes-05",
+          "text": "dontAsk，凡是要问你的，一律拒绝。你看，只有读文件那盏是绿的，其余三盏全红。只有你事先写进清单的，才能跑。没人值守的流水线，用的就是它。"
+        },
+        {
+          "id": "modes-06",
+          "text": "最后是 bypassPermissions。几乎什么都不问，灯全绿，看着可爽了。越爽越要小心，它只能放在隔离的容器或者虚拟机里。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "pickmode",
+      "title": "够用里最小",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pickmode-01",
+          "text": "怎么选？只有一个原则，够用里最小。看这四个场合，你来配模式。"
+        },
+        {
+          "id": "pickmode-02",
+          "text": "第一次看陌生仓库，又要大改。你想先看方案再动手，选 plan。"
+        },
+        {
+          "id": "pickmode-03",
+          "text": "你自己盯着，改一批文件。文件的确认可以省，命令还想把关，选 acceptEdits。CI 里没人，选 dontAsk。"
+        },
+        {
+          "id": "pickmode-04",
+          "text": "一次性的容器，随便折腾，才轮得到 bypassPermissions。四个场合，四种模式，谁也代替不了谁。"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "拼一条 CI 命令",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "build-01",
+          "text": "看这条命令，claude -p，后面跟一句话。它已经能跑了，可是放进流水线，毛病一大堆。右边四行，点一下开关，就补上一个。"
+        },
+        {
+          "id": "build-02",
+          "text": "先开 dontAsk。不写明模式，它就按机器上的默认设置来，哪些能做，哪些不能，说不准。写上 dontAsk，规矩就定死了，要问的一律拒绝。"
+        },
+        {
+          "id": "build-03",
+          "text": "再写允许清单，只放 Read。读文件和只读命令，本来就能跑。其他需要批准的，清单里没有，就不行。"
+        },
+        {
+          "id": "build-04",
+          "text": "加 --max-turns 10，它最多转十轮。不加，它可以一直转，钱也一直花。想直接卡钱，还有 --max-budget-usd。"
+        },
+        {
+          "id": "build-05",
+          "text": "最后 --output-format json，机器才看得懂结果，才能判断成败。还有一个 --bare，脚本里官方推荐加上。不加的话，-p 会直接跑仓库里配的 hook 和 MCP，也不弹信任提示。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "每个 PR，自动审一遍",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "你看这个场景。CI 里每个 PR 都让 Claude Code 自动审一遍，PR 里的代码是外面的人写的。同事说，用 bypassPermissions 吧，省得卡住。你怎么配？"
+        }
+      ],
+      "practice": {
+        "id": "unattended",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。外面的人写的代码，可能夹着想说服它的话。所以只给读的权限，没写进清单的一概拒绝，再加上轮数上限。"
+          },
+          "wrong:bypass": {
+            "text": "bypass 几乎什么都不问。PR 里要是夹着一句坏话，它就照办了。想想怎么只给它够用的？"
+          },
+          "wrong:default": {
+            "text": "留在默认模式，没人来批，该做的也做不成，而且规矩没写死。有没有办法，让要问的事直接被拒绝？"
+          },
+          "wrong:write": {
+            "text": "允许全部 Bash，等于什么命令都能跑。审查只需要读，写和执行的权限，一样都不用给。"
+          },
+          "other": {
+            "text": "差一点。想想这趟活的两个条件：没人在场，代码又是外人写的。"
+          },
+          "revealed": {
+            "text": "答案是 C。dontAsk，加只读的允许清单，再加轮数上限。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "老师切一次 plan",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "看我来做一次。我跟它说，把项目里处理日期的地方，统一换成同一个函数。然后按 Shift+Tab，切到 plan。"
+        },
+        {
+          "id": "demo-02",
+          "text": "它开始读文件，还跑了几条只看不改的命令。你看右边的记录，全是读。"
+        },
+        {
+          "id": "demo-03",
+          "text": "方案出来了。要改七个文件，有两处它拿不准，来问我。"
+        },
+        {
+          "id": "demo-04",
+          "text": "看这一行，工作区干干净净，文件一个都没动。这就是 plan 的好处：动手以前，你先看清它要干什么。"
+        },
+        {
+          "id": "demo-05",
+          "text": "我回答它那两处，然后批准方案。批准了，它才退出 plan。"
+        },
+        {
+          "id": "demo-06",
+          "text": "这时候它开始改，七个文件一个一个来。大改动之前，先 plan 一次，你会省下很多返工。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你的 headless 清单",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你。想一个你团队里没人值守的场景，一项一项写出它的 headless 清单。"
+        },
+        {
+          "id": "practice-02",
+          "text": "每一项都问自己一句，这是够用里最小的吗？最后一项，密钥放哪，别写错了。"
+        }
+      ],
+      "practice": {
+        "id": "headless-card",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "清单有了。回去在测试仓库里跑一遍，看它被拒绝的那几次，你对 dontAsk 的手感就有了。"
+          },
+          "wrong:mode": {
+            "text": "没人值守，要问的事没人来答。想想哪种模式，是直接拒绝，不等人。"
+          },
+          "wrong:allow": {
+            "text": "放得太宽了。想想它这趟活真正要用的，是不是只有读和搜。"
+          },
+          "wrong:limit": {
+            "text": "上限和输出漏了。想想，它转了几百轮还没停，你会在哪儿发现？机器又靠什么读结果？"
+          },
+          "wrong:secret": {
+            "text": "密钥放哪，昨天刚讲过。想想，哪里是不会被提交进仓库的。"
+          },
+          "other": {
+            "text": "差一点。回头看那条命令，缺了哪一块？"
+          },
+          "revealed": {
+            "text": "你看我这一份。场景是审 PR，模式用 dontAsk，只放 Read 和 Grep。十轮，两美元，JSON 输出，密钥放 CI 的密钥管理。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三张牌，翻过来",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三张牌，你来翻。第一张，“CI 用 bypass，图省事”。翻过来看，该给它的是够用的权限，不是全部。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二张，“一个会话，从周一用到周五”。上下文越堆越乱。换了任务就 /clear，想留重点就 /compact。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三张，“它会记得我上次说过的规矩”。会话一清，它的记性比金鱼还短一点。要长期记住的，写进 CLAUDE.md。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "先说会话。四个动作，接着、挑一次、压缩、清空，长期的规矩，交给 CLAUDE.md。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "再说权限。选够用里最小的，bypass 留给隔离的容器。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "最后是流水线。模式、清单、上限、JSON，四样配齐，它才敢一个人上岗。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "你先做五道小题。明天讲团队里反复做的那些活，该交给 Skill，还是 hook，还是 subagent。"
+        }
+      ]
+    }
+  ]
+}
