@@ -1,3 +1,9 @@
+## 2026-12-19 · CCAO-F 30 天课：Day 3–30 互动课件，30 天做齐
+
+- 新增 `lessons/thirtydays-ccao-f-d03-classroom` 到 `thirtydays-ccao-f-d30-classroom` 共 28 节，和 Day 1–2 同一套画面和语气。每天有为当天内容设计的动手互动、课堂提问、一份自己动手的练习和 5 道英文小测，没有声音也能翻页，手机竖屏单独排版。
+- 使用政策、连接器权限、Skill 分享、Project 记忆等内容对照 Claude 官方文档核对，课件按核对后的说法讲。
+- 未配音、未部署；开卖前不进 `lessons.html`。第 28、29 天的整卷模考题还没有核实到入口，课件只讲怎么考、怎么复盘。
+
 ## 2026-12-19 · CCDV-F 30 天课：Day 3–30 互动课件，30 天做齐
 
 - 新增 `lessons/thirtydays-ccdv-f-d03-classroom` 到 `thirtydays-ccdv-f-d30-classroom` 共 28 节，和 Day 1–2 同一套画面和语气。每天有为当天内容设计的动手互动、课堂提问、一份能复制带走的练习成果和 5 道英文小测，没有声音也能翻页。
