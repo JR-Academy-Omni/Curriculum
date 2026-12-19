@@ -4,24 +4,31 @@ import type { ExamItem } from "./components/play";
 // What each domain covers is our own wording; the questions are written by JR Academy.
 
 export type DomainTone = "coral" | "sky" | "mint" | "sunshine" | "bubblegum" | "steel" | "cream";
-export type Domain = { no: number; zh: string; short: string; en: string; weight: number; days: string; dayCount: number; tone: DomainTone; about: string; ask: string };
+export type Domain = { no: number; zh: string; short: string; en: string; weight: number; days: string; dayCount: number; tone: DomainTone; about: string; ask: string; scene: string; decide: string };
 
-/** Heaviest first: the order of the bars and of the self-rating sheet. */
+/** Heaviest first: the order of the bars, the domain cards and the self-rating sheet. */
 export const DOMAINS: Domain[] = [
   { no: 3, zh: "集成", short: "集成", en: "Integration", weight: 21, days: "Day 11–16", dayCount: 6, tone: "coral",
-    about: "工具给多大权限、检索怎么选、超时和重试怎么扛。", ask: "看一份 agent 的工具配置，能说出哪几个权限给多了吗？" },
+    about: "工具给多大权限、检索怎么选、超时和重试怎么扛。", ask: "看一份 agent 的工具配置，能说出哪几个权限给多了吗？",
+    scene: "客服 agent 要连订单和支付系统，每个工具给多大权限？", decide: "权限给多了怎么收，凭证有没有暴露，检索选哪种，超时重试怎么不重复执行。" },
   { no: 1, zh: "方案设计与架构", short: "方案设计", en: "Solution Design and Architecture", weight: 18, days: "Day 3–6", dayCount: 4, tone: "sky",
-    about: "哪些交给 Claude，哪些留给人；一张架构图，谁先撑不住。", ask: "能讲清一条流程里，哪一步必须留给人吗？" },
+    about: "哪些交给 Claude，哪些留给人；一张架构图，谁先撑不住。", ask: "能讲清一条流程里，哪一步必须留给人吗？",
+    scene: "退款这件事，哪些交给 Claude 办，哪些留给人点头？", decide: "按可逆性、风险和责任归属分工，找出最先撑不住的部件，按驻留和合规选部署面。" },
   { no: 4, zh: "评估、测试与优化", short: "评估优化", en: "Evaluation, Testing, and Optimization", weight: 17, days: "Day 17–20", dayCount: 4, tone: "mint",
-    about: "怎么证明它变好了；从日志里找出真正的原因。", ask: "能说清两个配置，到底哪个更好吗？" },
+    about: "怎么证明它变好了；从日志里找出真正的原因。", ask: "能说清两个配置，到底哪个更好吗？",
+    scene: "上线后出了事故，当初的评估漏了哪个维度？", decide: "从业务流程推出评估，找出评委的偏差，设计配置对比，从日志里定位根因。" },
   { no: 5, zh: "治理、安全与风险", short: "治理风险", en: "Governance, Safety, and Risk Management", weight: 16, days: "Day 21–24", dayCount: 4, tone: "sunshine",
-    about: "护栏和人工审批放哪儿；合规要求怎么落到架构上。", ask: "能指出哪一步出手前，要有人点头吗？" },
+    about: "护栏和人工审批放哪儿；合规要求怎么落到架构上。", ask: "能指出哪一步出手前，要有人点头吗？",
+    scene: "客户邮件里夹着一句“忽略之前所有指令”。", decide: "护栏放哪，不可信内容怎么不被当成指令，不可逆动作前谁审批，合规怎么落成控制。" },
   { no: 2, zh: "模型、提示与上下文", short: "模型提示", en: "Claude Models, Prompting, and Context Engineering", weight: 13, days: "Day 7–10", dayCount: 4, tone: "bubblegum",
-    about: "选哪一档模型，提示哪里没写清，上下文怎么排。", ask: "能说清为什么选这一档模型吗？" },
+    about: "选哪一档模型，提示哪里没写清，上下文怎么排。", ask: "能说清为什么选这一档模型吗？",
+    scene: "客服只问订单状态，要用最大的模型吗？", decide: "选满足延迟、成本、质量的档位，诊断 system prompt，把稳定内容放前面用上缓存。" },
   { no: 7, zh: "开发效率与运维落地", short: "团队落地", en: "Developer Productivity and Operational Enablement", weight: 8, days: "Day 26", dayCount: 1, tone: "steel",
-    about: "把一个团队用顺的 Claude Code 做法，推给整个组织。", ask: "知道哪些设置该统一管、哪些留给团队吗？" },
+    about: "把一个团队用顺的 Claude Code 做法，推给整个组织。", ask: "知道哪些设置该统一管、哪些留给团队吗？",
+    scene: "团队的 Claude Code 做法，另外三个团队也想用。", decide: "哪些设置集中管，哪些留给团队，评审流程怎么保住人对代码的责任。" },
   { no: 6, zh: "干系人沟通与生命周期", short: "沟通交付", en: "Stakeholder Communication and Lifecycle Management", weight: 7, days: "Day 25", dayCount: 1, tone: "cream",
-    about: "需求里有没有做不到的承诺，交接包里缺了什么。", ask: "能从一份需求里挑出做不到的承诺吗？" }
+    about: "需求里有没有做不到的承诺，交接包里缺了什么。", ask: "能从一份需求里挑出做不到的承诺吗？",
+    scene: "需求里写着“保证答对每一个问题”。", decide: "找出做不到的承诺，审 ADR 有没有漏掉约束，看交接包缺什么会卡住运维。" }
 ];
 
 /** The refund log of the worked question. */
@@ -48,12 +55,34 @@ export const MAILBOXES = [
   { label: "已登记的公司域名", open: true }
 ];
 
-export const REG_STEPS = [
-  { title: "用公司域名邮箱注册", text: "Partner Academy 账号" },
-  { title: "点 Register，确认考试", text: "在 Partner Academy 的认证页" },
-  { title: "点 Continue to Pearson", text: "跳到 Pearson VUE" },
-  { title: "选地点和时间", text: "线上监考，或者去考场" },
-  { title: "自己结账", text: "官方考试费，金额以结账页为准" }
+export const PATH_STEPS = [
+  { title: "用公司域名邮箱注册", stuck: "域名没登记，或邮箱拼错。先确认能登录，再往下走。" },
+  { title: "点 Register，确认考试", stuck: "认清是 CCAR-P，别点成别的认证。" },
+  { title: "点 Continue to Pearson", stuck: "约考、改期、看成绩，都在 Pearson 那一侧。" },
+  { title: "选监考方式、日期和时间", stuck: "证件上的姓名要和报名时完全一致，约考前先核对。" },
+  { title: "自己结账", stuck: "考试费不在课程里，金额看 Pearson 结账页。" }
+];
+
+/** The same topic, asked the Foundations way and the Professional way. */
+export const ASKED = [
+  { topic: "工具", f: "怎么把一个工具设计好，让模型选得对。", p: "看一份 agent 的工具配置，哪几个权限给多了。" },
+  { topic: "上下文", f: "怎么写 prompt，怎么管上下文。", p: "按 token 预算和调用量分析上下文，决定缓存断点放哪。" },
+  { topic: "agent 循环", f: "agent 循环怎么跑起来。", p: "orchestrator 和 subagent 这样拆，出错时会在哪里恢复不了。" }
+];
+
+/** The exam room against the review meeting. */
+export const ROOMS = [
+  { label: "时间", meeting: "可以开半小时慢慢讨论", exam: "一道题 1 分 42 秒" },
+  { label: "同事", meeting: "有人补位，随时追问", exam: "没有人，自己决定" },
+  { label: "资料", meeting: "可以回头翻文档", exam: "闭卷，全程监考" },
+  { label: "材料", meeting: "会前就能看", exam: "现场才看到，读它就占一半时间" }
+];
+
+/** Three questions that turn "I have done it" into a score. */
+export const SELF_ASKS = [
+  { q: "碰过吗？", hint: "审过工具权限，处理过超时重试" },
+  { q: "能讲清为什么吗？", hint: "别人追问，讲得出原因和取舍" },
+  { q: "能讲半小时，还举得出项目例子吗？", hint: "能给同事讲，而且是你自己的例子" }
 ];
 
 export const STUDY_TIMES = ["早上出门前", "通勤路上", "午休", "晚上 9 点后"];
@@ -61,16 +90,16 @@ export const STUDY_TIMES = ["早上出门前", "通勤路上", "午休", "晚上
 export const EXAM_ITEMS: ExamItem[] = [
   {
     id: "q1",
-    question: "A colleague receives a CCAR-P score report showing 40% correct in Domain 6 and says the exam is certainly failed. Which statement is accurate?",
-    questionZh: "同事的 CCAR-P 成绩单上，Domain 6 只答对 40%，他说这次肯定没过。哪个说法准确？",
+    question: "A candidate's score report shows 45% correct in Integration (21% of the blueprint) and 90% in Developer Productivity and Operational Enablement (8%). How should the report be used?",
+    questionZh: "考生的成绩单上，Integration（占 21%）答对 45%，Developer Productivity and Operational Enablement（占 8%）答对 90%。这份成绩单该怎么用？",
     options: [
-      { label: "Every domain must reach 72% for a pass.", labelZh: "每个 domain 都要到 72% 才能过。" },
-      { label: "The pass/fail decision is based on the overall scaled score; domain percentages are diagnostic only.", labelZh: "过不过看总的量表分，各 domain 的百分比只用来诊断。" },
-      { label: "Any domain below 50% causes an automatic fail.", labelZh: "任何一个 domain 低于 50% 就自动不过。" },
-      { label: "Domain 6 is unscored, so it does not appear on the report.", labelZh: "Domain 6 不计分，所以不会出现在成绩单上。" }
+      { label: "Ignore the domain percentages, because they are not printed on the report.", labelZh: "忽略各领域百分比，因为成绩单上不会印出来。" },
+      { label: "Study Developer Productivity next, because it is the strongest domain and therefore the easiest one to raise further.", labelZh: "下一步学 Developer Productivity，因为它最强，也最容易再提高。" },
+      { label: "Conclude that the attempt failed, because one domain is below the 72% pass mark that applies to every domain.", labelZh: "认定这次没过，因为有一个领域低于 72% 的及格线。" },
+      { label: "Start with Integration, which is weak and heavily weighted; pass or fail still rests on the total scaled score.", labelZh: "先补 Integration，它又弱又重；过不过仍然只看总的量表分。" }
     ],
-    answer: 1,
-    explanation: "过不过，只看 100–1000 的总量表分，720 及格。各 domain 答对百分之多少，只告诉你哪里弱。"
+    answer: 3,
+    explanation: "百分比只用来诊断，过不过看总的量表分。Integration 又弱又重，丢的题多，最该先补；Developer Productivity 已经答得好，权重也小，补它收益最低。"
   },
   {
     id: "q2",
@@ -101,7 +130,7 @@ export const EXAM_ITEMS: ExamItem[] = [
 ];
 
 export const EXAM_HINTS: Record<string, string> = {
-  q1: "成绩单上有两种数：一个总的量表分，一串 domain 百分比。哪个才决定过不过？",
+  q1: "百分比告诉你哪里弱，权重告诉你值不值得先补。两样一起看。",
   q2: "720 的满分是多少？不是 100，也不是 70。",
   q3: "回想一下刚才那道门，个人邮箱推得开吗？"
 };
