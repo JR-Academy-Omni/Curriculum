@@ -147,7 +147,7 @@ function Practice() {
     <Frame slideId="practice" eyebrow="你来做" title="五支笔，圈一遍" compact>
       <div className="penrow small" role="group" aria-label="五支笔">{PENS.map((x) => <button key={x.id} type="button" disabled={left === 0} aria-pressed={pen === x.id} className={`tint-${x.tint}${pen === x.id ? " on" : ""}`} onClick={() => setPen(x.id)}><i aria-hidden />{x.name}</button>)}</div>
       <div className="mark-page">
-        <div className="b-stack side7"><div className="given"><b>你给的通知</b><p>图书角 5 月 2 日开放。首批图书 300 册。</p></div><p className="mark-say" role="status"><strong>{left ? `还有 ${left} 处` : "圈完了"}</strong>{said}</p></div>
+        <div className="b-stack side7"><div className="given"><b>你给的通知</b><p>图书角 5 月 2 日开放。首批图书 300 册，绘本为主。</p></div><p className="mark-say" role="status"><strong>{left ? `还有 ${left} 处` : "圈完了"}</strong>{said}</p></div>
         <div className="text7">{TEXT.map((x, i) => <button key={x.t} type="button" className={`tint-${PENS.find((q) => q.id === x.pen)?.tint ?? "mint"}${is(i) ? " on" : ""}`} onClick={() => tap(i)}>{x.t}</button>)}</div>
       </div>
       {outcome && <TeacherReply practiceId="circle-brief" outcome={outcome} />}
