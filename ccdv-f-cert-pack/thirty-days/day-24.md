@@ -43,13 +43,13 @@ Claude Code 可以在终端、桌面应用、IDE 插件、网页、手机上用�
 
 我一个个念。
 
-default，第一次用到某类工具时问你。日常用。
+default，界面上现在叫 Manual。改文件、跑命令、上网之前，大多会先问你。
 
 acceptEdits，文件修改自动接受，其他的还是问。你信任它改文件，想少点确认。
 
-plan，只读和分析，不改文件、不执行命令。先看方案再动手。
+plan，先研究，再写方案。它会读文件，也会跑一些探索用的命令；在你批准方案之前，一般不会用改文件的工具。
 
-auto，由分类器判断操作安不安全，安全的自动执行。想少点确认，又不想完全放开。
+auto，由分类器判断操作安不安全，安全的自动执行。想少点确认，又不想完全放开。新版本的交互会话，一打开默认就是它。
 
 dontAsk，没有预先允许的一律拒绝，不弹询问。没人值守、只允许白名单操作的时候用。
 
@@ -169,7 +169,7 @@ Headless 进 CI，配好四件事：权限、上限、输出格式、密钥。
 - C. `bypassPermissions`
 - D. `auto`
 
-答案：B。解析：plan 模式只读和分析，不改文件、不执行命令，适合先看方案再动手。
+答案：B。解析：plan 模式先研究、写方案，批准之前不动手改，适合先看方案再执行。
 
 **Q3.** A developer keeps one Claude Code session open all week for unrelated tasks, and it starts mixing up details between tasks. What is the best practice?
 

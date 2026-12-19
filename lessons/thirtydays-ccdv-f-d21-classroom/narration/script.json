@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d21-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 21 · MCP，和四种能力怎么选",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 21,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-21.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "工具由模型调用，资源由应用加载，提示模板由用户来选",
+      "本机自己用，走 stdio；远程、多人用，走 HTTP，并且做认证",
+      "动作用工具，方法用 Skill；很多应用共用、有人专门维护，用 MCP"
+    ],
+    "quiz": [
+      {
+        "id": "q1-local",
+        "slideId": "wire",
+        "question": "A developer wants Claude Code on their own laptop to query a small local database through a personal MCP server. Which transport fits?",
+        "questionZh": "开发者想让自己笔记本上的 Claude Code，通过一个自用的 MCP server 去查本地的小数据库。哪种传输方式合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "HTTP with OAuth, deployed on a shared company cluster.",
+            "labelZh": "HTTP 加 OAuth，部署到公司的共享集群。"
+          },
+          {
+            "id": "b",
+            "label": "No transport is needed.",
+            "labelZh": "不需要传输方式。"
+          },
+          {
+            "id": "c",
+            "label": "Streaming over a public URL.",
+            "labelZh": "通过公开网址流式传输。"
+          },
+          {
+            "id": "d",
+            "label": "stdio, started on the laptop.",
+            "labelZh": "stdio，在笔记本上启动。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "同一台机器，只有自己用，客户端直接在本机把它启动就行，用不着上网。",
+        "explanationEn": "Same machine, one person: the client simply starts the server locally."
+      },
+      {
+        "id": "q2-skill",
+        "slideId": "fork",
+        "question": "A team wants Claude to follow its own method for writing incident reviews, a few times a month. Which mechanism fits?",
+        "questionZh": "团队想让 Claude 按自己的方法写事故复盘，一个月用几次。哪种机制合适？",
+        "options": [
+          {
+            "id": "a",
+            "label": "An MCP server.",
+            "labelZh": "一个 MCP server。"
+          },
+          {
+            "id": "b",
+            "label": "A Skill.",
+            "labelZh": "一个 Skill。"
+          },
+          {
+            "id": "c",
+            "label": "The full method, pasted into every system prompt.",
+            "labelZh": "把整套方法贴进每个 system prompt。"
+          },
+          {
+            "id": "d",
+            "label": "A custom tool that returns the date.",
+            "labelZh": "一个只返回日期的自定义工具。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "这是“怎么做一类事”，而且只是偶尔才用。打包成 Skill，用到的时候再加载。",
+        "explanationEn": "It is a way of working needed only now and then, so package it as a Skill and load it on demand."
+      },
+      {
+        "id": "q3-prompt",
+        "slideId": "who",
+        "question": "An MCP server offers a reusable \"weekly report\" template. Who normally decides to use it?",
+        "questionZh": "一个 MCP server 提供了可以反复用的“周报”模板。通常由谁来决定用它？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The model, whenever it sees the word report.",
+            "labelZh": "模型，一看见“报告”两个字就用。"
+          },
+          {
+            "id": "b",
+            "label": "The server, on a schedule.",
+            "labelZh": "server，按时间表来。"
+          },
+          {
+            "id": "c",
+            "label": "The user, by choosing it.",
+            "labelZh": "用户，自己选。"
+          },
+          {
+            "id": "d",
+            "label": "The network layer between the client and the server.",
+            "labelZh": "客户端和 server 之间的网络层。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "这类模板叫 prompts，要用户自己点出来，不会自动触发。",
+        "explanationEn": "Prompts in MCP are user-controlled: they run only when someone picks them explicitly."
+      },
+      {
+        "id": "q4-auth",
+        "slideId": "wire",
+        "question": "A personal stdio server is moved to a shared HTTP deployment for 40 colleagues. What must be added?",
+        "questionZh": "一个自用的 stdio server，要搬到共享的 HTTP 上，给四十个同事用。必须加上什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Authentication, with data limited by each user's permissions.",
+            "labelZh": "认证，并按每个人的权限限制数据。"
+          },
+          {
+            "id": "b",
+            "label": "A longer description on every tool that the server offers.",
+            "labelZh": "给每个工具写更长的描述。"
+          },
+          {
+            "id": "c",
+            "label": "A copy of the server for every colleague.",
+            "labelZh": "给每个同事各复制一份 server。"
+          },
+          {
+            "id": "d",
+            "label": "A larger model.",
+            "labelZh": "换更大的模型。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "上了网，又是多人用，就得先认出是谁，再决定给他看什么。",
+        "explanationEn": "Once it is remote and shared, it must know who is asking and what that person may see."
+      },
+      {
+        "id": "q5-custom",
+        "slideId": "fork",
+        "question": "One internal app needs to look up its own user table. No other app will use this. What is the simplest choice?",
+        "questionZh": "一个内部应用要查自己的用户表，别的应用都用不上。最简单的选择是什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A remote MCP server with its own on-call team.",
+            "labelZh": "一个远程 MCP server，再配一个值班团队。"
+          },
+          {
+            "id": "b",
+            "label": "A custom tool in that app.",
+            "labelZh": "在这个应用里写一个自定义工具。"
+          },
+          {
+            "id": "c",
+            "label": "A Skill that describes the user table in detail.",
+            "labelZh": "一个详细描述用户表的 Skill。"
+          },
+          {
+            "id": "d",
+            "label": "A web search.",
+            "labelZh": "网页搜索。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "只有一家用，写成 MCP 就多出一个要部署、要维护的服务，不划算。",
+        "explanationEn": "With a single consumer, a separate server only adds something to deploy and maintain."
+      }
+    ],
+    "next": "Day 22 · Prompt injection：拆掉一样"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "你家抽屉里，是不是还躺着一堆旧充电线？每个手机一种头，谁也不认谁。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "后来大家终于想通了，全改用同一个口。可惜，抽屉还是没人收拾。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "MCP 干的就是充电口这件事。今天先把它讲清楚，再带你分辨：什么时候写个工具，什么时候做 MCP，什么时候写个 Skill。"
+        }
+      ]
+    },
+    {
+      "id": "plug",
+      "title": "线太多了",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "plug-01",
+          "text": "你看，左边是应用，右边是公司的系统。每个应用都要自己接一遍每个系统，三个应用接三个系统，就是九根线。"
+        },
+        {
+          "id": "plug-02",
+          "text": "现在点一下“再加一个应用”，线多得都看不清了。而且每一根线背后，都得有人维护。"
+        },
+        {
+          "id": "plug-03",
+          "text": "再切到“都用 MCP”。每个系统做一个 server，每个应用装一个插口，大家说的是同一种话。原来的乘法，一下变成了加法。"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "title": "三样东西，三个人按",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "who-01",
+          "text": "一个 server 能拿出三样东西。考试最爱问的就是：这一样，该谁来决定用？屏幕上这几张卡，你一张一张分过去。"
+        },
+        {
+          "id": "who-02",
+          "text": "先说工具。比如“查库存”这种动作，模型觉得需要，就自己去调。再说资源，就是能读的资料，什么时候放进上下文，由应用来决定。"
+        },
+        {
+          "id": "who-03",
+          "text": "最后是提示模板，要用户自己点出来才算。三句话压成一句：模型调工具，应用给资料，用户选模板。"
+        }
+      ]
+    },
+    {
+      "id": "wire",
+      "title": "在本机，还是在网上",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "wire-01",
+          "text": "接下来怎么连？只问两个问题：它跟你在不在同一台机器上，是不是好多人一起用。你拨拨左边这两个开关看。"
+        },
+        {
+          "id": "wire-02",
+          "text": "在同一台机器上，只有你自己用，就走 stdio。客户端直接在你电脑上把它启动，像开一个小程序。"
+        },
+        {
+          "id": "wire-03",
+          "text": "不在一台，或者好多人用，就走 HTTP。这时候一定要做认证，先问清楚你是谁，再决定让你看什么。"
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "title": "三个岔路口",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "fork-01",
+          "text": "四样能力到底怎么挑？走三个岔路口就知道了。先在上面选一个需求，然后一路点过去。"
+        },
+        {
+          "id": "fork-02",
+          "text": "第一个路口：平台自己带了没有？比如搜网页、跑代码，都是现成的，直接用就行。"
+        },
+        {
+          "id": "fork-03",
+          "text": "第二个路口：这是一个动作，还是一套方法？教它怎么按公司格式写周报，那是方法，用 Skill。"
+        },
+        {
+          "id": "fork-04",
+          "text": "第三个路口：几个应用要用它？就你一个，写成自定义工具。好多个都要，还有专门的团队来管，那才轮到 MCP。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "三份代码，查同一个库存",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "三个产品团队，各自写了一份查库存的代码。库存团队想只做一份，三个应用能用，工程师在 Claude Code 里也能用，以后只改一个地方。你会推荐什么？"
+        }
+      ],
+      "practice": {
+        "id": "inventory",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。好多家要用，又有一个团队专门管，这正是 MCP 最拿手的。大家是远程共用，所以走 HTTP，再加认证。"
+          },
+          "wrong:skill": {
+            "text": "Skill 能教它怎么查，可它手里还是没有一只真能去查的手。"
+          },
+          "wrong:copy": {
+            "text": "每个应用抄一份？那不就是你们现在的样子吗？以后改一处，要改三遍。"
+          },
+          "wrong:docs": {
+            "text": "把接口文档塞给它，它是读懂了，可还是没有一个按钮能按下去。"
+          },
+          "other": {
+            "text": "走一遍岔路口吧：是动作还是方法？几个应用要用？谁来管？"
+          },
+          "revealed": {
+            "text": "答案是 D。库存团队跑一个 MCP server，走 HTTP，带认证。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "十几行，跑起来",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "看我来写一个最小的。先建一个 server，起个名字，叫 rates。"
+        },
+        {
+          "id": "demo-02",
+          "text": "再加一个工具，查汇率。你看函数上面这行说明，还有参数的类型，它们会自动变成昨天讲的描述和 schema。"
+        },
+        {
+          "id": "demo-03",
+          "text": "接着是 stdio 这一行，有一条要记牢：stdout 只留给通信。千万别往里面 print 别的东西，多一个字，线路就乱了。"
+        },
+        {
+          "id": "demo-04",
+          "text": "最后在 Claude Code 里登记这条命令。问它“一澳元换多少人民币”，它就会来调你的工具了。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你的三个选择",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你了。想三件你希望 Claude 能替你做的事。"
+        },
+        {
+          "id": "practice-02",
+          "text": "一件一件走过路口，最后挑一件，写一句为什么选它。理由要能对得上路口问的那个问题。"
+        }
+      ],
+      "practice": {
+        "id": "pick-three",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "选得有道理。回去照着官方文档，把那个最小的 server 跑通一次，手感就有了。"
+          },
+          "wrong:method": {
+            "text": "再想想，这是让它去做一个动作，还是教它一套做法？"
+          },
+          "wrong:shared": {
+            "text": "好几个应用要用，还有专门的团队管。一家抄一份的话，明年谁来改？"
+          },
+          "wrong:single": {
+            "text": "就你自己一家用，真的值得多养一个服务吗？"
+          },
+          "wrong:wire": {
+            "text": "同事都要连它，它却只开在你的笔记本上。你一合上盖子，大家就全下线了。"
+          },
+          "other": {
+            "text": "回到岔路口，从第一个问题开始，慢慢走一遍。"
+          },
+          "revealed": {
+            "text": "你看我这一份。写周报用 Skill，查自家用户表用自定义工具，工单系统用 MCP。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三句话，翻过来看",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "最后是三个常见的坑，你一张一张翻开看。第一张：“写个 Skill，让它去查库存。”不行，Skill 是做法，不是手。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二张：“内网里的 server，不用认证吧。”也不行。谁都能连，就等于谁都能看。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三张：“什么都做成 MCP，显得专业。”专业是刚刚好，不是多养一个服务。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "今天的岔路口地图，你应该已经在心里画好了。要记的就三个问题：谁来按，在哪跑，几家用。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "谁来按：模型调工具，应用给资料，用户选模板。在哪跑：本机自己用走 stdio，远程大家用走 HTTP 加认证。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "几家用：动作用工具，方法用 Skill，大家共用、又有人专门维护，才上 MCP。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "30 天你已经走完三分之二了，真的了不起。明天讲安全，我会给你看一封邮件，里面藏着一句你看不见的话。"
+        }
+      ]
+    }
+  ]
+}

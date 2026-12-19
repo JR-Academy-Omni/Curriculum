@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d18-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 18 · 结构化输出，和防着它出错",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 18,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-18.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "结构化输出管形状，业务校验管内容，两样都要",
+      "解析之前先看 stop_reason；没抽到，就重试或转人工，别让程序崩",
+      "重试时说清哪个字段、错成什么、应该怎样"
+    ],
+    "quiz": [
+      {
+        "id": "q1-cut",
+        "slideId": "gates",
+        "question": "A structured-output response arrives with stop_reason \"max_tokens\". What should the code do with it?",
+        "questionZh": "一个结构化输出的响应，stop_reason 是 max_tokens。代码该怎么处理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Save the fields that did arrive and fill in the rest with null.",
+            "labelZh": "把收到的字段存下来，剩下的填 null。"
+          },
+          {
+            "id": "b",
+            "label": "Treat it as incomplete and do not save it.",
+            "labelZh": "当成不完整的，不入库。"
+          },
+          {
+            "id": "c",
+            "label": "Add the missing brackets, then save it.",
+            "labelZh": "把缺的括号补上，再入库。"
+          },
+          {
+            "id": "d",
+            "label": "Save it, since the schema was enforced.",
+            "labelZh": "直接入库，反正有 schema。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "写到一半被截断了，形状也不一定对。提高上限，或者按失败处理。",
+        "explanationEn": "It was cut off mid-way, so it may not match the schema. Raise the limit or handle it as a failure."
+      },
+      {
+        "id": "q2-schema",
+        "slideId": "scan",
+        "question": "Which problem can a JSON schema prevent on its own?",
+        "questionZh": "哪一种问题，光靠 JSON schema 就能挡住？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A required field is missing.",
+            "labelZh": "少了一个必填字段。"
+          },
+          {
+            "id": "b",
+            "label": "The order ID does not exist in your database.",
+            "labelZh": "订单号在你的数据库里查不到。"
+          },
+          {
+            "id": "c",
+            "label": "The delivery date is earlier than the order date.",
+            "labelZh": "送货日期比下单日期还早。"
+          },
+          {
+            "id": "d",
+            "label": "The customer name belongs to somebody else entirely.",
+            "labelZh": "客户名字写成了别人的。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "字段齐不齐、类型对不对，是形状。另外三个要拿你的数据和规则去核对。",
+        "explanationEn": "Missing fields and wrong types are about shape. The other three need your own data and rules."
+      },
+      {
+        "id": "q3-retry",
+        "slideId": "retry",
+        "question": "Validation finds delivery_date is last Tuesday. Which retry message is most useful?",
+        "questionZh": "校验发现 delivery_date 是上周二。哪条重试消息最有用？",
+        "options": [
+          {
+            "id": "a",
+            "label": "\"That was wrong. Please try again.\"",
+            "labelZh": "“刚才错了，请再试一次。”"
+          },
+          {
+            "id": "b",
+            "label": "The original request, sent again exactly as it was the first time.",
+            "labelZh": "原来的请求，一字不差再发一遍。"
+          },
+          {
+            "id": "c",
+            "label": "\"Be more careful with dates.\"",
+            "labelZh": "“日期要仔细一点。”"
+          },
+          {
+            "id": "d",
+            "label": "\"delivery_date is in the past. Re-read the order and correct it.\"",
+            "labelZh": "“delivery_date 是过去的日期，请重读订单，改正它。”"
+          }
+        ],
+        "answer": "d",
+        "explanation": "说了哪个字段、错在哪、要它做什么。另外三条，它还得猜。",
+        "explanationEn": "It names the field, the problem and the action. The others leave the model guessing."
+      },
+      {
+        "id": "q4-fail",
+        "slideId": "demo",
+        "question": "An extraction still fails validation after two specific retries. What should happen next?",
+        "questionZh": "带着具体错误重试了两次，还是没过。接下来怎么办？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Keep retrying until something passes.",
+            "labelZh": "一直重试，直到过了为止。"
+          },
+          {
+            "id": "b",
+            "label": "Turn off the rule that keeps failing for this customer.",
+            "labelZh": "把总不过的那条规则，给这个客户关掉。"
+          },
+          {
+            "id": "c",
+            "label": "Send it to a person to review.",
+            "labelZh": "交给人来看。"
+          },
+          {
+            "id": "d",
+            "label": "Save it with a warning in the log.",
+            "labelZh": "先入库，日志里记个警告。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "给重试一个上限，再给它一条退路。错的数据不进库，程序也不崩。",
+        "explanationEn": "Cap the retries and have a way out. Wrong data stays out of the database and nothing crashes."
+      },
+      {
+        "id": "q5-strict",
+        "slideId": "scan",
+        "question": "An agent sometimes calls a tool with a missing argument. Which setting targets this directly?",
+        "questionZh": "agent 调工具时，偶尔少传一个参数。哪个设置正对着这个问题？",
+        "options": [
+          {
+            "id": "a",
+            "label": "A longer conversation history.",
+            "labelZh": "留更长的对话历史。"
+          },
+          {
+            "id": "b",
+            "label": "Strict tool use on that tool.",
+            "labelZh": "给这个工具开严格模式。"
+          },
+          {
+            "id": "c",
+            "label": "A higher max_tokens.",
+            "labelZh": "调高 max_tokens。"
+          },
+          {
+            "id": "d",
+            "label": "A shorter tool name that is easier to spell.",
+            "labelZh": "起一个更短、更好拼的工具名。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "工具开了 strict，传进来的参数就会按 schema 来。",
+        "explanationEn": "With strict: true, tool inputs follow the schema you defined."
+      }
+    ],
+    "next": "Day 19 · 找不到，就说找不到"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "你第一次用结构化输出，多半会高兴得想拍桌子：终于不用写正则去抠 JSON 了！"
+        },
+        {
+          "id": "welcome-02",
+          "text": "香槟先放回冰箱，咱们再往下走一步。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "形状对了，内容不一定对，今天讲的就是这中间的一道缝。下课的时候，你手里会有两样东西：一个两层的校验函数，还有一条能让模型自己改对的重试消息。"
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "title": "schema 说：没问题",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "scan-01",
+          "text": "你看屏幕，这是三张订单，都是结构化输出抽出来的。字段一个不少，类型也都对，schema 挨个点了头。可每一张里都有一个字段怪怪的，你来点一点，把它找出来。"
+        },
+        {
+          "id": "scan-02",
+          "text": "点完了吧，咱们一起对答案：第一张，金额是负五十。第二张，送货日期是 2019 年，早就过去了。第三张，订单号 A-0000，咱们库里压根没这一单。"
+        },
+        {
+          "id": "scan-03",
+          "text": "schema 为什么不拦？因为它只管形状：有没有这个字段，是不是数字。负五十也是数字呀，它当然放行。"
+        },
+        {
+          "id": "scan-04",
+          "text": "工具那边也一样，开了严格模式，参数就会照着 schema 来。可内容到底对不对，还得你自己写代码去查。"
+        }
+      ]
+    },
+    {
+      "id": "gates",
+      "title": "三道门，少一道试试",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "gates-01",
+          "text": "拿到响应以后，要过三道门。你看这里，第一道是 stop_reason，看它写完没有。写到一半就断了的、模型拒绝回答的，在这儿就拦下来。"
+        },
+        {
+          "id": "gates-02",
+          "text": "第二道查形状，第三道查业务规则。金额要大于零，日期不能在过去，订单号得在库里查得到。"
+        },
+        {
+          "id": "gates-03",
+          "text": "现在轮到你捣乱了。我先把第一道门关掉，放一份写到一半的 JSON 进去。解析器拿到半截括号，程序当场就崩了。"
+        },
+        {
+          "id": "gates-04",
+          "text": "再来一次，这回关掉第三道门，放一张金额负五十的单子进去。形状没毛病，它一路绿灯，安安静静进了库。崩了你至少知道，这个连你都不知道。"
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "重试三次，错三次",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "retry-01",
+          "text": "没过怎么办？重试。可好多人写的重试，就是一个循环，同样的话原样发三遍。你点点看。"
+        },
+        {
+          "id": "retry-02",
+          "text": "负五十，负五十，负五十，它在复读呢。它根本不知道自己错在哪儿，凭什么改？",
+          "tone": "humor"
+        },
+        {
+          "id": "retry-03",
+          "text": "换一种。这回我把话说清楚：哪个字段，错成了什么，应该怎样。你再点一次重试。"
+        },
+        {
+          "id": "retry-04",
+          "text": "看，第二次就改对了。带新同事也是这样，一句“你再看看”没用，“第三行金额写反了”才有用。模型也一样。"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "一次都没报错",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "来一道题。有个发票服务，schema 校验从来没失败过。可财务找上门了，说有几张发票金额是负的，还有一张的开票日期在明年。你觉得，它缺了什么？"
+        }
+      ],
+      "practice": {
+        "id": "invoice",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对。形状那一层一直在好好干活，缺的是内容这一层。在它后面，再加一道你自己写的业务规则。"
+          },
+          "wrong:strict": {
+            "text": "字段加得再多也没用，负数还是数字，明年的日期也还是日期。想想看，schema 管得了“对不对”吗？"
+          },
+          "wrong:model": {
+            "text": "换个大的，也许少错几张。可错的那几张还是没人拦。想想，该在哪里加一道门？"
+          },
+          "wrong:stream": {
+            "text": "流式只是让字早点蹦出来，跟对不对没关系。再想想那三道门，缺的是哪一道？"
+          },
+          "other": {
+            "text": "挺接近了。回头看看那三道门，这几张单子是从哪一道溜过去的？"
+          },
+          "revealed": {
+            "text": "答案是 C。在形状后面，再加一道你自己的业务规则。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "我写一个两层校验",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "看我来写。先别急着解析，第一步，先看 stop_reason。要是没正常写完，我就不碰它，直接转给人。"
+        },
+        {
+          "id": "demo-02",
+          "text": "写完了，才去读 JSON。形状交给 schema，然后我自己再写两条规则：金额要大于零，送货日期不能早于今天。"
+        },
+        {
+          "id": "demo-03",
+          "text": "要是没过，我把错误拼成一句话，接在原来的对话后面发回去。原文写的是退款 50 元，它写成了负五十。我一说清楚，它就改成了五十。"
+        },
+        {
+          "id": "demo-04",
+          "text": "试了两次还不过，我就不硬试了，放进人工队列。这样程序不会崩，错的数据也进不了库。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "你的两层校验",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你了。想一个你要抽数据的场景，简历、发票、订单，随便挑一个。"
+        },
+        {
+          "id": "practice-02",
+          "text": "再定一条 schema 管不了的规则，写一句重试消息。写完念一遍，问问自己：换成我，我知道该改哪儿吗？"
+        }
+      ],
+      "practice": {
+        "id": "two-layer",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "成了。下课后试一试，把 max_tokens 调得很小，跑一次，看看你的第一道门拦不拦得住。"
+          },
+          "wrong:rule": {
+            "text": "这一条 schema 自己就管得了。想想看，什么事得去查你的库，或者看今天几号才知道？"
+          },
+          "wrong:first": {
+            "text": "这一步排得太靠前了，还没看它写没写完呢。半截 JSON 一解析，程序就崩。先看 stop_reason，再往下。"
+          },
+          "wrong:message": {
+            "text": "只说一句“错了”，它还是得猜。你告诉它：哪个字段，错成了什么，应该怎样。"
+          },
+          "wrong:limit": {
+            "text": "一直试下去，账单会先找上你。给重试一个上限，再留一条退路。"
+          },
+          "other": {
+            "text": "回想一下那张负五十的单子，是哪一句话让它改对的？"
+          },
+          "revealed": {
+            "text": "你看我这一份。先看写完没有，再查形状，再查规则，错了就说清楚，两次不过转人工。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "哪一行会出事？",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "三段代码，每段藏着一个坑，你来点。先看第一段，调用完就直接解析，没看它写完没有。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二段，解析完直接入库。形状对了，它就放心了，规则一条都没查。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三段，重试发的还是原来那句话。发三次，错三次，一模一样。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "好，先别听我说，你自己想想：今天这三道门，分别拦的是什么？"
+        },
+        {
+          "id": "wrap-02",
+          "text": "第一道拦没写完的，第二道拦形状不对的，第三道拦内容不对的。结构化输出，只管中间那一道。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "还有一条，重试别原话再发。哪个字段，错成什么，该怎样，说清楚了它才改得对。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "今天你给自己的程序装了三道门，今晚可以睡个好觉了。明天讲另一件让人睡不着的事：它编得太像真的了。"
+        }
+      ]
+    }
+  ]
+}

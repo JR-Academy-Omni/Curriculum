@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "deckId": "thirtydays-ccdv-f-d20-classroom",
+  "course": "30 天突破 CCDV-F",
+  "lesson": "Day 20 · 模型靠描述选工具",
+  "teacher": "xiaofei",
+  "durationMin": 15,
+  "voiceStatus": "script-only",
+  "voice": {
+    "provider": "volcengine-doubao-tts-2",
+    "voice": "liufei-2"
+  },
+  "source": {
+    "series": "ccdv-f",
+    "day": 20,
+    "note": "依据 ccdv-f-cert-pack/thirty-days/day-20.md；考试数字以 CLAUDE_CERT_FAMILY.md 为准，技术内容对照 Claude 官方文档（2026-12-19）。"
+  },
+  "summary": {
+    "takeaways": [
+      "它只看得到名字、描述、输入 schema；老选错，先改工具定义",
+      "返回够用就行；报错写清楚怎么改，它自己就能改对",
+      "有副作用的动作要人点头，检查放在执行工具的那一层"
+    ],
+    "quiz": [
+      {
+        "id": "q1-sees",
+        "slideId": "glasses",
+        "question": "A developer adds a clear comment inside a tool's Python function to explain when to use it. The model still ignores the tool. Why?",
+        "questionZh": "开发者在工具的 Python 函数里写了一段清楚的注释，说明什么时候该用它。模型还是不理这个工具。为什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Comments have to be written in English.",
+            "labelZh": "注释必须用英文写。"
+          },
+          {
+            "id": "b",
+            "label": "The model never sees the function body.",
+            "labelZh": "模型根本看不到函数里面的东西。"
+          },
+          {
+            "id": "c",
+            "label": "The function has to be longer than the comment.",
+            "labelZh": "函数得比注释长才行。"
+          },
+          {
+            "id": "d",
+            "label": "Comments are read only after the first failed call has been returned.",
+            "labelZh": "要等第一次调用失败以后，才会读到注释。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "模型看得到的只有名字、描述和输入 schema，函数里面它看不见。这句说明得搬到描述里去。",
+        "explanationEn": "The model sees the name, description and input schema, not the function body. Move that guidance into the description."
+      },
+      {
+        "id": "q2-error",
+        "slideId": "errors",
+        "question": "A booking tool receives a room code that does not exist. Which result helps the model fix it?",
+        "questionZh": "订房工具收到一个不存在的房间代码。返回下面哪一种，最能帮模型改对？",
+        "options": [
+          {
+            "id": "a",
+            "label": "An empty list, marked as successful.",
+            "labelZh": "一个空列表，标成成功。"
+          },
+          {
+            "id": "b",
+            "label": "\"Error 404\"",
+            "labelZh": "“Error 404”"
+          },
+          {
+            "id": "c",
+            "label": "\"Something went wrong, please contact the support team.\"",
+            "labelZh": "“出了点问题，请联系客服团队。”"
+          },
+          {
+            "id": "d",
+            "label": "\"Unknown room R9. Valid codes: R1, R2, R3.\"",
+            "labelZh": "“没有 R9 这个房间，可选 R1、R2、R3。”"
+          }
+        ],
+        "answer": "d",
+        "explanation": "错在哪、能填什么，这一句都说了，模型下一轮自己就能改。另外几种，它只能蒙。",
+        "explanationEn": "It says what is wrong and what is valid, so the model can correct the next call by itself."
+      },
+      {
+        "id": "q3-merge",
+        "slideId": "describe",
+        "question": "Two tools do nearly the same thing, and better descriptions have not stopped the mix-ups. What is a reasonable next step?",
+        "questionZh": "两个工具做的事几乎一样，描述也改过了，模型还是老混着用。接下来怎么做比较合理？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Merge them into one tool with an action parameter.",
+            "labelZh": "合成一个工具，用一个参数来区分动作。"
+          },
+          {
+            "id": "b",
+            "label": "Add a third tool that decides between the two of them each time.",
+            "labelZh": "再加第三个工具，每次替它俩做决定。"
+          },
+          {
+            "id": "c",
+            "label": "Hide both descriptions.",
+            "labelZh": "把两个描述都藏起来。"
+          },
+          {
+            "id": "d",
+            "label": "Rename them tool_1 and tool_2.",
+            "labelZh": "改名叫 tool_1 和 tool_2。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "少一个选择，就少一次选错。名字和描述反过来要更清楚，不能更含糊。",
+        "explanationEn": "Fewer overlapping tools means fewer wrong picks. Vaguer names would make the mix-ups worse."
+      },
+      {
+        "id": "q4-approve",
+        "slideId": "approve",
+        "question": "A support agent can read orders and issue refunds. Which setup keeps it useful and limits the damage?",
+        "questionZh": "一个客服 agent 既能查订单，也能退款。怎么设置，才既好用，又出不了大事？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask for approval on every tool call, including reads.",
+            "labelZh": "每次调用都要人批准，查询也一样。"
+          },
+          {
+            "id": "b",
+            "label": "Tell it in the prompt to refund only when it feels sure.",
+            "labelZh": "在 prompt 里告诉它，有把握才退款。"
+          },
+          {
+            "id": "c",
+            "label": "Run reads automatically; check refunds in code.",
+            "labelZh": "查询自动跑，退款在代码里把关。"
+          },
+          {
+            "id": "d",
+            "label": "Remove both tools.",
+            "labelZh": "两个工具都拿掉。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "只读的放行，有副作用的在执行那一层拦住。只靠它自觉，那不算护栏。",
+        "explanationEn": "Let reads run and enforce limits where refunds are executed. Asking nicely in a prompt is not a guardrail."
+      },
+      {
+        "id": "q5-return",
+        "slideId": "describe",
+        "question": "A search tool returns 60 fields per record, and the model uses three. What is the best change?",
+        "questionZh": "一个搜索工具，每条记录返回六十个字段，模型只用得上三个。怎么改最好？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ask the model to skip the other fields.",
+            "labelZh": "让模型自己跳过其他字段。"
+          },
+          {
+            "id": "b",
+            "label": "Return the three fields, plus an ID for details.",
+            "labelZh": "只返回那三个字段，再带一个 ID，要细节再去查。"
+          },
+          {
+            "id": "c",
+            "label": "Return the records twice so that nothing is missed.",
+            "labelZh": "每条返回两遍，免得漏掉。"
+          },
+          {
+            "id": "d",
+            "label": "Raise max_tokens.",
+            "labelZh": "调高 max_tokens。"
+          }
+        ],
+        "answer": "b",
+        "explanation": "工具返回的每个字都会留在上下文里，一轮一轮地算钱。",
+        "explanationEn": "Everything a tool returns stays in context and is paid for on every turn."
+      }
+    ],
+    "next": "Day 21 · MCP，和四种能力怎么选"
+  },
+  "sections": [
+    {
+      "id": "welcome",
+      "title": "开场",
+      "phase": "开场",
+      "segments": [
+        {
+          "id": "welcome-01",
+          "text": "你花了一个下午，写了个特别漂亮的函数，交给模型当工具。结果它连看都不看一眼。"
+        },
+        {
+          "id": "welcome-02",
+          "text": "倒不是它没品位，是它真的看不见。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-03",
+          "text": "今天咱们把这事讲透：模型到底凭什么挑工具。下课的时候，你手里会有一份改好的工具描述，回去直接换上就能用。"
+        }
+      ]
+    },
+    {
+      "id": "glasses",
+      "title": "戴上它的眼镜",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "glasses-01",
+          "text": "你看屏幕，这是你写的一个工具，拆成了六样东西。先别急着点，心里猜一猜：模型能看到哪几样？猜好了，再一个一个点开。"
+        },
+        {
+          "id": "glasses-02",
+          "text": "好，答案来了。它看得到的只有三样：名字、描述，还有输入 schema。函数代码、代码注释、数据库，它一样都看不见。"
+        },
+        {
+          "id": "glasses-03",
+          "text": "所以它会不会选你的工具，参数怎么填，全靠这三样。说白了，描述就是你写给它的说明书，你写得含糊，它就只能蒙。"
+        }
+      ]
+    },
+    {
+      "id": "describe",
+      "title": "补一句，对几个",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "describe-01",
+          "text": "再看这两个工具，get_order 查一单，list_orders 列一批。可它们的描述都只有三个字，“查订单”。右边八个客户的问题里，红色的，就是它挑错了的。"
+        },
+        {
+          "id": "describe-02",
+          "text": "来，你自己补描述，把左边的开关一个一个打开。先补什么时候用。再补什么时候别用，比如没有单号，就先去列表里找。最后把参数格式写上，ORD 加八位数字。"
+        },
+        {
+          "id": "describe-03",
+          "text": "看，红的一个个变绿了。我们连 system prompt 的一个字都没动，只是把工具自己的说明写清楚了。"
+        },
+        {
+          "id": "describe-04",
+          "text": "返回的内容也顺手收一收。列表只给单号、日期和金额就够了，别把三年的家底全端上来。"
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "报错，也是写给它看的",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "errors-01",
+          "text": "现在换个场景。它把日期填成了十五斜杠十二斜杠二零二六，你的工具不认这种写法。这时候你该回它什么？左边挨个点一遍，看它下一步怎么走。"
+        },
+        {
+          "id": "errors-02",
+          "text": "如果只回个五百，它不知道错在哪，只能原样再撞一次。回个空列表更糟，它会以为这位客户真的没有订单，转头就这么告诉人家了。"
+        },
+        {
+          "id": "errors-03",
+          "text": "要这样回：我要的是年月日，你给的是十五斜杠十二。它读完自己就改对了。还有一点别忘了，这条结果要在 tool_result 里标上 is_error。"
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "title": "哪几个，要你点头",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "approve-01",
+          "text": "最后一件事：哪些动作，得有人点头才能做？屏幕上有六个动作，你觉得有风险的，点一下，给它加把锁。"
+        },
+        {
+          "id": "approve-02",
+          "text": "查订单、算总价、搜网页，放心让它自己跑。发邮件、退款、删客户，这三个得锁上，因为做了就收不回来了。"
+        },
+        {
+          "id": "approve-03",
+          "text": "这把锁要装在执行工具的那一层，用代码写。只在 prompt 里叮嘱一句“小心点哦”，那不叫锁，那叫许愿。",
+          "tone": "humor"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "它总是拉回三年",
+      "phase": "提问",
+      "segments": [
+        {
+          "id": "check-01",
+          "text": "来一道题。客户问“我上周那单到哪了”，助手每次都把三年的订单全拉回来。两个工具的描述，一个写“查订单”，一个写“查订单列表”。你会先改哪儿？"
+        }
+      ],
+      "practice": {
+        "id": "crm",
+        "kind": "choice",
+        "feedback": {
+          "correct": {
+            "text": "对啦。两个描述把边界写清楚，列表再少返回一点，毛病就从根上没了。"
+          },
+          "wrong:system": {
+            "text": "叮嘱一句也不是不行，可它手里那两张说明书，还是分不清谁是谁呀。先去改说明书。"
+          },
+          "wrong:remove": {
+            "text": "删掉它，客户一时想不起单号的时候，你上哪儿去找那一单？再想想有没有别的办法。"
+          },
+          "wrong:model": {
+            "text": "换个更强的模型，它读到的还是那几个字，照样分不清。先把字写清楚。"
+          },
+          "other": {
+            "text": "差一点。想想看，它挑工具的时候，眼前只有哪三样东西？"
+          },
+          "revealed": {
+            "text": "答案是 A。把两个描述的边界写清楚，再让列表少返回一点。"
+          }
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "title": "同一句话，跑三遍",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "demo-01",
+          "text": "看我来跑同一句话：“上周那单到哪了”。第一遍，描述只有三个字，它抓起 get_order 就调，可手里没有单号，当然失败。"
+        },
+        {
+          "id": "demo-02",
+          "text": "第二遍，描述写清楚了。它先去列表里按日期找到单号，再去查那一单。"
+        },
+        {
+          "id": "demo-03",
+          "text": "第三遍最有意思。它这回还是挑错了，可我的报错里写着：没有单号，先用 list_orders 找。你看，它转身就去了。"
+        },
+        {
+          "id": "demo-04",
+          "text": "所以说明书是第一道保险，报错是第二道。两道都得写给它看。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "改好你的工具",
+      "phase": "你来做",
+      "segments": [
+        {
+          "id": "practice-01",
+          "text": "轮到你了。挑一个你自己写过的工具，没有的话，就用 get_order。"
+        },
+        {
+          "id": "practice-02",
+          "text": "先写一句什么时候用，再写一句什么时候别用。第二句最容易漏，你可别漏了。一步一步来就行。"
+        }
+      ],
+      "practice": {
+        "id": "tool-card",
+        "kind": "task",
+        "feedback": {
+          "correct": {
+            "text": "这份描述，新来的同事看了都会用。接下来拿十个真实的问题，改之前测一遍，改之后再测一遍，各记一个数。"
+          },
+          "wrong:not": {
+            "text": "还差一句。它旁边不是还有个长得很像的工具吗？什么情况该用那一个，写出来。"
+          },
+          "wrong:param": {
+            "text": "“请填正确的单号”，它还是不知道单号长什么样。给它格式，再给它一个样子。"
+          },
+          "wrong:error": {
+            "text": "你要是模型，收到这条报错，知道下一步该干什么吗？不知道的话，就再写具体一点。"
+          },
+          "wrong:guard": {
+            "text": "许愿不算锁。真正拦得住的，是执行之前的那段代码。"
+          },
+          "other": {
+            "text": "回头看看那八个问题，是哪一句话，让红的变绿的？"
+          },
+          "revealed": {
+            "text": "你看我这一份。什么时候用，什么时候别用，格式长什么样，错了怎么改，都写上了。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pitfalls",
+      "title": "三句话，行不行",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "pitfalls-01",
+          "text": "最后三句话，你来判行不行。第一句：“工具老选错，我在 system prompt 里多叮嘱几句。”不行，先去改工具自己的说明书。"
+        },
+        {
+          "id": "pitfalls-02",
+          "text": "第二句：“返回一个 ID 加三个字段，要细节再查。”行，又省又清楚。"
+        },
+        {
+          "id": "pitfalls-03",
+          "text": "第三句：“查不到就返回空的，别吓着它。”不行。它会当真，还会转头告诉你的客户。"
+        }
+      ]
+    },
+    {
+      "id": "wrap",
+      "title": "小结",
+      "phase": "小结",
+      "segments": [
+        {
+          "id": "wrap-01",
+          "text": "好，收个尾。如果今天只让你记一件事，我希望是这个：模型只看得到工具的名字、描述和 schema，别的它都看不见。"
+        },
+        {
+          "id": "wrap-02",
+          "text": "再补两句。返回的内容够用就行，报错要写清楚下一步怎么改。"
+        },
+        {
+          "id": "wrap-03",
+          "text": "还有，有副作用的动作，用代码上锁，让人来点头。"
+        },
+        {
+          "id": "wrap-04",
+          "text": "今天你学会了给模型写说明书。明天咱们把工具做成一个插头，让谁都能插上用，它叫 MCP。"
+        }
+      ]
+    }
+  ]
+}
