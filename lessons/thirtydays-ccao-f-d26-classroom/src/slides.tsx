@@ -349,14 +349,14 @@ const Pitfalls = () => (
 );
 
 const Close = () => (
-  <Wrap title="手，停一下"
+  <Wrap also={{ title: "Is my data used for model training?", href: "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training", length: "5 分钟" }} title="手，停一下"
     keeps={[
       { big: "往高放", text: "拿不准是哪一级，按高的算", tint: "sunshine" },
       { big: "先处理", text: "用不着的删，认得出人的换", tint: "sky" },
       { big: "再过线", text: "过去了，就算给出去了", tint: "coral" }
     ]}
     next="没规定，还是没人知道有规定？"
-    read={{ title: "Claude for Nonprofits: Data handling and your AI use policy", why: "看“What data goes into Claude?”那一段，先分清哪些会进去。不看也不影响今天的内容。", href: "https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy", length: "25 分钟" }} />
+    read={{ title: "Claude for Nonprofits: Data handling and your AI use policy", why: "只看“What data goes into Claude?”那一段。", href: "https://academy.claude.com/tutorials/claude-for-nonprofits-data-handling-and-your-ai-use-policy", length: "25 分钟" }} />
 );
 
 export const slides = withQuiz([
