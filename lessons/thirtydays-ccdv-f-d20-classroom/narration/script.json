@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 20 · 模型靠描述选工具",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 27,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "它只看得到名字、描述、输入 schema；老选错，先改工具定义",
-      "返回够用就行；报错写清楚怎么改，它自己就能改对",
-      "有副作用的动作要人点头，检查放在执行工具的那一层"
+      "它只看得到名字、描述、输入 schema 和用法例子；选错先改这里",
+      "返回裁到够用，报错写成能照着改的话，空结果和确实没有要分开",
+      "互不依赖的一起发；有副作用的，在执行那一层上锁"
     ],
     "quiz": [
       {
-        "id": "q1-sees",
+        "id": "q1-comments",
         "slideId": "glasses",
-        "question": "A developer adds a clear comment inside a tool's Python function to explain when to use it. The model still ignores the tool. Why?",
-        "questionZh": "开发者在工具的 Python 函数里写了一段清楚的注释，说明什么时候该用它。模型还是不理这个工具。为什么？",
+        "question": "A team writes its refund rules as comments inside the Python function behind an issue_refund tool. The model keeps attempting refunds that the rules forbid. What is the most direct fix?",
+        "questionZh": "团队把退款规则写成了 issue_refund 这个工具背后 Python 函数里的注释。模型还是不停地尝试规则禁止的退款。最直接的修法是什么？",
         "options": [
           {
             "id": "a",
-            "label": "Comments have to be written in English.",
-            "labelZh": "注释必须用英文写。"
+            "label": "Ask the model, in the system prompt, to read the function body before every refund.",
+            "labelZh": "在 system prompt 里要求模型每次退款前先读函数内容。"
           },
           {
             "id": "b",
-            "label": "The model never sees the function body.",
-            "labelZh": "模型根本看不到函数里面的东西。"
+            "label": "Move the rules into the tool description.",
+            "labelZh": "把规则搬进工具描述。"
           },
           {
             "id": "c",
-            "label": "The function has to be longer than the comment.",
-            "labelZh": "函数得比注释长才行。"
+            "label": "Keep the rules as comments, but put them in the schema file instead.",
+            "labelZh": "规则还是写成注释，只是换到 schema 文件里。"
           },
           {
             "id": "d",
-            "label": "Comments are read only after the first failed call has been returned.",
-            "labelZh": "要等第一次调用失败以后，才会读到注释。"
+            "label": "Raise max_tokens so that the long comments fit in the reply.",
+            "labelZh": "调高 max_tokens，让长注释放得进回复。"
           }
         ],
         "answer": "b",
-        "explanation": "模型看得到的只有名字、描述和输入 schema，函数里面它看不见。这句说明得搬到描述里去。",
-        "explanationEn": "The model sees the name, description and input schema, not the function body. Move that guidance into the description."
+        "explanation": "模型看不到函数里的代码和注释，只读名字、描述和输入 schema。规则写进描述，它才读得到。",
+        "explanationEn": "The model never sees the function body or its comments, only the name, description and input schema. Rules belong in the description."
       },
       {
-        "id": "q2-error",
-        "slideId": "errors",
-        "question": "A booking tool receives a room code that does not exist. Which result helps the model fix it?",
-        "questionZh": "订房工具收到一个不存在的房间代码。返回下面哪一种，最能帮模型改对？",
+        "id": "q2-timeout",
+        "slideId": "errwrite",
+        "question": "A tool that checks clinic appointment slots times out. Which tool result best lets the model recover?",
+        "questionZh": "一个查诊所预约空位的工具超时了。返回下面哪一种，最能让模型自己接得上？",
         "options": [
           {
             "id": "a",
-            "label": "An empty list, marked as successful.",
-            "labelZh": "一个空列表，标成成功。"
+            "label": "An empty list of slots, returned as a normal result.",
+            "labelZh": "一个空的空位列表，当作正常结果返回。"
           },
           {
             "id": "b",
-            "label": "\"Error 404\"",
-            "labelZh": "“Error 404”"
+            "label": "\"Something went wrong while checking the calendar. Please contact the support team.\" with is_error true.",
+            "labelZh": "“查日历时出了点问题，请联系客服团队。”，标上 is_error。"
           },
           {
             "id": "c",
-            "label": "\"Something went wrong, please contact the support team.\"",
-            "labelZh": "“出了点问题，请联系客服团队。”"
+            "label": "A raised exception that ends the agent loop.",
+            "labelZh": "直接抛一个异常，把 agent 循环断掉。"
           },
           {
             "id": "d",
-            "label": "\"Unknown room R9. Valid codes: R1, R2, R3.\"",
-            "labelZh": "“没有 R9 这个房间，可选 R1、R2、R3。”"
+            "label": "\"Calendar service timed out. No slot was held. Retry once, then tell the user.\" with is_error true.",
+            "labelZh": "“日历服务超时。没有占用任何空位。重试一次，再不行就告诉用户。”，标上 is_error。"
           }
         ],
         "answer": "d",
-        "explanation": "错在哪、能填什么，这一句都说了，模型下一轮自己就能改。另外几种，它只能蒙。",
-        "explanationEn": "It says what is wrong and what is valid, so the model can correct the next call by itself."
+        "explanation": "说清出了什么事、有没有留下副作用、下一步做什么，再标成错误。空列表会被当成“没有空位”，异常连改的机会都不给。",
+        "explanationEn": "It says what happened, that nothing was held, and what to do next, and it is flagged as an error. An empty list reads as no slots, and an exception gives no chance to recover."
       },
       {
-        "id": "q3-merge",
-        "slideId": "describe",
-        "question": "Two tools do nearly the same thing, and better descriptions have not stopped the mix-ups. What is a reasonable next step?",
-        "questionZh": "两个工具做的事几乎一样，描述也改过了，模型还是老混着用。接下来怎么做比较合理？",
+        "id": "q3-strict",
+        "slideId": "strict",
+        "question": "A booking tool is defined with strict: true and a flight_id string parameter. The model calls it with flight_id FL9999, which is not in the database. What does strict mode guarantee here?",
+        "questionZh": "一个订票工具定义时加了 strict: true，有个字符串参数 flight_id。模型传了 FL9999，数据库里没有这个航班。strict 在这里保证了什么？",
         "options": [
           {
             "id": "a",
-            "label": "Merge them into one tool with an action parameter.",
-            "labelZh": "合成一个工具，用一个参数来区分动作。"
+            "label": "The call matches the schema, but checking that the flight exists is still your code's job.",
+            "labelZh": "调用符合 schema，可航班存不存在，还得你的代码去查。"
           },
           {
             "id": "b",
-            "label": "Add a third tool that decides between the two of them each time.",
-            "labelZh": "再加第三个工具，每次替它俩做决定。"
+            "label": "Strict mode checks the ID against your database and rejects unknown flights before the call.",
+            "labelZh": "strict 会先拿 ID 去你的数据库核对，不认识的航班在调用前就拒绝。"
           },
           {
             "id": "c",
-            "label": "Hide both descriptions.",
-            "labelZh": "把两个描述都藏起来。"
+            "label": "The model is blocked from calling the tool until the user has confirmed the ID.",
+            "labelZh": "用户确认 ID 之前，模型不能调用这个工具。"
           },
           {
             "id": "d",
-            "label": "Rename them tool_1 and tool_2.",
-            "labelZh": "改名叫 tool_1 和 tool_2。"
+            "label": "The tool result is converted into valid JSON before it is returned.",
+            "labelZh": "工具结果会先转成合法的 JSON 再返回。"
           }
         ],
         "answer": "a",
-        "explanation": "少一个选择，就少一次选错。名字和描述反过来要更清楚，不能更含糊。",
-        "explanationEn": "Fewer overlapping tools means fewer wrong picks. Vaguer names would make the mix-ups worse."
+        "explanation": "strict 保证的是参数的格式：类型对、必填不漏。航班存不存在是内容，要你的代码去查，再把错误返回给它。",
+        "explanationEn": "Strict guarantees the shape of the input. Whether the flight exists is a matter of content, so your code must check it and return an error."
       },
       {
-        "id": "q4-approve",
-        "slideId": "approve",
-        "question": "A support agent can read orders and issue refunds. Which setup keeps it useful and limits the damage?",
-        "questionZh": "一个客服 agent 既能查订单，也能退款。怎么设置，才既好用，又出不了大事？",
+        "id": "q4-parallel",
+        "slideId": "paral",
+        "question": "A clinic assistant needs a patient's profile, next visit and unpaid balance. The model returns three tool_use blocks in one turn. How should the results go back?",
+        "questionZh": "诊所助理要查病人的资料、下次就诊和欠费。模型在一轮里返回了三个 tool_use 块。结果应该怎么交回去？",
         "options": [
           {
             "id": "a",
-            "label": "Ask for approval on every tool call, including reads.",
-            "labelZh": "每次调用都要人批准，查询也一样。"
+            "label": "As three separate user messages, one per result.",
+            "labelZh": "分成三条 user 消息，一个结果一条。"
           },
           {
             "id": "b",
-            "label": "Tell it in the prompt to refund only when it feels sure.",
-            "labelZh": "在 prompt 里告诉它，有把握才退款。"
+            "label": "Only the first result, then ask the model to repeat the other two calls.",
+            "labelZh": "只交第一个结果，让模型把另外两个调用再发一遍。"
           },
           {
             "id": "c",
-            "label": "Run reads automatically; check refunds in code.",
-            "labelZh": "查询自动跑，退款在代码里把关。"
+            "label": "All three tool_result blocks in one user message, each with its own tool_use_id.",
+            "labelZh": "三个 tool_result 放进同一条 user 消息，各带自己的 tool_use_id。"
           },
           {
             "id": "d",
-            "label": "Remove both tools.",
-            "labelZh": "两个工具都拿掉。"
+            "label": "As a single tool_result under the first call's ID, with the three outputs joined together as text.",
+            "labelZh": "合成一个 tool_result，挂在第一个调用的 ID 下，三份输出拼成一段文字。"
           }
         ],
         "answer": "c",
-        "explanation": "只读的放行，有副作用的在执行那一层拦住。只靠它自觉，那不算护栏。",
-        "explanationEn": "Let reads run and enforce limits where refunds are executed. Asking nicely in a prompt is not a guardrail."
+        "explanation": "每个 tool_use 都要有自己的 tool_result，全放在同一条 user 消息里。分开交，模型会学到以后不再并行。",
+        "explanationEn": "Every tool_use needs its own tool_result, all in one user message. Splitting them teaches the model to stop calling in parallel."
       },
       {
-        "id": "q5-return",
-        "slideId": "describe",
-        "question": "A search tool returns 60 fields per record, and the model uses three. What is the best change?",
-        "questionZh": "一个搜索工具，每条记录返回六十个字段，模型只用得上三个。怎么改最好？",
+        "id": "q5-choice",
+        "slideId": "choice",
+        "question": "A team on Claude Sonnet 5.5 wants every response in a fixed JSON shape, so it sets tool_choice to type tool with the name extract_fields. What is the problem, and what is the better route?",
+        "questionZh": "一个团队用 Claude Sonnet 5.5，想让每次回答都是固定的 JSON 结构，于是把 tool_choice 设成 tool，指名 extract_fields。问题在哪，更好的做法是什么？",
         "options": [
           {
             "id": "a",
-            "label": "Ask the model to skip the other fields.",
-            "labelZh": "让模型自己跳过其他字段。"
+            "label": "Nothing is wrong; forced tool use is the recommended way to get JSON on this model.",
+            "labelZh": "没问题，这个模型上要 JSON，就该用强制调用工具。"
           },
           {
             "id": "b",
-            "label": "Return the three fields, plus an ID for details.",
-            "labelZh": "只返回那三个字段，再带一个 ID，要细节再去查。"
+            "label": "This model rejects forced tool use with a 400; use structured outputs for a fixed shape.",
+            "labelZh": "这个模型不接受强制调用，会返回 400；要固定结构，改用结构化输出。"
           },
           {
             "id": "c",
-            "label": "Return the records twice so that nothing is missed.",
-            "labelZh": "每条返回两遍，免得漏掉。"
+            "label": "The request works, but the reply will contain no tool_use block.",
+            "labelZh": "请求能跑，只是回复里不会有 tool_use 块。"
           },
           {
             "id": "d",
-            "label": "Raise max_tokens.",
-            "labelZh": "调高 max_tokens。"
+            "label": "The request works only if parallel tool use is also disabled.",
+            "labelZh": "只有同时关掉并行，请求才能跑。"
           }
         ],
         "answer": "b",
-        "explanation": "工具返回的每个字都会留在上下文里，一轮一轮地算钱。",
-        "explanationEn": "Everything a tool returns stays in context and is paid for on every turn."
+        "explanation": "Sonnet 5.5 对 any 和 tool 都返回 400。要固定格式的回答，用结构化输出。",
+        "explanationEn": "Claude Sonnet 5.5 returns a 400 for both any and tool. For a fixed response shape, use structured outputs."
       }
     ],
     "next": "Day 21 · MCP，和四种能力怎么选"
@@ -188,16 +188,28 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "你花了一个下午，写了个特别漂亮的函数，交给模型当工具。结果它连看都不看一眼。"
+          "text": "先看一个场景。假设你给公司做了个 CRM 助手，客户问：“我上周那单到哪了？”它转身把这位客户三年的订单全拉了回来。"
         },
         {
           "id": "welcome-02",
-          "text": "倒不是它没品位，是它真的看不见。",
-          "tone": "humor"
+          "text": "你大概会说，可能是偶然，那就再问一遍。第二遍，它还是拉回三年。第三遍照旧，连排序都没变。"
         },
         {
           "id": "welcome-03",
-          "text": "今天咱们把这事讲透：模型到底凭什么挑工具。下课的时候，你手里会有一份改好的工具描述，回去直接换上就能用。"
+          "text": "三次都一样，就不是运气了，是它手里的东西让它这么选的。看屏幕，这是它的工具列表，一共两个工具。"
+        },
+        {
+          "id": "welcome-04",
+          "text": "get_order 的描述只有三个字，“查订单”。list_orders 也没好到哪去，“查订单列表”。换成你来选，面对这两行字，也只能碰运气吧？"
+        },
+        {
+          "id": "welcome-05",
+          "text": "这就像给新同事留了两张便利贴，一张写“订单”，一张写“订单列表”，然后问人家：客户要查订单，你去找哪张？",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-06",
+          "text": "今天这一课，就是把便利贴换成一份真正的说明书。下课的时候，你手里有一份改好的 get_order，名字、描述、参数、报错，每一句都知道是写给谁的。"
         }
       ]
     },
@@ -208,15 +220,62 @@
       "segments": [
         {
           "id": "glasses-01",
-          "text": "你看屏幕，这是你写的一个工具，拆成了六样东西。先别急着点，心里猜一猜：模型能看到哪几样？猜好了，再一个一个点开。"
+          "text": "先回答一个问题：你写的工具，模型到底能看到哪些东西？屏幕上有八样，先别点，在心里猜一猜，哪几样它看得见。"
         },
         {
           "id": "glasses-02",
-          "text": "好，答案来了。它看得到的只有三样：名字、描述，还有输入 schema。函数代码、代码注释、数据库，它一样都看不见。"
+          "text": "答案是四样：名字，描述，输入 schema，再加一个可选的用法例子，字段叫 input_examples。"
         },
         {
           "id": "glasses-03",
-          "text": "所以它会不会选你的工具，参数怎么填，全靠这三样。说白了，描述就是你写给它的说明书，你写得含糊，它就只能蒙。"
+          "text": "函数里写了什么，它看不见。代码注释、数据库、运行日志，也都看不见。你交给它的只有那几张纸，别的它一概不知道。"
+        },
+        {
+          "id": "glasses-04",
+          "text": "为什么？因为模型从来没碰过你的代码。API 收到 tools 参数，把这些定义拼成一段提示送给模型，它读到的只有这段文字。"
+        },
+        {
+          "id": "glasses-05",
+          "text": "假如有位工程师小蔡，在函数里写了一段注释：金额超过五百的，别用这个工具。写得很认真，可模型永远读不到，得搬进描述里去。"
+        },
+        {
+          "id": "glasses-06",
+          "text": "这其实是个好消息：模型选工具、填参数靠的就是这几样，而这几样，全握在你手里。"
+        }
+      ]
+    },
+    {
+      "id": "desc",
+      "title": "描述该写什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "desc-01",
+          "text": "官方文档里有一句分量很重的话：工具表现好不好，影响最大的就是描述，每个工具至少写三四句，复杂的更多。三个字肯定不够，那该写什么？"
+        },
+        {
+          "id": "desc-02",
+          "text": "我们拿 get_order 一句一句往上加，右边点一下就能看。第一句，说这个工具做什么：按单号查一张订单，返回状态、商品、金额和物流。模型读到这里，至少知道能指望它给什么。"
+        },
+        {
+          "id": "desc-03",
+          "text": "第二句，什么时候用。客户提到某一单，或者你手里已经有单号，就该用它。这句管的是“该不该叫我”。"
+        },
+        {
+          "id": "desc-04",
+          "text": "第三句最容易漏：什么时候别用。没有单号的时候别用，先去 list_orders 里按日期找。两个像的工具放在一起，全靠这一句画界线，官方也说，要按“什么时候用”来区分，光讲“做什么”不够。"
+        },
+        {
+          "id": "desc-05",
+          "text": "第四句，说清它不返回什么。比如不返回支付卡信息，也不返回这位客户的其他订单。名字看不出来的限制，就在这里补上，免得模型指望一个给不出来的东西。"
+        },
+        {
+          "id": "desc-06",
+          "text": "第五句落在参数上：order_id 是 ORD 加八位数字，比如 ORD20261203。格式和取值范围，都在这里交代。"
+        },
+        {
+          "id": "desc-07",
+          "text": "五件事凑齐，才算官方说的详细。回头看那个“查订单”，一件都没做到。"
         }
       ]
     },
@@ -227,19 +286,152 @@
       "segments": [
         {
           "id": "describe-01",
-          "text": "再看这两个工具，get_order 查一单，list_orders 列一批。可它们的描述都只有三个字，“查订单”。右边八个客户的问题里，红色的，就是它挑错了的。"
+          "text": "回到客户那句“上周那单到哪了”。屏幕右边是八种客户会问的话，红的是它选错工具的，绿的是选对的。现在描述只有三个字，红的有好几个。"
         },
         {
           "id": "describe-02",
-          "text": "来，你自己补描述，把左边的开关一个一个打开。先补什么时候用。再补什么时候别用，比如没有单号，就先去列表里找。最后把参数格式写上，ORD 加八位数字。"
+          "text": "我们一句一句补回去。先打开第一个开关，补“什么时候用”。有几个问题变绿了，比如“这个月买了几次”，它知道这种要数一批的事，该去列表里找。"
         },
         {
           "id": "describe-03",
-          "text": "看，红的一个个变绿了。我们连 system prompt 的一个字都没动，只是把工具自己的说明写清楚了。"
+          "text": "再打开第二个，补“什么时候别用”。没有单号，就别直接查，先去列表。“上周那单到哪了”和“那个杯子发货没”，就是靠这一句救回来的。"
         },
         {
           "id": "describe-04",
-          "text": "返回的内容也顺手收一收。列表只给单号、日期和金额就够了，别把三年的家底全端上来。"
+          "text": "第三个，补参数长什么样：ORD 加八位数字。客户说“1203 那单呢”，它就知道得先补成完整的单号，不会拿 1203 去硬查。"
+        },
+        {
+          "id": "describe-05",
+          "text": "八个全绿了，system prompt 里一个字没动。要是叮嘱管用，我早在每个工具后面写“请务必选对”了。",
+          "tone": "humor"
+        },
+        {
+          "id": "describe-06",
+          "text": "这个节奏你回去也能用：看它挑错的问题，缺哪句补哪句，补一句数一数对了几个。"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "title": "名字和合并",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "name-01",
+          "text": "接着是名字。名字也是它挑工具的线索，而且工具一多，名字最先出问题。屏幕上，CRM 系统有个 get_customer，计费系统也有一个，名字一模一样。"
+        },
+        {
+          "id": "name-02",
+          "text": "这时候它没法分。官方建议跨系统的工具，名字前面加上系统名，比如 crm_get_customer。打开第一个开关，两个名字就各归各了。"
+        },
+        {
+          "id": "name-03",
+          "text": "再看下面这三个：create_ticket、update_ticket、close_ticket。三个名字只差一个动词，模型每次都得在三个里挑一个。官方的办法是合成一个叫 ticket 的工具。再加一个 action 参数，取值 create、update 或 close。"
+        },
+        {
+          "id": "name-04",
+          "text": "你可能会想，那是不是全塞进一个更好？也不是。能合并的是几乎一样的动作，差别只在一个参数上。做的事差得远，描述写不到一块，就老老实实分开。"
+        },
+        {
+          "id": "name-05",
+          "text": "名字的规矩不多：看得出归哪个系统管，看得出做什么，别重名。名字起好了，模型和接手你代码的同事，都少猜一次。"
+        }
+      ]
+    },
+    {
+      "id": "schema",
+      "title": "参数：能列的就列死",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "schema-01",
+          "text": "描述写好了，接下来是参数。参数写得松，模型就会自己发挥。比如订单状态，它可能填“已发货”，可能填 shipped，也可能填 sent。"
+        },
+        {
+          "id": "schema-02",
+          "text": "能列出来的，就用 enum 列死。状态只有三个取值，模型只能在这三个里选，造不出第四种说法。官方的排障表也说，取值乱了，就缩小 enum。"
+        },
+        {
+          "id": "schema-03",
+          "text": "日期，用 format 标成 date，再在参数描述里写一个样子，比如 YYYY-MM-DD。模型既看到约束，又看到样子，填错的机会少了很多。"
+        },
+        {
+          "id": "schema-04",
+          "text": "必填的放进 required。这里客户编号必须有，状态和起始日期可以不填。模型就知道哪个缺不得，缺了该去问客户，不是自己编一个。"
+        },
+        {
+          "id": "schema-05",
+          "text": "参数里套着对象这类复杂的，光靠描述还不够。可以再加 input_examples，放两三个合规的完整调用。"
+        },
+        {
+          "id": "schema-06",
+          "text": "它有成本。每个例子多占输入 token，简单的约一百，带嵌套的约两百。所以先写好描述，不够再加例子。"
+        },
+        {
+          "id": "schema-07",
+          "text": "例子本身必须符合 schema，不合规的话，API 通常会直接返回 400。"
+        }
+      ]
+    },
+    {
+      "id": "strict",
+      "title": "strict 能保证什么",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "strict-01",
+          "text": "有了 schema，模型还是可能出岔子。官方文档举过一个例子：订票系统要整数的 passengers，模型却给了字符串“2”，甚至写成“two”。你的函数当场报错。"
+        },
+        {
+          "id": "strict-02",
+          "text": "解法是在工具定义里加一行 strict: true。打开以后，参数一定符合你的 schema：类型对，必填的不漏，也不冒出多余字段。工具名字，也一定是你给过的。"
+        },
+        {
+          "id": "strict-03",
+          "text": "屏幕上六张卡片，你来分，哪些是 strict 管得了的，哪些管不了。"
+        },
+        {
+          "id": "strict-04",
+          "text": "先看管得了的。参数类型对不对，必填项漏没漏，有没有多出来的字段，名字是不是真有这个工具。这些都是格式，格式它能保证。"
+        },
+        {
+          "id": "strict-05",
+          "text": "再看管不了的。单号 ORD20269999 在库里到底存不存在，客户问的是不是这一单，它该不该调这个工具。这些是内容，格式合格，不等于内容正确。"
+        },
+        {
+          "id": "strict-06",
+          "text": "所以单号不存在的时候，你的代码还是要去查，查不到就回报错。另外，strict 只支持 JSON Schema 的一个子集，花哨的 pattern 会被拒绝。"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "title": "返回：裁到够用",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "return-01",
+          "text": "再看工具返回的东西。假设 get_order 查到的订单有十个字段，屏幕上十个全在，准备原样交给模型。"
+        },
+        {
+          "id": "return-02",
+          "text": "可客户问的是“到哪了”。回答这句话，要的只有订单号、状态、预计送达和物流单号，四样就够。"
+        },
+        {
+          "id": "return-03",
+          "text": "剩下的，仓库日志、内部备注、税费明细，对这个问题一点用都没有，你点掉看看。更麻烦的是，工具返回的每个字都会进上下文，往后每一轮都跟着走，一轮一轮地算钱。"
+        },
+        {
+          "id": "return-04",
+          "text": "官方的要求是只给高信号的信息，下一步用得着的字段，别的不要。另外，id 要稳定、看得懂，比如订单号，别丢给它一串只有你系统认得的内部编号。"
+        },
+        {
+          "id": "return-05",
+          "text": "如果结果本身就很多，比如 list_orders 能列出三年的订单，就分页，或者先给摘要，要细节再去查。Anthropic 工程博客建议把分页、范围选择、过滤、截断组合着用。"
+        },
+        {
+          "id": "return-06",
+          "text": "摘要里带着订单号，模型挑中哪一单，再拿订单号去 get_order，这就是“先摘要，后详情”。第 16 天讲长会话，我们算过这笔账，工具结果一胀，上下文就被占满了。"
         }
       ]
     },
@@ -250,15 +442,167 @@
       "segments": [
         {
           "id": "errors-01",
-          "text": "现在换个场景。它把日期填成了十五斜杠十二斜杠二零二六，你的工具不认这种写法。这时候你该回它什么？左边挨个点一遍，看它下一步怎么走。"
+          "text": "再看出错的时候。客户说查 12 月 15 号下的那单，模型把日期填成了 15/12/2026，可你的工具只认年月日。屏幕上是它在等你的回音，左边四种回法，挨个点一遍。"
         },
         {
           "id": "errors-02",
-          "text": "如果只回个五百，它不知道错在哪，只能原样再撞一次。回个空列表更糟，它会以为这位客户真的没有订单，转头就这么告诉人家了。"
+          "text": "只回一个 Error 500，它不知道错在哪，只好原样再撞一次。抛一个异常更糟，整个循环断掉，它连改的机会都没有。回一个空列表最危险，它会以为这位客户真的一单都没有，转头就这么告诉客户。"
         },
         {
           "id": "errors-03",
-          "text": "要这样回：我要的是年月日，你给的是十五斜杠十二。它读完自己就改对了。还有一点别忘了，这条结果要在 tool_result 里标上 is_error。"
+          "text": "要这样回：日期要 2026-12-15 这种格式，你收到的是 15/12/2026。模型读到，下一轮自己就改对了。同时，这条结果要在 tool_result 里标上 is_error 为 true，告诉它这次调用没成功。"
+        },
+        {
+          "id": "errors-04",
+          "text": "有一点要留心：模型改完可能再错一次，所以循环里要限制重试次数，别让它一直转下去。"
+        }
+      ]
+    },
+    {
+      "id": "errwrite",
+      "title": "错误文字怎么写",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "errwrite-01",
+          "text": "刚才那条报错好在哪？我们拆开，一样一样装上去。现在屏幕上什么也没写，模型只能蒙。"
+        },
+        {
+          "id": "errwrite-02",
+          "text": "第一样，哪里错了。打开第一个开关，写上：日期格式不对。它至少知道问题出在日期上，不会去怀疑单号，也不会去怀疑客户。"
+        },
+        {
+          "id": "errwrite-03",
+          "text": "第二样，你收到的是什么。写上：收到的是 15/12/2026。它能对着自己刚才填的东西比较，比对着一句抽象的“格式错误”容易多了。"
+        },
+        {
+          "id": "errwrite-04",
+          "text": "第三样最值钱：可以怎么改。写上：请用 YYYY-MM-DD，比如 2026-12-15。三样齐了，下一轮就能改对。官方说得直白，别只写“失败了”，要写出了什么错，以及接下来该试什么。"
+        },
+        {
+          "id": "errwrite-05",
+          "text": "还有一种容易被忽略的情况：什么都没出错，就是真的没有。比如这位客户上周确实没下过单，工具查完得到一个空列表。"
+        },
+        {
+          "id": "errwrite-06",
+          "text": "空列表有两种来历。一种是查询写错了，范围查偏了。另一种是真的没有。两种都回空列表，模型分不出来。"
+        },
+        {
+          "id": "errwrite-07",
+          "text": "屏幕上点三个看看。查询写错了也回空列表，模型当了真，告诉客户没有订单。确实没有也只回空列表，它拿不准，话说得含含糊糊。"
+        },
+        {
+          "id": "errwrite-08",
+          "text": "把范围写出来：客户 CUS004512，12 月 7 日到 13 日，没有订单。它就能如实回答，还能顺口问一句，要不要查更早的。"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "它在哪儿跑",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "where-01",
+          "text": "工具有了说明书，还有一个问题要弄清：它到底在哪儿跑？这决定了结果要不要你来交。"
+        },
+        {
+          "id": "where-02",
+          "text": "第一类，你自己写的函数，比如 get_order。模型只给出调用请求，里面是工具名和参数。函数在你这边跑，跑完你把结果放进 tool_result 交回去。"
+        },
+        {
+          "id": "where-03",
+          "text": "第二类，Anthropic 定好格式的，比如 bash、text editor、computer use。格式是训练进模型的，它用起来更熟练，可仍然在你这边跑，结果还是你交回去。"
+        },
+        {
+          "id": "where-04",
+          "text": "第三类在 Anthropic 那边跑。比如 web_search、web_fetch 和 code_execution。你在请求里打开，服务器自己跑完。结果直接拼进回答，你不用交 tool_result。"
+        },
+        {
+          "id": "where-05",
+          "text": "屏幕上七张卡片，你来分。分对的关键只有一个问题：这段代码，是在谁的机器上跑的？"
+        },
+        {
+          "id": "where-06",
+          "text": "有个细节帮你记：服务器那边的工具出了错，错误会放在它自己的结果块里，不用你标 is_error。你这边的工具出错，才轮到你标。"
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "title": "tool_choice：逼不逼它",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "choice-01",
+          "text": "还有一个开关，直接管着它调不调工具，叫 tool_choice。屏幕上四个标签，我们点着看。"
+        },
+        {
+          "id": "choice-02",
+          "text": "auto 是默认值。给了工具，它自己判断，该调就调，不该调就直接回答，调之前还可以先说一句要做什么。大多数时候，用它就行。"
+        },
+        {
+          "id": "choice-03",
+          "text": "any，必须调用某一个工具，调哪个由它挑。适合你确定这一轮非得走工具，只是不确定走哪个。"
+        },
+        {
+          "id": "choice-04",
+          "text": "tool，是你指名道姓：这一轮就调 get_order。它不会先写解释，回答直接从 tool_use 开始，也没有思考块。"
+        },
+        {
+          "id": "choice-05",
+          "text": "none，一个工具都不许调。没传工具的时候，默认就是它。"
+        },
+        {
+          "id": "choice-06",
+          "text": "这里有个坑，考试很爱考。打开右上角的开关，换成较新的模型。比如 Opus 5.5、Sonnet 5.5，还有 Fable 5.1 和 5.2。它们对 any 和 tool 都返回 400。"
+        },
+        {
+          "id": "choice-07",
+          "text": "想固定行为怎么办？官方给了三条路，都留在 auto 上。想让它调某个工具，就在用户消息里写明，再检查有没有 tool_use。参数要合格，用 strict，回答要固定格式，用结构化输出。"
+        },
+        {
+          "id": "choice-08",
+          "text": "最后提醒：tool_choice 在请求之间换来换去，会让缓存的消息失效。"
+        }
+      ]
+    },
+    {
+      "id": "paral",
+      "title": "快：一次发多个",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "paral-01",
+          "text": "客户一句话里带了三件事：查资料，看最近一单，看有没有欠费。三件事互不依赖。你看屏幕，我们先让它一次发三个。"
+        },
+        {
+          "id": "paral-02",
+          "text": "模型这一轮会写出三个 tool_use 块。怎么跑，API 不管，由你定。互不依赖的只读查询，同时跑延迟最低。"
+        },
+        {
+          "id": "paral-03",
+          "text": "结果怎么交回去，规矩很严。三个 tool_result 放进同一条 user 消息，每个用 tool_use_id 对上自己的调用。"
+        },
+        {
+          "id": "paral-04",
+          "text": "切到“分开交”。要是图省事，一个结果一条消息，会怎样？官方文档说得明白，这会让模型学会以后不再并行，延迟又回来了。"
+        },
+        {
+          "id": "paral-05",
+          "text": "再看“有先后的”。get_order 要的单号来自 list_orders，两个没法同时发。有副作用的也一样，先退款再发邮件，次序一反，客户会收到一封写着已退款、其实还没退的信。"
+        },
+        {
+          "id": "paral-06",
+          "text": "一批调用里有依赖前面的，你可以按顺序跑。前面失败了，没跑的那些也要各补一个 tool_result，标上 is_error，写明没执行。每个 tool_use 都得有对应的结果。"
+        },
+        {
+          "id": "paral-07",
+          "text": "想让模型别并行，要用 disable_parallel_tool_use，设为 true。它写在 tool_choice 里，不是请求最外层的参数。用在 auto 上，每轮最多调一个工具。"
+        },
+        {
+          "id": "paral-08",
+          "text": "提速还有个思路：几次小调用能合成一个工具，就合成一个。工具太多时，官方有个 tool search，让模型按需加载，这里先认个名字。"
         }
       ]
     },
@@ -269,16 +613,28 @@
       "segments": [
         {
           "id": "approve-01",
-          "text": "最后一件事：哪些动作，得有人点头才能做？屏幕上有六个动作，你觉得有风险的，点一下，给它加把锁。"
+          "text": "最后一类要想清楚的，是谁来点头。屏幕上六个动作，点一下，在自动、先问人、限额内自动三种里换，你觉得该怎么管，就设成什么。"
         },
         {
           "id": "approve-02",
-          "text": "查订单、算总价、搜网页，放心让它自己跑。发邮件、退款、删客户，这三个得锁上，因为做了就收不回来了。"
+          "text": "查订单、算总价、搜网页，都只读，放它自己跑。每次都问人，客服第一个被烦死，人也会习惯性地点同意。"
         },
         {
           "id": "approve-03",
-          "text": "这把锁要装在执行工具的那一层，用代码写。只在 prompt 里叮嘱一句“小心点哦”，那不叫锁，那叫许愿。",
+          "text": "发邮件、删客户，有副作用，做了就收不回来。这一档要先让人确认，把要发的邮件、要删的对象摆给人看，点了才执行。"
+        },
+        {
+          "id": "approve-04",
+          "text": "退款在中间。小额的可以自动，超过上限就要人批，靠限金额、限范围：哪个客户的订单，最多退多少，都在代码里写死。"
+        },
+        {
+          "id": "approve-05",
+          "text": "这些规矩要放在真正执行工具的那一层，用代码写。只在 prompt 里叮嘱一句“请小心”，就像在冰箱上贴张条子：请勿偷吃。",
           "tone": "humor"
+        },
+        {
+          "id": "approve-06",
+          "text": "你可能会问，为什么不让模型自己判断？它会判断，可判断会出错，也可能被网页里藏的话说动。出了错你要的是拦得住，不是它保证下次不错。"
         }
       ]
     },
@@ -289,7 +645,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "来一道题。客户问“我上周那单到哪了”，助手每次都把三年的订单全拉回来。两个工具的描述，一个写“查订单”，一个写“查订单列表”。你会先改哪儿？"
+          "text": "回到开头的助手。客户问“我上周那单到哪了”，它每次都把三年的订单拉回来。两个工具的描述，一个叫“查订单”，一个叫“查订单列表”。"
+        },
+        {
+          "id": "check-02",
+          "text": "四个办法在屏幕上，你先改哪里？想想它挑工具的时候，眼前有哪几样东西。"
         }
       ],
       "practice": {
@@ -297,19 +657,19 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对啦。两个描述把边界写清楚，列表再少返回一点，毛病就从根上没了。"
+            "text": "对。两个描述把边界写清楚，列表再少返回一点，它就知道什么时候该叫谁，毛病从根上没了。"
           },
           "wrong:system": {
-            "text": "叮嘱一句也不是不行，可它手里那两张说明书，还是分不清谁是谁呀。先去改说明书。"
+            "text": "写大写的提醒也不是不行，可它手里那两张说明书，还是分不清谁是谁。先去改说明书。"
           },
           "wrong:remove": {
-            "text": "删掉它，客户一时想不起单号的时候，你上哪儿去找那一单？再想想有没有别的办法。"
+            "text": "删掉 list_orders，客户一时想不起单号的时候，你上哪儿去找那一单？再想想有没有别的办法。"
           },
           "wrong:model": {
             "text": "换个更强的模型，它读到的还是那几个字，照样分不清。先把字写清楚。"
           },
           "other": {
-            "text": "差一点。想想看，它挑工具的时候，眼前只有哪三样东西？"
+            "text": "差一点。想想看，它挑工具的时候，眼前只有哪几样东西？"
           },
           "revealed": {
             "text": "答案是 A。把两个描述的边界写清楚，再让列表少返回一点。"
@@ -324,19 +684,81 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "看我来跑同一句话：“上周那单到哪了”。第一遍，描述只有三个字，它抓起 get_order 就调，可手里没有单号，当然失败。"
+          "text": "看我来跑同一句话：“上周那单到哪了”。三遍，每一遍只改一样东西。先看描述只有三个字的版本。"
         },
         {
           "id": "demo-02",
-          "text": "第二遍，描述写清楚了。它先去列表里按日期找到单号，再去查那一单。"
+          "text": "第一遍，它看到两个都叫“查订单”，随手抓了 get_order，参数填的是“上周”两个字。你的函数查不到，返回一个 Error 500，它也不知道下一步该做什么。"
         },
         {
           "id": "demo-03",
-          "text": "第三遍最有意思。它这回还是挑错了，可我的报错里写着：没有单号，先用 list_orders 找。你看，它转身就去了。"
+          "text": "第二遍，描述写清楚了。它先去 list_orders 按上周的日期找，带着单号回来，再调 get_order，状态是在路上。"
         },
         {
           "id": "demo-04",
-          "text": "所以说明书是第一道保险，报错是第二道。两道都得写给它看。"
+          "text": "第三遍最有意思。这回描述只写了一半，它又挑错了，调了 get_order，单号是空的。"
+        },
+        {
+          "id": "demo-05",
+          "text": "可我的报错写着：没有单号，先用 list_orders 找。它读完，转身去了列表，找到单号，再回来查。客户一点没察觉，中间绕了一下。"
+        },
+        {
+          "id": "demo-06",
+          "text": "所以说明书是第一道保险，报错是第二道。两道都写给它看，同一句话问三遍，结果才稳。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：看材料",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "看一段考试里常见的材料。诊所的预约助手有两个工具，book_visit 和 move_visit，描述各只有三个单词。屏幕上还有它的一段调用记录。"
+        },
+        {
+          "id": "exam-02",
+          "text": "客户说，把我周四的预约挪到周五。这一段记录里，它调的是 book_visit，也就是新建，返回了 Done。"
+        },
+        {
+          "id": "exam-03",
+          "text": "它于是对客户说挪好了。可最后一行写着，周四十点那一单还在，这位客户周四周五各有一单，诊所白白占了两个位置。"
+        },
+        {
+          "id": "exam-04",
+          "text": "毛病出在哪？它没有乱来，它是按描述挑的工具。一个叫新建，一个叫挪动，可描述里没写新建不会动旧的那一单，它就觉得新建一个也行。"
+        },
+        {
+          "id": "exam-05",
+          "text": "题干最后用英文问：哪个修改最直接地防止这件事。看到 most directly，就要在原因所在的那一层找，别绕远路。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "选项是英文的，我们用中文一个个讲。先看 C，在 system prompt 里加一句要小心。它看着省事，可模型并不是粗心，它是真的不知道新建和挪动有什么区别。"
+        },
+        {
+          "id": "options-02",
+          "text": "再看 D，用 tool_choice 强行指定 move_visit。这样每个请求都被逼着去挪预约，连“我要新约一个”也会被拐过去。何况前面讲过，较新的模型根本不收这个设置。"
+        },
+        {
+          "id": "options-03",
+          "text": "B 让 book_visit 把整个就诊记录返回来。信息是多了，可前面刚学过，返回要裁到够用，多出来的字都要算钱。而且这只是给了材料，模型还得自己发现问题。"
+        },
+        {
+          "id": "options-04",
+          "text": "剩下 A：重写两个描述，写明 book_visit 只新建，改动已有的预约要用 move_visit。毛病出在它读到的说明上，就在说明上修。"
+        },
+        {
+          "id": "options-05",
+          "text": "以后遇到这类题，可以这样问：模型选错了，是它读到的哪一句话让它选的？如果是描述含糊，改描述通常是最靠前也最便宜的一步。"
         }
       ]
     },
@@ -347,11 +769,19 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你了。挑一个你自己写过的工具，没有的话，就用 get_order。"
+          "text": "现在你来动手。挑一个你自己写过的工具，没有的话就用 get_order，这一页会一步一步带你。"
         },
         {
           "id": "practice-02",
-          "text": "先写一句什么时候用，再写一句什么时候别用。第二句最容易漏，你可别漏了。一步一步来就行。"
+          "text": "先写什么时候用，再写什么时候别用。第二句最容易漏，因为你平时都知道，写的时候就觉得是废话。可模型不知道，它要靠这一句，把自己和旁边那个像的工具分开。"
+        },
+        {
+          "id": "practice-03",
+          "text": "然后是选参数说明、选报错那句，最后选谁给有副作用的动作把关。每一步选错了，我会告诉你差在哪。"
+        },
+        {
+          "id": "practice-04",
+          "text": "做完这一页，回去拿十个真实的问题，改之前测一遍，改之后再测一遍，各记一个数。到底有没有变好，要靠这两个数说话。"
         }
       ],
       "practice": {
@@ -368,36 +798,83 @@
             "text": "“请填正确的单号”，它还是不知道单号长什么样。给它格式，再给它一个样子。"
           },
           "wrong:error": {
-            "text": "你要是模型，收到这条报错，知道下一步该干什么吗？不知道的话，就再写具体一点。"
+            "text": "你要是模型，收到这条报错，知道下一步该干什么吗？不知道的话，就写得再具体一点。"
           },
           "wrong:guard": {
-            "text": "许愿不算锁。真正拦得住的，是执行之前的那段代码。"
+            "text": "提醒一句，拦不住它。真正拦得住的，是执行之前的那段代码。"
           },
           "other": {
             "text": "回头看看那八个问题，是哪一句话，让红的变绿的？"
           },
           "revealed": {
-            "text": "你看我这一份。什么时候用，什么时候别用，格式长什么样，错了怎么改，都写上了。"
+            "text": "看我这一份。什么时候用，什么时候别用，格式长什么样，错了怎么改，都写上了。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三句话，行不行",
+      "id": "traps",
+      "title": "找茬：藏在哪一行",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "最后三句话，你来判行不行。第一句：“工具老选错，我在 system prompt 里多叮嘱几句。”不行，先去改工具自己的说明书。"
+          "id": "traps-01",
+          "text": "来找茬。每个小程序里有一行不对，点一下你怀疑的那行。第一个是工具定义，名字、描述、schema，你觉得哪一行最该改？"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二句：“返回一个 ID 加三个字段，要细节再查。”行，又省又清楚。"
+          "id": "traps-02",
+          "text": "答案是 description 这一行，它只有一句 Look up an order。没说什么时候用，也没说没单号该去哪，旁边那个相似的工具，模型也想不起来。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三句：“查不到就返回空的，别吓着它。”不行。它会当真，还会转头告诉你的客户。"
+          "id": "traps-03",
+          "text": "第二个，回传结果。三个结果被放进三条 user 消息，一个一条，亮的是循环里这行 append。它让模型学会以后别并行，应该攒好，用一条 user 消息交回去。"
+        },
+        {
+          "id": "traps-04",
+          "text": "第三个，出错了怎么办。亮的这行返回了一个空结果，也没标 is_error，模型以为一切顺利，会告诉客户没有这张订单。应该写明哪里错、怎么改，并标上 is_error。"
+        },
+        {
+          "id": "traps-05",
+          "text": "第四个，模型是 Sonnet 5.5，tool_choice 却设成了 any。这一行在它身上直接返回 400，换成 auto，要固定格式就改用结构化输出。"
+        },
+        {
+          "id": "traps-06",
+          "text": "四个都找到了吧？你发现没有，它们全是前面讲过的东西，只是换了个地方藏着。"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "逐句问一遍",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "recap-01",
+          "text": "收尾之前，回到最开头。屏幕上是改好的 get_order，每一句我们都问两个问题：这句是写给谁的，少了它会怎样。"
+        },
+        {
+          "id": "recap-02",
+          "text": "第一句，按单号查一张订单，返回状态、商品、金额和物流。这句写给选工具的模型。少了它，模型不知道能指望这个工具给什么。"
+        },
+        {
+          "id": "recap-03",
+          "text": "第二句，客户提到某一单，或者已有单号时用。还是写给模型，管的是该不该叫它。少了这句，该用的时候想不起来，不该用的时候乱用。"
+        },
+        {
+          "id": "recap-04",
+          "text": "第三句，没有单号别用，先调 list_orders。这句也是写给旁边那个工具的。少了它，两个工具混着用，开头那三遍拉回三年订单，就是这么来的。"
+        },
+        {
+          "id": "recap-05",
+          "text": "第四句，不返回支付卡信息，也不返回客户的其他订单。写给模型，免得它指望这个工具给出它给不了的东西。"
+        },
+        {
+          "id": "recap-06",
+          "text": "最后是参数那句，ORD 加八位数字，模型填参数的那一刻读它。少了它，客户说“1203 那单”，模型就拿 1203 去硬查。"
+        },
+        {
+          "id": "recap-07",
+          "text": "每一句都有一个读它的人，也都有一个没了它就会出的事。以后写工具说明，就拿这两个问题问自己，答不上来的句子，要么删，要么补。"
         }
       ]
     },
@@ -408,19 +885,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "好，收个尾。如果今天只让你记一件事，我希望是这个：模型只看得到工具的名字、描述和 schema，别的它都看不见。"
+          "text": "把今天的内容收一收。第一件事：模型选工具、填参数，看的是名字、描述、输入 schema，和可选的用法例子。选错了，先改这里，别急着去 system prompt 里叮嘱。"
         },
         {
           "id": "wrap-02",
-          "text": "再补两句。返回的内容够用就行，报错要写清楚下一步怎么改。"
+          "text": "第二件，返回和报错也是写给它看的。返回裁到够用，id 要稳定；报错写清哪里错、收到什么、怎么改，并标上 is_error；空结果和“确实没有”要分开写。"
         },
         {
           "id": "wrap-03",
-          "text": "还有，有副作用的动作，用代码上锁，让人来点头。"
+          "text": "第三件，快和稳。互不依赖的查询一次发多个，结果放进同一条 user 消息；有副作用的动作，在执行那一层用代码把关，让人点头。"
         },
         {
           "id": "wrap-04",
-          "text": "今天你学会了给模型写说明书。明天咱们把工具做成一个插头，让谁都能插上用，它叫 MCP。"
+          "text": "今天你把说明书写好了。明天，咱们把工具做成一个插头，让谁都能插上用，它叫 MCP，还要讲它和另外几种能力怎么选。"
         }
       ]
     }

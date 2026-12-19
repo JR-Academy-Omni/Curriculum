@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 21 · MCP，和四种能力怎么选",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 25,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,41 +17,41 @@
   },
   "summary": {
     "takeaways": [
-      "工具由模型调用，资源由应用加载，提示模板由用户来选",
-      "本机自己用，走 stdio；远程、多人用，走 HTTP，并且做认证",
-      "动作用工具，方法用 Skill；很多应用共用、有人专门维护，用 MCP"
+      "每条连线问三件事：走什么传输，谁来认证，谁来维护",
+      "工具由模型调用，资源由应用加载，提示模板由用户来选；stdio 的标准输出只留给协议",
+      "动作用工具，方法用 Skill，两个常常一起上；很多应用共用、有人专门维护，才做成 MCP"
     ],
     "quiz": [
       {
-        "id": "q1-local",
-        "slideId": "wire",
-        "question": "A developer wants Claude Code on their own laptop to query a small local database through a personal MCP server. Which transport fits?",
-        "questionZh": "开发者想让自己笔记本上的 Claude Code，通过一个自用的 MCP server 去查本地的小数据库。哪种传输方式合适？",
+        "id": "q1-stdout",
+        "slideId": "stdio",
+        "question": "A teammate adds one print() call for debugging to a stdio MCP server. Afterwards Claude Code shows the server as failed to connect. What is the most likely cause?",
+        "questionZh": "同事为了调试，在一个 stdio MCP server 里加了一行 print()。之后 Claude Code 显示这个 server 连接失败。最可能的原因是什么？",
         "options": [
           {
             "id": "a",
-            "label": "HTTP with OAuth, deployed on a shared company cluster.",
-            "labelZh": "HTTP 加 OAuth，部署到公司的共享集群。"
+            "label": "The server must authenticate with OAuth before it is allowed to print anything.",
+            "labelZh": "server 必须先通过 OAuth 认证，才能打印东西。"
           },
           {
             "id": "b",
-            "label": "No transport is needed.",
-            "labelZh": "不需要传输方式。"
+            "label": "Python servers need a restart after each edit, and the client retries only once.",
+            "labelZh": "Python 的 server 每次改代码都要重启，而客户端只会重试一次。"
           },
           {
             "id": "c",
-            "label": "Streaming over a public URL.",
-            "labelZh": "通过公开网址流式传输。"
+            "label": "The extra line on stdout broke the protocol messages; log to stderr instead.",
+            "labelZh": "多出来的一行写进了标准输出，弄坏了协议消息，应该改写到 stderr。"
           },
           {
             "id": "d",
-            "label": "stdio, started on the laptop.",
-            "labelZh": "stdio，在笔记本上启动。"
+            "label": "The client blocks any server that writes to a log file during startup.",
+            "labelZh": "客户端会拦下任何启动时写日志文件的 server。"
           }
         ],
-        "answer": "d",
-        "explanation": "同一台机器，只有自己用，客户端直接在本机把它启动就行，用不着上网。",
-        "explanationEn": "Same machine, one person: the client simply starts the server locally."
+        "answer": "c",
+        "explanation": "stdio 的标准输出只能放协议消息。多出一行普通文字，客户端就读不懂了，日志应该写到 stderr。",
+        "explanationEn": "On stdio, stdout carries only protocol messages. A stray line breaks the stream, so logs must go to stderr."
       },
       {
         "id": "q2-skill",
@@ -86,7 +86,7 @@
       },
       {
         "id": "q3-prompt",
-        "slideId": "who",
+        "slideId": "rp",
         "question": "An MCP server offers a reusable \"weekly report\" template. Who normally decides to use it?",
         "questionZh": "一个 MCP server 提供了可以反复用的“周报”模板。通常由谁来决定用它？",
         "options": [
@@ -102,53 +102,53 @@
           },
           {
             "id": "c",
-            "label": "The user, by choosing it.",
-            "labelZh": "用户，自己选。"
+            "label": "The network layer between the client and the server.",
+            "labelZh": "客户端和 server 之间的网络层。"
           },
           {
             "id": "d",
-            "label": "The network layer between the client and the server.",
-            "labelZh": "客户端和 server 之间的网络层。"
+            "label": "The user, by choosing it.",
+            "labelZh": "用户，自己选。"
           }
         ],
-        "answer": "c",
-        "explanation": "这类模板叫 prompts，要用户自己点出来，不会自动触发。",
+        "answer": "d",
+        "explanation": "这类模板叫 prompts，要用户自己点出来，在 Claude Code 里表现为斜杠命令，不会自动触发。",
         "explanationEn": "Prompts in MCP are user-controlled: they run only when someone picks them explicitly."
       },
       {
-        "id": "q4-auth",
-        "slideId": "wire",
-        "question": "A personal stdio server is moved to a shared HTTP deployment for 40 colleagues. What must be added?",
-        "questionZh": "一个自用的 stdio server，要搬到共享的 HTTP 上，给四十个同事用。必须加上什么？",
+        "id": "q4-token",
+        "slideId": "auth",
+        "question": "An HTTP MCP server must call an internal billing API for the signed-in user. What should it do with the token it received from the client?",
+        "questionZh": "一个 HTTP MCP server 要替已登录的用户去调内部的计费 API。它该怎么处理从客户端收到的 token？",
         "options": [
           {
             "id": "a",
-            "label": "Authentication, with data limited by each user's permissions.",
-            "labelZh": "认证，并按每个人的权限限制数据。"
+            "label": "Get a separate token meant for the billing API.",
+            "labelZh": "给计费 API 另外拿一份专用的 token。"
           },
           {
             "id": "b",
-            "label": "A longer description on every tool that the server offers.",
-            "labelZh": "给每个工具写更长的描述。"
+            "label": "Pass the received token straight on to the billing API.",
+            "labelZh": "把收到的 token 原样转给计费 API。"
           },
           {
             "id": "c",
-            "label": "A copy of the server for every colleague.",
-            "labelZh": "给每个同事各复制一份 server。"
+            "label": "Swap it for one shared admin token that every user's request uses.",
+            "labelZh": "换成一把所有用户的请求共用的管理员 token。"
           },
           {
             "id": "d",
-            "label": "A larger model.",
-            "labelZh": "换更大的模型。"
+            "label": "Skip tokens, because the billing API sits on the internal network.",
+            "labelZh": "不用 token，因为计费 API 在内网里。"
           }
         ],
         "answer": "a",
-        "explanation": "上了网，又是多人用，就得先认出是谁，再决定给他看什么。",
-        "explanationEn": "Once it is remote and shared, it must know who is asking and what that person may see."
+        "explanation": "收到的 token 是发给这个 server 的，不能转手给别的系统。后面的系统要单独拿一份。",
+        "explanationEn": "The received token was issued for this server only. Each downstream API needs its own token."
       },
       {
         "id": "q5-custom",
-        "slideId": "fork",
+        "slideId": "mix",
         "question": "One internal app needs to look up its own user table. No other app will use this. What is the simplest choice?",
         "questionZh": "一个内部应用要查自己的用户表，别的应用都用不上。最简单的选择是什么？",
         "options": [
@@ -188,16 +188,20 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "你家抽屉里，是不是还躺着一堆旧充电线？每个手机一种头，谁也不认谁。"
+          "text": "假如你们公司有三个产品团队，客服、销售和仓库，各自写了一份查库存的代码。这周开会，三个人把代码都打开，摆在了同一张桌子上。"
         },
         {
           "id": "welcome-02",
-          "text": "后来大家终于想通了，全改用同一个口。可惜，抽屉还是没人收拾。",
-          "tone": "humor"
+          "text": "库存团队只是把一个字段改了名，原来叫 qty，现在叫 on_hand。三份代码当场一起坏掉，每个应用都说，库存查不出来了。"
         },
         {
           "id": "welcome-03",
-          "text": "MCP 干的就是充电口这件事。今天先把它讲清楚，再带你分辨：什么时候写个工具，什么时候做 MCP，什么时候写个 Skill。"
+          "text": "三个人盯着各自的屏幕，谁也没说话。毕竟三份都是自己亲手写的，想怪别人，也找不到人。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-04",
+          "text": "要是库存只被接一次，字段改名只改一处，会怎样？今天讲的 MCP，就是干这件事的。我们先看它怎么接，再把让 Claude 获得能力的四种办法分清。下课前，你要自己画出库存团队的那张图。"
         }
       ]
     },
@@ -208,15 +212,50 @@
       "segments": [
         {
           "id": "plug-01",
-          "text": "你看，左边是应用，右边是公司的系统。每个应用都要自己接一遍每个系统，三个应用接三个系统，就是九根线。"
+          "text": "看屏幕，左边是三个应用，右边是三个公司系统。每个应用都要自己去接每个系统，三乘三，就是九根线。"
         },
         {
           "id": "plug-02",
-          "text": "现在点一下“再加一个应用”，线多得都看不清了。而且每一根线背后，都得有人维护。"
+          "text": "每一根线背后，都有一份代码，也都得有人维护。系统一改接口，连着它的几根线就得跟着改。现在切到“都用 MCP”，每个系统做一个 server，每个应用装一个客户端，线变成了六根。"
         },
         {
           "id": "plug-03",
-          "text": "再切到“都用 MCP”。每个系统做一个 server，每个应用装一个插口，大家说的是同一种话。原来的乘法，一下变成了加法。"
+          "text": "再点一下“再加一个应用”，比如工程师的 Claude Code。原来要多拉三根线，现在只多一根，因为它只要接上 MCP 这一个口。"
+        },
+        {
+          "id": "plug-04",
+          "text": "切回“各接各的”，同样四个应用，要十二根。应用和系统越多，差得越远，这就是从乘法变成了加法。"
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "title": "三个角色，怎么说话",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "parts-01",
+          "text": "先认三个角色。你用的应用叫 host，比如 Claude Code。提供能力的程序叫 server，比如库存团队写的那个。host 不直接和 server 说话，它会为每个 server 单独开一个 client。"
+        },
+        {
+          "id": "parts-02",
+          "text": "我们从头走一遍。应用启动，读到配置里有个库存 server，就为它开了一个 client。从此这条线归这个 client 管。"
+        },
+        {
+          "id": "parts-03",
+          "text": "接着 client 先问一句：你会什么？server 回答：我有工具，也有资源。官方文档说，这一步可有可无，因为每个请求本来就带着协议版本和 client 的能力，直接用也行。"
+        },
+        {
+          "id": "parts-04",
+          "text": "然后 client 发一个列工具的请求，拿回库存团队写的 get_stock。你可能会想，这和第五天的工具是什么关系？应用把它交给 Claude，格式和普通工具一样，也是名字、描述和参数。模型看到的，始终是一份普通的工具清单。"
+        },
+        {
+          "id": "parts-05",
+          "text": "Claude 想查库存，就像第五天那样回一个 tool_use。应用把这次调用交给 client，client 转给 server，server 去查，再把结果送回来。结果最后还是装进 tool_result，交给 Claude。变的只是执行的地方。"
+        },
+        {
+          "id": "parts-06",
+          "text": "应用要是再连一个工单 server，就再开一个 client，一条线一个。每个 client 只管自己的那一条，库存的归库存，工单的归工单。"
         }
       ]
     },
@@ -227,15 +266,61 @@
       "segments": [
         {
           "id": "who-01",
-          "text": "一个 server 能拿出三样东西。考试最爱问的就是：这一样，该谁来决定用？屏幕上这几张卡，你一张一张分过去。"
+          "text": "一个 server 能拿出三样东西，叫工具、资源和提示模板。考试最爱问的，就是这三样分别由谁来决定用。屏幕上五张卡，你一张一张放进对应的格子。"
         },
         {
           "id": "who-02",
-          "text": "先说工具。比如“查库存”这种动作，模型觉得需要，就自己去调。再说资源，就是能读的资料，什么时候放进上下文，由应用来决定。"
+          "text": "放好了。模型调工具，应用给资料，用户选模板，是三个不同的人在按按钮。接下来三样各讲一遍，先从工具说起。"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "工具：模型自己调",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "tools-01",
+          "text": "先说工具，英文叫 tools。看屏幕左边，库存团队在 server 里写一个 get_stock。它要起名字，写说明，规定参数是一个 SKU 编号。这三样合起来，就是工具的定义。"
         },
         {
-          "id": "who-03",
-          "text": "最后是提示模板，要用户自己点出来才算。三句话压成一句：模型调工具，应用给资料，用户选模板。"
+          "id": "tools-02",
+          "text": "谁来决定调它？是模型。工程师在 Claude Code 里问：一零零一号还有多少货？模型读到工具说明，觉得这事得查库存，就自己发出调用。"
+        },
+        {
+          "id": "tools-03",
+          "text": "在 Claude Code 里，这个工具有个完整的名字。它先是 mcp，再是 server 名，最后是工具名，三段各隔两个下划线。写出来是 mcp__inventory__get_stock。以后写权限规则，用的就是这个全名。"
+        },
+        {
+          "id": "tools-04",
+          "text": "什么情况下它不算工具？一份只读的补货规则文档，没有任何动作，更适合当资源。考试题干里出现“动作”“调用”“写入”，多半指向工具。不过官方文档说，应用可以在调用前加一道人工批准，比如弹个确认框，最后的决定权还在人手里。"
+        }
+      ]
+    },
+    {
+      "id": "rp",
+      "title": "资源和提示模板",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "rp-01",
+          "text": "再说资源，英文叫 resources。它是只读的资料，每一份都有自己的地址。比如库存表有哪些列，就可以放在 inventory 的 schema 这个地址下。它不执行动作，只供读取。"
+        },
+        {
+          "id": "rp-02",
+          "text": "谁决定把资源放进对话？应用来决定，模型自己不会去“调”它。在 Claude Code 里，你敲一个 @ 符号，就能看到各个 server 的资源。选中以后，内容会作为附件一起带上。"
+        },
+        {
+          "id": "rp-03",
+          "text": "再说提示模板，英文叫 prompts。它是库存团队预先写好的一段指令，比如“月度库存盘点”，可以带参数，比如哪个仓库。用不用，由用户自己决定。"
+        },
+        {
+          "id": "rp-04",
+          "text": "在 Claude Code 里，它变成一条斜杠命令。敲一个斜杠，就能看到 server 名加模板名，后面标着 MCP。也可以直接敲以 mcp 加两个下划线开头的全名，后面跟参数。"
+        },
+        {
+          "id": "rp-05",
+          "text": "这三样里，最容易混的是资源和工具。资源是应用拿来当背景的，模型不会自己去取；工具是动作，由模型决定。题干里写“用户选择”“模板”，就想到 prompts。"
         }
       ]
     },
@@ -246,15 +331,208 @@
       "segments": [
         {
           "id": "wire-01",
-          "text": "接下来怎么连？只问两个问题：它跟你在不在同一台机器上，是不是好多人一起用。你拨拨左边这两个开关看。"
+          "text": "接下来怎么连？只问两个问题：这个 server 和应用在不在同一台机器上，是不是好多人一起用。你拨一拨左边这两个开关，右边的图会跟着变。"
         },
         {
           "id": "wire-02",
-          "text": "在同一台机器上，只有你自己用，就走 stdio。客户端直接在你电脑上把它启动，像开一个小程序。"
+          "text": "都在同一台机器上，只有你自己用，就走 stdio。客户端直接在你的电脑上，把 server 当成一个子进程启动，凭证也留在你自己的机器里。"
         },
         {
           "id": "wire-03",
-          "text": "不在一台，或者好多人用，就走 HTTP。这时候一定要做认证，先问清楚你是谁，再决定让你看什么。"
+          "text": "换成别的机器，或者好多人一起用，就走 HTTP。这时候 server 是一个独立部署的服务，它必须先弄清楚，来的人是谁。"
+        },
+        {
+          "id": "wire-04",
+          "text": "有一个常见的误会：以为 HTTP 就等于公开。其实 HTTP 只是传输方式，要不要认证，看它背后有没有用户自己的数据。"
+        }
+      ]
+    },
+    {
+      "id": "stdio",
+      "title": "stdio：一根管子",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "stdio-01",
+          "text": "stdio 的意思是标准输入输出。客户端把你的 server 当成一个子进程启动，就像你在终端里敲命令跑一个程序。启动命令，就是你登记的时候写下的那一串。"
+        },
+        {
+          "id": "stdio-02",
+          "text": "请求从标准输入写进去，答案从标准输出读出来，两头各一根管子。所有消息都是一行一行的协议文字，client 也一行一行地读。"
+        },
+        {
+          "id": "stdio-03",
+          "text": "这就带来一条铁律：标准输出只能放协议消息。你可能会想，我在函数里 print 一行调试信息，能有什么关系？关系大了，那一行字也走进同一根管子，client 读到一行不是协议的文字，就读不懂了。"
+        },
+        {
+          "id": "stdio-04",
+          "text": "看右边的日志，一行普通的字夹在协议消息中间。结果通常是 server 显示连不上，或者工具列不出来，而你的代码明明没有报错。"
+        },
+        {
+          "id": "stdio-05",
+          "text": "要记日志，就用 logging，它默认写到 stderr，不碰标准输出。官方教程专门说了，HTTP 的 server 往标准输出打印没问题，只有 stdio 不行。凭证呢？server 就在你的机器上，从环境变量里拿，登记的时候用 env 选项带进去。"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "title": "HTTP：一个服务，大家用",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "http-01",
+          "text": "再看 HTTP，正式名字叫 Streamable HTTP。这回库存 server 是一个独立部署的服务，有一个固定的网址，不再是谁的子进程。工程师的 Claude Code 每调用一次，就向这个网址发一个 HTTP 请求。"
+        },
+        {
+          "id": "http-02",
+          "text": "客服应用连的也是同一个网址。所以一个 server 能同时服务很多个 client，库存团队只需要维护这一份。"
+        },
+        {
+          "id": "http-03",
+          "text": "官方文档说，stdio 的 server 通常只服务一个 client。远程的 HTTP server，通常服务很多个。在 Claude Code 里登记，用 claude mcp add。transport 选项选 http，后面跟名字和网址。"
+        },
+        {
+          "id": "http-04",
+          "text": "还有个历史包袱。更早的远程写法叫 HTTP 加 SSE，现在已经弃用。遇到只提供 SSE 的老服务，Claude Code 会先试 HTTP，不行再切过去。自己新做的 server，就别再用它了。"
+        },
+        {
+          "id": "http-05",
+          "text": "考试里遇到“选哪种传输”，就看两点：在不在一台机器，是不是好多人用。别被 SSE 这个词吸引，它是旧的。"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "title": "谁在问？认证",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "auth-01",
+          "text": "好多人共用的远程 server，就得做认证。想一想，库存 server 的网址，网络里谁都打得到，如果不问来者是谁，任何人都能查库存。官方文档说认证是可选的，不过只要涉及用户自己的数据，就强烈建议做。"
+        },
+        {
+          "id": "auth-02",
+          "text": "标准做法是 OAuth 2.1。第一次连的时候，Claude Code 什么凭证都没带。server 回一个 401，意思是还没认证，同时在响应头里告诉它去哪里登录。"
+        },
+        {
+          "id": "auth-03",
+          "text": "接着浏览器打开登录页，用户登录，同意授权，Claude Code 拿回一枚 token。这枚 token 是登录服务发的，库存 server 自己不发 token，它只负责检查。"
+        },
+        {
+          "id": "auth-04",
+          "text": "之后每个请求都带着这枚 token。库存 server 先查签名对不对，再查这枚 token 是不是发给自己的。一枚发给别家服务的 token，哪怕签名完全正确，也要拒绝。"
+        },
+        {
+          "id": "auth-05",
+          "text": "有两种做法最危险。一是库存 server 收到 token 以后，原样转给后面的数据库。官方文档的要求是，后面每个系统要单独拿一份 token，收到的这份不能转手。"
+        },
+        {
+          "id": "auth-06",
+          "text": "二是图省事，用一个总账号去查所有人的数据。那样每个人看到的，都是总账号能看的东西。应该按当前用户自己的权限去查，仓库 A 的人，就只看到仓库 A。至于本机的 stdio server，用的是本机环境里的凭证，没有这一套流程。"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "十几行，写一个 server",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "build-01",
+          "text": "看我来写一个最小的。库存 server 比较大，我们换个简单的：汇率。第一步，建一个 server，起个名字，叫 rates。官方的 Python SDK 用的是 MCPServer 这个类，要两点零以上的版本。"
+        },
+        {
+          "id": "build-02",
+          "text": "再加一个工具。函数上面这一行 mcp.tool，下面是函数名和参数类型，再下面是说明文字。SDK 会把它们自动变成工具的名字、参数结构和描述，所以说明是写给模型读的，币种怎么写，要写清楚。"
+        },
+        {
+          "id": "build-03",
+          "text": "最后一行，选 stdio。到这里为止，一个 server 就写完了。别忘了刚才那条铁律，函数里不要 print。"
+        }
+      ]
+    },
+    {
+      "id": "register",
+      "title": "登记，选范围",
+      "phase": "演示",
+      "segments": [
+        {
+          "id": "register-01",
+          "text": "写完还得告诉 Claude Code，怎么启动它，这叫登记，只要一条命令。stdio 的写法是 claude mcp add，加名字，再加两个短横线。短横线后面跟启动命令，比如 uv run server.py。那两个短横线很关键，它把 Claude 自己的选项，和你的命令隔开。"
+        },
+        {
+          "id": "register-02",
+          "text": "HTTP 的写法更短：claude mcp add，加 transport 选项选 http，再加名字和网址。点一下屏幕上方的两个按钮，下面的命令会跟着变。"
+        },
+        {
+          "id": "register-03",
+          "text": "命令里还有一个选项，叫范围，也就是 scope，决定这条配置放在哪、给谁用。默认是 local，只在当前项目里生效，只有你自己能用，存在你的用户目录里。"
+        },
+        {
+          "id": "register-04",
+          "text": "选 project，配置会写进项目根目录的 .mcp.json，跟着仓库提交。团队每个人拉下来，都有同一份。第一次用的人，Claude Code 会先问一声，要不要信任它。"
+        },
+        {
+          "id": "register-05",
+          "text": "选 user，就是你自己所有的项目里都能用，别人看不到。库存 server 要给整个团队用，该选 project。.mcp.json 里别写密钥。用环境变量的引用写法，密钥就留在各人电脑上，文件才可以放心提交。"
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "接不上，怎么查",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "test-01",
+          "text": "接不上，先别急着改代码。先看状态。在终端里运行 claude mcp list，每个 server 后面会标着已连接、需要认证，还是连接失败。在 Claude Code 里敲 /mcp，能看到同样的状态，失败时还有原因。"
+        },
+        {
+          "id": "test-02",
+          "text": "状态是连接失败，又是 stdio 的 server，最常见的就是启动命令没跑起来。路径写成了相对路径，换个目录就找不到。需要的环境变量没带进去，程序一启动就退出。官方教程特别强调，路径要写绝对路径。"
+        },
+        {
+          "id": "test-03",
+          "text": "命令能跑，却还是连不上，就去查标准输出有没有被弄脏。哪里留着一行 print，就会这样。全改成 logging 以后，在 /mcp 里选这个 server，点 Reconnect，重新连一次。"
+        },
+        {
+          "id": "test-04",
+          "text": "还是分不清，问题在 server，还是在 Claude Code 的配置？就用 MCP Inspector 单独试 server。它是官方的开发工具，不经过 Claude Code，直接向 server 发请求，列工具，调工具。"
+        },
+        {
+          "id": "test-05",
+          "text": "Inspector 里能列出工具，Claude Code 里却看不到，问题在配置。Inspector 里也列不出来，问题就在 server。一刀分成两半，比东翻西找快多了。"
+        }
+      ]
+    },
+    {
+      "id": "four",
+      "title": "四种办法，看三件事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "four-01",
+          "text": "MCP 讲完了，现在退一步。把让 Claude 获得能力的四种办法摆在一起：内建工具，自定义工具，Skill，MCP server。比较它们，只看三件事：能力放在哪，谁来维护，Claude 怎么发现它。"
+        },
+        {
+          "id": "four-02",
+          "text": "内建工具，是平台自己带的，比如搜网页、跑代码、读写文件。能力放在平台里，由平台维护，你不用写代码，打开就能用。"
+        },
+        {
+          "id": "four-03",
+          "text": "自定义工具，是你在自己应用里写的函数。能力放在你的应用里，当然由你们自己维护。Claude 靠每次请求里带着的工具定义发现它，而工具定义是算在上下文里的，所以工具越多，占得越多。"
+        },
+        {
+          "id": "four-04",
+          "text": "Skill 是一份打包好的做法：说明、脚本和参考资料，放在文件夹里，谁写的谁维护。发现的方式不一样：一开始只把名字和描述放进上下文，真用到的时候，才读完整的正文，所以平时很省。"
+        },
+        {
+          "id": "four-05",
+          "text": "MCP server 是独立的服务，能力放在 server 那一边，由写它的团队维护。Claude 靠 client 列出来的清单发现它。在 Claude Code 里，默认先只加载工具名，完整的参数结构用到才取。所以多挂几个，也不至于撑满上下文。"
+        },
+        {
+          "id": "four-06",
+          "text": "这四种不是互相替代的。有的能力是动作，有的是做法，有的是连接。下一页，我们拿几个具体需求，把它们分开。"
         }
       ]
     },
@@ -265,19 +543,54 @@
       "segments": [
         {
           "id": "fork-01",
-          "text": "四样能力到底怎么挑？走三个岔路口就知道了。先在上面选一个需求，然后一路点过去。"
+          "text": "岔路口地图，三个问题就够了。上面选一个需求，然后一路点过去。先从最简单的开始，搜一下网页。"
         },
         {
           "id": "fork-02",
-          "text": "第一个路口：平台自己带了没有？比如搜网页、跑代码，都是现成的，直接用就行。"
+          "text": "第一个问题：平台自己带了没有？搜网页、跑代码，平台都有，直接打开就行，不用自己写，也不用接 server。"
         },
         {
           "id": "fork-03",
-          "text": "第二个路口：这是一个动作，还是一套方法？教它怎么按公司格式写周报，那是方法，用 Skill。"
+          "text": "换一个，按公司格式写周报。平台没带，第二个问题：是一个动作，还是一套方法？它要学的是怎么写，是方法，答案就是 Skill。"
         },
         {
           "id": "fork-04",
-          "text": "第三个路口：几个应用要用它？就你一个，写成自定义工具。好多个都要，还有专门的团队来管，那才轮到 MCP。"
+          "text": "再看查我这个应用自己的用户表。这是动作，就问第三个问题：几个应用要用？只有这一个，写成自定义工具就够了。"
+        },
+        {
+          "id": "fork-05",
+          "text": "三个应用加 Claude Code 都要查的库存呢？是动作，好多个应用要用，还有库存团队专门维护。这才轮到 MCP server。"
+        },
+        {
+          "id": "fork-06",
+          "text": "最后一个，按补货规则判断要不要补货。这是一套做法，所以规则写成 Skill。可判断要用真实的库存数字，所以下一页看，两个怎么一起上。"
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "title": "手和做法，一起上",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "mix-01",
+          "text": "同一件事，常常两个都要。假如库存团队想让 Claude 在缺货的时候，给出一张补货建议。屏幕上三个按钮，我们一个一个试。"
+        },
+        {
+          "id": "mix-02",
+          "text": "只留 MCP。Claude 能查到库存数字，可是库存团队的补货规则，它并不知道，比如安全库存是多少，哪个供应商先补。它只能凭常识猜，建议听着像模像样，却不是你们的做法。"
+        },
+        {
+          "id": "mix-03",
+          "text": "只留 Skill。这回它知道规则，写得头头是道，可它手里没有查库存的工具，只能请你把数字贴过来。Skill 教的是做法，查数据要靠工具。"
+        },
+        {
+          "id": "mix-04",
+          "text": "两个一起上：MCP 提供手，去查真实库存，Skill 教做法，告诉它规则怎么套。官方文档里就有这么一对：MCP 负责连接，Skill 教怎么把这个连接用好。"
+        },
+        {
+          "id": "mix-05",
+          "text": "反过来也要小心，什么时候别用 MCP？只有一个应用用，也没有别的团队要共用，写成自定义工具就够了。MCP 会多出一个要部署、要维护的服务，不划算。"
         }
       ]
     },
@@ -288,7 +601,7 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "三个产品团队，各自写了一份查库存的代码。库存团队想只做一份，三个应用能用，工程师在 Claude Code 里也能用，以后只改一个地方。你会推荐什么？"
+          "text": "回到会议桌。三个团队各抄了一份，库存团队想只做一份，三个应用和 Claude Code 都能用，以后只改一个地方。想想看，几个应用要用，谁来维护，它又在哪台机器上？你会推荐什么？"
         }
       ],
       "practice": {
@@ -317,86 +630,144 @@
       }
     },
     {
-      "id": "demo",
-      "title": "十几行，跑起来",
-      "phase": "演示",
+      "id": "exam1",
+      "title": "考试怎么考：传输和认证",
+      "phase": "讲解",
       "segments": [
         {
-          "id": "demo-01",
-          "text": "看我来写一个最小的。先建一个 server，起个名字，叫 rates。"
+          "id": "exam1-01",
+          "text": "先读需求。Dana 给工单系统写了一个 stdio server，装进了自己的 Claude Code。现在六十个客服都要用，而且每个人只能看到自己队列里的工单。"
         },
         {
-          "id": "demo-02",
-          "text": "再加一个工具，查汇率。你看函数上面这行说明，还有参数的类型，它们会自动变成昨天讲的描述和 schema。"
+          "id": "exam1-02",
+          "text": "再读左边的配置。命令是 python，参数里是 Dana 自己电脑上的路径，环境变量里放着一把全队共用的 key。这说明它现在只能在 Dana 的笔记本上跑，而且身份是共用的。"
         },
         {
-          "id": "demo-03",
-          "text": "接着是 stdio 这一行，有一条要记牢：stdout 只留给通信。千万别往里面 print 别的东西，多一个字，线路就乱了。"
+          "id": "exam1-03",
+          "text": "题干用英文问：哪个改动最符合需求。读完材料先别急着看选项，自己想一想，传输要换成什么，认证又该怎么补。"
         },
         {
-          "id": "demo-04",
-          "text": "最后在 Claude Code 里登记这条命令。问它“一澳元换多少人民币”，它就会来调你的工具了。"
+          "id": "exam1-04",
+          "text": "选项 A，把脚本和那把 key 发给六十个人，各自在本机跑。看着最省事，可六十份脚本各自漂移。而且大家用同一把 key，每个人看到的还是同一份数据，满足不了只看自己队列。"
+        },
+        {
+          "id": "exam1-05",
+          "text": "选项 C，部署成 HTTP，但把每个客服的 token 原样转给工单系统。像是用了用户自己的身份，可官方文档明确说，后面的系统要单独拿 token，转手就是 token 透传。"
+        },
+        {
+          "id": "exam1-06",
+          "text": "选项 D，部署成 HTTP，用一个管理员账号去查。看起来权限管理很简单，实际上每个人都能看到管理员能看的一切，按人看数据落了空。"
+        },
+        {
+          "id": "exam1-07",
+          "text": "剩下选项 B，部署成 HTTP，加 OAuth，再按登录的人过滤工单。传输、认证、按人看数据，三件事都补上了，答案就是 B。"
+        }
+      ]
+    },
+    {
+      "id": "exam2",
+      "title": "考试怎么考：选哪种能力",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam2-01",
+          "text": "这道题的需求有两块。定价团队有个报价门户，里面写了自定义工具 get_price。现在另外两个内部应用，和工程师的 Claude Code，也要查价格。"
+        },
+        {
+          "id": "exam2-02",
+          "text": "第二块需求在最后一句：折扣超过百分之十五的报价，Claude 还得按团队那份很长的审批规则来。这份规则只在这种时候才用得上。"
+        },
+        {
+          "id": "exam2-03",
+          "text": "左边是现状：只有门户有价格工具，另外两处什么都没有，审批规则躺在一份十二页的 wiki 文档里。题干问：哪种搭配最合适。"
+        },
+        {
+          "id": "exam2-04",
+          "text": "选项 B，把 get_price 复制进另外两个应用和 Claude Code。规则写进每个 system prompt。复制就是退回开头那三份代码，规则放进 system prompt，还会一直占着上下文。"
+        },
+        {
+          "id": "exam2-05",
+          "text": "选项 C，一个 Skill，里面放价格表和规则。Skill 是说明，价格会变，它自己也查不了最新的价格。"
+        },
+        {
+          "id": "exam2-06",
+          "text": "选项 D，MCP server 加上，规则贴进工具描述。工具那一半是对的，可是一份十二页的规则塞进描述里，每次请求都背着它，不是个好办法。"
+        },
+        {
+          "id": "exam2-07",
+          "text": "剩下选项 A，定价团队把 get_price 做成 MCP server，审批规则打包成 Skill。多个应用共用、团队维护，这是 MCP。规则是做法，只在需要时加载，这是 Skill。答案是 A。"
         }
       ]
     },
     {
       "id": "practice",
-      "title": "你的三个选择",
+      "title": "画库存团队的那张图",
       "phase": "你来做",
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你了。想三件你希望 Claude 能替你做的事。"
+          "text": "来画库存团队的那张图。图上有三个应用，有工程师的 Claude Code，有一个库存 server，它后面还有库存数据库。每条线都问三件事：走什么传输，谁来认证，谁来维护。"
         },
         {
           "id": "practice-02",
-          "text": "一件一件走过路口，最后挑一件，写一句为什么选它。理由要能对得上路口问的那个问题。"
+          "text": "屏幕上一步一步问你，选完最后一步，写上一句话，就是你的图。真做的时候，先在本机用 stdio 把最小的 server 跑通，再换成 HTTP。"
         }
       ],
       "practice": {
-        "id": "pick-three",
+        "id": "map",
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "选得有道理。回去照着官方文档，把那个最小的 server 跑通一次，手感就有了。"
-          },
-          "wrong:method": {
-            "text": "再想想，这是让它去做一个动作，还是教它一套做法？"
-          },
-          "wrong:shared": {
-            "text": "好几个应用要用，还有专门的团队管。一家抄一份的话，明年谁来改？"
-          },
-          "wrong:single": {
-            "text": "就你自己一家用，真的值得多养一个服务吗？"
+            "text": "这张图你画对了。回去先把汇率那个最小的 server 在本机跑通，再往上加 HTTP 和认证，手感就有了。"
           },
           "wrong:wire": {
-            "text": "同事都要连它，它却只开在你的笔记本上。你一合上盖子，大家就全下线了。"
+            "text": "再看一眼这条线。库存 server 是库存团队部署的服务，几个应用和工程师都要连它。笔记本上的子进程，和各抄一份，都做不到。"
+          },
+          "wrong:auth": {
+            "text": "认证要问清来的人是谁，再检查这枚 token 是不是发给库存 server 的。内网和共用一把 key，都不是这个答案。"
+          },
+          "wrong:token": {
+            "text": "收到的 token 是发给库存 server 的，不能转手给数据库，也不能换成一个总账号。后面的系统要单独拿一份，再按当前用户的权限查。"
+          },
+          "wrong:owner": {
+            "text": "想想为什么要做这件事：字段改名，只改一处。谁来改它，就该谁来维护。"
+          },
+          "wrong:change": {
+            "text": "写一句具体的：库存字段再改名的时候，要改几处，三个应用要动吗？"
           },
           "other": {
-            "text": "回到岔路口，从第一个问题开始，慢慢走一遍。"
+            "text": "回到三个问题：这条线走什么传输，谁来认证，谁来维护。"
           },
           "revealed": {
-            "text": "你看我这一份。写周报用 Skill，查自家用户表用自定义工具，工单系统用 MCP。"
+            "text": "你看我这一份。全部走 HTTP，库存 server 检查 token，给数据库另拿一份，库存团队维护，字段再改名只改一处。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三句话，翻过来看",
+      "id": "traps",
+      "title": "四份材料，各藏一行",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "最后是三个常见的坑，你一张一张翻开看。第一张：“写个 Skill，让它去查库存。”不行，Skill 是做法，不是手。"
+          "id": "traps-01",
+          "text": "最后翻四份材料，每份里藏着一行有问题的，你点出来。第一份是 .mcp.json，库存 server 的条目只有网址，没写 type。Claude Code 会把没有 type 的条目当成 stdio，报配置错误。补一行 type 是 http 就好。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二张：“内网里的 server，不用认证吧。”也不行。谁都能连，就等于谁都能看。"
+          "id": "traps-02",
+          "text": "第二份，stdio server 的工具里多了一行 print。本来只是想知道有没有被调用，可它写进了标准输出，协议消息被弄脏，连接就断了。要记日志，用 logging。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三张：“什么都做成 MCP，显得专业。”专业是刚刚好，不是多养一个服务。"
+          "id": "traps-03",
+          "text": "第三份，server 把收到的 token 原样放进请求头，转给后面的系统。这就是 token 透传。后面的系统会把它当成发给自己的 token，权限的边界就被绕过去了。"
+        },
+        {
+          "id": "traps-04",
+          "text": "第四份最容易漏。工程师接了一个第三方的 MCP server，它返回的新闻文字，被拼进了 system 消息。第三方 server 返回的内容，同样是外来内容，里面可能藏着指令。"
+        },
+        {
+          "id": "traps-05",
+          "text": "放进 system，等于把它当成你自己的命令。该放进工具结果，当成数据。明天讲的 prompt injection，说的就是这件事。"
         }
       ]
     },
@@ -407,19 +778,15 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "今天的岔路口地图，你应该已经在心里画好了。要记的就三个问题：谁来按，在哪跑，几家用。"
+          "text": "今天那张图，其实只有三个问题：每条线走什么，谁来认证，谁来维护。本机自己用走 stdio，标准输出留给协议。远程大家用走 HTTP，加 OAuth。"
         },
         {
           "id": "wrap-02",
-          "text": "谁来按：模型调工具，应用给资料，用户选模板。在哪跑：本机自己用走 stdio，远程大家用走 HTTP 加认证。"
+          "text": "四种能力里，动作用工具，方法用 Skill，两个常常一起上。很多应用共用，又有专门的团队维护，才值得做成 MCP。"
         },
         {
           "id": "wrap-03",
-          "text": "几家用：动作用工具，方法用 Skill，大家共用、又有人专门维护，才上 MCP。"
-        },
-        {
-          "id": "wrap-04",
-          "text": "30 天你已经走完三分之二了，真的了不起。明天讲安全，我会给你看一封邮件，里面藏着一句你看不见的话。"
+          "text": "域 8 到这里讲完了，30 天也走了三分之二。明天进入安全，我会给你看一封看上去很客气的邮件，里面藏着一句你看不见的话。"
         }
       ]
     }

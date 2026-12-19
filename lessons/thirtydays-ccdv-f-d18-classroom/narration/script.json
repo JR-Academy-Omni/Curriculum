@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 18 · 结构化输出，和防着它出错",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 23,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "结构化输出管形状，业务校验管内容，两样都要",
-      "解析之前先看 stop_reason；没抽到，就重试或转人工，别让程序崩",
-      "重试时说清哪个字段、错成什么、应该怎样"
+      "schema 管形状，业务规则管内容，两样都要，缺一道门，错单子就会悄悄入库",
+      "先看 stop_reason，只有 end_turn 才解析；解析不了就记原文、转人工，别替它填默认值",
+      "原文没有的，让字段能是 null；重试要说清哪个字段、错成什么、该怎样，次数封顶"
     ],
     "quiz": [
       {
-        "id": "q1-cut",
-        "slideId": "gates",
-        "question": "A structured-output response arrives with stop_reason \"max_tokens\". What should the code do with it?",
-        "questionZh": "一个结构化输出的响应，stop_reason 是 max_tokens。代码该怎么处理？",
+        "id": "q1-strict",
+        "slideId": "strict",
+        "question": "A booking agent calls a tool whose passengers parameter is an integer. Sometimes Claude sends the string \"2\" and the tool crashes. Which change targets this directly?",
+        "questionZh": "一个订票 agent 调用的工具里，passengers 参数是整数。有时 Claude 传来的是字符串 “2”，工具就崩了。哪个改动正对着这个问题？",
         "options": [
           {
             "id": "a",
-            "label": "Save the fields that did arrive and fill in the rest with null.",
-            "labelZh": "把收到的字段存下来，剩下的填 null。"
+            "label": "Raise max_tokens on the request.",
+            "labelZh": "调高请求的 max_tokens。"
           },
           {
             "id": "b",
-            "label": "Treat it as incomplete and do not save it.",
-            "labelZh": "当成不完整的，不入库。"
+            "label": "Rename the parameter to something clearer.",
+            "labelZh": "把参数改个更清楚的名字。"
           },
           {
             "id": "c",
-            "label": "Add the missing brackets, then save it.",
-            "labelZh": "把缺的括号补上，再入库。"
+            "label": "Add strict: true to the tool definition.",
+            "labelZh": "在工具定义里加上 strict: true。"
           },
           {
             "id": "d",
-            "label": "Save it, since the schema was enforced.",
-            "labelZh": "直接入库，反正有 schema。"
-          }
-        ],
-        "answer": "b",
-        "explanation": "写到一半被截断了，形状也不一定对。提高上限，或者按失败处理。",
-        "explanationEn": "It was cut off mid-way, so it may not match the schema. Raise the limit or handle it as a failure."
-      },
-      {
-        "id": "q2-schema",
-        "slideId": "scan",
-        "question": "Which problem can a JSON schema prevent on its own?",
-        "questionZh": "哪一种问题，光靠 JSON schema 就能挡住？",
-        "options": [
-          {
-            "id": "a",
-            "label": "A required field is missing.",
-            "labelZh": "少了一个必填字段。"
-          },
-          {
-            "id": "b",
-            "label": "The order ID does not exist in your database.",
-            "labelZh": "订单号在你的数据库里查不到。"
-          },
-          {
-            "id": "c",
-            "label": "The delivery date is earlier than the order date.",
-            "labelZh": "送货日期比下单日期还早。"
-          },
-          {
-            "id": "d",
-            "label": "The customer name belongs to somebody else entirely.",
-            "labelZh": "客户名字写成了别人的。"
-          }
-        ],
-        "answer": "a",
-        "explanation": "字段齐不齐、类型对不对，是形状。另外三个要拿你的数据和规则去核对。",
-        "explanationEn": "Missing fields and wrong types are about shape. The other three need your own data and rules."
-      },
-      {
-        "id": "q3-retry",
-        "slideId": "retry",
-        "question": "Validation finds delivery_date is last Tuesday. Which retry message is most useful?",
-        "questionZh": "校验发现 delivery_date 是上周二。哪条重试消息最有用？",
-        "options": [
-          {
-            "id": "a",
-            "label": "\"That was wrong. Please try again.\"",
-            "labelZh": "“刚才错了，请再试一次。”"
-          },
-          {
-            "id": "b",
-            "label": "The original request, sent again exactly as it was the first time.",
-            "labelZh": "原来的请求，一字不差再发一遍。"
-          },
-          {
-            "id": "c",
-            "label": "\"Be more careful with dates.\"",
-            "labelZh": "“日期要仔细一点。”"
-          },
-          {
-            "id": "d",
-            "label": "\"delivery_date is in the past. Re-read the order and correct it.\"",
-            "labelZh": "“delivery_date 是过去的日期，请重读订单，改正它。”"
-          }
-        ],
-        "answer": "d",
-        "explanation": "说了哪个字段、错在哪、要它做什么。另外三条，它还得猜。",
-        "explanationEn": "It names the field, the problem and the action. The others leave the model guessing."
-      },
-      {
-        "id": "q4-fail",
-        "slideId": "demo",
-        "question": "An extraction still fails validation after two specific retries. What should happen next?",
-        "questionZh": "带着具体错误重试了两次，还是没过。接下来怎么办？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Keep retrying until something passes.",
-            "labelZh": "一直重试，直到过了为止。"
-          },
-          {
-            "id": "b",
-            "label": "Turn off the rule that keeps failing for this customer.",
-            "labelZh": "把总不过的那条规则，给这个客户关掉。"
-          },
-          {
-            "id": "c",
-            "label": "Send it to a person to review.",
-            "labelZh": "交给人来看。"
-          },
-          {
-            "id": "d",
-            "label": "Save it with a warning in the log.",
-            "labelZh": "先入库，日志里记个警告。"
+            "label": "Ask for JSON with output_config.format on the request.",
+            "labelZh": "在请求里用 output_config.format 要求返回 JSON。"
           }
         ],
         "answer": "c",
-        "explanation": "给重试一个上限，再给它一条退路。错的数据不进库，程序也不崩。",
-        "explanationEn": "Cap the retries and have a way out. Wrong data stays out of the database and nothing crashes."
+        "explanation": "strict: true 管的是工具的名字和参数，会照 input_schema 来。output_config.format 管的是 Claude 直接回答的格式，管不到它调工具时填的参数。",
+        "explanationEn": "strict: true makes tool names and inputs follow the input_schema. output_config.format only shapes Claude's direct answer, not tool inputs."
       },
       {
-        "id": "q5-strict",
-        "slideId": "scan",
-        "question": "An agent sometimes calls a tool with a missing argument. Which setting targets this directly?",
-        "questionZh": "agent 调工具时，偶尔少传一个参数。哪个设置正对着这个问题？",
+        "id": "q2-enum",
+        "slideId": "gate2",
+        "question": "An order schema lists the enum values \"Standard delivery\" and \"Express delivery\". The code tests method == \"Express delivery\", and some valid orders are treated as unknown. What is the likely cause and the fix?",
+        "questionZh": "订单 schema 的 enum 里有 “Standard delivery” 和 “Express delivery”。代码用 method == “Express delivery” 去比，结果有些正常订单被当成了未知。多半是什么原因，怎么改？",
         "options": [
           {
             "id": "a",
-            "label": "A longer conversation history.",
-            "labelZh": "留更长的对话历史。"
+            "label": "Compare the values case-insensitively, because capitalization is not guaranteed.",
+            "labelZh": "比较时不分大小写，因为大小写没有保证。"
           },
           {
             "id": "b",
-            "label": "Strict tool use on that tool.",
-            "labelZh": "给这个工具开严格模式。"
+            "label": "Set additionalProperties to true so that slightly different values are accepted by the schema.",
+            "labelZh": "把 additionalProperties 设成 true，让稍有不同的值也能通过。"
           },
           {
             "id": "c",
-            "label": "A higher max_tokens.",
-            "labelZh": "调高 max_tokens。"
+            "label": "Raise max_tokens, because a longer response would have kept the original capitalization of the value.",
+            "labelZh": "调高 max_tokens，响应写得更长就能保住原来的大小写。"
           },
           {
             "id": "d",
-            "label": "A shorter tool name that is easier to spell.",
-            "labelZh": "起一个更短、更好拼的工具名。"
+            "label": "Replace the enum with a plain string field, since enum values are not supported in structured outputs.",
+            "labelZh": "把 enum 换成普通字符串，因为结构化输出不支持 enum。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "官方提醒过：enum 和 const 的取值，大小写不一定和 schema 里一样，还不会报错。比较前先统一大小写。",
+        "explanationEn": "The docs warn that enum and const values may come back with different capitalization and no error. Normalize case before comparing."
+      },
+      {
+        "id": "q3-rule",
+        "slideId": "gate3",
+        "question": "A team wants every extracted order to have amount greater than zero. Structured outputs do not support minimum or maximum on numbers. Where should this rule live?",
+        "questionZh": "团队希望每张抽出来的订单 amount 都大于零。结构化输出不支持给数字写 minimum、maximum。这条规则该放在哪里？",
+        "options": [
+          {
+            "id": "a",
+            "label": "In the schema, as minimum: 0.01 on the amount field.",
+            "labelZh": "放进 schema，给 amount 写 minimum: 0.01。"
+          },
+          {
+            "id": "b",
+            "label": "In the system prompt alone, with the sentence \"amount must be positive\".",
+            "labelZh": "只放进 system prompt，写一句 “amount 必须为正”。"
+          },
+          {
+            "id": "c",
+            "label": "In the description of a strict tool, where it becomes a hard limit.",
+            "labelZh": "放进 strict 工具的 description，它就成了硬限制。"
+          },
+          {
+            "id": "d",
+            "label": "In your own code, after parsing and before saving.",
+            "labelZh": "放进你自己的代码，解析之后、入库之前。"
+          }
+        ],
+        "answer": "d",
+        "explanation": "数值大小 schema 管不了，写进去 API 会返回 400。prompt 和描述只是请求，不是保证。所以在你的代码里查。",
+        "explanationEn": "Numeric constraints are not supported and cause a 400. Prompts and descriptions are only requests, so check the rule in your own code."
+      },
+      {
+        "id": "q4-legacy",
+        "slideId": "free",
+        "question": "A legacy code path returns free text, and json.loads fails on it. Which handling is the safest?",
+        "questionZh": "一条老代码路径返回的是自由文本，json.loads 解析失败了。哪种处理最稳妥？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Fill the fields with defaults such as amount 0 so the pipeline can keep going.",
+            "labelZh": "给字段填默认值，比如 amount 填 0，让流程接着往下走。"
+          },
+          {
+            "id": "b",
+            "label": "Log the raw reply, set the fields to None, and send it to a person.",
+            "labelZh": "记下原始回复，字段设成 None，交给人处理。"
+          },
+          {
+            "id": "c",
+            "label": "Let the exception reach the top and restart the service.",
+            "labelZh": "让异常一路抛到最外面，重启服务。"
+          },
+          {
+            "id": "d",
+            "label": "Guess the missing brackets and parse again until it works.",
+            "labelZh": "猜着补上缺的括号，反复解析直到成功。"
           }
         ],
         "answer": "b",
-        "explanation": "工具开了 strict，传进来的参数就会按 schema 来。",
-        "explanationEn": "With strict: true, tool inputs follow the schema you defined."
+        "explanation": "留下原文，字段写 None，再交给人。填 0 会让坏数据看起来很正常，比崩溃更糟。",
+        "explanationEn": "Keep the raw text, mark the fields as None and hand it to a person. Filling 0 hides the failure, which is worse than crashing."
+      },
+      {
+        "id": "q5-null",
+        "slideId": "unknown",
+        "question": "An email says \"Please ship order A-2150 as soon as possible\" and gives no date. The schema requires delivery_date to be a string. What is the risk and the fix?",
+        "questionZh": "邮件里写的是 “请尽快发 A-2150 这单”，没有写日期。schema 却要求 delivery_date 必须是字符串。风险是什么，怎么改？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The API will return a 400 error, so delete the field from the schema.",
+            "labelZh": "API 会返回 400，所以把这个字段从 schema 里删掉。"
+          },
+          {
+            "id": "b",
+            "label": "The response will skip the field, so remove it from the required list.",
+            "labelZh": "响应会漏掉这个字段，所以把它从 required 里去掉。"
+          },
+          {
+            "id": "c",
+            "label": "The model has to make up a date, so let the field be a string or null.",
+            "labelZh": "模型只能编一个日期，所以让字段可以是字符串或 null。"
+          },
+          {
+            "id": "d",
+            "label": "Nothing is at risk, because structured outputs fill in the right date from context.",
+            "labelZh": "没有风险，结构化输出会根据上下文补上正确的日期。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "字段必须是字符串，它就只能填一个字符串，哪怕原文没写。把类型写成字符串或 null，“没有”才有地方放。",
+        "explanationEn": "A required string leaves no way to say there is no date, so the model must write one. Allowing null gives it a truthful answer."
       }
     ],
     "next": "Day 19 · 找不到，就说找不到"
@@ -188,16 +188,16 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "你第一次用结构化输出，多半会高兴得想拍桌子：终于不用写正则去抠 JSON 了！"
+          "text": "假如有一天，财务小周拿着一张订单来找你。金额是负五十，送货日期是 2019 年，这张单子已经在数据库里躺了好几天。"
         },
         {
           "id": "welcome-02",
-          "text": "香槟先放回冰箱，咱们再往下走一步。",
+          "text": "你回去翻日志，结构化输出开着，校验一次都没失败过，日志干净得像刚擦过的桌子，坏单子就躺在桌子正中间。",
           "tone": "humor"
         },
         {
           "id": "welcome-03",
-          "text": "形状对了，内容不一定对，今天讲的就是这中间的一道缝。下课的时候，你手里会有两样东西：一个两层的校验函数，还有一条能让模型自己改对的重试消息。"
+          "text": "要弄明白它是从哪溜进去的，得先知道结构化输出到底保证了什么，又没保证什么。下课的时候，你会把订单抽取服务的几道防线都装好，还能指着这张订单，说出它该在哪一道被拦下。"
         }
       ]
     },
@@ -208,19 +208,143 @@
       "segments": [
         {
           "id": "scan-01",
-          "text": "你看屏幕，这是三张订单，都是结构化输出抽出来的。字段一个不少，类型也都对，schema 挨个点了头。可每一张里都有一个字段怪怪的，你来点一点，把它找出来。"
+          "text": "先认识这个抽取服务。客户的订单邮件进来，Claude 把它抽成四个字段，再存进数据库。四个字段是 order_id、amount、currency 和 delivery_date。屏幕上是三张已经抽好的单子，每张里有一处不对劲，你先点点看。"
         },
         {
           "id": "scan-02",
-          "text": "点完了吧，咱们一起对答案：第一张，金额是负五十。第二张，送货日期是 2019 年，早就过去了。第三张，订单号 A-0000，咱们库里压根没这一单。"
+          "text": "第一张，金额是负五十。原文写的是“退款 50 元”，Claude 把退款理解成了负数。可负五十也是数字，schema 只问是不是数字，所以它点了头。"
         },
         {
           "id": "scan-03",
-          "text": "schema 为什么不拦？因为它只管形状：有没有这个字段，是不是数字。负五十也是数字呀，它当然放行。"
+          "text": "第二张，送货日期是 2019 年。格式没毛病，是个合法的日期，可它早就过去了。"
         },
         {
           "id": "scan-04",
-          "text": "工具那边也一样，开了严格模式，参数就会照着 schema 来。可内容到底对不对，还得你自己写代码去查。"
+          "text": "第三张，订单号是 A-0000。字段是字符串没错，可咱们的库里压根没有这一单。"
+        },
+        {
+          "id": "scan-05",
+          "text": "三张单子，没有一张被 schema 拦住。这不能怪它，它只做一件事：核对形状，也就是字段在不在、类型对不对。内容对不对，得靠你自己的代码。"
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "title": "没有它的时候",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "before-01",
+          "text": "先退回结构化输出出现以前，看看那时候大家怎么拿 JSON。办法是在 prompt 里写一句：只输出 JSON，不要别的。然后祈祷。大多数时候它很听话，可出事的那几次，够你头疼一下午。"
+        },
+        {
+          "id": "before-02",
+          "text": "第一种事故，是它特别有礼貌。先写一句“好的，这是抽取结果”，再给 JSON。你的 json.loads 从第一个字符就读不下去，当场抛异常。"
+        },
+        {
+          "id": "before-03",
+          "text": "第二种，JSON 写到一半，少了最后那个右花括号。半截的 JSON 谁也解析不了，整张订单就这么丢了。"
+        },
+        {
+          "id": "before-04",
+          "text": "第三种最隐蔽：能解析，可字段名从 order_id 悄悄变成了 orderId。你的代码去拿 order_id，拿到的是 KeyError。"
+        },
+        {
+          "id": "before-05",
+          "text": "这三类问题，结构化输出正好管得住。你把 schema 交给 API，回答就照着它来。JSON 一定合法，字段名和类型对得上，必填的字段一个不少。它解决的是形状这一整类问题。"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": "怎么打开它",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "how-01",
+          "text": "怎么打开？在请求里加一个 output_config，里面放 format。format 里的 type 写 json_schema，后面跟一份 schema。它描述的，就是你想要的 JSON 长什么样。"
+        },
+        {
+          "id": "how-02",
+          "text": "schema 的主体是一个对象，用 properties 把字段一个个列出来。order_id 是字符串，amount 是数字。delivery_date 这一版先写成字符串，第十三页再改它。"
+        },
+        {
+          "id": "how-03",
+          "text": "currency 用的是 enum，意思是只能在你列出的几个值里选一个。这样 Claude 抽出来的币种，不会冒出你没列过的写法，比如“Aussie dollar”。"
+        },
+        {
+          "id": "how-04",
+          "text": "required 是必填清单。字段在清单里，回答里就一定有它。没列进去的字段是可选的，而可选字段一多，编译会变复杂，所以官方建议能必填就必填。"
+        },
+        {
+          "id": "how-05",
+          "text": "additionalProperties 必须写成 false，官方硬性规定。意思是除了你列出的字段，不许多出别的。你解析的时候，就不会冒出一个没见过的 notes 字段。"
+        },
+        {
+          "id": "how-06",
+          "text": "最后把它放进请求的 output_config 里发出去，JSON 会出现在回答的文本块里。用 Python 的 Pydantic 或 TypeScript 的 Zod 会更省事。你写一个类，调用 messages.parse，SDK 替你生成 schema。校验过的结果，放在 parsed_output 里。"
+        }
+      ]
+    },
+    {
+      "id": "strict",
+      "title": "另一半：工具参数",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "strict-01",
+          "text": "结构化输出管的是 Claude 直接回答的内容。可订单服务里，Claude 常常不是直接回答，而是先调用你的工具，比如查一下这个订单号存不存在。它填进工具的参数，归另一个功能管。"
+        },
+        {
+          "id": "strict-02",
+          "text": "这个功能是在工具定义里写 strict: true。写了以后，Claude 调用这个工具时，工具名一定是有效的。参数也一定符合你的 input_schema。"
+        },
+        {
+          "id": "strict-03",
+          "text": "不写会怎样？假如工具要订座位数，passengers 是整数。Claude 有可能传来一个字符串“2”，或者干脆漏掉。你的函数收到，到运行的时候才出错。"
+        },
+        {
+          "id": "strict-04",
+          "text": "你可能会想，那有了 output_config.format，还要 strict 吗？要。一个管 Claude 最终说的话，一个管它调工具时填的参数。两个可以分开用，也可以放进同一个请求里一起用。"
+        },
+        {
+          "id": "strict-05",
+          "text": "有一点别搞混：strict 保证的也只是形状。订单号是字符串没错，可库里有没有这一单，它不管。读它的参数之前，同样要先看 stop_reason 是不是 tool_use。"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "开了以后要知道的事",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "limits-01",
+          "text": "开了结构化输出，有几件事得提前知道，免得线上才踩到。第一件，同一个 schema 第一次用，API 要先把它编译成一套语法规则，所以那一次会慢一点。编译好的结果缓存 24 小时，从最后一次用算起，后面就快了。"
+        },
+        {
+          "id": "limits-02",
+          "text": "第二件，改 schema 会让缓存失效。结构一变，语法就得重新编译，只改字段的 name 或 description 不算。还有一条：对话中途一改 output_config.format，缓存的 prompt 就失效了。"
+        },
+        {
+          "id": "limits-03",
+          "text": "第三件，它会让输入多一点点。Claude 会自动多收到一段 system prompt，专门解释输出格式。它和普通的 system prompt 一样要算 token，估成本的时候别漏了它。"
+        },
+        {
+          "id": "limits-04",
+          "text": "第四件，有两个功能不能同时开。一个是 citations，引用块要穿插在文字中间，和严格的 JSON 冲突，一起开会直接返回 400。另一个是 prefill，也就是替 Claude 预先写好回答的开头，用了结构化输出就不行。"
+        },
+        {
+          "id": "limits-05",
+          "text": "第五件，JSON Schema 不是什么都支持。递归的 schema、oneOf、not 会被拒绝。数值的大小，比如 minimum 和 maximum，字符串的长度，也不支持，写了 API 就回 400。"
+        },
+        {
+          "id": "limits-06",
+          "text": "最后是规模：一个请求里，可选字段最多 24 个，写成“字符串或 null”这类联合类型的字段最多 16 个。复杂过头，会收到 Schema is too complex for compilation。所以字段能设成必填，就设成必填。"
+        },
+        {
+          "id": "limits-07",
+          "text": "回头看第五件。数值大小、字符串长度这类事，schema 帮不上忙，就别指望它。它们是第三道门的活儿，要用你自己的代码去查。"
         }
       ]
     },
@@ -231,19 +355,100 @@
       "segments": [
         {
           "id": "gates-01",
-          "text": "拿到响应以后，要过三道门。你看这里，第一道是 stop_reason，看它写完没有。写到一半就断了的、模型拒绝回答的，在这儿就拦下来。"
+          "text": "拿到响应以后，要过三道门。屏幕上这份写到一半的响应，在第一道门就被拦下了。第一道看 stop_reason，也就是它写完没有。第二道查形状，第三道查业务规则，最后才是数据库。"
         },
         {
           "id": "gates-02",
-          "text": "第二道查形状，第三道查业务规则。金额要大于零，日期不能在过去，订单号得在库里查得到。"
+          "text": "换成金额负五十的那一张。它写完了，形状也对，前两道门都点了头，直到第三道才被拦下。每道门拦的东西不一样，后面咱们一道一道讲。"
         },
         {
           "id": "gates-03",
-          "text": "现在轮到你捣乱了。我先把第一道门关掉，放一份写到一半的 JSON 进去。解析器拿到半截括号，程序当场就崩了。"
+          "text": "现在轮到你捣乱：点一下第一道门，把它关掉。写到一半的 JSON 没人拦，解析器拿到半截括号，程序当场崩了。"
         },
         {
           "id": "gates-04",
-          "text": "再来一次，这回关掉第三道门，放一张金额负五十的单子进去。形状没毛病，它一路绿灯，安安静静进了库。崩了你至少知道，这个连你都不知道。"
+          "text": "再试一次，关掉第三道门，放金额负五十的单子进去。形状没毛病，一路绿灯，悄悄进了库。这就是财务小周遇到的那种错：没有报错，没有告警，要等人上门来问。"
+        }
+      ]
+    },
+    {
+      "id": "gate1",
+      "title": "第一道门：写完了吗",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "gate1-01",
+          "text": "第一道门只做一件事：看 stop_reason。它是响应里的一个字段，告诉你 Claude 为什么停笔。等于 end_turn，说明它是自己写完的，这时才轮到解析。"
+        },
+        {
+          "id": "gate1-02",
+          "text": "最常见的是 max_tokens。你设的 max_tokens 是一道线，写到线上就停，不管 JSON 写没写完。如果开着 thinking，它用掉的字数也算在这个额度里。半截 JSON 解析会报错，拿去当订单更不行，要么调大上限重试，要么按失败处理。"
+        },
+        {
+          "id": "gate1-03",
+          "text": "另一种是 refusal，Claude 拒绝回答。它是一个正常的 200 响应，不是报错，生成的 token 照样计费。里面是一段拒绝的说明，不保证符合你的 schema，所以不能当订单去解析。"
+        },
+        {
+          "id": "gate1-04",
+          "text": "工具那边是同样的道理。用了 strict 的工具，要等 stop_reason 是 tool_use，再去读它的参数。别的情况下，参数可能不合 schema。"
+        },
+        {
+          "id": "gate1-05",
+          "text": "那 end_turn 就万事大吉了吗？不是。它只说明写完了，没说明写得对，所以还有后面两道门。"
+        }
+      ]
+    },
+    {
+      "id": "gate2",
+      "title": "第二道门：形状",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "gate2-01",
+          "text": "第二道门查形状。开了结构化输出，这一道多半已经替你把好了：JSON 能解析，必填字段都在，类型也对。用 SDK 的 parse，它还会校验一遍，再转成你定义好的对象。"
+        },
+        {
+          "id": "gate2-02",
+          "text": "那这道门还要你做什么？你得知道它没保证什么。字符串 enum 的取值，官方明确提醒过：大小写不一定和 schema 里一样。而且没有报错，stop_reason 也是正常的。"
+        },
+        {
+          "id": "gate2-03",
+          "text": "举个例子。订单有个配送方式字段，schema 里写的是 Standard delivery，两个词，d 是小写。Claude 回来的是 Standard Delivery，D 变成了大写。你的代码用等号去比，比不上，这张好订单就被当成了异常单。"
+        },
+        {
+          "id": "gate2-04",
+          "text": "办法很朴素：比较之前先统一大小写，两边都转成小写再比。官方还建议，enum 里别放两个只差大小写的值，不然统一以后，它们就分不开了。"
+        }
+      ]
+    },
+    {
+      "id": "gate3",
+      "title": "第三道门：业务规则",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "gate3-01",
+          "text": "第三道门查业务规则，也就是只有你的业务才知道的事。屏幕上有六条规则，你先判断：哪些 schema 本来就管得了，哪些只能自己写代码查？点一条，看答案。"
+        },
+        {
+          "id": "gate3-02",
+          "text": "先说 schema 管得了的。amount 是数字，这是形状。currency 只能是几个币种之一，用 enum 就行。这两条，第二道门已经解决了。"
+        },
+        {
+          "id": "gate3-03",
+          "text": "金额要大于零，看着像形状，其实不是。前面说过，结构化输出不支持 minimum、maximum 这类数值约束。文档只说 SDK 能转换这样的 schema，没说转换以后还是硬约束。所以靠不住，金额的正负要在你的代码里查。"
+        },
+        {
+          "id": "gate3-04",
+          "text": "送货日期不能早于今天，这要看今天几号。订单号在不在库里，要去查你的数据库。这两样 schema 一样都不知道，它眼里只有一份 JSON。"
+        },
+        {
+          "id": "gate3-05",
+          "text": "还有一类最隐蔽：字段之间互相矛盾。邮件写的是“退款”，抽出来却是一张正常订单。每个字段单看都合法，放在一起不合理，只有你的业务能判断。"
+        },
+        {
+          "id": "gate3-06",
+          "text": "所以第三道门，先抓最容易出事的几条：金额、日期、订单号存不存在，再加一两条字段之间的对照。规则不用多，可每一条都得是 schema 管不到的。"
         }
       ]
     },
@@ -254,31 +459,101 @@
       "segments": [
         {
           "id": "retry-01",
-          "text": "没过怎么办？重试。可好多人写的重试，就是一个循环，同样的话原样发三遍。你点点看。"
+          "text": "没过怎么办？重试。可好多人写的重试，就是一个循环，同一个请求原样发三遍。你点点“重试”，看会发生什么。"
         },
         {
           "id": "retry-02",
-          "text": "负五十，负五十，负五十，它在复读呢。它根本不知道自己错在哪儿，凭什么改？",
+          "text": "负五十，负五十，负五十，三次一字不差，它在复读呢。",
           "tone": "humor"
         },
         {
           "id": "retry-03",
-          "text": "换一种。这回我把话说清楚：哪个字段，错成了什么，应该怎样。你再点一次重试。"
+          "text": "它根本不知道自己错在哪里，凭什么改？换一种。这回我把话说清楚：哪个字段，错成了什么，应该怎样。原文写的是退款 50 元，所以我告诉它，amount 是负五十，订单金额应为正数，请对照原文，只改这个字段。"
         },
         {
           "id": "retry-04",
-          "text": "看，第二次就改对了。带新同事也是这样，一句“你再看看”没用，“第三行金额写反了”才有用。模型也一样。"
+          "text": "第二次它就改对了，写成 50。消息写得越具体，它越不用猜。就像带新同事，一句“你再看看”没用，“第三行金额写反了”才有用。"
+        },
+        {
+          "id": "retry-05",
+          "text": "重试要封顶。比如最多再试两次，两次还不过，就别再烧钱了，进人工队列。每多试一次，都要花钱，还要多等。"
+        },
+        {
+          "id": "retry-06",
+          "text": "还有一件事别忘：第一次失败的原文，和模型的输出，都记进日志。以后有人问这张单子为什么进人工队列，你翻日志就能回答。"
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "没用结构化输出的路径",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "free-01",
+          "text": "前面三道门，都有一个前提：这次请求真的用了结构化输出。可现实里总有路径没用上它：没升级的老代码、别的供应商的模型，还有自由文本的兜底回答。"
+        },
+        {
+          "id": "free-02",
+          "text": "这些路径拿到的是一大段文字。里面也许有 JSON，也许没有，也许 JSON 外面还包着一层 Markdown 代码块。你的解析代码要先把它找出来。有代码块就取里面的，没有就从第一个左大括号，找到最后一个右大括号。"
+        },
+        {
+          "id": "free-03",
+          "text": "找不到，就是找不到。别让异常一路抛到最外层，把整个服务弄崩。返回一个“失败”的结果，让调用的人决定，是重试，还是转人工。"
+        },
+        {
+          "id": "free-04",
+          "text": "解析失败也一样处理。把收到的原文原样记进日志，再转人工。不记原文，明天你就没法知道，它到底回了什么。"
+        },
+        {
+          "id": "free-05",
+          "text": "字段缺了怎么办？拿 None，也就是“没有”，别替它编一个默认值。后面的校验看到 None，就知道这一项没抽到，该重试，还是转人工。"
+        },
+        {
+          "id": "free-06",
+          "text": "最后看一个反例，很多人真这么写：解析失败，就把 amount 填成零，程序接着往下走。不崩了，日志里也没有报错，可解析失败的单子，变成了金额为零、看着正常的单子。崩了至少有人知道，这样写，没人知道。"
+        }
+      ]
+    },
+    {
+      "id": "unknown",
+      "title": "给“没有”留个位置",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "unknown-01",
+          "text": "再看一个很隐蔽的情况。这封订单邮件里压根没写送货日期，只说“请尽快发货”。可你的 schema 里，delivery_date 是必填的字符串。"
+        },
+        {
+          "id": "unknown-02",
+          "text": "必填，又只能是字符串，Claude 就没有“我不知道”这个选项。schema 要求这里是个字符串，它就只能填一个字符串，也就是编一个看着合理的日期。"
+        },
+        {
+          "id": "unknown-03",
+          "text": "改法是给“没有”留个位置。类型写成字符串或 null，字段仍然留在 required 里，只是允许它的值是 null。你点一下开关，看右边那一栏。"
+        },
+        {
+          "id": "unknown-04",
+          "text": "原文没写日期，它就返回 null。你的代码拿到 null，就知道这一项没抽到。可以追问客户，或者转人工，而不是把编出来的日期悄悄存进库里。"
+        },
+        {
+          "id": "unknown-05",
+          "text": "这个习惯不只用在日期上。凡是原文可能不写的字段，都该允许是 null。明天讲 grounding，用的是同一个思路：找不到，就老实说找不到。"
         }
       ]
     },
     {
       "id": "check",
-      "title": "一次都没报错",
+      "title": "财务找上门了",
       "phase": "提问",
       "segments": [
         {
           "id": "check-01",
-          "text": "来一道题。有个发票服务，schema 校验从来没失败过。可财务找上门了，说有几张发票金额是负的，还有一张的开票日期在明年。你觉得，它缺了什么？"
+          "text": "来一道题，换到发票服务上。它也用了结构化输出，schema 校验从来没有失败过。可财务找上门，说有几张发票金额是负的，还有一张开票日期在明年。"
+        },
+        {
+          "id": "check-02",
+          "text": "屏幕上是英文原题，想看中文，点一下右上角的按钮。你觉得，它缺的是什么？"
         }
       ],
       "practice": {
@@ -286,19 +561,19 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对。形状那一层一直在好好干活，缺的是内容这一层。在它后面，再加一道你自己写的业务规则。"
+            "text": "对。形状这一层一直在好好干活，缺的是内容这一层。在它后面，再加一道你自己写的业务规则：金额大于零，开票日期不晚于今天。"
           },
           "wrong:strict": {
-            "text": "字段加得再多也没用，负数还是数字，明年的日期也还是日期。想想看，schema 管得了“对不对”吗？"
+            "text": "字段加得再多也没用：负数仍然是数字，明年的日期仍然是日期。schema 管的是长得对不对，管不了该不该这样。"
           },
           "wrong:model": {
-            "text": "换个大的，也许少错几张。可错的那几张还是没人拦。想想，该在哪里加一道门？"
+            "text": "换个大的，也许少错几张，可错的那几张还是没人拦。想想看，该在哪里加一道门？"
           },
           "wrong:stream": {
             "text": "流式只是让字早点蹦出来，跟对不对没关系。再想想那三道门，缺的是哪一道？"
           },
           "other": {
-            "text": "挺接近了。回头看看那三道门，这几张单子是从哪一道溜过去的？"
+            "text": "挺接近了。回头看看那三道门，这几张发票是从哪一道溜过去的？"
           },
           "revealed": {
             "text": "答案是 C。在形状后面，再加一道你自己的业务规则。"
@@ -313,19 +588,73 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "看我来写。先别急着解析，第一步，先看 stop_reason。要是没正常写完，我就不碰它，直接转给人。"
+          "text": "看我来写。服务收到订单邮件，第一件事不是解析，而是看 stop_reason。不等于 end_turn，就说明它没正常写完，我不碰这份输出，直接交给人。"
         },
         {
           "id": "demo-02",
-          "text": "写完了，才去读 JSON。形状交给 schema，然后我自己再写两条规则：金额要大于零，送货日期不能早于今天。"
+          "text": "写完了，才去读 JSON。形状交给 schema，再由我自己加两条规则。amount 必须大于零，delivery_date 不能早于今天。"
         },
         {
           "id": "demo-03",
-          "text": "要是没过，我把错误拼成一句话，接在原来的对话后面发回去。原文写的是退款 50 元，它写成了负五十。我一说清楚，它就改成了五十。"
+          "text": "这一次的邮件写的是“退款 50 元”，它抽成了负五十，规则一查，不通过。我把错误拼成一句话，接在对话后面再发一次：amount 是负五十，金额应为正数，请对照原文。"
         },
         {
           "id": "demo-04",
-          "text": "试了两次还不过，我就不硬试了，放进人工队列。这样程序不会崩，错的数据也进不了库。"
+          "text": "第二次它改成了 50。可事情还没完，这是一笔退款，不是一张销售订单，只改个正负号就入库，账上就凭空多出一笔收入。所以 schema 里要再加一个 is_refund 字段。抽出来是真，就走退款流程，没有这套流程，就转人工。"
+        },
+        {
+          "id": "demo-05",
+          "text": "要是试了两次还不过，我就不硬试了，放进人工队列。程序不崩，错的数据也进不了库。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：先读材料",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "来看一道考试里会出现的题。有个服务读航班改签的邮件，抽出乘客和新航班，再存起来。屏幕上是它的解析代码，和 Claude 刚返回的一条响应，你先读一遍。"
+        },
+        {
+          "id": "exam-02",
+          "text": "先看响应。stop_reason 写的是 max_tokens，文本停在一个字段名写到一半的地方。这是一份没写完的 JSON。"
+        },
+        {
+          "id": "exam-03",
+          "text": "再看代码。直接 json.loads，接着存 new_flight，中间没有哪一行去看 stop_reason。半截 JSON 一解析，程序当场抛异常，这就是最先出事的地方。"
+        },
+        {
+          "id": "exam-04",
+          "text": "题干最后会用英文问：怎样改，才算 reliably 解决这个问题。看到 reliably，就要找不靠运气、每次都成立的办法。点一下按钮，把这两处标出来。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "选项是英文，咱们一个个讲。第一个，给 json.loads 包一层 try，解析不了，就用同一个请求重试，直到成功。看着挺稳，可这是在碰运气：同样的上限，同样会被截断，白白多花几次钱。"
+        },
+        {
+          "id": "options-02",
+          "text": "第二个，把 max_tokens 调到 8192，其他代码不动。方向没错，官方也说被截断要调大上限。可它只是让截断变少，不是变成零，拒绝回答也还是会来，代码里依然没有人去看 stop_reason。"
+        },
+        {
+          "id": "options-03",
+          "text": "第三个，在 prompt 里加一句，让 Claude 把 JSON 写短一点。这是在拜托它，不是在检查它，哪次写长了照样被截断。"
+        },
+        {
+          "id": "options-04",
+          "text": "剩下这个：解析之前，先确认 stop_reason 是 end_turn。其他情况一律走失败路径，调大上限重试，或者交给人。它每一次都成立，跟 Claude 这次状态怎么样没关系，所以选它。"
+        },
+        {
+          "id": "options-05",
+          "text": "以后遇到这类题，就照这个顺序。先在代码里找，有没有哪一道门是缺的，再看响应里的 stop_reason。选项里写着“解析之前先检查”的，多半就是它。"
         }
       ]
     },
@@ -336,11 +665,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你了。想一个你要抽数据的场景，简历、发票、订单，随便挑一个。"
+          "text": "现在你来动手。想一个你要抽数据的场景，简历、航班邮件、发票都行，先定下要抽哪几个字段。"
         },
         {
           "id": "practice-02",
-          "text": "再定一条 schema 管不了的规则，写一句重试消息。写完念一遍，问问自己：换成我，我知道该改哪儿吗？"
+          "text": "页面上会一步一步带你走五步。先写出你的场景，再挑出 schema 管不了的那条规则。然后排好几道门的先后，写一条重试消息，最后决定两次不过怎么办。"
+        },
+        {
+          "id": "practice-03",
+          "text": "怎么算做对？截断的那次，你的代码没有去解析半截 JSON。规则失败时，重试消息里有字段名、错的值和该怎样。做完会得到一页，可以复制带走。"
         }
       ],
       "practice": {
@@ -348,45 +681,49 @@
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "成了。下课后试一试，把 max_tokens 调得很小，跑一次，看看你的第一道门拦不拦得住。"
+            "text": "成了。下课后试一试：把 max_tokens 调得很小，跑一次，看你的第一道门拦不拦得住。再删掉原文里的日期，看看 null 有没有派上用场。"
           },
           "wrong:rule": {
-            "text": "这一条 schema 自己就管得了。想想看，什么事得去查你的库，或者看今天几号才知道？"
+            "text": "这一条 schema 自己就管得了。想想看，哪一条得去查你的库，或者得知道今天几号才能判断？"
           },
           "wrong:first": {
-            "text": "这一步排得太靠前了，还没看它写没写完呢。半截 JSON 一解析，程序就崩。先看 stop_reason，再往下。"
+            "text": "这个顺序不对。还没看它写没写完呢，就先解析，半截 JSON 会让程序当场崩掉。先看 stop_reason，再往下。"
           },
           "wrong:message": {
             "text": "只说一句“错了”，它还是得猜。你告诉它：哪个字段，错成了什么，应该怎样。"
           },
           "wrong:limit": {
-            "text": "一直试下去，账单会先找上你。给重试一个上限，再留一条退路。"
+            "text": "一直试下去，账单会先找上你。给重试一个上限，再留一条退路：转人工。"
           },
           "other": {
             "text": "回想一下那张负五十的单子，是哪一句话让它改对的？"
           },
           "revealed": {
-            "text": "你看我这一份。先看写完没有，再查形状，再查规则，错了就说清楚，两次不过转人工。"
+            "text": "你看我这一份。先看写完没有，再查形状，再查规则。错了就说清楚，两次不过转人工，原文和输出都进日志。"
           }
         }
       }
     },
     {
       "id": "pitfalls",
-      "title": "哪一行会出事？",
+      "title": "三次事故，哪一行",
       "phase": "讲解",
       "segments": [
         {
           "id": "pitfalls-01",
-          "text": "三段代码，每段藏着一个坑，你来点。先看第一段，调用完就直接解析，没看它写完没有。"
+          "text": "最后做个事故复盘。三段代码，每一段都对应一次线上事故，你来点出那一行。先看第一段：配送方式拿等号去比，可 Claude 回来的大小写不一定和 schema 一样。"
         },
         {
           "id": "pitfalls-02",
-          "text": "第二段，解析完直接入库。形状对了，它就放心了，规则一条都没查。"
+          "text": "第二段，解析失败就把 amount 填成零。程序不崩，日志也安静，可坏数据已经混进了正常数据里。"
         },
         {
           "id": "pitfalls-03",
-          "text": "第三段，重试发的还是原来那句话。发三次，错三次，一模一样。"
+          "text": "第三段，邮件里没有送货日期，schema 却只允许字符串。它没得选，只能编一个，数据库里就多了一个谁也没写过的日期。"
+        },
+        {
+          "id": "pitfalls-04",
+          "text": "三段里没有一个会让程序崩，全是悄悄出错。这也是今天的主题：崩掉你知道，悄悄错你不知道。"
         }
       ]
     },
@@ -397,19 +734,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "好，先别听我说，你自己想想：今天这三道门，分别拦的是什么？"
+          "text": "下课前，把财务小周那张订单再拿出来：金额负五十，送货日期 2019 年。让它走一遍今天装好的三道门，你来替每一道门说话：放行，还是拦下？"
         },
         {
           "id": "wrap-02",
-          "text": "第一道拦没写完的，第二道拦形状不对的，第三道拦内容不对的。结构化输出，只管中间那一道。"
+          "text": "第一道看 stop_reason。这张订单是正常写完的，是 end_turn，放行，因为这道门不管内容。第二道查形状：负五十是数字，2019 年是合法的日期，也放行。"
         },
         {
           "id": "wrap-03",
-          "text": "还有一条，重试别原话再发。哪个字段，错成什么，该怎样，说清楚了它才改得对。"
+          "text": "第三道查业务规则：金额要大于零，送货日期不能早于今天，两条都不过，它在这里被拦下。前两道门不是失职，它们本来就不管内容。拦下以后，带着具体的错误重试，两次不过转人工，原文和输出都进日志。"
         },
         {
           "id": "wrap-04",
-          "text": "今天你给自己的程序装了三道门，今晚可以睡个好觉了。明天讲另一件让人睡不着的事：它编得太像真的了。"
+          "text": "还有一件别忘：原文没有的东西，让字段能是 null，别逼它编。明天讲 grounding，就是这件事的另一半。"
         }
       ]
     }

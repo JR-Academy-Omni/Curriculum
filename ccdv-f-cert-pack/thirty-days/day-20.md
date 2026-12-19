@@ -1,75 +1,95 @@
 # Day 20 · 模型靠描述选工具
 
 - 域：8 Tools and MCP（10%）· Tool Design and Response Shaping
-- 学完能做到：写清工具描述和 schema；把返回结果裁到够用；把错误写成模型能照着改的话；给有副作用的工具配审批
-- 小练习：两个容易混的查询工具，先写一行描述测 10 次，补全描述后重测
-- 时长：约 15 分钟 · 讲课：小飞老师
+- 学完能做到：写清工具的名字、描述和参数；把返回结果裁到够用；把错误写成模型能照着改的话；分清工具在哪一侧执行；用 tool_choice 和并行调用控制行为；给有副作用的工具配审批
+- 小练习：两个容易混的查询工具，先写一行描述测十个真实问题，补全描述后重测，各记一个数
+- 时长：约 27 分钟 · 讲课：小飞老师
 
 ---
 
 ## 开场
 
-### 接上昨天
+### 同一句话，问三遍
 
-今天进入域 8，工具和 MCP，10%。
+假设你给公司做了个 CRM 助手，客户问：「我上周那单到哪了？」它把这位客户三年的订单全拉了回来。再问一遍，还是三年。第三遍，照旧。
 
-先问你一个问题：你给模型定义一个工具，它能看到你写的函数代码吗？看不到。它只看得到三样东西：名字、描述、输入 schema。它选不选这个工具、参数怎么填，全靠这三样。
+打开它的工具列表：get_order 的描述是「查订单」，list_orders 的描述是「查订单列表」。模型选工具靠的就是这几个字。
 
-明白了这一点，今天的课就懂了一半。
-
-### 今天做完你手里会有什么
-
-两个容易混的工具，描述改前改后各测十次的记录。
+今天做完，你手里有一份改好的 get_order：名字、描述、参数、报错，每一句都知道是写给谁的。
 
 ---
 
-## 讲解 · 描述是写给模型看的
+## 讲解 · 模型看得到什么
 
-### 好描述回答四个问题
+模型看不到你的函数代码、代码注释、数据库和日志。它看得到四样：名字、描述、输入 schema，以及可选的 input_examples（用法例子）。API 把这些定义拼成一段提示送给模型，它读到的只有这段文字。
 
-这个工具做什么。
-
-什么时候该用，什么时候不该用，尤其是有相似工具的时候。
-
-每个参数是什么意思、什么格式、有没有取值范围。
-
-返回什么。
-
-### 现象和原因
-
-该用的时候不用：描述没说清适用场景。在描述里写明什么情况下用。
-
-两个相似的工具总选错：描述区分不开。写清各自的边界，或者干脆合成一个。
-
-参数格式老出错：schema 太松，参数描述含糊。用枚举、格式约束，在参数描述里给例子，开严格模式。
-
-出错以后原样再调一遍：报错信息没说怎么改。返回具体的错误和修正方法。
-
-改工具定义，比在 system prompt 里加一句「请正确使用工具」有效。因为问题出在模型拿到的工具信息上，你得修那里。
+所以写在函数注释里的规则（比如「金额超过五百的别用这个工具」），模型永远读不到，要搬进描述里。
 
 ---
 
-## 讲解 · 返回、错误、审批
+## 讲解 · 描述该写什么
 
-### 返回结果裁到够用
+官方文档把描述列为影响工具表现最大的因素，建议每个工具至少三四句，复杂的更多。一份好描述回答五件事：
 
-工具返回的每个字都进上下文，之后每一轮都要重新付钱。只返回模型下一步需要的字段，不要把数据库整行、API 的完整响应原样丢回去。结果很多的时候分页，或者先返回摘要和 ID，要细节再查。
+1. 这个工具做什么，返回什么。
+2. 什么时候用。
+3. 什么时候别用。相似的工具要靠这一句区分。官方说，要按「什么时候用」区分，不能只讲「做什么」。
+4. 它不返回什么。名字看不出来的限制写在这里。
+5. 每个参数是什么意思、什么格式、有没有取值范围。
 
-### 错误也是给模型看的
+改工具定义，比在 system prompt 里加一句「请正确使用工具」有效。问题出在模型拿到的工具信息上，要修那里。
 
-工具执行失败，把错误作为工具结果返回，标明这是错误。内容要让模型知道接下来怎么办。
+---
 
-「日期格式应为 YYYY-MM-DD，收到的是 15/12/2026」，模型能自己改。「Error 500」，模型只能再试一次或者放弃。
+## 讲解 · 名字、参数和 strict
 
-别让异常直接把循环打断，也别返回一个空结果假装成功。
+### 名字
 
-### 谁执行，要不要批
+工具跨多个系统时，名字前加系统名，比如 crm_get_customer、billing_get_customer，避免重名。几乎一样的工具合成一个，用 action 参数区分，比如把 create_ticket、update_ticket、close_ticket 合成 ticket，action 取 create、update 或 close。
 
-客户端工具，你的代码执行：模型给出调用请求，你执行后把结果带回去。比如查你的数据库。
+### 参数
 
-服务端工具，Anthropic 平台执行，你声明就行。比如网页搜索、代码执行。
+能列出来的取值用 enum；日期这类用 format，并在参数描述里写一个样子；必填的放进 required。参数里套着对象这类复杂工具，再加 input_examples：每个例子要多占输入 token（简单的约 100，带嵌套的约 200），而且必须符合 schema，否则 API 通常返回 400。先写好描述，不够再加例子。
 
-有副作用的工具，发邮件、付款、删数据，要想清楚审批。只读的自动执行，写入的先让人确认，或者限制金额和范围。审批放在执行工具的那一层，不靠模型自觉。
+### strict
+
+在工具定义里加 strict: true，保证模型给出的参数符合 schema（类型对、必填不漏、没有多余字段），工具名也一定有效。它保证的是格式，不是内容：单号存不存在，要你的代码去查。strict 只支持 JSON Schema 的一个子集。
+
+---
+
+## 讲解 · 返回、错误
+
+### 返回裁到够用
+
+工具返回的每个字都进上下文，之后每一轮都带着走，一轮一轮算钱。只返回下一步要用的字段；id 要稳定、看得懂（订单号，不要内部编号）。结果很多就分页，或者先返回摘要和订单号，要细节再查。Anthropic 工程博客建议把分页、范围选择、过滤、截断组合使用。
+
+### 错误也是写给模型看的
+
+执行失败，把错误放进 tool_result，标上 is_error: true。内容写三样：哪里错了、你收到的是什么、可以怎么改。「Invalid date format. Received 15/12/2026. Use YYYY-MM-DD, e.g. 2026-12-15.」模型能自己改；「Error 500」它只能原样再试。别让异常打断循环，也别返回空结果假装成功。模型改完可能再错，循环里要限制重试次数。
+
+空列表要分清两种来历：查询写错了，和确实没有。确实没有时，写明范围，比如「客户 CUS004512 在 12 月 7 日到 13 日没有订单」。
+
+---
+
+## 讲解 · 谁执行、tool_choice、并行、审批
+
+### 在哪一侧执行
+
+你自己写的函数，在你这边跑，你交 tool_result。Anthropic 定好格式的工具（bash、text editor、computer use），也在你这边跑，你交结果。web_search、web_fetch、code_execution 在 Anthropic 那边跑，打开即可，不用交 tool_result，出错也不用你标 is_error。
+
+### tool_choice
+
+auto：自己决定（给了工具时的默认值）。any：必须调某一个。tool：必须调你指名的，回答直接从 tool_use 开始，没有思考块。none：不许调（没传工具时的默认值）。
+
+Claude Opus 5.5、Sonnet 5.5、Fable 5.1 和 5.2 等较新的模型，对 any 和 tool 返回 400。留在 auto：想让它调某个工具，在用户消息里写明，再检查返回里有没有 tool_use；要参数合格，用 strict；要固定格式的回答，用结构化输出。tool_choice 在请求之间变化，会让缓存的消息失效。
+
+### 并行
+
+互不依赖的只读查询，让模型一次发多个，同时跑，延迟更低。所有 tool_result 放进同一条 user 消息，各用 tool_use_id 对上自己的调用；分开交，会让模型以后不再并行。有先后依赖或有副作用的，按顺序跑；没跑的调用也要补一个 is_error 的 tool_result。要关掉并行，在 tool_choice 里加 disable_parallel_tool_use: true。几次小调用能合成一个工具，就合成一个；工具太多时，官方有 tool search 按需加载。
+
+### 审批三档
+
+只读的自动跑；写入类（发邮件、删客户）先让人确认；中间地带（小额退款）限金额、限范围。这些检查放在执行工具的那一层，用代码写，不靠模型自觉。
 
 ---
 
@@ -77,31 +97,25 @@
 
 ### 你先想一想
 
-一个 CRM 助手有两个工具：get_order 和 list_orders。用户问「我上周那单到哪了」，模型总是调 list_orders，把这个客户三年的订单全拉回来。两个工具的描述分别是「查订单」和「查订单列表」。
-
-最该先改哪里？
+一个 CRM 助手有两个工具：get_order 和 list_orders，描述分别是「查订单」和「查订单列表」。客户问「我上周那单到哪了」，它总是把三年的订单全拉回来。最该先改哪里？
 
 ### 讲一讲
 
-改工具描述。get_order 写清楚：「按订单号查一张订单的状态和物流，用户提到具体某一单时用；没有订单号时，先用 list_orders 按时间找到订单号。」list_orders 写清楚：「按客户和时间范围列出订单摘要，只返回订单号、日期、金额，最多 20 条。」
-
-两个工具的边界清楚了，返回也裁了。
+改工具描述，并让列表少返回一点。get_order 写清楚什么时候用、没有单号时别用、单号格式；list_orders 写清楚按日期范围列摘要，只返回订单号、日期、金额。两个工具的边界清楚了，返回也裁了。
 
 ---
 
 ## 老师演示
 
-### 我测两次
+### 同一句话，跑三遍
 
-我先只写一行描述：get_order「查订单」，list_orders「查订单列表」。准备十个提问，有的带订单号，有的只说「上周那单」，有的说「我所有订单」。跑一遍。十次里选错四次。
+第一遍，描述只有三个字。模型随手调了 get_order，参数填成「上周」，函数查不到，返回 Error 500，它不知道下一步该做什么。
 
-然后我把描述补全，像刚才那样，写清楚什么时候用、什么时候不用、参数格式、返回什么。order_id 参数加一句：「格式为 ORD 加 8 位数字，比如 ORD20261203。」
+第二遍，描述写清楚。模型先调 list_orders，按上周日期找到单号，再调 get_order，拿到状态。
 
-再跑十次。选错一次，是那个「上周那单」，它先调了 get_order 却没有订单号。我在 get_order 的错误返回里写：「缺少订单号。如果用户没提供，请先调用 list_orders，按日期找到订单号。」
+第三遍，描述只写了一半，模型又调了 get_order，单号为空。这次报错写着：「没有单号，先用 list_orders 找」。它转身去了列表，找到单号，再回来查。
 
-再跑。这次它拿到错误后，转身调了 list_orders，找到订单号，再调 get_order。十次全对。
-
-你看，我一句 system prompt 都没改。全是在改工具本身。
+描述是第一道保险，报错是第二道。全程没有改 system prompt。
 
 ---
 
@@ -109,68 +123,88 @@
 
 ### 测你的两个工具
 
-定义两个容易混的工具，比如「按订单号查订单」和「按客户查订单列表」。先各写一行描述，测十个提问，记下选错几次。补全描述，加参数格式和例子，再测十次。
+挑两个容易混的工具（比如按订单号查订单、按客户列订单）。先各写一行描述，拿十个真实的问题测，记下选错几次。补全描述（做什么、什么时候用、什么时候别用、不返回什么、参数格式和例子），再测同样的十个，记下选错几次。
 
-再让其中一个工具在参数不合法时，返回一条说明怎么改的错误，看模型下一轮怎么做。
+再让其中一个工具在参数不合法时返回「哪里错、收到什么、怎么改」，看模型下一轮怎么做。
 
-看到什么算做对？补全后选错的次数明显下降；模型收到错误后，能按错误里的提示改正。
+看到什么算做对：补全后选错的次数下降；模型收到错误后，能按提示改正。
 
 ---
 
 ## 常见错误
 
-### 这里很多人会卡住
+第一个，描述只写「做什么」，不写「什么时候不该用」，相似的工具一多就混。
 
-第一个，描述只写「做什么」，不写「什么时候不该用」。相似工具一多就混。
+第二个，返回整条原始记录，上下文胀得飞快。
 
-第二个，返回整条原始记录。上下文胀得飞快。
+第三个，错误只返回状态码，或者返回空结果；模型不知道怎么改，甚至当成「确实没有」。
 
-第三个，错误只返回一个状态码。模型不知道怎么改。
+第四个，三个结果分三条 user 消息交回，模型以后不再并行。
+
+第五个，在较新的模型上设置 tool_choice 为 any 或 tool，请求直接返回 400。
 
 ---
 
 ## 小结
 
-### 今天带走三句话
+### 今天带走
 
-模型只看得到名字、描述、schema。选错工具，先改工具定义，不是在 system prompt 里叮嘱。
+模型只看得到名字、描述、输入 schema 和用法例子。选错工具，先改这里，不是在 system prompt 里叮嘱。
 
-返回裁到够用；错误写成模型能照着改的话。
+返回裁到够用；错误写成模型能照着改的话；空结果和「确实没有」要分开。
 
-有副作用的工具配审批，审批放在执行那一层。
+互不依赖的调用一次发多个；有副作用的工具配审批，审批放在执行那一层。
 
-明天讲 MCP，以及内建工具、自定义工具、Skills、MCP 这四样到底怎么选。
+明天讲 MCP，以及内建工具、自定义工具、Skills、MCP 这几样怎么选。
 
 ---
 
 ## 小测
 
-**Q1.** A CRM assistant has `get_order` ("Get order") and `list_orders` ("List orders"). It often calls `list_orders` and pulls years of history when the user asks about one specific order. What should be changed first?
+**Q1.** A team writes its refund rules as comments inside the Python function behind an `issue_refund` tool. The model keeps attempting refunds that the rules forbid. What is the most direct fix?
 
-- A. Rewrite both tool descriptions to state when each should and should not be used, and limit what `list_orders` returns.
-- B. Lower the sampling temperature so tool choice is more consistent.
-- C. Remove `list_orders`.
-- D. Switch to a more capable model.
+- A. Ask the model, in the system prompt, to read the function body before every refund.
+- B. Move the rules into the tool description.
+- C. Keep the rules as comments, but put them in the schema file instead.
+- D. Raise `max_tokens` so that the long comments fit in the reply.
 
-答案：A。解析：模型靠描述选工具。描述区分不开，就会选错。写清各自的适用场景并裁剪返回结果，修的是模型拿到的工具信息。B 不会让模型分清两个工具；C 删掉了真正需要的能力；D 不解决描述含糊的问题。
+答案：B。解析：模型看不到函数里的代码和注释，只读名字、描述和输入 schema。规则写进描述，它才读得到。
 
-**Q2.** A tool fails because a date argument is in the wrong format. Which tool result helps the model recover?
+**Q2.** A tool that checks clinic appointment slots times out. Which tool result best lets the model recover?
 
-- A. "Error 500"
-- B. "Invalid date format. Expected YYYY-MM-DD, received 15/12/2026."
-- C. An empty successful result.
-- D. Stop the loop with an exception.
+- A. An empty list of slots, returned as a normal result.
+- B. "Something went wrong while checking the calendar. Please contact the support team." with `is_error` true.
+- C. A raised exception that ends the agent loop.
+- D. "Calendar service timed out. No slot was held. Retry once, then tell the user." with `is_error` true.
 
-答案：B。解析：具体说明期望格式和收到的值，模型就能自己改参数重试。空结果会让模型以为成功；只给状态码它不知道怎么改。
+答案：D。解析：说清出了什么事、有没有留下副作用、下一步做什么，再标成错误。空列表会被当成「没有空位」，异常连改的机会都不给。
 
-**Q3.** An agent has a `send_payment` tool. Which design best limits the risk without making the agent useless?
+**Q3.** A booking tool is defined with `strict: true` and a `flight_id` string parameter. The model calls it with `flight_id` FL9999, which is not in the database. What does strict mode guarantee here?
 
-- A. Let the model decide when approval is needed.
-- B. Disable all tools.
-- C. Ask the model in the prompt to be careful with payments.
-- D. Require human confirmation or enforce amount limits in the layer that executes the tool, while read-only tools run automatically.
+- A. The call matches the schema, but checking that the flight exists is still your code's job.
+- B. Strict mode checks the ID against your database and rejects unknown flights before the call.
+- C. The model is blocked from calling the tool until the user has confirmed the ID.
+- D. The tool result is converted into valid JSON before it is returned.
 
-答案：D。解析：有副作用的工具要在执行层做审批或限额；只读工具照常自动执行。靠模型自觉或 prompt 叮嘱不可靠，全部禁用则让 agent 失去作用。
+答案：A。解析：strict 保证的是参数的格式。航班存不存在是内容，要你的代码去查，再把错误返回给模型。
+
+**Q4.** A clinic assistant needs a patient's profile, next visit and unpaid balance. The model returns three `tool_use` blocks in one turn. How should the results go back?
+
+- A. As three separate user messages, one per result.
+- B. Only the first result, then ask the model to repeat the other two calls.
+- C. All three `tool_result` blocks in one user message, each with its own `tool_use_id`.
+- D. As a single `tool_result` under the first call's ID, with the three outputs joined together as text.
+
+答案：C。解析：每个 tool_use 都要有自己的 tool_result，全放在同一条 user 消息里。分开交，模型会学到以后不再并行。
+
+**Q5.** A team on Claude Sonnet 5.5 wants every response in a fixed JSON shape, so it sets `tool_choice` to type `tool` with the name `extract_fields`. What is the problem, and what is the better route?
+
+- A. Nothing is wrong; forced tool use is the recommended way to get JSON on this model.
+- B. This model rejects forced tool use with a 400; use structured outputs for a fixed shape.
+- C. The request works, but the reply will contain no `tool_use` block.
+- D. The request works only if parallel tool use is also disabled.
+
+答案：B。解析：Sonnet 5.5 对 any 和 tool 都返回 400。要固定格式的回答，用结构化输出。
 
 ---
 
