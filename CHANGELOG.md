@@ -1,3 +1,8 @@
+## 2026-12-19 · CCDV-P 30 天课：Day 1、Day 2 互动课件
+
+- 新增 `lessons/thirtydays-ccdv-p-d01-classroom`（11 页）和 `thirtydays-ccdv-p-d02-classroom`（12 页）：课堂提问、25 个考点自评、报名路线、改期倒推、考试日历和小测都能点，没有声音也能翻页和互动，手机竖屏单独排版。未配音、未部署。
+- `ccdv-p-cert-pack` Day 1、Day 3 删掉“选多选少都不得分”，我们的官方资料里没有这一条。
+
 ## 2026-12-19 · CCAO-F 30 天课：Day 1、Day 2 互动课件
 
 - 新增 `lessons/thirtydays-ccao-f-d01-classroom` 和 `thirtydays-ccao-f-d02-classroom`（各 9 页，单独打开时末尾多一页小测）：六域立体柱图、报名的门、六要素拼装、演示核对、动手练习和小测都能点；没有声音也能翻页和互动，手机竖屏单独打开是一列排版。未配音、未部署。
