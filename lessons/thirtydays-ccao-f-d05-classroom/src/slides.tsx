@@ -22,7 +22,7 @@ const ROUNDS = ["正式一点", "不对，亲切一点", "太长了，短一点"
 function Knot() {
   const step = useStep("knot");
   const { isClassroom } = useLesson();
-  const [rounds, setRounds] = useState(1);
+  const [rounds, setRounds] = useState(isClassroom ? 1 : 3);
   const [fresh, setFresh] = useState(false);
   const n = isClassroom && step >= 2 ? Math.max(rounds, 6) : rounds;
   const clean = fresh || (isClassroom && step >= 3);

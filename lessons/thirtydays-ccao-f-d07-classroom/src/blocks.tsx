@@ -195,7 +195,8 @@ export type SeriesEntry = { text: Record<string, string>; pick: Record<string, s
 export function Series({ practiceId, title, count, unit, fields, picks = [], pickFirst = false, check, children }: {
   practiceId: string; title: string; count: number; unit: string;
   fields: { id: string; label: string; hint: string; rows?: number }[];
-  picks?: { id: string; ask: string; options: { name: string; tint: Tint }[] }[];
+  /** `multi`: several options may be on at once; they are kept joined with 、 */
+  picks?: { id: string; ask: string; multi?: boolean; options: { name: string; tint: Tint }[] }[];
   pickFirst?: boolean;
   check: (entries: SeriesEntry[]) => PracticeOutcome; children?: ReactNode;
 }) {
@@ -209,13 +210,18 @@ export function Series({ practiceId, title, count, unit, fields, picks = [], pic
   const set = (next: SeriesEntry) => { setChanged(true); setEntries(entries.map((x, i) => (i === at ? next : x))); };
   const left = entries.findIndex((x, i) => i !== at && !full(x));
   const all = entries.every(full);
-  const tintOf = (x: SeriesEntry) => picks.length ? picks[picks.length - 1].options.find((o) => o.name === x.pick[picks[picks.length - 1].id])?.tint : "mint";
+  const tintOf = (x: SeriesEntry) => picks.length ? picks[picks.length - 1].options.find((o) => o.name === x.pick[picks[picks.length - 1].id])?.tint ?? "mint" : "mint";
   const writing = fields.map((f) => (
     <label key={f.id} className="b-line"><b>{f.label}</b><textarea rows={f.rows ?? 1} value={e.text[f.id] ?? ""} disabled={done} placeholder={f.hint} onChange={(ev) => set({ ...e, text: { ...e.text, [f.id]: ev.target.value } })} /></label>
   ));
   const picking = picks.map((p) => (
     <div key={p.id} className="b-choice" role="group" aria-label={p.ask}><b>{p.ask}</b>
-      <div>{p.options.map((o) => <button key={o.name} type="button" disabled={done} aria-pressed={e.pick[p.id] === o.name} className={`tint-${o.tint}${e.pick[p.id] === o.name ? " on" : ""}`} onClick={() => set({ ...e, pick: { ...e.pick, [p.id]: o.name } })}>{o.name}</button>)}</div></div>
+      <div>{p.options.map((o) => {
+        const now = (e.pick[p.id] ?? "").split("、").filter(Boolean);
+        const is = now.includes(o.name);
+        const next = p.multi ? (is ? now.filter((x) => x !== o.name) : [...now, o.name]).join("、") : o.name;
+        return <button key={o.name} type="button" disabled={done} aria-pressed={is} className={`tint-${o.tint}${is ? " on" : ""}`} onClick={() => set({ ...e, pick: { ...e.pick, [p.id]: next } })}>{o.name}</button>;
+      })}</div></div>
   ));
   return (
     <Frame slideId="practice" eyebrow="你来做" title={title} compact>
@@ -226,7 +232,7 @@ export function Series({ practiceId, title, count, unit, fields, picks = [], pic
           {pickFirst ? <>{picking}{writing}</> : <>{writing}{picking}</>}
         </div>
         <div className="b-pile" role="group" aria-label="已经写好的">
-          {entries.map((x, i) => <button key={i} type="button" aria-pressed={i === at} aria-label={unit.replace("#", String(i + 1))} className={`${full(x) ? `full tint-${tintOf(x)}` : ""}${i === at ? " on" : ""}`} onClick={() => setAt(i)}><b>{full(x) ? "✓" : i + 1}</b><span>{x.text[fields[0].id]?.trim() || "还空着"}</span>{picks.length > 0 && full(x) && <em>{x.pick[picks[picks.length - 1].id]}</em>}</button>)}
+          {entries.map((x, i) => <button key={i} type="button" aria-pressed={i === at} aria-label={unit.replace("#", String(i + 1))} className={`${full(x) ? `full tint-${tintOf(x)}` : ""}${i === at ? " on" : ""}`} onClick={() => setAt(i)}><b>{full(x) ? "✓" : i + 1}</b><span>{x.text[fields[0].id]?.trim() || "还空着"}</span>{picks.length > 0 && full(x) && <em>{picks[picks.length - 1].multi ? `${x.pick[picks[picks.length - 1].id].split("、").length} 样` : x.pick[picks[picks.length - 1].id]}</em>}</button>)}
         </div>
       </div>
       <div className="b-series-end">
