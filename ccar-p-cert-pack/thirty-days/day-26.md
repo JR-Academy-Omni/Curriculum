@@ -44,7 +44,7 @@ plugin 里可以放这几样：skills，做某类事的指令和资料；hooks�
 
 Claude Code 有几种权限模式，考纲点了这几个：default、acceptEdits、plan、auto、dontAsk、bypassPermissions。
 
-我用人话讲一下每种适合什么。default，默认模式，敏感操作会停下来问你。acceptEdits，自动接受文件修改，适合你信任它改代码、只想在执行命令时把关的场景。plan，只做规划、不动手，适合先让它分析方案。auto，由系统自动判断哪些操作可以放行，减少打断。dontAsk，不弹确认，没有预先允许的操作直接拒绝，适合无人值守、只允许一组明确操作的场景。bypassPermissions，跳过权限检查，只适合完全隔离、可以随时丢弃的环境，比如一次性的容器，绝不能用在连着生产的环境里。
+我用人话讲一下每种适合什么。default，界面里叫 Manual，会改东西的操作都停下来问你；注意新版 Claude Code 在终端里一开始就是 auto，所以 default 不等于一打开就是它。acceptEdits，改文件不再问，适合你信任它改代码、只想在执行命令时把关的场景。plan，只出方案、不动手，适合先让它分析。auto，由分类器判断哪些操作可以放行，减少打断。dontAsk，不弹确认，没有预先允许的操作一律拒绝，适合无人值守、只允许一组明确操作的场景。bypassPermissions，把确认都跳过，只许在完全隔离、可以随时丢弃的容器或虚拟机里用，绝不能用在连着生产的环境里。另外，deny 规则在任何模式下都有效。
 
 在组织层面，常见的做法是：用 managed settings 禁止在普通开发环境使用 bypassPermissions；用允许和禁止规则把危险命令挡住；用 hooks 在执行前做检查，比如禁止推送到主分支、禁止读取密钥文件。
 
