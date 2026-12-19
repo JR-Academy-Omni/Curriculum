@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 5 · 手写一个工具调用循环",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 22,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "一个来回：它要工具，你执行，结果按 id 交回去，assistant 消息原样带上",
-      "停止原因是 tool_use 就再来一轮，同时设好最大轮数和预算",
-      "“有文字就结束”是经典 bug，因为它常常先说一句话，再调工具"
+      "模型只写请求单，你的代码来跑：tool_use 进来，tool_result 按 id 放进同一条 user 消息交回去，assistant 消息原样带上",
+      "工具失败也要交结果，is_error 设成 true，写清哪里错、可以怎么改，别吞掉异常，也别交空字符串",
+      "看 stop_reason 决定继续还是跳出，出口有三个：end_turn、其它 stop_reason、轮数和预算到顶"
     ],
     "quiz": [
       {
         "id": "q1-text-ends",
-        "slideId": "demo",
+        "slideId": "broken",
         "question": "An agent loop ends as soon as the response contains any text block. Users often receive only \"Let me look that up.\" What is the fix?",
         "questionZh": "一个 agent 循环，响应里一出现文字就结束。用户常常只收到“我查一下”。怎么修？",
         "options": [
           {
             "id": "a",
-            "label": "Tell Claude not to write text before a tool call.",
-            "labelZh": "叮嘱 Claude 调工具前别说话。"
+            "label": "Raise max_tokens so the answer fits in one turn.",
+            "labelZh": "调高 max_tokens，让答案一轮写完。"
           },
           {
             "id": "b",
-            "label": "Continue while stop_reason is tool_use.",
-            "labelZh": "只要 stop_reason 是 tool_use 就继续。"
+            "label": "Add a sentence to the system prompt asking Claude to skip any preamble.",
+            "labelZh": "在 system prompt 里加一句，请 Claude 别写开场白。"
           },
           {
             "id": "c",
-            "label": "Raise max_tokens.",
-            "labelZh": "调高 max_tokens。"
+            "label": "Decide on stop_reason, and continue while it is tool_use.",
+            "labelZh": "看 stop_reason，是 tool_use 就继续。"
           },
           {
             "id": "d",
-            "label": "Remove the tools.",
-            "labelZh": "把工具删掉。"
-          }
-        ],
-        "answer": "b",
-        "explanation": "先说一句再调工具很常见，有没有文字不能当终止条件。看 stop_reason 才确定；叮嘱只能让它少说，不能保证。",
-        "explanationEn": "Text before a tool call is normal, so text is not an end signal. stop_reason is. A reminder only lowers the odds."
-      },
-      {
-        "id": "q2-limit",
-        "slideId": "runaway",
-        "question": "A loop already continues only on tool_use, yet one run made 40 calls because a tool kept failing. What is missing?",
-        "questionZh": "循环已经只在 tool_use 时继续，可有一次工具一直失败，它跑了 40 轮。缺了什么？",
-        "options": [
-          {
-            "id": "a",
-            "label": "A larger context window.",
-            "labelZh": "更大的上下文窗口。"
-          },
-          {
-            "id": "b",
-            "label": "A second tool with the same purpose.",
-            "labelZh": "再加一个同样用途的工具。"
-          },
-          {
-            "id": "c",
-            "label": "A turn limit and a budget limit that end the run.",
-            "labelZh": "到点就停的最大轮数和预算上限。"
-          },
-          {
-            "id": "d",
-            "label": "A longer system prompt.",
-            "labelZh": "更长的 system prompt。"
+            "label": "Remove the tools and answer from the model alone.",
+            "labelZh": "把工具删掉，只靠模型自己回答。"
           }
         ],
         "answer": "c",
-        "explanation": "按 stop_reason 判断只管“要不要继续”，管不了“一直要继续”。最大轮数和预算是确定能止住的那道闸。",
-        "explanationEn": "Checking stop_reason decides whether to continue; it cannot stop a run that always wants to. Turn and budget limits can."
+        "explanation": "先说一句再调工具很常见，所以有没有文字不能当终止条件。stop_reason 是模型自己报的。叮嘱只能让它少说，保证不了。",
+        "explanationEn": "Text before a tool call is normal, so text is not an end signal. stop_reason is. A prompt can only lower the odds."
+      },
+      {
+        "id": "q2-swapped",
+        "slideId": "pairs",
+        "question": "Claude calls get_weather for Brisbane (toolu_01) and for Sydney (toolu_02). The developer sends both results in one user message, but attaches Brisbane's result to toolu_02 and Sydney's to toolu_01. What happens?",
+        "questionZh": "Claude 为布里斯班（toolu_01）和悉尼（toolu_02）各发了一个 get_weather 调用。开发者把两个结果放进同一条 user 消息，却把布里斯班的结果挂在 toolu_02 上，悉尼的挂在 toolu_01 上。会怎样？",
+        "options": [
+          {
+            "id": "a",
+            "label": "The API accepts it, and each answer is attached to the wrong city.",
+            "labelZh": "API 照收，两个答案各自安到了错的城市头上。"
+          },
+          {
+            "id": "b",
+            "label": "The API returns a 400 error because the results are not in the same order as the calls.",
+            "labelZh": "API 返回 400，因为结果的顺序和调用不一致。"
+          },
+          {
+            "id": "c",
+            "label": "Claude notices the mismatch and silently fixes the ids.",
+            "labelZh": "Claude 发现对不上，悄悄把 id 改好。"
+          },
+          {
+            "id": "d",
+            "label": "The request is accepted, but both results are ignored.",
+            "labelZh": "请求被接收，可两个结果都被忽略。"
+          }
+        ],
+        "answer": "a",
+        "explanation": "两个 id 都真实存在，格式没毛病，API 看不出错。模型照着 id 读数据，就把悉尼的雨安给了布里斯班。这种错不响，最难查。",
+        "explanationEn": "Both ids exist, so the request is valid. Claude reads each result under its id and the data ends up on the wrong city."
       },
       {
         "id": "q3-drop-call",
-        "slideId": "pairs",
+        "slideId": "trip",
         "question": "To save tokens, a developer sends the tool_result but deletes the tool_use block from the previous assistant message. What happens?",
         "questionZh": "有人为了省 token，交了 tool_result，却把上一条 assistant 消息里的 tool_use 删了。会怎样？",
         "options": [
           {
             "id": "a",
-            "label": "The request is rejected as invalid.",
-            "labelZh": "请求被当成无效请求退回来。"
+            "label": "The request works and costs fewer input tokens, which was the goal.",
+            "labelZh": "请求正常，输入的 token 还更少，目的达到了。"
           },
           {
             "id": "b",
-            "label": "It works and costs less.",
-            "labelZh": "正常，而且更便宜。"
+            "label": "Claude re-runs the tool itself, because the call is missing.",
+            "labelZh": "Claude 发现调用没了，自己再跑一遍工具。"
           },
           {
             "id": "c",
-            "label": "Claude runs the tool itself.",
-            "labelZh": "Claude 自己去跑工具。"
+            "label": "The result is accepted but silently ignored by the model.",
+            "labelZh": "结果被接收，可模型悄悄忽略了它。"
           },
           {
             "id": "d",
-            "label": "The result is silently ignored.",
-            "labelZh": "结果被悄悄忽略。"
-          }
-        ],
-        "answer": "a",
-        "explanation": "assistant 消息要原样带回去。删了 tool_use，tool_result 就找不到对应的调用，请求会被当成无效请求。",
-        "explanationEn": "Send the assistant message back unchanged. Without the tool_use block the result has nothing to match."
-      },
-      {
-        "id": "q4-order",
-        "slideId": "trip",
-        "question": "Claude has just asked for a tool. What does your code do next, in order?",
-        "questionZh": "Claude 刚刚要了一个工具。你的代码接下来按什么顺序做？",
-        "options": [
-          {
-            "id": "a",
-            "label": "Run the tool, show the raw output to the user, stop.",
-            "labelZh": "执行工具，把原始结果给用户，结束。"
-          },
-          {
-            "id": "b",
-            "label": "Ask Claude again and wait for it to run the tool.",
-            "labelZh": "再问一遍，等 Claude 自己跑工具。"
-          },
-          {
-            "id": "c",
-            "label": "Start a new conversation that contains only the tool output.",
-            "labelZh": "新开一段对话，只放工具结果。"
-          },
-          {
-            "id": "d",
-            "label": "Append the assistant message, run the tool, append the result, send the next request.",
-            "labelZh": "追加 assistant 消息，执行工具，追加结果，再请求。"
+            "label": "The API rejects it: the result has no matching call.",
+            "labelZh": "API 拒绝：这个结果找不到对应的调用。"
           }
         ],
         "answer": "d",
-        "explanation": "顺序是：原样追加 assistant 消息，执行，按 id 追加 tool_result，再请求一次。模型自己不会执行你的工具。",
-        "explanationEn": "Append the assistant turn, run the tool, append the matching tool_result, request again. Claude never runs your code itself."
+        "explanation": "assistant 消息要原样带回去。tool_use 一删，tool_result 回答的是谁就说不清了，请求会被当成无效请求退回来。",
+        "explanationEn": "Send the assistant message back unchanged. Without its tool_use block, the tool_result has nothing to answer and the request is rejected."
       },
       {
-        "id": "q5-at-limit",
-        "slideId": "runaway",
-        "question": "The loop reaches its turn limit without an answer. What should the user see?",
-        "questionZh": "循环到了最大轮数还没有答案。用户应该看到什么？",
+        "id": "q4-is-error",
+        "slideId": "iserr",
+        "question": "A weather tool throws an exception because the city name is misspelled. What should the loop send back to Claude?",
+        "questionZh": "查天气的工具因为城市名拼错抛了异常。循环该给 Claude 交回什么？",
         "options": [
           {
             "id": "a",
-            "label": "A message that it was not finished.",
-            "labelZh": "老实说明没处理完。"
+            "label": "An empty tool_result, so the loop does not crash and the conversation keeps going.",
+            "labelZh": "一个空的 tool_result，循环不崩，对话接着走。"
           },
           {
             "id": "b",
-            "label": "The last sentence Claude wrote, shown as the answer.",
-            "labelZh": "把 Claude 最后写的那句当答案。"
+            "label": "A tool_result with is_error set to true and a message naming the problem.",
+            "labelZh": "一个 is_error 为 true 的 tool_result，写明哪里出了错。"
           },
           {
             "id": "c",
-            "label": "Nothing.",
-            "labelZh": "什么都不显示。"
+            "label": "Nothing at all, so that Claude can decide by itself what to do about the tool call.",
+            "labelZh": "什么都不交，让 Claude 自己决定怎么处理这个调用。"
           },
           {
             "id": "d",
-            "label": "A made-up summary.",
-            "labelZh": "编一个总结。"
+            "label": "A plain user message that explains the exception and asks Claude to apologize.",
+            "labelZh": "一条普通的 user 消息，解释异常，请 Claude 道歉。"
           }
         ],
-        "answer": "a",
-        "explanation": "到上限是一种正常的结局，要像处理错误一样处理它：告诉用户没做完，记日志好回头查。",
-        "explanationEn": "Hitting the limit is an outcome to handle: say it was not finished and log it for later."
+        "answer": "b",
+        "explanation": "失败的调用也要有回执。is_error 告诉模型这是出错，原因告诉它下一步怎么办。空字符串和不交，都让它无从判断。",
+        "explanationEn": "Every call needs a result, even a failed one. is_error marks the failure and the message tells Claude what to try next."
+      },
+      {
+        "id": "q5-server-tool",
+        "slideId": "contract",
+        "question": "A request enables only the web_search server tool, and Claude uses it while answering. What must your code do for that call?",
+        "questionZh": "一次请求只启用了 web_search 这个 server tool，Claude 回答时用了它。你的代码要为这次调用做什么？",
+        "options": [
+          {
+            "id": "a",
+            "label": "Run the search yourself, then send the pages back in a tool_result block that carries the matching id.",
+            "labelZh": "自己去搜，再把页面放进带着对应 id 的 tool_result 块交回去。"
+          },
+          {
+            "id": "b",
+            "label": "Return a tool_result block with is_error set to false so the loop can safely continue.",
+            "labelZh": "交回一个 is_error 为 false 的 tool_result，让循环放心继续。"
+          },
+          {
+            "id": "c",
+            "label": "Nothing for that call: Anthropic runs the search, so there is no tool_result to send.",
+            "labelZh": "这次调用什么都不用做：搜索由 Anthropic 运行，不用交 tool_result。"
+          },
+          {
+            "id": "d",
+            "label": "Copy the search query into a fresh request and run it again from your own server.",
+            "labelZh": "把搜索词抄进新请求，再从你自己的服务器重跑一遍。"
+          }
+        ],
+        "answer": "c",
+        "explanation": "web_search、web_fetch、code_execution 这类 server tool 由 Anthropic 的服务器执行，结果在响应里已经带回，你不用交 tool_result。",
+        "explanationEn": "Server tools run on Anthropic's side. The result already comes back in the response, so you never build a tool_result for them."
       }
     ],
     "next": "Day 6 · Workflow 还是 agent"
@@ -188,15 +188,50 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "昨天讲停法的时候，我说了一句：执行工具，把结果带回去，再请求一次。听着简单，今天我们把这句话写成代码。"
+          "text": "想象你做了个出差小助手。同事问它：明天去布里斯班出差，要不要带伞？它回了一句：我查一下。然后，就没有然后了。"
         },
         {
           "id": "welcome-02",
-          "text": "说白了，所谓 agent，核心就是今天这个循环。后面讲的 Agent SDK、subagent、hook，都是在它上面加东西。"
+          "text": "它到底查了没有？这个问题先放在心里，等我们把循环拆开，到中间那一页，你自己就能说出答案。"
         },
         {
           "id": "welcome-03",
-          "text": "下课的时候，你手里会有一个最小的循环，还有一次你故意把它弄坏的记录。"
+          "text": "昨天讲了六种停法，其中 tool_use 那一条，我只说了一句：执行工具，把结果带回去，再请求一次。今天就把这句话写成代码。"
+        },
+        {
+          "id": "welcome-04",
+          "text": "说白了，所谓 agent，核心就是这个循环。后面的 Agent SDK、subagent、hook，都是在它外面加东西。下课时，你会拿到一个停得下来的循环，还能指着图说出它有几个出口。"
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "title": "模型自己不跑任何东西",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "contract-01",
+          "text": "先拆一个误会。很多人以为，Claude 有了工具，就是它自己去查天气、发邮件。其实模型什么都不会跑，它只会写字。"
+        },
+        {
+          "id": "contract-02",
+          "text": "它做的是写出一张单子：请帮我调用 get_weather，城市填 Brisbane。单子交给你的代码，你的代码去跑，再把结果交回去。"
+        },
+        {
+          "id": "contract-03",
+          "text": "官方文档把这叫契约。你规定有哪些操作，Claude 决定什么时候调、怎么调，真正动手的永远是你。所以每次要工具都是一个来回，你得自己写循环。"
+        },
+        {
+          "id": "contract-04",
+          "text": "有一类例外，叫 server tool，比如 web_search 和 code_execution。它们由 Anthropic 的服务器替你跑，你只要启用，不用交 tool_result。"
+        },
+        {
+          "id": "contract-05",
+          "text": "屏幕上有七件事，你来分一分，每件事归谁跑，或者根本不用跑。bash 这类工具，格式是 Anthropic 定的，可执行的仍然是你的代码。"
+        },
+        {
+          "id": "contract-06",
+          "text": "是不是什么事都要上工具？不是。翻译、总结、凭常识回答，没有东西可跑，多一轮往返只会更慢。要查新数据、改东西、碰你自己的系统，才轮到工具。"
         }
       ]
     },
@@ -207,19 +242,70 @@
       "segments": [
         {
           "id": "trip-01",
-          "text": "先走一个来回。三个角色：你的代码、Claude、你的工具。你点下一步，看灯走到哪。"
+          "text": "我们把开场的问题走一遍，这回只看消息历史里，每一步多了什么。点下一步，灯会跟着走。刚开始，历史里只有同事那条 user 消息。"
         },
         {
           "id": "trip-02",
-          "text": "你把问题和工具清单发过去。Claude 说，我要查天气，停止原因是 tool use。注意，它只是开口要，它自己不会跑你的代码。"
+          "text": "你把它连同工具清单发给 Claude。它觉得要先查天气，回来一条 assistant 消息。里面有一句我查一下，后面跟着一个 tool_use 块。"
         },
         {
           "id": "trip-03",
-          "text": "你的代码去执行，拿到结果。然后把 assistant 那条消息原样追加，再加一条 user 消息，把结果交回去。"
+          "text": "这时候 stop_reason 是 tool_use。意思是：我停在这里，想让你去跑个东西，我自己没跑。"
         },
         {
           "id": "trip-04",
-          "text": "再请求一次。这回它有了天气，就能好好回答了。一个来回，就这么长。"
+          "text": "轮到你的代码。它从 tool_use 块里取出 id、工具名和输入。这里 id 是 toolu_01，工具是 get_weather，city 是 Brisbane。"
+        },
+        {
+          "id": "trip-05",
+          "text": "工具跑起来，结果是晴，24 度。这一步完全在你的世界里，Claude 看不到你的代码。"
+        },
+        {
+          "id": "trip-06",
+          "text": "接下来是最容易漏的一步：把 Claude 那条 assistant 消息，原样追加进历史。文字块、tool_use 块，一个都别动。"
+        },
+        {
+          "id": "trip-07",
+          "text": "再追加一条 user 消息，放一个 tool_result 块。tool_use_id 填 toolu_01。现在历史里有三条：问题、请求、结果。"
+        },
+        {
+          "id": "trip-08",
+          "text": "带着这三条再请求一次。Claude 手里有了天气，就把话说完了：明天晴，不用带伞。一个来回走完，历史里多了两条消息。"
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "title": "块的样子",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "shape-01",
+          "text": "刚才一直在说块，现在把它们摆出来对照。上面是 Claude 发来的 tool_use，下面是你交回去的 tool_result。点一行代码，或者点右边的数字，看它是干什么的。"
+        },
+        {
+          "id": "shape-02",
+          "text": "先看 id，这一次调用的身份证，每次都不一样。你交结果时，靠它告诉 Claude：这是哪一张单子的答案。"
+        },
+        {
+          "id": "shape-03",
+          "text": "name 是它想用的工具，对应你在 tools 里写的名字。你的代码拿它去找函数。"
+        },
+        {
+          "id": "shape-04",
+          "text": "input 是一个 JSON 对象，放着参数，要符合你写的 input_schema。这里 city 是 Brisbane，直接交给函数就行。"
+        },
+        {
+          "id": "shape-05",
+          "text": "换到你交回去的这一块。tool_use_id 要原样抄那个 id。自己编一个，或者抄错一位，它就找不到这张单子了。"
+        },
+        {
+          "id": "shape-06",
+          "text": "content 是工具的输出，可以是字符串，也可以是文字、图片这样的内容块。今天先用字符串。"
+        },
+        {
+          "id": "shape-07",
+          "text": "is_error 可选，工具失败时设成 true，马上单独讲。你先记住一对关系：tool_use 的 id，就是 tool_result 的 tool_use_id。"
         }
       ]
     },
@@ -230,15 +316,215 @@
       "segments": [
         {
           "id": "pairs-01",
-          "text": "第一个容易错的地方：对号。这次 Claude 一口气要了两个工具，每个都有自己的 id。"
+          "text": "现在让 Claude 的胃口大一点：顺便看看悉尼。它这回一口气发来两个 tool_use，一个查布里斯班，一个查悉尼，各有各的 id。"
         },
         {
           "id": "pairs-02",
-          "text": "下面两个结果，你来填，哪个对哪个，然后点发送。可以先故意填错，看看会怎样。"
+          "text": "你把两个都跑了，得到两个结果。规矩是：两个结果放进同一条 user 消息，每个调用一个，别拆成两条消息。"
         },
         {
           "id": "pairs-03",
-          "text": "张冠李戴最坑，它不报错，只是把悉尼的雨安到了布里斯班头上。漏交一个，API 会直接退回来，反倒好查。"
+          "text": "下面两个结果，请你分别认领，哪个属于哪个 id。填好点发送，先故意填错也行。"
+        },
+        {
+          "id": "pairs-04",
+          "text": "先看漏交。只交了布里斯班的，悉尼的调用没等到结果，API 直接退回请求。这种错很响，好查。"
+        },
+        {
+          "id": "pairs-05",
+          "text": "更麻烦的是填反。两个 id 都存在，格式没毛病，API 不报错，只是把悉尼的雨安到了布里斯班头上。用户带着错答案出门，淋雨的是他。",
+          "tone": "humor"
+        },
+        {
+          "id": "pairs-06",
+          "text": "对比一下，写一个根本不存在的 id，比如 toolu_99，API 找不到这个调用，会报 400。id 存在却填错，是数据错了，API 管不着。"
+        },
+        {
+          "id": "pairs-07",
+          "text": "还有两条格式规矩。tool_result 要紧跟在 tool_use 那条消息后面。而且在这条 user 消息里，tool_result 要排在最前，文字只能放后面。"
+        },
+        {
+          "id": "pairs-08",
+          "text": "点一下屏幕上的开关，把一句说明放到结果前面，看，直接 400。还有人为了省 token，把 assistant 消息里的 tool_use 删掉。那样 tool_result 找不到回答谁，同样被拒。"
+        }
+      ]
+    },
+    {
+      "id": "iserr",
+      "title": "工具出错了，也要交结果",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "iserr-01",
+          "text": "工具不是每次都顺利。假如同事把悉尼打成了 Sidny，Claude 照着发来调用，你的工具查不到这座城市，抛了个异常。循环该怎么办？"
+        },
+        {
+          "id": "iserr-02",
+          "text": "最省事的做法，是把异常吞掉，交回一个空字符串，让程序别崩。点开第一条线，看看 Claude 手里有什么。"
+        },
+        {
+          "id": "iserr-03",
+          "text": "什么都没有。它不知道是网断了、城市不存在，还是参数传错了。空字符串只是沉默，它只能瞎猜，或者原样再来一遍。"
+        },
+        {
+          "id": "iserr-04",
+          "text": "官方的规矩是：工具失败了，也要交回 tool_result，is_error 设成 true。内容里写清哪里错了，最好再告诉它可以怎么改。"
+        },
+        {
+          "id": "iserr-05",
+          "text": "切到第二条线。交回去的是：No city named Sidny，did you mean Sydney。读到这句，Claude 就能改成 Sydney 再请求。"
+        },
+        {
+          "id": "iserr-06",
+          "text": "所以错误信息是写给模型看的。比起 failed，Rate limit exceeded 要好得多。再加上 retry after 60 seconds，它就知道下一步了。它可能再调一次，重试次数要由你的循环封顶。"
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "title": "十几行的循环",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "loop-01",
+          "text": "把前面的东西装进一个循环，整个只有十几行。我们一行一行讲，每一行都问一句：它为什么在这儿？点代码，或者点右边的数字，可以跳着看。"
+        },
+        {
+          "id": "loop-02",
+          "text": "第一行放进同事的问题。messages 会越来越长，整场对话都在里面，每一轮请求都整个带上。"
+        },
+        {
+          "id": "loop-03",
+          "text": "接着是 for，次数是 MAX_TURNS，比如 5。不写 while True，因为它没有尽头：工具一直失败，它就一直转，账单一直涨。"
+        },
+        {
+          "id": "loop-04",
+          "text": "然后发请求。每一轮带着同样的 tools，和到目前为止的全部 messages。API 不记事，Claude 能依靠的只有这份历史。"
+        },
+        {
+          "id": "loop-05",
+          "text": "请求回来，先把 assistant 消息原样追加进历史。不管它要工具还是答完了，这一步都要做，因为下一轮需要它。"
+        },
+        {
+          "id": "loop-06",
+          "text": "再看 stop_reason。不是 tool_use 就 break，是才往下走。看的是 stop_reason，不是有没有文字，原因下一页讲。"
+        },
+        {
+          "id": "loop-07",
+          "text": "往下，找出所有 tool_use 块。content 里混着文字块，文字块上没有 name 字段，直接去拿会报错，所以先按 type 筛。"
+        },
+        {
+          "id": "loop-08",
+          "text": "每个调用跑一遍 run_tool，得到一个 tool_result。它就是上一页那个：成功交结果，失败交 is_error。一个调用对应一个结果，不能少。"
+        },
+        {
+          "id": "loop-09",
+          "text": "所有结果装进同一条 user 消息，追加进历史，回到循环开头，发下一轮请求。"
+        },
+        {
+          "id": "loop-10",
+          "text": "最底下的 else 属于 for：只有循环没被 break 打断、跑满了 MAX_TURNS，才会走到这里。这时候留日志，再老实告诉用户：这个问题我没处理完。"
+        },
+        {
+          "id": "loop-11",
+          "text": "TOOLS、MODEL 和 run_tool 要你自己准备，再补一行创建 client，这些行就能跑。后面几页，我们围着它看怎么停，怎么坏。"
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "title": "什么时候停",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "when-01",
+          "text": "上一页有一行：stop_reason 不是 tool_use，就 break。这一页专门讲它，因为这是整个循环里，最容易被写歪的一行。"
+        },
+        {
+          "id": "when-02",
+          "text": "有人会这样想：它要调工具，肯定没空说话；说话了，就是答完了。于是写成，有文字就结束。听上去有道理吧？"
+        },
+        {
+          "id": "when-03",
+          "text": "可是点开中间这个响应。Claude 先写了一句我查一下，后面紧跟一个 tool_use 块。stop_reason 也是 tool_use。文字和工具调用，常常在同一条消息里。"
+        },
+        {
+          "id": "when-04",
+          "text": "它和人差不多，去查东西之前，先交代一句。这句话没毛病，毛病在你的循环，把它当成了答案。对比两行判断，按有没有文字，第一个停对了，第二个停错了，第三个没写话，碰巧继续，也碰巧对了。换个提问就露馅。"
+        },
+        {
+          "id": "when-05",
+          "text": "按 stop_reason 看，三个全对。tool_use 是说：我停在这儿，要你去跑工具；end_turn 才是我说完了。这个信号是模型自己报的，不用你从文字里猜。"
+        },
+        {
+          "id": "when-06",
+          "text": "那在 system prompt 里叫它调工具前别说话，行不行？可以让它少说，保证不了。别把终止条件押在它的客气上。"
+        }
+      ]
+    },
+    {
+      "id": "broken",
+      "title": "谜底揭晓",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "broken-01",
+          "text": "揭晓开场的谜底。同一个问题，先用那个有文字就结束的版本，一步一步走。点下一步，看右边的记录。"
+        },
+        {
+          "id": "broken-02",
+          "text": "第一轮，Claude 回来了，两块内容：一句我查一下，加一个 tool_use。stop_reason 是 tool_use，它明明在等你。"
+        },
+        {
+          "id": "broken-03",
+          "text": "可你的循环只问了一句：有文字吗？有。于是 break。那个 tool_use 孤零零挂在历史里，没人理它。"
+        },
+        {
+          "id": "broken-04",
+          "text": "用户的聊天框里，只有那句我查一下，工具从头到尾没被调用过。所以谜底是：它没查，它只是说了一句要去查。"
+        },
+        {
+          "id": "broken-05",
+          "text": "切到第二条线，改成按 stop_reason 判断。同一个响应，这回循环看到 tool_use，不 break，把工具跑了，结果交回去。"
+        },
+        {
+          "id": "broken-06",
+          "text": "第二轮，Claude 有了天气，stop_reason 变成 end_turn，循环才收工。用户收到：明天晴，不用带伞。这种 bug 不报错也不崩，日志里干干净净。你只会从用户那里听到：它说查一下，然后就没有然后了。"
+        }
+      ]
+    },
+    {
+      "id": "otherexits",
+      "title": "循环的三个出口",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "otherexits-01",
+          "text": "循环有出口，可出口不止一个，也不是每个出口都意味着成功。屏幕上是刚才那个循环，我们数数它有几扇门。"
+        },
+        {
+          "id": "otherexits-02",
+          "text": "第一扇门，end_turn，Claude 说答完了。这是你最希望走的一条，把最后那条消息里的文字交给用户。"
+        },
+        {
+          "id": "otherexits-03",
+          "text": "第二扇门，是 stop_reason 既不是 tool_use，也不是 end_turn。一个 break 把它们全兜走了，可每一种的处理办法不一样，点开这一格看。"
+        },
+        {
+          "id": "otherexits-04",
+          "text": "max_tokens，话被你设的上限截断了。办法是调高 max_tokens，或者接着续写。要是截在 tool_use 块中间，那个调用不完整，要调高上限重新请求。"
+        },
+        {
+          "id": "otherexits-05",
+          "text": "refusal，Claude 拒绝回答。它是正常的 200 响应，不是报错。读 stop_details，再决定要不要换一个模型重试。"
+        },
+        {
+          "id": "otherexits-06",
+          "text": "pause_turn 只出现在用了 server tool 的时候。Anthropic 那边的循环跑到了迭代上限，默认十次。把返回的内容原样当 assistant 消息再发一遍，它就接着干。"
+        },
+        {
+          "id": "otherexits-07",
+          "text": "第三扇门不在 stop_reason 里，在你自己的计数上：轮数跑满，或者预算花光。就是循环里的 else，下一页专门讲。考试问循环怎么退出，别只答 end_turn。"
         }
       ]
     },
@@ -249,20 +535,32 @@
       "segments": [
         {
           "id": "runaway-01",
-          "text": "第二件事，什么时候停。停止原因是 tool use 就再来一轮，不是就停。可光有这条还不够。"
+          "text": "回头看循环里的 for。要是没有它，一个一直出错的工具，会把循环带到哪里去？点运行，看右边的数字。每转一轮，就是一次请求，一笔账。"
         },
         {
           "id": "runaway-02",
-          "text": "你点运行，看看一个一直失败的工具，会把它带到哪里去。"
-        },
-        {
-          "id": "runaway-03",
           "text": "看见没有，它真的很努力，努力地花你的钱。",
           "tone": "humor"
         },
         {
+          "id": "runaway-03",
+          "text": "它为什么转圈？一种是工具一直报错，信息只有 failed，Claude 不知道改什么，只好拿差不多的参数再试。"
+        },
+        {
           "id": "runaway-04",
-          "text": "现在把最大轮数打开，再跑一次。到点就停，留一条日志，老实告诉用户没处理完。预算上限也是同样的道理。"
+          "text": "另一种更隐蔽。库存工具查不到商品，返回空列表，却没说没有这条记录。Claude 分不清是真没有，还是没查到，只好再查。"
+        },
+        {
+          "id": "runaway-05",
+          "text": "现在打开最大轮数，设成五轮，再跑一遍。到第五轮，循环自己停下来。到顶别悄悄结束。留一条日志，写清跑了几轮、最后一次调用和最后一个错误，再老实告诉用户：这个问题我没处理完。"
+        },
+        {
+          "id": "runaway-06",
+          "text": "最大轮数管一个任务转几圈，预算管它最多花多少钱。有的任务每圈很便宜，却转几百圈，所以两个都要有。"
+        },
+        {
+          "id": "runaway-07",
+          "text": "不过光加上限只是止血，病根还在。回去翻 trace，找它从第几轮开始重复，那一轮的工具结果多半就是原因。"
         }
       ]
     },
@@ -273,7 +571,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "来看一段真实会碰到的 trace。十五轮了，它还在调同一个查询工具，参数几乎一样。先改哪里？"
+          "text": "来看一段你真会碰到的 trace。十五轮了，它还在调同一个查询工具，参数几乎一样。"
+        },
+        {
+          "id": "check-02",
+          "text": "四个办法摆在这里，你想一想，哪一个不靠模型自觉，到点就一定能把它停住？"
         }
       ],
       "practice": {
@@ -284,7 +586,7 @@
             "text": "对，先把闸装上。止住以后再往下查：工具是不是返回了一个空结果，却没说清“没有这条记录”？它以为没查到，才会一直查。"
           },
           "wrong:model": {
-            "text": "换更大的模型，它也许少转几圈，也许照样转。我们要的是到点一定停。"
+            "text": "换更大的模型，它也许少转几圈，也许照样转。我们要的是到点一定停，这一项给不了这个保证。"
           },
           "wrong:ask": {
             "text": "写一句“请高效一点”，只是拜托它。它这次听了，下次呢？要一个不靠它自觉的办法。"
@@ -293,7 +595,7 @@
             "text": "工具删了，它确实不转了，可它也查不了东西了。把能力砍掉不算修好。"
           },
           "other": {
-            "text": "差一点。想想刚才那个开关，打开以后是什么把它拦住的？"
+            "text": "差一点。想想刚才那个开关，打开以后，是什么把它拦住的？"
           },
           "revealed": {
             "text": "答案是 D，给循环加最大轮数和预算，到了就停。它是四个里唯一不靠模型自觉的。"
@@ -308,19 +610,104 @@
       "segments": [
         {
           "id": "demo-01",
-          "text": "我先跑一遍好的。问题是，明天去布里斯班出差，要不要带伞？它要天气，我执行，结果交回去，它说不用带。"
+          "text": "现在看我来跑，同一个问题跑三遍。第一遍是好的：明天去布里斯班出差，要不要带伞？"
         },
         {
           "id": "demo-02",
-          "text": "然后我故意弄坏它。终止条件改成“响应里有文字就结束”。同一个问题再来一遍。"
+          "text": "第一轮，stop_reason 是 tool_use，要查布里斯班。我这边的工具是假的，直接返回晴，24 度。"
         },
         {
           "id": "demo-03",
-          "text": "它先说了一句“我查一下”，后面紧跟着一块 tool use。循环看见文字，收工了。用户拿到的就是那句“我查一下”。"
+          "text": "第二轮，Claude 拿到天气，stop_reason 变成 end_turn，说：明天晴，不用带伞。跑通了。"
         },
         {
           "id": "demo-04",
-          "text": "再坏一次，把 id 写错一位。这回 API 直接报错，说找不到对应的调用。这种响亮的错，反而是好错。"
+          "text": "第二遍，我把终止条件改成有文字就结束。它说了句我查一下，循环就收工，工具一次也没跑。"
+        },
+        {
+          "id": "demo-05",
+          "text": "第三遍，把 id 写错一位。Claude 给的是 toolu_01，我交回去的写成了 toolu_10。API 直接报 400，说有 tool_use 的 id 没找到 tool_result。这种报错很响，反而好改。"
+        }
+      ]
+    },
+    {
+      "id": "runner",
+      "title": "SDK 有现成的循环",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "runner-01",
+          "text": "写到这儿你可能觉得，这十几行每个项目都要抄一遍，太累了。所以官方 SDK 里有个 tool runner，替你写这个循环。"
+        },
+        {
+          "id": "runner-02",
+          "text": "它替你执行工具、整理 tool_result、接上历史、发下一轮，直到 Claude 不再要工具。官方文档建议，大多数场景直接用它，不过它现在还是 beta。"
+        },
+        {
+          "id": "runner-03",
+          "text": "想自己管审批、日志和终止的时候，就自己写。比如发邮件之前要停下来让人点头，或者每一轮都要写进你们的记录。"
+        },
+        {
+          "id": "runner-04",
+          "text": "还有个最实际的原因：考试给你的是 trace，不是 SDK 调用。你得知道框架底下这十几行在做什么，才判断得出哪一轮出了问题。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：读 trace",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "来看一道考试会出的题。材料是一段 trace：库存查询 agent，用户问 B-200 还有没有货。每一行是一轮，左边是调用，右边是工具返回的内容。"
+        },
+        {
+          "id": "exam-02",
+          "text": "第 1 轮，查 B-200，工具返回一个空列表。它没说没有这个型号，也没说库房查不到，只是什么都没有。"
+        },
+        {
+          "id": "exam-03",
+          "text": "第 2 轮，Claude 加上 warehouse 等于 all，再查一次，还是空列表。这一步很合理，换作是你，也会换个角度再试。"
+        },
+        {
+          "id": "exam-04",
+          "text": "从第 3 轮开始不对了。参数和第 2 轮一字不差，结果也一字不差，一直到第 12 轮都是复制粘贴。点第 3 轮，看批注。"
+        },
+        {
+          "id": "exam-05",
+          "text": "读 trace 要先找到第一次重复的那一轮，再往回看，是什么让它觉得要再试。答案在第 1 轮：一个没有任何解释的空列表。题干会问英文的 the cause，意思是原因，别急着选加上限的那一项。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "四个选项，一个一个讲，点左边就能看。题目问的是：哪个改动处理了转圈的原因，而不是把它拦住。"
+        },
+        {
+          "id": "options-02",
+          "text": "A，加五轮上限。看着对，上限确实重要。可它只是让转圈早点结束，第 1 轮的空列表还在，用户拿到的仍是没处理完。这是止血，不是治病。"
+        },
+        {
+          "id": "options-03",
+          "text": "B，在 system prompt 里叮嘱它别重复调用。这是拜托，不是控制。它重复，是因为不知道答案，叮嘱解决不了不知道。"
+        },
+        {
+          "id": "options-04",
+          "text": "D，再加一个同样用途的库存工具。听上去多一条路，可两个工具读同一份数据，一样返回空列表。多出来的只是一个会被选错的工具。"
+        },
+        {
+          "id": "options-05",
+          "text": "剩下 C。让工具明确回答：没有 B-200 这条库存记录。Claude 读到，就知道这是答案，能向用户如实说没有。这才碰到病根。"
+        },
+        {
+          "id": "options-06",
+          "text": "以后遇到这类题，先问选项管的是何时停，还是为什么转。"
         }
       ]
     },
@@ -331,11 +718,15 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你了。先在页面上把骨架搭好：五行，按顺序排；再定什么时候继续，交回去要带什么，到了上限怎么说。"
+          "text": "现在你来动手。先在页面上搭骨架：五步按顺序排，再定什么时候继续、交回去带什么、工具出错交什么、到上限怎么说。"
         },
         {
           "id": "practice-02",
-          "text": "搭好以后复制带走，用 Python 或者 TypeScript 写出来，配一个假的天气工具。跑通了，再故意弄坏两次，读一读报错。我等你。"
+          "text": "搭好复制带走，用 Python 或 TypeScript 写出来，配一个假的天气工具，最大 5 轮。跑通以后故意弄坏两次：一次把终止条件改成有文字就结束，一次把 id 写错一位，读读报错怎么说。"
+        },
+        {
+          "id": "practice-03",
+          "text": "做对的标准是：好版本拿到用了天气的回答；坏版本你说得出是哪一行让它提前退出；id 写错时，你看到了 400。"
         }
       ],
       "practice": {
@@ -343,16 +734,19 @@
         "kind": "task",
         "feedback": {
           "correct": {
-            "text": "骨架有了。写成代码跑一遍，再做那两次破坏：终止条件改错一次，id 写错一次。亲眼看过它坏，你考场上一眼就认得出来。"
+            "text": "骨架有了。写成代码跑一遍，再做那两次破坏：终止条件改错一次，id 写错一次。亲眼看过它坏，你在考场上一眼就认得出来。"
           },
           "wrong:order": {
             "text": "顺序不对。先请求，再把 assistant 消息存起来，然后才是看停止原因、执行工具、交结果。"
           },
           "wrong:cond": {
-            "text": "这个条件会在它刚开口的时候就收工，或者根本停不下来。想想昨天那个字段。"
+            "text": "这个条件会在它刚开口的时候就收工，或者根本停不下来。想想前面那个字段，它是模型自己报的。"
           },
           "wrong:carry": {
             "text": "多了或者少了。assistant 消息要原样留着，每个调用都要有自己的结果，id 要用它给的那个。"
+          },
+          "wrong:err": {
+            "text": "空字符串和不交，都让 Claude 无从判断。要交回 tool_result，把 is_error 设成 true，写清哪里错、可以怎么改。"
           },
           "wrong:limit": {
             "text": "用户看了这句，知道发生了什么吗？写一句老实话：没处理完，接下来怎么办。"
@@ -361,27 +755,51 @@
             "text": "再对照一下刚才那个来回，走到哪一步了？"
           },
           "revealed": {
-            "text": "你看我这一份。五步排好，按 stop_reason 判断，原样带回去，到上限就说没处理完。照着它写你的代码。"
+            "text": "你看我这一份。五步排好，按 stop_reason 判断，原样带回去，出错就交 is_error，到上限就说没处理完。照着它写你的代码。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "三个循环，找坏的那行",
+      "id": "traps",
+      "title": "现象连到哪一行",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三个循环，每个坏了一行。第一个，有文字就结束。刚才演示过，用户只会看到“我查一下”。"
+          "id": "traps-01",
+          "text": "这一页换个玩法。我给你一个现象，你去循环里找，是哪一行造成的。每个现象对应一个差不多的循环，里面有一行写歪了。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二个，一个没有尽头的循环。它总有一天会转圈，问题只是哪一天，花多少钱。"
+          "id": "traps-02",
+          "text": "第一个现象：用户只收到一句我查一下，没有下文。哪一行在替 Claude 决定收工？"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三个，存历史的时候只留了文字，把 tool use 扔了。下一轮结果就对不上号，请求会被退回来。"
+          "id": "traps-03",
+          "text": "是 if has_text 那一行。该看 stop_reason，却去看有没有文字，工具还没跑，循环就走了。"
+        },
+        {
+          "id": "traps-04",
+          "text": "第二个现象：API 报错，说有 tool_use 的 id 后面没找到 tool_result。哪一行让结果少了一个？"
+        },
+        {
+          "id": "traps-05",
+          "text": "是只跑 calls 第 0 个的那一行。Claude 发来两个调用，你只回了一个，另一个没有回执，请求就被退回。"
+        },
+        {
+          "id": "traps-06",
+          "text": "第三个现象：半夜账单报警，同一个工具被调了几十次。哪一行没有给循环设尽头？"
+        },
+        {
+          "id": "traps-07",
+          "text": "是 while True 那一行。没有 MAX_TURNS，也没有预算，工具一直出错，它就一直转。"
+        },
+        {
+          "id": "traps-08",
+          "text": "第四个现象最阴：一个错都没报，可答案把悉尼的雨安在了布里斯班头上。哪一行把结果和调用配错了？"
+        },
+        {
+          "id": "traps-09",
+          "text": "是把结果倒过来配的那一行。两个 id 都真实存在，API 看不出毛病。以后线上出怪事，先把现象对到循环的某一行，多半就能找到。"
         }
       ]
     },
@@ -392,19 +810,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "带走三句话。第一句，一个来回：它要工具，你执行，结果按 id 交回去，assistant 消息原样带上。"
+          "text": "回到出口那张图。请你指着它，说出三个出口各在哪。一个在 end_turn，一个在其它 stop_reason，一个在轮数和预算。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，停止原因是 tool use 就继续，再加最大轮数和预算。"
+          "text": "说不出来就翻回去再看一遍。三个出口认得清，今天最核心的东西你就拿到了。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，“有文字就结束”是经典 bug，别踩。"
+          "text": "再回头看开场的问题：它到底查了没有？没有。它只说了一句我查一下，你的循环就把这句话当成了答案。"
         },
         {
           "id": "wrap-04",
-          "text": "下课前五道小题。明天我们踩一脚刹车，聊聊什么时候根本不该用 agent。"
+          "text": "今天你拿到的，是一个会对号、会报错、停得下来的循环。明天我们退一步，聊聊什么时候根本不该用 agent，什么时候一个固定的流程就够了。"
         }
       ]
     }

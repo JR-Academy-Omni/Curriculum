@@ -8,11 +8,11 @@ export const EMAILS = [
 ];
 
 export const STATIONS = [
-  { name: "开通账号", who: "匠人", big: "7 到 10 天", note: "公司域名要先登记，今天就开始办" },
+  { name: "开通账号", who: "匠人", big: "7 到 10 天", note: "域名没登记要联系官方处理，今天就开始办" },
   { name: "点 Register", who: "你", big: "Register", note: "在 Partner Academy 打开 CCDV-F 的认证页" },
-  { name: "核对资料", who: "你", big: "姓名一字不差", note: "照着考试那天要带的证件核对" },
+  { name: "核对资料", who: "你", big: "姓名一字不差", note: "和考试当天要带的证件完全一样" },
   { name: "去 Pearson", who: "你", big: "Continue to Pearson", note: "点这个按钮，跳到约考的网站" },
-  { name: "选日期", who: "你", big: "线上，或考场", note: "再挑日期和时间" },
+  { name: "选日期", who: "你", big: "线上，或考场", note: "再挑日期和时间，想好改期的时限" },
   { name: "结账", who: "你", big: "考试费另付", note: "直接付给官方，价格以结账页面为准" }
 ];
 

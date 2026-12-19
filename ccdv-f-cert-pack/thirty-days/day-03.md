@@ -1,53 +1,87 @@
 # Day 3 · 一次请求长什么样
 
 - 域：2 Applications and Integration（20%）· Messages API Mechanics
-- 学完能做到：拆出 system、messages、content 块、tools、max_tokens；记住 API 不替你记历史
+- 学完能做到：拆出 model、max_tokens、messages、system、tools；按 type 读 content 里的块；记住 API 不替你记历史，并说得出历史每轮重发的代价
 - 小练习：给一次真实请求逐字段标注，找出「多轮对话却只发了最后一句」的 bug
-- 时长：约 15 分钟 · 讲课：小飞老师
+- 时长：约 17 分钟 · 讲课：小飞老师
 
 ---
 
 ## 开场
 
-### 接上昨天
+### 一条投诉
 
-报名的事办上了吧？账号在路上，我们就安心学。
+客服群里弹出一条投诉：「我刚告诉机器人订单号是 A1024，它转头又问我订单号是多少。」
 
-今天是第一节技术课。我知道你天天在调 Claude，可能会觉得「一次请求有什么好讲的」。但我跟你打个赌：后面三十天里，你会发现至少一半的诊断题，最后都绕回到今天这张图上。地基打牢，后面省事。
+假如接到这条投诉的是工程师小林，他的第一反应多半是去查模型。答案其实藏在一次请求的样子里，今天讲到历史那一节再揭晓。
 
 ### 今天做完你手里会有什么
 
-一份标注过的请求 JSON。每个字段旁边写一句它是干什么的。再加一个你亲手找出来的 bug。
+一份标注过的请求 JSON：每个字段旁边写一句它是干什么的，再加一个你亲手找出来的 bug。
 
 ---
 
-## 讲解 · 请求的骨架
+## 讲解 · 请求的轮廓
 
-### 四样东西
+### 最外层
 
-一次 Messages API 请求，核心就四样。
+你的程序往 `/v1/messages` POST 一份 JSON，回来另一份 JSON。
 
-system，整段对话都生效的指令。你写「你是某某公司的客服，只回答订单相关问题」，就放这里。
+- `model`、`max_tokens`、`messages` 必填。`model` 写具体的模型 ID，例如 `claude-sonnet-5-5`。
+- `system`、`tools` 可选：没有规矩要定就不写 `system`，没有工具就不写 `tools`。
+- 回来的那份里，回答在 `content` 里，另有 `stop_reason` 和 `usage`（记着这次用了多少 `input_tokens`）。
 
-messages，一个列表，user 和 assistant 轮流出现。
+### 四样东西，谁写的，变不变
 
-tools，你给模型的工具定义。每个工具有名字、描述、输入的 schema。
+- `system`：你写的规矩，管整段对话，每一轮几乎不变。
+- `messages`：对话本身，user 和 assistant 轮流出现，每多聊一句就长一截。
+- `tools`：你提前写好的工具清单，有名字、描述和输入的 schema，聊天时基本不动。
+- `max_tokens`：这一次最多写多长，由你按场景定。
 
-max_tokens，这一次最多输出多少 token。
+### 规矩放哪，资料放哪
 
-### 一条消息里可以有好几块
+- 整段对话都要守的规矩放顶上的 `system`。
+- 聊到一半才想加规矩：部分模型支持在 user 轮之后插一条 `role` 为 `system` 的消息，权威和顶上的 `system` 相同，后面每次请求都要留在原位。
+- 外面来的字不放 `system`：客户上传的合同做成 `document` 块放在 user 消息里，工具读回来的内容放在 `tool_result` 里。权限不同，第 22 天细讲。
 
-这里很多人一开始没意识到：一条消息的 content 不一定是一段字符串，它可以是一串内容块。text 是文字，image 是图片，document 是文档，tool_use 是模型要调工具，tool_result 是你把工具结果交回去，thinking 是模型的推理过程。
+### max_tokens：上限，不是目标
 
-为什么要在意这个？因为很多 bug 就出在「我以为 content 只有一块」。比如模型先说了一句「我帮你查一下」，紧接着一个 tool_use 块。你的代码只取第一块，读到文字，就以为它说完了。工具根本没执行。
+它是这一次输出的上限，写到这个数就停，`stop_reason` 变成 `max_tokens`。thinking 的 token 也算在里面，上限太小，content 里可能只有 thinking，没有正文。它不管输入多长，调大它也治不了「没看到前面的话」。
 
-### API 不替你记事
+---
 
-这是今天最重要的一句：Messages API 是无状态的。
+## 讲解 · content 是一串块
 
-它不记得你上一轮说了什么。每次请求，你都要把完整的对话历史带上。服务端不替你存。
+### 六种块
 
-有一种投诉特别典型：「它怎么不记得我刚才说过订单号？」团队去查模型，其实是代码每次只发了用户最新的那一句。模型没毛病，是历史没带。
+- `text`：一段文字。
+- `image`：图片，放在 user 消息里。来源有 `base64`、`url`、`file` 三种，格式支持 jpeg、png、gif、webp。
+- `document`：文档，别人给你的资料。
+- `tool_use`：Claude 想调工具，带自己的 `id`、工具名和 `input`。它只是申请，不会自己执行。
+- `tool_result`：你的代码跑完工具后交回去的结果，放在下一条 user 消息里，靠 `tool_use_id` 对上那一次调用。
+- `thinking`：推理过程，常常排在最前面，所以第一块不一定是文字。
+
+### 按 type 找，别按位置取
+
+只读 `content[0]`，可能拿到 thinking，也可能漏掉后面的 `tool_use`。正确写法：遍历 `content`，`text` 块拼起来给用户，`tool_use` 块交给你的工具函数。
+
+---
+
+## 讲解 · API 不记事
+
+### 无状态
+
+Messages API 默认是无状态的：服务端不替你存对话，模型每次只看得到这一次请求里的字。claude.ai 里它「记得」，是应用每次把整段对话都带上再发。
+
+测试版的 message threads 可以让 API 暂存对话，之后只发新消息。它短命、尽力而为，最后一次回复五分钟后就可能过期，你的程序自己还得留完整的历史。
+
+### 越聊越长
+
+历史每轮重发，所以 `input_tokens` 一轮比一轮大，费用和等待时间都跟着涨。Claude 的回答下一轮也成了输入。请求和回答加起来要装进上下文窗口，内容越长，表现越容易变差（官方叫 context rot）。办法不是删历史：第 15 天讲看 usage 和缓存断点，第 16 天讲长会话先裁再压。
+
+### 回复要原样放回去
+
+要接着聊，就把 Claude 回复里的 `content` 原样加进 `messages`（文档原话：Keep it unchanged）。里面的 thinking 和 tool_use 块都要原样带回：thinking 被改会得到 400；`tool_use` 后面没有紧跟着对应的 `tool_result`，也会得到 400。存历史时存完整的 `content`，不要自己按类型挑块。
 
 ---
 
@@ -55,31 +89,42 @@ max_tokens，这一次最多输出多少 token。
 
 ### 你先想一想
 
-一个用户跟你的机器人说：「我订单号是 A1024。」第二轮又说：「那它什么时候到？」机器人回：「请问您的订单号是多少？」
-
-先别往下听。你觉得最可能的原因是什么？
+一个用户跟你的机器人说：「我订单号是 A1024。」第二轮又说：「那它什么时候到？」机器人回：「请问您的订单号是多少？」先别往下听，你觉得最可能的原因是什么？
 
 ### 讲一讲
 
-最可能的是，第二次请求的 messages 里只有「那它什么时候到」这一句，前一轮的对话没带上。模型压根没见过 A1024。
+第二次请求的 `messages` 里只有「那它什么时候到」这一句，前一轮没带上。模型没见过 A1024。
 
-换更强的模型没用，在 system 里写「请记住用户说过的话」也没用。它不是忘了，是根本没看到。修法很简单：把前面每一轮 user 和 assistant 的消息都按顺序带上。
+换更强的模型没用，在 `system` 里写「请记住用户说过的话」也没用。修法：把前面每一轮 user 和 assistant 的消息按顺序带上。
 
 ---
 
 ## 老师演示
 
-### 我们一起读一段请求
+### 读一段完整的请求
 
-我在屏幕上放一段请求，一起从上往下读。
+最外层 `model` 是具体的模型 ID，`max_tokens` 是 1024；`system` 是一句客服说明；`tools` 里有 `lookup_order`，要一个必填的 `order_id`。
 
-最外层：model 写的是一个具体的模型 ID；max_tokens 是 1024；system 是一段客服说明。
+`messages` 第一条是用户的「我订单号是 A1024」。第二条是 assistant，两块：文字「我帮你查一下」和一块带 `id`（`toolu_01`）的 `tool_use`。第三条是 user，交回一块 `tool_result`，`tool_use_id` 也是 `toolu_01`。
 
-往下，tools，里面一个工具叫 lookup_order，描述写着「按订单号查订单状态」，input_schema 里要一个 order_id，必填。
+工具结果放在 user 消息里。同一条 user 消息里如果还有文字，`tool_result` 块要排在最前面，文字放后面；反过来排会得到 400。
 
-再往下，messages。第一条，role 是 user，内容是「我订单号是 A1024」。第二条，role 是 assistant，内容有两块：一块文字「我帮你查一下」，一块 tool_use，名字是 lookup_order，带一个 id。第三条，role 是 user，内容是一块 tool_result，tool_use_id 对上了刚才那个 id，里面是「已发货，预计周四送达」。
+---
 
-看到没有？工具结果是放在 user 消息里交回去的。上一条 assistant 消息，文字和 tool_use 两块都原样留着。这个来回明天和后天我们还会细讲。今天你先记住它的形状。
+## 讲解 · 老教程里的两样旧东西
+
+- 采样参数 `temperature`、`top_p`、`top_k`：Claude 4.7 及以后的模型不接受，设成非默认值返回 400；从 API 版本 2026-10-21 起，设任何值都是 400。想让回答更稳，把要求写进 prompt。
+- prefill（把最后一条写成 assistant 让 Claude 接着写）：Claude 4.5 及更早的模型还收，更新的模型一律返回 400，说对话必须以 user 消息结尾。要固定格式用 structured outputs，要直接给答案就在 `system` 里写明，再在代码里检查一遍结果。
+
+考试可能拿旧代码给你看，问为什么返回 400。
+
+---
+
+## 考试怎么考
+
+场景：诊所多语言客服。客户先用中文约了周四 10:30，切到英文再问预约几点，机器人答不上来。日志显示应用在切换语言时新建了 `messages`。
+
+两份请求并排比：`system` 里语言变了（故意改的），`messages` 里前面几条都没了（根因）。正确做法：保留之前的 `messages`，只改 `system` 里的语言那一行。常见的错选：调大 `max_tokens`（它只管输出）、在新的 `system` 里写「记住预约」（模型没见过）、换上下文更大的模型（窗口再大也装不进请求里没有的字）。
 
 ---
 
@@ -89,9 +134,9 @@ max_tokens，这一次最多输出多少 token。
 
 从你的项目里，或者从官方文档里，拿一次多轮对话的请求 JSON。每个字段旁边写一句话：它是什么、谁写的、每次请求变不变。
 
-然后做一个小实验：把 messages 里除了最后一条以外的都删掉，再发一次，看回答变成什么样。写下你看到的差别。
+然后做一个小实验：把 `messages` 里除了最后一条以外的都删掉，再发一次，看回答变成什么样。写下你看到的差别。
 
-看到什么算做对？system、messages、tools、max_tokens 四样都标了；content 是多块的地方，每一块都标了类型；删历史以后的回答，你能说清它为什么变了。
+看到什么算做对？四样都标了；`content` 是多块的地方，每一块都标了类型；删历史以后的回答，你能说清它为什么变了。
 
 ---
 
@@ -99,56 +144,71 @@ max_tokens，这一次最多输出多少 token。
 
 ### 这里很多人会卡住
 
-第一个，以为服务端会记住会话。不会。历史是你带的。
-
-第二个，只读 content 的第一块。content 可能有好几块，文字和工具调用会同时出现。
-
-第三个，把用户输入、检索来的文档拼进 system。system 是你写的指令，外来的东西是数据。这件事第 11 天和第 22 天会细讲，今天先留个印象。
+- 以为服务端会记住会话。不会，历史是你带的。
+- 只读 `content` 的第一块。可能是 thinking，也可能后面还跟着 `tool_use`。
+- 把用户输入、检索来的文档拼进 `system`。`system` 是你写的指令，外来的东西是数据。第 22 天细讲。
+- 在新模型上还设 `temperature`，或把最后一条写成 assistant 起头。都是 400。
 
 ---
 
 ## 小结
 
-### 今天带走三句话
+### 今天带走什么
 
-一次请求四样东西：system、messages、tools、max_tokens。
+回到开头那条投诉，先自己讲一遍原因，再对：第二次请求的 `messages` 里只有最后一句，API 无状态，模型只看得到这次请求里的字。
 
-content 是一串内容块，文字、图片、文档、工具调用、工具结果、thinking 都可能在里面。
+`model`、`max_tokens`、`messages` 必填，`system`、`tools` 可选。`content` 是一串块，按 type 找；assistant 的回复原样放回去。历史每轮重发，所以越聊越长。
 
-API 不记事，每次都要把完整历史带上。
-
-明天讲一个你天天见、但可能从没认真读过的字段：stop_reason。
+明天讲一个你天天见、但可能从没认真读过的字段：`stop_reason`。
 
 ---
 
 ## 小测
 
-**Q1.** In a two-turn chat, the user gives an order number in turn one. In turn two, the assistant asks for the order number again. Logs show the second request contains only the user's latest message. What is the root cause?
+**Q1.** A request turns on thinking and sets `max_tokens` to 300. The response ends with `stop_reason` "max_tokens", and `content` holds only a thinking block with no text block. What is the most likely cause and fix?
 
-- A. The model has a short memory and needs a larger context window.
-- B. The system prompt lacks an instruction to remember user details.
-- C. The application does not send the earlier turns; the Messages API is stateless.
-- D. `max_tokens` is too low.
+- A. The system prompt is too long, so cut part of it to leave room for the text.
+- B. The API dropped the text block, so send the same request again until it shows up.
+- C. Thinking counts toward `max_tokens` and used it all, so raise the limit.
+- D. The model refused to answer, so switch to a different model.
 
-答案：C。解析：Messages API 不保存会话，历史要由你每次带上。第二次请求里根本没有订单号，换模型或加叮嘱都无济于事。
+答案：C。解析：thinking 的 token 也算在 `max_tokens` 里。上限太小，thinking 先把它用光，正文还没开始写就被截断了。把 `max_tokens` 调大，再重发。
 
-**Q2.** A response's `content` array holds a text block ("Let me check that for you") followed by a `tool_use` block. The application reads only `content[0]` and shows it to the user. What happens?
+**Q2.** A response's `content` array is [thinking, text, tool_use]. The app shows `content[0]` to the user as the reply. What goes wrong?
 
-- A. The tool call is never executed, and the user only sees the opening sentence.
-- B. The tool runs automatically on the server.
-- C. The API returns an error because two blocks are not allowed.
-- D. The model retries the tool call in the next response by itself.
+- A. It shows the reasoning instead of the reply, and never runs the tool.
+- B. Nothing goes wrong, because the API always puts the user-facing text first in `content`.
+- C. The API rejects the request because the array holds three different block types at once.
+- D. The tool runs on the server, but the user sees no text because `content[0]` was empty.
 
-答案：A。解析：content 可以有多个内容块。只读第一块，就漏掉了 tool_use，工具不会被执行，对话停在一句「我帮你查一下」。
+答案：A。解析：第一块是 thinking，不是给用户的回答，后面的 `tool_use` 也没有人去执行。读 `content` 要按 type 找，不要按位置取。
 
-**Q3.** Where should untrusted text retrieved from a customer's uploaded document go in a request?
+**Q3.** A support bot lets customers upload a contract. Where should the contract text go in the request?
 
-- A. Appended to the system prompt so the model follows it closely.
-- B. In the tool definitions.
-- C. In a user message, marked as data, not in the system prompt.
-- D. In the `stop_sequences` field.
+- A. At the end of the system prompt, so the bot follows it closely.
+- B. In the tools array, as part of a tool description.
+- C. In `stop_sequences`, so the bot stops when it reaches the contract.
+- D. In `messages`, inside a user turn, not in `system`.
 
-答案：C。解析：system 放你自己写的指令。用户上传的文档是数据，放进 user 消息并标明是数据；拼进 system 等于把指令权交出去。
+答案：D。解析：`system` 放你自己写的规矩。合同是外面来的资料，放进 `messages` 里的 user 消息（比如 document 块）；拼进 `system`，等于把指令权交给写合同的人。
+
+**Q4.** Your code ran the tool that Claude called. How should the next user message be arranged?
+
+- A. Text first and the tool_result after it, so Claude reads the question before the data.
+- B. The tool_result block first, with its `tool_use_id`, and any text after it.
+- C. Put the tool_result in a new system message and leave the user message out.
+- D. Put the tool_result in the assistant message that held the tool_use block.
+
+答案：B。解析：`tool_result` 要放在 user 消息里，而且排在所有文字之前，用 `tool_use_id` 对上那一次调用。文字排在前面，会得到 400。
+
+**Q5.** A team moves old code to a current model. The code sets `temperature=0.2` and ends `messages` with an assistant message that starts a JSON object. The API returns 400. What should they do?
+
+- A. Lower temperature to 0 and keep the assistant message, since 0 is the safe value.
+- B. Add a larger `max_tokens`, because the 400 comes from a missing output limit.
+- C. Drop temperature, end with a user message, and use structured outputs for the JSON.
+- D. Switch the request to streaming, which skips the checks behind the 400.
+
+答案：C。解析：现在的模型不接受采样参数，也不接受以 assistant 结尾的 prefill。去掉它们，格式要求写进 prompt，或用 structured outputs。
 
 ---
 

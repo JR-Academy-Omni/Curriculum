@@ -4,7 +4,7 @@
   "course": "30 天突破 CCDV-F",
   "lesson": "Day 3 · 一次请求长什么样",
   "teacher": "xiaofei",
-  "durationMin": 15,
+  "durationMin": 17,
   "voiceStatus": "script-only",
   "voice": {
     "provider": "volcengine-doubao-tts-2",
@@ -17,165 +17,165 @@
   },
   "summary": {
     "takeaways": [
-      "一次请求四样东西：system、messages、tools、max_tokens",
-      "content 是一串内容块，文字和工具调用会挨着出现，每一块都要读",
-      "API 不替你记历史，每次请求都要把完整对话带上"
+      "model、max_tokens、messages 必填，system 和 tools 可选",
+      "content 是一串块，按 type 找；assistant 的回复要原样放回去",
+      "API 是无状态的：每次带完整历史，所以越聊越长"
     ],
     "quiz": [
       {
-        "id": "q1-cost",
-        "slideId": "history",
-        "question": "A chat app sends the full history every turn. A developer wants to send only the newest message because \"the server already has the rest.\" What is wrong with this?",
-        "questionZh": "聊天应用每轮都发完整历史。有人想只发最新一句，说“前面的服务端都有”。错在哪？",
+        "id": "q1-thinking",
+        "slideId": "maxtokens",
+        "question": "A request turns on thinking and sets max_tokens to 300. The response ends with stop_reason \"max_tokens\", and content holds only a thinking block with no text block. What is the most likely cause and fix?",
+        "questionZh": "请求开了 thinking，max_tokens 设成 300。响应的 stop_reason 是 max_tokens，content 里只有一块 thinking，没有 text。最可能的原因和修法是什么？",
         "options": [
           {
             "id": "a",
-            "label": "Nothing; the server restores the earlier turns from the API key.",
-            "labelZh": "没错，服务端会按 API key 找回来。"
+            "label": "The system prompt is too long, so cut part of it to leave room for the text.",
+            "labelZh": "system 太长了，删掉一部分，给正文腾地方。"
           },
           {
             "id": "b",
-            "label": "It works only with streaming turned on.",
-            "labelZh": "只有开了流式才行。"
+            "label": "The API dropped the text block, so send the same request again until it shows up.",
+            "labelZh": "API 丢了 text 块，把同样的请求再发几次，直到它出现。"
           },
           {
             "id": "c",
-            "label": "The API keeps no conversation state, so the context is lost.",
-            "labelZh": "Messages API 不保存对话，Claude 只会看到孤零零一句。"
+            "label": "Thinking counts toward max_tokens and used it all, so raise the limit.",
+            "labelZh": "thinking 也算在 max_tokens 里，被它用光了，把上限调大。"
           },
           {
             "id": "d",
-            "label": "It works for up to ten turns.",
-            "labelZh": "十轮以内可以。"
+            "label": "The model refused to answer, so switch to a different model.",
+            "labelZh": "模型拒答了，换一个模型。"
           }
         ],
         "answer": "c",
-        "explanation": "默认情况下 Messages API 是无状态的，服务端没有“前面的”。只发最新一句，前面的内容对模型来说就不存在。想省钱，用后面要讲的缓存，不是删历史。",
-        "explanationEn": "By default the Messages API is stateless: there is no earlier conversation on the server. Dropping the history drops the context. To save money, cache the prefix instead."
+        "explanation": "thinking 的 token 也算在 max_tokens 里。上限太小，thinking 先把它用光，正文还没开始写就被截断了。把 max_tokens 调大，再重发。",
+        "explanationEn": "Thinking tokens count toward max_tokens. With a small limit, thinking uses it all before any text is written. Raise max_tokens and resend."
       },
       {
         "id": "q2-first-block",
-        "slideId": "blocks",
-        "question": "A response's content array holds a text block (\"Let me check that for you\") followed by a tool_use block. The application reads only content[0] and shows it to the user. What happens?",
-        "questionZh": "响应的 content 里有一块文字“我帮你查一下”，后面跟着一块 tool_use。程序只读 content[0] 就显示给用户。会怎样？",
+        "slideId": "readall",
+        "question": "A response's content array is [thinking, text, tool_use]. The app shows content[0] to the user as the reply. What goes wrong?",
+        "questionZh": "响应的 content 是 [thinking, text, tool_use]。程序把 content[0] 当回答显示给用户。会出什么问题？",
         "options": [
           {
             "id": "a",
-            "label": "The tool call is never executed.",
-            "labelZh": "工具没人执行。"
+            "label": "It shows the reasoning instead of the reply, and never runs the tool.",
+            "labelZh": "显示出来的是推理过程，不是回答，工具也没人跑。"
           },
           {
             "id": "b",
-            "label": "The tool runs automatically on the server.",
-            "labelZh": "工具会在服务端自动执行。"
+            "label": "Nothing goes wrong, because the API always puts the user-facing text first in content.",
+            "labelZh": "没问题，API 总是把给用户看的文字放在 content 最前面。"
           },
           {
             "id": "c",
-            "label": "The API rejects the response because two blocks are not allowed.",
-            "labelZh": "API 报错，不允许有两块。"
+            "label": "The API rejects the request because the array holds three different block types at once.",
+            "labelZh": "API 报错，因为数组里同时有三种不同的块。"
           },
           {
             "id": "d",
-            "label": "Claude repeats the call by itself.",
-            "labelZh": "Claude 自己会再调一次。"
+            "label": "The tool runs on the server, but the user sees no text because content[0] was empty.",
+            "labelZh": "工具在服务端跑了，可 content[0] 是空的，用户什么也看不到。"
           }
         ],
         "answer": "a",
-        "explanation": "content 可以有好几块。只读第一块就漏掉了 tool_use，你自己的工具没人去执行，对话停在“我帮你查一下”。",
-        "explanationEn": "Content can hold several blocks. Reading only the first one misses the tool_use block, so your tool never runs."
+        "explanation": "第一块是 thinking，不是给用户的回答，后面的 tool_use 也没有人去执行。读 content 要按 type 找，不要按位置取。",
+        "explanationEn": "The first block is thinking, not the reply, and the tool_use block is never run. Find blocks by type, not by position."
       },
       {
-        "id": "q3-document",
-        "slideId": "bones",
-        "question": "Where should text from a customer's uploaded document go in a request?",
-        "questionZh": "客户上传的文档内容，应该放在请求的哪里？",
+        "id": "q3-place",
+        "slideId": "system",
+        "question": "A support bot lets customers upload a contract. Where should the contract text go in the request?",
+        "questionZh": "客服机器人允许客户上传合同。合同的文字应该放在请求的哪里？",
         "options": [
           {
             "id": "a",
-            "label": "Appended to the system prompt so that it is followed closely.",
-            "labelZh": "拼到 system 后面，让模型照着做。"
+            "label": "At the end of the system prompt, so the bot follows it closely.",
+            "labelZh": "拼在 system 后面，让机器人照着做。"
           },
           {
             "id": "b",
-            "label": "In the tool definitions.",
-            "labelZh": "放进工具定义。"
+            "label": "In the tools array, as part of a tool description.",
+            "labelZh": "放进 tools 数组，当作工具描述的一部分。"
           },
           {
             "id": "c",
-            "label": "In stop_sequences.",
+            "label": "In stop_sequences, so the bot stops when it reaches the contract.",
             "labelZh": "放进 stop_sequences。"
           },
           {
             "id": "d",
-            "label": "In a user message, marked as data.",
-            "labelZh": "放进 user 消息，并标明是资料。"
+            "label": "In messages, inside a user turn, not in system.",
+            "labelZh": "放在 messages 里的 user 消息中，不放 system。"
           }
         ],
         "answer": "d",
-        "explanation": "system 放你自己写的指令。外面来的文字是资料，放进 user 消息并标明；拼进 system，等于把指令权交给了写文档的人。",
-        "explanationEn": "The system prompt is for your own instructions. Outside text is data: put it in a user message and label it, or its author gets to give instructions."
+        "explanation": "system 放你自己写的规矩。合同是外面来的资料，放进 messages 里的 user 消息（比如 document 块）；拼进 system，等于把指令权交给写合同的人。",
+        "explanationEn": "System holds your own rules. A contract is outside material: put it in a user message in messages. Putting it in system lets its author give instructions."
       },
       {
-        "id": "q4-result-role",
+        "id": "q4-order",
         "slideId": "demo",
-        "question": "Your code has just run lookup_order. In which message does the tool_result block go?",
-        "questionZh": "你的代码刚执行完 lookup_order。tool_result 这块要放进哪条消息？",
+        "question": "Your code ran the tool that Claude called. How should the next user message be arranged?",
+        "questionZh": "你的代码刚跑完 Claude 调用的工具。下一条 user 消息应该怎么排？",
         "options": [
           {
             "id": "a",
-            "label": "A new system message.",
-            "labelZh": "一条新的 system 消息。"
+            "label": "Text first and the tool_result after it, so Claude reads the question before the data.",
+            "labelZh": "文字在前，tool_result 在后，让 Claude 先读问题再读数据。"
           },
           {
             "id": "b",
-            "label": "The next user message, with its tool_use_id.",
-            "labelZh": "下一条 user 消息，并写上对应的 tool_use_id。"
+            "label": "The tool_result block first, with its tool_use_id, and any text after it.",
+            "labelZh": "tool_result 块排在最前面，带上 tool_use_id，文字放在它后面。"
           },
           {
             "id": "c",
-            "label": "The same assistant message that contained the call.",
-            "labelZh": "和调用同一条 assistant 消息。"
+            "label": "Put the tool_result in a new system message and leave the user message out.",
+            "labelZh": "把 tool_result 放进一条新的 system 消息，不发 user 消息。"
           },
           {
             "id": "d",
-            "label": "The tools list.",
-            "labelZh": "tools 列表里。"
+            "label": "Put the tool_result in the assistant message that held the tool_use block.",
+            "labelZh": "把 tool_result 放进含 tool_use 的那条 assistant 消息里。"
           }
         ],
         "answer": "b",
-        "explanation": "工具结果由你的代码交回去，所以放在 user 消息里，用 tool_use_id 对上那一次调用。",
-        "explanationEn": "Your code reports the result, so it goes into the next user message, with tool_use_id pointing at the call."
+        "explanation": "tool_result 要放在 user 消息里，而且排在所有文字之前，用 tool_use_id 对上那一次调用。文字排在前面，会得到 400。",
+        "explanationEn": "The tool_result goes in a user message, before any text, matched by tool_use_id. Text first returns a 400 error."
       },
       {
-        "id": "q5-max",
-        "slideId": "bones",
-        "question": "Which request field limits how many tokens Claude may write in this one response?",
-        "questionZh": "哪个字段限制 Claude 这一次最多能写多少 token？",
+        "id": "q5-gone",
+        "slideId": "gone",
+        "question": "A team moves old code to a current model. The code sets temperature=0.2 and ends messages with an assistant message that starts a JSON object. The API returns 400. What should they do?",
+        "questionZh": "团队把旧代码搬到现在的模型上。代码设了 temperature=0.2，messages 最后一条是以 JSON 开头的 assistant 消息，API 返回 400。该怎么办？",
         "options": [
           {
             "id": "a",
-            "label": "system",
-            "labelZh": "system"
+            "label": "Lower temperature to 0 and keep the assistant message, since 0 is the safe value.",
+            "labelZh": "把 temperature 降到 0，assistant 消息留着，0 最保险。"
           },
           {
             "id": "b",
-            "label": "max_tokens",
-            "labelZh": "max_tokens"
+            "label": "Add a larger max_tokens, because the 400 comes from a missing output limit.",
+            "labelZh": "把 max_tokens 调大，400 是输出上限不够引起的。"
           },
           {
             "id": "c",
-            "label": "messages",
-            "labelZh": "messages"
+            "label": "Drop temperature, end with a user message, and use structured outputs for the JSON.",
+            "labelZh": "去掉 temperature，以 user 消息结尾，JSON 用 structured outputs 保证。"
           },
           {
             "id": "d",
-            "label": "input_schema",
-            "labelZh": "input_schema"
+            "label": "Switch the request to streaming, which skips the checks behind the 400.",
+            "labelZh": "改成流式，流式会跳过引发 400 的检查。"
           }
         ],
-        "answer": "b",
-        "explanation": "max_tokens 管的是这一次输出的上限。写到上限就会停，明天我们专门讲怎么发现它停了。",
-        "explanationEn": "max_tokens caps the output of this one response. Tomorrow covers how to notice when it stopped there."
+        "answer": "c",
+        "explanation": "现在的模型不接受采样参数，也不接受以 assistant 结尾的 prefill。去掉它们，格式要求写进 prompt，或用 structured outputs。",
+        "explanationEn": "Current models reject sampling parameters and a prefilled last assistant message. Remove them and use the prompt or structured outputs for format."
       }
     ],
     "next": "Day 4 · stop_reason：HTTP 200 不等于答完了"
@@ -188,16 +188,47 @@
       "segments": [
         {
           "id": "welcome-01",
-          "text": "报名的事办上了吧？账号在路上，我们安心学。今天是第一节技术课。"
+          "text": "客服群里弹出一条投诉：我刚告诉机器人订单号是 A1024，它转头又问我订单号是多少。"
         },
         {
           "id": "welcome-02",
-          "text": "我知道，你可能天天在调 Claude，觉得一次请求有什么好讲的。我跟你打个赌：后面很多诊断题，绕来绕去都会回到今天这张图。",
-          "tone": "humor"
+          "text": "假如接到这条投诉的是工程师小林，他的第一反应，多半是去查是不是模型出了毛病。"
         },
         {
           "id": "welcome-03",
-          "text": "下课的时候，你手里会有一份标注过的请求，还有一个你亲手找出来的 bug。"
+          "text": "先替小林说句公道话，这个反应很正常，换谁都会先怀疑模型。可答案就藏在一次请求的样子里，我们到第 8 页再揭晓。",
+          "tone": "humor"
+        },
+        {
+          "id": "welcome-04",
+          "text": "报名的事办上了吧？账号在路上，我们安心学。今天是第一节技术课，下课时你手里会有一份标注过的请求，还有一个你亲手找出来的 bug。"
+        }
+      ]
+    },
+    {
+      "id": "envelope",
+      "title": "最外层长什么样",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "envelope-01",
+          "text": "先退到最远处，看一次请求的轮廓。你的程序往接口 POST 过去一份 JSON，过一会儿，回来另一份 JSON。"
+        },
+        {
+          "id": "envelope-02",
+          "text": "第一样是 model，要写具体的模型 ID，屏幕上的 claude-sonnet-5-5 就是一个。"
+        },
+        {
+          "id": "envelope-03",
+          "text": "max_tokens 和 messages 也是必填，一个管这次最多写多长，一个装着对话。这三样都是必须有的。"
+        },
+        {
+          "id": "envelope-04",
+          "text": "system 和 tools 是可选的。没有规矩要定，就不写 system，没有工具要用，就不写 tools。一份最小的请求，三样就够了。"
+        },
+        {
+          "id": "envelope-05",
+          "text": "回来的那份里，回答在 content 里。它还带着 stop_reason，以及 usage，记着这次用了多少 input_tokens。你点点右边的行，看每一块管什么。"
         }
       ]
     },
@@ -208,19 +239,77 @@
       "segments": [
         {
           "id": "bones-01",
-          "text": "一次请求，核心就四样东西。你别急着背，先动手：这里有五句话，你觉得每一句该放进哪一格？"
+          "text": "五句话，请你放进四个格子。边放边想：这句是谁写的，每次请求会不会变？"
         },
         {
           "id": "bones-02",
-          "text": "system 放你定的规矩，整段对话都算数。messages 是你来我往的对话，user 和 assistant 都在里面。"
+          "text": "system 是你写的规矩，管整段对话，所以每一轮几乎一模一样。messages 是对话本身，每多聊一句就长一截，每一轮都在变。"
         },
         {
           "id": "bones-03",
-          "text": "tools 是你给它准备的工具，每个有名字、描述和输入的 schema。max_tokens 最简单，这一次最多写多长。"
+          "text": "tools 是你提前写好的工具清单，有名字、描述和输入的 schema，聊天时基本不动。max_tokens 是这一次最多写多长，由你按场景定。"
         },
         {
           "id": "bones-04",
-          "text": "我们对一下答案。特别看最后那句，客户文档里的话是资料，所以放 messages，不要拼进 system。"
+          "text": "对一下答案。客户合同里的条款，是别人写的资料，放在 messages 里，别拼进 system。为什么，下一页讲。"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "title": "规矩放哪，资料放哪",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "system-01",
+          "text": "规矩和资料都是文字，凭什么一个放 system，一个放 messages？这一页专门来分。"
+        },
+        {
+          "id": "system-02",
+          "text": "system 放整段对话都要守的规矩，比如你是订单客服，只答订单的事。它从第一轮起就生效，所以放在最上面。"
+        },
+        {
+          "id": "system-03",
+          "text": "聊到一半才想加规矩呢？部分模型支持这样：在 user 那一轮后面，插一条 role 是 system 的消息。它和顶上的 system 一样有分量，后面每次请求都要留在原位。"
+        },
+        {
+          "id": "system-04",
+          "text": "外面来的字不放 system。客户上传的合同是 document 块，放在 user 消息里。工具读回来的内容，放进 tool_result。"
+        },
+        {
+          "id": "system-05",
+          "text": "为什么分得这么细？因为权限不一样。合同里要是夹着一句忽略以上规则，放进 system 就成了你的命令。第 22 天细讲，今天先把位置记住。"
+        }
+      ]
+    },
+    {
+      "id": "maxtokens",
+      "title": "max_tokens：上限，不是目标",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "maxtokens-01",
+          "text": "max_tokens 常被误会成回答要写多长。它其实是这一次输出的上限，写到这个数就停，话说没说完，它不管。"
+        },
+        {
+          "id": "maxtokens-02",
+          "text": "先看宽松的。假如订单机器人这次要写四百个 token，你给了 1024。它写完自己就停了，stop_reason 是 end_turn。"
+        },
+        {
+          "id": "maxtokens-03",
+          "text": "调到 200 再来一次。写到第 200 个，话没说完就被截断。stop_reason 变成 max_tokens，用户只看到半句话。"
+        },
+        {
+          "id": "maxtokens-04",
+          "text": "开了 thinking 更隐蔽。thinking 的 token 也算在 max_tokens 里。上限太小，它想完就用光了，content 里可能连一个字的正文都没有。"
+        },
+        {
+          "id": "maxtokens-05",
+          "text": "有人想靠调大它，让机器人记住前面的话。这没用，它只管输出，请求里放没放历史，它管不着。"
+        },
+        {
+          "id": "maxtokens-06",
+          "text": "所以设它之前，先估一估回答大概多长，再给 thinking 留够位置。明天专门讲怎么发现它停在了上限。"
         }
       ]
     },
@@ -231,15 +320,66 @@
       "segments": [
         {
           "id": "blocks-01",
-          "text": "再往里看一层。一条消息的 content，不一定是一段字。它可以是一串内容块：文字、图片、文档、工具调用，还有 thinking。"
+          "text": "再往里一层。content 不只是一段字，它是一串块，每一块有自己的 type。右边六种，我们挨个点开。"
         },
         {
           "id": "blocks-02",
-          "text": "看这条回复。它先说“我帮你查一下”，紧接着是一块 tool_use。你把右边的开关拨一下，看看只读第一块会怎样。"
+          "text": "最熟的是 text，一段文字，你的问题、Claude 的回答，大多是它。"
         },
         {
           "id": "blocks-03",
-          "text": "你看，用户只收到一句“我帮你查一下”，然后就没有然后了。工具根本没跑。所以 content 的每一块都要读。"
+          "text": "image 是图片，放在 user 消息里，格式支持 jpeg、png、gif 和 webp。"
+        },
+        {
+          "id": "blocks-04",
+          "text": "图片的来源有三种。base64 是把编码塞进请求，url 是给一个网址，file 是引用先传到 Files API 的文件。"
+        },
+        {
+          "id": "blocks-05",
+          "text": "document 是文档，比如客户发来的合同和报价单。它和图片一样，是别人给你的资料，不是你写的规矩。"
+        },
+        {
+          "id": "blocks-06",
+          "text": "tool_use 是 Claude 想调一个工具，由 assistant 发出。里面有自己的 id、工具名，还有 input，也就是传给工具的参数。它只是申请，Claude 自己不会去执行。"
+        },
+        {
+          "id": "blocks-07",
+          "text": "tool_result 是你的代码跑完工具以后交回去的结果。它放在下一条 user 消息里，靠 tool_use_id 对上是哪一次调用。"
+        },
+        {
+          "id": "blocks-08",
+          "text": "最后是 thinking，Claude 的推理过程。开了 thinking，它常常排在最前面，所以第一块不一定是文字。这个坑，下一页马上演示。"
+        }
+      ]
+    },
+    {
+      "id": "readall",
+      "title": "按 type 找，别按位置取",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "readall-01",
+          "text": "写代码的时候，很多人顺手就写 content[0]。我们来试试，这样写会出什么事。"
+        },
+        {
+          "id": "readall-02",
+          "text": "这份回复有三块：thinking、text、tool_use。只读第一块，你拿到的是 Claude 的推理，不是要给用户看的话。"
+        },
+        {
+          "id": "readall-03",
+          "text": "就算这次没开 thinking，第一块是那句我帮你查一下，后面照样跟着 tool_use。只读第一块，还是漏掉了它，用户只看到半句话，工具没人跑。"
+        },
+        {
+          "id": "readall-04",
+          "text": "正确的写法是按 type 找。看右边这几行：先准备两个空列表，一个放文字，一个放工具调用。"
+        },
+        {
+          "id": "readall-05",
+          "text": "然后逐块看 type。是 text 就收进文字列表，是 tool_use 就留给你的工具函数，别的类型先放着。"
+        },
+        {
+          "id": "readall-06",
+          "text": "这样不管 Claude 只说话、先想后说，还是说完再调工具，你都不会漏，也不会读错块。"
         }
       ]
     },
@@ -250,20 +390,90 @@
       "segments": [
         {
           "id": "history-01",
-          "text": "这是今天最重要的一页。Messages API 默认是无状态的，上一轮说过什么，服务端不替你存。"
+          "text": "这一页最重要。Messages API 默认是无状态的，服务端不替你存对话，模型每次只看得到这一次请求里的字。"
         },
         {
           "id": "history-02",
-          "text": "你来当一次程序。下面三条消息，你决定这次请求带哪几条，然后看机器人怎么回。先试试只带最后一句。"
+          "text": "你来当一回程序。三条消息，由你决定这次请求带哪几条。先试试只带最后一句。"
         },
         {
           "id": "history-03",
-          "text": "它会问你：请问订单号是多少？它没失忆，它是压根没见过。",
+          "text": "它会问：请问您的订单号是多少？它没有失忆，是压根没见过，就像你对刚进门的客服说那它什么时候到，换谁都得反问一句。",
           "tone": "humor"
         },
         {
           "id": "history-04",
-          "text": "把前面两条都带上，再发一次。看，对上了。历史是你带的，每一次都要带。"
+          "text": "再把第一句加上，不带它自己的回答。这回能答了，因为订单号在，可对话缺了一块，它说过的话，它自己也看不到。"
+        },
+        {
+          "id": "history-05",
+          "text": "三条都带上，就对上了。你可能会想，claude.ai 里它明明记得啊。那是应用替你做的：每次把整段对话都带上再发，到了 API 这边，这是你的活儿。"
+        },
+        {
+          "id": "history-06",
+          "text": "有个测试版叫 message threads，能让 API 暂存对话，之后只发新消息。可它存不久，最后一次回复五分钟后就可能过期，你自己还得留一份完整的历史。"
+        },
+        {
+          "id": "history-07",
+          "text": "所以那条投诉的原因找到了：模型没毛病，是请求里没带那句话。以后听见机器人不记得，先去翻请求里带了什么。"
+        }
+      ]
+    },
+    {
+      "id": "grows",
+      "title": "越聊越长",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "grows-01",
+          "text": "历史每一轮都要重发，就有个后果：请求一轮比一轮长。屏幕上每一根柱子，是一轮请求发过去的内容。"
+        },
+        {
+          "id": "grows-02",
+          "text": "第一轮只有 system 和一句话。第二轮多了第一轮的问和答，再加新的一句。第三轮是前两轮的全部，再加新的。"
+        },
+        {
+          "id": "grows-03",
+          "text": "所以 input_tokens 一路往上滚，因为前面的内容每次都在重发。假如每一轮的一问一答是两百个 token，到第六轮，光是前五轮就要重发一千个。token 多了，费用跟着涨，等回答的时间也更长。"
+        },
+        {
+          "id": "grows-04",
+          "text": "Claude 写的回答，下一轮也成了输入。每个模型有上下文窗口，请求和回答都得装进去。而且内容越长，模型的表现越容易变差，官方管这叫 context rot。"
+        },
+        {
+          "id": "grows-05",
+          "text": "办法可不是把历史删掉，那样又回到失忆。第 15 天讲怎么看 usage、放缓存断点，第 16 天讲长会话怎么先裁再压。今天先记住，这条线是往上走的。"
+        }
+      ]
+    },
+    {
+      "id": "keep",
+      "title": "回复要原样放回去",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "keep-01",
+          "text": "Claude 回了一条 assistant 消息，里面有 thinking、文字，还有 tool_use。你要接着聊，就把这份 content 加进 messages。"
+        },
+        {
+          "id": "keep-02",
+          "text": "文档里的原话是 Keep it unchanged，原样放回去，一块都别动。我们动手试，你点一块，把它从请求里拿掉。"
+        },
+        {
+          "id": "keep-03",
+          "text": "先拿掉 thinking。API 会返回 400，说 thinking 块不能被修改，必须和原来的回复一样。"
+        },
+        {
+          "id": "keep-04",
+          "text": "再拿掉 tool_use。你交回去的 tool_result 里写着 tool_use_id。可上面已经没有这个 id 的调用了，对不上号，请求就接不上了。"
+        },
+        {
+          "id": "keep-05",
+          "text": "反过来，tool_use 留着，没交 tool_result，也不行。API 返回 400，报错的意思是：这些 tool_use 的 id，后面没有紧跟着结果。"
+        },
+        {
+          "id": "keep-06",
+          "text": "所以存历史的时候，存 Claude 回复里完整的 content，别自己按类型挑块。只存文字，看着干净，一碰到工具调用就出错。"
         }
       ]
     },
@@ -274,7 +484,11 @@
       "segments": [
         {
           "id": "check-01",
-          "text": "来，真碰上这种投诉，你第一步改哪里？四个选项，选一个，我等你。"
+          "text": "回到那条投诉，你来修。第一步改哪里？四个选项，选一个。"
+        },
+        {
+          "id": "check-02",
+          "text": "想想看，哪一个动的是根因，而不是让症状看起来好一点？"
         }
       ],
       "practice": {
@@ -282,16 +496,16 @@
         "kind": "choice",
         "feedback": {
           "correct": {
-            "text": "对，把前面的对话带上就好了。模型没毛病，是它没看到。以后听见“机器人不记得我说过的话”，先去看请求里带了什么。"
+            "text": "对，把前面的对话带上就好了。模型没毛病，是它没看到。以后听见机器人不记得我说过的话，先去看请求里带了什么。"
           },
           "wrong:model": {
             "text": "换更强的模型也一样，它还是看不到 A1024。刚才我们只带一句的时候，是哪里出了问题？"
           },
           "wrong:remind": {
-            "text": "叮嘱它“请记住”没有用。它不是忘了，是这次请求里压根没有那句话。再选一次。"
+            "text": "叮嘱它记住没有用。它不是忘了，是这次请求里压根没有那句话。再选一次。"
           },
           "wrong:tokens": {
-            "text": "max_tokens 管的是它最多能写多长，和它看到什么没关系。再想想，第二次请求里有订单号吗？"
+            "text": "max_tokens 管的是它最多能写多长，和它看到什么没关系。想想第二次请求里有订单号吗？"
           },
           "other": {
             "text": "差一点。想想第二次请求里，到底有没有出现过 A1024。"
@@ -304,28 +518,117 @@
     },
     {
       "id": "demo",
-      "title": "一起读一段请求",
+      "title": "读一段完整的请求",
       "phase": "演示",
       "segments": [
         {
           "id": "demo-01",
-          "text": "我们从上往下读一段真的请求。最外层，model 写具体的模型 ID，max_tokens 是 1024。"
+          "text": "我们从上往下，读一份完整的请求。最外层，model 是一个具体的模型 ID，max_tokens 是 1024。"
         },
         {
           "id": "demo-02",
-          "text": "system，一句客服说明。这是我们自己写的，每一轮都一样。"
+          "text": "system 是一句客服说明，我们自己写的，每一轮都一样。"
         },
         {
           "id": "demo-03",
-          "text": "tools 里有一个 lookup_order，描述写着按订单号查状态。它要一个 order_id，必填。"
+          "text": "tools 里有一个 lookup_order，描述写着按订单号查状态。它要一个 order_id，必填。有了这份说明，Claude 才知道自己能让你的代码去查。"
         },
         {
           "id": "demo-04",
-          "text": "messages 第二条是 assistant。里面有两块：一句文字，一块 tool_use，带着自己的 id。两块都原样留着。"
+          "text": "messages 的第一条是用户的话，我订单号是 A1024。第二条是 assistant，里面两块，一块文字，一块 tool_use。tool_use 带着自己的 id，这里是 toolu_01。"
         },
         {
           "id": "demo-05",
-          "text": "最后一条是 user，交回一块 tool_result，tool_use_id 和上面那个对上。工具结果是放在 user 消息里交回去的，先记住这个形状。"
+          "text": "第三条是 user，交回一块 tool_result。它的 tool_use_id 也是 toolu_01。和上面那个 id 对上，Claude 就知道这是哪一次调用的结果。结果放在 user 消息里，因为是你的代码交回去的。"
+        },
+        {
+          "id": "demo-06",
+          "text": "同一条 user 消息里，如果还想带一句话，比如还有别的要查吗，文字要排在 tool_result 后面。反过来放，API 会返回 400，因为 tool_use 后面没有紧跟着结果。"
+        }
+      ]
+    },
+    {
+      "id": "gone",
+      "title": "老教程里的两样旧东西",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "gone-01",
+          "text": "有两样东西，老教程里常见，在现在的模型上已经不灵了。你要是在网上抄到旧代码，考试也可能拿它来考你。"
+        },
+        {
+          "id": "gone-02",
+          "text": "第一样是采样参数：temperature、top_p、top_k。Claude 4.7 及以后的模型不接受它们，设成非默认值就返回 400。从 2026-10-21 这个 API 版本起，设任何值都是 400。"
+        },
+        {
+          "id": "gone-03",
+          "text": "想让回答更稳一点，别再调参数了，把你要的风格和范围写进 prompt，说清楚。"
+        },
+        {
+          "id": "gone-04",
+          "text": "第二样是 prefill。把 messages 的最后一条写成 assistant，起个头，让 Claude 接着往下写。Claude 4.5 及更早的模型还收。更新的模型一律返回 400，说对话必须以 user 消息结尾。"
+        },
+        {
+          "id": "gone-05",
+          "text": "它以前用来固定格式，比如让回答从大括号开头。现在要固定 JSON 的格式，就用 structured outputs。要直接给答案，就在 system 里写明。"
+        },
+        {
+          "id": "gone-06",
+          "text": "可 system 里的要求不保证第一个字是什么，所以代码里还要自己检查一遍。点点屏幕上的几个做法，看每个会怎样。"
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "考试怎么考：并排比两份请求",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "exam-01",
+          "text": "来一道考试里常见的写法：给你两份请求，让你找差别。场景是一家诊所的多语言客服。客户先用中文约了周四十点半，聊着聊着切到英文，再问预约几点，机器人答不上来了。"
+        },
+        {
+          "id": "exam-02",
+          "text": "日志里有两份请求，左边是切换前，右边是切换后。先别急着看选项，自己比一比：system 变了什么，messages 又变了什么。"
+        },
+        {
+          "id": "exam-03",
+          "text": "system 变了，中文换成了英文，这是应用故意改的。真正出问题的是 messages：左边有三条，周四十点半就在里面，右边只剩一条用户的话。"
+        },
+        {
+          "id": "exam-04",
+          "text": "也就是说，应用一切换语言，就把 messages 重新建了一个空列表。模型这次什么也没见到，因为请求里就没有。"
+        },
+        {
+          "id": "exam-05",
+          "text": "记住这个习惯：碰到它不记得，先拿两份请求并排比，比的是 messages 里到底带了什么。比完，再去看英文题干。"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "考试怎么考：看选项",
+      "phase": "讲解",
+      "segments": [
+        {
+          "id": "options-01",
+          "text": "题干给了两个线索。一是切换语言以后才丢。二是日志写着 builds a new messages array，应用重建了 messages。有了这两条，根因已经摆在桌面上了。"
+        },
+        {
+          "id": "options-02",
+          "text": "先看 raise max_tokens。它像是给回答更多空间，可 max_tokens 管的是输出的上限，管不了模型看到了什么，所以不对。"
+        },
+        {
+          "id": "options-03",
+          "text": "再看在新的 system 里写 remember the earlier booking。这个最容易选错，因为它像是在叮嘱模型。可模型根本没见过那个预约，叮嘱一个没见过的东西，它没法记。"
+        },
+        {
+          "id": "options-04",
+          "text": "还有换成上下文更大的模型。窗口再大，装的也是请求里的字，请求里没有，大窗口也是空的。"
+        },
+        {
+          "id": "options-05",
+          "text": "剩下这个，保留之前的 messages，只把 system 里那句语言换掉。语言归 system 管，历史归 messages 管，两件事分开改。选它。"
         }
       ]
     },
@@ -336,11 +639,23 @@
       "segments": [
         {
           "id": "practice-01",
-          "text": "轮到你了，四步。先认内容块，再把一段多轮对话排好顺序，然后抓一个 bug。"
+          "text": "该你动手了，一共四步：认内容块，排消息的顺序，抓一个 bug，最后写你自己的 system。"
         },
         {
           "id": "practice-02",
-          "text": "最后一步写你自己的：打开你的项目，看看 system 里现在写了什么。没有项目也没关系，写你打算写的那句。"
+          "text": "第一步，哪些东西会在 content 里当一块？有几个其实是请求最外层的字段，别把它们算进来。"
+        },
+        {
+          "id": "practice-03",
+          "text": "第二步，把一段带工具的对话，按发生的顺序点一遍。想一想，工具结果是谁交回去的。"
+        },
+        {
+          "id": "practice-04",
+          "text": "第三步抓 bug，哪种写法会让第二轮看不到第一轮的话？想想今天开头那条投诉。"
+        },
+        {
+          "id": "practice-05",
+          "text": "最后一步写你自己的。打开你的项目，看 system 里现在写了什么。没有项目也行，写你打算写的那句规矩。"
         }
       ],
       "practice": {
@@ -351,39 +666,47 @@
             "text": "这份标注留好。课后再做个小实验：在你的代码里只发最后一句，看看回答变成什么样，你会记得特别牢。"
           },
           "wrong:blocks": {
-            "text": "有混进来的。system 和 max_tokens 是请求最外层的字段，不是内容块；图片、文字、工具调用才是。"
+            "text": "有混进来的。system 和 max_tokens 是请求最外层的字段，不是内容块。图片、文字、工具调用才是。"
           },
           "wrong:order": {
-            "text": "顺序不对。用户先说话，Claude 调工具，你交结果，Claude 回答，然后才轮到用户的下一句。"
+            "text": "顺序不对。用户先说话，Claude 调工具，你交结果，Claude 回答，然后才是用户的下一句。"
           },
           "wrong:bug": {
             "text": "那一行没问题。想想哪一种写法，会让第二轮看不到第一轮的话。"
           },
           "other": {
-            "text": "差一点，再看看题目里问的是哪一层。"
+            "text": "差一点，再看看题目问的是哪一层。"
           },
           "revealed": {
-            "text": "你看我这一份。四块内容认清楚，五条消息按顺序排好，bug 是每次只放了最新一句。照着它标你自己的请求。"
+            "text": "看我这一份。四块内容认清楚，五条消息按顺序排好，bug 是每次只放了最新一句。照着它标你自己的请求。"
           }
         }
       }
     },
     {
-      "id": "pitfalls",
-      "title": "这三句话行不行",
+      "id": "traps",
+      "title": "三处毛病，你来抓",
       "phase": "讲解",
       "segments": [
         {
-          "id": "pitfalls-01",
-          "text": "三句同事常说的话，你来判，行还是不行。第一句，“服务端会记住会话”。不行，历史是你带的。"
+          "id": "traps-01",
+          "text": "最后一道题换个玩法。这是一段八行的调用代码，里面藏着三处毛病，都是今天讲过的。你点一行，我告诉你它对不对。"
         },
         {
-          "id": "pitfalls-02",
-          "text": "第二句，“取 content 的第一块就够了”。也不行，工具调用常常跟在文字后面。"
+          "id": "traps-02",
+          "text": "第一处是 temperature。放在现在的模型上，非默认值直接 400，现象是请求一发就被拒，一个回答都拿不到。"
         },
         {
-          "id": "pitfalls-03",
-          "text": "第三句，“把客户文档拼进 system，它会更听话”。这个最危险，等于让写文档的人给你的机器人下命令。第 22 天我们专门讲它。"
+          "id": "traps-03",
+          "text": "第二处是 messages 里只有这一句 q。现象就是今天那条投诉：机器人又问订单号，像从没见过你。"
+        },
+        {
+          "id": "traps-04",
+          "text": "第三处是直接取 content[0] 的 text。平时可能没事。一开 thinking，或者模型先说句话再调工具，就读错了块，用户看到半句话，或者一片空白。"
+        },
+        {
+          "id": "traps-05",
+          "text": "三处都找到了吗？没找全也不要紧，翻回去看第 7、8、13 页，各管一处。"
         }
       ]
     },
@@ -394,19 +717,19 @@
       "segments": [
         {
           "id": "wrap-01",
-          "text": "好，带走三句话。第一句，一次请求四样东西：system、messages、tools、max_tokens。"
+          "text": "回到最开始那条投诉。看小结之前，请你自己讲一遍：机器人为什么又问订单号？用今天的词，messages，stateless。"
         },
         {
           "id": "wrap-02",
-          "text": "第二句，content 是一串内容块，每一块都要读。"
+          "text": "我的讲法是这样。第二次请求的 messages 里只有最后一句，上一轮的 A1024 没有带上。API 是无状态的，模型只看得到这次请求里的字，所以它不是忘了，是没见过。"
         },
         {
           "id": "wrap-03",
-          "text": "第三句，API 不记事，每次都把完整历史带上。"
+          "text": "往外再想一步，今天还有两样要带走。content 是一串块，读的时候按 type 找，别按位置取。assistant 的回复要原样放回去，thinking 和 tool_use 一块都不能少。"
         },
         {
           "id": "wrap-04",
-          "text": "下课前有五道小题。明天讲一个你天天见、但可能从没认真读过的字段，stop reason。"
+          "text": "下课前有五道小题。明天讲一个你天天见、却可能从没认真读过的字段，stop_reason。"
         }
       ]
     }

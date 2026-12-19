@@ -8,6 +8,7 @@ import "./styles.css";
 import "./styles/deck.css";
 import "./styles/depth.css";
 import "./styles/cert.css";
+import "./styles/play.css";
 import "./styles/day.css";
 import "./appMode.css";
 
