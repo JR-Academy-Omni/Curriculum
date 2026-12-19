@@ -1,3 +1,8 @@
+## 2026-12-19 · CCDV-F 30 天课：Day 1、Day 2 互动课件
+
+- 新增 `lessons/thirtydays-ccdv-f-d01-classroom`（10 页）和 `thirtydays-ccdv-f-d02-classroom`（11 页）：讲稿按页切好，提问、自评表、报名清单、5 道小测都能点。未配音、未部署。
+- `ccdv-f-cert-pack` Day 2 两次模考改为第 28、31 天，和 Day 29“隔两天以上”一致。
+
 ## 2026-12-19 · Claude 五门认证课：YouTube 改为推荐观看
 
 - 五门课 30 天里的 75 条官方 YouTube 视频移到每天末尾的「推荐观看」，只留原视频链接，删掉嵌入地址；推荐语改成不看也能完成当天内容。旁白正文和其他官方内容没动。未部署。
