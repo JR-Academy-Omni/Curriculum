@@ -76,7 +76,7 @@ function NamesSlide() {
   );
 }
 
-/* ───────────── 97 分 ───────────── */
+/* ───────────── 97% ───────────── */
 
 const TYPES = ["电子发票", "扫描件", "手写收据"]; const FIELDS = ["供应商", "日期", "税额", "总额"];
 const SCORE = [[99, 99, 98, 99], [98, 97, 96, 98], [95, 94, 70, 93]];
@@ -85,7 +85,7 @@ function WholeSlide() {
   const [open, setOpen] = useState(false);
   useEffect(() => { if (Number.isFinite(step)) setOpen(step >= 1); }, [step]);
   return (
-    <Frame slideId="whole" eyebrow="讲解" title="九十七分，藏着什么" tone="night">
+    <Frame slideId="whole" eyebrow="讲解" title="百分之九十七，藏着什么" tone="night">
       {open ? <div className="grid97"><span />{FIELDS.map((f) => <b key={f}>{f}</b>)}{TYPES.map((t, r) => [<b key={t} className="row-name">{t}</b>, ...SCORE[r].map((n, c) => <i key={`${t}${c}`} className={n < 80 ? "weak" : ""} style={{ animationDelay: `${(r * 4 + c) * 0.05}s` }}>{n}</i>)])}</div> : <p className="big97">97<small>%</small></p>}
       <div className="ask-row"><button type="button" className="solid-btn" onClick={() => setOpen(!open)}>{open ? "合起来看" : "拆开看"}</button><p className="say" key={String(open)}>{open ? "手写收据的税额，十张错三张。" : "看着很漂亮，对吧？"}</p></div>
     </Frame>
@@ -147,7 +147,7 @@ export const slides = [
   <Pits title="这三句，对还是不对？" play="judge" pits={[
     { short: "看脾气", wrong: "客户越生气，越要转人工。", right: "不对，看灯", why: "能办的小事，转过去只会更慢。" },
     { short: "信它的分", wrong: "它说有九成把握，那就放心。", right: "不对，先对答案", why: "没对过的分数，没有意义。" },
-    { short: "看总分", wrong: "整体 97 分，可以不查了。", right: "不对，拆开看", why: "错得多的那一格，藏在里面。" }
+    { short: "看总分", wrong: "整体 97%，可以不查了。", right: "不对，拆开看", why: "错得多的那一格，藏在里面。" }
   ]} />,
   <Wrap lines={[["三盏灯", "开口要人，政策没写，走不下去"], ["别信总分", "按种类，按每一格，拆开看"], ["一直抽", "对过真答案，高分的也翻几张"]]} tomorrow="有一个出错了，它该怎么跟上面说？" />,
   <ClosingSlide links={[
