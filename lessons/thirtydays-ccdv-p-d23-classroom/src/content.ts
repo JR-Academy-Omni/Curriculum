@@ -42,5 +42,11 @@ export const LINKS = [
     "title": "Configure permissions",
     "note": "规则、模式、回调，谁先谁后",
     "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+  },
+  {
+    "kind": "官方文档",
+    "title": "Intercept and control agent behavior with hooks",
+    "note": "看 PreToolUse 怎么拒绝，检查失败怎么拦",
+    "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
   }
 ];

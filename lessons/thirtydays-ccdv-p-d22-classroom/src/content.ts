@@ -42,5 +42,11 @@ export const LINKS = [
     "title": "Reducing latency",
     "note": "几个延迟指标的定义，十分钟看完",
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+  },
+  {
+    "kind": "官方文档",
+    "title": "Prompt caching",
+    "note": "看 cache_control 怎么标、能存多久",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
   }
 ];
