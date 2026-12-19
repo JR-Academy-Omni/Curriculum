@@ -1,3 +1,8 @@
+## 2026-12-19 · 课件列表：收费课和未开卖的认证课不再公开列出
+
+- 修复 `lessons.html`：「30 天入门 AI Engineer / Agent」恢复为只列免费的 Day 1–3（`47b692390` 重跑脚本时误列了全部 30 课）；去掉 CCAR-F、CCAO-F、CCDV-F、CCDV-P 的卡片，课件目录不动。现在列出 11 个系列、303 课。
+- `scripts/build-lesson-series.py` 固定这两条规则，重跑不会再改回去；认证课配音并开卖后，从 `UNLISTED` 去掉对应系列即可。未部署。
+
 ## 2026-12-19 · CCAR-F 30 天课：Day 1、Day 2 互动课件
 
 - 新增 `lessons/thirtydays-ccar-f-d01-classroom` 和 `thirtydays-ccar-f-d02-classroom`（各 17 页）：邮箱试门、抽场景、倒排考试日历、走 agent 循环、调轮数上限、改终止判断和英文小测都能点，没有声音也能翻页和互动；已登记 `lessons.html`。未配音、未部署，Day 3–30 还没做。
